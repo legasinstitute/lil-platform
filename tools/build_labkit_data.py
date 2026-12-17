@@ -15,6 +15,15 @@ DATA = ROOT / "labkits/lil-check/lilcheck/data"
 SOURCES = {
     "w02-downloads-mess.json": "content/digital-essentials/w02-files-and-folders/m1-a-place-for-everything/files/downloads-mess-manifest.yaml",
     "w05-deliveries.json": "content/digital-essentials/w05-work-faster/m3-spreadsheets-that-count/files/deliveries-spec.yaml",
+    "w03-claims.json": "content/digital-essentials/w03-information-you-can-trust/m2-check-before-you-share/files/claims-pack-manifest.yaml",
+}
+# Templates bundled byte-for-byte (learners fill them in).
+RAW = {
+    "w01-laptop-checklist.md": "content/digital-essentials/w01-your-computer/m1-meet-your-laptop/files/kfl-laptop-checklist.en.md",
+    "w01-settings-record.md": "content/digital-essentials/w01-your-computer/m3-settings-that-matter/files/kfl-settings-record.en.md",
+    "w03-research-log.csv": "content/digital-essentials/w03-information-you-can-trust/m1-search-like-a-professional/files/research-log-template.csv",
+    "w06-security-baseline.yaml": "content/digital-essentials/w06-your-lil-workstation/m2-lock-it-down/files/security-baseline.yaml",
+    "w06-build-record.md": "content/digital-essentials/w06-your-lil-workstation/m3-handover-and-proof/files/build-record.md",
 }
 
 
@@ -25,9 +34,9 @@ def render(src):
 def main():
     check = "--check" in sys.argv
     stale = []
-    for name, src in SOURCES.items():
+    jobs = [(n, render(s)) for n, s in SOURCES.items()] + [(n, (ROOT / s).read_text()) for n, s in RAW.items()]
+    for name, text in jobs:
         out = DATA / name
-        text = render(src)
         if check:
             if not out.is_file() or out.read_text() != text:
                 stale.append(name)
@@ -36,7 +45,7 @@ def main():
     if stale:
         print("out of date, run tools/build_labkit_data.py:", ", ".join(stale))
         return 1
-    print(f"lab kit data {'checked' if check else 'written'}: {len(SOURCES)} file(s)")
+    print(f"lab kit data {'checked' if check else 'written'}: {len(jobs)} file(s)")
     return 0
 
 

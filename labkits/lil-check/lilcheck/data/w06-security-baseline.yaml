@@ -1,0 +1,13 @@
+# LIL Workstation security baseline record. Answer yes / no / not-supported. NEVER write passwords, keys or codes here.
+device: ""
+os_and_version: ""
+date_checked: ""
+password_manager: {in_use: "", product: ""}
+mfa_or_passkey: {email: "", lil_account: ""}
+firewall_on: ""
+automatic_updates_on: ""
+disk_encryption: {status: "", method: "", recovery_key_stored_offline: "", notes: ""}
+daily_account_is_standard_user: ""
+screen_lock_minutes: ""
+antivirus: {product: "", on: ""}
+browser: {name: "", https_only: "", third_party_cookies_blocked: "", unused_extensions_removed: ""}
