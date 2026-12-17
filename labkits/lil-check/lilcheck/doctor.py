@@ -1,5 +1,8 @@
 """Machine report against the LIL Workstation minimum (Digital Essentials week 1)."""
 import ctypes
+import hashlib
+import json
+from pathlib import Path
 import platform
 import shutil
 import subprocess
@@ -38,6 +41,21 @@ def ram_bytes():
     return None
 
 
+def kit_integrity():
+    """(ok, message). Compares the installed checker with the hash recorded in kit.json at build time."""
+    here = Path(__file__).resolve()
+    pyz = next((p for p in here.parents if p.suffix == ".pyz"), None)
+    if pyz is None:
+        return None, "Kit check: running from source, not an installed kit."
+    for d in (pyz.parent, pyz.parent.parent):
+        kit = d / "kit.json"
+        if kit.is_file():
+            meta = json.loads(kit.read_text(encoding="utf-8"))
+            ok = hashlib.sha256(pyz.read_bytes()).hexdigest() == meta.get("lil-check.pyz")
+            return ok, f"Kit files intact (lil-labkit {meta.get('version')}, {meta.get('target')})"
+    return False, "Kit files intact (kit.json not found)"
+
+
 def run() -> Report:
     r = Report("LIL Workstation doctor")
     r.info(f"System: {platform.system()} {platform.release()} ({platform.machine()})")
@@ -56,5 +74,9 @@ def run() -> Report:
     r.check(free >= MIN_FREE_GB, f"Free disk space {free:.0f} GB (minimum {MIN_FREE_GB} GB)",
             "delete or move large files, then empty the Recycle Bin or Trash")
     r.check(home.exists(), f"LIL folder exists: {home}", "run: lil-check setup")
-    r.info("Kit signature: development build, not signed yet (signed kits come from LIL's release pipeline).")
+    ok, msg = kit_integrity()
+    if ok is None:
+        r.info(msg)
+    else:
+        r.check(ok, msg, "reinstall the Lab Kit downloaded from LIL")
     return r

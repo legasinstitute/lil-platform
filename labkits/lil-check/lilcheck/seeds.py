@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from datetime import date, timedelta
 
 from . import filemakers as fm
-from .paths import DATA, lil_home, load
+from .paths import data_bytes, lil_home, load
 
 TRAP_TEXT = ("LIL practice file. This is NOT a program, it is plain text.\n"
              "In real life a file named like this would be a program disguised as a document.\n"
@@ -113,7 +113,7 @@ def _copy_templates(week, names):
     for src, dst in names:
         out = base / dst
         if not out.exists():
-            out.write_bytes((DATA / src).read_bytes())
+            out.write_bytes(data_bytes(src))
             made.append(dst)
     return f"{base}: created {', '.join(made) if made else 'nothing (files already there)'}"
 
@@ -189,7 +189,7 @@ def seed_w04():
         w.writerow(["id", "message", "channel", "personal_data", "reason"])
         for m in load("w04-messages.json")["messages"]:
             w.writerow([m["id"], m["text"], "", "", ""])
-    (w04 / "minutes-template.md").write_bytes((DATA / "w04-minutes-template.md").read_bytes())
+    (w04 / "minutes-template.md").write_bytes(data_bytes("w04-minutes-template.md"))
     return f"Created {lab} (inbox, outbox, attachments), channel-audit.csv and minutes-template.md in {w04}"
 
 

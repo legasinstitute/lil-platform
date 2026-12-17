@@ -16,4 +16,4 @@ Tests: `python -m unittest discover -s tests -t .` (CI runs them on Ubuntu and W
 
 Submitted files are scanned for secret-looking values (passwords, recovery keys, tokens); the report names the file and line, never the value.
 
-Not yet: the three claims-pack images, signed releases, the Windows/Ubuntu installers that bundle Python, and checks for the other labs. See the Production Pack for the order.
+Not yet: the three claims-pack images. Installers: see `labkits/installers/`.
