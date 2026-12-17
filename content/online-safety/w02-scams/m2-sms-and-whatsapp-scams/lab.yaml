@@ -1,0 +1,15 @@
+files: [files/messages.yaml]
+steps:
+  - {en: "Classify 20 messages and name the pattern."}
+  - {en: "Turn on messaging two-step verification and restrict group adds."}
+  - {en: "Write a four-line phone safety card."}
+seed_rules:
+  - "Messages invented; numbers and links are fake (.example, 000)."
+expected:
+  - "At least 18 of 20 verdicts correct; patterns correct for at least 15."
+  - "Card has four plain lines including 'never share a code'."
+  - "Variation: call the old number or a known relative first, ask a personal question, never send money to a new number unverified."
+rubric:
+  - {criterion: "Correct verdicts and patterns", weight: 50}
+  - {criterion: "Own account protected", weight: 20}
+  - {criterion: "Clear card for drivers", weight: 30}

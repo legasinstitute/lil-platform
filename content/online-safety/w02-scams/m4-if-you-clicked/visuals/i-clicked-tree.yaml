@@ -1,0 +1,6 @@
+kind: decision-tree
+budget_kb: 100
+root: {en: "What happened?"}
+branches: [typed-password, opened-attachment, shared-code, sent-money, just-clicked]
+text_alternative: true
+status: to-build

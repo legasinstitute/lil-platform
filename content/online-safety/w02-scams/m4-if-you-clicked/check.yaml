@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "You opened a suspicious attachment at work. First?"}
+    options: {en: ["Disconnect from the network and report", "Run a random cleaner from the internet", "Keep working and watch"]}
+    answer: 0
+    feedback: {en: "Contain first, then let IT investigate."}
+  - id: q2
+    type: single
+    prompt: {en: "After a password was stolen, attackers often add…"}
+    options: {en: ["email forwarding rules and recovery details", "new fonts", "more storage"]}
+    answer: 0
+    feedback: {en: "Check rules, recovery options and connected apps."}
+  - id: q3
+    type: single
+    prompt: {en: "Why report even if you feel embarrassed?"}
+    options: {en: ["Quick reports protect everyone and limit damage", "To get a reward", "It is not needed"]}
+    answer: 0
+    feedback: {en: "Speed matters more than blame."}
+licence: CC-BY-SA-4.0

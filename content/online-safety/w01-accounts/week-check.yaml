@@ -1,0 +1,14 @@
+draw: 10
+questions:
+  - {id: w1, type: single, prompt: {en: "Credential stuffing means…"}, options: {en: ["trying leaked passwords on other sites", "guessing PINs", "stealing phones"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "The best way to make a password harder to crack is…"}, options: {en: ["make it longer", "swap a for @", "add the year"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Where can you check if your email was in a breach?"}, options: {en: ["Have I Been Pwned", "A WhatsApp group", "Your browser history"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A good master passphrase is…"}, options: {en: ["five or more random words, used nowhere else", "your email password", "your phone number"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "KeePassXC stores your vault…"}, options: {en: ["as an encrypted file you control", "on Facebook", "in plain text"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "When someone leaves, shared passwords they knew should be…"}, options: {en: ["changed", "kept", "posted in the group"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "SIM swap attacks defeat which MFA method?"}, options: {en: ["SMS codes", "Passkeys", "Security keys"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "MFA combines…"}, options: {en: ["two different kinds of proof", "two passwords", "two email accounts"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Recovery codes should be stored…"}, options: {en: ["offline, somewhere safe", "in your email drafts", "in a screenshot on your phone"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Repeated sign-in prompts you did not start mean…"}, options: {en: ["someone has your password", "your phone is broken", "nothing"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Genuine IT staff asking for your password…"}, options: {en: ["never need it; refuse and report", "should get it quickly", "only by SMS"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Which is a passkey?"}, options: {en: ["A login unlocked by your device's fingerprint, face or PIN, tied to the real site", "A long password", "An SMS code"]}, answer: 0}

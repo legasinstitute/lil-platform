@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A link shows 'kfl.example.secure-login.net'. The real site is…"}
+    options: {en: ["kfl.example", "secure-login.net", "kfl.net"]}
+    answer: 1
+    feedback: {en: "Read right to left from the first slash: the domain is just before the ending."}
+  - id: q2
+    type: single
+    prompt: {en: "Best way to warn colleagues about a phishing email?"}
+    options: {en: ["Forward it to everyone", "Report it and describe it without the link", "Reply to the sender"]}
+    answer: 1
+    feedback: {en: "Forwarding spreads the dangerous link."}
+  - id: q3
+    type: single
+    prompt: {en: "Which sign is the least reliable on its own?"}
+    options: {en: ["Spelling mistakes", "Mismatched link", "Request for your password"]}
+    answer: 0
+    feedback: {en: "Modern phishing is often perfectly written."}
+licence: CC-BY-SA-4.0

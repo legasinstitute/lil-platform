@@ -1,0 +1,4 @@
+id: w02-scams
+title: {en: "Scams"}
+missions: [m1-anatomy-of-a-phishing-email, m2-sms-and-whatsapp-scams, m3-mobile-money-fraud, m4-if-you-clicked]
+check: week-check.yaml

@@ -1,0 +1,14 @@
+files: [files/phishing-emails.yaml]
+steps:
+  - {en: "Read 10 practice emails without clicking."}
+  - {en: "Classify each with warning signs and real link domains."}
+  - {en: "Write one staff warning without the link."}
+seed_rules:
+  - "Emails are invented; all links use .example domains that cannot resolve to real sites."
+expected:
+  - "Classification matches the key for at least 9 of 10; signs listed for each phishing email; real domains correct."
+  - "Variation: business email compromise pattern; verify by phone on a known number, follow payment approval rules, never bypass because of urgency or secrecy."
+rubric:
+  - {criterion: "Correct classification", weight: 40}
+  - {criterion: "Warning signs and real domains identified", weight: 35}
+  - {criterion: "Safe, clear warning to staff", weight: 25}

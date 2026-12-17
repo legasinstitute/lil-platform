@@ -1,0 +1,15 @@
+id: online-safety
+title: {en: "Online Safety for Everyone"}
+entry: open
+weeks: 4
+owner: "Online Safety author (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL's drivers and office staff keep falling for scams. Ibrahim Sesay, KFL's new safety champion, asks you to help him run a four-week safety drive: first your own accounts and devices, then the whole team, then families at home."
+outcomes:
+  en:
+    - "Secure accounts with strong unique passwords, a password manager and multi-factor authentication."
+    - "Recognise and report phishing, smishing and mobile-money fraud."
+    - "Lock down privacy on phones, browsers and social media."
+    - "Back up, update and recover devices and accounts after loss or a hack."
+award: {en: "Certificate of Participation: Online Safety for Everyone"}

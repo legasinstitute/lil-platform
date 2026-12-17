@@ -1,0 +1,7 @@
+id,scenario,first_action_key
+1,"Kadi typed her email password into a fake 'document share' page 10 minutes ago.",change-password-from-safe-device
+2,"Abu opened 'invoice.zip' and ran the file inside on the office PC.",disconnect-and-report
+3,"Musa read a code from his phone to a caller claiming to be the bank.",call-provider-official-number
+4,"Hawa sent Le 2,000 by mobile money to a 'supplier' whose number changed by email.",call-provider-official-number
+5,"Ibrahim clicked a link in an SMS but closed it without typing anything.",close-and-report
+6,"Fatmata approved a sign-in prompt at 2 am that she did not start.",change-password-from-safe-device

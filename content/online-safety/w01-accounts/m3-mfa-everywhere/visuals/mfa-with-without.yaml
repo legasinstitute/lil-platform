@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "A phishing page steals the password."}
+  - {en: "Password only: attacker signs in. Account lost."}
+  - {en: "Authenticator app: attacker needs the current code too; a real-time phishing kit might still relay it."}
+  - {en: "Passkey: the fake site's address does not match; nothing to steal."}
+text_alternative: true
+status: to-build

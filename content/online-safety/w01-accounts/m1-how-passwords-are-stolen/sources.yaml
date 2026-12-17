@@ -1,0 +1,5 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "NIST SP 800-63B current revision wording on password rules."
+  - "Have I Been Pwned service name and URL."

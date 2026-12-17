@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which MFA method cannot be phished on a fake website?"}
+    options: {en: ["SMS code", "Authenticator code", "Passkey"]}
+    answer: 2
+    feedback: {en: "A passkey only works with the real site's address."}
+  - id: q2
+    type: single
+    prompt: {en: "You get a sign-in approval you did not start. You…"}
+    options: {en: ["approve it to stop the noise", "deny it and change your password", "ignore it forever"]}
+    answer: 1
+    feedback: {en: "Someone has your password. Deny, change it, and report."}
+  - id: q3
+    type: single
+    prompt: {en: "What are recovery codes for?"}
+    options: {en: ["Getting back in if you lose your second factor", "Sharing access with friends", "Paying bills"]}
+    answer: 0
+    feedback: {en: "Store them offline, like the master passphrase."}
+licence: CC-BY-SA-4.0

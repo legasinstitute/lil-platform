@@ -1,0 +1,17 @@
+files: [files/password-audit.csv]
+steps:
+  - {en: "Classify 12 sample passwords by likely attack."}
+  - {en: "Rewrite the three weakest as passphrases."}
+  - {en: "Breach-check your own email; record only the count."}
+  - {en: "Write five briefing lines for drivers."}
+seed_rules:
+  - "Sample passwords are invented and must never be used for real accounts."
+expected:
+  - "Classifications match the key for at least 10 of 12."
+  - "Passphrases are 4+ unrelated words; no personal information."
+  - "Breach result recorded without any password values."
+  - "Variation: short, predictable pattern (place + year + symbol), easy to guess and crack; length and uniqueness matter more."
+rubric:
+  - {criterion: "Attack routes correctly identified", weight: 40}
+  - {criterion: "Strong, memorable passphrases", weight: 25}
+  - {criterion: "Clear briefing for non-technical staff", weight: 35}

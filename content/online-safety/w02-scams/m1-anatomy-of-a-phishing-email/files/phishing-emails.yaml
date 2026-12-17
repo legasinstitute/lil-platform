@@ -1,0 +1,72 @@
+# 10 practice emails. Invented. All links use .example domains.
+emails:
+  - id: e1
+    from: "KFL Mail Admin <mail-admin@kfl-office365.example>"
+    subject: "Your mailbox is full: action required within 12 hours"
+    body: "Dear user, your KFL mailbox has reached its limit. Click KEEP MY MESSAGES to avoid deletion: https://kfl.example.mailbox-verify.example/login"
+    verdict: "phishing"
+    signs: [1, 2, 3, 4, 6]
+    link_domain: "mailbox-verify.example"
+  - id: e2
+    from: "Mariama Kamara <m.kamara@kfl.example>"
+    subject: "Depot call moved to 10:00"
+    body: "Hi all, Monday's depot call moves to 10:00 GMT, same link as usual in the calendar. Mariama"
+    verdict: "legitimate"
+    signs: []
+    link_domain: ""
+  - id: e3
+    from: "Orange Money <alerts@orangemoney-sl.example>"
+    subject: "Your wallet is suspended"
+    body: "Your mobile money wallet is suspended. Confirm your PIN within 24 hours at https://wallet-restore.example/sl"
+    verdict: "phishing"
+    signs: [1, 2, 3, 4]
+    link_domain: "wallet-restore.example"
+  - id: e4
+    from: "Courier Portal <no-reply@portal.courier.example>"
+    subject: "Weekly shipment summary"
+    body: "Your weekly summary is ready in the portal. Sign in as usual at https://portal.courier.example"
+    verdict: "legitimate"
+    signs: []
+    link_domain: "courier.example"
+  - id: e5
+    from: "Sierra Cement Accounts <accounts@sierra-cernent.example>"
+    subject: "Updated invoice and new bank details"
+    body: "Please find attached our updated invoice. Note our new bank account for all future payments. Invoice_Jan.zip"
+    verdict: "phishing"
+    signs: [1, 4, 5]
+    link_domain: ""
+  - id: e6
+    from: "KFL IT Support <kfl.helpdesk@freemail.example>"
+    subject: "Password check"
+    body: "Hello, we are upgrading systems. Reply with your username and password so we can migrate your account today."
+    verdict: "phishing"
+    signs: [1, 2, 4, 6]
+    link_domain: ""
+  - id: e7
+    from: "Hawa Conteh <h.conteh@kfl.example>"
+    subject: "January statement for Sierra Cement"
+    body: "Attached is the January statement you asked for (PDF). Let me know if anything is missing."
+    verdict: "legitimate"
+    signs: []
+    link_domain: ""
+  - id: e8
+    from: "DHL Express <notice@dhl-parcel-track.example>"
+    subject: "Parcel held: customs fee unpaid"
+    body: "Your parcel is held. Pay the Le 85 customs fee at https://dhl-parcel-track.example/pay within 48 hours or it will be returned."
+    verdict: "phishing"
+    signs: [1, 2, 3, 4]
+    link_domain: "dhl-parcel-track.example"
+  - id: e9
+    from: "LIL Community <community@lil.example>"
+    subject: "Your weekly study digest"
+    body: "Three new discussions in Online Safety this week. Open the LIL app to read them."
+    verdict: "legitimate"
+    signs: []
+    link_domain: ""
+  - id: e10
+    from: "Shared Document <share@docs-share.example>"
+    subject: "Mariama shared 'Salary review 2027.xlsm' with you"
+    body: "Open the document and click Enable Content to view: Salary_review_2027.xlsm"
+    verdict: "phishing"
+    signs: [1, 4, 5]
+    link_domain: ""

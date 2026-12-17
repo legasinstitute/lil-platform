@@ -1,0 +1,14 @@
+draw: 10
+questions:
+  - {id: w1, type: single, prompt: {en: "The display name says 'KFL IT' but the address is a free email account. This is…"}, options: {en: ["a warning sign", "normal", "proof it is safe"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "How do you check where a link really goes on a phone?"}, options: {en: ["Press and hold it to see the address", "Tap it quickly", "Forward it"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Smishing is…"}, options: {en: ["phishing by SMS", "a type of virus", "secure messaging"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A verification code should be shared with…"}, options: {en: ["nobody", "close friends", "customer care"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "WhatsApp two-step verification protects against…"}, options: {en: ["account takeover with a stolen code", "spam", "low storage"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Money 'sent by mistake': who reverses a real mistaken transfer?"}, options: {en: ["The provider", "You, by sending it back", "The caller"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Where should you get a provider's customer care number?"}, options: {en: ["Official website or SIM pack", "The SMS you received", "A Facebook comment"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "After clicking a phishing link and typing a password, first…"}, options: {en: ["change it from a safe device and report", "wait a week", "delete the email and forget it"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Attackers who get into email often create…"}, options: {en: ["forwarding rules", "new folders for photos", "signatures"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "The CEO's real email asks for an urgent secret payment. You…"}, options: {en: ["verify by phone on a known number", "pay quickly", "reply asking if it is real"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Which attachment type is risky from an unknown sender?"}, options: {en: [".zip", ".txt you expected", "none ever"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Why does a no-blame culture matter?"}, options: {en: ["People report faster, limiting damage", "It is polite", "It avoids training"]}, answer: 0}
