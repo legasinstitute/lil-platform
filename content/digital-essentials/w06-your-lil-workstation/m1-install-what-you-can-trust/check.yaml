@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The hash you computed differs from the publisher's by one character. You…"}
+    options: {en: ["install anyway, it is nearly the same", "delete the file and download again from the official source", "rename the file"]}
+    answer: 1
+    feedback: {en: "Any difference means the file is not the one released."}
+  - id: q2
+    type: single
+    prompt: {en: "Safest place to get LibreOffice on Ubuntu?"}
+    options: {en: ["sudo apt install libreoffice", "A download link in a forum post", "A file on a friend's USB stick"]}
+    answer: 0
+    feedback: {en: "The package manager checks the source and keeps it updated."}
+  - id: q3
+    type: single
+    prompt: {en: "A pop-up says your computer needs a 'video driver' to play a clip. You…"}
+    options: {en: ["click install", "close it and get drivers only from the OS or manufacturer", "share it with colleagues"]}
+    answer: 1
+    feedback: {en: "Fake driver and codec pop-ups are a classic malware trick."}
+licence: CC-BY-SA-4.0

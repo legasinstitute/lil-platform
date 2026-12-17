@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Two files, both called lil-labkit.exe, same size."}
+  - {en: "Compute SHA-256 of each."}
+  - {en: "One hash matches the LIL download page; the other differs in many characters."}
+  - {en: "Only the matching file is installed."}
+text_alternative: true
+status: to-build

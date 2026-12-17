@@ -1,0 +1,15 @@
+# Weekly Check: 10 questions drawn at random per learner from this bank.
+draw: 10
+questions:
+  - {id: w1, type: single, prompt: {en: "A SHA-256 checksum proves…"}, options: {en: ["the file is exactly the one published", "the software is free", "the file has no bugs"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Compute a SHA-256 hash on Ubuntu:"}, options: {en: ["sha256sum file", "hash -256 file", "apt hash file"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Cracked software is risky mainly because…"}, options: {en: ["it is illegal and a common malware route", "it is too fast", "it needs a licence key"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A good master password is…"}, options: {en: ["a passphrase of four or more random words", "your birthday", "the same as your email password"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A passkey protects against phishing because…"}, options: {en: ["there is no password to type into a fake site", "it is longer", "it changes daily"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Turn on the firewall on Ubuntu:"}, options: {en: ["sudo ufw enable", "sudo fire on", "apt firewall"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Daily work should be done in…"}, options: {en: ["a standard account", "the administrator account", "a guest account shared with others"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "HTTPS-only mode in a browser…"}, options: {en: ["refuses unencrypted connections or warns first", "blocks all ads", "deletes cookies"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A build record must never contain…"}, options: {en: ["passwords or recovery keys", "software versions", "the serial number"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "The best proof a laptop meets the standard is…"}, options: {en: ["a record checked against the machine, plus a demo", "a promise", "a photo of the box"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Where do companies usually let staff get new software?"}, options: {en: ["From IT's approved list", "Any website", "USB sticks from friends"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "An exception in a build record should include…"}, options: {en: ["gap, risk, temporary control, fix with owner and date", "only the gap", "nothing: hide it"]}, answer: 0}

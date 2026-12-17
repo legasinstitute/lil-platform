@@ -1,0 +1,6 @@
+kind: interactive
+budget_kb: 150
+toggles: [screen-lock, strong-password, disk-encryption, mfa, standard-account]
+scenario: {en: "Laptop stolen from a bus; thief tries screen, drive, email and saved browser passwords."}
+text_alternative: true
+status: to-build

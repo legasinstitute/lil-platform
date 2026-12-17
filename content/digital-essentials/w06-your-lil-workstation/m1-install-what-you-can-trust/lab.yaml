@@ -1,0 +1,18 @@
+files: []
+steps:
+  - {en: "Verify the Lab Kit SHA-256 before running it; install it."}
+  - {en: "Run lil-check doctor and save the report."}
+  - {en: "Install browser, LibreOffice, password manager, VLC from store/package manager."}
+  - {en: "Download one tool from the publisher, verify checksum, install."}
+  - {en: "Inventory installed software; remove two unneeded items."}
+seed_rules:
+  - "Lab Kit release page publishes SHA-256 and signature; lil-check doctor verifies signature offline."
+expected:
+  - "Computed and published hashes recorded and identical."
+  - "doctor report saved; machine meets minimum or a documented plan exists."
+  - "Software record: name, version, source for each install; two removals with reasons."
+  - "Variation: cracked software is illegal and a common malware route; suggest LibreOffice/GnuCash or a free tier of the legal product."
+rubric:
+  - {criterion: "Integrity verified before install", weight: 40}
+  - {criterion: "Safe sources only, recorded", weight: 35}
+  - {criterion: "Least software applied", weight: 25}
