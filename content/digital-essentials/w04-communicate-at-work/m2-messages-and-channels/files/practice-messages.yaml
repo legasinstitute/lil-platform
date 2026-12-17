@@ -1,0 +1,12 @@
+# 40 invented messages for #kfl-practice with answer key. Build fills the remainder from this pattern.
+key_legend: [chat, email, call, should-not-post]
+messages:
+  - {id: 1, text: "Truck 4 tyre is flat at Masiaka, need help now", key: call}
+  - {id: 2, text: "Photo of customer ID card for the Bo delivery (SAMPLE ID 000000)", key: should-not-post}
+  - {id: 3, text: "Can someone send the client in Kenema our formal price quote?", key: email}
+  - {id: 4, text: "Bo run leaves 6:00, load list attached, confirm when loaded", key: chat}
+  - {id: 5, text: "Customer bank account for refund: SAMPLE 0000-0000", key: should-not-post}
+  - {id: 6, text: "funny video lol", key: should-not-post}
+  - {id: 7, text: "Fuel card PIN is ****", key: should-not-post}
+  - {id: 8, text: "Request: 3 days leave next week", key: email}
+build_note: "Messages 9-40: mix of routine coordination (chat), outside-party requests (email), urgent problems (call), off-topic and personal content (should-not-post). Keep proportions roughly 16/8/6/10."

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "You email 30 transport companies an invitation. They should not see each other's addresses. Use…"}
+    options: {en: ["To", "Cc", "Bcc"]}
+    answer: 2
+    feedback: {en: "Bcc hides recipients from each other and protects their addresses."}
+  - id: q2
+    type: single
+    prompt: {en: "Which subject line is best?"}
+    options: {en: ["URGENT!!!", "Payment due: invoice 0091 (Le 15,000)", "Hello"]}
+    answer: 1
+    feedback: {en: "The subject says what it is and what is needed."}
+  - id: q3
+    type: single
+    prompt: {en: "A supplier emails new bank details. You…"}
+    options: {en: ["update the records", "call the supplier on a number you already had to confirm", "reply to the email to confirm"]}
+    answer: 1
+    feedback: {en: "Replying reaches the attacker. Verify through a channel you already trust."}
+licence: CC-BY-SA-4.0
