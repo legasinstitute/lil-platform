@@ -1,0 +1,7 @@
+kind: interactive
+budget_kb: 150
+messages: [c1, c2, c3]
+moves: [stop, investigate, find, trace]
+verdicts: [confirmed, false, missing-context, unconfirmed]
+text_alternative: true
+status: to-build

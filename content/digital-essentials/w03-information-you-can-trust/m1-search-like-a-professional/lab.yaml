@@ -1,0 +1,19 @@
+files: [files/research-log-template.csv]
+steps:
+  - {en: "Find and justify the official website."}
+  - {en: "Find a primary source for business registration, or document the alternative."}
+  - {en: "Find one government document with site:."}
+  - {en: "Find one PDF report with filetype:pdf."}
+  - {en: "Search for complaints with OR and classify each result."}
+  - {en: "Write a 5-line due-diligence summary."}
+seed_rules:
+  - "Learner researches a real organisation of their choice; no personal data about individuals is collected."
+expected:
+  - "Log has 6+ rows; each row has claim, working link, date read, publisher, primary/secondary."
+  - "Official-site justification is cross-checked against a second independent source."
+  - "Summary separates confirmed facts from unconfirmed claims and gives a recommendation."
+  - "Variation: use exact-name search, ignore ads, verify address and registration, never pay a deposit to a contact found only through an ad; confirm by phone using a number from an independent source."
+rubric:
+  - {criterion: "Every fact traceable to a link", weight: 40}
+  - {criterion: "Primary sources preferred and labelled", weight: 30}
+  - {criterion: "Summary is clear, short and actionable", weight: 30}

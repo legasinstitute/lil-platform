@@ -1,0 +1,6 @@
+kind: interactive
+budget_kb: 120
+questions: [who-made-it, licence, will-you-change-it, commercial-use]
+outcomes: [use-with-credit, use-share-alike, link-only, ask-permission]
+text_alternative: true
+status: to-build

@@ -1,0 +1,17 @@
+files: [files/claims-pack-manifest.yaml]
+steps:
+  - {en: "SIFT six messages and give each a verdict."}
+  - {en: "Reverse-search three images and record first appearance."}
+  - {en: "Read laterally on one unknown source."}
+  - {en: "Write the drivers' update."}
+seed_rules:
+  - "Messages are invented. Images are CC0/CC BY photos whose original source and date are known, so verdicts are checkable."
+expected:
+  - "Verdicts match the answer key in files/claims-pack-manifest.yaml for at least 5 of 6 messages."
+  - "Each image has a first-appearance URL and date."
+  - "Drivers' update: one line per claim, plain language, no unverified claim repeated as fact, sources linked."
+  - "Variation: acknowledges the worry, states what official sources say with a link, suggests checking the operator's official channel."
+rubric:
+  - {criterion: "Correct verdicts with reasons", weight: 40}
+  - {criterion: "Evidence recorded (links, dates)", weight: 30}
+  - {criterion: "Clear, calm communication", weight: 30}

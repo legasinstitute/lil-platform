@@ -1,0 +1,4 @@
+id: w03-information-you-can-trust
+title: {en: "Information you can trust"}
+missions: [m1-search-like-a-professional, m2-check-before-you-share, m3-use-it-honestly]
+check: week-check.yaml

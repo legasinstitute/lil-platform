@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Find two reusable images (CC0/BY and BY-SA) with credit lines."}
+  - {en: "Identify one all-rights-reserved image and the alternative."}
+  - {en: "Fact-check an AI answer's sources."}
+  - {en: "Build the one-page leaflet with sources and credits; export PDF."}
+seed_rules:
+  - "No KFL or personal data may be entered into AI tools; lil-check reminds the learner before step 3."
+expected:
+  - "Two images with creator, licence, link and correct credit line; licence matches the source page."
+  - "AI check table: each AI-given source marked exists / does not exist / says something different."
+  - "Leaflet PDF named YYYY-MM-DD_safety-leaflet_kfl.pdf, 5 rules each traceable to a checked source, credits and AI disclosure present."
+  - "Variation: copying without permission infringes copyright; link, write original text, or request permission/licence."
+rubric:
+  - {criterion: "Licences read and applied correctly", weight: 35}
+  - {criterion: "AI output verified, not trusted", weight: 35}
+  - {criterion: "Leaflet clear, accurate and properly sourced", weight: 30}

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A photo has no © sign and no licence shown. You may…"}
+    options: {en: ["copy it, there is no ©", "assume it is copyrighted: link to it or ask permission", "use it if you change the colours"]}
+    answer: 1
+    feedback: {en: "Copyright applies automatically. No licence shown means no permission given."}
+  - id: q2
+    type: single
+    prompt: {en: "CC BY-SA requires you to…"}
+    options: {en: ["credit and share your version under the same licence", "never change it", "pay a fee"]}
+    answer: 0
+    feedback: {en: "BY = credit; SA = share alike."}
+  - id: q3
+    type: single
+    prompt: {en: "An AI assistant gives you a statistic with a source. Next step?"}
+    options: {en: ["Use it, it gave a source", "Find and read the source to confirm it exists and says that", "Ask the AI if it is sure"]}
+    answer: 1
+    feedback: {en: "AI tools can invent sources. Check the original yourself."}
+licence: CC-BY-SA-4.0
