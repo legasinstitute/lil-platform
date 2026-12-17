@@ -1,0 +1,26 @@
+{
+ "count": 50,
+ "errors": [
+  {
+   "body": {
+    "error": "not_found"
+   },
+   "file": "track-KFL-1099.json"
+  },
+  {
+   "body": {
+    "error": "rate_limited"
+   },
+   "file": "track-KFL-1100.json"
+  }
+ ],
+ "fixed_now": "2027-04-07T08:00:00Z",
+ "seed": 20270406,
+ "shape": {
+  "shipment": {
+   "events": "3-8 events with time (ISO 8601 Z), status (created|picked_up|in_transit|at_depot|out_for_delivery|delivered|exception), location {city, depot}",
+   "id": "KFL-1001..KFL-1098",
+   "route": "Bo|Kenema|Makeni|Port Loko"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+id,name,path,signer_or_package,parent,key
+1,svchost.exe,"C:\Windows\System32\svchost.exe",Microsoft Windows,services.exe,normal
+2,chrome.exe,"C:\Program Files\Google\Chrome\Application\chrome.exe",Google LLC,explorer.exe,normal
+3,svch0st.exe,"C:\Users\hawa\AppData\Roaming\svch0st.exe",NotSigned,explorer.exe,investigate
+4,MsMpEng.exe,"C:\ProgramData\Microsoft\Windows Defender\Platform\MsMpEng.exe",Microsoft Corporation,services.exe,normal
+5,update.exe,"C:\Users\abu\AppData\Local\Temp\x9\update.exe",NotSigned,winword.exe,investigate
+6,explorer.exe,"C:\Windows\explorer.exe",Microsoft Windows,userinit.exe,normal
+7,powershell.exe,"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",Microsoft Windows,excel.exe,investigate
+8,sshd,"/usr/sbin/sshd",package openssh-server,systemd,normal
+9,kworker,"[kernel thread]",kernel,kthreadd,normal
+10,xmrig,"/tmp/.cache/xmrig",none,bash,investigate
+11,cron,"/usr/sbin/cron",package cron,systemd,normal
+12,python3,"/home/www-data/.local/bin/python3",none,apache2,investigate

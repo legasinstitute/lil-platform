@@ -1,0 +1,13 @@
+# 12 API responses from the courier integration log (invented). Write meaning and action for each.
+1  HTTP/1.1 200 OK
+2  HTTP/1.1 201 Created
+3  HTTP/1.1 301 Moved Permanently   Location: https://api.courier.example/v2/
+4  HTTP/1.1 400 Bad Request   {"error":"weight_kg must be a number"}
+5  HTTP/1.1 401 Unauthorized
+6  HTTP/1.1 403 Forbidden   {"error":"token lacks scope shipments:write"}
+7  HTTP/1.1 404 Not Found   {"error":"shipment KFL-9999 not found"}
+8  HTTP/1.1 409 Conflict    {"error":"shipment already exists"}
+9  HTTP/1.1 429 Too Many Requests   Retry-After: 30
+10 HTTP/1.1 500 Internal Server Error
+11 HTTP/1.1 502 Bad Gateway
+12 HTTP/1.1 503 Service Unavailable   Retry-After: 120

@@ -1,0 +1,9 @@
+# Deterministic generator for portal-access.log (Combined Log Format). Documentation IP ranges only.
+seed: 20270214
+lines: 20000
+date: "2027-02-14"
+baseline_rpm: 40
+malformed_lines: 6
+planted:
+  brute_force: {ip: 203.0.113.45, start: "14:02", minutes: 20, requests: 8400, login_401: 8100}
+  scanner: {ip: 198.51.100.77, distinct_404_paths: 300, sample_paths: ["/.env", "/wp-login.php", "/phpmyadmin/", "/admin/config.php"]}

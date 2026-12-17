@@ -1,0 +1,5 @@
+# Practice vulnerable app served by 'lil-check vulnapp' on 127.0.0.1:8766. Invented data only.
+framework: "Python standard library http.server + sqlite3"
+customers: 60
+vulnerable_query: "f-string in search_customers(name)"
+injection_tests: ["' OR '1'='1", "' OR 1=1 --", "x' UNION SELECT name, phone FROM customers --", "Kamara'; DROP TABLE customers; --"]
