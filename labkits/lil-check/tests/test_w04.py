@@ -51,13 +51,18 @@ class W04(unittest.TestCase):
     def test_channel_audit(self):
         p = self.tmp / "W04" / "channel-audit.csv"
         msgs = load("w04-messages.json")["messages"]
-        with p.open("w", newline="") as f:
+        with p.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["id", "message", "channel", "personal_data", "reason"])
             for m in msgs:
                 w.writerow([m["id"], m["text"], m["key"], "yes" if m["personal"] else "no",
                             "remove it and report to the data protection lead" if m["personal"] else "ok"])
         self.assertTrue(checks.w04_m2().passed, checks.w04_m2().render())
+
+    def test_audit_saved_by_excel_in_cp1252(self):
+        p = self.tmp / "W04" / "channel-audit.csv"
+        p.write_bytes("id,message,channel,personal_data,reason\r\n1,caf\xe9 run,call,no,ok\r\n".encode("cp1252"))
+        self.assertIn("Channels correct: 1/40", checks.w04_m2().render())
 
     def test_meeting(self):
         w04 = self.tmp / "W04"

@@ -1,5 +1,6 @@
 """Lab checks. Each returns a Report. Checks read files only; they never upload anything."""
 import csv
+import io
 import re
 from email import policy
 from email.parser import BytesParser
@@ -13,6 +14,16 @@ from .seeds import deliveries_rows
 
 NAME_RULE = re.compile(r"^\d{4}-\d{2}-\d{2}_[a-z0-9-]+_[a-z0-9-]+\.[a-z0-9]+$")
 FUEL_PER_KM = 32
+
+
+def _csv_rows(path):
+    """Read a CSV saved by any spreadsheet app: UTF-8 (with or without BOM), else Windows-1252."""
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")
+    return list(csv.DictReader(io.StringIO(text)))
 
 
 def w02_m1() -> Report:
@@ -77,8 +88,7 @@ def w05_m3() -> Report:
     if not r.check(path.is_file(), "W05/summary.csv exists", "export the Summary sheet as CSV (route, deliveries, revenue, fuel, profit)"):
         return r
     answers = w05_answers()
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+    rows = list(_csv_rows(path))
     got = {}
     for row in rows:
         row = {k.strip().lower(): (v or "").strip() for k, v in row.items() if k}
@@ -166,8 +176,7 @@ def w03_m1() -> Report:
     path = lil_home() / "W03" / "research-log.csv"
     if not r.check(path.is_file(), "Research log exists", "run: lil-check seed w03"):
         return r
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        rows = [{(k or "").strip().lower(): (v or "").strip() for k, v in row.items()} for row in csv.DictReader(f)]
+    rows = [{(k or "").strip().lower(): (v or "").strip() for k, v in row.items()} for row in _csv_rows(path)]
     rows = [x for x in rows if any(x.values())]
     r.check(len(rows) >= 6, f"At least 6 entries ({len(rows)})", "add more facts with sources")
     nolink = [i for i, x in enumerate(rows, 2) if not re.match(r"https?://", x.get("link", ""))]
@@ -185,8 +194,7 @@ def w03_m2() -> Report:
     if not r.check(path.is_file(), "Verdict sheet exists", "run: lil-check seed w03"):
         return r
     key = {m["id"]: m["verdict"] for m in load("w03-claims.json")["messages"]}
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        got = {row["id"].strip(): row for row in csv.DictReader(f) if row.get("id")}
+    got = {row["id"].strip(): row for row in _csv_rows(path) if row.get("id")}
     norm = lambda v: re.sub(r"[^a-z]", "", (v or "").lower())
     right = sum(1 for k, v in key.items() if norm(got.get(k, {}).get("verdict")) == norm(v))
     moves = all(all((got.get(k, {}).get(c) or "").strip() for c in ("stop", "investigate", "find", "trace")) for k in key)
@@ -280,8 +288,7 @@ def w04_m2() -> Report:
     if not r.check(path.is_file(), "Channel audit exists", "run: lil-check seed w04"):
         return r
     key = {str(m["id"]): m for m in load("w04-messages.json")["messages"]}
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        got = {row["id"].strip(): row for row in csv.DictReader(f) if row.get("id")}
+    got = {row["id"].strip(): row for row in _csv_rows(path) if row.get("id")}
     norm = lambda v: re.sub(r"[^a-z]", "", (v or "").lower())
     right = sum(1 for k, m in key.items() if norm(got.get(k, {}).get("channel")) == norm(m["key"]))
     r.check(right >= 32, f"Channels correct: {right}/40 (need 32)", "think: urgent and needs talking = call; outside people or records = email")

@@ -74,7 +74,7 @@ class W02(Base):
 class W05(Base):
     def write_summary(self, fudge=0):
         (self.tmp / "W05").mkdir(parents=True, exist_ok=True)
-        with (self.tmp / "W05" / "summary.csv").open("w", newline="") as f:
+        with (self.tmp / "W05" / "summary.csv").open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["Route", "Deliveries", "Revenue", "Fuel", "Profit"])
             for route, a in checks.w05_answers().items():
