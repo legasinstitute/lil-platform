@@ -2,6 +2,9 @@
 import csv
 import random
 import shutil
+from email.message import EmailMessage
+from email.utils import format_datetime
+from datetime import datetime, timezone
 from datetime import date, timedelta
 
 from . import filemakers as fm
@@ -148,7 +151,49 @@ def seed_w06():
                                    ("w06-build-record.md", "build-record.md")])
 
 
-SEEDS = {"w01": seed_w01, "w02": seed_w02, "w03": seed_w03, "w05": seed_w05, "w06": seed_w06}
+def _eml(frm, to, subject, body, when):
+    m = EmailMessage()
+    m["From"], m["To"], m["Subject"] = frm, to, subject
+    m["Date"] = format_datetime(when)
+    m.set_content(body + "\n\n(Practice email, invented for LIL. Nothing here is real.)")
+    return bytes(m)
+
+
+def seed_w04():
+    spec = load("w04-email-lab.json")
+    lab = lil_home() / "W04" / "email-lab"
+    if lab.exists():
+        return f"{lab} already exists. Use 'lil-check reset w04' to start again."
+    for d in ("inbox", "outbox", "attachments"):
+        (lab / d).mkdir(parents=True, exist_ok=True)
+    o = spec["ibrahim_original"]
+    t0 = datetime(2027, 1, 20, 9, 0, tzinfo=timezone.utc)
+    (lab / "inbox" / "1-ibrahim-original.eml").write_bytes(_eml(o["from"], o["to"], o["subject"], o["body"], t0))
+    koroma = next(p for p in spec["people"] if "Koroma" in p["name"])
+    replies = spec["auto_replies"]
+    (lab / "inbox" / "2-koroma-reply.eml").write_bytes(_eml(
+        koroma["email"], "m.kamara@kfl.example", "Re: Payment due", replies[0]["body"], t0.replace(day=21)))
+    fraud = replies[1]
+    (lab / "inbox" / "3-bank-details.eml").write_bytes(_eml(
+        fraud["from"], "m.kamara@kfl.example", fraud["subject"], fraud["body"] + "\nAccount: SAMPLE 0000 0000 0000", t0.replace(day=22)))
+    for i, inv in enumerate(spec["invoices"], 1):
+        (lab / "attachments" / inv["file"]).write_bytes(fm.pdf([
+            "Kestrel Freight & Logistics (practice invoice, invented)", f"Invoice {inv['number']}",
+            "Customer: Sierra Cement", f"Amount: {inv['amount']}", f"Practice reference: KFL-INV-{i:03d}"]))
+    (lab / "attachments" / spec["statement"]).write_bytes(fm.pdf([
+        "Kestrel Freight & Logistics (practice statement, invented)", "Statement of account: Sierra Cement, January 2027",
+        *[f"Invoice {i['number']}: {i['amount']}" for i in spec["invoices"]]]))
+    w04 = lil_home() / "W04"
+    with (w04 / "channel-audit.csv").open("w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["id", "message", "channel", "personal_data", "reason"])
+        for m in load("w04-messages.json")["messages"]:
+            w.writerow([m["id"], m["text"], "", "", ""])
+    (w04 / "minutes-template.md").write_bytes((DATA / "w04-minutes-template.md").read_bytes())
+    return f"Created {lab} (inbox, outbox, attachments), channel-audit.csv and minutes-template.md in {w04}"
+
+
+SEEDS = {"w01": seed_w01, "w04": seed_w04, "w02": seed_w02, "w03": seed_w03, "w05": seed_w05, "w06": seed_w06}
 
 
 def reset(lab):

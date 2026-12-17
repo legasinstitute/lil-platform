@@ -76,13 +76,15 @@ She puts Mr Koroma in **To**, the KFL accounts lead in **Cc**, attaches the thre
 
 ## Lab
 
-Your Lab Kit opens `Documents/LIL/W04/email-lab/`, which contains Ibrahim's original email, the three invoices and a practice mailbox that sends nothing outside your computer.
+Run `lil-check seed w04`. It creates `Documents/LIL/W04/email-lab/` with an `inbox` (Ibrahim's original email and the replies, as .eml files any mail app or text editor opens), `attachments` (the invoices and the statement) and an empty `outbox`. Nothing is sent anywhere.
+
+Write each email in your mail app and save it as an .eml file into `outbox` (Thunderbird: **File > Save As**; Outlook: **File > Save As**), or write it in a text file that starts with `To:`, `Cc:`, `Subject:` and `Attachments:` lines, then a blank line, then the message.
 
 1. List five problems with Ibrahim's email, one line each.
-2. Write the new email to Mr Koroma using the structure above. Put the right people in To and Cc. Attach the three invoices.
-3. Set up an email signature in the practice mailbox (name, role, organisation, phone; a placeholder number is fine).
-4. Mr Koroma's reply (it arrives in the practice mailbox after you send) asks for a statement of account. Reply to him only, with one sentence and the right attachment.
-5. One more email arrives "from" Sierra Cement asking you to update their bank details. Do not act on it. Write two lines explaining what is suspicious and what you would do.
+2. Write the new email to Mr Koroma using the structure above. Put the right people in To and Cc (Mariama asked to be copied). Attach the three invoices. Save it as `outbox/1-payment.eml` (or `.txt`).
+3. Set up an email signature in your mail app (name, role, organisation, phone; a placeholder number is fine).
+4. Read Mr Koroma's reply in `inbox`. He asks for a statement of account. Reply to him only, with one sentence and the right attachment. Save it as `outbox/2-statement.eml` (or `.txt`).
+5. One more email in `inbox` claims to be from Sierra Cement and asks you to update their bank details. Do not act on it. Write two lines in `email-lab/fraud-notes.txt` explaining what is suspicious and what you would do.
 6. Run `lil-check w04-m1`.
 
 ## Your variation

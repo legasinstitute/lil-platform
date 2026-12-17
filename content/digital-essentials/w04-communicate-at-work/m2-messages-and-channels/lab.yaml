@@ -6,7 +6,7 @@ steps:
   - {en: "Rewrite three weak messages."}
   - {en: "Post and reply in the right topic."}
 seed_rules:
-  - "Messages invented; the two 'personal data' items use obviously fake ID and bank numbers marked SAMPLE."
+  - "Messages invented; the six personal-data or secret items use obviously fake numbers marked SAMPLE."
 expected:
   - "Audit matches the key for at least 32 of 40 messages."
   - "Personal data messages: removed and reported, not forwarded."
