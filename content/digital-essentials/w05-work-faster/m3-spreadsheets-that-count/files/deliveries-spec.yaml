@@ -1,12 +1,12 @@
 # Deterministic generator spec for the January deliveries CSV. Invented customers and figures.
 seed: 20270131
-rows: 186
+rows: 186   # 185 unique records + 1 planted duplicate; the planted blank line is extra
 columns: [date, customer, route, pallets, distance_km, revenue, invoice_date, days_unpaid]
 routes:
-  - {name: "Bo", distance_km: 240, share: 0.38, revenue_per_pallet: [900, 1100]}
-  - {name: "Kenema", distance_km: 300, share: 0.22, revenue_per_pallet: [950, 1150]}
-  - {name: "Makeni", distance_km: 190, share: 0.25, revenue_per_pallet: [850, 1050]}
-  - {name: "Port Loko", distance_km: 120, share: 0.15, revenue_per_pallet: [800, 950]}
+  - {name: "Bo", distance_km: 240, share: 0.38, revenue_per_pallet: [2000, 2400]}
+  - {name: "Kenema", distance_km: 300, share: 0.22, revenue_per_pallet: [1700, 2000]}
+  - {name: "Makeni", distance_km: 190, share: 0.25, revenue_per_pallet: [1900, 2300]}
+  - {name: "Port Loko", distance_km: 120, share: 0.15, revenue_per_pallet: [1800, 2100]}
 customers: [sierra-cement, freetown-builders, lumley-fuel, bo-transport, waterloo-store, kissy-hardware, lungi-traders, makeni-agro]
 pallets: [2, 12]
 days_unpaid: [0, 75]

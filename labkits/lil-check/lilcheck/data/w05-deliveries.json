@@ -1,0 +1,91 @@
+{
+ "columns": [
+  "date",
+  "customer",
+  "route",
+  "pallets",
+  "distance_km",
+  "revenue",
+  "invoice_date",
+  "days_unpaid"
+ ],
+ "customers": [
+  "sierra-cement",
+  "freetown-builders",
+  "lumley-fuel",
+  "bo-transport",
+  "waterloo-store",
+  "kissy-hardware",
+  "lungi-traders",
+  "makeni-agro"
+ ],
+ "days_unpaid": [
+  0,
+  75
+ ],
+ "note": "Fuel cost 32 per km per delivery (one way) is supplied in the lab, not the CSV. Generator must make Kenema the weakest route after fuel so the question has a clear answer.",
+ "pallets": [
+  2,
+  12
+ ],
+ "planted_faults": [
+  {
+   "at": 57,
+   "type": "blank-row"
+  },
+  {
+   "at": 102,
+   "example": "Le 9,850",
+   "type": "revenue-as-text-with-currency"
+  },
+  {
+   "at": 131,
+   "example": "Jan 19th",
+   "type": "date-as-text"
+  },
+  {
+   "of": 140,
+   "type": "duplicate-row"
+  }
+ ],
+ "routes": [
+  {
+   "distance_km": 240,
+   "name": "Bo",
+   "revenue_per_pallet": [
+    2000,
+    2400
+   ],
+   "share": 0.38
+  },
+  {
+   "distance_km": 300,
+   "name": "Kenema",
+   "revenue_per_pallet": [
+    1700,
+    2000
+   ],
+   "share": 0.22
+  },
+  {
+   "distance_km": 190,
+   "name": "Makeni",
+   "revenue_per_pallet": [
+    1900,
+    2300
+   ],
+   "share": 0.25
+  },
+  {
+   "distance_km": 120,
+   "name": "Port Loko",
+   "revenue_per_pallet": [
+    1800,
+    2100
+   ],
+   "share": 0.15
+  }
+ ],
+ "rows": 186,
+ "seed": 20270131
+}
