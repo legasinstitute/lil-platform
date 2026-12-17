@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Where should the capstone's API token live?"}
+    options: {en: ["An environment variable", "config.toml in Git", "The README"]}
+    answer: 0
+    feedback: {en: "Secrets never go in Git."}
+  - id: q2
+    type: single
+    prompt: {en: "If the logs are missing for a date, the report should…"}
+    options: {en: ["say the section is unavailable and continue", "crash", "invent numbers"]}
+    answer: 0
+    feedback: {en: "Fail gracefully and visibly."}
+  - id: q3
+    type: single
+    prompt: {en: "Why build one section per pull request?"}
+    options: {en: ["Smaller changes are easier to review and test", "GitHub requires it", "It is faster to type"]}
+    answer: 0
+    feedback: {en: "Small, reviewable increments."}
+licence: CC-BY-SA-4.0

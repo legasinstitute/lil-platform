@@ -1,0 +1,11 @@
+kind: animated-short
+tool: manim
+length_seconds: 150
+budget_kb: 4000
+beats:
+  - {en: 'Hashing: fingerprints that change completely with one letter.'}
+  - {en: 'Symmetric: one key locks and unlocks the box (AES).'}
+  - {en: 'Asymmetric: a public slot anyone can post into; only the private key opens it.'}
+  - {en: 'Signatures: a seal made with the private key, checked with the public key.'}
+captions: true
+status: to-build

@@ -1,0 +1,19 @@
+# Course completion: all Mission checks, Module 1 proof (week 5), final check (30 questions, 3 per week, pass 70%), and the capstone passed at defence.
+draw_per_week: 3
+banks:
+  - w01-how-computers-run-programs/week-check.yaml
+  - w02-operating-systems/week-check.yaml
+  - w03-the-command-line/week-check.yaml
+  - w04-networks/week-check.yaml
+  - w05-git-and-documentation/week-check.yaml
+  - w06-python-i/week-check.yaml
+  - w07-data-formats/week-check.yaml
+  - w08-databases-and-sql/week-check.yaml
+  - w09-security-foundations/week-check.yaml
+  - w10-professional-practice/week-check.yaml
+pass_mark_percent: 70
+attempts: unlimited, new draw each attempt, 24 hours between attempts
+proofs:
+  - {mission: w05-git-and-documentation/m3-readme-and-module-proof, reviewed_by: tutor}
+  - {mission: w10-professional-practice/m3-build-the-toolkit-report, reviewed_by: "panel at defence (w10/m4)"}
+award: {en: "LIL Certificate: Computing Core"}

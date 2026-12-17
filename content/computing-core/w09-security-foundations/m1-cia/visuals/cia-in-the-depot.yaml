@@ -1,0 +1,8 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "Ten incident cards."}
+  - {en: "Drag to C, I or A."}
+  - {en: "See why, and which control helps."}
+text_alternative: true
+status: to-build

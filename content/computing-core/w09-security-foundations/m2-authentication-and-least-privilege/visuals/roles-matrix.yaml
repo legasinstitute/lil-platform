@@ -1,0 +1,9 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "Roles: Finance, Dispatcher, IT Admin, Manager, Driver."}
+  - {en: "Assign permissions to roles."}
+  - {en: "Assign people to roles."}
+  - {en: "Conflicts highlighted: create + approve payment."}
+text_alternative: true
+status: to-build

@@ -1,0 +1,8 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; summarises legislation, no text copied.
+sources:
+  - {title: "The Cyber Security and Crime Act, 2021 (Sierra Leone, Act No. 7 of 2021)", url: "https://sierralii.gov.sl/akn/sl/act/2021/7/eng@2021-11-25"}
+  - {title: "Ministry of Communication, Technology and Innovation copy", url: "https://mocti.gov.sl/wp-content/uploads/2024/09/Cyber-Crime-Act-2021.pdf"}
+verify:
+  - "Section numbers for fraud, forgery, password disclosure and cyberstalking against the official text before release."
+  - "Current Sierra Leone data protection legislation status."

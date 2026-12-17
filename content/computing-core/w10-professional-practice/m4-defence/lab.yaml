@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Book the defence."}
+  - {en: "Rehearse twice with a timer."}
+  - {en: "Prepare a backup recording."}
+  - {en: "Defend."}
+  - {en: "Write a reflection."}
+seed_rules: []
+expected:
+  - "Defence completed and scored by the panel against the capstone rubric."
+  - "Reflection names strengths, improvements and next path with reasons."
+  - "Variation: root and processes running as the same user can read it (e.g. /proc environ); run as a dedicated service user, restrict file permissions on the env file, or use a secrets manager."
+rubric:
+  - {criterion: "Clear demo within time", weight: 30}
+  - {criterion: "Accurate, honest answers", weight: 40}
+  - {criterion: "Reflection", weight: 10}
+  - {criterion: "Handling of problems", weight: 20}

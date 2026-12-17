@@ -1,0 +1,5 @@
+id: w10-professional-practice
+title: {en: "Professional practice (capstone)"}
+missions: [m1-ethics-and-law, m2-tickets-change-and-on-call, m3-build-the-toolkit-report, m4-defence]
+check: week-check.yaml
+capstone: true

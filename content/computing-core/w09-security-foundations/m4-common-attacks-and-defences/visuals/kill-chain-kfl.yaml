@@ -1,0 +1,11 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Recon: staff emails found on the website."}
+  - {en: "Initial access: phishing email opened."}
+  - {en: "Execution: macro runs malware."}
+  - {en: "Persistence and privilege: admin rights abused."}
+  - {en: "Lateral movement: file server reached."}
+  - {en: "Impact: files encrypted. Controls that would have stopped each step."}
+text_alternative: true
+status: to-build

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Main defence against SQL injection?"}
+    options: {en: ["Parameterised queries", "Longer passwords", "A faster server"]}
+    answer: 0
+    feedback: {en: "Keep data separate from code."}
+  - id: q2
+    type: single
+    prompt: {en: "Defence in depth means…"}
+    options: {en: ["several layers so one failure is not fatal", "one very strong firewall", "hiding the server"]}
+    answer: 0
+    feedback: {en: "Stop the attack at any step."}
+  - id: q3
+    type: single
+    prompt: {en: "You may security-test a website when…"}
+    options: {en: ["you own it or have written permission", "you think it is vulnerable", "it is a big company"]}
+    answer: 0
+    feedback: {en: "Permission first, always."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Sierra Leone's main cybercrime law is…"}, options: {en: ["the Cyber Security and Crime Act, 2021", "the Public Order Act", "the Companies Act"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Good intentions make unauthorised access…"}, options: {en: ["still an offence", "legal", "legal if reported"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Data protection principles include…"}, options: {en: ["collect only what you need", "keep everything forever", "share widely"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "An admin may read a user's mailbox when…"}, options: {en: ["there is a documented, authorised work reason", "they are curious", "the user is away"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A good ticket includes…"}, options: {en: ["exact symptom, impact, time and what was tried", "only 'broken'", "a complaint"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A rollback plan says…"}, options: {en: ["how to undo the change and how long it takes", "who to blame", "the budget"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Blameless reviews focus on…"}, options: {en: ["what happened and how to improve systems", "punishing people", "hiding mistakes"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "On-call: the first status update should go out…"}, options: {en: ["early, with the next update time", "after the fix only", "never"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Capstone secrets belong in…"}, options: {en: ["environment variables or a secrets store", "Git", "the report"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Exit code 1 in the capstone means…"}, options: {en: ["partial: a section unavailable", "success", "bad input"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "In a defence, a good answer links to…"}, options: {en: ["evidence such as tests or logs", "opinions only", "nothing"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Emergency changes are…"}, options: {en: ["recorded afterwards", "never recorded", "forbidden"]}, answer: 0}
