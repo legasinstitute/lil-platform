@@ -1,0 +1,59 @@
+// LIL brand variables, prepended before Boost's preset so Bootstrap and Boost derive from them.
+// Source of truth: LIL design system tokens (project/tokens.json). Keep in step.
+
+// Palette.
+$lil-sand-50:     #FBF6EE;
+$lil-sand-100:    #F3EADB;
+$lil-sand-200:    #E8DCC6;
+$lil-ink:         #1C2B29;
+$lil-ink-soft:    #45544F;
+$lil-teal:        #0E6B66;
+$lil-teal-deep:   #0A504C;
+$lil-teal-soft:   #D7ECE8;
+$lil-coral:       #E8735A;
+$lil-coral-strong:#B5442A;
+$lil-ochre:       #D99A2B;
+$lil-earth:       #6B3E26;
+$lil-warning:     #8A5E0E;
+
+// Dark palette.
+$lil-dark-page:     #0B1A18;
+$lil-dark-surface:  #102321;
+$lil-dark-recessed: #0E1F1D;
+$lil-dark-ink:      #F4EEE4;
+$lil-dark-teal:     #4FB8AD;
+$lil-dark-coral:    #F4A28C;
+$lil-dark-teal-soft:#173733;
+
+// Bootstrap theme colours.
+$primary:   $lil-teal;
+$secondary: #8C9A95;
+$success:   #2F7D4F;
+$info:      $lil-teal-deep;
+$warning:   $lil-ochre;
+$danger:    $lil-coral-strong;
+
+// Surfaces and text.
+$body-bg:    $lil-sand-50;
+$body-color: $lil-ink;
+$link-color: $lil-teal;
+$link-hover-color: $lil-teal-deep;
+
+// Dark surfaces used by Boost's colour-mode.scss.
+$dark-surface-raised:   $lil-dark-surface;
+$dark-surface-page:     $lil-dark-page;
+$dark-surface-recessed: $lil-dark-recessed;
+
+// Type. Fonts are self-hosted by fonts.scss; no external font requests.
+$font-family-sans-serif: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+$headings-font-family:   "Fraunces", Georgia, "Times New Roman", serif;
+$headings-font-weight:   600;
+$font-family-monospace:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+$font-size-base:         1rem;
+$line-height-base:       1.6;
+
+// Shape.
+$border-radius:    .5rem;
+$border-radius-sm: .375rem;
+$border-radius-lg: .75rem;
+$btn-font-weight:  700;
