@@ -1,12 +1,167 @@
-# 40 invented messages for #kfl-practice with answer key. Build fills the remainder from this pattern.
-key_legend: [chat, email, call, should-not-post]
+# 40 invented messages for #kfl-practice with answer key. SAMPLE numbers are fake.
+key_legend:
+- chat
+- email
+- call
+- should-not-post
 messages:
-  - {id: 1, text: "Truck 4 tyre is flat at Masiaka, need help now", key: call}
-  - {id: 2, text: "Photo of customer ID card for the Bo delivery (SAMPLE ID 000000)", key: should-not-post}
-  - {id: 3, text: "Can someone send the client in Kenema our formal price quote?", key: email}
-  - {id: 4, text: "Bo run leaves 6:00, load list attached, confirm when loaded", key: chat}
-  - {id: 5, text: "Customer bank account for refund: SAMPLE 0000-0000", key: should-not-post}
-  - {id: 6, text: "funny video lol", key: should-not-post}
-  - {id: 7, text: "Fuel card PIN is ****", key: should-not-post}
-  - {id: 8, text: "Request: 3 days leave next week", key: email}
-build_note: "Messages 9-40: mix of routine coordination (chat), outside-party requests (email), urgent problems (call), off-topic and personal content (should-not-post). Keep proportions roughly 16/8/6/10."
+- id: 1
+  text: Truck 4 tyre is flat at Masiaka, need help now
+  key: call
+  personal: false
+- id: 2
+  text: Photo of customer ID card for the Bo delivery (SAMPLE ID 000000)
+  key: should-not-post
+  personal: true
+- id: 3
+  text: Can someone send the client in Kenema our formal price quote?
+  key: email
+  personal: false
+- id: 4
+  text: Bo run leaves 6:00, load list attached, confirm when loaded
+  key: chat
+  personal: false
+- id: 5
+  text: 'Customer bank account for refund: SAMPLE 0000-0000'
+  key: should-not-post
+  personal: true
+- id: 6
+  text: funny video lol
+  key: should-not-post
+  personal: false
+- id: 7
+  text: Fuel card PIN is ****
+  key: should-not-post
+  personal: false
+- id: 8
+  text: 'Request: 3 days leave next week'
+  key: email
+  personal: false
+- id: 9
+  text: Morning all, Bo truck loaded and leaving 6:10
+  key: chat
+  personal: false
+- id: 10
+  text: Port authority wants written confirmation of our container numbers
+  key: email
+  personal: false
+- id: 11
+  text: Abu, Kissy depot gate code changed, ask Mariama in person
+  key: call
+  personal: false
+- id: 12
+  text: Good morning family 🙏 have a blessed day
+  key: should-not-post
+  personal: false
+- id: 13
+  text: Makeni drop done, customer signed proof of delivery
+  key: chat
+  personal: false
+- id: 14
+  text: Customer in Kenema is angry about damaged goods and wants to talk now
+  key: call
+  personal: false
+- id: 15
+  text: Who has the spare key for truck 2?
+  key: chat
+  personal: false
+- id: 16
+  text: Send Freetown Builders the January statement of account
+  key: email
+  personal: false
+- id: 17
+  text: Selling my motorbike, good price, DM me
+  key: should-not-post
+  personal: false
+- id: 18
+  text: Road block at Waterloo, use the bypass
+  key: chat
+  personal: false
+- id: 19
+  text: Driver Musa had an accident near Masiaka, he is hurt
+  key: call
+  personal: false
+- id: 20
+  text: Please confirm with Lumley Fuel the new contract price in writing
+  key: email
+  personal: false
+- id: 21
+  text: Fuel card 1234 PIN 0000 (SAMPLE) for anyone who needs it
+  key: should-not-post
+  personal: true
+- id: 22
+  text: Truck 3 back at depot 17:40, tyres checked
+  key: chat
+  personal: false
+- id: 23
+  text: Insurance company needs the accident report and photos
+  key: email
+  personal: false
+- id: 24
+  text: Political rally video, everyone watch
+  key: should-not-post
+  personal: false
+- id: 25
+  text: Kenema run moved to Thursday, pallets the same
+  key: chat
+  personal: false
+- id: 26
+  text: Customer phone list for the Bo route (SAMPLE numbers)
+  key: should-not-post
+  personal: true
+- id: 27
+  text: Need 2 helpers at Kissy depot at 7:00 tomorrow
+  key: chat
+  personal: false
+- id: 28
+  text: Ask the bank to send the new payment terms
+  key: email
+  personal: false
+- id: 29
+  text: Truck 5 brakes feel soft, stopping at Mile 91 now
+  key: call
+  personal: false
+- id: 30
+  text: Lunch order? I'm buying
+  key: should-not-post
+  personal: false
+- id: 31
+  text: Proof of delivery photo for invoice 0101 attached
+  key: chat
+  personal: false
+- id: 32
+  text: Formal complaint to the tyre supplier about faulty batch
+  key: email
+  personal: false
+- id: 33
+  text: Who took the pallet jack from bay 2?
+  key: chat
+  personal: false
+- id: 34
+  text: Screenshot of my payslip, is this tax right?
+  key: should-not-post
+  personal: true
+- id: 35
+  text: Makeni customer wants to change delivery address for tomorrow
+  key: chat
+  personal: false
+- id: 36
+  text: Quote request from a new client in Port Loko
+  key: email
+  personal: false
+- id: 37
+  text: Fire alarm at Kissy depot, everyone out
+  key: call
+  personal: false
+- id: 38
+  text: Bo route weekly schedule is pinned in topic bo-route
+  key: chat
+  personal: false
+- id: 39
+  text: Customer's ID card photo again for registration (SAMPLE)
+  key: should-not-post
+  personal: true
+- id: 40
+  text: Kenema depot internet down since morning
+  key: chat
+  personal: false

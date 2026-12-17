@@ -6,9 +6,9 @@ steps:
   - {en: "Reply only to the sender with the statement."}
   - {en: "Identify the bank-details fraud email and state the response."}
 seed_rules:
-  - "Practice mailbox is local only (no outbound SMTP). All names, amounts and addresses are invented."
+  - "Practice mailbox is a local folder of .eml files; nothing is sent. All names, amounts and addresses are invented."
 expected:
-  - "Subject names invoices and total; first sentence states purpose; dated request; Koroma in To, accounts lead in Cc; 3 attachments named by the file rule."
+  - "Subject names invoices and total; first sentence states purpose; dated request; Koroma in To, Mariama Kamara in Cc (accounts lead optional); 3 attachments named by the file rule."
   - "Reply to step 4 uses Reply (not Reply all) and attaches the statement."
   - "Fraud email: look-alike domain and bank-change request identified; do not act, verify by phone on a known number, report."
 rubric:

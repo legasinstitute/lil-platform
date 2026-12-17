@@ -72,7 +72,7 @@ class W03(Base):
         seeds.seed_w03()
         key = load("w03-claims.json")["messages"]
         sheet = self.tmp / "W03" / "claims-pack" / "verdict-sheet.csv"
-        with sheet.open("w", newline="") as f:
+        with sheet.open("w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             w.writerow(["id", "stop", "investigate", "find", "trace", "verdict"])
             for i, m in enumerate(key):

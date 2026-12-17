@@ -1,0 +1,250 @@
+{
+ "key_legend": [
+  "chat",
+  "email",
+  "call",
+  "should-not-post"
+ ],
+ "messages": [
+  {
+   "id": 1,
+   "key": "call",
+   "personal": false,
+   "text": "Truck 4 tyre is flat at Masiaka, need help now"
+  },
+  {
+   "id": 2,
+   "key": "should-not-post",
+   "personal": true,
+   "text": "Photo of customer ID card for the Bo delivery (SAMPLE ID 000000)"
+  },
+  {
+   "id": 3,
+   "key": "email",
+   "personal": false,
+   "text": "Can someone send the client in Kenema our formal price quote?"
+  },
+  {
+   "id": 4,
+   "key": "chat",
+   "personal": false,
+   "text": "Bo run leaves 6:00, load list attached, confirm when loaded"
+  },
+  {
+   "id": 5,
+   "key": "should-not-post",
+   "personal": true,
+   "text": "Customer bank account for refund: SAMPLE 0000-0000"
+  },
+  {
+   "id": 6,
+   "key": "should-not-post",
+   "personal": false,
+   "text": "funny video lol"
+  },
+  {
+   "id": 7,
+   "key": "should-not-post",
+   "personal": false,
+   "text": "Fuel card PIN is ****"
+  },
+  {
+   "id": 8,
+   "key": "email",
+   "personal": false,
+   "text": "Request: 3 days leave next week"
+  },
+  {
+   "id": 9,
+   "key": "chat",
+   "personal": false,
+   "text": "Morning all, Bo truck loaded and leaving 6:10"
+  },
+  {
+   "id": 10,
+   "key": "email",
+   "personal": false,
+   "text": "Port authority wants written confirmation of our container numbers"
+  },
+  {
+   "id": 11,
+   "key": "call",
+   "personal": false,
+   "text": "Abu, Kissy depot gate code changed, ask Mariama in person"
+  },
+  {
+   "id": 12,
+   "key": "should-not-post",
+   "personal": false,
+   "text": "Good morning family \ud83d\ude4f have a blessed day"
+  },
+  {
+   "id": 13,
+   "key": "chat",
+   "personal": false,
+   "text": "Makeni drop done, customer signed proof of delivery"
+  },
+  {
+   "id": 14,
+   "key": "call",
+   "personal": false,
+   "text": "Customer in Kenema is angry about damaged goods and wants to talk now"
+  },
+  {
+   "id": 15,
+   "key": "chat",
+   "personal": false,
+   "text": "Who has the spare key for truck 2?"
+  },
+  {
+   "id": 16,
+   "key": "email",
+   "personal": false,
+   "text": "Send Freetown Builders the January statement of account"
+  },
+  {
+   "id": 17,
+   "key": "should-not-post",
+   "personal": false,
+   "text": "Selling my motorbike, good price, DM me"
+  },
+  {
+   "id": 18,
+   "key": "chat",
+   "personal": false,
+   "text": "Road block at Waterloo, use the bypass"
+  },
+  {
+   "id": 19,
+   "key": "call",
+   "personal": false,
+   "text": "Driver Musa had an accident near Masiaka, he is hurt"
+  },
+  {
+   "id": 20,
+   "key": "email",
+   "personal": false,
+   "text": "Please confirm with Lumley Fuel the new contract price in writing"
+  },
+  {
+   "id": 21,
+   "key": "should-not-post",
+   "personal": true,
+   "text": "Fuel card 1234 PIN 0000 (SAMPLE) for anyone who needs it"
+  },
+  {
+   "id": 22,
+   "key": "chat",
+   "personal": false,
+   "text": "Truck 3 back at depot 17:40, tyres checked"
+  },
+  {
+   "id": 23,
+   "key": "email",
+   "personal": false,
+   "text": "Insurance company needs the accident report and photos"
+  },
+  {
+   "id": 24,
+   "key": "should-not-post",
+   "personal": false,
+   "text": "Political rally video, everyone watch"
+  },
+  {
+   "id": 25,
+   "key": "chat",
+   "personal": false,
+   "text": "Kenema run moved to Thursday, pallets the same"
+  },
+  {
+   "id": 26,
+   "key": "should-not-post",
+   "personal": true,
+   "text": "Customer phone list for the Bo route (SAMPLE numbers)"
+  },
+  {
+   "id": 27,
+   "key": "chat",
+   "personal": false,
+   "text": "Need 2 helpers at Kissy depot at 7:00 tomorrow"
+  },
+  {
+   "id": 28,
+   "key": "email",
+   "personal": false,
+   "text": "Ask the bank to send the new payment terms"
+  },
+  {
+   "id": 29,
+   "key": "call",
+   "personal": false,
+   "text": "Truck 5 brakes feel soft, stopping at Mile 91 now"
+  },
+  {
+   "id": 30,
+   "key": "should-not-post",
+   "personal": false,
+   "text": "Lunch order? I'm buying"
+  },
+  {
+   "id": 31,
+   "key": "chat",
+   "personal": false,
+   "text": "Proof of delivery photo for invoice 0101 attached"
+  },
+  {
+   "id": 32,
+   "key": "email",
+   "personal": false,
+   "text": "Formal complaint to the tyre supplier about faulty batch"
+  },
+  {
+   "id": 33,
+   "key": "chat",
+   "personal": false,
+   "text": "Who took the pallet jack from bay 2?"
+  },
+  {
+   "id": 34,
+   "key": "should-not-post",
+   "personal": true,
+   "text": "Screenshot of my payslip, is this tax right?"
+  },
+  {
+   "id": 35,
+   "key": "chat",
+   "personal": false,
+   "text": "Makeni customer wants to change delivery address for tomorrow"
+  },
+  {
+   "id": 36,
+   "key": "email",
+   "personal": false,
+   "text": "Quote request from a new client in Port Loko"
+  },
+  {
+   "id": 37,
+   "key": "call",
+   "personal": false,
+   "text": "Fire alarm at Kissy depot, everyone out"
+  },
+  {
+   "id": 38,
+   "key": "chat",
+   "personal": false,
+   "text": "Bo route weekly schedule is pinned in topic bo-route"
+  },
+  {
+   "id": 39,
+   "key": "should-not-post",
+   "personal": true,
+   "text": "Customer's ID card photo again for registration (SAMPLE)"
+  },
+  {
+   "id": 40,
+   "key": "chat",
+   "personal": false,
+   "text": "Kenema depot internet down since morning"
+  }
+ ]
+}

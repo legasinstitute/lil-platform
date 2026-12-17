@@ -1,6 +1,10 @@
 """Lab checks. Each returns a Report. Checks read files only; they never upload anything."""
 import csv
+import io
 import re
+from email import policy
+from email.parser import BytesParser
+from email.utils import getaddresses
 
 from . import doctor
 from .paths import lil_home, load
@@ -10,6 +14,16 @@ from .seeds import deliveries_rows
 
 NAME_RULE = re.compile(r"^\d{4}-\d{2}-\d{2}_[a-z0-9-]+_[a-z0-9-]+\.[a-z0-9]+$")
 FUEL_PER_KM = 32
+
+
+def _csv_rows(path):
+    """Read a CSV saved by any spreadsheet app: UTF-8 (with or without BOM), else Windows-1252."""
+    raw = path.read_bytes()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252", errors="replace")
+    return list(csv.DictReader(io.StringIO(text)))
 
 
 def w02_m1() -> Report:
@@ -74,8 +88,7 @@ def w05_m3() -> Report:
     if not r.check(path.is_file(), "W05/summary.csv exists", "export the Summary sheet as CSV (route, deliveries, revenue, fuel, profit)"):
         return r
     answers = w05_answers()
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        rows = list(csv.DictReader(f))
+    rows = list(_csv_rows(path))
     got = {}
     for row in rows:
         row = {k.strip().lower(): (v or "").strip() for k, v in row.items() if k}
@@ -163,8 +176,7 @@ def w03_m1() -> Report:
     path = lil_home() / "W03" / "research-log.csv"
     if not r.check(path.is_file(), "Research log exists", "run: lil-check seed w03"):
         return r
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        rows = [{(k or "").strip().lower(): (v or "").strip() for k, v in row.items()} for row in csv.DictReader(f)]
+    rows = [{(k or "").strip().lower(): (v or "").strip() for k, v in row.items()} for row in _csv_rows(path)]
     rows = [x for x in rows if any(x.values())]
     r.check(len(rows) >= 6, f"At least 6 entries ({len(rows)})", "add more facts with sources")
     nolink = [i for i, x in enumerate(rows, 2) if not re.match(r"https?://", x.get("link", ""))]
@@ -182,8 +194,7 @@ def w03_m2() -> Report:
     if not r.check(path.is_file(), "Verdict sheet exists", "run: lil-check seed w03"):
         return r
     key = {m["id"]: m["verdict"] for m in load("w03-claims.json")["messages"]}
-    with path.open(newline="", encoding="utf-8-sig") as f:
-        got = {row["id"].strip(): row for row in csv.DictReader(f) if row.get("id")}
+    got = {row["id"].strip(): row for row in _csv_rows(path) if row.get("id")}
     norm = lambda v: re.sub(r"[^a-z]", "", (v or "").lower())
     right = sum(1 for k, v in key.items() if norm(got.get(k, {}).get("verdict")) == norm(v))
     moves = all(all((got.get(k, {}).get(c) or "").strip() for c in ("stop", "investigate", "find", "trace")) for k in key)
@@ -225,5 +236,93 @@ def w06_final() -> Report:
     return r
 
 
-CHECKS = {"w01-m1": w01_m1, "w01-m2": w01_m2, "w02-m1": w02_m1, "w03-m1": w03_m1, "w03-m2": w03_m2,
+def _read_mail(path):
+    """Parse an .eml, or a .txt that starts with To/Cc/Subject/Attachments header lines."""
+    msg = BytesParser(policy=policy.default).parsebytes(path.read_bytes())
+    addrs = lambda h: {a.lower() for _, a in getaddresses([str(msg.get(h, ""))]) if a}
+    attach = [a.get_filename() for a in msg.iter_attachments()] if msg.is_multipart() else []
+    if not attach and msg.get("Attachments"):
+        attach = [x.strip() for x in str(msg["Attachments"]).split(",") if x.strip()]
+    body = msg.get_body(preferencelist=("plain",)) if msg.is_multipart() else msg
+    text = body.get_content() if body else ""
+    return {"to": addrs("To"), "cc": addrs("Cc"), "subject": str(msg.get("Subject", "")), "attachments": attach, "body": text}
+
+
+def _mail(outbox, prefix):
+    hits = sorted(p for p in outbox.glob(f"{prefix}*") if p.suffix.lower() in (".eml", ".txt")) if outbox.exists() else []
+    return _read_mail(hits[0]) if hits else None
+
+
+def w04_m1() -> Report:
+    r = Report("Week 4, Mission 1: Email that gets answered")
+    spec = load("w04-email-lab.json")
+    lab = lil_home() / "W04" / "email-lab"
+    if not r.check(lab.exists(), "Email lab exists", "run: lil-check seed w04"):
+        return r
+    koroma = next(p["email"] for p in spec["people"] if "Koroma" in p["name"]).lower()
+    mariama = next(p["email"] for p in spec["people"] if "Kamara" in p["name"]).lower()
+    m = _mail(lab / "outbox", "1")
+    if r.check(m is not None, "Payment email saved as outbox/1-...eml or .txt", "save it in outbox with a name starting with 1"):
+        r.check(koroma in m["to"], "Mr Koroma is in To", f"put {koroma} in To")
+        r.check(mariama in m["cc"], "Mariama is copied (Cc)", f"put {mariama} in Cc")
+        nums = [i["number"] for i in spec["invoices"]]
+        r.check(all(n in m["subject"] for n in nums), "Subject names all three invoices", "e.g. Payment due: invoices " + ", ".join(nums))
+        names = [i["file"] for i in spec["invoices"]]
+        r.check(sorted(m["attachments"]) == sorted(names), f"The three invoices are attached ({len(m['attachments'])} found)", "attach exactly the three invoice PDFs")
+        r.check(re.search(r"(?i)\b(by|before)\b[^.\n]*\d", m["body"]), "Body asks for action by a date", "add a request with a deadline")
+    m2 = _mail(lab / "outbox", "2")
+    if r.check(m2 is not None, "Statement reply saved as outbox/2-...", "save it in outbox with a name starting with 2"):
+        r.check(m2["to"] == {koroma} and not m2["cc"], "Reply goes to Mr Koroma only", "use Reply, not Reply all; no Cc")
+        r.check(spec["statement"] in m2["attachments"], "Statement attached", f"attach {spec['statement']}")
+    notes = lab / "fraud-notes.txt"
+    text = notes.read_text(encoding="utf-8", errors="replace").lower() if notes.is_file() else ""
+    r.check(re.search(r"cernent|look-?alike|domain|address|spell", text) and re.search(r"call|phone|verify|known number", text),
+            "Fraud email: suspicious sender spotted and verification by phone stated",
+            "look closely at the sender's address; say how you would verify (call a known number)")
+    return r
+
+
+def w04_m2() -> Report:
+    r = Report("Week 4, Mission 2: Messages and channels")
+    path = lil_home() / "W04" / "channel-audit.csv"
+    if not r.check(path.is_file(), "Channel audit exists", "run: lil-check seed w04"):
+        return r
+    key = {str(m["id"]): m for m in load("w04-messages.json")["messages"]}
+    got = {row["id"].strip(): row for row in _csv_rows(path) if row.get("id")}
+    norm = lambda v: re.sub(r"[^a-z]", "", (v or "").lower())
+    right = sum(1 for k, m in key.items() if norm(got.get(k, {}).get("channel")) == norm(m["key"]))
+    r.check(right >= 32, f"Channels correct: {right}/40 (need 32)", "think: urgent and needs talking = call; outside people or records = email")
+    personal = {k for k, m in key.items() if m.get("personal")}
+    flagged = {k for k, row in got.items() if norm(row.get("personal_data")) in ("yes", "y", "true")}
+    r.check(personal <= flagged, f"All {len(personal)} personal-data or secret messages flagged", "look again for numbers, IDs, PINs and payslips")
+    r.check(len(flagged - personal) <= 1, "No ordinary messages wrongly flagged as personal data", "only flag messages that identify a person or reveal a secret")
+    reasons = [k for k in personal if len((got.get(k, {}).get("reason") or "").split()) < 3]
+    r.check(not reasons, "Each personal-data message has a reason and an action", "write what should happen and why")
+    return r
+
+
+def w04_m3() -> Report:
+    r = Report("Week 4, Mission 3: Run an online meeting")
+    w04 = lil_home() / "W04"
+    inv = next((p for p in sorted(w04.glob("invitation.*")) if p.suffix.lower() in (".txt", ".ics", ".md")), None) if w04.exists() else None
+    if r.check(inv is not None, "Invitation saved as W04/invitation.txt or .ics", "save a copy of the invitation text"):
+        t = inv.read_text(encoding="utf-8", errors="replace")
+        r.check(re.search(r"https?://", t), "Invitation has the meeting link", "add the Jitsi link")
+        r.check(re.search(r"(?i)\b(GMT|UTC|WAT|time ?zone|TZID)\b", t), "Invitation states the time zone", "write the time zone, e.g. 09:00 GMT")
+        r.check(re.search(r"(?i)agenda", t), "Invitation has an agenda", "list 3 to 5 agenda items")
+    mins = w04 / "minutes.md"
+    if not r.check(mins.is_file(), "Minutes saved as W04/minutes.md", "start from minutes-template.md"):
+        return r
+    t = mins.read_text(encoding="utf-8", errors="replace")
+    r.check(re.search(r"(?im)^Attendees:\s*\S", t), "Attendees listed", "fill the Attendees line")
+    dec = t.split("## Decisions", 1)[-1].split("##", 1)[0]
+    r.check(re.search(r"(?m)^\s*\d+\.\s*\S", dec), "At least one decision recorded", "write each decision as a numbered line")
+    act = t.split("## Actions", 1)[-1].split("##", 1)[0]
+    rows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in act.splitlines() if l.strip().startswith("|")]
+    rows = [x for x in rows[2:] if len(x) >= 3 and all(x[:3])]
+    r.check(rows, f"Actions with what, who and by when ({len(rows)})", "fill every column for each action")
+    return r
+
+
+CHECKS = {"w01-m1": w01_m1, "w04-m1": w04_m1, "w04-m2": w04_m2, "w04-m3": w04_m3, "w01-m2": w01_m2, "w02-m1": w02_m1, "w03-m1": w03_m1, "w03-m2": w03_m2,
           "w05-m3": w05_m3, "w06-m2": w06_m2, "w06-final": w06_final}

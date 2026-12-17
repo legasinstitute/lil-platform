@@ -61,8 +61,8 @@ Mariama sets up the new driver stream in Zulip:
 
 The LIL practice Zulip (details in your Lab Kit) has a stream `#kfl-practice` with 40 old messages copied from the drivers' group (invented).
 
-1. Classify the 40 messages: keep in chat, move to email, should have been a call, should not have been posted. Record your reasons in `W04/channel-audit.csv`.
-2. Find the two messages that contain personal data. Write what should happen to them (delete, report to the data protection lead) and why.
+1. Classify the 40 messages: keep in chat, move to email, should have been a call, should not have been posted. Record your answers in `W04/channel-audit.csv` (created by `lil-check seed w04`): id, channel (chat, email, call, should-not-post), personal_data (yes or no), reason.
+2. Mark every message that contains personal data or a secret (there are six). In the reason column, write what should happen to it (remove, report to the data protection lead) and why.
 3. Write the five channel rules, each one line, in plain words a driver will follow.
 4. Rewrite three weak messages as strong ones (context, ask, deadline, mention).
 5. Post one strong message in your own topic in `#kfl-practice` and reply to a classmate's in the same topic.

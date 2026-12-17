@@ -59,10 +59,10 @@ Mariama sets up the depot call on LIL's Jitsi server:
 
 ## Lab
 
-1. Create a calendar invitation for a 20-minute practice call with two classmates (find them in the LIL community space). Include agenda, link and preparation.
+1. Create a calendar invitation for a 20-minute practice call with two classmates (find them in the LIL community space). Include agenda, link and preparation. Save a copy of its text as `W04/invitation.txt` (or export it as `invitation.ics`).
 2. Run the call on LIL's Jitsi practice server. Rotate roles: chair, presenter, note-taker. As presenter, share your screen to show your Week 2 KFL folder.
 3. During the call, practise: mute and unmute, switch video off and on, lower video quality, raise hand.
-4. Write the minutes using the template in `W04/minutes-template.md`: attendees, decisions, actions (who, what, by when). Send them the same day.
+4. Write the minutes in `W04/minutes.md`, starting from `W04/minutes-template.md` (created by `lil-check seed w04`): attendees, decisions, actions (who, what, by when). Send them the same day.
 5. Write three lines of feedback for the chair: one thing that worked, one to improve, one suggestion.
 6. Run `lil-check w04-m3` (it checks your invitation and minutes files exist and follow the template).
 
