@@ -1,0 +1,116 @@
+"""Create and reset practice data for labs. All content is invented."""
+import csv
+import random
+import shutil
+from datetime import date, timedelta
+
+from . import filemakers as fm
+from .paths import lil_home, load
+
+TRAP_TEXT = ("LIL practice file. This is NOT a program, it is plain text.\n"
+             "In real life a file named like this would be a program disguised as a document.\n"
+             "Do not open such files. Move them to To-check and report them.\n")
+
+
+def _content(entry, ref):
+    kind = entry.get("kind") or "unknown"
+    who = (entry.get("who") or "").replace("-", " ")
+    d = entry.get("date")
+    lines = ["Kestrel Freight & Logistics (practice document, invented)",
+             f"Type: {kind.replace('-', ' ')}"]
+    if who:
+        lines.append(f"Party: {who}")
+    lines.append(f"Date: {d}" if d else "Date: (none on this document)")
+    lines.append(f"Practice reference: KFL-{ref:03d}")
+    return lines
+
+
+def _make(name, entry, ref):
+    ext = name.rsplit(".", 1)[-1].lower()
+    lines = _content(entry, ref)
+    if entry.get("trap"):
+        return TRAP_TEXT.encode()
+    if ext == "pdf":
+        return fm.pdf(lines)
+    if ext == "docx":
+        return fm.docx(lines)
+    if ext == "xlsx":
+        return fm.xlsx([[l] for l in lines])
+    if ext == "jpg":
+        return fm.jpeg(" | ".join(lines))
+    return ("\n".join(lines) + "\n").encode()
+
+
+def seed_w02():
+    spec = load("w02-downloads-mess.json")
+    base = lil_home() / "W02"
+    mess = base / "Downloads-mess"
+    if mess.exists() and any(mess.iterdir()):
+        return f"{mess} already has files. Use 'lil-check reset w02' to start again."
+    mess.mkdir(parents=True, exist_ok=True)
+    (base / "pretend-usb").mkdir(exist_ok=True)
+    made = {}
+    for ref, e in enumerate(spec["files"], 1):
+        if "dup_of" not in e:
+            made[e["name"]] = _make(e["name"], e, ref)
+    for e in spec["files"]:
+        data = made[e["dup_of"]] if "dup_of" in e else made[e["name"]]
+        (mess / e["name"]).write_bytes(data)
+    return f"Created {len(spec['files'])} practice files in {mess}"
+
+
+def deliveries_rows():
+    """Deterministic January deliveries. Returns (header, rows as lists of strings, blank_index)."""
+    spec = load("w05-deliveries.json")
+    rng = random.Random(spec["seed"])
+    routes = spec["routes"]
+    weights = [r["share"] for r in routes]
+    lo_p, hi_p = spec["pallets"]
+    lo_d, hi_d = spec["days_unpaid"]
+    unique = spec["rows"] - 1  # one planted duplicate
+    recs = []
+    for i in range(unique):
+        r = rng.choices(routes, weights)[0]
+        day = date(2027, 1, 1) + timedelta(days=int(i * 31 / unique))
+        pallets = rng.randint(lo_p, hi_p)
+        rate = rng.randint(*r["revenue_per_pallet"])
+        recs.append([day.isoformat(), rng.choice(spec["customers"]), r["name"], str(pallets),
+                     str(r["distance_km"]), str(pallets * rate), day.isoformat(), str(rng.randint(lo_d, hi_d))])
+    faults = {f["type"]: f for f in spec["planted_faults"]}
+    dup_src = faults["duplicate-row"]["of"] - 1
+    recs.insert(dup_src + 1, list(recs[dup_src]))
+    t = faults["revenue-as-text-with-currency"]["at"] - 1
+    recs[t][5] = f"Le {int(recs[t][5]):,}"
+    d = faults["date-as-text"]["at"] - 1
+    recs[d][0] = "Jan 19th"
+    return spec["columns"], recs, faults["blank-row"]["at"] - 1
+
+
+def seed_w05():
+    header, recs, blank = deliveries_rows()
+    base = lil_home() / "W05"
+    base.mkdir(parents=True, exist_ok=True)
+    out = base / "kfl-deliveries-2027-01.csv"
+    if out.exists():
+        return f"{out} already exists. Use 'lil-check reset w05' to start again."
+    with out.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(header)
+        for i, row in enumerate(recs):
+            if i == blank:
+                w.writerow([])
+            w.writerow(row)
+    return f"Created {out} ({len(recs)} rows plus header)"
+
+
+SEEDS = {"w02": seed_w02, "w05": seed_w05}
+
+
+def reset(lab):
+    target = lil_home() / lab.upper()
+    if target.exists():
+        backup = target.with_name(target.name + "-old")
+        if backup.exists():
+            shutil.rmtree(backup)
+        target.rename(backup)
+    return SEEDS[lab]()

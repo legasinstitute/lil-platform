@@ -70,7 +70,8 @@ Your Lab Kit puts `W05/kfl-deliveries-2027-01.csv` (186 invented rows: date, cus
 5. In cell `K1` enter a fuel cost of 32 per km. Add a column for fuel cost per delivery using an absolute reference, and calculate profit per route after fuel.
 6. Make one chart that answers "Which route earns most after fuel?", titled with the answer.
 7. Write three sentences for the owners: the answer to each of their three questions.
-8. Save as `.ods` (or `.xlsx`) named by the rule. Run `lil-check w05-m3` (it recomputes the answers from the raw data and compares them with yours).
+8. Save as `.ods` (or `.xlsx`) named by the rule. Also export the `Summary` sheet as `W05/summary.csv` with the columns route, deliveries, revenue, fuel, profit.
+9. Run `lil-check w05-m3`. It recomputes the answers from the raw data and compares them with your summary.
 
 ## Your variation
 

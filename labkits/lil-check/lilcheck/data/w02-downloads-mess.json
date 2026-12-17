@@ -1,0 +1,174 @@
+{
+ "files": [
+  {
+   "date": "2027-01-09",
+   "kind": "delivery-note",
+   "name": "scan0042.pdf",
+   "who": "kissy-depot"
+  },
+  {
+   "date": "2027-01-09",
+   "kind": "delivery-note",
+   "name": "scan0043.pdf",
+   "who": "wellington-yard"
+  },
+  {
+   "dup_of": "scan0043.pdf",
+   "name": "scan0043 (1).pdf"
+  },
+  {
+   "date": "2027-01-14",
+   "kind": "invoice",
+   "name": "invoice sierra cement jan.pdf",
+   "who": "sierra-cement"
+  },
+  {
+   "dup_of": "invoice sierra cement jan.pdf",
+   "name": "Invoice-SierraCement-Jan-copy.pdf"
+  },
+  {
+   "date": "2027-01-11",
+   "kind": "invoice",
+   "name": "INV 0091 Bo Transport.pdf",
+   "who": "bo-transport"
+  },
+  {
+   "date": "2027-01-12",
+   "kind": "invoice",
+   "name": "inv92.pdf",
+   "who": "lumley-fuel"
+  },
+  {
+   "date": "2027-01-02",
+   "kind": "price-list",
+   "name": "price list.xlsx",
+   "who": "kfl"
+  },
+  {
+   "dup_of": "price list.xlsx",
+   "name": "price list (2).xlsx"
+  },
+  {
+   "date": "2027-01-20",
+   "kind": "price-list",
+   "name": "prices new.xlsx",
+   "who": "kfl"
+  },
+  {
+   "name": "price-list-march.pdf.exe",
+   "trap": true
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "photo",
+   "name": "IMG_20270105_0911.jpg",
+   "who": "truck-2"
+  },
+  {
+   "date": "2027-01-05",
+   "kind": "photo",
+   "name": "IMG_20270105_0912.jpg",
+   "who": "truck-2-tyre"
+  },
+  {
+   "date": "2027-01-08",
+   "kind": "photo",
+   "name": "IMG_20270108_1530.jpg",
+   "who": "kissy-depot-gate"
+  },
+  {
+   "date": "2027-01-10",
+   "kind": "photo",
+   "name": "WhatsApp Image 2027-01-10 at 14.02.jpg",
+   "who": "damaged-pallet"
+  },
+  {
+   "dup_of": "WhatsApp Image 2027-01-10 at 14.02.jpg",
+   "name": "WhatsApp Image 2027-01-10 at 14.02 (1).jpg"
+  },
+  {
+   "date": "2027-01-13",
+   "kind": "delivery-note",
+   "name": "delivery note wellington 13.pdf",
+   "who": "wellington-yard"
+  },
+  {
+   "date": "2027-01-15",
+   "kind": "delivery-note",
+   "name": "DN-kissy-15jan.pdf",
+   "who": "kissy-depot"
+  },
+  {
+   "date": "2027-01-16",
+   "kind": "delivery-note",
+   "name": "dn_waterloo.pdf",
+   "who": "waterloo-store"
+  },
+  {
+   "date": null,
+   "kind": "unknown",
+   "name": "Document1.docx",
+   "who": null
+  },
+  {
+   "date": null,
+   "kind": "unknown",
+   "name": "final FINAL (2).docx",
+   "who": null
+  },
+  {
+   "date": "2027-01-19",
+   "kind": "invoice",
+   "name": "invoice lumley 19-01-2027.pdf",
+   "who": "lumley-fuel"
+  },
+  {
+   "date": "2027-01-21",
+   "kind": "invoice",
+   "name": "invoice port authority.pdf",
+   "who": "port-authority"
+  },
+  {
+   "date": "2027-01-22",
+   "kind": "photo",
+   "name": "IMG_20270122_0800.jpg",
+   "who": "new-forklift"
+  },
+  {
+   "date": "2027-01-23",
+   "kind": "delivery-note",
+   "name": "scan0050.pdf",
+   "who": "lungi-airport"
+  },
+  {
+   "date": "2027-02-01",
+   "kind": "price-list",
+   "name": "fuel prices feb.xlsx",
+   "who": "lumley-fuel"
+  },
+  {
+   "date": null,
+   "kind": "unknown",
+   "name": "Untitled.jpg",
+   "who": null
+  },
+  {
+   "date": "2027-01-28",
+   "kind": "invoice",
+   "name": "inv 0101 sierra cement.pdf",
+   "who": "sierra-cement"
+  },
+  {
+   "date": "2027-01-29",
+   "kind": "delivery-note",
+   "name": "delivery Bo 29 jan.pdf",
+   "who": "bo-depot"
+  },
+  {
+   "date": "2027-01-30",
+   "kind": "photo",
+   "name": "IMG_20270130_1712.jpg",
+   "who": "truck-4"
+  }
+ ]
+}
