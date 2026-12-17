@@ -46,9 +46,12 @@ class CCSeeds(unittest.TestCase):
         cc_data.reference_db(db)
         con = sqlite3.connect(db)
         con.execute("PRAGMA foreign_keys = ON")
-        self.assertEqual(con.execute("SELECT COUNT(*) FROM shipments").fetchone()[0], 2400)
-        with self.assertRaises(sqlite3.IntegrityError):
-            con.execute("INSERT INTO shipments VALUES ('X', 999, 1, '2027-04-01', 10, 100, 'delivered')")
+        try:
+            self.assertEqual(con.execute("SELECT COUNT(*) FROM shipments").fetchone()[0], 2400)
+            with self.assertRaises(sqlite3.IntegrityError):
+                con.execute("INSERT INTO shipments VALUES ('X', 999, 1, '2027-04-01', 10, 100, 'delivered')")
+        finally:
+            con.close()  # Windows cannot delete an open database file
 
     def test_vulnapp_is_injectable_as_shipped(self):
         cc_lab.seed_w09()
