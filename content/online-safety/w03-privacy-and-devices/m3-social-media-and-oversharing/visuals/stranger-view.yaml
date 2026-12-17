@@ -1,0 +1,6 @@
+kind: interactive
+budget_kb: 150
+profile: "invented public profile"
+toggles: [future-posts, friends-list, phone-lookup, birthday, location, tag-review]
+text_alternative: true
+status: to-build

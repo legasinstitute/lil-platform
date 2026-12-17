@@ -1,0 +1,4 @@
+id: w03-privacy-and-devices
+title: {en: "Privacy and devices"}
+missions: [m1-phone-settings-and-permissions, m2-browser-privacy-and-downloads, m3-social-media-and-oversharing, m4-public-wifi-and-hotspots]
+check: week-check.yaml

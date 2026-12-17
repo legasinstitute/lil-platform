@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Two networks with almost the same name."}
+  - {en: "The traveller joins the attacker's copy."}
+  - {en: "A fake login page asks for an email password."}
+  - {en: "With the habit: she asks reception, joins the real network, uses mobile data for money."}
+text_alternative: true
+status: to-build

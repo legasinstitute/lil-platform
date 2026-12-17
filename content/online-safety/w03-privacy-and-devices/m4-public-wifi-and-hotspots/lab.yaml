@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Write six Wi-Fi rules for drivers."}
+  - {en: "Check own hotspot security (type only)."}
+  - {en: "Set Public/Private network profiles and record paths."}
+seed_rules: []
+expected:
+  - "Rules mention: confirm network name, mobile data for money and work logins, never install from login pages, Public profile, hotspot security."
+  - "Hotspot uses WPA2/WPA3 with a changed passphrase; no password recorded."
+  - "Variation: likely phishing or evil twin; disconnect, do not enter credentials, use mobile data, change the password if entered."
+rubric:
+  - {criterion: "Rules accurate and practical", weight: 50}
+  - {criterion: "Own hotspot and laptop configured", weight: 30}
+  - {criterion: "Variation correct", weight: 20}

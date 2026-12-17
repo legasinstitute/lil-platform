@@ -1,0 +1,17 @@
+files: [files/browser-record.yaml, files/scareware-demo.html]
+steps:
+  - {en: "Harden the browser and record settings."}
+  - {en: "Review and remove extensions."}
+  - {en: "Identify signs on the offline scareware demo and close it."}
+  - {en: "Clear data for one site."}
+seed_rules:
+  - "scareware-demo.html is local, makes no network requests and plays no sound."
+expected:
+  - "Record shows HTTPS-only, tracking protection, safe browsing and notification blocking on."
+  - "Three valid scareware signs: phone number to call, alarm/full screen, urgent threats, fake branding."
+  - "Variation: a VPN hides traffic from the local network and ISP, not from the VPN provider or websites; free VPN extensions may log and sell data or inject ads."
+rubric:
+  - {criterion: "Browser hardened", weight: 40}
+  - {criterion: "Extensions reviewed", weight: 20}
+  - {criterion: "Scareware recognised", weight: 25}
+  - {criterion: "Variation accurate", weight: 15}

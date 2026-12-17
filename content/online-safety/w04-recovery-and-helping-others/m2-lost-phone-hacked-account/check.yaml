@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Phone stolen. First call?"}
+    options: {en: ["Bank and mobile money, to freeze", "Your friends", "The phone shop"]}
+    answer: 0
+    feedback: {en: "Money first, then SIM, then accounts."}
+  - id: q2
+    type: single
+    prompt: {en: "Which account do you secure first after losing your phone?"}
+    options: {en: ["Email", "A game", "Weather app"]}
+    answer: 0
+    feedback: {en: "Email can reset most other accounts."}
+  - id: q3
+    type: single
+    prompt: {en: "Someone online offers to recover your account for a fee. They are…"}
+    options: {en: ["almost certainly scammers", "official", "free"]}
+    answer: 0
+    feedback: {en: "Use only official recovery pages."}
+licence: CC-BY-SA-4.0

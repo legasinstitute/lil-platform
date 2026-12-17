@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "Firefox and Chrome setting names (HTTPS-Only Mode, Enhanced Tracking Protection, Safe Browsing, notification permissions) on current versions."

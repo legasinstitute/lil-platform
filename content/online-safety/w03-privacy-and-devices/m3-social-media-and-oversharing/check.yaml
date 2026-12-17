@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which post most helps a 'Hi Mum' scammer?"}
+    options: {en: ["A sunset photo", "A public post naming your mother and your trip dates", "A recipe"]}
+    answer: 1
+    feedback: {en: "Names and travel make impersonation believable."}
+  - id: q2
+    type: single
+    prompt: {en: "When to post holiday photos?"}
+    options: {en: ["Live, while away", "After you are home", "Never post anything"]}
+    answer: 1
+    feedback: {en: "Live posts show your home is empty."}
+  - id: q3
+    type: single
+    prompt: {en: "What belongs in a company photo of the depot?"}
+    options: {en: ["The whiteboard with the gate code", "Smiling staff, no screens or documents", "Customer delivery list"]}
+    answer: 1
+    feedback: {en: "Review photos for screens, codes and documents."}
+licence: CC-BY-SA-4.0

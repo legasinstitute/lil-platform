@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Consent and the checklist."}
+  - {en: "Score each gap: impact and effort."}
+  - {en: "Fix quick wins on the spot."}
+  - {en: "One-page plan with dated next steps and three rules."}
+text_alternative: true
+status: to-build

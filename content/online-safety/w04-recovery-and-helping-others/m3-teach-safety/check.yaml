@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Before looking at someone's phone you…"}
+    options: {en: ["ask permission and let them do the steps", "take it and fix everything", "ask for their PIN"]}
+    answer: 0
+    feedback: {en: "Consent first; they type, you guide."}
+  - id: q2
+    type: single
+    prompt: {en: "Which gap should usually be fixed first?"}
+    options: {en: ["High impact, low effort", "Low impact, high effort", "Whatever is newest"]}
+    answer: 0
+    feedback: {en: "Quick wins on the biggest risks."}
+  - id: q3
+    type: single
+    prompt: {en: "A good five-minute explainer has…"}
+    options: {en: ["three clear rules shown on their phone", "thirty slides", "technical terms"]}
+    answer: 0
+    feedback: {en: "Simple, practical, memorable."}
+licence: CC-BY-SA-4.0

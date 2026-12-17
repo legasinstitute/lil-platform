@@ -1,0 +1,6 @@
+kind: h5p-branching
+budget_kb: 300
+start: {en: "Kadi says her WhatsApp is sending strange messages and she cannot open it."}
+best_path: [stay-calm, warn-contacts-other-channel, re-register-number, enable-two-step, check-linked-devices, report]
+text_alternative: true
+status: to-build

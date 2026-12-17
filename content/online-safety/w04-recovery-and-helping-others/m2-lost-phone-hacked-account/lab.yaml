@@ -1,0 +1,16 @@
+files: [files/recovery-sheet-template.md]
+steps:
+  - {en: "Fill in the personal recovery sheet (no secrets)."}
+  - {en: "Update recovery email/phone on two accounts."}
+  - {en: "Record official hacked-account help pages."}
+  - {en: "Play the branching scenario."}
+seed_rules:
+  - "lil-check scans the sheet for secret-like values and reports file and line only."
+expected:
+  - "Sheet complete: IMEI, official numbers with sources, accounts with recovery details, codes location only; secret scan clean."
+  - "Two official help URLs recorded from the providers' own domains."
+  - "Variation: recovery 'experts' on social media are scammers; use only the official recovery page; never pay or share codes."
+rubric:
+  - {criterion: "Recovery sheet complete and safe", weight: 50}
+  - {criterion: "Official routes found", weight: 25}
+  - {criterion: "Scenario decisions", weight: 25}

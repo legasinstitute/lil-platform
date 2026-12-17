@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 120
+steps:
+  - {en: "No permissions: the app sees only itself."}
+  - {en: "Location: where you live, work and travel."}
+  - {en: "Contacts: everyone you know, and their numbers."}
+  - {en: "SMS: your one-time codes."}
+  - {en: "Accessibility: everything on screen, including mobile money PIN entry."}
+text_alternative: true
+status: to-build

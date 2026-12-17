@@ -1,0 +1,16 @@
+files: [files/phone-checklist.yaml]
+steps:
+  - {en: "Complete the phone checklist (answers only)."}
+  - {en: "Review six permission types and reduce access."}
+  - {en: "Uninstall two unused or untrusted apps."}
+  - {en: "Run lil-check."}
+seed_rules:
+  - "lil-check never reads the phone; it reads the learner's checklist file only."
+expected:
+  - "Checklist complete; no PIN or code values present."
+  - "At least three permission changes recorded with reasons."
+  - "Variation: a stolen unlocked phone opens mobile money, WhatsApp and email at once; a lock takes seconds and protects money and contacts."
+rubric:
+  - {criterion: "Phone locked and updated", weight: 35}
+  - {criterion: "Permissions reduced with good reasons", weight: 40}
+  - {criterion: "Clear, persuasive explanation", weight: 25}
