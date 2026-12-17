@@ -5,7 +5,7 @@ import shutil
 from datetime import date, timedelta
 
 from . import filemakers as fm
-from .paths import lil_home, load
+from .paths import DATA, lil_home, load
 
 TRAP_TEXT = ("LIL practice file. This is NOT a program, it is plain text.\n"
              "In real life a file named like this would be a program disguised as a document.\n"
@@ -103,7 +103,52 @@ def seed_w05():
     return f"Created {out} ({len(recs)} rows plus header)"
 
 
-SEEDS = {"w02": seed_w02, "w05": seed_w05}
+def _copy_templates(week, names):
+    base = lil_home() / week
+    base.mkdir(parents=True, exist_ok=True)
+    made = []
+    for src, dst in names:
+        out = base / dst
+        if not out.exists():
+            out.write_bytes((DATA / src).read_bytes())
+            made.append(dst)
+    return f"{base}: created {', '.join(made) if made else 'nothing (files already there)'}"
+
+
+def seed_w01():
+    return _copy_templates("W01", [("w01-laptop-checklist.md", "kfl-laptop-checklist.md"),
+                                   ("w01-settings-record.md", "kfl-settings-record.md")])
+
+
+def seed_w03():
+    msg = _copy_templates("W03", [("w03-research-log.csv", "research-log.csv")])
+    spec = load("w03-claims.json")
+    pack = lil_home() / "W03" / "claims-pack"
+    pack.mkdir(exist_ok=True)
+    for m in spec["messages"]:
+        f = pack / f"{m['id']}-message.txt"
+        if not f.exists():
+            f.write_text(m["text"] + "\n\n(Practice message, invented for LIL.)\n", encoding="utf-8")
+    sheet = pack / "verdict-sheet.csv"
+    if not sheet.exists():
+        with sheet.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh)
+            w.writerow(["id", "stop", "investigate", "find", "trace", "verdict"])
+            for m in spec["messages"]:
+                w.writerow([m["id"], "", "", "", "", ""])
+    notice = pack / "images-README.txt"
+    if not notice.exists():
+        notice.write_text("The three practice images are added in the next Lab Kit release.\n"
+                          "Until then, your tutor gives you the images on the course page.\n", encoding="utf-8")
+    return msg + f"; claims pack in {pack}"
+
+
+def seed_w06():
+    return _copy_templates("W06", [("w06-security-baseline.yaml", "security-baseline.yaml"),
+                                   ("w06-build-record.md", "build-record.md")])
+
+
+SEEDS = {"w01": seed_w01, "w02": seed_w02, "w03": seed_w03, "w05": seed_w05, "w06": seed_w06}
 
 
 def reset(lab):

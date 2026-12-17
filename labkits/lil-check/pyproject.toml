@@ -14,4 +14,4 @@ dependencies = []
 lil-check = "lilcheck.cli:main"
 
 [tool.setuptools.package-data]
-lilcheck = ["data/*.json"]
+lilcheck = ["data/*.json", "data/*.md", "data/*.csv", "data/*.yaml"]

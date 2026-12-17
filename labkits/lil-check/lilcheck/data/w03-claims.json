@@ -1,0 +1,67 @@
+{
+ "documents": [
+  {
+   "id": "n1",
+   "title": "Invented city council roadworks notice (practice document, clearly marked)"
+  }
+ ],
+ "images": [
+  {
+   "id": "i1",
+   "licence": "TBD-at-build",
+   "original_date": "TBD",
+   "original_url": "TBD",
+   "used_in": "c3"
+  },
+  {
+   "id": "i2",
+   "licence": "TBD-at-build",
+   "original_date": "TBD",
+   "original_url": "TBD"
+  },
+  {
+   "id": "i3",
+   "licence": "TBD-at-build",
+   "original_date": "TBD",
+   "original_url": "TBD"
+  }
+ ],
+ "messages": [
+  {
+   "id": "c1",
+   "note": "No port authority notice; no news coverage. Correct action: check the port authority's official channels, do not reroute.",
+   "text": "Queen Elizabeth II Quay closes Monday for two weeks. Share with all drivers!",
+   "verdict": "unconfirmed"
+  },
+  {
+   "id": "c2",
+   "note": "Same text found online years earlier about another country; no regulator notice.",
+   "text": "Fuel price goes up 40% tomorrow. Fill every truck tonight.",
+   "verdict": "false"
+  },
+  {
+   "id": "c3",
+   "note": "Real flood photo, but from a different place and year (image i1).",
+   "text": "Photo: flooded road on the Bo highway today.",
+   "verdict": "missing-context"
+  },
+  {
+   "id": "c4",
+   "note": "Job scam pattern: fee to apply, no official channel. KFL never charges applicants.",
+   "text": "KFL is hiring 50 drivers. Pay 200,000 to register: call this number.",
+   "verdict": "false"
+  },
+  {
+   "id": "c5",
+   "note": "Confirmed in the pack by an official notice document (n1) included as primary source.",
+   "text": "Road works on Wilkinson Road this week cause delays at peak hours.",
+   "verdict": "confirmed"
+  },
+  {
+   "id": "c6",
+   "note": "Story does not exist on the outlet's own website; screenshot fonts and layout differ.",
+   "text": "Screenshot of a news story: 'All trucks banned from the city centre from Friday'.",
+   "verdict": "false"
+  }
+ ]
+}
