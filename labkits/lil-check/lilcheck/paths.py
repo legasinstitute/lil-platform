@@ -1,8 +1,7 @@
 import json
 import os
+from importlib import resources
 from pathlib import Path
-
-DATA = Path(__file__).resolve().parent / "data"
 
 
 def lil_home() -> Path:
@@ -11,5 +10,10 @@ def lil_home() -> Path:
     return Path(env) if env else Path.home() / "Documents" / "LIL"
 
 
+def data_bytes(name: str) -> bytes:
+    """Bundled data file; works from source and from inside lil-check.pyz."""
+    return resources.files("lilcheck").joinpath("data", name).read_bytes()
+
+
 def load(name: str):
-    return json.loads((DATA / name).read_text(encoding="utf-8"))
+    return json.loads(data_bytes(name).decode("utf-8"))

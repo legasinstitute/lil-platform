@@ -34,7 +34,7 @@ jobs:
           HOME=/tmp/home bash /tmp/kit/lil-labkit-*/install.sh
           HOME=/tmp/home /tmp/home/.local/bin/lil-check doctor | tee /tmp/doctor.txt
           grep -q "PASS  Kit files intact" /tmp/doctor.txt
-          HOME=/tmp/home /tmp/home/.local/bin/lil-check seed w02
+          for w in w01 w02 w03 w04 w05 w06; do HOME=/tmp/home /tmp/home/.local/bin/lil-check seed $w; done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lil-labkit
@@ -61,7 +61,7 @@ jobs:
           $out = & $cmd doctor | Out-String
           Write-Host $out
           if ($out -notmatch 'PASS  Kit files intact') { throw 'kit integrity check failed' }
-          & $cmd seed w05
+          foreach ($w in 'w01','w02','w03','w04','w05','w06') { & $cmd seed $w; if ($LASTEXITCODE) { throw "seed $w failed" } }
 
   attest:
     if: github.event_name == 'push'
