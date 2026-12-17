@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "You copy =E2*$K$1 down one row. It becomes…"}
+    options: {en: ["=E3*$K$1", "=E3*$K$2", "=E2*$K$1"]}
+    answer: 0
+    feedback: {en: "E2 is relative and moves; $K$1 is absolute and stays."}
+  - id: q2
+    type: single
+    prompt: {en: "Which formula gives total revenue for the Bo route?"}
+    options: {en: ["=COUNTIF(D:D;\"Bo\")", "=SUMIF(D:D;\"Bo\";F:F)", "=SUM(D:D)"]}
+    answer: 1
+    feedback: {en: "SUMIF adds column F where column D says Bo."}
+  - id: q3
+    type: single
+    prompt: {en: "You sort by revenue after selecting only the revenue column. What happens?"}
+    options: {en: ["Revenue is separated from its customers: the data is scrambled", "Nothing", "The chart updates"]}
+    answer: 0
+    feedback: {en: "Always sort the whole table so rows stay together."}
+licence: CC-BY-SA-4.0

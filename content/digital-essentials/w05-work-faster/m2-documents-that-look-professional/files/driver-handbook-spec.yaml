@@ -1,0 +1,10 @@
+# Build spec for the messy handbook (invented content). Each 'messy' flag is a fault the learner must fix.
+title: "KFL Driver Handbook"
+chapters:
+  - {h1: "1. Before you drive", h2: ["Vehicle checks", "Documents to carry", "Load limits"], messy: [bold-by-hand, font-size-by-hand]}
+  - {h1: "2. On the road", h2: ["Speed and rest", "Checkpoints", "Breakdowns"], messy: [bold-by-hand, fake-table-with-spaces]}
+  - {h1: "3. At delivery", h2: ["Proof of delivery", "Damaged goods", "Payments: never cash"], messy: [typed-dashes-list, fake-table-with-spaces]}
+  - {h1: "4. Safety and incidents", h2: ["Accidents", "Fire", "Reporting"], messy: [fake-table-with-spaces, image-no-alt]}
+  - {h1: "5. Contacts", h2: ["Depots", "Emergency numbers (SAMPLE)"], messy: [image-no-alt]}
+page_numbers: typed-by-hand
+toc: typed-by-hand-and-wrong

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Why use Heading styles instead of making headings bold by hand?"}
+    options: {en: ["Styles build the contents, navigation and accessibility automatically", "Bold is not allowed", "Styles print faster"]}
+    answer: 0
+    feedback: {en: "The document then knows its own structure."}
+  - id: q2
+    type: single
+    prompt: {en: "You send a price list that customers should read but not change. Format?"}
+    options: {en: [".pdf", ".docx", ".odt"]}
+    answer: 0
+    feedback: {en: "PDF keeps the layout and discourages editing."}
+  - id: q3
+    type: single
+    prompt: {en: "Alt text on an image is for…"}
+    options: {en: ["people who cannot see the image", "making the file smaller", "copyright"]}
+    answer: 0
+    feedback: {en: "Screen readers read alt text aloud."}
+licence: CC-BY-SA-4.0

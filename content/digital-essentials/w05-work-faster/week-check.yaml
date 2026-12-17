@@ -1,0 +1,15 @@
+# Weekly Check: 10 questions drawn at random per learner from this bank.
+draw: 10
+questions:
+  - {id: w1, type: single, prompt: {en: "Undo is…"}, options: {en: ["Ctrl + Z", "Ctrl + U", "Ctrl + D"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Switch between open windows:"}, options: {en: ["Alt + Tab", "Ctrl + Tab + Tab", "Shift + Esc"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Take a screenshot of an area on Windows:"}, options: {en: ["Windows + Shift + S", "Ctrl + S", "Alt + P"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "An automatic table of contents is built from…"}, options: {en: ["heading styles", "bold text", "page breaks"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Page numbers should be…"}, options: {en: ["a field in the footer", "typed on each page", "in the file name"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Before sending a document outside the company, check for…"}, options: {en: ["comments, tracked changes and hidden author data", "font size only", "nothing"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "In a clean data table, each row is…"}, options: {en: ["one record", "one column", "a heading"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Which key toggles absolute references?"}, options: {en: ["F4", "F2", "F9"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "=COUNTIF(D2:D187;\"Bo\") returns…"}, options: {en: ["the number of Bo rows", "Bo revenue", "the average"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Best chart for revenue by route?"}, options: {en: ["Bar chart", "Pie chart with 12 slices", "3D chart"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "A check total is used to…"}, options: {en: ["confirm parts add up to the whole", "make the sheet longer", "hide errors"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Typing 'Le 9,850' in a revenue cell makes it…"}, options: {en: ["text that formulas skip", "a better number", "a date"]}, answer: 0}

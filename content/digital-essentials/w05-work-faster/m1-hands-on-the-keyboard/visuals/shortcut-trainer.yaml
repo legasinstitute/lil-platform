@@ -1,0 +1,7 @@
+kind: interactive
+budget_kb: 120
+modes: [windows, ubuntu]
+items: 20
+challenge_seconds: 60
+text_alternative: true
+status: to-build

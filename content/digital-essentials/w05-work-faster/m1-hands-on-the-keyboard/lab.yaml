@@ -1,0 +1,17 @@
+files: [files/booking-practice.html]
+steps:
+  - {en: "Score 18/20 on the Shortcut trainer."}
+  - {en: "Time the booking form with mouse and with keyboard only."}
+  - {en: "Make a marked, privacy-safe screenshot of the error."}
+  - {en: "Write a three-line IT report."}
+  - {en: "Make a ten-shortcut desk card."}
+seed_rules:
+  - "booking-practice.html is local, sends nothing, and uses a SAMPLE phone number."
+expected:
+  - "Keyboard time lower than mouse time; both recorded."
+  - "Screenshot shows whole window, error marked, sample phone number hidden, named by file rule."
+  - "Report states doing, expected, happened, with time and error text."
+rubric:
+  - {criterion: "Shortcuts used fluently", weight: 30}
+  - {criterion: "Screenshot complete and privacy-safe", weight: 35}
+  - {criterion: "IT report actionable", weight: 35}

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "You closed a browser tab by mistake. Shortcut to reopen it?"}
+    options: {en: ["Ctrl + Shift + T", "Ctrl + W", "Alt + F4"]}
+    answer: 0
+    feedback: {en: "Ctrl + Shift + T reopens the last closed tab."}
+  - id: q2
+    type: single
+    prompt: {en: "Which makes a screenshot useful to IT?"}
+    options: {en: ["A phone photo of the screen", "The whole window with the error marked and private data hidden", "Only the error text cropped tightly"]}
+    answer: 1
+    feedback: {en: "Context, the exact error, and no private data."}
+  - id: q3
+    type: single
+    prompt: {en: "Move to the next field in a form without the mouse:"}
+    options: {en: ["Tab", "Ctrl + Tab", "Esc"]}
+    answer: 0
+    feedback: {en: "Tab moves forward, Shift + Tab moves back."}
+licence: CC-BY-SA-4.0

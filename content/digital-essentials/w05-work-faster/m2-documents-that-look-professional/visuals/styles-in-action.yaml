@@ -1,0 +1,6 @@
+kind: linked-views
+budget_kb: 150
+views: [document, navigator, table-of-contents]
+behaviour: {en: "Applying or modifying a style updates all three views at once."}
+text_alternative: true
+status: to-build
