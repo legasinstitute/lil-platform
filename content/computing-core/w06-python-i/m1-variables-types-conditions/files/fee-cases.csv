@@ -1,0 +1,11 @@
+route,weight_kg,urgent,expected_fee
+Bo,12.5,n,450
+Bo,20,n,450
+Bo,21,n,465
+Kenema,30,y,938
+Makeni,5,y,475
+Port Loko,100,n,1500
+Bo,20.5,n,458
+Kenema,0.1,n,600
+Makeni,40,n,680
+Port Loko,21,y,394

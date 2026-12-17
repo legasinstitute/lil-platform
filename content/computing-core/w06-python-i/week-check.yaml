@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "int('7') returns…"}, options: {en: ["7 as a number", "'7' as text", "an error"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "A dict maps…"}, options: {en: ["keys to values", "lines to files", "numbers to colours"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "elif means…"}, options: {en: ["else if", "end if", "error if"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Catch bad number input with…"}, options: {en: ["try / except ValueError", "if / else only", "while True"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "for k, v in d.items() loops over…"}, options: {en: ["keys and values", "only keys", "only values"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A function's docstring is…"}, options: {en: ["a string describing what it does", "a comment at the end", "an error"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "assert x == 3 does what if x is 4?"}, options: {en: ["raises AssertionError", "sets x to 3", "nothing"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Variables inside a function are…"}, options: {en: ["local to the function", "global", "saved to disk"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Join paths portably:"}, options: {en: ["Path('a') / 'b'", "'a' + '\\' + 'b'", "join('a','b','\\')"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "open(p, 'w') on an existing file…"}, options: {en: ["replaces its contents", "appends", "fails"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "argparse gives you…"}, options: {en: ["argument parsing and --help", "a GUI", "a database"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Iterating 'for line in f' is good for big files because…"}, options: {en: ["it reads one line at a time", "it is encrypted", "it skips lines"]}, answer: 0}

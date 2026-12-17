@@ -1,0 +1,15 @@
+files: [files/api-samples-spec.yaml]
+steps:
+  - {en: "Flatten 50 sample responses to tracking.csv."}
+  - {en: "Report error files."}
+  - {en: "Add a live mode against the local practice API with an environment-variable token."}
+seed_rules:
+  - "lil-check api serves only on 127.0.0.1, uses the practice token printed when it starts, and returns 429 after 30 requests per minute."
+expected:
+  - "tracking.csv matches lil-check for 48 valid samples; 2 errors reported."
+  - "Live mode: token from COURIER_TOKEN, timeout set, 401 and 429 handled with clear messages; no token in any file."
+  - "Variation: revoke and replace the token, remove it from code and history, check access logs, add secret scanning."
+rubric:
+  - {criterion: "Correct transformation", weight: 45}
+  - {criterion: "Safe API practice", weight: 35}
+  - {criterion: "Error handling", weight: 20}

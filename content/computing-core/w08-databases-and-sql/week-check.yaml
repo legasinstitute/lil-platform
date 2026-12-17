@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A table row represents…"}, options: {en: ["one record", "one column", "one database"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Foreign keys in SQLite are enforced when…"}, options: {en: ["PRAGMA foreign_keys = ON", "always", "never"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "CHECK (weight_kg > 0) does what?"}, options: {en: ["rejects rows with non-positive weight", "sorts rows", "creates an index"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "SELECT COUNT(*) FROM shipments returns…"}, options: {en: ["the number of rows", "the first row", "all columns"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "WHERE status IN ('a','b') means…"}, options: {en: ["status is a or b", "status contains a and b", "status is empty"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "GROUP BY route_id produces…"}, options: {en: ["one row per route", "one row per shipment", "no rows"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "INNER JOIN keeps…"}, options: {en: ["only matching rows in both tables", "all left rows", "all rows of both"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "LEFT JOIN is used to find…"}, options: {en: ["what is missing on the right side", "duplicates only", "the largest value"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Parameterised queries prevent…"}, options: {en: ["SQL injection", "slow disks", "typos in column names"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A median is…"}, options: {en: ["the middle value", "the total", "the most common value"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Normalisation means…"}, options: {en: ["storing each fact once", "making all values equal", "deleting old data"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "DuckDB and SQLite are…"}, options: {en: ["embedded SQL databases", "web servers", "programming languages"]}, answer: 0}

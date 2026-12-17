@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "type(12.5) is…"}
+    options: {en: ["float", "int", "str"]}
+    answer: 0
+    feedback: {en: "Numbers with a decimal point are floats."}
+  - id: q2
+    type: single
+    prompt: {en: "float('twelve') raises…"}
+    options: {en: ["ValueError", "nothing", "a SyntaxError"]}
+    answer: 0
+    feedback: {en: "Catch it with try/except."}
+  - id: q3
+    type: single
+    prompt: {en: "In Python, the body of an if is marked by…"}
+    options: {en: ["indentation", "curly braces", "END IF"]}
+    answer: 0
+    feedback: {en: "Four spaces per level."}
+licence: CC-BY-SA-4.0

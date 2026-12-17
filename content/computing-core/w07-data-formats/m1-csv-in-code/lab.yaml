@@ -1,0 +1,15 @@
+files: [files/shipments-spec.yaml]
+steps:
+  - {en: "Seed the week."}
+  - {en: "Write the cleaner with clean, rejected and summary outputs."}
+  - {en: "Leave the raw file untouched."}
+  - {en: "Run the automated comparison."}
+seed_rules: []
+expected:
+  - "Counts and summary equal lil-check's recomputation; rejected.csv lists each invalid row with a reason."
+  - "Raw export hash unchanged."
+  - "Variation: guesses create false data that people then trust; reporting lets the source be fixed; audits need traceability."
+rubric:
+  - {criterion: "Correct cleaning and summary", weight: 50}
+  - {criterion: "Traceability (log, rejected, raw untouched)", weight: 30}
+  - {criterion: "Code quality", weight: 20}

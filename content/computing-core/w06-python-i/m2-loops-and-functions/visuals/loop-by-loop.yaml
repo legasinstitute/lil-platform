@@ -1,0 +1,9 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "totals = {}"}
+  - {en: "Delivery 1 Bo 450: {'Bo': 450}"}
+  - {en: "Delivery 2 Kenema 600: {'Bo': 450, 'Kenema': 600}"}
+  - {en: "Delivery 3 Bo 465: {'Bo': 915, 'Kenema': 600}"}
+text_alternative: true
+status: to-build

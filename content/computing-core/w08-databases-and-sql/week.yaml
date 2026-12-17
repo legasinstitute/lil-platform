@@ -1,0 +1,4 @@
+id: w08-databases-and-sql
+title: {en: "Databases and SQL"}
+missions: [m1-tables-and-keys, m2-select-where-join, m3-business-questions]
+check: week-check.yaml

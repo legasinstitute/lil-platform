@@ -1,0 +1,16 @@
+files: [files/fee-rules.md, files/fee.py, files/fee-cases.csv]
+steps:
+  - {en: "Seed the week."}
+  - {en: "Complete fee.py with validation."}
+  - {en: "Hand-test 10 cases."}
+  - {en: "Run the automated test."}
+seed_rules:
+  - "lil-check imports only the calculate_fee function from the learner's file, in a subprocess with a time limit."
+expected:
+  - "calculate_fee passes all 30 cases (10 visible, 20 hidden) within rounding."
+  - "Bad inputs give clear messages, no crashes (tracebacks)."
+  - "Variation: apply max(fee, 300) after all other rules (after the urgent surcharge) so the minimum is the final floor."
+rubric:
+  - {criterion: "Correct calculation", weight: 50}
+  - {criterion: "Input validation", weight: 30}
+  - {criterion: "Readable code", weight: 20}

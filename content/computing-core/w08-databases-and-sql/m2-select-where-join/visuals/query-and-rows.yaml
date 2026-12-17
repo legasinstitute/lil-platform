@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "SELECT * FROM shipments: all rows."}
+  - {en: "WHERE status='delivered': fewer rows."}
+  - {en: "JOIN customers: names appear."}
+  - {en: "LEFT JOIN payments: unpaid rows show NULL."}
+  - {en: "GROUP BY route: one row per route."}
+text_alternative: true
+status: to-build

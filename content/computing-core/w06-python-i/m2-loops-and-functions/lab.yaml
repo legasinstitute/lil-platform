@@ -1,0 +1,15 @@
+files: [files/day-sheet.py]
+steps:
+  - {en: "Write three functions."}
+  - {en: "Print the day report."}
+  - {en: "Write six or more asserts."}
+  - {en: "Run the automated test."}
+seed_rules: []
+expected:
+  - "Functions return correct values for the 25 deliveries and hidden cases; heavy limit is strictly greater than 500."
+  - "Tests include an empty list and an unknown-route error."
+  - "Variation: if/else membership check or collections.defaultdict; preference justified by readability."
+rubric:
+  - {criterion: "Correct functions", weight: 45}
+  - {criterion: "Meaningful tests", weight: 35}
+  - {criterion: "Clean, reusable design", weight: 20}

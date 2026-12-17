@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "winget ID Python.Python.3.13; VSCodium availability via winget/apt/snap."

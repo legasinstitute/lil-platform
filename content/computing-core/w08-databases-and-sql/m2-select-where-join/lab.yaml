@@ -1,0 +1,13 @@
+files: [files/questions.md]
+steps:
+  - {en: "Answer 15 questions with SQL."}
+  - {en: "Run the automated comparison."}
+seed_rules: []
+expected:
+  - "At least 13 of 15 result sets match lil-check exactly (ordering where requested)."
+  - "Every query is commented with its question number."
+  - "Variation: the WHERE on the right table removes NULL rows; move the condition into the ON clause or allow IS NULL."
+rubric:
+  - {criterion: "Correct results", weight: 60}
+  - {criterion: "Readable SQL", weight: 20}
+  - {criterion: "Understanding joins", weight: 20}

@@ -1,0 +1,8 @@
+# Flat one-sheet shipments (customer and route details repeated). Invented.
+seed: 20270501
+rows: 2400
+customers: 60
+routes: [{name: Bo, distance_km: 240}, {name: Kenema, distance_km: 300}, {name: Makeni, distance_km: 190}, {name: "Port Loko", distance_km: 120}]
+columns: [shipment_id, shipped_on, customer_name, customer_city, customer_phone, route, distance_km, weight_kg, fee, status, paid_on, amount_paid]
+payments: "about 80% of shipments paid, some in two parts"
+phones: "SAMPLE format +232 00 000 000"

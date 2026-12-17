@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "CSV fields are…"}, options: {en: ["text until converted", "always numbers", "encrypted"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Excel UTF-8 CSV files may start with a BOM; open with…"}, options: {en: ["encoding='utf-8-sig'", "encoding='ascii'", "mode 'wb'"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Keep the raw data file…"}, options: {en: ["unchanged, writing cleaned output separately", "edited in place", "deleted after cleaning"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "JSON arrays become Python…"}, options: {en: ["lists", "dicts", "tuples"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "json.dumps(x, indent=2)…"}, options: {en: ["turns Python data into pretty JSON text", "reads a file", "sends a request"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "HTTP 401 from an API usually means…"}, options: {en: ["missing or invalid credentials", "server down", "success"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Store API tokens in…"}, options: {en: ["environment variables or a secret manager", "the script", "the README"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A regex named group looks like…"}, options: {en: ["(?P<name>...)", "{name}", "$name"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Combined Log Format starts with…"}, options: {en: ["the client IP address", "the status code", "the user agent"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Many distinct 404s for paths like /.env suggests…"}, options: {en: ["automated scanning", "a happy customer", "a DNS change"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Requests per minute is an example of…"}, options: {en: ["a time series", "a regex", "a key"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Before blocking an IP you should…"}, options: {en: ["check evidence and thresholds", "block all 404 IPs", "reboot the server"]}, answer: 0}
