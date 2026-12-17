@@ -1,0 +1,19 @@
+files: []
+steps:
+  - {en: "Four runnable tools in the repository."}
+  - {en: "Complete README and --help for every script."}
+  - {en: "LICENSE and CHANGELOG."}
+  - {en: "Two or more pull requests."}
+  - {en: "How-I-tested document."}
+  - {en: "Submit for tutor review."}
+seed_rules:
+  - "Learners must not publish personal data or secrets; lil-check scans the repository and its history before submission."
+expected:
+  - "lil-check cc-module1: README has the nine sections, LICENSE present, 4+ scripts each with --help or header usage, shellcheck clean, 2+ merged branches, no secrets in history."
+  - "Tutor review: a stranger can install and run each tool from the README alone."
+  - "Variation: three specific, kind, section-based suggestions."
+rubric:
+  - {criterion: "Working tools", weight: 30}
+  - {criterion: "README and in-script documentation", weight: 35}
+  - {criterion: "Professional Git practice", weight: 20}
+  - {criterion: "Testing evidence", weight: 15}

@@ -1,0 +1,17 @@
+files: [files/api-responses.txt, files/kfl-visit-spec.yaml]
+steps:
+  - {en: "curl three sites and record status, headers, TLS version."}
+  - {en: "Inspect two certificates two ways."}
+  - {en: "Find DNS, TCP, TLS and the HTTP redirect in the capture."}
+  - {en: "Interpret 12 API responses."}
+seed_rules:
+  - "The capture is synthetic, generated from kfl-visit-spec.yaml with documentation IP ranges."
+expected:
+  - "http-notes.md shows real status codes and headers."
+  - "Capture: correct frame numbers for DNS query/answer, SYN/SYN-ACK/ACK, Client Hello with SNI www.kfl.example, HTTP GET then 301 to https."
+  - "API responses: at least 11 of 12 matched with sensible actions."
+  - "Variation: the padlock proves an encrypted connection to the named domain, not that the site is honest; phishing sites have padlocks too."
+rubric:
+  - {criterion: "Correct HTTP and TLS reading", weight: 35}
+  - {criterion: "Capture analysis", weight: 35}
+  - {criterion: "API troubleshooting", weight: 30}

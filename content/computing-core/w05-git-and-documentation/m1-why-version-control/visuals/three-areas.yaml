@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Edit report.sh: working tree changed."}
+  - {en: "git add: change staged."}
+  - {en: "git commit: snapshot 3f9a2c1 recorded."}
+  - {en: "git restore discards unstaged edits."}
+  - {en: "git revert adds a commit undoing an old one."}
+text_alternative: true
+status: to-build

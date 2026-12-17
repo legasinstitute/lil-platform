@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "How many usable hosts in a /24?"}, options: {en: ["254", "256", "255"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "192.168.10.64/26: broadcast address?"}, options: {en: ["192.168.10.127", "192.168.10.255", "192.168.10.64"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "NAT lets…"}, options: {en: ["private addresses share a public address", "DNS resolve names", "Wi-Fi encrypt"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "DHCP gives a device…"}, options: {en: ["address, mask, gateway and DNS", "a password", "a certificate"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "An A record maps…"}, options: {en: ["a name to an IPv4 address", "a domain to mail servers", "an alias"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Clear the Windows DNS cache:"}, options: {en: ["ipconfig /flushdns", "dns clear", "nslookup -flush"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "HTTP 404 means…"}, options: {en: ["not found", "server error", "OK"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "HTTP 503 means…"}, options: {en: ["service unavailable", "created", "forbidden"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A certificate is checked for…"}, options: {en: ["matching name, valid dates, trusted issuer", "colour", "file size"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Troubleshooting order starts with…"}, options: {en: ["link and address", "reinstalling Windows", "DNS"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Test a TCP port on Windows:"}, options: {en: ["Test-NetConnection host -Port 443", "ping -port 443", "ipconfig /port"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "tracert shows…"}, options: {en: ["the path of routers to a destination", "open files", "the DNS cache"]}, answer: 0}

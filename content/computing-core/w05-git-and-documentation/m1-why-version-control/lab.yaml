@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Install and configure Git."}
+  - {en: "Create kfl-tools with two script commits."}
+  - {en: "Add .gitignore."}
+  - {en: "Revert a bad commit; restore an uncommitted change."}
+seed_rules: []
+expected:
+  - "Repository has at least four commits including a revert; .gitignore covers reports/, *.log, .env; gitleaks-style scan of history finds nothing."
+  - "Commit messages are imperative summaries of one change each."
+  - "Variation: no, the token is still in history; revoke and replace the token now, then consider rewriting history; assume it was seen."
+rubric:
+  - {criterion: "Working repository and history", weight: 40}
+  - {criterion: "Undo used correctly", weight: 25}
+  - {criterion: "Good messages and hygiene", weight: 35}

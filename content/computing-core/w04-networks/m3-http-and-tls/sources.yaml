@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "Let's Encrypt certificate lifetime (90 days at time of writing; announced reductions)."

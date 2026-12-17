@@ -1,0 +1,6 @@
+kind: three-d
+budget_kb: 600
+tool: threejs
+objects: [internet, router-firewall, switch, staff-vlan, printer-vlan, camera-vlan, guest-vlan]
+text_alternative: true
+status: to-build

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "git switch -c new-branch…"}
+    options: {en: ["creates and switches to a new branch", "deletes a branch", "merges branches"]}
+    answer: 0
+    feedback: {en: "-c creates."}
+  - id: q2
+    type: single
+    prompt: {en: "Conflict markers <<<<<<< and >>>>>>> must be…"}
+    options: {en: ["removed after choosing the right content", "committed as they are", "ignored"]}
+    answer: 0
+    feedback: {en: "Edit, remove markers, add, commit."}
+  - id: q3
+    type: single
+    prompt: {en: "A pull request is…"}
+    options: {en: ["a proposal to merge a branch, with review", "downloading code", "a type of commit"]}
+    answer: 0
+    feedback: {en: "Review before merge."}
+licence: CC-BY-SA-4.0

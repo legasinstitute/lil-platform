@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 150
+steps:
+  - {en: "Laptop resolves api.courier.example (DNS)."}
+  - {en: "TCP handshake with the server."}
+  - {en: "TLS handshake: certificate checked."}
+  - {en: "HTTP GET travels via Freetown ISP, undersea cable, Europe."}
+  - {en: "Response 200 with shipment status returns."}
+text_alternative: true
+status: to-build

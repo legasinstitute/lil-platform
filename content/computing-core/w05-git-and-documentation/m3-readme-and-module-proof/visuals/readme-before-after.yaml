@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "A one-line README."}
+  - {en: "Add purpose and requirements."}
+  - {en: "Add install and usage with examples."}
+  - {en: "Add configuration, safety and troubleshooting."}
+  - {en: "Add contributing and licence."}
+text_alternative: true
+status: to-build
