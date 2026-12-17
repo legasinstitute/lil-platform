@@ -9,7 +9,7 @@ The checker inside every LIL Lab Kit. Python standard library only, works offlin
     lil-check busy           practice: keep one CPU core busy (--memory adds 500 MB)
     lil-check api            practice courier API on 127.0.0.1:8765 (token printed at start)
     lil-check vulnapp        practice vulnerable app on 127.0.0.1:8766 (Computing Core week 9)
-    lil-check w02-m1         check a lab (w01-m1, w01-m2, w02-m1, w03-m1, w03-m2, w04-m1, w04-m2, w04-m3, w05-m3, w06-m2, w06-final; os-w01-m1 to os-w04-project)
+    lil-check w02-m1         check a lab (w01-m1, w01-m2, w02-m1, w03-m1, w03-m2, w04-m1, w04-m2, w04-m3, w05-m3, w06-m2, w06-final; os-w01-m1 to os-w04-project; 16 Computing Core checks such as cc-w03-m3, cc-w08-m2, cc-w09-m4)
 
 Labs without an automatic check yet print a notice; tutors review those by hand.
 
@@ -24,3 +24,4 @@ Not yet: the three claims-pack images. Installers: see `labkits/installers/`.
 Answer keys are bundled so learners get instant feedback; they are formative. Graded projects are always reviewed by a tutor.
 
 Practice services listen on 127.0.0.1 only. Computing Core data is generated deterministically, so checks recompute answers from the same seed. Not yet in this version: the week 1 dashboard images (text readings instead) and the week 4 packet capture (on the course page).
+Computing Core checks run learner code (fee.py, report.sh, vulnapp.py) in a separate process with a time limit, against generated practice data in a temporary folder. Module 1 proof and the capstone are tutor-reviewed; their automatic pre-checks come in a later version.

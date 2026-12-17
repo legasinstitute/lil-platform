@@ -6,9 +6,10 @@ from . import __version__, doctor, seeds
 from .checks import CHECKS
 from .online_safety import CHECKS as OS_CHECKS, SEEDS as OS_SEEDS
 from . import cc_lab
+from .cc_checks import CHECKS as CC_CHECKS
 
 ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS, **cc_lab.SEEDS}
-ALL_CHECKS = {**CHECKS, **OS_CHECKS}
+ALL_CHECKS = {**CHECKS, **OS_CHECKS, **CC_CHECKS}
 from .paths import lil_home
 
 PLANNED = "This check is not in this Lab Kit version yet. Your tutor reviews this Mission by hand."
