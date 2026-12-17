@@ -1,0 +1,7 @@
+questions:
+  - id: q1
+    type: single   # single | multi | order | short
+    prompt: {en: "Question", fr: "Question"}
+    options: {en: ["A", "B"], fr: ["A", "B"]}
+    answer: 0
+    feedback: {en: "Why", fr: "Pourquoi"}
