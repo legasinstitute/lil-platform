@@ -1,0 +1,15 @@
+# Weekly Check: 10 questions drawn at random per learner from this bank.
+draw: 10
+questions:
+  - {id: w1, type: single, prompt: {en: "Which search finds the exact phrase only?"}, options: {en: ["\"cargo insurance\"", "cargo -insurance", "cargo OR insurance"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "filetype:pdf is useful for finding…"}, options: {en: ["official reports and forms", "videos", "only adverts"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A primary source is…"}, options: {en: ["the original record or document", "the most popular page", "the first search result"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "What should a research log record for each fact?"}, options: {en: ["claim, link, date read, publisher", "only the claim", "your opinion"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "The S in SIFT stands for…"}, options: {en: ["Stop", "Share", "Search"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Best tool to find where a photo first appeared?"}, options: {en: ["Reverse image search", "Spell checker", "Screenshot"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "A message says 'share before it is deleted'. That is…"}, options: {en: ["a reason to check before sharing", "proof it is true", "proof it is false"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Copyright applies…"}, options: {en: ["automatically when work is created", "only with a © sign", "only to books"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Which licence forbids changed versions?"}, options: {en: ["CC BY-ND", "CC BY", "CC0"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "What must never go into a public AI chat at work?"}, options: {en: ["Confidential or personal data", "General questions", "Public facts"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Who is responsible for a document drafted with AI?"}, options: {en: ["The person who publishes it", "The AI company", "Nobody"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "A screenshot of a news story cannot be found on the outlet's own site. Most likely verdict?"}, options: {en: ["Probably fabricated: treat as false until found", "Confirmed", "Share it anyway"]}, answer: 0}

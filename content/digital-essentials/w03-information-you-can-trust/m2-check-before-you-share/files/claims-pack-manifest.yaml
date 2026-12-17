@@ -1,0 +1,15 @@
+# Answer key and build list for the Lab Kit claims pack. All messages invented.
+# Images: choose openly licensed photos at build time and record source and first-publication date here.
+messages:
+  - {id: c1, text: "Queen Elizabeth II Quay closes Monday for two weeks. Share with all drivers!", verdict: unconfirmed, note: "No port authority notice; no news coverage. Correct action: check the port authority's official channels, do not reroute."}
+  - {id: c2, text: "Fuel price goes up 40% tomorrow. Fill every truck tonight.", verdict: false, note: "Same text found online years earlier about another country; no regulator notice."}
+  - {id: c3, text: "Photo: flooded road on the Bo highway today.", verdict: missing-context, note: "Real flood photo, but from a different place and year (image i1)."}
+  - {id: c4, text: "KFL is hiring 50 drivers. Pay 200,000 to register: call this number.", verdict: false, note: "Job scam pattern: fee to apply, no official channel. KFL never charges applicants."}
+  - {id: c5, text: "Road works on Wilkinson Road this week cause delays at peak hours.", verdict: confirmed, note: "Confirmed in the pack by an official notice document (n1) included as primary source."}
+  - {id: c6, text: "Screenshot of a news story: 'All trucks banned from the city centre from Friday'.", verdict: false, note: "Story does not exist on the outlet's own website; screenshot fonts and layout differ."}
+images:
+  - {id: i1, used_in: c3, licence: TBD-at-build, original_url: TBD, original_date: TBD}
+  - {id: i2, licence: TBD-at-build, original_url: TBD, original_date: TBD}
+  - {id: i3, licence: TBD-at-build, original_url: TBD, original_date: TBD}
+documents:
+  - {id: n1, title: "Invented city council roadworks notice (practice document, clearly marked)"}

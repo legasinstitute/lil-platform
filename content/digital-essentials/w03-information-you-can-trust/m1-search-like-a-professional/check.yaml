@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "You want only pages from government sites in Sierra Leone about vehicle imports. Which search?"}
+    options: {en: ["vehicle imports government", "site:gov.sl vehicle import", "\"vehicle\" -import"]}
+    answer: 1
+    feedback: {en: "site: limits results to one domain; gov.sl is Sierra Leone's government domain."}
+  - id: q2
+    type: single
+    prompt: {en: "Which is a primary source that a company is registered?"}
+    options: {en: ["A blog listing 'top companies'", "The company's entry on the official business registry", "A Facebook comment"]}
+    answer: 1
+    feedback: {en: "The registry entry is the original record. Others only talk about it."}
+  - id: q3
+    type: single
+    prompt: {en: "The first result is marked 'Sponsored'. This means…"}
+    options: {en: ["it is the most reliable", "someone paid for it to appear there", "Google checked it"]}
+    answer: 1
+    feedback: {en: "Ads are paid placements, and criminals buy them too. Check the address."}
+licence: CC-BY-SA-4.0

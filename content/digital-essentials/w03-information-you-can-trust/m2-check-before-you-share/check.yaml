@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "What is lateral reading?"}
+    options: {en: ["Reading the whole website carefully", "Leaving the site to see what others say about its source", "Reading only headlines"]}
+    answer: 1
+    feedback: {en: "Fact-checkers judge a source by what independent sources say about it, not by its own pages."}
+  - id: q2
+    type: single
+    prompt: {en: "A photo is real but from another country three years ago. Best verdict?"}
+    options: {en: ["Confirmed", "Missing context", "Fine to share"]}
+    answer: 1
+    feedback: {en: "The image is genuine, but the claim about it is not."}
+  - id: q3
+    type: single
+    prompt: {en: "A message with a ministry logo announces a price change. First check?"}
+    options: {en: ["Forward it to be safe", "Open the ministry's real website by typing its address", "Tap the link in the message"]}
+    answer: 1
+    feedback: {en: "Logos are easy to copy. Go to the official source yourself."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 120
+steps:
+  - {en: "tyre company: about 2 million results, mostly ads and directories."}
+  - {en: "\"Atlantic Tyre & Parts\": only pages with the exact name."}
+  - {en: "+ complaint OR scam OR fraud: pages discussing problems."}
+  - {en: "+ site:gov.sl: only official government pages; 6 results."}
+text_alternative: true
+status: to-build

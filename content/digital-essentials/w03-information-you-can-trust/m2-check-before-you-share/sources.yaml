@@ -1,0 +1,11 @@
+licence: CC-BY-SA-4.0
+adapted_from:
+  - title: "SIFT (The Four Moves)"
+    author: "Mike Caulfield"
+    url: "https://hapgood.us/2019/06/19/sift-the-four-moves/"
+    licence: "CC BY 4.0"
+    use: "Method names and sequence adapted; explanations and examples are original LIL writing."
+  - title: "Lateral reading research, Stanford History Education Group (Wineburg and McGrew)"
+    use: "Concept cited, no text reused."
+verify:
+  - "SIFT licence confirmed CC BY 4.0 on source page, 2026-12-17."

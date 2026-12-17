@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. Outcomes aligned to DigComp 2.2 (CC BY 4.0) area 1.1 and 1.2.
+verify:
+  - "Operator support (before:/after: in Google; OR and site: in Bing and DuckDuckGo) against current search engine help pages before release."
