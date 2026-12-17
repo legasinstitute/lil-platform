@@ -1,0 +1,8 @@
+kind: linked-view
+budget_kb: 200
+controls:
+  - {id: scale, en: "Scale", fr: "Échelle", range: [100, 200], step: 25}
+  - {id: resolution, en: "Resolution", fr: "Résolution", options: ["1920x1080 (recommended)", "1366x768", "1024x768"]}
+shows: {en: "The same paragraph: sharp when scale changes, blurred when resolution drops below the screen's native value.", fr: "Le même paragraphe : net quand l'échelle change, flou quand la résolution passe sous la valeur native de l'écran."}
+text_alternative: true
+status: to-build

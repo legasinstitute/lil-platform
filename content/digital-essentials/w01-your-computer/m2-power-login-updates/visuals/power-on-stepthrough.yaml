@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 150
+steps:
+  - {en: "You press the power button. Electricity reaches every part.", fr: "Vous appuyez sur le bouton. Le courant atteint chaque composant."}
+  - {en: "The firmware checks the parts are working.", fr: "Le micrologiciel vérifie que les composants fonctionnent."}
+  - {en: "The operating system is loaded from storage into memory.", fr: "Le système d'exploitation est chargé du stockage vers la mémoire."}
+  - {en: "The OS starts its services: network, sound, security.", fr: "Le système lance ses services : réseau, son, sécurité."}
+  - {en: "The sign-in screen asks who you are.", fr: "L'écran de connexion vous demande qui vous êtes."}
+text_alternative: true
+status: to-build
