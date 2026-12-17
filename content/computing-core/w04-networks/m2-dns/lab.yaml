@@ -1,0 +1,14 @@
+files: [files/dns-cases.md]
+steps:
+  - {en: "Look up five record types for two domains."}
+  - {en: "Compare resolvers and identify your own."}
+  - {en: "Solve three DNS cases."}
+seed_rules: []
+expected:
+  - "Lookups show command and answer for A, AAAA (or none), MX, TXT, NS."
+  - "Cases: 1 stale manual entry on router, 2 missing MX record, 3 expired domain registration."
+  - "Variation: caches keep the old answer until the TTL expires; wait, or flush local caches; lower TTL before planned changes."
+rubric:
+  - {criterion: "Correct use of DNS tools", weight: 40}
+  - {criterion: "Correct diagnoses", weight: 45}
+  - {criterion: "Variation", weight: 15}

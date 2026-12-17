@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "git add does what?"}
+    options: {en: ["stages changes for the next commit", "creates a repository", "uploads to GitHub"]}
+    answer: 0
+    feedback: {en: "Then git commit records them."}
+  - id: q2
+    type: single
+    prompt: {en: "Safest way to undo a commit already shared with others?"}
+    options: {en: ["git revert", "delete the .git folder", "edit history and force push"]}
+    answer: 0
+    feedback: {en: "Revert adds a new commit that undoes the old one."}
+  - id: q3
+    type: single
+    prompt: {en: "A secret was committed and pushed. Deleting it in the next commit…"}
+    options: {en: ["is not enough: rotate the secret", "solves it", "hides it from everyone"]}
+    answer: 0
+    feedback: {en: "History keeps it; treat it as leaked."}
+licence: CC-BY-SA-4.0

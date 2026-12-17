@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "An address 169.254.x.x means…"}
+    options: {en: ["DHCP failed", "a public address", "DNS works"]}
+    answer: 0
+    feedback: {en: "Windows assigns this when no DHCP server answers."}
+  - id: q2
+    type: single
+    prompt: {en: "ping 1.1.1.1 works but websites by name fail. Likely…"}
+    options: {en: ["DNS", "cable unplugged", "no IP address"]}
+    answer: 0
+    feedback: {en: "IP connectivity is fine; names are not resolving."}
+  - id: q3
+    type: single
+    prompt: {en: "A server does not answer ping. Is it down?"}
+    options: {en: ["Not necessarily: test the service port", "Yes, always", "Only on Linux"]}
+    answer: 0
+    feedback: {en: "Many servers block ICMP."}
+licence: CC-BY-SA-4.0

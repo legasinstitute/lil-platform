@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Laptop asks the resolver for www.kfl.example."}
+  - {en: "Resolver asks a root server: try the .example servers."}
+  - {en: "TLD servers: try kfl.example's authoritative servers."}
+  - {en: "Authoritative server: 203.0.113.10, TTL 3600."}
+  - {en: "Resolver caches it and answers the laptop."}
+text_alternative: true
+status: to-build

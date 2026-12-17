@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "Resolve-DnsName and Get-DnsClientServerAddress parameter names."

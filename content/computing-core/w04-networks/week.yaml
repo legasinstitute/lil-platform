@@ -1,0 +1,4 @@
+id: w04-networks
+title: {en: "Networks"}
+missions: [m1-ip-addresses-and-subnets, m2-dns, m3-http-and-tls, m4-troubleshooting]
+check: week-check.yaml

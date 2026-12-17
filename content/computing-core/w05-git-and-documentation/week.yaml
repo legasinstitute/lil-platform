@@ -1,0 +1,5 @@
+id: w05-git-and-documentation
+title: {en: "Git and documentation"}
+missions: [m1-why-version-control, m2-commits-branches-pull-requests, m3-readme-and-module-proof]
+check: week-check.yaml
+module_proof: true

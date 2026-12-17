@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which record lists a domain's mail servers?"}
+    options: {en: ["MX", "A", "CNAME"]}
+    answer: 0
+    feedback: {en: "MX = mail exchanger."}
+  - id: q2
+    type: single
+    prompt: {en: "TTL controls…"}
+    options: {en: ["how long an answer may be cached", "the website speed", "the password expiry"]}
+    answer: 0
+    feedback: {en: "Changes are seen everywhere only after caches expire."}
+  - id: q3
+    type: single
+    prompt: {en: "To ask a specific resolver on Windows:"}
+    options: {en: ["Resolve-DnsName name -Server 1.1.1.1", "ping -dns", "ipconfig /server"]}
+    answer: 0
+    feedback: {en: "Compare answers from different resolvers."}
+licence: CC-BY-SA-4.0

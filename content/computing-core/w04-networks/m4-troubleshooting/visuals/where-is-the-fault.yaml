@@ -1,0 +1,6 @@
+kind: decision-tree
+budget_kb: 100
+root: {en: 'Does the device have a valid IP address?'}
+branches: [link, address, gateway, internet, dns, service]
+text_alternative: true
+status: to-build

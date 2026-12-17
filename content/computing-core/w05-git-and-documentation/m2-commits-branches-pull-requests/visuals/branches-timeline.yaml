@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "main with three commits."}
+  - {en: "Two branches start from main."}
+  - {en: "Fatmata's branch merges first."}
+  - {en: "Kwame's branch conflicts on one line."}
+  - {en: "Conflict resolved; merge into main."}
+text_alternative: true
+status: to-build

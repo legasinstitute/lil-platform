@@ -1,0 +1,14 @@
+files: [files/subnet-quiz.csv]
+steps:
+  - {en: "Record your network settings."}
+  - {en: "Solve 10 subnet questions."}
+  - {en: "Design four Makeni subnets with rules."}
+seed_rules: []
+expected:
+  - "Subnet answers match the key for at least 9 of 10."
+  - "Makeni plan: four non-overlapping subnets inside 10.20.0.0/16, sized with growth, gateway and DHCP range each, guests to internet only, cameras isolated."
+  - "Variation: guest and printer networks are not separated by firewall rules; block guest VLAN to all internal subnets."
+rubric:
+  - {criterion: "Correct subnet calculations", weight: 45}
+  - {criterion: "Sound, secure network plan", weight: 40}
+  - {criterion: "Variation", weight: 15}

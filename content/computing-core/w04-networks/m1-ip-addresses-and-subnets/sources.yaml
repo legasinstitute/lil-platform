@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "RFC 1918 ranges; 3D model scale and device list against KFL story."

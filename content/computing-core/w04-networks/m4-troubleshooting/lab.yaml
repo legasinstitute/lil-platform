@@ -1,0 +1,15 @@
+files: [files/net-cases-spec.yaml, files/incident-note-template.md]
+steps:
+  - {en: "Run the seven steps on your own connection."}
+  - {en: "Diagnose five remote cases."}
+  - {en: "Write one incident note."}
+seed_rules: []
+expected:
+  - "Own troubleshooting shows real output for all seven steps."
+  - "Cases: 1 DHCP failure (169.254), 2 gateway reachable but ISP down, 3 DNS resolver failure, 4 service port closed (firewall), 5 wrong VLAN/cable; at least 4 of 5 correct with evidence."
+  - "Incident note: report, timeline, tests and results, cause, fix, prevention."
+  - "Variation: restarts can fix transient faults but destroy evidence, interrupt everyone, and hide recurring causes; diagnose first."
+rubric:
+  - {criterion: "Systematic method", weight: 35}
+  - {criterion: "Correct diagnoses", weight: 40}
+  - {criterion: "Incident note quality", weight: 25}

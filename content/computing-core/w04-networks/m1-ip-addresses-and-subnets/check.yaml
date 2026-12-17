@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "How many usable hosts in a /26?"}
+    options: {en: ["62", "64", "30"]}
+    answer: 0
+    feedback: {en: "64 addresses minus network and broadcast."}
+  - id: q2
+    type: single
+    prompt: {en: "Which address is private?"}
+    options: {en: ["10.4.7.20", "8.8.8.8", "41.191.2.10"]}
+    answer: 0
+    feedback: {en: "10.0.0.0/8 is private."}
+  - id: q3
+    type: single
+    prompt: {en: "The default gateway is…"}
+    options: {en: ["the router address used to leave the subnet", "the DNS server", "the Wi-Fi password"]}
+    answer: 0
+    feedback: {en: "Traffic for other networks goes to the gateway."}
+licence: CC-BY-SA-4.0

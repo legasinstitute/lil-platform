@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Push kfl-tools to a private GitHub repository."}
+  - {en: "Branch, change and open a PR."}
+  - {en: "Create and resolve a merge conflict."}
+  - {en: "Review and merge."}
+seed_rules: []
+expected:
+  - "History shows two feature branches merged and one resolved conflict; no conflict markers remain in any file."
+  - "PR descriptions state what, why and how tested."
+  - "Variation: protected main blocks force pushes and requires PRs with review and checks, so history cannot be overwritten."
+rubric:
+  - {criterion: "Branching and merging", weight: 35}
+  - {criterion: "Conflict resolved correctly", weight: 35}
+  - {criterion: "Professional PRs and review", weight: 30}

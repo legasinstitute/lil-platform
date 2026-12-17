@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A commit is…"}, options: {en: ["a snapshot of staged changes with a message", "a branch", "a server"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "git status shows…"}, options: {en: ["changed, staged and untracked files", "the network", "GitHub stars"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Undo a shared commit safely:"}, options: {en: ["git revert", "git reset --hard on main and force push", "delete the repo"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A .gitignore file…"}, options: {en: ["lists files Git should not track", "deletes files", "stores passwords"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Create and switch to a branch:"}, options: {en: ["git switch -c name", "git branch -d name", "git merge name"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A merge conflict means…"}, options: {en: ["two changes touched the same lines", "Git is broken", "the network failed"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "git pull…"}, options: {en: ["fetches and merges remote changes", "uploads commits", "creates a branch"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Branch protection on main…"}, options: {en: ["requires reviewed PRs and blocks force pushes", "deletes old branches", "makes code faster"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A good commit message is…"}, options: {en: ["an imperative summary of one change", "'stuff'", "the date only"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A README should include usage…"}, options: {en: ["with real examples", "only in the author's head", "nowhere"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "MIT is…"}, options: {en: ["a short permissive licence", "a Git command", "a file system"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "GitHub authentication for Git uses…"}, options: {en: ["CLI login, credential manager or SSH key", "your account password in scripts", "no authentication"]}, answer: 0}
