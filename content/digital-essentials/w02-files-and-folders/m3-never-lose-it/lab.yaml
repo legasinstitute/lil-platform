@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Draw a 3-2-1 plan for the front-desk laptop.", fr: "Dessiner un plan 3-2-1 pour l'ordinateur de l'accueil."}
+  - {en: "Back up the KFL folder into backup_YYYY-MM-DD.", fr: "Sauvegarder le dossier KFL dans backup_AAAA-MM-JJ."}
+  - {en: "Delete one file and restore it from the backup.", fr: "Supprimer un fichier et le restaurer depuis la sauvegarde."}
+  - {en: "Start a backup log.", fr: "Commencer un journal de sauvegarde."}
+  - {en: "Share a test file as viewer, switch to editor, back to viewer.", fr: "Partager un fichier test en lecteur, passer en éditeur, revenir en lecteur."}
+seed_rules:
+  - "Lab Kit creates Documents/LIL/W02/pretend-usb for learners without external storage."
+  - "No real learner or KFL personal data is shared; the test file is created by the learner and contains no personal data."
+expected:
+  - "Plan names 3 copies, 2 media, 1 off-site location and a frequency."
+  - "backup_YYYY-MM-DD folder present with the same file count as KFL; log has one line with restore tested = yes."
+  - "Variation: offers viewer access to the delivery-notes folder only, explains least access, offers to add more if a real need appears."

@@ -1,0 +1,8 @@
+kind: linked-views
+budget_kb: 120
+views:
+  - {id: tree, en: "Folder tree", fr: "Arborescence"}
+  - {id: path, en: "Path bar (Windows and Ubuntu)", fr: "Barre de chemin (Windows et Ubuntu)"}
+behaviour: {en: "Clicking a folder in the tree builds its path one segment at a time in both styles; typing a path highlights the folder.", fr: "Cliquer sur un dossier construit son chemin segment par segment dans les deux styles ; saisir un chemin surligne le dossier."}
+text_alternative: true
+status: to-build

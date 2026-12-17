@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Your only copy is on the laptop and a synced cloud folder. Ransomware scrambles the laptop files. What happens to the cloud copy?", fr: "Votre seule copie est sur l'ordinateur et dans un dossier cloud synchronisé. Un rançongiciel chiffre les fichiers de l'ordinateur. Qu'arrive-t-il à la copie cloud ?"}
+    options: {en: ["It stays safe automatically", "It is likely scrambled too, unless you restore an older version", "It is deleted by the cloud provider"], fr: ["Elle reste protégée automatiquement", "Elle est probablement chiffrée aussi, sauf si vous restaurez une version antérieure", "Le fournisseur la supprime"]}
+    answer: 1
+    feedback: {en: "Sync copies the damage. Version history and an unsynced copy save you.", fr: "La synchronisation copie les dégâts. L'historique des versions et une copie non synchronisée vous sauvent."}
+  - id: q2
+    type: single
+    prompt: {en: "What does the '1' in 3-2-1 mean?", fr: "Que signifie le « 1 » de 3-2-1 ?"}
+    options: {en: ["One copy in another place", "One backup per year", "One password"], fr: ["Une copie dans un autre lieu", "Une sauvegarde par an", "Un mot de passe"]}
+    answer: 0
+    feedback: {en: "A fire or theft at the office should not take every copy.", fr: "Un incendie ou un vol au bureau ne doit pas emporter toutes les copies."}
+  - id: q3
+    type: single
+    prompt: {en: "A supplier needs to read one price list. Which sharing setting?", fr: "Un fournisseur doit lire une grille tarifaire. Quel partage ?"}
+    options: {en: ["Anyone with the link, editor", "That person only, viewer", "Whole organisation, editor"], fr: ["Toute personne disposant du lien, éditeur", "Cette personne uniquement, lecteur", "Toute l'organisation, éditeur"]}
+    answer: 1
+    feedback: {en: "Least access: the right person, the smallest permission.", fr: "Le moindre accès : la bonne personne, le plus petit droit."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which name follows the KFL rule?", fr: "Quel nom respecte la règle de KFL ?"}
+    options: {en: ["Invoice Jan FINAL.pdf", "2027-01-14_invoice_sierra-cement.pdf", "14-1-27 invoice.pdf"], fr: ["Invoice Jan FINAL.pdf", "2027-01-14_invoice_sierra-cement.pdf", "14-1-27 invoice.pdf"]}
+    answer: 1
+    feedback: {en: "Date first as year-month-day, lowercase words, hyphens inside parts, underscores between parts.", fr: "La date d'abord en année-mois-jour, des minuscules, des traits d'union dans les parties, des tirets bas entre elles."}
+  - id: q2
+    type: single
+    prompt: {en: "You see `statement.pdf.exe` in Downloads. What is it most likely to be?", fr: "Vous voyez `statement.pdf.exe` dans Téléchargements. De quoi s'agit-il probablement ?"}
+    options: {en: ["A PDF document", "A program disguised as a document", "A photo"], fr: ["Un document PDF", "Un programme déguisé en document", "Une photo"]}
+    answer: 1
+    feedback: {en: "Only the last extension counts. `.exe` is a program. Do not open it; report it.", fr: "Seule la dernière extension compte. `.exe` est un programme. Ne l'ouvrez pas ; signalez-le."}
+  - id: q3
+    type: single
+    prompt: {en: "Why put the date first as YYYY-MM-DD?", fr: "Pourquoi mettre la date d'abord au format AAAA-MM-JJ ?"}
+    options: {en: ["It looks official", "Files then sort by date automatically", "Windows requires it"], fr: ["Cela fait officiel", "Les fichiers se trient alors par date automatiquement", "Windows l'exige"]}
+    answer: 1
+    feedback: {en: "Alphabetical order and date order become the same.", fr: "L'ordre alphabétique et l'ordre chronologique deviennent identiques."}
+licence: CC-BY-SA-4.0

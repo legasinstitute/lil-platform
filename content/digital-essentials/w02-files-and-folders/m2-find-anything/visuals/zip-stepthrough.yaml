@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Three files: 2 MB, 1.5 MB and 0.5 MB.", fr: "Trois fichiers : 2 Mo, 1,5 Mo et 0,5 Mo."}
+  - {en: "Compress: they are packed into one file and repeated patterns are shrunk.", fr: "Compression : ils sont réunis en un fichier et les motifs répétés sont réduits."}
+  - {en: "One ZIP travels as a single attachment.", fr: "Un seul ZIP voyage comme une pièce jointe."}
+  - {en: "Extract: the three original files come back, unchanged.", fr: "Extraction : les trois fichiers d'origine reviennent, intacts."}
+text_alternative: true
+status: to-build
