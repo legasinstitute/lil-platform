@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A supplier's bank details changed by a fraudster is mainly a breach of…"}
+    options: {en: ["integrity", "availability", "confidentiality"]}
+    answer: 0
+    feedback: {en: "The data was altered."}
+  - id: q2
+    type: single
+    prompt: {en: "Risk is commonly scored as…"}
+    options: {en: ["likelihood x impact", "cost + time", "number of users"]}
+    answer: 0
+    feedback: {en: "Both matter."}
+  - id: q3
+    type: single
+    prompt: {en: "A monthly restore test is which kind of control?"}
+    options: {en: ["corrective (it proves recovery works)", "preventive", "physical"]}
+    answer: 0
+    feedback: {en: "Backups and restores recover after an incident."}
+licence: CC-BY-SA-4.0

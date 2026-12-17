@@ -1,0 +1,15 @@
+files: [files/tickets.md, files/change-record-template.md, files/incident-sim.md]
+steps:
+  - {en: "Rewrite five tickets with priorities."}
+  - {en: "Write a change record for deploying report.py."}
+  - {en: "Handle the simulated incident with updates, escalation and review."}
+seed_rules: []
+expected:
+  - "Tickets include affected users, exact symptom, time, tried steps, impact, priority with reason."
+  - "Change record has risk, test evidence, schedule, communication, rollback, approval."
+  - "Incident: early status update, mitigation before root cause, escalation at the right point, blameless review with owned actions."
+  - "Variation: change record and approval, communication, testing, version control of config, post-incident review."
+rubric:
+  - {criterion: "Actionable tickets", weight: 25}
+  - {criterion: "Complete change record", weight: 35}
+  - {criterion: "Incident handling and review", weight: 40}

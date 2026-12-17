@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Ransomware encrypting the database mainly harms…"}, options: {en: ["availability", "confidentiality only", "nothing"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Payroll readable by all staff is a…"}, options: {en: ["confidentiality problem", "availability problem", "performance problem"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Accepting a risk should be…"}, options: {en: ["documented and approved by someone with authority", "silent", "done by interns"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "RBAC gives permissions to…"}, options: {en: ["roles, and people get roles", "each file separately", "everyone"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A service account should…"}, options: {en: ["have only needed rights and no interactive login", "be in the admin group", "share a person's password"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "SHA-256 output is…"}, options: {en: ["a fixed-length fingerprint", "encrypted data you can decrypt", "a key"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Digital signatures prove…"}, options: {en: ["who signed and that data was not changed", "that data is secret", "nothing"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Passwords should be stored as…"}, options: {en: ["slow salted hashes (bcrypt, Argon2)", "AES-encrypted text", "plain text"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "SQL injection is fixed by…"}, options: {en: ["parameterised queries", "hiding the page", "longer URLs"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "XSS is prevented mainly by…"}, options: {en: ["encoding output", "more RAM", "IPv6"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Credential stuffing is stopped mainly by…"}, options: {en: ["MFA and unique passwords", "bigger disks", "DNS"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Defence in depth means…"}, options: {en: ["multiple layers of controls", "one firewall", "no logs"]}, answer: 0}

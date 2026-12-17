@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Authorisation is…"}
+    options: {en: ["what you are allowed to do after logging in", "proving who you are", "recording actions"]}
+    answer: 0
+    feedback: {en: "Authentication first, then authorisation."}
+  - id: q2
+    type: single
+    prompt: {en: "Separation of duties means…"}
+    options: {en: ["no one person can both create and approve a payment", "everyone shares a login", "admins work alone"]}
+    answer: 0
+    feedback: {en: "It prevents fraud and errors."}
+  - id: q3
+    type: single
+    prompt: {en: "A contractor left last month and still has an account. You…"}
+    options: {en: ["disable it now and review what it accessed", "keep it in case they return", "rename it"]}
+    answer: 0
+    feedback: {en: "Leaver accounts are a common way in."}
+licence: CC-BY-SA-4.0

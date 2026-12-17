@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "age tool availability on Ubuntu 24.04 (apt package 'age') and ssh-keygen -Y sign/verify syntax."

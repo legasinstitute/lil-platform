@@ -1,0 +1,7 @@
+kind: h5p-branching
+budget_kb: 300
+start: {en: 'You find the office manager password in a script on the file server.'}
+branches: [use-it, ignore-it, report-and-rotate]
+further_scenes: [read-partner-email-request, supplier-portal-flaw]
+text_alternative: true
+status: to-build

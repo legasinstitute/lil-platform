@@ -1,0 +1,14 @@
+# Practice accounts created by messy-accounts.sh (all prefixed kfl-). Invented.
+accounts:
+  - {user: kfl-kwame, groups: [sudo], role: "IT lead", key: keep}
+  - {user: kfl-ama, groups: [sudo], role: "IT support", key: keep}
+  - {user: kfl-hawa, groups: [sudo, finance], role: "Accounts", key: remove-admin}
+  - {user: kfl-abu, groups: [sudo], role: "Dispatcher", key: remove-admin}
+  - {user: kfl-temp, groups: [sudo], role: "unknown, created 2024", key: lock}
+  - {user: kfl-contractor, groups: [sudo], role: "left 2026-11", key: lock}
+  - {user: kfl-backup, groups: [], role: "service account, has bash shell", key: nologin}
+  - {user: kfl-courier-sync, groups: [sudo], role: "service account", key: remove-admin-and-nologin}
+  - {user: kfl-drivers, groups: [], role: "shared login used by 9 drivers", key: lock}
+  - {user: kfl-mariama, groups: [managers], role: "Office manager", key: keep}
+  - {user: kfl-fatmata, groups: [finance, approvers], role: "Accounts, also approves payments", key: remove-approvers}
+  - {user: kfl-musa, groups: [operations], role: "Driver supervisor", key: keep}

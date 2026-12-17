@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Database: shipments and payments."}
+  - {en: "Logs: errors and failed logins."}
+  - {en: "API JSON: missing scans."}
+  - {en: "Network: DNS, HTTPS, certificate days."}
+  - {en: "Disk: free space. All combined into one page."}
+text_alternative: true
+status: to-build

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Under most computer misuse laws, testing a website for flaws without permission is…"}
+    options: {en: ["an offence even with good intentions", "legal if you report it", "legal if you are a student"]}
+    answer: 0
+    feedback: {en: "Permission must come first."}
+  - id: q2
+    type: single
+    prompt: {en: "Which Part of Sierra Leone's 2021 Act lists the offences?"}
+    options: {en: ["Part VI", "Part I", "Part VII"]}
+    answer: 0
+    feedback: {en: "Part VI: Offences, starting with unauthorised access (s.33)."}
+  - id: q3
+    type: single
+    prompt: {en: "An admin reads a colleague's email out of curiosity. This is…"}
+    options: {en: ["a misuse of access", "fine because they have access", "required for monitoring"]}
+    answer: 0
+    feedback: {en: "Access is for documented work purposes only."}
+licence: CC-BY-SA-4.0

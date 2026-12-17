@@ -1,0 +1,16 @@
+files: [files/messy-accounts-spec.yaml]
+steps:
+  - {en: "Create the practice accounts in the Linux lab."}
+  - {en: "Review and record decisions with reasons."}
+  - {en: "Apply decisions."}
+  - {en: "Design a five-role RBAC matrix with separation of duties."}
+seed_rules:
+  - "The script only creates users prefixed 'kfl-' in the learner's own lab; lil-check never touches other accounts."
+expected:
+  - "Final state: leaver and temp locked or removed, only IT in sudo, service accounts with nologin shell, no shared accounts."
+  - "Review CSV has a reason for every decision."
+  - "Variation: a separate admin account or a request process (or managed software catalogue); daily account stays standard."
+rubric:
+  - {criterion: "Correct account decisions", weight: 45}
+  - {criterion: "Evidence and reasons", weight: 25}
+  - {criterion: "Sound role design", weight: 30}

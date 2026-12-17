@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which is one-way?"}
+    options: {en: ["Hashing", "Symmetric encryption", "Asymmetric encryption"]}
+    answer: 0
+    feedback: {en: "You cannot recover data from a hash."}
+  - id: q2
+    type: single
+    prompt: {en: "To send a file only Ama can open, encrypt it with…"}
+    options: {en: ["Ama's public key", "your private key", "Ama's private key"]}
+    answer: 0
+    feedback: {en: "Only her private key decrypts it."}
+  - id: q3
+    type: single
+    prompt: {en: "Why add a salt to password hashes?"}
+    options: {en: ["identical passwords get different hashes", "to make them shorter", "to allow decryption"]}
+    answer: 0
+    feedback: {en: "Salts defeat precomputed tables and reveal nothing about reuse."}
+licence: CC-BY-SA-4.0

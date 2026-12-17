@@ -1,0 +1,18 @@
+files: [files/crypto-exercises.md]
+steps:
+  - {en: "Hash and compare files."}
+  - {en: "Encrypt and decrypt with age key pairs."}
+  - {en: "Sign and verify with an SSH key."}
+  - {en: "Demonstrate salted vs unsalted hashes in Python."}
+  - {en: "Write guidance for Hawa."}
+seed_rules:
+  - "Exercises use practice files only; never real payroll or personal data."
+expected:
+  - "Log shows changed hash after a one-character edit; successful decrypt; signature verify OK then FAIL after change; salted hashes differ for equal passwords."
+  - "No private key file in any commit; .gitignore covers keys."
+  - "Guidance: encrypt to the accountant's public key, share the hash or sign, send via a different channel, never plain email."
+  - "Variation: passwords must be hashed with a slow salted algorithm (bcrypt/Argon2), never reversible; use a reset link instead of sending passwords."
+rubric:
+  - {criterion: "Correct use of tools", weight: 45}
+  - {criterion: "Understanding shown in log", weight: 30}
+  - {criterion: "Safe practical guidance", weight: 25}

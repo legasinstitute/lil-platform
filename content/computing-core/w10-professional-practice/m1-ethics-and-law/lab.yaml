@@ -1,0 +1,14 @@
+files: [files/law-cases.md]
+steps:
+  - {en: "Map six cases to the Act's offences."}
+  - {en: "Play the branching scenario."}
+  - {en: "Write a ten-rule admin code of conduct."}
+seed_rules: []
+expected:
+  - "At least 5 of 6 cases mapped to the right section (or correctly 'none'), with reasons."
+  - "Code of conduct covers need-to-know access, no testing without permission, no copying data, reporting mistakes, protecting credentials."
+  - "Variation: refuse clearly; it would be unauthorised access/interception and a breach of trust and employment terms; suggest he talks to her."
+rubric:
+  - {criterion: "Correct legal mapping", weight: 40}
+  - {criterion: "Ethical reasoning", weight: 30}
+  - {criterion: "Practical code of conduct", weight: 30}

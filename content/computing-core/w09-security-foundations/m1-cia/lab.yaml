@@ -1,0 +1,15 @@
+files: [files/info-items.csv]
+steps:
+  - {en: "Classify 15 information items with CIA."}
+  - {en: "Write an 8-entry risk register sorted by score."}
+  - {en: "Add three control types for the top three risks."}
+seed_rules: []
+expected:
+  - "Classifications match the key for at least 12 of 15."
+  - "Register entries are specific (named asset, real vulnerability), scores = likelihood x impact, owners named."
+  - "Top three risks each have preventive, detective and corrective controls."
+  - "Variation: automated attacks hit everyone; e.g. phishing, ransomware, mobile money fraud; small firms have weaker defences."
+rubric:
+  - {criterion: "Correct classification", weight: 25}
+  - {criterion: "Quality of risk entries", weight: 45}
+  - {criterion: "Appropriate controls", weight: 30}

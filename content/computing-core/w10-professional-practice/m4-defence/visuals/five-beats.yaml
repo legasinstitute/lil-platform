@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "0:00 the problem."}
+  - {en: "0:40 live run."}
+  - {en: "2:00 something goes wrong, handled."}
+  - {en: "3:00 how it is built and tested."}
+  - {en: "4:15 limits and next steps."}
+text_alternative: true
+status: to-build

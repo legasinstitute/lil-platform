@@ -1,0 +1,20 @@
+files: [files/capstone-brief.md]
+steps:
+  - {en: "Seed the capstone."}
+  - {en: "Build kfl-daily in five or more PRs."}
+  - {en: "Write tests for eight or more functions with passing CI."}
+  - {en: "Write README, change record and toolkit report."}
+  - {en: "Run lil-check and submit."}
+seed_rules:
+  - "All data is invented; health checks target only the local practice servers started by lil-check."
+expected:
+  - "lil-check cc-capstone: all five sections correct for the hidden date or reported 'unavailable' when data is missing; exit codes correct; no secrets in repository or history."
+  - "Tests: 8+ functions, CI passing on the latest commit."
+  - "Documentation: README, --help, change record, toolkit report with design, testing, security and limits."
+  - "Variation: SMTP credentials from environment or a secrets store, TLS to the mail server, retry with backoff, failure logged and alerted, report still saved to disk."
+rubric:
+  - {criterion: "Correctness of the five sections", weight: 35}
+  - {criterion: "Robustness and security practice", weight: 20}
+  - {criterion: "Tests and CI", weight: 15}
+  - {criterion: "Git practice", weight: 10}
+  - {criterion: "Documentation and toolkit report", weight: 20}

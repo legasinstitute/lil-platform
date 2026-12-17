@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "02:05 alert: courier sync failing."}
+  - {en: "02:08 acknowledged; triage: deliveries not updating."}
+  - {en: "02:12 status message to Kwame and dispatch."}
+  - {en: "02:30 mitigated: restarted with previous token."}
+  - {en: "Next day: blameless review, actions owned."}
+text_alternative: true
+status: to-build

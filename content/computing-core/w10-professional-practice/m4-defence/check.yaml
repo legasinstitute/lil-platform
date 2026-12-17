@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "If your live demo fails, you should…"}
+    options: {en: ["stay calm, explain, use the planned backup", "end the defence", "blame the network"]}
+    answer: 0
+    feedback: {en: "Handling problems well is part of the assessment."}
+  - id: q2
+    type: single
+    prompt: {en: "A strong answer when you do not know is…"}
+    options: {en: ["'I don't know, here is how I would find out'", "a confident guess", "changing the subject"]}
+    answer: 0
+    feedback: {en: "Honesty with a method."}
+  - id: q3
+    type: single
+    prompt: {en: "The first beat of the demo should be…"}
+    options: {en: ["the problem, in one sentence", "the code", "the licence"]}
+    answer: 0
+    feedback: {en: "Start with why."}
+licence: CC-BY-SA-4.0

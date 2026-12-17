@@ -1,0 +1,4 @@
+id: w09-security-foundations
+title: {en: "Security foundations"}
+missions: [m1-cia, m2-authentication-and-least-privilege, m3-encryption-basics, m4-common-attacks-and-defences]
+check: week-check.yaml
