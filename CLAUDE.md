@@ -7,6 +7,7 @@ Instructions for Claude and other agents working in this repository.
 - Never write secrets, tokens, passwords or real learner data into any file. Use placeholders such as `CHANGE_ME` and document where the real value is stored (GitHub Actions secrets or the server vault).
 - Pin versions for every tool, image, action and package.
 - Course content follows `content/_templates/` exactly; run `python3 tools/validate_content.py` before committing content.
-- English and French are both required for anything learners or staff read.
+- English only for launch. Do not write new French or other translations until the owner asks; existing French files stay and are checked if present.
+- The owner signs off content as subject expert. Never fill in `signoff` yourself.
 - Brand: follow the LIL design system (teal, coral, sand; Fraunces, Atkinson Hyperlegible, JetBrains Mono). No gradient blobs.
 - Keep changes small and reviewable: one concern per pull request.
