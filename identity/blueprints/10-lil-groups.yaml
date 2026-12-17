@@ -1,0 +1,20 @@
+# LIL roles as authentik groups (Console and Access Architecture v1.0, permission matrix).
+# Apps read the `groups` claim; nobody gets access to anything without a group.
+# Only the CEO and second admin (lil-admin) may add people to groups, via the LIL Console.
+version: 1
+metadata:
+  name: LIL - Roles and groups
+entries:
+  - {model: authentik_core.group, identifiers: {name: lil-admin}, attrs: {is_superuser: true, attributes: {lil_role: admin, label_en: "Site administrator", label_fr: "Administrateur du site"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-academic-lead}, attrs: {is_superuser: false, attributes: {lil_role: academic_lead, label_en: "Academic Lead", label_fr: "Responsable pédagogique"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-author}, attrs: {is_superuser: false, attributes: {lil_role: author, label_en: "Subject expert / author", label_fr: "Expert / auteur"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-lab-engineer}, attrs: {is_superuser: false, attributes: {lil_role: lab_engineer, label_en: "Lab Engineer", label_fr: "Ingénieur des labos"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-platform-lead}, attrs: {is_superuser: false, attributes: {lil_role: platform_lead, label_en: "Platform Lead", label_fr: "Responsable plateforme"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-tutor}, attrs: {is_superuser: false, attributes: {lil_role: tutor, label_en: "Tutor / marker", label_fr: "Tuteur / correcteur"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-community-lead}, attrs: {is_superuser: false, attributes: {lil_role: community_lead, label_en: "Community and Trust Lead", label_fr: "Responsable communauté et confiance"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-dsl}, attrs: {is_superuser: false, attributes: {lil_role: dsl, label_en: "Designated Safeguarding Lead", label_fr: "Référent protection"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-qa-lead}, attrs: {is_superuser: false, attributes: {lil_role: qa_lead, label_en: "QA and Accessibility Lead", label_fr: "Responsable qualité et accessibilité"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-ops-finance}, attrs: {is_superuser: false, attributes: {lil_role: ops_finance, label_en: "Operations and Finance", label_fr: "Opérations et finances"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-vendor}, attrs: {is_superuser: false, attributes: {lil_role: vendor, label_en: "Vendor", label_fr: "Fournisseur"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-partner}, attrs: {is_superuser: false, attributes: {lil_role: partner, label_en: "Partner", label_fr: "Partenaire"}}}
+  - {model: authentik_core.group, identifiers: {name: lil-learner}, attrs: {is_superuser: false, attributes: {lil_role: learner, label_en: "Learner", label_fr: "Apprenant"}}}
