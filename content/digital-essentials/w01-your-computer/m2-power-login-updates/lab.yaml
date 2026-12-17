@@ -1,0 +1,10 @@
+files: []
+steps:
+  - {en: "Check for and install updates; restart if needed.", fr: "Rechercher et installer les mises à jour ; redémarrer si nécessaire."}
+  - {en: "Record the date and what was installed.", fr: "Noter la date et ce qui a été installé."}
+  - {en: "Lock and unlock with the keyboard shortcut five times.", fr: "Verrouiller et déverrouiller cinq fois avec le raccourci."}
+  - {en: "Set automatic screen lock to 5 minutes.", fr: "Régler le verrouillage automatique à 5 minutes."}
+  - {en: "Write the 8-line power and updates note.", fr: "Rédiger la note de 8 lignes sur l'alimentation et les mises à jour."}
+seed_rules: []
+expected:
+  - "Update record with date; screen lock at 5 minutes or less; note covers lock, sleep, restart, shut down, weekly updates."

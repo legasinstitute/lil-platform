@@ -1,0 +1,25 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which part holds your files even when the computer is switched off?", fr: "Quel composant conserve vos fichiers même quand l'ordinateur est éteint ?"}
+    options: {en: ["Memory (RAM)", "Storage (SSD or hard disk)", "Processor (CPU)"], fr: ["Mémoire vive (RAM)", "Stockage (SSD ou disque dur)", "Processeur (CPU)"]}
+    answer: 1
+    feedback: {en: "Storage is the filing cabinet: it keeps files without power. Memory is emptied when you switch off.", fr: "Le stockage est l'armoire : il garde les fichiers sans courant. La mémoire se vide à l'extinction."}
+  - id: q2
+    type: single
+    prompt: {en: "Your laptop slows down when you open many browser tabs. Which part is most likely too small?", fr: "Votre ordinateur ralentit quand vous ouvrez beaucoup d'onglets. Quel composant est sans doute trop petit ?"}
+    options: {en: ["Memory (RAM)", "Battery", "HDMI port"], fr: ["Mémoire vive (RAM)", "Batterie", "Port HDMI"]}
+    answer: 0
+    feedback: {en: "Every open tab sits in memory, the desk. A small desk means constant shuffling.", fr: "Chaque onglet ouvert occupe la mémoire, le bureau. Un petit bureau oblige à tout déplacer sans cesse."}
+  - id: q3
+    type: single
+    prompt: {en: "A checklist says \"RAM: 8\". What is wrong?", fr: "Une fiche indique « RAM : 8 ». Qu'est-ce qui ne va pas ?"}
+    options: {en: ["Nothing", "The unit is missing (8 GB)", "RAM is not recorded on checklists"], fr: ["Rien", "L'unité manque (8 Go)", "La RAM ne figure pas sur les fiches"]}
+    answer: 1
+    feedback: {en: "Always write the unit. 8 MB and 8 GB are a thousand times apart.", fr: "Écrivez toujours l'unité. 8 Mo et 8 Go diffèrent d'un facteur mille."}
+  - id: q4
+    type: single
+    prompt: {en: "Which port would you use to connect a projector?", fr: "Quel port utiliseriez-vous pour brancher un projecteur ?"}
+    options: {en: ["HDMI", "Headphone socket", "Charging port"], fr: ["HDMI", "Prise casque", "Port de charge"]}
+    answer: 0
+    feedback: {en: "HDMI carries picture and sound to a screen or projector.", fr: "Le HDMI transmet l'image et le son vers un écran ou un projecteur."}

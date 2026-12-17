@@ -1,0 +1,19 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "You are going to a 10-minute meeting and leaving your laptop on your desk. What do you do?", fr: "Vous partez en réunion 10 minutes et laissez votre ordinateur sur le bureau. Que faites-vous ?"}
+    options: {en: ["Nothing, it is only 10 minutes", "Lock it (Windows + L or Super + L)", "Shut it down"], fr: ["Rien, ce n'est que 10 minutes", "Je le verrouille (Windows + L ou Super + L)", "Je l'éteins"]}
+    answer: 1
+    feedback: {en: "Lock every time you walk away. Your work stays open and nobody else can use it.", fr: "Verrouillez chaque fois que vous vous éloignez. Votre travail reste ouvert et personne ne peut l'utiliser."}
+  - id: q2
+    type: single
+    prompt: {en: "Wi-Fi will not connect and a program is frozen. What should you try first?", fr: "Le Wi-Fi ne se connecte plus et un programme est figé. Que tentez-vous d'abord ?"}
+    options: {en: ["Restart", "Sleep", "Buy a new laptop"], fr: ["Redémarrer", "Mettre en veille", "Acheter un nouvel ordinateur"]}
+    answer: 0
+    feedback: {en: "A restart clears everything and starts fresh; it fixes many small problems.", fr: "Le redémarrage vide tout et repart à neuf ; il règle beaucoup de petits problèmes."}
+  - id: q3
+    type: single
+    prompt: {en: "Why do updates matter for security?", fr: "Pourquoi les mises à jour comptent-elles pour la sécurité ?"}
+    options: {en: ["They add new colours", "They repair security holes attackers already know about", "They make the battery bigger"], fr: ["Elles ajoutent des couleurs", "Elles réparent des failles que les attaquants connaissent déjà", "Elles agrandissent la batterie"]}
+    answer: 1
+    feedback: {en: "Unpatched software is one of the most common ways attackers get in.", fr: "Les logiciels non mis à jour sont l'une des portes d'entrée les plus courantes des attaquants."}

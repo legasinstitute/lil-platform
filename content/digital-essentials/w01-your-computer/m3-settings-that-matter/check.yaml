@@ -1,0 +1,19 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Text is too small to read. What is the best fix?", fr: "Le texte est trop petit. Quelle est la meilleure solution ?"}
+    options: {en: ["Lower the screen resolution", "Increase the display scale or text size", "Turn on night light"], fr: ["Baisser la résolution", "Augmenter l'échelle ou la taille du texte", "Activer l'éclairage nocturne"]}
+    answer: 1
+    feedback: {en: "Scale keeps the picture sharp; a lower resolution blurs it.", fr: "L'échelle garde l'image nette ; une résolution plus basse la rend floue."}
+  - id: q2
+    type: single
+    prompt: {en: "Can menus be in English while the keyboard types French AZERTY?", fr: "Peut-on avoir les menus en anglais et un clavier français AZERTY ?"}
+    options: {en: ["Yes, display language and keyboard layout are separate", "No, they must match"], fr: ["Oui, la langue d'affichage et le clavier sont indépendants", "Non, ils doivent correspondre"]}
+    answer: 0
+    feedback: {en: "They are separate settings; switch layouts with Windows + Space or Super + Space.", fr: "Ce sont deux réglages distincts ; changez de clavier avec Windows + Espace ou Super + Espace."}
+  - id: q3
+    type: single
+    prompt: {en: "Which setting saves the most battery?", fr: "Quel réglage économise le plus la batterie ?"}
+    options: {en: ["Turning the screen off after a few minutes", "Bigger mouse pointer", "High contrast"], fr: ["Éteindre l'écran après quelques minutes", "Pointeur plus gros", "Contraste élevé"]}
+    answer: 0
+    feedback: {en: "The screen is one of the biggest users of battery.", fr: "L'écran est l'un des plus gros consommateurs de batterie."}

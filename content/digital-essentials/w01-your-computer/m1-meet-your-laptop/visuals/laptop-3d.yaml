@@ -1,0 +1,13 @@
+kind: 3d-model            # Visual Learning Standard, kind 5
+tool: three.js viewer + Blender model
+budget_kb: 2000
+parts:
+  - {id: cpu, en: "Processor (CPU): does the thinking", fr: "Processeur (CPU) : réfléchit"}
+  - {id: ram, en: "Memory (RAM): the desk you work on", fr: "Mémoire vive (RAM) : votre bureau de travail"}
+  - {id: ssd, en: "Storage (SSD): the filing cabinet", fr: "Stockage (SSD) : l'armoire de classement"}
+  - {id: battery, en: "Battery", fr: "Batterie"}
+  - {id: ports, en: "Ports: USB, HDMI, audio, charging", fr: "Ports : USB, HDMI, audio, charge"}
+  - {id: wifi, en: "Wi-Fi and Bluetooth antenna", fr: "Antenne Wi-Fi et Bluetooth"}
+text_alternative: true
+reduced_motion: "static exploded view with labels"
+status: to-build

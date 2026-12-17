@@ -1,0 +1,11 @@
+files: [files/kfl-settings-record.en.md, files/kfl-settings-record.fr.md]
+steps:
+  - {en: "Set up Fatmata's profile and record each change.", fr: "Préparer le profil de Fatmata et noter chaque changement."}
+  - {en: "Turn the screen reader on for one minute, then off.", fr: "Activer le lecteur d'écran une minute, puis le désactiver."}
+  - {en: "Set up Jean-Paul's profile (French, AZERTY) and record each change.", fr: "Préparer le profil de Jean-Paul (français, AZERTY) et noter chaque changement."}
+  - {en: "Switch keyboard layouts with the shortcut and type the sample sentence.", fr: "Changer de clavier avec le raccourci et taper la phrase d'exemple."}
+  - {en: "Restore your own preferred settings and save the record.", fr: "Rétablir vos réglages préférés et enregistrer la fiche."}
+seed_rules: []
+expected:
+  - "Record shows location, old value and new value for each change in both profiles."
+  - "Variation: scale or text size, screen reader or magnifier as needed, battery saver with short screen timeout."

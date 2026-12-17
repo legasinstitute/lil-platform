@@ -1,0 +1,24 @@
+id: digital-essentials
+title: {en: "Digital Essentials", fr: "Les bases du numérique"}
+entry: open
+weeks: 6
+owner: "Digital Essentials author (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "You have just joined the Freetown office of Kestrel Freight & Logistics (KFL) as a trainee administrator. Your manager, Mariama Kamara, will guide you."
+  fr: "Vous venez de rejoindre le bureau de Freetown de Kestrel Freight & Logistics (KFL) comme administrateur stagiaire. Votre responsable, Mariama Kamara, vous accompagne."
+outcomes:
+  en:
+    - "Operate Windows and Linux desktops confidently: files, settings, updates, accounts."
+    - "Organise, name, back up and share files locally and in the cloud."
+    - "Search, judge and cite online information, and spot misinformation."
+    - "Write professional emails and messages, and run an online meeting."
+    - "Use keyboard shortcuts and simple habits that save hours."
+    - "Build and document the LIL Workstation used in every later course."
+  fr:
+    - "Utiliser avec assurance un bureau Windows et Linux : fichiers, paramètres, mises à jour, comptes."
+    - "Organiser, nommer, sauvegarder et partager des fichiers, en local et dans le cloud."
+    - "Rechercher, évaluer et citer des informations en ligne, et repérer la désinformation."
+    - "Rédiger des courriels et messages professionnels, et animer une réunion en ligne."
+    - "Utiliser des raccourcis clavier et des habitudes simples qui font gagner des heures."
+    - "Installer et documenter le poste de travail LIL utilisé dans tous les cours suivants."

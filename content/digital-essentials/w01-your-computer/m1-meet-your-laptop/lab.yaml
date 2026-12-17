@@ -1,0 +1,11 @@
+files: [files/kfl-laptop-checklist.en.md, files/kfl-laptop-checklist.fr.md]
+steps:
+  - {en: "Record processor, cores, RAM, storage type and size, free space, OS and version.", fr: "Noter processeur, cœurs, RAM, type et taille du stockage, espace libre, OS et version."}
+  - {en: "List every visible port.", fr: "Lister tous les ports visibles."}
+  - {en: "Record battery percentage and charging state.", fr: "Noter le pourcentage de batterie et l'état de charge."}
+  - {en: "Decide if the machine meets the LIL Workstation minimum (4 GB RAM, 20 GB free).", fr: "Décider si la machine atteint le minimum du poste LIL (4 Go de RAM, 20 Go libres)."}
+  - {en: "Save the checklist in Documents/LIL.", fr: "Enregistrer la fiche dans Documents/LIL."}
+seed_rules: []   # Week 1 uses the learner's own machine; no seeded data.
+expected:
+  - "Every field filled with a value and a unit."
+  - "Variation: Abdul's laptop fails the minimum (2 GB RAM, 12 GB free); memory is the first upgrade, or replace the device."

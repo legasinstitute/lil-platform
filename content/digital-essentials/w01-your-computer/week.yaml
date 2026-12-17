@@ -1,0 +1,4 @@
+id: w01-your-computer
+title: {en: "Your computer", fr: "Votre ordinateur"}
+missions: [m1-meet-your-laptop, m2-power-login-updates, m3-settings-that-matter]
+check: week-check.yaml
