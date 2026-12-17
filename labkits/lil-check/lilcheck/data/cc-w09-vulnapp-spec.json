@@ -1,0 +1,11 @@
+{
+ "customers": 60,
+ "framework": "Python standard library http.server + sqlite3",
+ "injection_tests": [
+  "' OR '1'='1",
+  "' OR 1=1 --",
+  "x' UNION SELECT name, phone FROM customers --",
+  "Kamara'; DROP TABLE customers; --"
+ ],
+ "vulnerable_query": "f-string in search_customers(name)"
+}

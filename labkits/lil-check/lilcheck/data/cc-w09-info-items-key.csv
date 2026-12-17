@@ -1,0 +1,16 @@
+id,item,classification,cia_most_at_risk
+1,KFL website home page,Public,I
+2,Price list for customers,Internal,I
+3,Customer phone numbers,Confidential,C
+4,Staff payroll,Restricted,C
+5,Courier API token,Restricted,C
+6,Delivery schedule for next week,Internal,A
+7,Signed customer contracts,Confidential,C
+8,Office Wi-Fi password,Restricted,C
+9,Shipments database,Confidential,A
+10,Job advert,Public,I
+11,Board meeting minutes,Confidential,C
+12,Backup of the database,Confidential,C
+13,Supplier bank details,Confidential,I
+14,CCTV recordings,Confidential,C
+15,Staff training slides,Internal,I

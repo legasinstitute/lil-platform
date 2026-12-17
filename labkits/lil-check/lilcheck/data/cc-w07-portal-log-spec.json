@@ -1,0 +1,26 @@
+{
+ "baseline_rpm": 40,
+ "date": "2027-02-14",
+ "lines": 20000,
+ "malformed_lines": 6,
+ "planted": {
+  "brute_force": {
+   "ip": "203.0.113.45",
+   "login_401": 8100,
+   "minutes": 20,
+   "requests": 8400,
+   "start": "14:02"
+  },
+  "scanner": {
+   "distinct_404_paths": 300,
+   "ip": "198.51.100.77",
+   "sample_paths": [
+    "/.env",
+    "/wp-login.php",
+    "/phpmyadmin/",
+    "/admin/config.php"
+   ]
+  }
+ },
+ "seed": 20270214
+}

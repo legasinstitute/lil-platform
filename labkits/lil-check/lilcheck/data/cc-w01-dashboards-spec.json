@@ -1,0 +1,38 @@
+{
+ "dashboards": [
+  {
+   "cpu": 12,
+   "disk_free_pct": 3,
+   "id": "d1",
+   "key": "low disk space",
+   "mem_pct": 55,
+   "os": "windows",
+   "top_process": "explorer.exe"
+  },
+  {
+   "cores": 2,
+   "id": "d2",
+   "key": "memory pressure with heavy swap",
+   "load": [
+    3.9,
+    3.7,
+    3.5
+   ],
+   "mem_used_pct": 98,
+   "os": "linux",
+   "swap_used_gb": 2.8
+  },
+  {
+   "cores": 4,
+   "id": "d3",
+   "key": "one process saturating a core",
+   "load": [
+    1.0,
+    1.0,
+    0.9
+   ],
+   "os": "linux",
+   "top_process": "backup-sync 99.8% CPU"
+  }
+ ]
+}

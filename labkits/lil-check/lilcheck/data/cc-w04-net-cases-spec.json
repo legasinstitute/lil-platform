@@ -1,0 +1,38 @@
+{
+ "cases": [
+  {
+   "id": 1,
+   "ipconfig": "169.254.12.4",
+   "key": "DHCP failure; check router DHCP service / cable",
+   "symptom": "PC: no internet"
+  },
+  {
+   "id": 2,
+   "key": "ISP link down; call provider, check modem",
+   "ping_gateway": "ok",
+   "ping_internet": "fail",
+   "symptom": "Whole depot offline",
+   "tracert": "stops after 192.168.10.1"
+  },
+  {
+   "id": 3,
+   "key": "Router DNS resolver failing; set 1.1.1.1 temporarily, fix router",
+   "nslookup": "timed out (server 192.168.10.1)",
+   "ping_internet": "ok",
+   "symptom": "Websites fail, WhatsApp works"
+  },
+  {
+   "from_mobile_data": "ok",
+   "id": 4,
+   "key": "Office firewall blocks outbound 443 to that host after a rule change",
+   "ping_host": "no reply",
+   "symptom": "Courier portal fails only from office",
+   "test_net_connection_443": "TcpTestSucceeded False"
+  },
+  {
+   "id": 5,
+   "key": "Plugged into guest VLAN port; move to staff port or fix switch port VLAN",
+   "symptom": "New laptop gets 10.99.0.x, others 192.168.10.x, cannot print"
+  }
+ ]
+}

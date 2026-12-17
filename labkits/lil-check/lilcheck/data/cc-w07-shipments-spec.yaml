@@ -1,0 +1,15 @@
+# Deterministic generator for the week 7 shipments export. Invented data.
+seed: 20270405
+rows: 1200
+columns: [shipment_id, date, customer, route, weight, status]
+routes_canonical: [Bo, Kenema, Makeni, Port Loko]
+route_variants: {Bo: [" bo", "BO", "Bo "], Kenema: ["kenema"], Makeni: ["MAKENI"], "Port Loko": ["port loko", "PortLoko"]}
+date_formats: ["%Y-%m-%d", "%d/%m/%Y"]
+weight_formats: ["1250.5", "1,250.5", "1250.5 kg"]
+planted:
+  duplicate_ids: 9
+  missing_weight: 3
+  negative_weight: 2
+  unknown_route: 2   # "Lungi", "Freetown-Bo?"
+  bad_date: 1        # "32/01/2027"
+encoding: utf-8-sig

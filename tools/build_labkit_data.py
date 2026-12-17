@@ -50,6 +50,19 @@ RAW = {
 }
 
 
+# Computing Core: every lab file is bundled as cc-<week>-<name>; YAML specs also as JSON.
+CC = "content/computing-core"
+
+
+def cc_files():
+    out = {}
+    for f in sorted((ROOT / CC).glob("*/*/files/*")):
+        rel = f.relative_to(ROOT)
+        key = f"cc-{f.parts[-4][:3]}-{f.name}"
+        out[key] = str(rel)
+    return out
+
+
 def render(src):
     return json.dumps(yaml.safe_load((ROOT / src).read_text()), indent=1, sort_keys=True) + "\n"
 
@@ -57,7 +70,9 @@ def render(src):
 def main():
     check = "--check" in sys.argv
     stale = []
-    jobs = [(n, render(s)) for n, s in SOURCES.items()] + [(n, (ROOT / s).read_text()) for n, s in RAW.items()]
+    raw = {**RAW, **cc_files()}
+    json_src = {**SOURCES, **{k.rsplit(".", 1)[0] + ".json": v for k, v in cc_files().items() if k.endswith(".yaml")}}
+    jobs = [(n, render(s)) for n, s in json_src.items()] + [(n, (ROOT / s).read_text()) for n, s in raw.items()]
     for name, text in jobs:
         out = DATA / name
         if check:

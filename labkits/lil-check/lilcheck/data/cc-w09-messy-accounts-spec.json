@@ -1,0 +1,98 @@
+{
+ "accounts": [
+  {
+   "groups": [
+    "sudo"
+   ],
+   "key": "keep",
+   "role": "IT lead",
+   "user": "kfl-kwame"
+  },
+  {
+   "groups": [
+    "sudo"
+   ],
+   "key": "keep",
+   "role": "IT support",
+   "user": "kfl-ama"
+  },
+  {
+   "groups": [
+    "sudo",
+    "finance"
+   ],
+   "key": "remove-admin",
+   "role": "Accounts",
+   "user": "kfl-hawa"
+  },
+  {
+   "groups": [
+    "sudo"
+   ],
+   "key": "remove-admin",
+   "role": "Dispatcher",
+   "user": "kfl-abu"
+  },
+  {
+   "groups": [
+    "sudo"
+   ],
+   "key": "lock",
+   "role": "unknown, created 2024",
+   "user": "kfl-temp"
+  },
+  {
+   "groups": [
+    "sudo"
+   ],
+   "key": "lock",
+   "role": "left 2026-11",
+   "user": "kfl-contractor"
+  },
+  {
+   "groups": [],
+   "key": "nologin",
+   "role": "service account, has bash shell",
+   "user": "kfl-backup"
+  },
+  {
+   "groups": [
+    "sudo"
+   ],
+   "key": "remove-admin-and-nologin",
+   "role": "service account",
+   "user": "kfl-courier-sync"
+  },
+  {
+   "groups": [],
+   "key": "lock",
+   "role": "shared login used by 9 drivers",
+   "user": "kfl-drivers"
+  },
+  {
+   "groups": [
+    "managers"
+   ],
+   "key": "keep",
+   "role": "Office manager",
+   "user": "kfl-mariama"
+  },
+  {
+   "groups": [
+    "finance",
+    "approvers"
+   ],
+   "key": "remove-approvers",
+   "role": "Accounts, also approves payments",
+   "user": "kfl-fatmata"
+  },
+  {
+   "groups": [
+    "operations"
+   ],
+   "key": "keep",
+   "role": "Driver supervisor",
+   "user": "kfl-musa"
+  }
+ ]
+}

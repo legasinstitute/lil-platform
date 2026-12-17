@@ -5,8 +5,9 @@ import sys
 from . import __version__, doctor, seeds
 from .checks import CHECKS
 from .online_safety import CHECKS as OS_CHECKS, SEEDS as OS_SEEDS
+from . import cc_lab
 
-ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS}
+ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS, **cc_lab.SEEDS}
 ALL_CHECKS = {**CHECKS, **OS_CHECKS}
 from .paths import lil_home
 
@@ -31,6 +32,10 @@ def main(argv=None) -> int:
     sub.add_parser("doctor", help="check this machine against the LIL minimum")
     s = sub.add_parser("seed", help="create practice files for a week")
     s.add_argument("lab", choices=sorted(ALL_SEEDS))
+    b = sub.add_parser("busy", help="practice: keep one CPU core busy for 60 seconds")
+    b.add_argument("--memory", action="store_true", help="also hold about 500 MB of memory")
+    sub.add_parser("api", help="practice courier API on 127.0.0.1:8765")
+    sub.add_parser("vulnapp", help="practice vulnerable app on 127.0.0.1:8766 (runs your CC/W09/vulnapp.py)")
     rs = sub.add_parser("reset", help="move a week's folder to <week>-old and create fresh practice files")
     rs.add_argument("lab", choices=sorted(ALL_SEEDS))
     p.epilog = "To check a lab: lil-check <lab>, for example lil-check w02-m1 or lil-check os-w01-m1."
@@ -49,6 +54,19 @@ def main(argv=None) -> int:
         return 0 if rep.passed else 1
     if a.cmd == "seed":
         print(ALL_SEEDS[a.lab]())
+        return 0
+    if a.cmd == "busy":
+        return cc_lab.busy(memory=a.memory)
+    if a.cmd == "api":
+        cc_lab.serve_api()
+        return 0
+    if a.cmd == "vulnapp":
+        import runpy
+        app = cc_lab.week(9) / "vulnapp.py"
+        if not app.exists():
+            print("Run: lil-check seed cc-w09")
+            return 1
+        runpy.run_path(str(app), run_name="__main__")
         return 0
     if a.cmd == "reset":
         print(seeds.reset(a.lab) if a.lab in seeds.SEEDS else "Reset is available for Digital Essentials weeks; for Online Safety, rename the OS week folder and seed again.")

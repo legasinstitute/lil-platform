@@ -59,7 +59,7 @@ tail -n 5 by-month/2027-01/courier-2027-01-31.log
 
 ## Lab
 
-1. Run `lil-check seed cc-w03`. It creates `CC/W03/courier-logs/` with about 5,000 invented log lines across 59 files (January and February 2027, application and error logs, a few misnamed files).
+1. Run `lil-check seed cc-w03`. It creates `CC/W03/courier-logs/` with about 5,000 invented log lines across 61 files (January and February 2027, application and error logs, a few misnamed files).
 2. Organise them into `by-month/YYYY-MM/` and `errors/` folders using `mkdir`, `mv` and wildcards only. Check each wildcard with `ls` before moving.
 3. Rename the three misnamed files to the pattern `courier-YYYY-MM-DD.log` (read their first line to find the date).
 4. Record every command you ran in `CC/W03/commands-m1.txt` (bash `history` helps).

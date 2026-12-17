@@ -1,0 +1,7 @@
+# Five remote troubleshooting cases. Each step reveals canned output. Invented, documentation addresses.
+cases:
+  - {id: 1, symptom: "PC: no internet", ipconfig: "169.254.12.4", key: "DHCP failure; check router DHCP service / cable"}
+  - {id: 2, symptom: "Whole depot offline", ping_gateway: ok, ping_internet: fail, tracert: "stops after 192.168.10.1", key: "ISP link down; call provider, check modem"}
+  - {id: 3, symptom: "Websites fail, WhatsApp works", ping_internet: ok, nslookup: "timed out (server 192.168.10.1)", key: "Router DNS resolver failing; set 1.1.1.1 temporarily, fix router"}
+  - {id: 4, symptom: "Courier portal fails only from office", ping_host: "no reply", test_net_connection_443: "TcpTestSucceeded False", from_mobile_data: ok, key: "Office firewall blocks outbound 443 to that host after a rule change"}
+  - {id: 5, symptom: "New laptop gets 10.99.0.x, others 192.168.10.x, cannot print", key: "Plugged into guest VLAN port; move to staff port or fix switch port VLAN"}
