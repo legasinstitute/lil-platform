@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "Authenticator app names on current Android and iOS app stores; provider menu names for 2-Step Verification and passkeys."

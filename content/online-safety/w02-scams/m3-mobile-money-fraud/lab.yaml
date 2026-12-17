@@ -1,0 +1,16 @@
+files: [files/mobile-money-cases.csv]
+steps:
+  - {en: "Analyse 8 fraud cases: type, stopping point, correct action."}
+  - {en: "Find and record the official care number and reporting channel source."}
+  - {en: "Review own wallet protections (yes/no only)."}
+  - {en: "Create the five-rule safety poster."}
+seed_rules:
+  - "Cases invented; no real provider numbers are given in LIL materials; learners find official ones themselves."
+expected:
+  - "At least 7 of 8 fraud types correct with a sensible stopping point and action."
+  - "Official source for care number is the provider's website or SIM pack, not a message."
+  - "Variation: likely SIM swap; call the operator from another phone now, contact the mobile money provider to freeze the wallet, change email and banking passwords."
+rubric:
+  - {criterion: "Fraud types and actions correct", weight: 45}
+  - {criterion: "Own wallet protected and official channel found", weight: 20}
+  - {criterion: "Poster clear for drivers", weight: 35}

@@ -1,0 +1,4 @@
+id: w01-accounts
+title: {en: "Accounts"}
+missions: [m1-how-passwords-are-stolen, m2-a-password-manager, m3-mfa-everywhere]
+check: week-check.yaml

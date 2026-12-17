@@ -1,0 +1,16 @@
+files: [files/mfa-guide-template.md, files/mfa-record.yaml]
+steps:
+  - {en: "MFA by app or passkey on 3+ personal accounts; record service and method only."}
+  - {en: "Recovery codes stored offline; record location only."}
+  - {en: "SIM PIN set or reason recorded."}
+  - {en: "Write the one-page staff MFA guide."}
+seed_rules:
+  - "lil-check scans the record and guide for code-like or password-like values and reports file and line only."
+expected:
+  - "Record lists 3+ services with app or passkey methods (SMS accepted only where nothing better exists, with a note)."
+  - "Guide covers what MFA is, method choice, recovery codes, and refusing unexpected prompts; one page; plain language."
+  - "Variation: this is MFA fatigue; someone has his password; deny every prompt, change the password now, check sign-in history, report to IT."
+rubric:
+  - {criterion: "Own accounts protected with strong methods", weight: 40}
+  - {criterion: "Recovery planned without exposing codes", weight: 20}
+  - {criterion: "Guide clear and correct for non-technical staff", weight: 40}

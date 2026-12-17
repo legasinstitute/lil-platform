@@ -1,0 +1,17 @@
+files: [files/kfl-accounts.csv]
+steps:
+  - {en: "Install a password manager from an official source."}
+  - {en: "Create the kfl-practice vault with a new master passphrase."}
+  - {en: "Add 12 practice accounts with generated 20+ character passwords in groups."}
+  - {en: "Move 3+ real accounts into a personal vault; record only the count."}
+  - {en: "Back up both vaults; record locations only."}
+  - {en: "Save vault-entries.csv without passwords."}
+seed_rules:
+  - "Practice accounts and usernames are invented; no real KFL or learner credentials."
+expected:
+  - "vault-entries.csv lists all 12 practice titles with URLs and groups; contains no password column or values."
+  - "Variation: one strong, encrypted vault with MFA beats a readable notebook; risk is managed by a strong master passphrase, MFA on the manager account, and per-person access."
+rubric:
+  - {criterion: "Vault complete and organised", weight: 40}
+  - {criterion: "No secrets exposed in submissions", weight: 30}
+  - {criterion: "Backup and recovery planned", weight: 30}

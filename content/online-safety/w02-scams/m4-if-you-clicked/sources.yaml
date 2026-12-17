@@ -1,0 +1,5 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+adapted_concepts: ["CISA incident guidance for individuals (public domain)"]
+verify:
+  - "GDPR Article 33 72-hour notification wording."

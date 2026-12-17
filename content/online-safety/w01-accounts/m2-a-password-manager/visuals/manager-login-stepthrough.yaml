@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Unlock the vault with the master passphrase."}
+  - {en: "Open the real site: the address matches the saved entry."}
+  - {en: "The manager fills the username and password."}
+  - {en: "On a look-alike address, the manager finds no match and fills nothing."}
+text_alternative: true
+status: to-build

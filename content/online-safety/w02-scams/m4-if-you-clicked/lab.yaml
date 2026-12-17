@@ -1,0 +1,14 @@
+files: [files/clicked-scenarios.csv, files/clicked-card-template.md]
+steps:
+  - {en: "Order the first three actions for six scenarios."}
+  - {en: "Locate own account's sessions, recovery, forwarding and connected-app settings."}
+  - {en: "Write the 'I clicked' card."}
+seed_rules: []
+expected:
+  - "Each scenario's first action matches the key (disconnect for malware, call provider for money, change password from a safe device for credentials)."
+  - "Card is one page, blame-free, names one reporting contact, covers credentials, attachments, codes and money."
+  - "Variation: reassure, explain speed matters, help her call the bank now and report to IT/HR security together."
+rubric:
+  - {criterion: "Correct priorities in scenarios", weight: 45}
+  - {criterion: "Knows where recovery settings live", weight: 20}
+  - {criterion: "Card clear, kind and actionable", weight: 35}

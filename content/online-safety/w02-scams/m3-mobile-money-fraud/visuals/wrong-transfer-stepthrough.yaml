@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "A fake SMS: 'Le 1,000 received from AMINATA K.'"}
+  - {en: "A call: 'Please send it back, it was a mistake.'"}
+  - {en: "The real balance in the app: unchanged."}
+  - {en: "If he sends 1,000 now, it is his own money lost."}
+text_alternative: true
+status: to-build

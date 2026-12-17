@@ -1,0 +1,6 @@
+kind: linked-views
+budget_kb: 120
+views: [password-input, crack-time-chart]
+assumptions: {en: "Offline attack at 10 billion guesses per second; common-pattern dictionary for name+year forms; random-word passphrases from a 7,776-word list."}
+text_alternative: true
+status: to-build

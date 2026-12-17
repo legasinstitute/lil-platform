@@ -1,0 +1,11 @@
+kind: animated-short
+tool: manim
+length_seconds: 90
+budget_kb: 3000
+beats:
+  - {en: "A message: 'I sent you a code by mistake.'"}
+  - {en: "The code is forwarded; the attacker registers the account."}
+  - {en: "Contacts receive urgent money requests from the trusted name."}
+  - {en: "Rewind: two-step verification PIN blocks the takeover."}
+captions: true
+status: to-build

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A friend asks you to forward a 6-digit code sent to your phone. You…"}
+    options: {en: ["send it, they are a friend", "never share it: it unlocks your account", "share half of it"]}
+    answer: 1
+    feedback: {en: "That code registers YOUR account on their phone."}
+  - id: q2
+    type: single
+    prompt: {en: "'Hi Mum, new number, send money' — first step?"}
+    options: {en: ["Send a small amount", "Call the old number or ask something only they know", "Reply with your PIN"]}
+    answer: 1
+    feedback: {en: "Verify through a channel you already trust."}
+  - id: q3
+    type: single
+    prompt: {en: "WhatsApp two-step verification adds…"}
+    options: {en: ["a PIN asked when your number is registered on a new phone", "a new phone number", "end-to-end encryption"]}
+    answer: 0
+    feedback: {en: "It stops takeover even if a code is stolen."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "An SMS says money was sent to you by mistake. First check?"}
+    options: {en: ["Send it back quickly", "Your balance in the official app or USSD menu", "Call the number in the SMS"]}
+    answer: 1
+    feedback: {en: "Fake SMS messages are common; check the real balance."}
+  - id: q2
+    type: single
+    prompt: {en: "Customer care calls and asks for your PIN. You…"}
+    options: {en: ["give it, they are official", "hang up: providers never ask for your PIN", "give half"]}
+    answer: 1
+    feedback: {en: "No genuine provider asks for your PIN."}
+  - id: q3
+    type: single
+    prompt: {en: "Your phone suddenly has no service for hours where others do. Possible cause?"}
+    options: {en: ["SIM swap", "Low battery", "Too many apps"]}
+    answer: 0
+    feedback: {en: "Call your operator from another phone immediately."}
+licence: CC-BY-SA-4.0

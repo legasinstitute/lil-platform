@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which password is strongest?"}
+    options: {en: ["Kfl2026!", "river-candle-mango-ladder", "P@ssw0rd"]}
+    answer: 1
+    feedback: {en: "Length and randomness beat symbol substitutions."}
+  - id: q2
+    type: single
+    prompt: {en: "One site leaks your email and password. Which accounts are now at risk?"}
+    options: {en: ["Only that site", "Every account that uses the same password", "None"]}
+    answer: 1
+    feedback: {en: "Attackers reuse leaked pairs everywhere; that is credential stuffing."}
+  - id: q3
+    type: single
+    prompt: {en: "A strong password does NOT protect you against…"}
+    options: {en: ["typing it into a fake login page", "guessing", "cracking"]}
+    answer: 0
+    feedback: {en: "Phishing captures any password; MFA and passkeys are the defence."}
+licence: CC-BY-SA-4.0
