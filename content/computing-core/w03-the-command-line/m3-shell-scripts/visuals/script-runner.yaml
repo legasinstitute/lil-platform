@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "The script with line numbers."}
+  - {en: "Run with 2027-02-14: day is set."}
+  - {en: "The log folder check passes."}
+  - {en: "Loop: each component's count appears."}
+  - {en: "Report file written; exit code 0."}
+text_alternative: true
+status: to-build

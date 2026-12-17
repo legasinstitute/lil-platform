@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Set up a Linux environment."}
+  - {en: "Record OS facts from five commands."}
+  - {en: "Build and test a 20-row cheat sheet."}
+seed_rules: []
+expected:
+  - "linux-lab.md names the option and shows real command output."
+  - "Cheat sheet has 20 tested rows across files, processes, network, software, users."
+  - "Variation: cost and control vs app compatibility, staff skills, support, migration effort; pilot first."
+rubric:
+  - {criterion: "Working Linux environment", weight: 30}
+  - {criterion: "Accurate tested cheat sheet", weight: 50}
+  - {criterion: "Balanced judgement", weight: 20}

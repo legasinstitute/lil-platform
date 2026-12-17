@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "What does 'sort | uniq -c' do?"}
+    options: {en: ["counts each distinct line", "deletes the file", "sorts numbers only"]}
+    answer: 0
+    feedback: {en: "uniq -c counts adjacent repeats, so sort first."}
+  - id: q2
+    type: single
+    prompt: {en: "Append output to a file without overwriting:"}
+    options: {en: [">>", ">", "|"]}
+    answer: 0
+    feedback: {en: "> overwrites; >> appends."}
+  - id: q3
+    type: single
+    prompt: {en: "grep -v ERROR shows…"}
+    options: {en: ["lines without ERROR", "only ERROR lines", "the count"]}
+    answer: 0
+    feedback: {en: "-v inverts the match."}
+licence: CC-BY-SA-4.0

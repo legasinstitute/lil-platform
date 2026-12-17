@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "On a 4-core Linux machine a load average of 0.4 means…"}
+    options: {en: ["lightly loaded", "overloaded", "broken"]}
+    answer: 0
+    feedback: {en: "Compare load with the number of cores."}
+  - id: q2
+    type: single
+    prompt: {en: "Why record a baseline?"}
+    options: {en: ["To know what normal looks like for comparison", "To slow the machine", "Because Windows requires it"]}
+    answer: 0
+    feedback: {en: "High means nothing without normal."}
+  - id: q3
+    type: single
+    prompt: {en: "Rising swap use usually means…"}
+    options: {en: ["memory pressure", "a fast disk", "low CPU"]}
+    answer: 0
+    feedback: {en: "The OS is paging memory to storage."}
+licence: CC-BY-SA-4.0

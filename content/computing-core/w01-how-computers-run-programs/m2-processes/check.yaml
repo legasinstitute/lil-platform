@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A process is…"}
+    options: {en: ["a running instance of a program", "a file on disk", "a type of CPU"]}
+    answer: 0
+    feedback: {en: "The program is the file; the process is it running."}
+  - id: q2
+    type: single
+    prompt: {en: "Which detail most suggests a suspicious process?"}
+    options: {en: ["Unsigned file running from a Temp folder", "Signed by Microsoft in System32", "High memory in a browser"]}
+    answer: 0
+    feedback: {en: "Location and signature are strong evidence."}
+  - id: q3
+    type: single
+    prompt: {en: "On Linux, the first way to stop process 4120 is…"}
+    options: {en: ["kill 4120", "kill -9 4120", "reboot"]}
+    answer: 0
+    feedback: {en: "Ask politely first; -9 only if it refuses."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "The tree from / with you at ~/LIL/CC."}
+  - {en: "Absolute path to the log."}
+  - {en: "Relative path from here."}
+  - {en: "Using .. to go up and across."}
+text_alternative: true
+status: to-build

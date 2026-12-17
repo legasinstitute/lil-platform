@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "The kernel is…"}, options: {en: ["the core of the operating system", "a web browser", "a file type"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Linux's root of the file system is…"}, options: {en: ["/", "C:\\", "~"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Ubuntu installs software mainly with…"}, options: {en: ["apt", "winget", "msi"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "sudo lets you…"}, options: {en: ["run a command as administrator (root)", "switch Wi-Fi", "delete users only"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Octal 750 on a folder gives others…"}, options: {en: ["no access", "read", "full access"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "rwxr-x--- equals…"}, options: {en: ["750", "640", "777"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Add user hawa to group finance:"}, options: {en: ["sudo usermod -aG finance hawa", "chmod finance hawa", "apt add hawa"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Windows file permissions are viewed with…"}, options: {en: ["icacls", "chmod", "ls -l"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "chmod -R 777 is…"}, options: {en: ["dangerous: everyone can change everything", "best practice", "read-only"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Least privilege means…"}, options: {en: ["minimum access needed for the job", "no passwords", "one shared admin"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Before major server updates you should…"}, options: {en: ["test and have a rollback such as a snapshot", "update everything live at noon", "skip records"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "winget upgrade --all…"}, options: {en: ["updates all installed apps it manages", "removes apps", "lists files"]}, answer: 0}

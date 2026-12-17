@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "List files: dir / Get-ChildItem vs ls."}
+  - {en: "Current folder: Get-Location vs pwd."}
+  - {en: "Processes: Get-Process vs ps aux."}
+  - {en: "Network: ipconfig vs ip a."}
+  - {en: "Install: winget vs apt."}
+text_alternative: true
+status: to-build

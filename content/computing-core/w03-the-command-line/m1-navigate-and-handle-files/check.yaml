@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which is an absolute path?"}
+    options: {en: ["/var/log/syslog", "logs/today.log", "../notes"]}
+    answer: 0
+    feedback: {en: "Absolute paths start at /."}
+  - id: q2
+    type: single
+    prompt: {en: "Before 'rm *.tmp' you should…"}
+    options: {en: ["run 'ls *.tmp' to see what matches", "nothing", "run it twice"]}
+    answer: 0
+    feedback: {en: "rm does not use the Trash."}
+  - id: q3
+    type: single
+    prompt: {en: "Show the last 20 lines of a log:"}
+    options: {en: ["tail -n 20 file", "head -n 20 file", "cat -20 file"]}
+    answer: 0
+    feedback: {en: "tail shows the end."}
+licence: CC-BY-SA-4.0

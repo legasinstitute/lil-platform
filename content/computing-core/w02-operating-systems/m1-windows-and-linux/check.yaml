@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "On Linux, are 'Report.txt' and 'report.txt' the same file?"}
+    options: {en: ["No, names are case-sensitive", "Yes", "Only in /home"]}
+    answer: 0
+    feedback: {en: "Linux file names are case-sensitive."}
+  - id: q2
+    type: single
+    prompt: {en: "The recommended way to get Ubuntu on Windows 11 for this course is…"}
+    options: {en: ["wsl --install", "dual-boot", "buy a new PC"]}
+    answer: 0
+    feedback: {en: "WSL runs Ubuntu beside Windows."}
+  - id: q3
+    type: single
+    prompt: {en: "Where are most Linux configuration files?"}
+    options: {en: ["/etc", "/home/Pictures", "C:\\Config"]}
+    answer: 0
+    feedback: {en: "System configuration lives in /etc."}
+licence: CC-BY-SA-4.0

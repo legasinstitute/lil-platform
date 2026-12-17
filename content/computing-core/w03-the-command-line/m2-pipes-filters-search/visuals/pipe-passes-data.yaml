@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "8 raw log lines."}
+  - {en: "grep keeps 5 failed logins."}
+  - {en: "grep -o extracts the IPs."}
+  - {en: "sort groups them."}
+  - {en: "uniq -c counts: 3, 1, 1."}
+text_alternative: true
+status: to-build

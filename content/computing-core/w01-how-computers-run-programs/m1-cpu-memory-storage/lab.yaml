@@ -1,0 +1,17 @@
+files: [files/slow-cases.md]
+steps:
+  - {en: "Seed the week and run the sysinfo script."}
+  - {en: "Save and annotate your machine's output."}
+  - {en: "Name the bottleneck in three cases with evidence."}
+  - {en: "Write a five-line reply for Kwame."}
+seed_rules:
+  - "Scripts only read system information; they change nothing and send nothing."
+expected:
+  - "my-machine.txt has CPU, cores, RAM and disk type with an explanation of each."
+  - "Cases: case 1 RAM (paging), case 2 CPU (runaway process), case 3 storage (HDD)."
+  - "Reply names facts, bottleneck (RAM), cheapest fix (RAM upgrade, then SSD)."
+  - "Variation: ask what the workload is; 16 cores do not help office work much; an SSD matters more than a large HDD; check RAM."
+rubric:
+  - {criterion: "Correct facts from the command line", weight: 30}
+  - {criterion: "Correct bottlenecks with evidence", weight: 40}
+  - {criterion: "Clear recommendation", weight: 30}

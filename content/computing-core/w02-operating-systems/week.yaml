@@ -1,0 +1,4 @@
+id: w02-operating-systems
+title: {en: "Operating systems"}
+missions: [m1-windows-and-linux, m2-users-permissions-files, m3-software-the-admin-way]
+check: week-check.yaml

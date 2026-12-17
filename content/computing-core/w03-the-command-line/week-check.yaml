@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "pwd prints…"}, options: {en: ["the current directory", "the password", "the process list"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: ".. means…"}, options: {en: ["the parent directory", "the root", "your home"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "rm deletes files…"}, options: {en: ["permanently, without the Trash", "to the Trash", "only empty files"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Which wildcard matches any characters?"}, options: {en: ["*", "?", "#"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Count lines in a file:"}, options: {en: ["wc -l file", "count file", "lines file"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A pipe | sends…"}, options: {en: ["one command's output into the next", "a file to the printer", "data to the network"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "grep -c pattern file returns…"}, options: {en: ["the number of matching lines", "the matching lines", "the file size"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Why sort before uniq -c?"}, options: {en: ["uniq only collapses adjacent repeats", "uniq needs numbers", "it is faster"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "find . -mtime -1 finds files…"}, options: {en: ["changed in the last day", "older than a year", "named mtime"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A script's first line '#!/usr/bin/env bash' is the…"}, options: {en: ["shebang", "comment block", "cron line"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Exit code 0 means…"}, options: {en: ["success", "failure", "warning"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "ShellCheck is…"}, options: {en: ["a linter that finds script mistakes", "a virus scanner", "a cron replacement"]}, answer: 0}
