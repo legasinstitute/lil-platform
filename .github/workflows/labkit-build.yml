@@ -1,0 +1,81 @@
+name: labkit-build
+
+on:
+  pull_request:
+    paths: ["labkits/**", "tools/build_labkit.py", ".github/workflows/labkit-build.yml"]
+  push:
+    branches: [main]
+    paths: ["labkits/**", "tools/build_labkit.py", ".github/workflows/labkit-build.yml"]
+
+permissions:
+  contents: read
+
+env:
+  # Python's official Windows embeddable package. Bump deliberately; hash from the python.org release page.
+  PY_EMBED_VERSION: "3.13.17"
+  PY_EMBED_SHA256: "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Fetch and verify Python embeddable package
+        run: |
+          f="python-${PY_EMBED_VERSION}-embed-amd64.zip"
+          curl -fsSLo "/tmp/$f" "https://www.python.org/ftp/python/${PY_EMBED_VERSION}/$f"
+          echo "${PY_EMBED_SHA256}  /tmp/$f" | sha256sum -c -
+      - name: Build kits
+        run: python3 tools/build_labkit.py --python-embed "/tmp/python-${PY_EMBED_VERSION}-embed-amd64.zip"
+      - name: Install and run on Ubuntu (clean home)
+        run: |
+          mkdir -p /tmp/kit /tmp/home
+          tar xzf dist/lil-labkit-*-ubuntu.tar.gz -C /tmp/kit
+          HOME=/tmp/home bash /tmp/kit/lil-labkit-*/install.sh
+          HOME=/tmp/home /tmp/home/.local/bin/lil-check doctor | tee /tmp/doctor.txt
+          grep -q "PASS  Kit files intact" /tmp/doctor.txt
+          HOME=/tmp/home /tmp/home/.local/bin/lil-check seed w02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lil-labkit
+          path: dist/
+          retention-days: 30
+
+  windows-install:
+    needs: build
+    runs-on: windows-2022
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: lil-labkit
+          path: dist
+      - name: Install with no Python on PATH and run
+        shell: pwsh
+        run: |
+          Expand-Archive (Get-ChildItem dist\lil-labkit-*-windows-x64.zip).FullName -DestinationPath kit
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\appdata"; New-Item -ItemType Directory -Force $env:LOCALAPPDATA | Out-Null
+          $env:Path = ($env:Path -split ';' | Where-Object { $_ -notmatch 'Python' }) -join ';'
+          & (Get-ChildItem kit\lil-labkit-*\install.ps1).FullName
+          $cmd = "$env:LOCALAPPDATA\LIL\labkit\lil-check.cmd"
+          & $cmd --version
+          $out = & $cmd doctor | Out-String
+          Write-Host $out
+          if ($out -notmatch 'PASS  Kit files intact') { throw 'kit integrity check failed' }
+          & $cmd seed w05
+
+  attest:
+    if: github.event_name == 'push'
+    needs: [build, windows-install]
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+      attestations: write
+      contents: read
+    steps:
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          name: lil-labkit
+          path: dist
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/lil-labkit-*"
