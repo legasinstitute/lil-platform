@@ -1,0 +1,16 @@
+files: [files/dashboards-spec.yaml]
+steps:
+  - {en: "Record idle and working baselines."}
+  - {en: "Observe the practice memory load."}
+  - {en: "Diagnose three dashboards."}
+  - {en: "Run lil-check."}
+seed_rules:
+  - "Dashboard images are generated from dashboards-spec.yaml at kit build time."
+expected:
+  - "baseline.md has date, open programs, CPU, memory, swap, disk free for idle and work."
+  - "Dashboards: 1 low disk space, 2 memory pressure with swap, 3 one process saturating CPU."
+  - "Variation: e.g. uptime; free -h; df -h / with what load, swap and free space mean."
+rubric:
+  - {criterion: "Complete baseline", weight: 40}
+  - {criterion: "Correct diagnoses with evidence", weight: 40}
+  - {criterion: "Explained one-liner", weight: 20}

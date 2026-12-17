@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Before 'apt upgrade' you run…"}
+    options: {en: ["sudo apt update", "sudo apt remove", "reboot"]}
+    answer: 0
+    feedback: {en: "Refresh the package lists first."}
+  - id: q2
+    type: single
+    prompt: {en: "Which command shows which package owns a file?"}
+    options: {en: ["dpkg -S", "apt clean", "chmod"]}
+    answer: 0
+    feedback: {en: "dpkg -S searches installed package files."}
+  - id: q3
+    type: single
+    prompt: {en: "winget export is useful because…"}
+    options: {en: ["it saves the app list to install on another machine", "it removes apps", "it backs up files"]}
+    answer: 0
+    feedback: {en: "Repeatable installs."}
+licence: CC-BY-SA-4.0

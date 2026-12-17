@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "apt update, upgrade and install four tools; log versions."}
+  - {en: "Find owning packages with dpkg -S."}
+  - {en: "Write a winget setup script."}
+  - {en: "Write a five-step server update plan."}
+seed_rules: []
+expected:
+  - "software-log.md shows commands and versions for htop, curl, tree, git."
+  - "dpkg -S: curl from curl, ls from coreutils."
+  - "setup.ps1 uses exact IDs with -e; update plan covers test, schedule, backup/snapshot, record, rollback."
+  - "Variation: test environment first, staged rollout, snapshot/backup, change record, monitoring after update."
+rubric:
+  - {criterion: "Correct package management", weight: 40}
+  - {criterion: "Repeatable script", weight: 30}
+  - {criterion: "Safe update plan", weight: 30}

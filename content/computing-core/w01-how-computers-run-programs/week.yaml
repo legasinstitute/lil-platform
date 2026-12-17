@@ -1,0 +1,4 @@
+id: w01-how-computers-run-programs
+title: {en: "How computers run programs"}
+missions: [m1-cpu-memory-storage, m2-processes, m3-watching-your-system]
+check: week-check.yaml

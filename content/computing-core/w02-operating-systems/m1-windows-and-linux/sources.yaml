@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "wsl --install behaviour on current Windows 10/11 builds; v86 browser emulator availability."

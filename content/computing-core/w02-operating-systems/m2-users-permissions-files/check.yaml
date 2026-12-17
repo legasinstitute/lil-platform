@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "What does chmod 640 give 'others'?"}
+    options: {en: ["Nothing", "Read", "Read and write"]}
+    answer: 0
+    feedback: {en: "6=rw for owner, 4=r for group, 0 for others."}
+  - id: q2
+    type: single
+    prompt: {en: "On a folder, the x bit lets a user…"}
+    options: {en: ["enter it and reach files inside", "run it as a program", "delete it"]}
+    answer: 0
+    feedback: {en: "Without x on a folder, nothing inside is reachable."}
+  - id: q3
+    type: single
+    prompt: {en: "Best way to give five accountants access?"}
+    options: {en: ["Add them to a finance group with access", "Share one login", "chmod 777"]}
+    answer: 0
+    feedback: {en: "Groups and least privilege."}
+licence: CC-BY-SA-4.0

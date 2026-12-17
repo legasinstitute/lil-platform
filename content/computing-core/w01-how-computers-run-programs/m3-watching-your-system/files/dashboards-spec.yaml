@@ -1,0 +1,5 @@
+# Three generated dashboard images (invented values).
+dashboards:
+  - {id: d1, os: windows, cpu: 12, mem_pct: 55, disk_free_pct: 3, top_process: "explorer.exe", key: "low disk space"}
+  - {id: d2, os: linux, load: [3.9, 3.7, 3.5], cores: 2, mem_used_pct: 98, swap_used_gb: 2.8, key: "memory pressure with heavy swap"}
+  - {id: d3, os: linux, load: [1.0, 1.0, 0.9], cores: 4, top_process: "backup-sync 99.8% CPU", key: "one process saturating a core"}

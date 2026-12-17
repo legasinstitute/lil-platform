@@ -1,0 +1,9 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "Tick r, w, x for owner, group, others."}
+  - {en: "See the octal number change."}
+  - {en: "See the ls -l string change."}
+  - {en: "See what Hawa, the auditor and a driver can now do."}
+text_alternative: true
+status: to-build

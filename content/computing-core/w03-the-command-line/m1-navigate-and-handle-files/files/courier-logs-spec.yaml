@@ -1,0 +1,14 @@
+# Deterministic generator for the courier log folder. Invented data.
+seed: 20270301
+months: ["2027-01", "2027-02"]
+app_log: "courier-YYYY-MM-DD.log"      # one per day
+error_log: "courier-errors-YYYY-MM.log" # one per month
+total_lines: 5000
+misnamed: ["log (1).txt", "courier_feb_last.log", "copy-of-courier.log"]
+line_format: "YYYY-MM-DDTHH:MM:SSZ LEVEL component message key=value ..."
+levels: {INFO: 0.82, WARN: 0.12, ERROR: 0.06}
+components: [api, sync, labels, auth, db]
+planted:
+  - "auth ERROR 'login failed' bursts from 203.0.113.45 on 2027-02-14 (about 300 lines)"
+  - "sync ERROR 'timeout contacting courier.example' every night 02:00-02:15 in February"
+  - "api WARN 'slow response' with ms= values; top 5 slowest on 2027-01-22"

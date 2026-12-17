@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "When RAM is full, the OS moves memory to storage. This is called…"}
+    options: {en: ["paging or swap", "caching", "booting"]}
+    answer: 0
+    feedback: {en: "Paging makes everything slow because storage is far slower than RAM."}
+  - id: q2
+    type: single
+    prompt: {en: "Which part keeps files when the power is off?"}
+    options: {en: ["Storage", "RAM", "CPU cache"]}
+    answer: 0
+    feedback: {en: "RAM and caches are volatile."}
+  - id: q3
+    type: single
+    prompt: {en: "On Ubuntu, `lsblk -d -o NAME,ROTA` shows ROTA=1. The disk is…"}
+    options: {en: ["a spinning hard disk", "an SSD", "a USB stick"]}
+    answer: 0
+    feedback: {en: "ROTA means rotational."}
+licence: CC-BY-SA-4.0

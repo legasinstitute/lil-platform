@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "What does 'set -e' do?"}
+    options: {en: ["stops the script when a command fails", "echoes every line", "sets a variable"]}
+    answer: 0
+    feedback: {en: "With -u and -o pipefail it makes scripts fail safely."}
+  - id: q2
+    type: single
+    prompt: {en: "Why quote \"$file\"?"}
+    options: {en: ["names with spaces or special characters stay one argument", "it is faster", "cron needs it"]}
+    answer: 0
+    feedback: {en: "Unquoted variables split and glob."}
+  - id: q3
+    type: single
+    prompt: {en: "Cron line '30 6 * * *' runs…"}
+    options: {en: ["at 06:30 every day", "every 30 minutes", "on the 6th of each month"]}
+    answer: 0
+    feedback: {en: "Minute 30, hour 6, every day."}
+licence: CC-BY-SA-4.0

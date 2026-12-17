@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Create the practice tree inside Linux."}
+  - {en: "Create groups and users."}
+  - {en: "Set permissions for payroll and schedules."}
+  - {en: "Prove access for each user and record it."}
+  - {en: "Run lil-check."}
+seed_rules:
+  - "All practice commands run inside the learner's Linux lab, never on a shared or work server."
+expected:
+  - "/srv/kfl/payroll: group finance, mode 2770 (or 770) plus auditors r-x ACL; schedules: group operations, mode 2775 (or 775)."
+  - "permissions-test.md shows each user's list/read/create results matching the brief."
+  - "Variation: 777 gives everyone read, write and enter; anyone can change or delete payroll; hides the real access problem."
+rubric:
+  - {criterion: "Correct permissions", weight: 45}
+  - {criterion: "Evidence of testing", weight: 35}
+  - {criterion: "Understanding of risk", weight: 20}

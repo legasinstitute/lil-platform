@@ -1,0 +1,9 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "Two cores, four threads, a timeline."}
+  - {en: "The scheduler gives each thread a slice."}
+  - {en: "A CPU-hungry thread arrives; others wait longer."}
+  - {en: "Lowering its priority restores balance."}
+text_alternative: true
+status: to-build

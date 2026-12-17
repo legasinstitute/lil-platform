@@ -1,0 +1,18 @@
+id: computing-core
+title: {en: "Computing Core"}
+entry: essentials   # Digital Essentials or the placement test
+weeks: 10
+owner: "Computing Core author (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "You join KFL's IT team as a junior. Your lead is Kwame Mensah, who runs IT for KFL's West Africa offices from Accra. Each week you fix or automate something real, and by the end you own a toolkit of scripts and notes you will use in every later LIL path."
+outcomes:
+  en:
+    - "Explain how a program runs: CPU, memory, storage, processes."
+    - "Administer Windows and Linux basics from the command line."
+    - "Explain and troubleshoot IP, DNS, HTTP and TLS."
+    - "Use Git to version and document work."
+    - "Write Python scripts that automate file and data tasks."
+    - "Read and transform CSV, JSON and log data; query with SQL."
+    - "Apply core security principles and act ethically and lawfully."
+award: {en: "LIL Certificate: Computing Core"}

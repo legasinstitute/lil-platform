@@ -1,0 +1,18 @@
+files: []
+steps:
+  - {en: "Install shellcheck."}
+  - {en: "Write report.sh with the required outputs."}
+  - {en: "Add input validation, quoting, safe defaults and exit codes."}
+  - {en: "Pass shellcheck."}
+  - {en: "Schedule with cron and record it."}
+seed_rules:
+  - "lil-check runs the script only against the seeded practice logs in a temporary copy."
+expected:
+  - "report.sh passes shellcheck with no warnings."
+  - "lil-check: bad date gives exit 2 with message; empty date gives zeros, exit 0; busy date counts match recomputation."
+  - "crontab line uses full paths and redirects output."
+  - "Variation: find \"$reports\" -name 'report-*.txt' -mtime +30 -delete after checking $reports is set and is the expected folder; test with -print first."
+rubric:
+  - {criterion: "Correct report", weight: 40}
+  - {criterion: "Robust and safe script", weight: 40}
+  - {criterion: "Scheduling", weight: 20}

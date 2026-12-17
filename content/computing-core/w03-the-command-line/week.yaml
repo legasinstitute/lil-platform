@@ -1,0 +1,4 @@
+id: w03-the-command-line
+title: {en: "The command line"}
+missions: [m1-navigate-and-handle-files, m2-pipes-filters-search, m3-shell-scripts]
+check: week-check.yaml

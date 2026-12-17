@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Count errors overall and per component."}
+  - {en: "Analyse 14 February failed logins."}
+  - {en: "Find nightly sync timeout times."}
+  - {en: "Top five slowest January API responses."}
+  - {en: "find by size and age."}
+  - {en: "Save filtered lines with redirection."}
+seed_rules: []
+expected:
+  - "Answers match lil-check's recomputation from the seeded logs."
+  - "Every answer has the exact pipeline used."
+  - "Variation: grep ERROR | awk component field | sort | uniq -c | sort -rn, each stage explained."
+rubric:
+  - {criterion: "Correct answers", weight: 50}
+  - {criterion: "Clear, reusable pipelines", weight: 35}
+  - {criterion: "Explanation", weight: 15}

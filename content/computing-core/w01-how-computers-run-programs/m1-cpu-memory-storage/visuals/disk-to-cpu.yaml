@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "The program file sits on the SSD."}
+  - {en: "The OS loads its code into RAM."}
+  - {en: "The CPU fetches instructions through its cache."}
+  - {en: "One core decodes and executes them."}
+  - {en: "Results go back to RAM; the window appears."}
+text_alternative: true
+status: to-build

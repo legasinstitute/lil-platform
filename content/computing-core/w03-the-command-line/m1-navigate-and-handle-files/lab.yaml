@@ -1,0 +1,16 @@
+files: [files/courier-logs-spec.yaml]
+steps:
+  - {en: "Seed the log folder."}
+  - {en: "Organise by month and errors with wildcards."}
+  - {en: "Rename three misnamed files by reading their first line."}
+  - {en: "Record all commands."}
+seed_rules:
+  - "Logs are generated deterministically from courier-logs-spec.yaml; all hosts, IDs and IPs are invented."
+expected:
+  - "by-month/2027-01 and 2027-02 hold the right application logs; errors/ holds error logs; no log files left at top level."
+  - "Three renamed files match their first-line dates."
+  - "Variation: the space makes two arguments, '/' and 'home/kfl/old'; rm -rf would try to delete the whole system from root (modern rm refuses '/' without --no-preserve-root, but other paths would be destroyed)."
+rubric:
+  - {criterion: "Correct organisation", weight: 45}
+  - {criterion: "Safe, checked use of wildcards", weight: 30}
+  - {criterion: "Command record", weight: 25}

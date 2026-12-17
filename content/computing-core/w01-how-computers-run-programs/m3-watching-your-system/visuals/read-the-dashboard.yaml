@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "Task Manager Performance tab and htop side by side."}
+  - {en: "CPU and load average."}
+  - {en: "Memory, available and swap."}
+  - {en: "Disk free and active time."}
+  - {en: "Network at idle."}
+text_alternative: true
+status: to-build

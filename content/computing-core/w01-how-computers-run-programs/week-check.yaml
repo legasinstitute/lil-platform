@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "The CPU's job is to…"}, options: {en: ["execute instructions", "store files when off", "display images"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Why is an SSD faster than an HDD for random reads?"}, options: {en: ["No moving head", "More colours", "Bigger size"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A '256 GB' SSD shows about 238 GB in Windows because…"}, options: {en: ["of GB vs GiB units", "it is broken", "of viruses"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Windows command for processor details:"}, options: {en: ["Get-CimInstance Win32_Processor", "ls -la", "ipconfig"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Linux command for memory and swap:"}, options: {en: ["free -h", "df -h", "uname"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A thread is…"}, options: {en: ["a unit of work the CPU runs inside a process", "a cable", "a file type"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Services or daemons are…"}, options: {en: ["background processes", "user documents", "browser tabs"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "svch0st.exe in AppData is…"}, options: {en: ["suspicious: imitates a real name in an odd location", "normal", "a Linux daemon"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Before killing an unknown process at work you should…"}, options: {en: ["record details and escalate", "kill it fast", "rename it"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Less than about 10% free disk space…"}, options: {en: ["causes problems", "is ideal", "speeds things up"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "htop shows…"}, options: {en: ["live CPU and memory per process", "Wi-Fi passwords", "file permissions"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Load average on Linux is compared with…"}, options: {en: ["the number of cores", "the disk size", "the clock"]}, answer: 0}

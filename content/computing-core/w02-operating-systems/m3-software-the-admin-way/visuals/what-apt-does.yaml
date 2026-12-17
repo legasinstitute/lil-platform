@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Look up curl in the package index."}
+  - {en: "Resolve dependencies."}
+  - {en: "Download packages."}
+  - {en: "Check repository signature and package hash."}
+  - {en: "Unpack and configure."}
+text_alternative: true
+status: to-build

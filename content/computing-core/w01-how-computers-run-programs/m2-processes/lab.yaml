@@ -1,0 +1,16 @@
+files: [files/process-puzzle.csv]
+steps:
+  - {en: "Record top CPU and memory processes with commands."}
+  - {en: "Find path and owner for three processes."}
+  - {en: "Classify 12 puzzle records with evidence."}
+  - {en: "Find and stop the practice busy process by PID."}
+seed_rules:
+  - "lil-check busy only spins one CPU core for 60 seconds and exits."
+expected:
+  - "processes.txt shows commands and output for both lists."
+  - "Puzzle: at least 11 of 12 correct with evidence (path, signer, name imitation, parent)."
+  - "Variation: killing system processes can crash the OS, lose unsaved work or stop security tools; evidence is lost."
+rubric:
+  - {criterion: "Correct use of process tools", weight: 35}
+  - {criterion: "Sound judgement with evidence", weight: 45}
+  - {criterion: "Safe practice", weight: 20}
