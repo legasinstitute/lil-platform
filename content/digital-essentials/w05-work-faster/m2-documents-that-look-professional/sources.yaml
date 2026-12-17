@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. LibreOffice menu paths per help.libreoffice.org (MPL-2.0 software).
+verify:
+  - "LibreOffice 24.x menu paths (Table of Contents, Export as PDF, Ctrl+1/Ctrl+2) and Word tab names."

@@ -1,0 +1,18 @@
+files: [files/driver-handbook-spec.yaml]
+steps:
+  - {en: "Apply heading styles; remove hand formatting."}
+  - {en: "Insert automatic table of contents."}
+  - {en: "Add page number field, header title and version."}
+  - {en: "Convert fake tables to real tables."}
+  - {en: "Add alt text to images."}
+  - {en: "Modify Heading 1 style once; update contents."}
+  - {en: "Export PDF and save editable copy, named by the rule."}
+seed_rules:
+  - "Lab Kit generates driver-handbook-messy.odt from files/driver-handbook-spec.yaml; content invented."
+expected:
+  - "All headings use Heading 1/2 styles; no direct bold on headings; ToC index present and current; page number field in footer; 3 real tables with header rows; 2 images with alt text; PDF and .odt present."
+  - "Variation: an editable file can be altered before or after signing; send a PDF (or use e-signature) and keep the original."
+rubric:
+  - {criterion: "Structure through styles", weight: 40}
+  - {criterion: "Navigation and page furniture correct", weight: 30}
+  - {criterion: "Accessibility and correct output formats", weight: 30}

@@ -1,0 +1,6 @@
+kind: interactive
+budget_kb: 100
+compare: ["=E2*K1", "=E2*$K$1"]
+rows: 10
+text_alternative: true
+status: to-build

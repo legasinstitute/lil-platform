@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. Function syntax per LibreOffice Calc help and Microsoft Excel support.
+verify:
+  - "LibreOffice menu paths (Data > AutoFilter, View > Freeze Cells > Freeze First Row) and Excel equivalents on current versions."

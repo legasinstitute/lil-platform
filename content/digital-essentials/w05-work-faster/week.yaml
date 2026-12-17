@@ -1,0 +1,4 @@
+id: w05-work-faster
+title: {en: "Work faster: keyboard, documents, spreadsheets"}
+missions: [m1-hands-on-the-keyboard, m2-documents-that-look-professional, m3-spreadsheets-that-count]
+check: week-check.yaml

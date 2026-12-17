@@ -1,0 +1,20 @@
+files: [files/deliveries-spec.yaml]
+steps:
+  - {en: "Fix and log the four planted data problems."}
+  - {en: "Freeze header and add filters."}
+  - {en: "Summary by route with SUMIF/COUNTIF and a check total."}
+  - {en: "IF status column; list late customers and amounts owed."}
+  - {en: "Fuel cost with an absolute reference; profit per route."}
+  - {en: "One chart titled with the answer."}
+  - {en: "Three-sentence summary for the owners."}
+seed_rules:
+  - "Lab Kit generates kfl-deliveries-2027-01.csv deterministically from files/deliveries-spec.yaml (fixed seed) so lil-check can recompute answers."
+expected:
+  - "Four problems fixed and logged; 185 data rows after removing the duplicate."
+  - "Route totals match lil-check recomputation exactly; check total equals grand total."
+  - "Fuel formula uses $K$1; profit per route correct; chart is a bar chart titled with the top route."
+  - "Variation: change K1 to 36.8 (32 x 1.15) and read Kenema's profit."
+rubric:
+  - {criterion: "Correct numbers (recomputed)", weight: 50}
+  - {criterion: "Clean structure, references and checks", weight: 25}
+  - {criterion: "Chart and summary answer the question", weight: 25}

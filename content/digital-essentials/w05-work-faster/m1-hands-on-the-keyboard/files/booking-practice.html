@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>KFL practice booking (offline)</title>
+<style>body{font-family:system-ui,sans-serif;max-width:520px;margin:2rem auto;padding:0 1rem}label{display:block;margin-top:.75rem}input,select{width:100%;padding:.4rem;font-size:1rem}.err{color:#B5442A;font-weight:bold}</style></head>
+<body>
+<h1>KFL delivery booking (practice)</h1>
+<p>Offline practice form. Nothing is sent anywhere.</p>
+<form id="f" novalidate>
+<label>Customer reference <input name="ref" required></label>
+<label>Customer phone <input name="phone" value="+232 00 000 000 (SAMPLE)" required></label>
+<label>Route <select name="route"><option>Freetown to Bo</option><option>Freetown to Kenema</option><option>Freetown to Makeni</option></select></label>
+<label>Pallets <input name="pallets" type="number" min="1" required></label>
+<label>Delivery date <input name="date" type="date" required></label>
+<p><button type="submit">Submit</button></p>
+<p id="msg" role="alert"></p>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var missing = Array.from(this.elements).filter(function (el) { return el.required && !el.value; });
+  var msg = document.getElementById('msg');
+  if (missing.length) { msg.className = 'err'; msg.textContent = 'Error BK-114: ' + missing.length + ' required field(s) empty at ' + new Date().toLocaleTimeString(); }
+  else { msg.className = ''; msg.textContent = 'Booking saved (practice only).'; }
+});
+</script>
+</body></html>
