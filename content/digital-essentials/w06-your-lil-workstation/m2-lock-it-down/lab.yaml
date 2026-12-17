@@ -1,0 +1,19 @@
+files: [files/security-baseline.yaml]
+steps:
+  - {en: "Password manager with master passphrase; unique passwords for key accounts."}
+  - {en: "Passkey or two-step verification on email and LIL accounts."}
+  - {en: "Firewall and automatic updates on."}
+  - {en: "Disk encryption on, or documented as not supported."}
+  - {en: "Standard account for daily work."}
+  - {en: "Browser hardened."}
+  - {en: "Complete the baseline record; lil-check compares with machine state."}
+seed_rules:
+  - "lil-check reads settings locally and never reads, logs or uploads passwords, keys or recovery codes."
+expected:
+  - "Baseline record matches machine state on firewall, updates, encryption status, account type and screen lock."
+  - "No secret values appear in any submitted file (gitleaks-style scan by lil-check)."
+  - "Variation: shared passwords remove accountability and spread on leaks; use a shared mailbox or delegated access with individual logins and MFA."
+rubric:
+  - {criterion: "Accounts protected (manager, unique, MFA/passkey)", weight: 40}
+  - {criterion: "Device baseline met or justified", weight: 40}
+  - {criterion: "Record accurate and free of secrets", weight: 20}

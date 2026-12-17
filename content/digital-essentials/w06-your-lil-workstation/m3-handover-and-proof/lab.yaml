@@ -1,0 +1,20 @@
+files: [files/build-record.md]
+steps:
+  - {en: "Complete the build record, no secrets."}
+  - {en: "Back up, delete a test file, restore, record."}
+  - {en: "Pass lil-check w06-final."}
+  - {en: "Record a 3-minute privacy-safe demo."}
+  - {en: "Write a 100-word portfolio summary."}
+  - {en: "Submit PDF, video and summary for tutor review."}
+seed_rules:
+  - "Videos are stored in the learner's LIL portfolio, visible only to the learner and tutors unless the learner shares them."
+expected:
+  - "Build record has all 7 sections; matches lil-check w06-final; contains no secret values."
+  - "Restore recorded with date and result."
+  - "Video <= 3 minutes, shows identity, software, 3 security settings, restore, one exception; no private data visible."
+  - "Variation: names the gap, the risk if stolen, temporary controls (no customer data stored locally, cloud-only files, strong login, MFA), and the fix (upgrade edition or replace device) with an owner and date."
+rubric:
+  - {criterion: "Build record complete, accurate and auditable", weight: 40}
+  - {criterion: "Working, tested backup", weight: 20}
+  - {criterion: "Demo clear, concise and privacy-safe", weight: 25}
+  - {criterion: "Portfolio summary professional", weight: 15}

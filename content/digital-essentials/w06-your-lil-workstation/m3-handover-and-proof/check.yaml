@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which line belongs in a build record?"}
+    options: {en: ["Disk encryption: on (Device encryption), recovery key held by IT", "Recovery key: 123456-…", "Admin password: Bo2027!"]}
+    answer: 0
+    feedback: {en: "Record the state and where secrets are held, never the secrets."}
+  - id: q2
+    type: single
+    prompt: {en: "Why include a 'known exceptions' section?"}
+    options: {en: ["So gaps are visible, owned and fixed rather than hidden", "To make the record longer", "Auditors do not read it"]}
+    answer: 0
+    feedback: {en: "An honest exception with a plan is trusted; a hidden gap is not."}
+  - id: q3
+    type: single
+    prompt: {en: "The strongest evidence that the backup works is…"}
+    options: {en: ["a tested restore of a real file", "the backup software is installed", "a note saying 'backup: yes'"]}
+    answer: 0
+    feedback: {en: "Only a restore proves a backup."}
+licence: CC-BY-SA-4.0

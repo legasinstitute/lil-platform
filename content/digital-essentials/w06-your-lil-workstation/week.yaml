@@ -1,0 +1,5 @@
+id: w06-your-lil-workstation
+title: {en: "Your LIL Workstation (course project)"}
+missions: [m1-install-what-you-can-trust, m2-lock-it-down, m3-handover-and-proof]
+check: week-check.yaml
+capstone: true

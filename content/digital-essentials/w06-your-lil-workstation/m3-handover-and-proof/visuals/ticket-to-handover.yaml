@@ -1,0 +1,11 @@
+kind: step-through
+budget_kb: 120
+steps:
+  - {en: "Week 1: hardware record and settings."}
+  - {en: "Week 2: files organised, backed up, shared safely."}
+  - {en: "Week 3: facts checked and sourced."}
+  - {en: "Week 4: clear emails, messages and meetings."}
+  - {en: "Week 5: fast hands, professional documents, correct numbers."}
+  - {en: "Week 6: trusted software, locked-down device, build record, demo."}
+text_alternative: true
+status: to-build

@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. Baseline items aligned to CIS Controls v8 IG1 safeguards (concepts only, no text reused).
+verify:
+  - "Windows 11 paths for Device encryption and Firewall; browser setting names for HTTPS-only/secure connections; ufw commands on Ubuntu 24.04."

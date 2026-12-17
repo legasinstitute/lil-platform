@@ -1,0 +1,17 @@
+# Course final check: 30 questions drawn from the six weekly banks (5 per week), pass mark 70%.
+# Course completion = all Mission checks done + final check passed + course project (week 6) passed by a tutor.
+draw_per_week: 5
+banks:
+  - w01-your-computer/week-check.yaml
+  - w02-files-and-folders/week-check.yaml
+  - w03-information-you-can-trust/week-check.yaml
+  - w04-communicate-at-work/week-check.yaml
+  - w05-work-faster/week-check.yaml
+  - w06-your-lil-workstation/week-check.yaml
+pass_mark_percent: 70
+attempts: unlimited, new draw each attempt, 24 hours between attempts
+project:
+  mission: w06-your-lil-workstation/m3-handover-and-proof
+  reviewed_by: tutor
+  pass: "All rubric criteria at least 'meets standard'; no secrets in any submitted file."
+award: {en: "LIL Achievement: Digital Essentials"}

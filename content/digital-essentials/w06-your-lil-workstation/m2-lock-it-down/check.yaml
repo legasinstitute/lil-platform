@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Why does disk encryption matter if the laptop already has a login password?"}
+    options: {en: ["The drive can be removed and read without logging in", "It makes the laptop faster", "It replaces updates"]}
+    answer: 0
+    feedback: {en: "The login password protects the screen, not the data on the drive."}
+  - id: q2
+    type: single
+    prompt: {en: "Where should a BitLocker recovery key be kept?"}
+    options: {en: ["In a file on the same laptop", "Somewhere safe and separate, such as the IT record or offline", "In an email to yourself"]}
+    answer: 1
+    feedback: {en: "A key stored on the locked device is useless when you need it."}
+  - id: q3
+    type: single
+    prompt: {en: "Why use a standard account for daily work?"}
+    options: {en: ["Malware running as you can do less damage", "It has more storage", "It blocks updates"]}
+    answer: 0
+    feedback: {en: "Least privilege limits the harm of mistakes and malware."}
+licence: CC-BY-SA-4.0
