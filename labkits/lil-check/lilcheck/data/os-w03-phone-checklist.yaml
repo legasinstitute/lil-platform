@@ -1,0 +1,14 @@
+# Phone privacy checklist. Answer yes / no / not-available. NEVER write your PIN or codes here.
+phone: {type: "", os_version: ""}
+screen_lock: {pin_6_or_more: "", biometric: "", auto_lock_seconds: ""}
+sim_pin_set: ""
+system_updates_automatic: ""
+find_my_device_on: ""
+install_unknown_apps_off: ""
+permissions_changed:
+  - {permission: "", app: "", change: "", reason: ""}
+  - {permission: "", app: "", change: "", reason: ""}
+  - {permission: "", app: "", change: "", reason: ""}
+apps_removed:
+  - {app: "", reason: ""}
+  - {app: "", reason: ""}

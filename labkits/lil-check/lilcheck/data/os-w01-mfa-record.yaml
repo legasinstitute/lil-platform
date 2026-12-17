@@ -1,0 +1,7 @@
+# MFA record. Service names and methods only. NEVER write codes, passwords or recovery codes here.
+accounts:
+  - {service: "", method: "", recovery_codes_stored: ""}
+  - {service: "", method: "", recovery_codes_stored: ""}
+  - {service: "", method: "", recovery_codes_stored: ""}
+sim_pin_set: ""
+notes: ""

@@ -1,0 +1,13 @@
+title,url,username,group
+KFL website admin,https://kfl.example/admin,web-admin@kfl.example,websites
+KFL Facebook page,https://facebook.com,kfl.social@kfl.example,social-media
+KFL LinkedIn page,https://linkedin.com,kfl.social@kfl.example,social-media
+Courier portal,https://portal.courier.example,kfl-freetown,logistics-portals
+Port authority e-services,https://eservices.port.example,KFL0042,logistics-portals
+Fuel card portal,https://fuelcards.example,kfl-fleet,finance
+Bank online portal,https://bank.example,KFL-OPS-01,finance
+Mobile money merchant account,https://merchant.mobilemoney.example,KFL-MERCHANT,finance
+Office Wi-Fi router,http://192.168.1.1,admin,devices
+Printer admin page,http://192.168.1.20,admin,devices
+Domain registrar,https://registrar.example,kfl-domains,websites
+Email admin console,https://mailadmin.example,admin@kfl.example,websites
