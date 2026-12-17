@@ -1,0 +1,11 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Invitation sent: purpose, time zone, link, agenda."}
+  - {en: "Five minutes early: test audio, lower video quality."}
+  - {en: "Start on time: purpose and agenda in one sentence."}
+  - {en: "Each item: owner speaks, chair states the decision aloud."}
+  - {en: "Close: read actions back with names and dates."}
+  - {en: "Same day: minutes sent; actions in everyone's list."}
+text_alternative: true
+status: to-build

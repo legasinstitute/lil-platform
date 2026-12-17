@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The depot's connection is weak. First thing to switch off?"}
+    options: {en: ["Audio", "Video", "The meeting"]}
+    answer: 1
+    feedback: {en: "Audio carries the meeting and uses far less data than video."}
+  - id: q2
+    type: single
+    prompt: {en: "Good minutes are mainly…"}
+    options: {en: ["a word-for-word transcript", "decisions and actions with owners and dates", "a list of who spoke longest"]}
+    answer: 1
+    feedback: {en: "People act on decisions and actions, not on transcripts."}
+  - id: q3
+    type: single
+    prompt: {en: "Before recording a call you must…"}
+    options: {en: ["ask everyone and say where it will be stored", "just press record", "record secretly to be safe"]}
+    answer: 0
+    feedback: {en: "Consent and transparency are required in most workplaces and many laws."}
+licence: CC-BY-SA-4.0

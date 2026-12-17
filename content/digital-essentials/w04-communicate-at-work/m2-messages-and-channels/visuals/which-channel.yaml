@@ -1,0 +1,6 @@
+kind: interactive
+budget_kb: 100
+cards: 10
+bins: [chat, email, call, meeting, ticket]
+text_alternative: true
+status: to-build

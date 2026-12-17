@@ -1,0 +1,15 @@
+# Weekly Check: 10 questions drawn at random per learner from this bank.
+draw: 10
+questions:
+  - {id: w1, type: single, prompt: {en: "Where should the main request appear in a work email?"}, options: {en: ["In the first lines", "At the very end", "In the attachment"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Cc is for people who…"}, options: {en: ["should know but need not act", "must act", "must stay hidden"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Reply all should be used when…"}, options: {en: ["everyone on the thread needs your reply", "you want to be polite", "always"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Writing in CAPITAL LETTERS reads as…"}, options: {en: ["shouting", "professional", "important and polite"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Best channel for a formal request to another company?"}, options: {en: ["Email", "A voice note", "A group chat"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Voice notes are poor for instructions because…"}, options: {en: ["they cannot be searched or skimmed", "they are illegal", "they use no data"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "@all should be used…"}, options: {en: ["only for real emergencies", "for every update", "for jokes"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A meeting invitation must include…"}, options: {en: ["time zone, link and agenda", "only the date", "the minutes"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Before sharing your screen you should…"}, options: {en: ["close private windows and notifications", "turn off audio", "record the meeting"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "An action in minutes needs…"}, options: {en: ["what, who and by when", "only what", "the chair's opinion"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "An email asks you to change a supplier's bank details. You…"}, options: {en: ["verify by phone on a known number", "update immediately", "reply to confirm"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "A message someone can act on contains…"}, options: {en: ["context, ask and deadline", "just 'Hi'", "a voice note"]}, answer: 0}

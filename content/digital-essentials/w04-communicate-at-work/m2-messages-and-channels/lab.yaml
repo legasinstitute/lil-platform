@@ -1,0 +1,18 @@
+files: [files/practice-messages.yaml]
+steps:
+  - {en: "Audit 40 messages by channel."}
+  - {en: "Handle the two personal-data messages."}
+  - {en: "Write five channel rules."}
+  - {en: "Rewrite three weak messages."}
+  - {en: "Post and reply in the right topic."}
+seed_rules:
+  - "Messages invented; the two 'personal data' items use obviously fake ID and bank numbers marked SAMPLE."
+expected:
+  - "Audit matches the key for at least 32 of 40 messages."
+  - "Personal data messages: removed and reported, not forwarded."
+  - "Rules: five, one line each, plain language, covering channel choice, topics, personal data, voice notes, working hours or @all."
+  - "Rewrites contain context, ask, deadline and a mention."
+rubric:
+  - {criterion: "Correct channel judgments", weight: 35}
+  - {criterion: "Personal data handled correctly", weight: 25}
+  - {criterion: "Clear, actionable messages", weight: 40}

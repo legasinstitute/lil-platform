@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. Jitsi Meet features (lobby, video quality, raise hand) per jitsi.org docs.
+verify:
+  - "Jitsi Meet menu names for video quality and lobby on the version LIL deploys."

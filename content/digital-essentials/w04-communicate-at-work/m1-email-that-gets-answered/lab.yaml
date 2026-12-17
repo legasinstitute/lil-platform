@@ -1,0 +1,18 @@
+files: [files/email-lab-manifest.yaml]
+steps:
+  - {en: "List five problems with the original email."}
+  - {en: "Write the payment email with correct To/Cc and attachments."}
+  - {en: "Set an email signature."}
+  - {en: "Reply only to the sender with the statement."}
+  - {en: "Identify the bank-details fraud email and state the response."}
+seed_rules:
+  - "Practice mailbox is local only (no outbound SMTP). All names, amounts and addresses are invented."
+expected:
+  - "Subject names invoices and total; first sentence states purpose; dated request; Koroma in To, accounts lead in Cc; 3 attachments named by the file rule."
+  - "Reply to step 4 uses Reply (not Reply all) and attaches the statement."
+  - "Fraud email: look-alike domain and bank-change request identified; do not act, verify by phone on a known number, report."
+rubric:
+  - {criterion: "Purpose and request clear in first lines", weight: 35}
+  - {criterion: "Correct recipients and attachments", weight: 25}
+  - {criterion: "Professional tone and signature", weight: 20}
+  - {criterion: "Fraud recognised and handled", weight: 20}

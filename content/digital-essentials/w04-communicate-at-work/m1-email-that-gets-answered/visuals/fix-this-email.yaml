@@ -1,0 +1,5 @@
+kind: interactive
+budget_kb: 120
+parts: [subject, opening, facts, request, recipients, signature]
+text_alternative: true
+status: to-build

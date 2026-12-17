@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A truck has broken down on the highway with cargo for a waiting customer. Best channel?"}
+    options: {en: ["Email", "Phone call", "A chat message tomorrow"]}
+    answer: 1
+    feedback: {en: "Urgent and needs back-and-forth: call."}
+  - id: q2
+    type: single
+    prompt: {en: "Why reply in the same Zulip topic?"}
+    options: {en: ["It keeps the conversation together and findable", "It is faster to type", "It notifies everyone"]}
+    answer: 0
+    feedback: {en: "Topics are how chat stays organised."}
+  - id: q3
+    type: single
+    prompt: {en: "A colleague posts a customer's ID card photo in the group. You…"}
+    options: {en: ["forward it to the manager", "ask for it to be removed and report it to the data protection lead", "ignore it"]}
+    answer: 1
+    feedback: {en: "Remove, do not spread, and report so it can be handled properly."}
+licence: CC-BY-SA-4.0

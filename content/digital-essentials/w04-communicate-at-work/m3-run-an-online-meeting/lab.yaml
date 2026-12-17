@@ -1,0 +1,17 @@
+files: [files/minutes-template.md]
+steps:
+  - {en: "Send a calendar invitation with agenda and link."}
+  - {en: "Run a 20-minute Jitsi call, rotating chair, presenter, note-taker."}
+  - {en: "Practise mute, video, quality, raise hand, screen share."}
+  - {en: "Write and send same-day minutes."}
+  - {en: "Give the chair three lines of feedback."}
+seed_rules:
+  - "Uses the LIL Jitsi practice server; no recording unless all participants agree."
+expected:
+  - "Invitation has date, time zone, length, link, agenda items with owners, preparation."
+  - "Minutes list attendees, at least one decision, actions with owner and due date; sent same day."
+  - "Variation: audio only/low video, materials sent in advance, a dial-in or shared notes fallback, someone summarises decisions in chat."
+rubric:
+  - {criterion: "Invitation and agenda complete", weight: 25}
+  - {criterion: "Meeting run on time with roles", weight: 25}
+  - {criterion: "Minutes: decisions and owned, dated actions", weight: 50}

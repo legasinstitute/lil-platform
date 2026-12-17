@@ -1,0 +1,4 @@
+id: w04-communicate-at-work
+title: {en: "Communicate at work"}
+missions: [m1-email-that-gets-answered, m2-messages-and-channels, m3-run-an-online-meeting]
+check: week-check.yaml
