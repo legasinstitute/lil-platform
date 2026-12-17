@@ -1,0 +1,33 @@
+# Biometric passkeys (face or fingerprint) for every staff account.
+# user_verification: required forces the device to check the face/fingerprint (or device PIN);
+# the biometric never leaves the device and authentik never receives it.
+version: 1
+metadata:
+  name: LIL - Passkey setup and staff MFA
+entries:
+  - model: authentik_flows.flow
+    id: passkey-setup-flow
+    identifiers: {slug: lil-passkey-setup}
+    attrs:
+      name: LIL passkey setup
+      title: Set up your passkey / Configurez votre clé d'accès
+      designation: stage_configuration
+      authentication: require_authenticated
+  - model: authentik_stages_authenticator_webauthn.authenticatorwebauthnstage
+    id: passkey-setup-stage
+    identifiers: {name: lil-passkey-setup}
+    attrs:
+      configure_flow: !KeyOf passkey-setup-flow
+      friendly_name: Passkey (face or fingerprint)
+      user_verification: required
+      resident_key_requirement: preferred
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf passkey-setup-flow, stage: !KeyOf passkey-setup-stage, order: 0}
+  - model: authentik_stages_authenticator_validate.authenticatorvalidatestage
+    id: staff-mfa-stage
+    identifiers: {name: lil-staff-mfa}
+    attrs:
+      device_classes: [webauthn]
+      not_configured_action: configure
+      configuration_stages: [!KeyOf passkey-setup-stage]
+      webauthn_user_verification: required

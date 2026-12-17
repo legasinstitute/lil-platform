@@ -1,0 +1,33 @@
+# Staff sign-in: username, password, then a biometric passkey every time.
+version: 1
+metadata:
+  name: LIL - Staff authentication
+entries:
+  - model: authentik_flows.flow
+    id: login-flow
+    identifiers: {slug: lil-staff-login}
+    attrs:
+      name: LIL staff sign-in
+      title: Sign in to LIL / Connexion à LIL
+      designation: authentication
+      authentication: none
+  - model: authentik_stages_identification.identificationstage
+    id: ident
+    identifiers: {name: lil-staff-identification}
+    attrs: {user_fields: [username, email]}
+  - model: authentik_stages_password.passwordstage
+    id: password
+    identifiers: {name: lil-staff-password}
+    attrs: {backends: [authentik.core.auth.InbuiltBackend], failed_attempts_before_cancel: 5}
+  - model: authentik_stages_user_login.userloginstage
+    id: login
+    identifiers: {name: lil-staff-login}
+    attrs: {session_duration: hours=8}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf login-flow, stage: !KeyOf ident, order: 10}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf login-flow, stage: !KeyOf password, order: 20}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf login-flow, stage: !Find [authentik_stages_authenticator_validate.authenticatorvalidatestage, [name, lil-staff-mfa]], order: 30}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf login-flow, stage: !KeyOf login, order: 100}

@@ -1,0 +1,73 @@
+# Staff onboarding by single-use invitation (Console and Access Architecture v1.0, lifecycle steps 3-4).
+# The CEO creates the invitation in the LIL Console; name and email arrive pre-filled in fixed_data.
+# The new account has NO group, so it can reach nothing until the CEO clicks Activate in the Console.
+version: 1
+metadata:
+  name: LIL - Staff onboarding by invitation
+entries:
+  - model: authentik_flows.flow
+    id: onboarding-flow
+    identifiers: {slug: lil-staff-onboarding}
+    attrs:
+      name: LIL staff onboarding
+      title: Welcome to LIL / Bienvenue à LIL
+      designation: enrollment
+      authentication: require_unauthenticated
+  - model: authentik_stages_invitation.invitationstage
+    id: invitation-stage
+    identifiers: {name: lil-staff-invitation}
+    attrs: {continue_flow_without_invitation: false}
+  - model: authentik_stages_prompt.prompt
+    id: f-username
+    identifiers: {name: lil-onboarding-username}
+    attrs: {field_key: username, label: Username / Nom d'utilisateur, type: username, required: true, placeholder: Username, placeholder_expression: false, order: 0}
+  - model: authentik_stages_prompt.prompt
+    id: f-name
+    identifiers: {name: lil-onboarding-name}
+    attrs: {field_key: name, label: Full name / Nom complet, type: text, required: true, placeholder: Full name, placeholder_expression: false, order: 1}
+  - model: authentik_stages_prompt.prompt
+    id: f-email
+    identifiers: {name: lil-onboarding-email}
+    attrs: {field_key: email, label: Email / Courriel, type: email, required: true, placeholder: Email, placeholder_expression: false, order: 2}
+  - model: authentik_stages_prompt.prompt
+    id: f-password
+    identifiers: {name: lil-onboarding-password}
+    attrs: {field_key: password, label: Password / Mot de passe, type: password, required: true, placeholder: At least 14 characters, placeholder_expression: false, order: 3}
+  - model: authentik_stages_prompt.prompt
+    id: f-password-repeat
+    identifiers: {name: lil-onboarding-password-repeat}
+    attrs: {field_key: password_repeat, label: Repeat password / Confirmez, type: password, required: true, placeholder: Repeat password, placeholder_expression: false, order: 4}
+  - model: authentik_policies_password.passwordpolicy
+    id: password-policy
+    identifiers: {name: lil-staff-password-policy}
+    attrs:
+      password_field: password
+      length_min: 14
+      check_static_rules: true
+      check_have_i_been_pwned: true
+      hibp_allowed_count: 0
+      error_message: "Use at least 14 characters, not found in known data breaches. / Au moins 14 caractères, absents des fuites connues."
+  - model: authentik_stages_prompt.promptstage
+    id: prompt-stage
+    identifiers: {name: lil-staff-onboarding-details}
+    attrs:
+      fields: [!KeyOf f-username, !KeyOf f-name, !KeyOf f-email, !KeyOf f-password, !KeyOf f-password-repeat]
+      validation_policies: [!KeyOf password-policy]
+  - model: authentik_stages_user_write.userwritestage
+    id: user-write
+    identifiers: {name: lil-staff-onboarding-write}
+    attrs: {user_creation_mode: always_create, user_type: internal, user_path_template: lil/staff, create_users_as_inactive: false}
+  - model: authentik_stages_user_login.userloginstage
+    id: user-login
+    identifiers: {name: lil-staff-onboarding-login}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf onboarding-flow, stage: !KeyOf invitation-stage, order: 10}
+    attrs: {evaluate_on_plan: true, re_evaluate_policies: true}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf onboarding-flow, stage: !KeyOf prompt-stage, order: 20}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf onboarding-flow, stage: !KeyOf user-write, order: 30}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf onboarding-flow, stage: !KeyOf user-login, order: 40}
+  - model: authentik_flows.flowstagebinding
+    identifiers: {target: !KeyOf onboarding-flow, stage: !Find [authentik_stages_authenticator_validate.authenticatorvalidatestage, [name, lil-staff-mfa]], order: 50}
