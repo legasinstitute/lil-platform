@@ -1,0 +1,34 @@
+# Seed for Documents/LIL/W02/Downloads-mess. Invented data only. Content is short placeholder text
+# rendered by the Lab Kit so the learner can open files and find dates.
+# dup_of marks exact duplicates (same bytes). trap marks the double-extension file (plain text, harmless).
+files:
+  - {name: "scan0042.pdf", date: "2027-01-09", kind: delivery-note, who: kissy-depot}
+  - {name: "scan0043.pdf", date: "2027-01-09", kind: delivery-note, who: wellington-yard}
+  - {name: "scan0043 (1).pdf", dup_of: "scan0043.pdf"}
+  - {name: "invoice sierra cement jan.pdf", date: "2027-01-14", kind: invoice, who: sierra-cement}
+  - {name: "Invoice-SierraCement-Jan-copy.pdf", dup_of: "invoice sierra cement jan.pdf"}
+  - {name: "INV 0091 Bo Transport.pdf", date: "2027-01-11", kind: invoice, who: bo-transport}
+  - {name: "inv92.pdf", date: "2027-01-12", kind: invoice, who: lumley-fuel}
+  - {name: "price list.xlsx", date: "2027-01-02", kind: price-list, who: kfl}
+  - {name: "price list (2).xlsx", dup_of: "price list.xlsx"}
+  - {name: "prices new.xlsx", date: "2027-01-20", kind: price-list, who: kfl}
+  - {name: "price-list-march.pdf.exe", trap: true}
+  - {name: "IMG_20270105_0911.jpg", date: "2027-01-05", kind: photo, who: truck-2}
+  - {name: "IMG_20270105_0912.jpg", date: "2027-01-05", kind: photo, who: truck-2-tyre}
+  - {name: "IMG_20270108_1530.jpg", date: "2027-01-08", kind: photo, who: kissy-depot-gate}
+  - {name: "WhatsApp Image 2027-01-10 at 14.02.jpg", date: "2027-01-10", kind: photo, who: damaged-pallet}
+  - {name: "WhatsApp Image 2027-01-10 at 14.02 (1).jpg", dup_of: "WhatsApp Image 2027-01-10 at 14.02.jpg"}
+  - {name: "delivery note wellington 13.pdf", date: "2027-01-13", kind: delivery-note, who: wellington-yard}
+  - {name: "DN-kissy-15jan.pdf", date: "2027-01-15", kind: delivery-note, who: kissy-depot}
+  - {name: "dn_waterloo.pdf", date: "2027-01-16", kind: delivery-note, who: waterloo-store}
+  - {name: "Document1.docx", date: null, kind: unknown, who: null}
+  - {name: "final FINAL (2).docx", date: null, kind: unknown, who: null}
+  - {name: "invoice lumley 19-01-2027.pdf", date: "2027-01-19", kind: invoice, who: lumley-fuel}
+  - {name: "invoice port authority.pdf", date: "2027-01-21", kind: invoice, who: port-authority}
+  - {name: "IMG_20270122_0800.jpg", date: "2027-01-22", kind: photo, who: new-forklift}
+  - {name: "scan0050.pdf", date: "2027-01-23", kind: delivery-note, who: lungi-airport}
+  - {name: "fuel prices feb.xlsx", date: "2027-02-01", kind: price-list, who: lumley-fuel}
+  - {name: "Untitled.jpg", date: null, kind: unknown, who: null}
+  - {name: "inv 0101 sierra cement.pdf", date: "2027-01-28", kind: invoice, who: sierra-cement}
+  - {name: "delivery Bo 29 jan.pdf", date: "2027-01-29", kind: delivery-note, who: bo-depot}
+  - {name: "IMG_20270130_1712.jpg", date: "2027-01-30", kind: photo, who: truck-4}

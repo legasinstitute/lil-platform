@@ -1,0 +1,14 @@
+files: [files/downloads-mess-manifest.yaml]
+steps:
+  - {en: "Turn on file name extensions.", fr: "Afficher les extensions de noms de fichiers."}
+  - {en: "Create the KFL folder structure.", fr: "Créer l'arborescence KFL."}
+  - {en: "Rename every file with YYYY-MM-DD_what_who.ext.", fr: "Renommer chaque fichier selon AAAA-MM-JJ_quoi_qui.ext."}
+  - {en: "File everything; delete exact duplicates only.", fr: "Tout ranger ; ne supprimer que les doublons exacts."}
+  - {en: "Quarantine the double-extension file in To-check without opening it.", fr: "Isoler le fichier à double extension dans To-check sans l'ouvrir."}
+  - {en: "Write the 6-line naming rule.", fr: "Rédiger la règle de nommage en 6 lignes."}
+seed_rules:
+  - "Lab Kit creates Documents/LIL/W02/Downloads-mess from files/downloads-mess-manifest.yaml. All content invented; the double-extension file is a harmless text file."
+expected:
+  - "Downloads-mess is empty; every name matches ^\\d{4}-\\d{2}-\\d{2}_[a-z0-9-]+_[a-z0-9-]+\\.[a-z0-9]+$ or sits in To-check."
+  - "Exactly 4 duplicates deleted; price-list-march.pdf.exe in To-check and unopened (access time unchanged)."
+  - "Variation: 2027-01-31_invoice_sierra-cement.pdf, 2027-02-12_photo_truck-4.jpg, 2027-03-01_price-list_kfl.xlsx (or equivalent)."

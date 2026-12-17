@@ -1,0 +1,10 @@
+kind: interactive
+budget_kb: 150
+places: [laptop, usb-drive, cloud-synced, cloud-versioned, other-office]
+events:
+  - {id: theft, en: "Laptop stolen", fr: "Ordinateur volé", destroys: [laptop]}
+  - {id: fire, en: "Office fire", fr: "Incendie au bureau", destroys: [laptop, usb-drive]}
+  - {id: ransomware, en: "Ransomware", fr: "Rançongiciel", destroys: [laptop, usb-drive-if-plugged, cloud-synced]}
+  - {id: deleted, en: "File deleted by mistake", fr: "Fichier supprimé par erreur", destroys: [laptop, cloud-synced]}
+text_alternative: true
+status: to-build

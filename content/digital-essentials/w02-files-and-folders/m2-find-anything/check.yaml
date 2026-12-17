@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which file type can run code on Windows?", fr: "Quel type de fichier peut exécuter du code sous Windows ?"}
+    options: {en: [".jpg", ".exe", ".csv"], fr: [".jpg", ".exe", ".csv"]}
+    answer: 1
+    feedback: {en: ".exe and .msi are programs. Run them only from trusted sources.", fr: ".exe et .msi sont des programmes. Ne les lancez que depuis des sources de confiance."}
+  - id: q2
+    type: single
+    prompt: {en: "You need to edit a document that arrived inside a ZIP. First you…", fr: "Vous devez modifier un document reçu dans un ZIP. D'abord, vous…"}
+    options: {en: ["edit it inside the ZIP", "extract it, then edit", "rename the ZIP to .docx"], fr: ["le modifiez dans le ZIP", "l'extrayez, puis le modifiez", "renommez le ZIP en .docx"]}
+    answer: 1
+    feedback: {en: "Edits inside a ZIP are often lost. Extract first.", fr: "Les modifications dans un ZIP sont souvent perdues. Extrayez d'abord."}
+  - id: q3
+    type: single
+    prompt: {en: "Why does a good file name make search faster?", fr: "Pourquoi un bon nom de fichier accélère-t-il la recherche ?"}
+    options: {en: ["Search reads the words in the name", "Short names load faster", "It does not"], fr: ["La recherche lit les mots du nom", "Les noms courts se chargent plus vite", "Ce n'est pas le cas"]}
+    answer: 0
+    feedback: {en: "If the name says `kissy`, searching `kissy` finds it.", fr: "Si le nom contient `kissy`, chercher `kissy` le trouve."}
+licence: CC-BY-SA-4.0

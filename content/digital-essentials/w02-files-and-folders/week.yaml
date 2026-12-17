@@ -1,0 +1,4 @@
+id: w02-files-and-folders
+title: {en: "Files and folders", fr: "Fichiers et dossiers"}
+missions: [m1-a-place-for-everything, m2-find-anything, m3-never-lose-it]
+check: week-check.yaml

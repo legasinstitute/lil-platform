@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Find all Sierra Cement invoices by search.", fr: "Trouver toutes les factures Sierra Cement par la recherche."}
+  - {en: "Find all January 2027 photos.", fr: "Trouver toutes les photos de janvier 2027."}
+  - {en: "Find the most recent price list.", fr: "Trouver la grille tarifaire la plus récente."}
+  - {en: "Build one correctly named ZIP.", fr: "Créer un ZIP correctement nommé."}
+  - {en: "Extract to W02/zip-test and open every file.", fr: "Extraire dans W02/zip-test et ouvrir chaque fichier."}
+seed_rules: []   # Uses the learner's sorted KFL folder from Mission 1.
+expected:
+  - "2 Sierra Cement invoices; 6 January photos; most recent price list dated 2027-02-01 (fuel prices)."
+  - "ZIP name matches the rule and contains exactly those 3 files; W02/zip-test holds the extracted copies."
+  - "Variation: do not enable macros; report it to IT or confirm with the colleague by another channel, because macro documents are a common way to install malware."
