@@ -1,0 +1,116 @@
+// LIL rules appended after Boost. Light mode comes from pre.scss variables;
+// dark mode re-points the brand custom properties here.
+
+// Light first: :root and [data-bs-theme] share specificity, so dark must come after.
+:root,
+[data-bs-theme="light"] {
+    --lil-accent: #{$lil-coral-strong};
+    --#{$prefix}secondary-bg: #{$lil-sand-200};
+    --#{$prefix}secondary-bg-rgb: #{to-rgb($lil-sand-200)};
+    --#{$prefix}tertiary-bg: #{$lil-sand-100};
+    --#{$prefix}tertiary-bg-rgb: #{to-rgb($lil-sand-100)};
+}
+
+[data-bs-theme="dark"] {
+    --#{$prefix}body-bg: #{$lil-dark-page};
+    --#{$prefix}body-bg-rgb: #{to-rgb($lil-dark-page)};
+    --#{$prefix}body-color-rgb: #{to-rgb($lil-dark-ink)};
+    --#{$prefix}secondary-bg: #{$lil-dark-surface};
+    --#{$prefix}secondary-bg-rgb: #{to-rgb($lil-dark-surface)};
+    --#{$prefix}tertiary-bg: #{$lil-dark-teal-soft};
+    --#{$prefix}tertiary-bg-rgb: #{to-rgb($lil-dark-teal-soft)};
+    --#{$prefix}body-color: #{$lil-dark-ink};
+    --#{$prefix}emphasis-color: #{$lil-dark-ink};
+    --#{$prefix}primary: #{$lil-dark-teal};
+    --#{$prefix}primary-rgb: #{to-rgb($lil-dark-teal)};
+    --#{$prefix}primary-text-emphasis: #{$lil-dark-teal};
+    --#{$prefix}primary-bg-subtle: #{$lil-dark-teal-soft};
+    --#{$prefix}danger-text-emphasis: #{$lil-dark-coral};
+    --#{$prefix}link-color: #{$lil-dark-teal};
+    --#{$prefix}link-color-rgb: #{to-rgb($lil-dark-teal)};
+    --#{$prefix}link-hover-color: #{lighten($lil-dark-teal, 12%)};
+    --#{$prefix}link-hover-color-rgb: #{to-rgb(lighten($lil-dark-teal, 12%))};
+    --lil-accent: #{$lil-dark-coral};
+}
+
+// Headings in Fraunces; body copy stays Atkinson for readability.
+h1, h2, h3, .h1, .h2, .h3,
+.page-header-headings h1 {
+    letter-spacing: -0.01em;
+}
+
+// Primary buttons in dark mode: dark text on light teal keeps 4.5:1.
+[data-bs-theme="dark"] .btn-primary {
+    --#{$prefix}btn-bg: #{$lil-dark-teal};
+    --#{$prefix}btn-border-color: #{$lil-dark-teal};
+    --#{$prefix}btn-color: #{$lil-dark-page};
+    --#{$prefix}btn-hover-bg: #{lighten($lil-dark-teal, 8%)};
+    --#{$prefix}btn-hover-border-color: #{lighten($lil-dark-teal, 8%)};
+    --#{$prefix}btn-hover-color: #{$lil-dark-page};
+    --#{$prefix}btn-active-bg: #{lighten($lil-dark-teal, 12%)};
+    --#{$prefix}btn-active-color: #{$lil-dark-page};
+}
+
+// Visible focus everywhere, coral ring (WCAG 2.2 focus appearance).
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+    outline: 3px solid var(--lil-accent);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+// Strip-weave rule: the brand's thin woven band under the top bar.
+.navbar.fixed-top {
+    border-bottom: 0;
+    box-shadow: none;
+    &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        height: 4px;
+        background: repeating-linear-gradient(90deg,
+            #{$lil-teal} 0 24px, #{$lil-coral} 24px 32px, #{$lil-ochre} 32px 40px, #{$lil-teal-deep} 40px 64px);
+        pointer-events: none;
+    }
+}
+
+// Code and lab output in JetBrains Mono with a calm surface.
+pre, code, kbd, samp {
+    font-family: $font-family-monospace;
+}
+pre {
+    background: var(--#{$prefix}tertiary-bg);
+    border-radius: $border-radius;
+    padding: 1rem;
+}
+
+// Mission "Workplace note" callout used by course content (class set by the importer).
+.lil-workplace-note {
+    border-left: 4px solid var(--lil-accent);
+    background: var(--#{$prefix}tertiary-bg);
+    border-radius: 0 $border-radius $border-radius 0;
+    padding: .75rem 1rem;
+    margin: 1rem 0;
+}
+
+// Respect reduced motion.
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+// Progress tracks sit on cards; use the tinted surface so the track stays visible in both modes.
+.progress,
+.progress-stacked {
+    --#{$prefix}progress-bg: var(--#{$prefix}tertiary-bg);
+}

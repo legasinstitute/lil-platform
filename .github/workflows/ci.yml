@@ -48,3 +48,22 @@ jobs:
           python-version: "3.12"
       - run: pip install pyyaml==6.0.2
       - run: python3 tools/validate_blueprints.py
+
+  theme-check:
+    runs-on: ubuntu-24.04
+    env:
+      # Moodle 5.3 LTS, MOODLE_503_STABLE pinned to this commit. Bump deliberately.
+      MOODLE_COMMIT: e1db652ad257c0343e3fbb2c16c70629f91a551c
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint theme PHP
+        run: find moodle/theme/lil -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Fetch pinned Moodle SCSS sources
+        run: |
+          git init -q /tmp/moodle && cd /tmp/moodle
+          git remote add origin https://github.com/moodle/moodle.git
+          git sparse-checkout set lib/bundles public/lib/scssphp public/theme/boost
+          git fetch -q --depth 1 --filter=blob:none origin "$MOODLE_COMMIT"
+          git checkout -q FETCH_HEAD
+      - name: Compile theme SCSS with Moodle's scssphp
+        run: php -d memory_limit=2G tools/compile_theme.php /tmp/moodle moodle/theme/lil /tmp/lil.css

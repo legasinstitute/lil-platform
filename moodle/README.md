@@ -1,3 +1,3 @@
 # moodle
 
-Moodle 5.3 LTS configuration, plugin list (pinned versions) and the LIL theme in `theme/`: design-system tokens, light and dark, English and French. Status: F3.
+Moodle 5.3 LTS configuration and plugin list (pinned versions). The LIL theme is in `theme/lil` (F3 done: brand, light and dark, English and French).
