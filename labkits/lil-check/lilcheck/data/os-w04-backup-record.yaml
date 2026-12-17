@@ -1,0 +1,10 @@
+# Backup and update record. No passwords.
+phone_backup: {method: "", last_date: ""}
+whatsapp_backup: {on: "", encrypted: ""}
+laptop_backup: {method: "", last_date: "", drive_unplugged_after: ""}
+restore_test: {date: "", result: ""}
+updates:
+  phone: ""
+  laptop: ""
+  router: ""
+router_default_password_changed: ""

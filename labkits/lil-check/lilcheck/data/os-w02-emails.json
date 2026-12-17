@@ -1,0 +1,123 @@
+{
+ "emails": [
+  {
+   "body": "Dear user, your KFL mailbox has reached its limit. Click KEEP MY MESSAGES to avoid deletion: https://kfl.example.mailbox-verify.example/login",
+   "from": "KFL Mail Admin <mail-admin@kfl-office365.example>",
+   "id": "e1",
+   "link_domain": "mailbox-verify.example",
+   "signs": [
+    1,
+    2,
+    3,
+    4,
+    6
+   ],
+   "subject": "Your mailbox is full: action required within 12 hours",
+   "verdict": "phishing"
+  },
+  {
+   "body": "Hi all, Monday's depot call moves to 10:00 GMT, same link as usual in the calendar. Mariama",
+   "from": "Mariama Kamara <m.kamara@kfl.example>",
+   "id": "e2",
+   "link_domain": "",
+   "signs": [],
+   "subject": "Depot call moved to 10:00",
+   "verdict": "legitimate"
+  },
+  {
+   "body": "Your mobile money wallet is suspended. Confirm your PIN within 24 hours at https://wallet-restore.example/sl",
+   "from": "Orange Money <alerts@orangemoney-sl.example>",
+   "id": "e3",
+   "link_domain": "wallet-restore.example",
+   "signs": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "subject": "Your wallet is suspended",
+   "verdict": "phishing"
+  },
+  {
+   "body": "Your weekly summary is ready in the portal. Sign in as usual at https://portal.courier.example",
+   "from": "Courier Portal <no-reply@portal.courier.example>",
+   "id": "e4",
+   "link_domain": "courier.example",
+   "signs": [],
+   "subject": "Weekly shipment summary",
+   "verdict": "legitimate"
+  },
+  {
+   "body": "Please find attached our updated invoice. Note our new bank account for all future payments. Invoice_Jan.zip",
+   "from": "Sierra Cement Accounts <accounts@sierra-cernent.example>",
+   "id": "e5",
+   "link_domain": "",
+   "signs": [
+    1,
+    4,
+    5
+   ],
+   "subject": "Updated invoice and new bank details",
+   "verdict": "phishing"
+  },
+  {
+   "body": "Hello, we are upgrading systems. Reply with your username and password so we can migrate your account today.",
+   "from": "KFL IT Support <kfl.helpdesk@freemail.example>",
+   "id": "e6",
+   "link_domain": "",
+   "signs": [
+    1,
+    2,
+    4,
+    6
+   ],
+   "subject": "Password check",
+   "verdict": "phishing"
+  },
+  {
+   "body": "Attached is the January statement you asked for (PDF). Let me know if anything is missing.",
+   "from": "Hawa Conteh <h.conteh@kfl.example>",
+   "id": "e7",
+   "link_domain": "",
+   "signs": [],
+   "subject": "January statement for Sierra Cement",
+   "verdict": "legitimate"
+  },
+  {
+   "body": "Your parcel is held. Pay the Le 85 customs fee at https://dhl-parcel-track.example/pay within 48 hours or it will be returned.",
+   "from": "DHL Express <notice@dhl-parcel-track.example>",
+   "id": "e8",
+   "link_domain": "dhl-parcel-track.example",
+   "signs": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "subject": "Parcel held: customs fee unpaid",
+   "verdict": "phishing"
+  },
+  {
+   "body": "Three new discussions in Online Safety this week. Open the LIL app to read them.",
+   "from": "LIL Community <community@lil.example>",
+   "id": "e9",
+   "link_domain": "",
+   "signs": [],
+   "subject": "Your weekly study digest",
+   "verdict": "legitimate"
+  },
+  {
+   "body": "Open the document and click Enable Content to view: Salary_review_2027.xlsm",
+   "from": "Shared Document <share@docs-share.example>",
+   "id": "e10",
+   "link_domain": "",
+   "signs": [
+    1,
+    4,
+    5
+   ],
+   "subject": "Mariama shared 'Salary review 2027.xlsm' with you",
+   "verdict": "phishing"
+  }
+ ]
+}

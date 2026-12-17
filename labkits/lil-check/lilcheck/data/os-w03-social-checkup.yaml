@@ -1,0 +1,12 @@
+# Social media privacy check-up. Before and after values only.
+platform: ""
+settings:
+  - {setting: "Who can see future posts", before: "", after: ""}
+  - {setting: "Past posts limited", before: "", after: ""}
+  - {setting: "Friends list visible to", before: "", after: ""}
+  - {setting: "Phone/email lookup", before: "", after: ""}
+  - {setting: "Birthday and contact details visible to", before: "", after: ""}
+  - {setting: "Tag review", before: "", after: ""}
+  - {setting: "Location on posts", before: "", after: ""}
+  - {setting: "Connected apps removed", before: "", after: ""}
+public_facts_hidden: ["", "", ""]

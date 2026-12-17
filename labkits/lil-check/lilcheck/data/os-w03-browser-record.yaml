@@ -1,0 +1,10 @@
+# Browser record: setting location and state only.
+browser: {name: "", version: ""}
+auto_update: ""
+https_only: ""
+tracking_protection: ""
+safe_browsing: ""
+notifications_blocked_by_default: ""
+extensions_removed: []
+extensions_kept: []
+scareware_signs: ["", "", ""]

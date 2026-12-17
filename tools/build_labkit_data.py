@@ -13,6 +13,9 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "labkits/lil-check/lilcheck/data"
 SOURCES = {
+    "os-w01-audit-key.json": "content/online-safety/w01-accounts/m1-how-passwords-are-stolen/files/password-audit-key.yaml",
+    "os-w02-emails.json": "content/online-safety/w02-scams/m1-anatomy-of-a-phishing-email/files/phishing-emails.yaml",
+    "os-w02-messages.json": "content/online-safety/w02-scams/m2-sms-and-whatsapp-scams/files/messages.yaml",
     "w02-downloads-mess.json": "content/digital-essentials/w02-files-and-folders/m1-a-place-for-everything/files/downloads-mess-manifest.yaml",
     "w05-deliveries.json": "content/digital-essentials/w05-work-faster/m3-spreadsheets-that-count/files/deliveries-spec.yaml",
     "w04-email-lab.json": "content/digital-essentials/w04-communicate-at-work/m1-email-that-gets-answered/files/email-lab-manifest.yaml",
@@ -21,6 +24,23 @@ SOURCES = {
 }
 # Templates bundled byte-for-byte (learners fill them in).
 RAW = {
+    "os-w01-password-audit.csv": "content/online-safety/w01-accounts/m1-how-passwords-are-stolen/files/password-audit.csv",
+    "os-w01-kfl-accounts.csv": "content/online-safety/w01-accounts/m2-a-password-manager/files/kfl-accounts.csv",
+    "os-w01-mfa-guide-template.md": "content/online-safety/w01-accounts/m3-mfa-everywhere/files/mfa-guide-template.md",
+    "os-w01-mfa-record.yaml": "content/online-safety/w01-accounts/m3-mfa-everywhere/files/mfa-record.yaml",
+    "os-w02-mobile-money-cases.csv": "content/online-safety/w02-scams/m3-mobile-money-fraud/files/mobile-money-cases.csv",
+    "os-w02-clicked-scenarios.csv": "content/online-safety/w02-scams/m4-if-you-clicked/files/clicked-scenarios.csv",
+    "os-w02-clicked-card-template.md": "content/online-safety/w02-scams/m4-if-you-clicked/files/clicked-card-template.md",
+    "os-w03-phone-checklist.yaml": "content/online-safety/w03-privacy-and-devices/m1-phone-settings-and-permissions/files/phone-checklist.yaml",
+    "os-w03-browser-record.yaml": "content/online-safety/w03-privacy-and-devices/m2-browser-privacy-and-downloads/files/browser-record.yaml",
+    "os-w03-scareware-demo.html": "content/online-safety/w03-privacy-and-devices/m2-browser-privacy-and-downloads/files/scareware-demo.html",
+    "os-w03-social-checkup.yaml": "content/online-safety/w03-privacy-and-devices/m3-social-media-and-oversharing/files/social-checkup.yaml",
+    "os-w03-practice-posts.csv": "content/online-safety/w03-privacy-and-devices/m3-social-media-and-oversharing/files/practice-posts.csv",
+    "os-w04-backup-record.yaml": "content/online-safety/w04-recovery-and-helping-others/m1-backups-and-updates/files/backup-record.yaml",
+    "os-w04-recovery-sheet-template.md": "content/online-safety/w04-recovery-and-helping-others/m2-lost-phone-hacked-account/files/recovery-sheet-template.md",
+    "os-w04-consent-note.md": "content/online-safety/w04-recovery-and-helping-others/m3-teach-safety/files/consent-note.md",
+    "os-w04-safety-assessment.yaml": "content/online-safety/w04-recovery-and-helping-others/m3-teach-safety/files/safety-assessment.yaml",
+    "os-w04-safety-plan-template.md": "content/online-safety/w04-recovery-and-helping-others/m3-teach-safety/files/safety-plan-template.md",
     "w01-laptop-checklist.md": "content/digital-essentials/w01-your-computer/m1-meet-your-laptop/files/kfl-laptop-checklist.en.md",
     "w01-settings-record.md": "content/digital-essentials/w01-your-computer/m3-settings-that-matter/files/kfl-settings-record.en.md",
     "w03-research-log.csv": "content/digital-essentials/w03-information-you-can-trust/m1-search-like-a-professional/files/research-log-template.csv",

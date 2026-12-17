@@ -4,9 +4,9 @@ The checker inside every LIL Lab Kit. Python standard library only, works offlin
 
     lil-check setup          create Documents/LIL
     lil-check doctor         check this machine against the LIL Workstation minimum
-    lil-check seed w02       create practice files for a week (w01 to w06)
+    lil-check seed w02       create practice files for a week (w01 to w06; os-w01 to os-w04)
     lil-check reset w02      move W02 to W02-old and create fresh practice files
-    lil-check w02-m1         check a lab (w01-m1, w01-m2, w02-m1, w03-m1, w03-m2, w04-m1, w04-m2, w04-m3, w05-m3, w06-m2, w06-final)
+    lil-check w02-m1         check a lab (w01-m1, w01-m2, w02-m1, w03-m1, w03-m2, w04-m1, w04-m2, w04-m3, w05-m3, w06-m2, w06-final; os-w01-m1 to os-w04-project)
 
 Labs without an automatic check yet print a notice; tutors review those by hand.
 
@@ -17,3 +17,5 @@ Tests: `python -m unittest discover -s tests -t .` (CI runs them on Ubuntu and W
 Submitted files are scanned for secret-looking values (passwords, recovery keys, tokens); the report names the file and line, never the value.
 
 Not yet: the three claims-pack images. Installers: see `labkits/installers/`.
+
+Answer keys are bundled so learners get instant feedback; they are formative. Graded projects are always reviewed by a tutor.

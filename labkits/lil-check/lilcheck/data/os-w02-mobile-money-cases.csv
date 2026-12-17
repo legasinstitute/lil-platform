@@ -1,0 +1,9 @@
+id,case,fraud_type_key
+1,"Fatu gets an SMS from a normal number saying Le 800 was received by mistake, then a call asking her to send it back.",wrong-transfer
+2,"A caller says he is from customer care and Musa's wallet will be blocked unless he confirms his PIN.",fake-customer-care
+3,"Ibrahim's phone shows no network for 4 hours; the next morning his wallet is empty.",sim-swap
+4,"A man at a roadside table offers a better rate if Kadi withdraws cash through him rather than the branded agent.",fake-agent
+5,"An SMS says Abu won a promotion and must dial a code to receive the prize; the code sends money from his wallet.",fake-promotion-ussd
+6,"A 'relative' on a new number asks Hawa to send money for hospital bills urgently.",impersonation
+7,"A buyer on Facebook sends a screenshot of a payment for Mohamed's motorbike and asks him to hand it over.",fake-payment-proof
+8,"A caller claiming to be from the bank asks Mariama to read the OTP just sent to her phone to 'stop a fraud'.",otp-theft

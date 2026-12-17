@@ -114,3 +114,17 @@ class Doctor(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CLI(Base):
+    def test_check_by_name_and_unknown(self):
+        import contextlib
+        import io as _io
+        from lilcheck.cli import main
+        buf = _io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            self.assertEqual(main(["w02-m1"]), 1)        # not seeded yet: fails cleanly
+            self.assertEqual(main(["os-w09-m9"]), 0)     # unknown lab: notice, no crash
+            self.assertEqual(main(["seed", "os-w01"]), 0)
+            self.assertEqual(main(["os-w01-m1"]), 1)
+        self.assertIn("not in this Lab Kit version", buf.getvalue())

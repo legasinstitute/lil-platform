@@ -1,0 +1,28 @@
+# Safety assessment. Anonymised: NO names, phone numbers, addresses, passwords or PINs.
+who: ""            # e.g. "Family A (4 people)" or "Shop B (provisions, 2 staff)"
+consent: ""        # "verbal, 2027-03-02" or "written, 2027-03-02"
+accounts:
+  unique_passwords: ""
+  password_manager: ""
+  mfa_email: ""
+  whatsapp_two_step: ""
+  mobile_money_pin_private: ""
+scams:
+  knows_code_rule: ""
+  knows_wrong_transfer_trick: ""
+  verifies_new_number_messages: ""
+devices:
+  screen_lock: ""
+  sim_pin: ""
+  updates_on: ""
+  find_my_device: ""
+  risky_app_permissions_found: ""
+privacy:
+  social_media_checked: ""
+recovery:
+  phone_backup: ""
+  official_numbers_saved: ""
+gaps:
+  - {gap: "", impact: "", effort: "", fixed_on_spot: ""}
+  - {gap: "", impact: "", effort: "", fixed_on_spot: ""}
+  - {gap: "", impact: "", effort: "", fixed_on_spot: ""}

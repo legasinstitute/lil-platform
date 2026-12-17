@@ -1,0 +1,124 @@
+{
+ "messages": [
+  {
+   "id": "s1",
+   "pattern": "parcel",
+   "text": "Your parcel is held at customs. Pay Le 45 fee at http://parcel-fee.example/sl now",
+   "verdict": "scam"
+  },
+  {
+   "id": "s2",
+   "pattern": "new-number",
+   "text": "Hi Mum this is my new number, my phone fell in water. Pls send 500 urgent",
+   "verdict": "scam"
+  },
+  {
+   "id": "s3",
+   "pattern": "none",
+   "text": "KFL: Bo run tomorrow leaves 6:00 from Kissy depot. Mariama",
+   "verdict": "safe"
+  },
+  {
+   "id": "s4",
+   "pattern": "prize-job",
+   "text": "Congratulations! Your number won 25,000 in the Freetown promo. Send 200 to claim",
+   "verdict": "scam"
+  },
+  {
+   "id": "s5",
+   "pattern": "code-request",
+   "text": "I sent you a WhatsApp code by mistake, please forward it to me",
+   "verdict": "scam"
+  },
+  {
+   "id": "s6",
+   "pattern": "account-suspended",
+   "text": "Your mobile money account is suspended. Dial *000*PIN# to reactivate",
+   "verdict": "scam"
+  },
+  {
+   "id": "s7",
+   "pattern": "mobile-money",
+   "text": "You have received Le 1,000 from AMINATA K. Ref 0000. Please send back, wrong number!!",
+   "verdict": "scam"
+  },
+  {
+   "id": "s8",
+   "pattern": "none",
+   "text": "Reminder: your Orange bill is ready in the My Orange app",
+   "verdict": "safe"
+  },
+  {
+   "id": "s9",
+   "pattern": "prize-job",
+   "text": "Work from home, earn 600/day typing. Registration fee 150 only",
+   "verdict": "scam"
+  },
+  {
+   "id": "s10",
+   "pattern": "none",
+   "text": "Abu: truck 4 tyre fixed, back on the road",
+   "verdict": "safe"
+  },
+  {
+   "id": "s11",
+   "pattern": "account-suspended",
+   "text": "WhatsApp Support: verify your account or it will be deleted: wa-verify.example",
+   "verdict": "scam"
+  },
+  {
+   "id": "s12",
+   "pattern": "none",
+   "text": "Hawa: please send the signed delivery note photo when you can",
+   "verdict": "safe"
+  },
+  {
+   "id": "s13",
+   "pattern": "mobile-money",
+   "text": "Agent here, your transfer failed, give me the code you received to reverse it",
+   "verdict": "scam"
+  },
+  {
+   "id": "s14",
+   "pattern": "new-number",
+   "text": "Dad it's me, I'm using my friend's phone, call me back later, don't tell mum, send 300",
+   "verdict": "scam"
+  },
+  {
+   "id": "s15",
+   "pattern": "account-suspended",
+   "text": "Your bank card is blocked. Call 0000-000 and give your card number to unblock",
+   "verdict": "scam"
+  },
+  {
+   "id": "s16",
+   "pattern": "none",
+   "text": "LIL: your Online Safety week 2 check is open",
+   "verdict": "safe"
+  },
+  {
+   "id": "s17",
+   "pattern": "parcel",
+   "text": "DHL: delivery attempt failed, reschedule at dhl-redeliver.example",
+   "verdict": "scam"
+  },
+  {
+   "id": "s18",
+   "pattern": "none",
+   "text": "KFL HR: payslips are in the HR portal as usual",
+   "verdict": "safe"
+  },
+  {
+   "id": "s19",
+   "pattern": "prize-job",
+   "text": "You are selected for a Canada visa job. Pay processing fee to this number",
+   "verdict": "scam"
+  },
+  {
+   "id": "s20",
+   "pattern": "none",
+   "text": "Your OTP for login is 000000. Do not share it with anyone.",
+   "verdict": "safe"
+  }
+ ]
+}
