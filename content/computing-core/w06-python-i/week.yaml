@@ -1,0 +1,4 @@
+id: w06-python-i
+title: {en: "Python I"}
+missions: [m1-variables-types-conditions, m2-loops-and-functions, m3-reading-and-writing-files]
+check: week-check.yaml

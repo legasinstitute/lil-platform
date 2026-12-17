@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Write the parameterised report script."}
+  - {en: "Use SQL parameters throughout."}
+  - {en: "Write a one-page brief."}
+  - {en: "Run the automated check."}
+seed_rules: []
+expected:
+  - "Script output matches lil-check for both date ranges; no string-formatted SQL."
+  - "Brief states the definition, answer, table, two caveats, recommendation."
+  - "Variation: costs per shipment (fuel, driver time, handling), route mix, payment delays and collection costs; profit needs costs, not only revenue."
+rubric:
+  - {criterion: "Correct numbers", weight: 40}
+  - {criterion: "Clear definitions and caveats", weight: 30}
+  - {criterion: "Useful brief", weight: 30}

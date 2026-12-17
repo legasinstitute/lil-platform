@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "range(1, 6) produces…"}
+    options: {en: ["1, 2, 3, 4, 5", "1 to 6", "0 to 5"]}
+    answer: 0
+    feedback: {en: "The end value is excluded."}
+  - id: q2
+    type: single
+    prompt: {en: "Why return instead of print inside a function?"}
+    options: {en: ["The result can be reused and tested", "Printing is slower", "Python requires it"]}
+    answer: 0
+    feedback: {en: "Return values make functions composable."}
+  - id: q3
+    type: single
+    prompt: {en: "totals.get('Bo', 0) returns…"}
+    options: {en: ["the value for 'Bo', or 0 if missing", "always 0", "an error if missing"]}
+    answer: 0
+    feedback: {en: "get with a default avoids KeyError."}
+licence: CC-BY-SA-4.0

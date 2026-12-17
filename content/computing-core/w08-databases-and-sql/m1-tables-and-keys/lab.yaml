@@ -1,0 +1,15 @@
+files: [files/flat-shipments-spec.yaml]
+steps:
+  - {en: "Seed the database files."}
+  - {en: "Design and document the schema."}
+  - {en: "Create tables with keys and constraints."}
+  - {en: "Load the flat data without duplicates."}
+seed_rules: []
+expected:
+  - "kfl.db has 4 tables with primary keys, foreign keys and 2+ CHECK constraints; foreign keys enforced."
+  - "Customer count equals distinct customers in the flat file; shipment count matches."
+  - "Variation: the shipment pointed to a customer that does not exist; the constraint protects reports and invoices from orphaned data."
+rubric:
+  - {criterion: "Sound schema design", weight: 40}
+  - {criterion: "Correct constraints", weight: 25}
+  - {criterion: "Correct load", weight: 35}

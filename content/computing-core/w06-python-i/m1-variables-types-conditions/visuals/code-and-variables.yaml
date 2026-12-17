@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "route = 'Kenema'"}
+  - {en: "weight_kg = 30.0"}
+  - {en: "urgent = True"}
+  - {en: "fee = 600 + (30-20)*15 = 750"}
+  - {en: "fee = 750 * 1.25 = 937.5 -> 938"}
+text_alternative: true
+status: to-build

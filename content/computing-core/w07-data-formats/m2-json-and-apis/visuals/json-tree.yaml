@@ -1,0 +1,9 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "The response as a tree."}
+  - {en: "Click shipment.id: data['shipment']['id']."}
+  - {en: "Click the last event: data['shipment']['events'][-1]."}
+  - {en: "Click city: ...['location']['city']."}
+text_alternative: true
+status: to-build

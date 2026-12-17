@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Open the file: a handle points at line 1."}
+  - {en: "Read line 1; count it."}
+  - {en: "Read line 2; it cannot be decoded: skip and count."}
+  - {en: "Continue to the end; memory stays small."}
+  - {en: "Close: report counts."}
+text_alternative: true
+status: to-build

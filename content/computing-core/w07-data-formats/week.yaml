@@ -1,0 +1,4 @@
+id: w07-data-formats
+title: {en: "Data formats"}
+missions: [m1-csv-in-code, m2-json-and-apis, m3-parsing-log-lines]
+check: week-check.yaml

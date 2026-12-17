@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Rewrite the report in Python."}
+  - {en: "Add argparse, validation and exit codes."}
+  - {en: "Unit-test two functions."}
+  - {en: "Commit via a pull request."}
+seed_rules: []
+expected:
+  - "Output matches lil-check for the busy, empty and bad dates (exit codes 0, 0, 2)."
+  - "Missing folder gives exit 1 with a message; no tracebacks."
+  - "Variation: reading whole files or building large lists in memory; stream line by line, filter early, consider indexing by date."
+rubric:
+  - {criterion: "Correct, portable output", weight: 45}
+  - {criterion: "Robust error handling", weight: 30}
+  - {criterion: "Tests and Git practice", weight: 25}

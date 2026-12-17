@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Vague question."}
+  - {en: "Agreed definitions."}
+  - {en: "Five queries."}
+  - {en: "Sanity check against accounts."}
+  - {en: "One-page answer with caveats."}
+text_alternative: true
+status: to-build

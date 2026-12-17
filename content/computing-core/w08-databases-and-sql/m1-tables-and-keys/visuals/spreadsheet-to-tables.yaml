@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "One sheet: customer details repeated on every row."}
+  - {en: "Split customers into their own table."}
+  - {en: "Shipments keep only customer_id."}
+  - {en: "Add routes and payments with keys."}
+  - {en: "Arrows show foreign keys."}
+text_alternative: true
+status: to-build

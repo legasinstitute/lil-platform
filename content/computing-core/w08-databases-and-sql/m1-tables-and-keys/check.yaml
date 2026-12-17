@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A primary key…"}
+    options: {en: ["uniquely identifies a row", "links to another table", "encrypts data"]}
+    answer: 0
+    feedback: {en: "One value per row, never repeated."}
+  - id: q2
+    type: single
+    prompt: {en: "A foreign key…"}
+    options: {en: ["points to a primary key in another table", "is a password", "is always text"]}
+    answer: 0
+    feedback: {en: "It links related rows."}
+  - id: q3
+    type: single
+    prompt: {en: "Why normalise customer details into their own table?"}
+    options: {en: ["store each fact once so updates are consistent", "to make queries slower", "SQLite requires it"]}
+    answer: 0
+    feedback: {en: "No more 340 copies of an address."}
+licence: CC-BY-SA-4.0

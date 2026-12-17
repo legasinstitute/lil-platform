@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Raw rows with spaces, mixed case, units in numbers."}
+  - {en: "Trim and normalise routes."}
+  - {en: "Parse weights and dates."}
+  - {en: "Drop duplicate IDs (logged)."}
+  - {en: "Reject invalid rows with reasons."}
+text_alternative: true
+status: to-build

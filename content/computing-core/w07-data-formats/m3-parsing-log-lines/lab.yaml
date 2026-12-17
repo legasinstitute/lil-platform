@@ -1,0 +1,14 @@
+files: [files/portal-log-spec.yaml]
+steps:
+  - {en: "Parse the access log and produce counts and per-minute series."}
+  - {en: "Detect password guessing and scanning."}
+  - {en: "Write a findings note."}
+seed_rules: []
+expected:
+  - "Counts, top IPs and anomalies equal lil-check's analysis of the seeded log."
+  - "Findings note gives times, IPs, numbers and two actions (rate limiting, blocking/WAF rules, MFA)."
+  - "Variation: normal users and search engines hit 404s; mass blocking causes outages; use thresholds and patterns."
+rubric:
+  - {criterion: "Correct parsing and counts", weight: 40}
+  - {criterion: "Correct detection", weight: 35}
+  - {criterion: "Clear findings note", weight: 25}
