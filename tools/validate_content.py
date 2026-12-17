@@ -10,7 +10,9 @@ from pathlib import Path
 
 import yaml
 
-MISSION_FILES = ["en.md", "fr.md", "lab.yaml", "check.yaml", "sources.yaml"]
+# English is required. Other languages (fr.md, ...) are optional and checked when present.
+MISSION_FILES = ["en.md", "lab.yaml", "check.yaml", "sources.yaml"]
+OPTIONAL_LANGS = ("fr",)
 FRONT_FIELDS = ["id", "lang", "title", "minutes", "outcomes", "kit", "signoff"]
 OPEN_LICENCES = {"CC-BY-SA-4.0", "CC-BY-4.0", "CC0-1.0", "MIT", "CC-BY-NC-SA-4.0", "CC-BY-NC-SA-3.0"}
 
@@ -29,7 +31,7 @@ def check_mission(mdir, release, errors):
     for name in MISSION_FILES:
         if not (mdir / name).is_file():
             errors.append(f"{mdir}: missing {name}")
-    for lang in ("en", "fr"):
+    for lang in ("en",) + OPTIONAL_LANGS:
         f = mdir / f"{lang}.md"
         if not f.is_file():
             continue
