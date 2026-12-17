@@ -1,0 +1,14 @@
+# Course completion: all Mission checks, final check (20 questions, 5 per week, pass 70%), and the week 4 project passed by a tutor.
+draw_per_week: 5
+banks:
+  - w01-accounts/week-check.yaml
+  - w02-scams/week-check.yaml
+  - w03-privacy-and-devices/week-check.yaml
+  - w04-recovery-and-helping-others/week-check.yaml
+pass_mark_percent: 70
+attempts: unlimited, new draw each attempt, 24 hours between attempts
+project:
+  mission: w04-recovery-and-helping-others/m3-teach-safety
+  reviewed_by: tutor
+  pass: "All rubric criteria at least 'meets standard'; plan anonymised; no secrets or personal data in any file."
+award: {en: "Certificate of Participation: Online Safety for Everyone"}

@@ -1,0 +1,20 @@
+files: [files/consent-note.md, files/safety-assessment.yaml, files/safety-plan-template.md]
+steps:
+  - {en: "Get consent."}
+  - {en: "Complete the anonymised assessment together."}
+  - {en: "Fix three high-impact gaps on the spot."}
+  - {en: "Write the one-page plan."}
+  - {en: "Record a five-minute explainer."}
+  - {en: "Submit for tutor review."}
+seed_rules:
+  - "Learners never record another person's passwords, PINs or personal details; lil-check scans for them."
+expected:
+  - "Assessment complete, anonymised (no names, numbers, addresses), secret scan clean."
+  - "Three on-the-spot fixes recorded; next actions dated."
+  - "Plan one page with three rules; explainer five minutes or less."
+  - "Variation: one high-impact fix such as WhatsApp two-step verification, SIM PIN or screen lock, justified by their biggest risk."
+rubric:
+  - {criterion: "Assessment thorough and anonymised", weight: 25}
+  - {criterion: "Right priorities and real fixes", weight: 30}
+  - {criterion: "Plan clear and usable", weight: 25}
+  - {criterion: "Explainer simple and correct", weight: 20}

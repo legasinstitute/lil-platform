@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A web page says 'Your PC is infected, call this number'. You…"}
+    options: {en: ["call the number", "close the tab or browser and report it", "pay to fix it"]}
+    answer: 1
+    feedback: {en: "Real warnings never ask you to call a number."}
+  - id: q2
+    type: single
+    prompt: {en: "Private browsing…"}
+    options: {en: ["hides you from your employer", "does not save history on this device", "blocks all tracking everywhere"]}
+    answer: 1
+    feedback: {en: "It protects only against others using the same device."}
+  - id: q3
+    type: single
+    prompt: {en: "Why limit browser extensions?"}
+    options: {en: ["They can read everything on every page", "They use colour", "They block updates"]}
+    answer: 0
+    feedback: {en: "Keep only trusted extensions you use."}
+licence: CC-BY-SA-4.0

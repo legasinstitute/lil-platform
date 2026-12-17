@@ -1,0 +1,14 @@
+draw: 10
+questions:
+  - {id: w1, type: single, prompt: {en: "A phone screen lock should be at least…"}, options: {en: ["a 6-digit PIN or stronger", "a simple swipe", "none"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Which app permission can read your one-time codes?"}, options: {en: ["SMS", "Vibration", "Flashlight"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Apps should be installed from…"}, options: {en: ["the official store", "APK files on WhatsApp", "pop-up adverts"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A browser pop-up says to install an update from the page. You…"}, options: {en: ["close it: browsers update themselves", "install it", "call the number"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Private browsing hides your activity from…"}, options: {en: ["other users of the same device", "your employer", "websites"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Security questions can be weak because…"}, options: {en: ["answers are often public on social media", "they are long", "they change daily"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "When to post holiday photos?"}, options: {en: ["after returning", "live", "with your boarding pass"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "An 'evil twin' is…"}, options: {en: ["a fake Wi-Fi network copying a real name", "a virus", "a second phone"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "On a hotel network, set your laptop's network profile to…"}, options: {en: ["Public", "Private", "Domain"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "For mobile money while travelling, prefer…"}, options: {en: ["your mobile data", "any free Wi-Fi", "a stranger's hotspot"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Browser extensions should be…"}, options: {en: ["few, trusted and used", "as many as possible", "from pop-ups"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "Find My Device lets you…"}, options: {en: ["locate, lock or wipe a lost phone", "find free Wi-Fi", "find apps"]}, answer: 0}

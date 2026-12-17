@@ -1,0 +1,14 @@
+files: [files/backup-record.yaml]
+steps:
+  - {en: "Back up phone and laptop; record method and date."}
+  - {en: "Disconnect always-on backup drives."}
+  - {en: "Check updates on phone, laptop, router."}
+  - {en: "Restore a test file."}
+seed_rules: []
+expected:
+  - "Record has phone and laptop methods, dates, a restore test, and update states; no passwords."
+  - "Variation: no guarantee of recovery, funds crime and invites repeat attacks; make an offline backup and test it this week."
+rubric:
+  - {criterion: "Working, tested backups", weight: 45}
+  - {criterion: "Devices updated", weight: 35}
+  - {criterion: "Clear advice", weight: 20}

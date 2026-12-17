@@ -1,0 +1,5 @@
+kind: interactive
+budget_kb: 150
+choices: [no-backup, usb-always-plugged, usb-unplugged, cloud-sync-only, cloud-with-versions, updates-on, updates-off]
+text_alternative: true
+status: to-build

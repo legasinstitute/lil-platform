@@ -1,0 +1,5 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+adapted_concepts: ["CISA #StopRansomware guidance (public domain)"]
+verify:
+  - "WhatsApp end-to-end encrypted backup menu path."

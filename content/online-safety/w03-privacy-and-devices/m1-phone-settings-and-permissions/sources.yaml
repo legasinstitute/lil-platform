@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "Android 14/15 and iOS 18 menu names (Permission manager, Privacy dashboard, Special app access, Safety Check)."

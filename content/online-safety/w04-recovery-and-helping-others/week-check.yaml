@@ -1,0 +1,14 @@
+draw: 10
+questions:
+  - {id: w1, type: single, prompt: {en: "Ransomware is defeated mainly by…"}, options: {en: ["offline, tested backups and updates", "paying quickly", "a bigger screen"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "An external backup drive should be…"}, options: {en: ["unplugged after each backup", "always connected", "shared"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A router that no longer gets updates should be…"}, options: {en: ["replaced", "kept forever", "hidden"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Dial *#06# to see…"}, options: {en: ["your phone's IMEI", "your balance", "your PIN"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "After a phone theft, which password do you change first?"}, options: {en: ["Email", "A game", "Wi-Fi"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Hacked account: use…"}, options: {en: ["the official recovery page", "a paid recovery expert on Facebook", "a random app"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "A recovery sheet should never contain…"}, options: {en: ["passwords or codes", "official numbers", "your IMEI"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "When helping someone else, who types the PIN?"}, options: {en: ["They do", "You do", "Nobody"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "An anonymised plan uses…"}, options: {en: ["'Family A', no names or numbers", "full names", "their phone numbers"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Prioritise fixes by…"}, options: {en: ["impact and effort", "alphabet", "colour"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Why warn contacts from another channel when an account is hacked?"}, options: {en: ["The attacker may be messaging them", "To get likes", "It is not needed"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "WhatsApp chat backup protects against…"}, options: {en: ["losing chats when the phone is lost", "spam", "scams"]}, answer: 0}

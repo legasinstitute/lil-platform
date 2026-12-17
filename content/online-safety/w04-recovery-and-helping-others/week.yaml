@@ -1,0 +1,5 @@
+id: w04-recovery-and-helping-others
+title: {en: "Recovery and helping others"}
+missions: [m1-backups-and-updates, m2-lost-phone-hacked-account, m3-teach-safety]
+check: week-check.yaml
+capstone: true

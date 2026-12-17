@@ -1,0 +1,15 @@
+files: [files/social-checkup.yaml, files/practice-posts.csv]
+steps:
+  - {en: "Run a privacy check-up and record before/after."}
+  - {en: "View profile as public; hide three useful facts."}
+  - {en: "Classify 10 practice posts."}
+  - {en: "Run lil-check."}
+seed_rules: []
+expected:
+  - "Check-up record complete with before and after."
+  - "At least 9 of 10 posts classified correctly with reasons."
+  - "Variation: announces an empty house for two weeks; boarding pass barcode can reveal booking details and allow changes to the trip."
+rubric:
+  - {criterion: "Own account locked down", weight: 40}
+  - {criterion: "Oversharing recognised", weight: 40}
+  - {criterion: "Kind, clear advice", weight: 20}
