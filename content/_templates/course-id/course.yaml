@@ -1,0 +1,9 @@
+id: course-id
+title: {en: "Course title", fr: "Titre du cours"}
+entry: open            # open | essentials | core
+weeks: 1
+owner: "Name of course owner"
+review_date: 2027-12-01
+outcomes:
+  en: ["Outcome one"]
+  fr: ["Résultat un"]

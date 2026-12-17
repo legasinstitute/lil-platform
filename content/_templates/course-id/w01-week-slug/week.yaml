@@ -1,0 +1,4 @@
+id: w01-week-slug
+title: {en: "Week title", fr: "Titre de la semaine"}
+missions: [m1-mission-slug]
+check: week-check.yaml
