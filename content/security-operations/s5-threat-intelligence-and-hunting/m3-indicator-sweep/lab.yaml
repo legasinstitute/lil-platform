@@ -1,0 +1,18 @@
+files: []
+steps:
+  - {en: "Normalise indicators."}
+  - {en: "Query proxy and DNS for each."}
+  - {en: "Assess each hit."}
+  - {en: "Record no-hit indicators and searched range."}
+  - {en: "Run lil-check soc-s5-m3."}
+seed_rules: []
+expected:
+  - "LOS-OPS-07 compromised from 2027-09-12 (download then regular POSTs)."
+  - "ACC-FIN-03 blocked download on 2027-09-19."
+  - "192.0.2.150 benign shared hosting."
+  - "kfl-portal-login.example no hits; hash needs EDR or file inventory data, which this dataset lacks."
+  - "Variation: declare an incident (S4), isolate, preserve memory, scope."
+rubric:
+  - {criterion: "Correct hits and dates", weight: 40}
+  - {criterion: "Assessments with evidence", weight: 40}
+  - {criterion: "Notes and absence", weight: 20}

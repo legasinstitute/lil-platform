@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Design objects and relationships."}
+  - {en: "Write the bundle with UUIDv4 ids and UTC timestamps."}
+  - {en: "Add the TLP marking."}
+  - {en: "Run lil-check soc-s5-m2."}
+seed_rules: []
+expected:
+  - "Valid bundle; spec_version 2.1 everywhere."
+  - "Three or more valid patterns; actor; ATT&CK-linked attack-pattern; indicates and uses relationships; TLP marking."
+  - "Variation: sighting_of_ref, count, first_seen, last_seen, where_sighted_refs; sharing it reveals KFL was hit, so it needs its own TLP and approval."
+rubric:
+  - {criterion: "Validity", weight: 40}
+  - {criterion: "Correct modelling", weight: 35}
+  - {criterion: "Handling and explanation", weight: 25}

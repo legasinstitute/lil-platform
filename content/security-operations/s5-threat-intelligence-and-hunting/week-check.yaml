@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Intelligence differs from information because it is…"}, options: {en: ["analysed to support a decision", "longer", "always secret"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Strategic intelligence is mainly for…"}, options: {en: ["executives", "firewalls", "EDR agents"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Top of the Pyramid of Pain:"}, options: {en: ["TTPs", "hash values", "IP addresses"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Admiralty grade B2 means…"}, options: {en: ["usually reliable source, probably true information", "unreliable source, confirmed information", "secret"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "TLP:CLEAR means…"}, options: {en: ["no sharing limit", "named recipients only", "organisation only"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "STIX objects are written in…"}, options: {en: ["JSON", "YAML", "XML only"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "An 'indicates' relationship links…"}, options: {en: ["an indicator to what it indicates", "two hosts", "a user to a password"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A shared-hosting IP hit is often…"}, options: {en: ["benign", "always malicious", "a hash"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Hunting starts from…"}, options: {en: ["a testable hypothesis", "a vendor alert", "a reboot"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Stacking surfaces…"}, options: {en: ["rare values", "encrypted traffic", "passwords"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "A beacon shows…"}, options: {en: ["regular intervals to the same destination", "random browsing", "one large download"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "A hunt should end with…"}, options: {en: ["findings, detections and gaps", "nothing written", "a new firewall"]}, answer: 0}

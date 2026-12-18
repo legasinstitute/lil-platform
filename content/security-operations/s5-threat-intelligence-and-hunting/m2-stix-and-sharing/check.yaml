@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A STIX id looks like…"}
+    options: {en: ["indicator--<uuid4>", "IOC-0001", "a SHA-256 hash"]}
+    answer: 0
+    feedback: {en: "type--uuid."}
+  - id: q2
+    type: single
+    prompt: {en: "Which pattern is valid STIX?"}
+    options: {en: ["[ipv4-addr:value = '198.51.100.77']", "ip == 198.51.100.77", "ipv4:198.51.100.77"]}
+    answer: 0
+    feedback: {en: "Object path, operator, quoted value, in brackets."}
+  - id: q3
+    type: single
+    prompt: {en: "TAXII is…"}
+    options: {en: ["the transport protocol for STIX", "a malware family", "a TLP colour"]}
+    answer: 0
+    feedback: {en: "Servers and collections."}
+licence: CC-BY-SA-4.0

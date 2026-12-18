@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A sweep hit on an indicator means…"}
+    options: {en: ["a connection happened; assessment is still needed", "the host is compromised", "the indicator is wrong"]}
+    answer: 0
+    feedback: {en: "Look at context."}
+  - id: q2
+    type: single
+    prompt: {en: "A blocked request to a download domain is best assessed as…"}
+    options: {en: ["an attempted, blocked attack", "a compromise", "benign"]}
+    answer: 0
+    feedback: {en: "Then check the user and host."}
+  - id: q3
+    type: single
+    prompt: {en: "Indicators with no hits should be…"}
+    options: {en: ["recorded with the date range searched", "deleted", "ignored"]}
+    answer: 0
+    feedback: {en: "Absence is evidence."}
+licence: CC-BY-SA-4.0

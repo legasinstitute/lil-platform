@@ -548,3 +548,129 @@ def s4_proof():
 
 
 CHECKS.update({"soc-s4-m1": s4_m1, "soc-s4-m2": s4_m2, "soc-s4-m3": s4_m3, "soc-s4-m4": s4_m4, "soc-s4-proof": s4_proof})
+
+
+# ---------------- S5 ----------------
+def seed_s5():
+    made = []
+    _put(soc("S5", "intel", "grain-tide-report.md"), d.S5_REPORT, made)
+    for name, text in d.s5_fleet().items():
+        _put(soc("S5", "fleet", name), text, made)
+    return f"{soc('S5')}: created {len(made)} files" if made else f"{soc('S5')}: files already there"
+
+
+SEEDS["soc-s5"] = seed_s5
+
+
+def s5_m1():
+    r = Report("SOC S5 M1: Reading threat intelligence")
+    rows = _csv_dicts(r, ("S5", "m1", "intel.csv"), "write SOC/S5/m1/intel.csv (type,value,confidence,source)")
+    vals = {x.get("value", "").lower(): x for x in rows}
+    allv = [v for vs in d.S5_IOCS.values() for v in vs]
+    miss = [v for v in allv if v.lower() not in vals]
+    r.check(not miss, f"All {len(allv)} indicators extracted", f"{len(miss)} missing")
+    r.check(vals.get(d.S5_LOW_CONF, {}).get("confidence", "").lower() == "low", "Shared-hosting IP kept at low confidence", "copy the report's confidence, do not upgrade it")
+    t = _csv_dicts(r, ("S5", "m1", "ttps.csv"), "write SOC/S5/m1/ttps.csv (technique,name,evidence)")
+    got = {x.get("technique", "").upper() for x in t}
+    r.check(set(d.S5_TTPS) <= got, f"All {len(d.S5_TTPS)} techniques mapped", "map each behaviour in the key judgements")
+    s = _need_text(r, ("S5", "m1", "summary.md"), "write SOC/S5/m1/summary.md")
+    r.check(re.search(r"TLP:AMBER", s), "Summary keeps the TLP:AMBER marking", "carry the TLP label on everything derived from the report")
+    r.check(re.search(r"behaviour|behavior|TTP|pyramid", s, re.I), "Summary says why behaviour matters more than indicators", "use the Pyramid of Pain")
+    return r
+
+
+_STIX_ID = re.compile(r"^[a-z][a-z0-9-]+--[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$")
+_STIX_TS = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
+_STIX_PAT = re.compile(r"^\[(ipv4-addr:value|domain-name:value|file:hashes\.'SHA-256'|url:value) = '[^']+'\]$")
+
+
+def s5_m2():
+    r = Report("SOC S5 M2: STIX 2.1 and sharing")
+    t = _need_text(r, ("S5", "m2", "bundle.json"), "write SOC/S5/m2/bundle.json")
+    try:
+        b = json.loads(t) if t else {}
+    except json.JSONDecodeError as e:
+        r.check(False, "bundle.json is valid JSON", str(e))
+        return r
+    objs = b.get("objects") if isinstance(b, dict) else None
+    if not r.check(b.get("type") == "bundle" and isinstance(objs, list), "A STIX bundle with objects", 'use {"type": "bundle", "id": "bundle--<uuid4>", "objects": [...]}'):
+        return r
+    ids = {o.get("id") for o in objs}
+    bad = [o.get("id", "?") for o in objs if not _STIX_ID.match(str(o.get("id", ""))) or o.get("spec_version") != "2.1"
+           or not _STIX_TS.match(str(o.get("created", ""))) or not _STIX_TS.match(str(o.get("modified", "")))]
+    r.check(not bad, "Every object has a valid id, spec_version 2.1, created and modified", f"fix: {', '.join(bad[:3])}")
+    ta = [o for o in objs if o.get("type") in ("threat-actor", "intrusion-set") and "grain tide" in str(o.get("name", "")).lower()]
+    r.check(ta, "GRAIN TIDE as a threat-actor or intrusion-set", "add the actor object")
+    ind = [o for o in objs if o.get("type") == "indicator"]
+    good = [o for o in ind if o.get("pattern_type") == "stix" and _STIX_PAT.match(str(o.get("pattern", ""))) and _STIX_TS.match(str(o.get("valid_from", "")))]
+    r.check(len(good) >= 3, f"Three or more valid indicators ({len(good)})", "pattern like [domain-name:value = 'cdn-update.test'], pattern_type stix, valid_from")
+    ap = [o for o in objs if o.get("type") == "attack-pattern" and any(x.get("source_name") == "mitre-attack" and re.match(r"T\d{4}", str(x.get("external_id", "")))
+                                                                        for x in o.get("external_references", []))]
+    r.check(ap, "An attack-pattern with its MITRE ATT&CK reference", "external_references: [{source_name: mitre-attack, external_id: T1053.005}]")
+    rel = [o for o in objs if o.get("type") == "relationship" and o.get("source_ref") in ids and o.get("target_ref") in ids]
+    r.check(sum(o.get("relationship_type") == "indicates" for o in rel) >= 3, "Indicators linked with 'indicates' relationships", "relationship from each indicator to the actor")
+    r.check(any(o.get("relationship_type") == "uses" for o in rel), "Actor linked to its technique with 'uses'", "relationship actor uses attack-pattern")
+    amber = [o for o in objs if o.get("type") == "marking-definition"] or [o for o in objs if o.get("object_marking_refs")]
+    r.check(amber, "TLP marking applied", "add object_marking_refs with the TLP:AMBER marking-definition")
+    return r
+
+
+def s5_m3():
+    r = Report("SOC S5 M3: Indicator sweep")
+    rows = _csv_dicts(r, ("S5", "m3", "sweep.csv"), "write SOC/S5/m3/sweep.csv (ioc,host,first_seen_utc,last_seen_utc,count,assessment)")
+    for (ioc, host), day in d.S5_SWEEP.items():
+        hit = [x for x in rows if x.get("ioc", "").lower() == ioc and x.get("host", "").upper() == host]
+        r.check(hit and hit[0].get("first_seen_utc", "").startswith(day), f"{ioc} on {host} first seen {day}", "sweep proxy and DNS for every indicator")
+    acc = [x for x in rows if x.get("host", "").upper() == "ACC-FIN-03"]
+    r.check(acc and re.search(r"block", acc[0].get("assessment", ""), re.I), "ACC-FIN-03 assessed as blocked download", "read the proxy action field")
+    shared = [x for x in rows if x.get("ioc") == d.S5_LOW_CONF]
+    r.check(all(re.search(r"shared|benign|false|low", x.get("assessment", ""), re.I) for x in shared),
+            "Shared-hosting IP hits assessed as benign", "check which domains those connections went to")
+    n = _text("S5", "m3", "notes.md") or ""
+    r.check(re.search(r"kfl-portal-login\.example", n) and re.search(r"no hits|not seen|zero|0 hits", n, re.I),
+            "Notes record indicators with no hits", "absence is a result too: record it")
+    return r
+
+
+def s5_m4():
+    r = Report("SOC S5 M4: Hypothesis-driven hunting")
+    rows = _csv_dicts(r, ("S5", "m4", "hunt-findings.csv"), "write SOC/S5/m4/hunt-findings.csv (host,evidence,technique)")
+    hosts = {x.get("host", "").upper() for x in rows}
+    r.check(d.S5_HUNT_HOSTS <= hosts, "Both persistent hosts found", "hunt the behaviour, not the indicators")
+    r.check(hosts <= d.S5_HUNT_HOSTS | {"ACC-FIN-03"} and hosts, "No benign scheduled tasks reported", "GoogleUpdate, OneDrive and KFL Inventory tasks are normal")
+    ni = _csv_dicts(r, ("S5", "m4", "new-indicators.csv"), "write SOC/S5/m4/new-indicators.csv (type,value,evidence)")
+    r.check(any(x.get("value", "").lower() == d.S5_NEW_DOMAIN for x in ni), "New C2 domain found", "follow the beacon from the new host")
+    h = _need_text(r, ("S5", "m4", "hunt-notes.md"), "write SOC/S5/m4/hunt-notes.md")
+    r.check(re.search(r"hypothes", h, re.I), "Hypothesis stated", "start with a testable hypothesis")
+    secs = [int(x) for x in re.findall(r"\b(\d{3})\s*(?:s|sec|seconds)\b", h)]
+    r.check(any(270 <= s <= 330 for s in secs), "Beacon interval measured (about 300 seconds)", "compute the time between connections")
+    return r
+
+
+def s5_proof():
+    from . import sigma
+    r = Report("SOC S5 proof: hunt report")
+    t = _need_text(r, ("S5", "proof", "hunt-report.md"), "write SOC/S5/proof/hunt-report.md")
+    _headings(r, t, ["Hypothesis", "Data sources", "Method", "Findings", "Detections", "Intelligence gaps", "Recommendations"], "Report")
+    r.check(all(h in t for h in d.S5_HUNT_HOSTS) and d.S5_NEW_DOMAIN in t, "Findings name both hosts and the new domain", "report what the hunt found")
+    r.check(len(t.split()) >= 700, f"Report length ({len(t.split())} words, need 700+)", "explain method and findings fully")
+    rules = _rules(soc("S5", "proof", "rules"))
+    if r.check(rules, "Detection rule(s) in SOC/S5/proof/rules", "turn the hunt into at least one Sigma rule"):
+        proc = sigma.read_jsonl(soc("S5", "fleet", "sysmon-process.jsonl"))
+        pos = [e for e in proc if "AppData\\Roaming\\Microsoft\\" in e["CommandLine"] and "schtasks" in e["Image"]]
+        neg = [e for e in proc if e not in pos and "AppData\\Roaming\\Microsoft\\" not in e["CommandLine"]]
+        caught, fp = set(), 0
+        for p in rules:
+            try:
+                txt = p.read_text(encoding="utf-8")
+                caught |= {i for i, m in enumerate(sigma.run_rule(txt, pos)) if m}
+                fp += sum(sigma.run_rule(txt, neg))
+            except sigma.SigmaError as e:
+                r.check(False, f"{p.name} runs", str(e))
+        r.check(len(caught) == len(pos), f"Rules catch both malicious task creations ({len(caught)}/{len(pos)})", "match schtasks /create running rundll32 on an AppData DLL")
+        r.check(fp <= 5, f"False positives over 30 days of fleet data: {fp} (need 5 or fewer)", "exclude the benign tasks narrowly")
+    r.info("Your tutor marks the hunt report against the S5 rubric.")
+    return r
+
+
+CHECKS.update({"soc-s5-m1": s5_m1, "soc-s5-m2": s5_m2, "soc-s5-m3": s5_m3, "soc-s5-m4": s5_m4, "soc-s5-proof": s5_proof})

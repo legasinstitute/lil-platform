@@ -4,7 +4,7 @@ The checker inside every LIL Lab Kit. Python standard library only, works offlin
 
     lil-check setup          create Documents/LIL
     lil-check doctor         check this machine against the LIL Workstation minimum
-    lil-check seed w02       create practice files for a week (w01 to w06; os-w01 to os-w04; cc-w01 to cc-w10; soc-s1 to soc-s4)
+    lil-check seed w02       create practice files for a week (w01 to w06; os-w01 to os-w04; cc-w01 to cc-w10; soc-s1 to soc-s5)
     lil-check reset w02      move W02 to W02-old and create fresh practice files
     lil-check sigma-test RULE --positive P.jsonl --negative N.jsonl   test a Sigma rule (or --all REPO)
     lil-check setup-check COURSE   check a course's tools are installed
@@ -12,6 +12,7 @@ The checker inside every LIL Lab Kit. Python standard library only, works offlin
     lil-check soc-tree FILE GUID   Sysmon process tree from a ProcessGuid
     lil-check soc-s3-m1 ... soc-s3-m4, soc-s3-proof   S3 detection engineering checks
     lil-check soc-s4-m1 ... soc-s4-m4, soc-s4-proof   S4 triage and incident handling checks
+    lil-check soc-s5-m1 ... soc-s5-m4, soc-s5-proof   S5 threat intelligence and hunting checks
     lil-check busy           practice: keep one CPU core busy (--memory adds 500 MB)
     lil-check api            practice courier API on 127.0.0.1:8765 (token printed at start)
     lil-check vulnapp        practice vulnerable app on 127.0.0.1:8766 (Computing Core week 9)

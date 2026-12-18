@@ -1,0 +1,9 @@
+kind: chart
+budget_kb: 100
+steps:
+  - {en: "Rows: hosts; columns: days."}
+  - {en: "Shared IP hits scattered across hosts."}
+  - {en: "LOS-OPS-07: one hit then continuous line."}
+  - {en: "ACC-FIN-03: one blocked hit."}
+text_alternative: true
+status: to-build

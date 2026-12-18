@@ -773,3 +773,108 @@ def s4_incident():
     return {"vpn.jsonl": jl(vpn), "security.jsonl": jl(sec), "sysmon.jsonl": jl(sysm), "edr-alerts.jsonl": jl(edr),
             "zeek-conn.jsonl": jl(conn), "fw-lagos.csv": "\n".join([fw[0]] + sorted(fw[1:])) + "\n",
             "README.txt": readme}, total
+
+
+# ---------------- S5: threat intelligence and hunting (fictional actor GRAIN TIDE) ----------------
+S5_START = datetime(2027, 9, 1, tzinfo=UTC)
+S5_HASH = "4be1" + "7c" * 29 + "d0"
+S5_IOCS = {"domain": ["parcel-status.example", "cdn-update.test", "kfl-portal-login.example"],
+           "ip": ["198.51.100.77", "203.0.113.211", "192.0.2.150"], "sha256": [S5_HASH]}
+S5_LOW_CONF = "192.0.2.150"
+S5_TTPS = ["T1566.002", "T1053.005", "T1218.011", "T1071.001", "T1041"]
+S5_SWEEP = {("parcel-status.example", "LOS-OPS-07"): "2027-09-12", ("cdn-update.test", "ACC-FIN-03"): "2027-09-19"}
+S5_HUNT_HOSTS = {"LOS-OPS-07", "NBO-OPS-02"}
+S5_NEW_DOMAIN = "status-relay.test"
+S5_FLEET = [f"{o}-{k}-{i:02d}" for o in ("ACC", "LOS", "NBO", "FNA") for k in ("FIN", "OPS", "HR") for i in range(1, 9)]
+
+S5_REPORT = f"""TLP:AMBER (share within KFL and with clients who need to act; not beyond)
+
+# GRAIN TIDE: activity against West African logistics firms
+
+Prepared by: Gulf of Guinea Logistics ISAC (fictional), 2027-09-28. Source reliability B, information credibility 2 (Admiralty).
+
+## Key judgements
+
+- GRAIN TIDE (fictional) has targeted at least four freight and logistics firms in West and East Africa since mid-2027, likely to steal shipping and customs data for fraud. Moderate confidence.
+- Initial access is through links in fake parcel-tracking emails (T1566.002) leading to a download of a DLL.
+- Persistence is a scheduled task with an innocent-looking name that runs `rundll32.exe` on a DLL in the user's AppData folder (T1053.005, T1218.011).
+- The implant beacons over HTTPS about every 5 minutes with up to 20% jitter (T1071.001) and sends stolen files over the same channel (T1041).
+- The group changes domains every few weeks; behaviour is more stable than indicators.
+
+## Indicators
+
+| Type | Value | Confidence | Note |
+|---|---|---|---|
+| domain | parcel-status.example | high | phishing landing and download |
+| domain | cdn-update.test | high | DLL download |
+| domain | kfl-portal-login.example | medium | registered, not yet seen in use |
+| ip | 198.51.100.77 | high | C2 |
+| ip | 203.0.113.211 | high | C2 |
+| ip | {S5_LOW_CONF} | low | shared hosting; many legitimate sites on the same address |
+| sha256 | {S5_HASH} | high | tidebeacon.dll |
+
+## Detection opportunities
+
+Scheduled task creation (Sysmon EventID 1, schtasks.exe /create) where the action runs rundll32.exe with a DLL under \\AppData\\. Regular outbound HTTPS from a workstation to a rarely seen domain at a steady interval.
+"""
+
+
+def s5_fleet():
+    """Return {filename: text} for 30 days of fleet telemetry: proxy, dns, sysmon process creation."""
+    rng = random.Random(20270901)
+    proxy, dns, proc = [], [], []
+    sites = ["outlook.office365.com", "teams.microsoft.com", "www.google.com", "portal.kfl.example", "www.maersk.com", "www.dhl.com", "github.com"]
+    shared = ["www.shopping-site.example", "news-site.example", "recipes.example"]
+    for _ in range(40000):
+        t = S5_START + timedelta(seconds=rng.uniform(0, 30 * 86400))
+        h = rng.choice(S5_FLEET)
+        if rng.random() < 0.01:
+            dom, ip = rng.choice(shared), S5_LOW_CONF
+        else:
+            dom, ip = rng.choice(sites), f"52.{rng.randint(1, 200)}.{rng.randint(1, 250)}.{rng.randint(1, 250)}"
+        proxy.append({"time": _iso(t), "host": h, "domain": dom, "dst_ip": ip, "method": "GET", "status": 200, "action": "allowed", "bytes_out": rng.randint(300, 4000)})
+        dns.append({"time": _iso(t - timedelta(milliseconds=40)), "host": h, "query": dom, "answer": ip})
+    # sweep hits
+    t0 = datetime(2027, 9, 12, 9, 14, 3, tzinfo=UTC)
+    proxy.append({"time": _iso(t0), "host": "LOS-OPS-07", "domain": "parcel-status.example", "dst_ip": "198.51.100.77", "method": "GET", "status": 200, "action": "allowed", "bytes_out": 512})
+    proxy.append({"time": _iso(t0 + timedelta(seconds=9)), "host": "LOS-OPS-07", "domain": "parcel-status.example", "dst_ip": "198.51.100.77", "method": "GET", "status": 200, "action": "allowed", "bytes_out": 420, "path": "/track/KFL-88213/label.dll"})
+    t1 = datetime(2027, 9, 19, 14, 2, 51, tzinfo=UTC)
+    proxy.append({"time": _iso(t1), "host": "ACC-FIN-03", "domain": "cdn-update.test", "dst_ip": "203.0.113.211", "method": "GET", "status": 403, "action": "blocked", "bytes_out": 380, "path": "/u/label.dll"})
+    dns += [{"time": _iso(t0 - timedelta(milliseconds=50)), "host": "LOS-OPS-07", "query": "parcel-status.example", "answer": "198.51.100.77"},
+            {"time": _iso(t1 - timedelta(milliseconds=50)), "host": "ACC-FIN-03", "query": "cdn-update.test", "answer": "203.0.113.211"}]
+    # persistence and beacons: LOS-OPS-07 (known infra) and NBO-OPS-02 (new infra only)
+    for host, user, start, dom, ip, task in (("LOS-OPS-07", "o.balogun", t0 + timedelta(minutes=3), "parcel-status.example", "198.51.100.77", "ParcelLabelPrinter"),
+                                              ("NBO-OPS-02", "p.wanjiku", datetime(2027, 9, 21, 8, 40, 11, tzinfo=UTC), S5_NEW_DOMAIN, "198.51.100.93", "OneDriveSyncCheck")):
+        dll = rf"C:\Users\{user}\AppData\Roaming\Microsoft\{task.lower()}.dll"
+        proc.append({"time": _iso(start), "EventID": 1, "Computer": host, "User": f"KFL\\{user}", "Image": r"C:\Windows\System32\schtasks.exe",
+                     "CommandLine": f'schtasks.exe /create /sc minute /mo 30 /tn "{task}" /tr "rundll32.exe {dll},Start" /f',
+                     "ParentImage": r"C:\Windows\System32\rundll32.exe"})
+        t = start + timedelta(minutes=1)
+        end = S5_START + timedelta(days=30)
+        while t < end:
+            proxy.append({"time": _iso(t), "host": host, "domain": dom, "dst_ip": ip, "method": "POST", "status": 200, "action": "allowed", "bytes_out": rng.randint(600, 900)})
+            dns.append({"time": _iso(t - timedelta(milliseconds=30)), "host": host, "query": dom, "answer": ip})
+            t += timedelta(seconds=300 * rng.uniform(0.8, 1.2))
+            if 9 <= t.hour < 10 and t.minute < 6:
+                proc.append({"time": _iso(t), "EventID": 1, "Computer": host, "User": f"KFL\\{user}", "Image": r"C:\Windows\System32\rundll32.exe",
+                             "CommandLine": f"rundll32.exe {dll},Start", "ParentImage": r"C:\Windows\System32\svchost.exe"})
+    # benign scheduled tasks and rundll32 noise
+    for _ in range(1500):
+        t = S5_START + timedelta(seconds=rng.uniform(0, 30 * 86400))
+        h = rng.choice(S5_FLEET)
+        u = rng.choice(USERS)
+        k = rng.random()
+        if k < 0.3:
+            e = (r"C:\Windows\System32\schtasks.exe", r'schtasks.exe /create /tn "GoogleUpdateTaskMachineUA" /tr "C:\Program Files (x86)\Google\Update\GoogleUpdate.exe /ua" /sc hourly /f', r"C:\Program Files (x86)\Google\Update\GoogleUpdate.exe")
+        elif k < 0.5:
+            e = (r"C:\Windows\System32\schtasks.exe", rf'schtasks.exe /create /tn "OneDrive Standalone Update Task" /tr "C:\Users\{u}\AppData\Local\Microsoft\OneDrive\OneDriveStandaloneUpdater.exe" /sc daily /f', rf"C:\Users\{u}\AppData\Local\Microsoft\OneDrive\OneDrive.exe")
+        elif k < 0.6:
+            e = (r"C:\Windows\System32\schtasks.exe", r'schtasks.exe /create /ru SYSTEM /tn "KFL Inventory" /tr "C:\Program Files\KFL\inventory\inv.exe" /sc daily /f', r"C:\Windows\System32\cmd.exe")
+        elif k < 0.8:
+            e = (r"C:\Windows\System32\rundll32.exe", r"rundll32.exe C:\Windows\System32\shell32.dll,Control_RunDLL desk.cpl", r"C:\Windows\explorer.exe")
+        else:
+            e = (r"C:\Windows\System32\rundll32.exe", rf"rundll32.exe C:\Users\{u}\AppData\Local\Microsoft\TeamsMeetingAddin\1.0\x64\Microsoft.Teams.AddinLoader.dll,DllRegisterServer", r"C:\Program Files\Microsoft Office\root\Office16\OUTLOOK.EXE")
+        proc.append({"time": _iso(t), "EventID": 1, "Computer": h, "User": f"KFL\\{u}", "Image": e[0], "CommandLine": e[1], "ParentImage": e[2]})
+    for lst in (proxy, dns, proc):
+        lst.sort(key=lambda e: e["time"])
+    return {"proxy.jsonl": jl(proxy), "dns.jsonl": jl(dns), "sysmon-process.jsonl": jl(proc)}

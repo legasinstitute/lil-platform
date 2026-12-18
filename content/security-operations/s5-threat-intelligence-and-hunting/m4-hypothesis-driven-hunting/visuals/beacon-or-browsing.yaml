@@ -1,0 +1,9 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "Histogram of gaps for a user browsing: wide."}
+  - {en: "Histogram for a beacon at 300 s: narrow."}
+  - {en: "Slider adds jitter 0 to 50%."}
+  - {en: "Rare domain plus narrow gaps = investigate."}
+text_alternative: true
+status: to-build
