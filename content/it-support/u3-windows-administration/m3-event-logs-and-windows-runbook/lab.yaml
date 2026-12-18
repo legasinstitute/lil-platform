@@ -1,0 +1,13 @@
+files: [security-events.csv, event-questions.md]
+steps:
+  - {en: "Read `ITS/M3/security-events.csv` and `event-questions.md`."}
+  - {en: "Write `ITS/M3/event-answers.csv` (`question,answer`) for q1 to q5."}
+  - {en: "Write `ITS/M3/windows-runbook.md` (300+ words) with sections: New PC build, Users and groups, Updates, Software, Event logs, Remote support."}
+  - {en: "Run `lil-check its-m3-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "All five answers right; runbook usable by a new colleague."
+rubric:
+  - {criterion: "Event log answers", weight: 40}
+  - {criterion: "Runbook completeness", weight: 40}
+  - {criterion: "Runbook clarity", weight: 20}

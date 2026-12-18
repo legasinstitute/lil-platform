@@ -1,0 +1,5 @@
+id: u7-printers-mobile-and-peripherals
+title: {en: "U7 Printers, mobile and peripherals (weeks 13-14)"}
+missions: [m1-printers, m2-phones-and-tablets, m3-peripherals-and-device-guide]
+check: week-check.yaml
+module_proof: true

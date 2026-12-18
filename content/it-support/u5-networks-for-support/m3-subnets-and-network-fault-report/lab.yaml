@@ -1,0 +1,12 @@
+files: [subnets.txt]
+steps:
+  - {en: "Write `ITS/M5/subnets.csv` (`cidr,network,broadcast,usable_hosts`) for all eight lines of `subnets.txt`. Work by hand, then check with a calculator or Python."}
+  - {en: "Write `ITS/M5/network-report.md` (250+ words) about the case N3 outage with sections: Summary, Symptoms, Tests, Cause, Fix, Prevention."}
+  - {en: "Run `lil-check its-m5-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "7+ of 8 subnets right; report with evidence and prevention."
+rubric:
+  - {criterion: "Subnet calculations", weight: 45}
+  - {criterion: "Report evidence and cause", weight: 35}
+  - {criterion: "Prevention", weight: 20}

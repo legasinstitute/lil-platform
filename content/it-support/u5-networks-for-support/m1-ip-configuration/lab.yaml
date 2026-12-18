@@ -1,0 +1,11 @@
+files: [network.txt, ipconfig/]
+steps:
+  - {en: "Run `lil-check seed its-m5`. Read `network.txt` and every file in `ipconfig/`."}
+  - {en: "Write `ITS/M5/ipconfig-findings.csv` (`id,issue`) with: `ok`, `apipa`, `wrong_gateway`, `wrong_subnet_mask`, `wrong_dns`, `duplicate_ip`."}
+  - {en: "Run `lil-check its-m5-m1`."}
+seed_rules: []
+expected:
+  - "6+ of 7 right."
+rubric:
+  - {criterion: "Correct findings", weight: 80}
+  - {criterion: "Variation", weight: 20}

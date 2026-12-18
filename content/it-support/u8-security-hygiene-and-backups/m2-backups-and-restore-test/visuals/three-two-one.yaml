@@ -1,0 +1,9 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "Working copy"}
+  - {en: "Local backup (NAS)"}
+  - {en: "Off-site or cloud copy"}
+  - {en: "Offline or immutable copy"}
+text_alternative: true
+status: to-build

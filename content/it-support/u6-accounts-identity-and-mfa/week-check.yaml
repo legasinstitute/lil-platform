@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "KFL's minimum password length is…"}, options: {en: ["12 characters", "6 characters", "8 digits"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Passwords must not be…"}, options: {en: ["on breached lists", "long", "passphrases"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Forced password changes every month are…"}, options: {en: ["not required; change on suspected compromise", "required", "best practice"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Which MFA resists phishing?"}, options: {en: ["passkey or security key", "SMS code", "email code"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "SMS codes can be stolen by…"}, options: {en: ["SIM swap", "screen savers", "printers"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "JML means…"}, options: {en: ["joiners, movers, leavers", "jobs, money, legal", "Java, MySQL, Linux"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Privilege creep comes from…"}, options: {en: ["not removing old access when people move", "MFA", "strong passwords"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "On a leaver's last day IT should first…"}, options: {en: ["disable the account and revoke sessions", "delete their emails", "share their password"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "An access review finds…"}, options: {en: ["stale, shared and excessive accounts", "printer faults", "slow PCs"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Before resetting a password you…"}, options: {en: ["verify identity", "ask for the old password", "post it in chat"]}, answer: 0}

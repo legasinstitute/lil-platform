@@ -1,0 +1,12 @@
+files: [pcs-status.csv, software-allowlist.txt]
+steps:
+  - {en: "Read `ITS/M3/pcs-status.csv` and `software-allowlist.txt`."}
+  - {en: "Write `ITS/M3/pc-actions.csv` (`pc,update_overdue,unapproved`): `yes` or `no` (more than 30 days), and the unapproved programs separated by `;` or `none`."}
+  - {en: "Run `lil-check its-m3-m2`."}
+seed_rules: []
+expected:
+  - "All 8 update decisions right; 7+ unapproved lists right."
+rubric:
+  - {criterion: "Update status", weight: 40}
+  - {criterion: "Unapproved software", weight: 40}
+  - {criterion: "Variation", weight: 20}

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Event 4625 means…"}
+    options: {en: ["a failed logon", "a successful logon", "a disk error"]}
+    answer: 0
+    feedback: {en: "Wrong password."}
+  - id: q2
+    type: single
+    prompt: {en: "Event 4740 means…"}
+    options: {en: ["an account was locked out", "a printer jam", "an update installed"]}
+    answer: 0
+    feedback: {en: "Lockout."}
+  - id: q3
+    type: single
+    prompt: {en: "A runbook is…"}
+    options: {en: ["tested steps for routine tasks", "a list of users", "an event ID"]}
+    answer: 0
+    feedback: {en: "Same way every time."}
+licence: CC-BY-SA-4.0

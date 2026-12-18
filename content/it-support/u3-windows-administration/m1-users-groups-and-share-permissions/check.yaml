@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Access should be granted to…"}
+    options: {en: ["groups", "individual people", "Everyone"]}
+    answer: 0
+    feedback: {en: "Role-based."}
+  - id: q2
+    type: single
+    prompt: {en: "M in icacls means…"}
+    options: {en: ["modify", "manage", "move"]}
+    answer: 0
+    feedback: {en: "Read, write, delete."}
+  - id: q3
+    type: single
+    prompt: {en: "An entry for a leaver's disabled account should be…"}
+    options: {en: ["removed", "kept for history", "given full control"]}
+    answer: 0
+    feedback: {en: "Clean up."}
+licence: CC-BY-SA-4.0

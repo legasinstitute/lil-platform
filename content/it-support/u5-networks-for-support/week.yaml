@@ -1,0 +1,5 @@
+id: u5-networks-for-support
+title: {en: "U5 Networks for support staff (weeks 9-10)"}
+missions: [m1-ip-configuration, m2-ping-dns-and-trace, m3-subnets-and-network-fault-report]
+check: week-check.yaml
+module_proof: true

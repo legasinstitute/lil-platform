@@ -1,0 +1,11 @@
+files: [system/]
+steps:
+  - {en: "Read the files in `ITS/M4/system/` (not auth.log yet)."}
+  - {en: "Answer the five System questions and write `ITS/M4/system-answers.csv` (`question,answer`)."}
+  - {en: "Run `lil-check its-m4-m2`."}
+seed_rules: []
+expected:
+  - "All five answers right."
+rubric:
+  - {criterion: "Correct answers", weight: 80}
+  - {criterion: "Variation", weight: 20}

@@ -1,0 +1,9 @@
+kind: board
+budget_kb: 100
+steps:
+  - {en: "P1: C01, C05, C14, C19"}
+  - {en: "P2 next"}
+  - {en: "Escalated: isp, vendor, network, security"}
+  - {en: "Done today"}
+text_alternative: true
+status: to-build

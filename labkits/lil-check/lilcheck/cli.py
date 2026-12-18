@@ -8,10 +8,10 @@ from .online_safety import CHECKS as OS_CHECKS, SEEDS as OS_SEEDS
 from . import cc_lab
 from .cc_checks import CHECKS as CC_CHECKS
 from . import soc_lab
-from . import ai_everyone, it_support, office
+from . import ai_everyone, it_support, it_support2, office
 
-ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS, **cc_lab.SEEDS, **soc_lab.SEEDS, **ai_everyone.SEEDS, **office.SEEDS, **it_support.SEEDS}
-ALL_CHECKS = {**CHECKS, **OS_CHECKS, **CC_CHECKS, **soc_lab.CHECKS, **ai_everyone.CHECKS, **office.CHECKS, **it_support.CHECKS}
+ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS, **cc_lab.SEEDS, **soc_lab.SEEDS, **ai_everyone.SEEDS, **office.SEEDS, **it_support.SEEDS, **it_support2.SEEDS}
+ALL_CHECKS = {**CHECKS, **OS_CHECKS, **CC_CHECKS, **soc_lab.CHECKS, **ai_everyone.CHECKS, **office.CHECKS, **it_support.CHECKS, **it_support2.CHECKS}
 from .paths import lil_home
 
 PLANNED = "This check is not in this Lab Kit version yet. Your tutor reviews this Mission by hand."

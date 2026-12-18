@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Write `ITS/CAP/week-report.md` (400+ words) with sections Summary, Volume, Priorities and SLA, Escalations, Problems, Improvements."}
+  - {en: "Write at least two new articles in `ITS/CAP/kb/` (named `KB-101-short-title.md` and so on)."}
+  - {en: "Write `ITS/CAP/handover.md` listing open tickets by number with next steps."}
+  - {en: "Run `lil-check its-cap-m2`, then submit the capstone for tutor review."}
+seed_rules: []
+expected:
+  - "Complete report; two KB articles; useful handover."
+rubric:
+  - {criterion: "Report clarity and evidence", weight: 45}
+  - {criterion: "KB articles", weight: 25}
+  - {criterion: "Handover", weight: 20}
+  - {criterion: "Presentation variation", weight: 10}

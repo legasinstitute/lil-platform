@@ -1,0 +1,11 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "App"}
+  - {en: "Queue"}
+  - {en: "Spooler"}
+  - {en: "Driver"}
+  - {en: "Network"}
+  - {en: "Printer"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Path"}
+  - {en: "Group or user"}
+  - {en: "(OI)(CI) inheritance"}
+  - {en: "Rights: F, M, RX"}
+text_alternative: true
+status: to-build

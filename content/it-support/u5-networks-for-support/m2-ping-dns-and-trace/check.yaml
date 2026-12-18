@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Ping by address works but names fail: the fault is…"}
+    options: {en: ["DNS", "the cable", "the ISP"]}
+    answer: 0
+    feedback: {en: "Names."}
+  - id: q2
+    type: single
+    prompt: {en: "tracert shows…"}
+    options: {en: ["each hop on the path", "open ports", "IP settings"]}
+    answer: 0
+    feedback: {en: "Path."}
+  - id: q3
+    type: single
+    prompt: {en: "Host replies to ping but port 443 test fails: suspect…"}
+    options: {en: ["a firewall blocking the port", "a bad cable", "APIPA"]}
+    answer: 0
+    feedback: {en: "Service blocked."}
+licence: CC-BY-SA-4.0

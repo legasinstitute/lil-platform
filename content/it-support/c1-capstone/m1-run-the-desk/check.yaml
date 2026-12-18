@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which comes first?"}
+    options: {en: ["a suspicious email reaching 12 staff", "a request for VLC", "a stiff mouse"]}
+    answer: 0
+    feedback: {en: "Security P1."}
+  - id: q2
+    type: single
+    prompt: {en: "After escalating to the ISP you…"}
+    options: {en: ["keep users updated", "close the ticket", "forget it"]}
+    answer: 0
+    feedback: {en: "You own communication."}
+  - id: q3
+    type: single
+    prompt: {en: "A leaver's last day is today: you…"}
+    options: {en: ["disable the account today", "wait a month", "share the password with the manager"]}
+    answer: 0
+    feedback: {en: "On time."}
+licence: CC-BY-SA-4.0

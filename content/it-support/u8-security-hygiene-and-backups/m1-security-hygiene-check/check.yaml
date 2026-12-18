@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Disk encryption protects…"}
+    options: {en: ["data on lost or stolen devices", "against phishing", "printing speed"]}
+    answer: 0
+    feedback: {en: "Encryption."}
+  - id: q2
+    type: single
+    prompt: {en: "Normal users should not be…"}
+    options: {en: ["local administrators", "allowed to print", "using MFA"]}
+    answer: 0
+    feedback: {en: "Least privilege."}
+  - id: q3
+    type: single
+    prompt: {en: "BitLocker recovery keys should be…"}
+    options: {en: ["stored in the management system", "taped to the laptop", "emailed to everyone"]}
+    answer: 0
+    feedback: {en: "Escrow."}
+licence: CC-BY-SA-4.0

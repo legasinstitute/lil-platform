@@ -1,0 +1,13 @@
+files: [queue.csv, escalation-contacts.md]
+steps:
+  - {en: "Run `lil-check seed its-cap` and read the queue."}
+  - {en: "Write `ITS/CAP/ticket-log.csv` with columns `id,type,impact,urgency,priority,category,escalated_to,action` for all 20 tickets."}
+  - {en: "Run `lil-check its-cap-m1`."}
+seed_rules: []
+expected:
+  - "Types, priorities, categories and escalations right for nearly all tickets; useful actions."
+rubric:
+  - {criterion: "Triage accuracy", weight: 35}
+  - {criterion: "Escalation judgement", weight: 25}
+  - {criterion: "Quality of actions", weight: 30}
+  - {criterion: "Variation", weight: 10}

@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "DHCP…"}, options: {en: ["gives devices their IP settings automatically", "names websites", "blocks ports"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "DNS…"}, options: {en: ["turns names into addresses", "assigns addresses", "routes traffic"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "169.254.x.x is…"}, options: {en: ["an APIPA address: no DHCP answer", "the gateway", "a public address"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Test network faults…"}, options: {en: ["from near to far", "from far to near", "randomly"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Internet works by IP but not by name: suspect…"}, options: {en: ["DNS", "the cable", "the PC's RAM"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Gateway OK, nothing beyond, WAN light red: escalate to…"}, options: {en: ["the internet provider", "HR", "the printer vendor"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "A /24 has usable hosts…"}, options: {en: ["254", "256", "255"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "The network address has host bits…"}, options: {en: ["all 0", "all 1", "mixed"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A failed ping alone…"}, options: {en: ["does not prove a host is down", "always proves it is down", "means DNS failed"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A network report should include…"}, options: {en: ["tests with outputs and prevention", "only the user's name", "guesses"]}, answer: 0}

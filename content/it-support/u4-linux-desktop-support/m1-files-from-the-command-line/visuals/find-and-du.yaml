@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "find -name"}
+  - {en: "find -size"}
+  - {en: "find ! -newermt"}
+  - {en: "du -sb"}
+  - {en: "record commands"}
+text_alternative: true
+status: to-build

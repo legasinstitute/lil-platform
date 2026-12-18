@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Projector input"}
+  - {en: "Windows+P"}
+  - {en: "Sound output"}
+  - {en: "Microphone"}
+  - {en: "Test call"}
+text_alternative: true
+status: to-build

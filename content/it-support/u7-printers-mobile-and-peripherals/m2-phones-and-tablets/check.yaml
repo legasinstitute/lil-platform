@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "MDM lets IT…"}
+    options: {en: ["enforce settings and wipe company data", "read personal photos freely", "make calls"]}
+    answer: 0
+    feedback: {en: "Manage, not spy."}
+  - id: q2
+    type: single
+    prompt: {en: "A rooted phone…"}
+    options: {en: ["breaks the security model", "is more secure", "is required"]}
+    answer: 0
+    feedback: {en: "Not compliant."}
+  - id: q3
+    type: single
+    prompt: {en: "When a company phone is lost, first…"}
+    options: {en: ["lock it and wipe company data", "wait a week", "buy a new one"]}
+    answer: 0
+    feedback: {en: "Act fast."}
+licence: CC-BY-SA-4.0

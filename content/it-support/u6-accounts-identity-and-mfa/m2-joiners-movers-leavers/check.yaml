@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A mover should…"}
+    options: {en: ["gain the new group and lose the old one", "keep both groups", "get a new account"]}
+    answer: 0
+    feedback: {en: "Avoid privilege creep."}
+  - id: q2
+    type: single
+    prompt: {en: "A leaver's account is first…"}
+    options: {en: ["disabled", "deleted the same minute", "kept active"]}
+    answer: 0
+    feedback: {en: "Disable, delete later."}
+  - id: q3
+    type: single
+    prompt: {en: "Joiner access is approved by…"}
+    options: {en: ["the line manager", "the joiner", "anyone"]}
+    answer: 0
+    feedback: {en: "Approval."}
+licence: CC-BY-SA-4.0

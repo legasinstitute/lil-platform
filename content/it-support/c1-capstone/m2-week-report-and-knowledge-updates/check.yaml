@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A week report's summary is for…"}
+    options: {en: ["a busy manager", "the user", "the vendor"]}
+    answer: 0
+    feedback: {en: "Lead with the point."}
+  - id: q2
+    type: single
+    prompt: {en: "A handover lists…"}
+    options: {en: ["open tickets, next steps and owners", "closed tickets only", "passwords"]}
+    answer: 0
+    feedback: {en: "Continuity."}
+  - id: q3
+    type: single
+    prompt: {en: "Repeated incidents in a report should become…"}
+    options: {en: ["problems for root-cause work", "ignored", "new users"]}
+    answer: 0
+    feedback: {en: "Fix causes."}
+licence: CC-BY-SA-4.0

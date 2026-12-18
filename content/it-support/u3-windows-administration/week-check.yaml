@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Permissions should be given to…"}, options: {en: ["groups", "named people", "Everyone"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "(OI)(CI) in icacls means…"}, options: {en: ["inherited by files and subfolders", "owner only", "read only"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A domain account…"}, options: {en: ["is managed centrally and works on company PCs", "exists on one PC only", "has no password"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Updates matter mostly because…"}, options: {en: ["attacks use known, already-fixed weaknesses", "they change the wallpaper", "they free disk space"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Unapproved remote-access tools should be…"}, options: {en: ["removed and replaced with the approved tool", "ignored", "shared with others"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "winget upgrade shows…"}, options: {en: ["apps with newer versions", "event logs", "network settings"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Event 7034 shows…"}, options: {en: ["a service stopped unexpectedly", "a logon", "a lockout"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Event 41 Kernel-Power suggests…"}, options: {en: ["an unclean restart", "a new user", "a printer added"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Security events need…"}, options: {en: ["auditing enabled", "no settings", "a printer"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A runbook should be…"}, options: {en: ["short, tested and kept current", "secret", "written once and never changed"]}, answer: 0}

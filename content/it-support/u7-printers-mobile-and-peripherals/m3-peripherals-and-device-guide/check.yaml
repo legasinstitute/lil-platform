@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Windows+P…"}
+    options: {en: ["switches display modes", "prints", "opens settings for power"]}
+    answer: 0
+    feedback: {en: "Project."}
+  - id: q2
+    type: single
+    prompt: {en: "Devices dropping on an unpowered hub suggest…"}
+    options: {en: ["not enough USB power", "a virus", "wrong DNS"]}
+    answer: 0
+    feedback: {en: "Power."}
+  - id: q3
+    type: single
+    prompt: {en: "A wireless keyboard stops after a laptop swap: first…"}
+    options: {en: ["pair it again", "replace it", "reinstall Windows"]}
+    answer: 0
+    feedback: {en: "Pairing."}
+licence: CC-BY-SA-4.0

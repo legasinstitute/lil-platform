@@ -1,0 +1,9 @@
+kind: swimlane
+budget_kb: 100
+steps:
+  - {en: "HR: change request"}
+  - {en: "Manager: approve access"}
+  - {en: "IT: create, move or disable"}
+  - {en: "IT: record evidence"}
+text_alternative: true
+status: to-build

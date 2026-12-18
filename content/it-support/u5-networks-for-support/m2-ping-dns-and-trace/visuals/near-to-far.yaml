@@ -1,0 +1,11 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "Link?"}
+  - {en: "Gateway?"}
+  - {en: "Internet by IP?"}
+  - {en: "DNS?"}
+  - {en: "Path?"}
+  - {en: "Port?"}
+text_alternative: true
+status: to-build
