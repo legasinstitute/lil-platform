@@ -1,0 +1,31 @@
+#cloud-config
+# Base setup for the LIL app server (Ubuntu 24.04, arm64). The platform itself is deployed with deploy/compose.yml.
+package_update: true
+package_upgrade: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - unattended-upgrades
+  - fail2ban
+  - git
+  - age
+users:
+  - default
+  - name: lil-ops
+    groups: [docker, sudo]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+write_files:
+  - path: /etc/ssh/sshd_config.d/10-lil.conf
+    content: |
+      PasswordAuthentication no
+      PermitRootLogin no
+      KbdInteractiveAuthentication no
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+runcmd:
+  - systemctl enable --now docker
+  - systemctl restart ssh
+  - mkdir -p /opt/lil && chown lil-ops:lil-ops /opt/lil

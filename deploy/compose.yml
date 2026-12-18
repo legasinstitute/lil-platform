@@ -1,0 +1,110 @@
+# LIL platform: Moodle (learn.), authentik (id.), one PostgreSQL, Cloudflare Tunnel in front.
+# No ports are opened to the internet; cloudflared makes an outbound connection to Cloudflare.
+name: lil
+services:
+  postgres:
+    image: docker.io/library/postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      MOODLE_DB_PASS: ${MOODLE_DB_PASS:?required}
+      AUTHENTIK_DB_PASS: ${AUTHENTIK_DB_PASS:?required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/10-databases.sh:/docker-entrypoint-initdb.d/10-databases.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d moodle && pg_isready -U postgres -d authentik"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  moodle:
+    image: ${MOODLE_IMAGE:-lil-moodle:local}
+    build:
+      context: ..
+      dockerfile: deploy/moodle/Dockerfile
+    restart: unless-stopped
+    environment: &moodle_env
+      MOODLE_DB_PASS: ${MOODLE_DB_PASS}
+      MOODLE_WWWROOT: ${MOODLE_WWWROOT:?required}
+      MOODLE_SSLPROXY: ${MOODLE_SSLPROXY:-true}
+      MOODLE_SMTP_HOST: ${SMTP_HOST:-}
+      MOODLE_SMTP_USER: ${SMTP_LOGIN:-}
+      MOODLE_SMTP_PASS: ${SMTP_KEY:-}
+      MOODLE_NOREPLY: ${MAIL_FROM:-noreply@legasinstitute.com}
+    depends_on:
+      postgres: {condition: service_healthy}
+    volumes:
+      - moodledata:/var/moodledata
+    ports:
+      - "127.0.0.1:${MOODLE_LOCAL_PORT:-8080}:80"
+
+  moodle-cron:
+    image: ${MOODLE_IMAGE:-lil-moodle:local}
+    restart: unless-stopped
+    user: www-data
+    environment: *moodle_env
+    command: ["sh", "-c", "while true; do php /var/www/moodle/admin/cli/cron.php --keep-alive=59 || sleep 60; done"]
+    depends_on:
+      moodle: {condition: service_started}
+    volumes:
+      - moodledata:/var/moodledata
+    healthcheck:
+      disable: true
+
+  authentik-server:
+    image: ghcr.io/goauthentik/server:2026.8.7
+    command: server
+    restart: unless-stopped
+    shm_size: 512mb
+    environment: &ak_env
+      AUTHENTIK_POSTGRESQL__HOST: postgres
+      AUTHENTIK_POSTGRESQL__NAME: authentik
+      AUTHENTIK_POSTGRESQL__USER: authentik
+      AUTHENTIK_POSTGRESQL__PASSWORD: ${AUTHENTIK_DB_PASS}
+      AUTHENTIK_SECRET_KEY: ${AUTHENTIK_SECRET_KEY:?required}
+      AUTHENTIK_DISABLE_UPDATE_CHECK: "true"
+      AUTHENTIK_ERROR_REPORTING__ENABLED: "false"
+      AUTHENTIK_EMAIL__HOST: ${SMTP_HOST:-}
+      AUTHENTIK_EMAIL__PORT: ${SMTP_PORT:-587}
+      AUTHENTIK_EMAIL__USERNAME: ${SMTP_LOGIN:-}
+      AUTHENTIK_EMAIL__PASSWORD: ${SMTP_KEY:-}
+      AUTHENTIK_EMAIL__USE_TLS: "true"
+      AUTHENTIK_EMAIL__FROM: ${MAIL_FROM:-noreply@legasinstitute.com}
+    depends_on:
+      postgres: {condition: service_healthy}
+    volumes:
+      - ak-data:/data
+      - ../identity/blueprints:/blueprints/custom:ro
+    ports:
+      - "127.0.0.1:${AUTHENTIK_LOCAL_PORT:-9000}:9000"
+
+  authentik-worker:
+    image: ghcr.io/goauthentik/server:2026.8.7
+    command: worker
+    restart: unless-stopped
+    shm_size: 512mb
+    environment: *ak_env
+    depends_on:
+      postgres: {condition: service_healthy}
+    volumes:
+      - ak-data:/data
+      - ../identity/blueprints:/blueprints/custom:ro
+
+  cloudflared:
+    image: docker.io/cloudflare/cloudflared:2026.12.2
+    restart: unless-stopped
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    profiles: ["public"]
+    depends_on:
+      moodle: {condition: service_started}
+      authentik-server: {condition: service_started}
+
+volumes:
+  pgdata:
+  moodledata:
+  ak-data:
