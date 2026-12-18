@@ -41,6 +41,8 @@ jobs:
           python3 tools/validate_content.py
           python3 tools/build_setup_missions.py --check
           python3 tools/export_moodle.py --check
+          python3 tools/build_moodle_bundle.py --check
+          python3 tools/build_site.py --out /tmp/site
 
   identity-check:
     runs-on: ubuntu-24.04
