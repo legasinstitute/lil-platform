@@ -489,3 +489,7 @@ CHECKS = {"cc-w01-m1": w01_m1, "cc-w01-m2": w01_m2, "cc-w01-m3": w01_m3, "cc-w02
           "cc-w03-m1": w03_m1, "cc-w03-m2": w03_m2, "cc-w03-m3": w03_m3, "cc-w04-m1": w04_m1, "cc-w04-m3": w04_m3,
           "cc-w06-m1": w06_m1, "cc-w07-m1": w07_m1, "cc-w07-m3": w07_m3, "cc-w08-m1": w08_m1, "cc-w08-m2": w08_m2,
           "cc-w09-m1": w09_m1, "cc-w09-m4": w09_m4, "cc-w10-m4": w10_m4}
+
+from .cc_checks2 import CHECKS as _CHECKS2  # noqa: E402
+
+CHECKS.update(_CHECKS2)

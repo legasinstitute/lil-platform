@@ -75,9 +75,9 @@ Kwame writes `day_fees.py` with three functions: `calculate_fee` (imported from 
 
 ## Lab
 
-1. Using the 25 deliveries in `CC/W06/day-sheet.py` (a Python list of dictionaries), write `day_fees.py` with `route_totals`, `heavy_deliveries` and `summary_lines` (returns a list of text lines for the report).
+1. Using the 25 deliveries in `CC/W06/day-sheet.py` (a Python list of dictionaries), write `CC/W06/day_fees.py` (reuse `calculate_fee` from your Mission 1 `fee.py`) with `route_totals(deliveries)` (returns a dict of route to total fee; raises `ValueError` for an unknown route), `heavy_deliveries(deliveries)` (returns the IDs over 500 kg) and `summary_lines(deliveries)` (returns a list of text lines for the report, including the grand total).
 2. Print the report: each delivery's fee, totals per route, the grand total, and heavy-delivery warnings.
-3. Write `test_day_fees.py` with at least six asserts including edge cases (empty list, unknown route raises an error).
+3. Write `CC/W06/test_day_fees.py` with at least six asserts including edge cases (empty list, unknown route raises an error).
 4. Run `lil-check cc-w06-m2`.
 
 ## Your variation

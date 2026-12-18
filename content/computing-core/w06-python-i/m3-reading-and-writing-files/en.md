@@ -76,9 +76,9 @@ Kwame writes `report.py` with functions `parse_args`, `iter_lines(logs, day)`, `
 
 ## Lab
 
-1. Write `CC/W06/report.py` that produces the same report as your Week 3 `report.sh` for any date, on Windows and Linux.
+1. Write `CC/W06/report.py` that produces the same report as your Week 3 `report.sh` for any date, on Windows and Linux: `python report.py YYYY-MM-DD` reads `LIL/CC/W03/courier-logs` in your home folder and writes `reports/report-YYYY-MM-DD.txt`.
 2. Requirements: `argparse` with `--help`; date validation with exit code 2; skips and counts unreadable lines; handles a missing log folder with a clear message and exit code 1; writes UTF-8.
-3. Write `test_report.py` with tests for `count_errors` and `top_ip` using small in-memory lists of lines.
+3. Write `CC/W06/test_report.py` with tests for `count_errors` and `top_ip` using small in-memory lists of lines.
 4. Commit both to your `kfl-tools` repository through a pull request.
 5. Run `lil-check cc-w06-m3`. It runs your script on the three test dates and compares the output with its own.
 

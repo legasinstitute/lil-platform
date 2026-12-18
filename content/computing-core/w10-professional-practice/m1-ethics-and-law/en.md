@@ -43,7 +43,7 @@ Kwame walks through the access agreement new IT staff sign at KFL: purpose of ac
 
 ## Lab
 
-1. Read Part VI of the Cyber Security and Crime Act 2021 (official copy linked on the course page). For each of the six situations in `CC/W10/law-cases.md`, name the offence that could apply (section number) or explain why none applies.
+1. Read Part VI of the Cyber Security and Crime Act 2021 (official copy linked on the course page). For each of the six situations in `CC/W10/law-cases.md`, name the offence that could apply (section number) or explain why none applies, in `CC/W10/law-answers.md`, one `## Case N` section per situation.
 2. Play the branching scenario and record your path and score.
 3. Write your own one-page "admin code of conduct" in `CC/W10/code-of-conduct.md`: ten rules you will follow when you hold administrator access.
 4. Run `lil-check cc-w10-m1`.

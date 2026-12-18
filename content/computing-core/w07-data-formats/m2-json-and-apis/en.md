@@ -60,7 +60,7 @@ Kwame loads the 50 sample responses from `api-samples/`, extracts `shipment.id`,
 
 ## Lab
 
-1. Write `tracking.py` that reads every file in `CC/W07/api-samples/`, writes `tracking.csv` (shipment_id, status, last_city, last_scan_utc, hours_since_scan) using `--now 2027-04-07T08:00:00Z` for repeatable results, and reports error files.
+1. Write `CC/W07/tracking.py` that, run in `CC/W07`, reads every file in `api-samples/`, writes `tracking.csv` (shipment_id, status, last_city, last_scan_utc, hours_since_scan to one decimal; the last event is the one with the latest time) using `--now 2027-04-07T08:00:00Z` for repeatable results, and reports error files.
 2. Add a `--live` mode that calls the practice API on your own computer (`lil-check api` serves the same samples on `http://127.0.0.1:8765`) using a token read from the `COURIER_TOKEN` environment variable, with a 10-second timeout and clear handling of 401 and 429.
 3. Run `lil-check cc-w07-m2`.
 

@@ -45,11 +45,11 @@ Parameters for dates make the same report reusable every month.
 
 ## Watch it done
 
-Kwame and Mariama agree the definition, then Kwame writes five queries and a Python script `small_customers.py --from 2027-02-01 --to 2027-04-30`. Result: 31 small customers, 9% of revenue, but they pay in 6 days on average versus 24 for large customers, and three of them are growing fast. Recommendation: keep them; offer a prepaid bundle; review again in three months. One page, with a small table and the definitions at the bottom.
+Kwame and Mariama agree the definition, then Kwame writes five queries and a Python script `small_customers.py --from 2027-02-01 --to 2027-04-30`. Result: 15 small customers bring 18.7% of revenue; Kwame then compares how fast each group pays and how their volumes are changing. Recommendation: keep them; offer a prepaid bundle; review again in three months. One page, with a small table and the definitions at the bottom.
 
 ## Lab
 
-1. Write `CC/W08/small_customers.py` that takes `--from` and `--to` dates and prints: the definition used, number of small customers, their revenue and share, median and mean fee, median days to pay, unpaid balance, compared with other customers.
+1. Use the definition agreed for KFL: a **small customer** is one of the quarter of customers with shipments in the date range (rounded down) that brought in the least revenue in that range (ties broken by customer ID). Write `CC/W08/small_customers.py` that takes `--db`, `--from` and `--to` and prints, as its first two lines, `small customers: N` and `revenue share: X%` (one decimal), then: the definition used, number of small customers, their revenue and share, median and mean fee, median days to pay, unpaid balance, compared with other customers.
 2. Use parameters for all values in SQL.
 3. Write the one-page brief `CC/W08/small-customers-brief.md` for Mariama: answer first, a table, two caveats, a recommendation.
 4. Run `lil-check cc-w08-m3`. It runs your script for two date ranges and checks the numbers.

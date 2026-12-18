@@ -57,7 +57,7 @@ He explains: the hash proves integrity only if it reaches her through a differen
    - sign a file with an SSH key and verify the signature; then change the file and show verification fails;
    - use Python's `hashlib` and `secrets` to show why `sha256(password)` alone is weak (two users with the same password get the same hash) and how a salt changes that.
 2. Record commands and results in `CC/W09/crypto-log.md`. Never commit private keys: add them to `.gitignore`.
-3. Write five lines for Hawa: how to send the payroll file safely from now on.
+3. Write five lines for Hawa in `CC/W09/hawa-guidance.md`: how to send the payroll file safely from now on.
 4. Run `lil-check cc-w09-m3`.
 
 ## Your variation
