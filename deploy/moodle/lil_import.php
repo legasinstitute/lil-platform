@@ -61,7 +61,7 @@ function lil_page(stdClass $course, int $section, array $a): string {
     $m->display = 5; // RESOURCELIB_DISPLAY_OPEN
     $m->printintro = 0;
     $m->printlastmodified = 1;
-    create_module($m);
+    add_moduleinfo($m, $course);
     return 'created';
 }
 
@@ -119,6 +119,7 @@ function lil_quiz(stdClass $course, int $section, array $a): string {
         throw new moodle_exception('generalexceptionmessage', 'error', '', "{$a['idnumber']}: expected {$a['count']} questions, found " . count($qids));
     }
     $m = lil_module_defaults($course, $section, 'quiz', $a['name'], $a['idnumber']);
+    $m->intro = 'Pass mark 70%. Options are shuffled; you can try again as many times as you like.';
     $settings = ['timeopen' => 0, 'timeclose' => 0, 'preferredbehaviour' => 'deferredfeedback', 'attempts' => 0, 'attemptonlast' => 0,
         'grademethod' => QUIZ_GRADEHIGHEST, 'decimalpoints' => 0, 'questiondecimalpoints' => -1, 'questionsperpage' => 1,
         'shuffleanswers' => 1, 'sumgrades' => 0, 'grade' => 10, 'gradepass' => 7, 'timelimit' => 0, 'overduehandling' => 'autosubmit',
@@ -132,7 +133,7 @@ function lil_quiz(stdClass $course, int $section, array $a): string {
     foreach ($settings as $k => $v) {
         $m->$k = $v;
     }
-    $m = create_module($m);
+    $m = add_moduleinfo($m, $course);
     $quiz = $GLOBALS['DB']->get_record('quiz', ['id' => $m->instance], '*', MUST_EXIST);
     $quiz->cmid = $m->coursemodule;
     if (!empty($a['draw'])) {
