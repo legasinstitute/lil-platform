@@ -7,9 +7,10 @@ from .checks import CHECKS
 from .online_safety import CHECKS as OS_CHECKS, SEEDS as OS_SEEDS
 from . import cc_lab
 from .cc_checks import CHECKS as CC_CHECKS
+from . import soc_lab
 
-ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS, **cc_lab.SEEDS}
-ALL_CHECKS = {**CHECKS, **OS_CHECKS, **CC_CHECKS}
+ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS, **cc_lab.SEEDS, **soc_lab.SEEDS}
+ALL_CHECKS = {**CHECKS, **OS_CHECKS, **CC_CHECKS, **soc_lab.CHECKS}
 from .paths import lil_home
 
 PLANNED = "This check is not in this Lab Kit version yet. Your tutor reviews this Mission by hand."
@@ -40,6 +41,14 @@ def main(argv=None) -> int:
     st.add_argument("--positive", help="JSONL events the rule must match")
     st.add_argument("--negative", help="JSONL events the rule must not match")
     st.add_argument("--all", metavar="REPO", help="test every rules/**/*.yml with tests/<rule>/positive.jsonl and negative.jsonl")
+    sv = sub.add_parser("soc-view", help="print JSONL events as readable lines")
+    sv.add_argument("file")
+    sv.add_argument("--id", type=int, help="only this EventID")
+    sv.add_argument("--contains", help="only lines containing this text")
+    sv.add_argument("--limit", type=int, default=50)
+    stree = sub.add_parser("soc-tree", help="print a Sysmon process tree from a ProcessGuid")
+    stree.add_argument("file")
+    stree.add_argument("guid")
     b = sub.add_parser("busy", help="practice: keep one CPU core busy for 60 seconds")
     b.add_argument("--memory", action="store_true", help="also hold about 500 MB of memory")
     sub.add_parser("api", help="practice courier API on 127.0.0.1:8765")
@@ -95,6 +104,10 @@ def main(argv=None) -> int:
             failed += not ok
         print(f"\n{len(jobs) - failed}/{len(jobs)} rule(s) passed")
         return 1 if failed else 0
+    if a.cmd == "soc-view":
+        return soc_lab.view(a.file, a.id, a.contains, a.limit)
+    if a.cmd == "soc-tree":
+        return soc_lab.tree(a.file, a.guid)
     if a.cmd == "busy":
         return cc_lab.busy(memory=a.memory)
     if a.cmd == "api":

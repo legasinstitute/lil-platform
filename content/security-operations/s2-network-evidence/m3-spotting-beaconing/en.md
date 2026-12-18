@@ -48,7 +48,7 @@ Wanjiru computes intervals per pair across 7 days with DuckDB (`lag(ts) OVER (PA
 1. Using the S2 Zeek data, compute for every internal source and external destination pair with 50+ connections: count, median interval, CV of intervals, CV of bytes, active days.
 2. Rank pairs by a beacon score you define and justify (document the formula).
 3. Review the top 10: for each, decide beacon / legitimate / unsure with reasons (allowlist, how many hosts share it, SNI, domain age from `SOC/S2/zeek/domain-ages.csv`).
-4. Plot the interval histogram for your top candidate and one legitimate service (matplotlib, or the kit's `lil-check soc-plot`).
+4. Plot the interval histogram for your top candidate and one legitimate service (matplotlib, installed in your setup).
 5. Save code and results in `SOC/S2/m3/`. Run `lil-check soc-s2-m3`.
 
 ## Your variation
