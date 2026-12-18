@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Write the final report."}
+  - {en: "Write the briefing."}
+  - {en: "Run lil-check soc-cap-m4 and soc-cap-proof."}
+seed_rules: []
+expected:
+  - "Backup download about 3.9 GB measured from CloudTrail bytesTransferredOut; database dump via DNS assessed."
+  - "Root cause chain: file upload without type checks, PHP execution in uploads, sudo find for www-data, deploy key readable by root and accepted from web servers, IAM key in .env, no alerts on S3 downloads."
+  - "Briefing: plain language, options and a recommendation for each decision."
+rubric:
+  - {criterion: "Accuracy and evidence", weight: 30}
+  - {criterion: "Impact and duties", weight: 20}
+  - {criterion: "Recommendations", weight: 20}
+  - {criterion: "Briefing", weight: 20}
+  - {criterion: "Writing", weight: 10}

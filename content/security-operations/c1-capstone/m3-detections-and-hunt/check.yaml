@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A good rule for pg_dump at KFL should…"}
+    options: {en: ["exclude the nightly postgres backup narrowly", "alert on every pg_dump", "ignore nbo-db01"]}
+    answer: 0
+    feedback: {en: "Precision."}
+  - id: q2
+    type: single
+    prompt: {en: "Why add a CloudTrail rule for GetObject from new IPs?"}
+    options: {en: ["the backup download fired no alert", "S3 is never attacked", "CloudTrail is slow"]}
+    answer: 0
+    feedback: {en: "Close the gap."}
+  - id: q3
+    type: single
+    prompt: {en: "The hypothesis 'the attacker reused the deploy key on other servers' is tested with…"}
+    options: {en: ["sshd logons for deploy from nbo-portal01", "web logs only", "DNS only"]}
+    answer: 0
+    feedback: {en: "Follow the credential."}
+licence: CC-BY-SA-4.0

@@ -503,7 +503,8 @@ def s4_m3():
     return r
 
 
-def _timeline_score(r, parts):
+def _timeline_score(r, parts, keys=None, day="2027-08-10"):
+    keys = keys or d.S4_KEY_EVENTS
     rows = _csv_dicts(r, parts, f"write SOC/{'/'.join(parts)} (utc_time,host,source,event,attack)")
     if not rows:
         return False
@@ -516,15 +517,15 @@ def _timeline_score(r, parts):
     r.check(seq == sorted(seq), "Rows are in time order", "sort by utc_time")
     lines = [(t, " ".join(x.values())) for t, x in zip(times, rows) if t]
     found = 0
-    for hm, pat in d.S4_KEY_EVENTS:
-        ok = any(t[0] == "2027-08-10" and t[1][:5] == hm and re.search(pat, line, re.I) for t, line in lines)
+    for hm, pat in keys:
+        ok = any(t[0] == day and t[1][:5] == hm and re.search(pat, line, re.I) for t, line in lines)
         found += ok
         if not ok:
             r.check(False, f"Key event near {hm} UTC", "an important event is missing or its time is off (check each source's clock)")
-    r.check(found == len(d.S4_KEY_EVENTS), f"Key events found: {found}/{len(d.S4_KEY_EVENTS)}", "")
+    r.check(found == len(keys), f"Key events found: {found}/{len(keys)}", "")
     att = sum(bool(re.search(r"T\d{4}", x.get("attack", ""))) for x in rows)
     r.check(att >= 8, f"ATT&CK techniques on key rows ({att})", "tag key rows with technique IDs")
-    return found == len(d.S4_KEY_EVENTS)
+    return found == len(keys)
 
 
 def s4_m4():
@@ -763,3 +764,135 @@ def s6_proof():
 
 
 CHECKS.update({"soc-s6-m1": s6_m1, "soc-s6-m2": s6_m2, "soc-s6-m3": s6_m3, "soc-s6-proof": s6_proof})
+
+
+# ---------------- Capstone ----------------
+def cap(*parts):
+    return soc("CAP", *parts)
+
+
+def seed_cap():
+    made = []
+    alerts, _ = d.cap_alerts()
+    _put(cap("queue", "alerts.jsonl"), d.jl(alerts), made)
+    files, _ = d.cap_data()
+    for name, text in files.items():
+        _put(cap("evidence", name), text, made)
+    return f"{cap()}: created {len(made)} files" if made else f"{cap()}: files already there"
+
+
+SEEDS["soc-cap"] = seed_cap
+
+
+def cap_m1():
+    r = Report("SOC capstone M1: triage and declaration")
+    rows = _csv_dicts(r, ("CAP", "m1", "triage.csv"), "write SOC/CAP/m1/triage.csv (alert_id,verdict,priority,action,reason)")
+    _, key = d.cap_alerts()
+    got = {x.get("alert_id", ""): x for x in rows}
+    norm = lambda v: v.lower().replace(" ", "_").replace("-", "_")
+    right = sum(norm(got.get(a, {}).get("verdict", "")) == v for a, v in key.items())
+    r.check(right >= 11, f"Verdicts correct: {right}/{len(key)} (need 11)", "use assets.csv and changes.csv")
+    missed = [a for a, v in key.items() if v == "true_positive" and not (got.get(a, {}).get("priority", "").upper() in ("P1", "P2")
+              and re.search(r"escalat|contain|isolat|incident", got.get(a, {}).get("action", ""), re.I))]
+    r.check(not missed, "Every true positive escalated at P1/P2", f"{len(missed)} not escalated")
+    t = _need_text(r, ("CAP", "m1", "incident-declaration.md"), "write SOC/CAP/m1/incident-declaration.md")
+    _headings(r, t, ["Summary", "Severity", "Impact", "Initial scope", "Roles", "Next actions"], "Declaration")
+    r.check(re.search(r"SEV[- ]?1\b", t, re.I), "Severity SEV-1", "customer data on a critical database and cloud backups")
+    return r
+
+
+def cap_m2():
+    r = Report("SOC capstone M2: investigation, timeline and scope")
+    _timeline_score(r, ("CAP", "m2", "timeline.csv"), d.CAP_KEY_EVENTS, "2027-11-03")
+    rows = _csv_dicts(r, ("CAP", "m2", "scope.csv"), "write SOC/CAP/m2/scope.csv (type,value,evidence)")
+    low = {x.get("value", "").lower() for x in rows}
+    for kind in ("hosts", "accounts", "ips", "domains"):
+        miss = [v for v in d.CAP_SCOPE[kind] if v.lower() not in low]
+        r.check(not miss, f"Scope includes all affected {kind}", f"{len(miss)} missing")
+    bad = sorted(v for v in d.CAP_SCOPE["decoys"] if v.lower() in low)
+    r.check(not bad, "No unaffected systems or people in scope", ("check: " + ", ".join(bad)) if bad else "")
+    r.check(rows and all(len(x.get("evidence", "")) >= 10 for x in rows), "Each scope item cites evidence", "add the log line or query")
+    return r
+
+
+def _cap_events():
+    from . import sigma
+    ev = []
+    for n in ("linux-process.jsonl", "linux-auth.jsonl", "dns.jsonl", "cloudtrail.jsonl"):
+        p = cap("evidence", n)
+        if p.is_file():
+            ev += sigma.read_jsonl(p)
+    return ev
+
+
+def _cap_rules(r, folder):
+    from . import sigma
+    rules = _rules(folder)
+    if not r.check(len(rules) >= 3, f"Three or more Sigma rules ({len(rules)})", f"write rules in {folder}"):
+        return
+    ev = _cap_events()
+    attack = [any(f(e) for f in d.CAP_ATTACK_GROUPS.values()) for e in ev]
+    hit = [False] * len(ev)
+    for p in rules:
+        try:
+            for i, m in enumerate(sigma.run_rule(p.read_text(encoding="utf-8"), ev)):
+                hit[i] |= m
+        except sigma.SigmaError as e:
+            r.check(False, f"{p.name} runs", str(e))
+    groups = [g for g, f in d.CAP_ATTACK_GROUPS.items() if any(h and f(e) for h, e in zip(hit, ev))]
+    r.check(len(groups) >= 4, f"Rules detect {len(groups)} of {len(d.CAP_ATTACK_GROUPS)} attacker behaviours (need 4)", "cover different stages and log sources")
+    fp = sum(h and not a for h, a in zip(hit, attack))
+    r.check(fp <= 10, f"False positives on the evidence: {fp} (need 10 or fewer)", "nightly pg_dump by postgres, admin sudo and the ci-deploy key rotation are normal")
+
+
+def cap_m3():
+    r = Report("SOC capstone M3: detections and hunt")
+    _cap_rules(r, cap("rules"))
+    h = _need_text(r, ("CAP", "m3", "hunt.md"), "write SOC/CAP/m3/hunt.md")
+    r.check("nbo-web02" in h, "Hunt finds the second persistence host", "hunt for the same cron pattern and SSH key use on other servers")
+    r.check(re.search(r"hypothes", h, re.I), "Hypothesis stated", "start from a testable hypothesis")
+    return r
+
+
+def _cap_report(r):
+    t = _need_text(r, ("CAP", "report", "final-report.md"), "write SOC/CAP/report/final-report.md")
+    _headings(r, t, ["Executive summary", "Timeline", "Scope", "Root cause", "Impact", "Detections", "Actions taken", "Recommendations", "Lessons learned"], "Report")
+    _, s3 = d.cap_data()
+    gbs = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*GB", t)]
+    r.check(any(abs(g - s3 / 1e9) / (s3 / 1e9) <= 0.1 for g in gbs), "Backup download volume within 10%", "sum bytesTransferredOut for the attacker's GetObject calls")
+    r.check(re.search(r"customer", t, re.I) and re.search(r"data protection|notif", t, re.I), "Impact covers customer data and notification duties", "personal data was taken")
+    r.check(len(set(re.findall(r"\bT\d{4}(?:\.\d{3})?\b", t))) >= 8, "Eight or more ATT&CK techniques", "map every stage")
+    r.check(len(t.split()) >= 1500, f"Report length ({len(t.split())} words, need 1500+)", "")
+    b = _need_text(r, ("CAP", "report", "briefing.md"), "write SOC/CAP/report/briefing.md")
+    _headings(r, b, ["Situation", "Impact", "What we have done", "Decisions needed", "Next steps"], "Briefing")
+    words = len(b.split())
+    r.check(0 < words <= 450, f"Briefing is short ({words} words, 450 max)", "a management briefing fits on one page")
+    r.check(not re.search(r"pg_dump|crontab|sudo|EventID|T\d{4}", b), "Briefing has no technical jargon", "translate commands and IDs into business terms")
+
+
+def cap_m4():
+    r = Report("SOC capstone M4: final report and management briefing")
+    _cap_report(r)
+    return r
+
+
+def cap_m5():
+    r = Report("SOC capstone M5: preparing the live defence")
+    t = _need_text(r, ("CAP", "defence", "defence-prep.md"), "write SOC/CAP/defence/defence-prep.md")
+    qs = re.findall(r"(?m)^\s*(?:[-*]|\d+\.|#+)?\s*.+\?\s*$", t)
+    r.check(len(qs) >= 12, f"Twelve or more anticipated questions ({len(qs)})", "list the questions a panel will ask, each on its own line ending with ?")
+    r.check(len(t.split()) >= 600, "Each question has a prepared answer", "write the evidence you will point to")
+    r.check(re.search(r"(?i)run of show|outline|timing|minutes", t), "A 20-minute plan", "plan the presentation minute by minute")
+    return r
+
+
+def cap_proof():
+    r = Report("SOC capstone proof")
+    _timeline_score(r, ("CAP", "m2", "timeline.csv"), d.CAP_KEY_EVENTS, "2027-11-03")
+    _cap_rules(r, cap("rules"))
+    _cap_report(r)
+    r.info("The live defence is assessed by a panel of two tutors against the capstone rubric.")
+    return r
+
+
+CHECKS.update({"soc-cap-m1": cap_m1, "soc-cap-m2": cap_m2, "soc-cap-m3": cap_m3, "soc-cap-m4": cap_m4, "soc-cap-m5": cap_m5, "soc-cap-proof": cap_proof})
