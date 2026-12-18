@@ -51,7 +51,7 @@ He runs it at idle and again with the browser, delivery app and spreadsheet open
 
 1. Record a baseline of your machine at idle and during typical work (browser, office app, LIL course open). Save it as `CC/W01/baseline.md` with date, what was open, CPU, memory, swap, disk free, and the commands or screens used.
 2. Run `lil-check busy --memory` for 60 seconds (it uses about 500 MB of RAM and one core) and record what changed in your tools.
-3. Diagnose the three dashboard screenshots in `CC/W01/dashboards/` (Lab Kit): name the problem and the evidence.
+3. Diagnose the three dashboard screenshots in `CC/W01/dashboards/` (Lab Kit; open `d1.svg` to `d3.svg` in your browser, or read the text versions `d1.txt` to `d3.txt`): name the problem and the evidence.
 4. Run `lil-check cc-w01-m3`.
 
 ## Your variation
