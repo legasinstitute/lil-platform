@@ -1,0 +1,12 @@
+files: [cases/]
+steps:
+  - {en: "Read seven cases."}
+  - {en: "Diagnose each with evidence."}
+  - {en: "Run lil-check its-m2-m3."}
+seed_rules: []
+expected:
+  - "6+ of 7 causes right, each with the proving reading quoted; back-up-first where data is at risk."
+rubric:
+  - {criterion: "Correct diagnosis", weight: 50}
+  - {criterion: "Evidence quoted", weight: 30}
+  - {criterion: "Own device health", weight: 20}

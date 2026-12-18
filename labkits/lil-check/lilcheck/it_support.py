@@ -225,5 +225,168 @@ def its_m1_m4():
     return r
 
 
-SEEDS = {"its-m1": seed_m1}
-CHECKS = {"its-m1-m1": its_m1_m1, "its-m1-m2": its_m1_m2, "its-m1-m3": its_m1_m3, "its-m1-m4": its_m1_m4}
+
+# ---------- U2: hardware and the troubleshooting method ----------
+METHOD = [("A", "Identify the problem: ask questions, reproduce it, note what changed"),
+          ("B", "Form a theory of the most likely cause, simplest first"),
+          ("C", "Test the theory; if it fails, form a new one or escalate"),
+          ("D", "Plan the fix and its risks, and get approval if needed"),
+          ("E", "Implement the fix"),
+          ("F", "Verify the whole system works and the user is happy; prevent a repeat"),
+          ("G", "Document findings, actions and outcome in the ticket")]
+METHOD_SHUFFLED = ["E", "B", "G", "A", "F", "D", "C"]
+LOG_FIELDS = ["symptom", "theory", "test", "result", "fix", "verified"]
+
+# id, cause, evidence text
+CASES = [
+    ("PC-DSP-01", "failing_disk", "User: PC very slow, freezes when saving orders.\nSMART: Reallocated_Sector_Ct raw 1520; Current_Pending_Sector raw 64; overall: FAILING_NOW\nEvent log: Disk 0 has a bad block (Event 7) x 37 in 2 days\nCPU temperature 54 C; RAM test passed; disk 41% full"),
+    ("PC-DSP-02", "overheating", "User: PC switches off after about 20 minutes of work, mostly in the afternoon.\nHardware monitor: CPU 98 C, thermal throttling active; CPU fan 0 RPM\nEvent log: Kernel-Power 41 after each shutdown; no disk errors\nSMART OK; RAM test passed; inside the case: thick dust on heatsink"),
+    ("PC-FIN-03", "bad_ram", "User: random blue screens, different programs each time.\nBlue screen codes: MEMORY_MANAGEMENT, PAGE_FAULT_IN_NONPAGED_AREA\nWindows Memory Diagnostic: hardware problems were detected (module in slot 2)\nCPU 51 C; SMART OK; disk 30% full"),
+    ("PC-HR-04", "power_supply", "User: PC turns off when the scanner and second monitor are both in use.\nPSU label: 250 W; added parts this year: graphics card (needs 300 W total system)\nHardware monitor: 12 V rail drops to 10.9 V under load\nCPU 55 C; SMART OK; RAM test passed"),
+    ("PC-OPS-05", "driver", "User: screen goes black for a second every few minutes since yesterday.\nUpdate history: display adapter driver updated yesterday 16:10\nEvent log: Display driver stopped responding and has recovered (Event 4101) x 52 since 16:12\nProblem stops in Safe Mode; CPU 49 C; SMART OK"),
+    ("PC-CALL-06", "full_disk", "User: everything is slow, cannot save the call recording.\nDisk C: 237.5 GB of 238.4 GB used (99.6%)\nTemp folder: 41 GB; Downloads: 88 GB of old recordings\nCPU 47 C; SMART OK; RAM test passed; no errors in event log"),
+    ("PC-REC-07", "loose_cable", "User: monitor says No Signal; PC power light is on and fan is running.\nMonitor works with a laptop; PC beeps normally at start\nVGA cable at PC end is half out of the port; screws not fastened\nNo recent changes"),
+]
+CAUSES = sorted({c for _, c, _ in CASES})
+
+# id, os line, cpu line, ram line, storage line
+SYSINFO = [
+    ("ACC-01", "OS Name: Microsoft Windows 11 Pro", "Processor: Intel Core i5-1235U, 10 cores, 12 logical processors", "Total Physical Memory: 16,086 MB", "Disk: NVMe SSD 476 GB"),
+    ("ACC-02", "OS Name: Microsoft Windows 10 Pro", "Processor: Intel Core i3-7100, 2 cores, 4 logical processors", "Total Physical Memory: 8,192 MB", "Disk: HDD 931 GB (7200 rpm)"),
+    ("ACC-03", "PRETTY_NAME=\"Ubuntu 24.04 LTS\"", "CPU(s): 4  Model name: AMD Ryzen 3 3200G  Core(s) per socket: 4", "MemTotal: 7,995,000 kB", "sda  SATA SSD  ROTA=0  447 GB"),
+    ("ACC-04", "OS Name: Microsoft Windows 11 Pro", "Processor: Intel Core i7-8700, 6 cores, 12 logical processors", "Total Physical Memory: 4,096 MB", "Disk: SATA SSD 238 GB"),
+    ("ACC-05", "PRETTY_NAME=\"Ubuntu 22.04.4 LTS\"", "CPU(s): 2  Model name: Intel Celeron N4020  Core(s) per socket: 2", "MemTotal: 3,903,000 kB", "mmcblk0  eMMC  ROTA=0  58 GB"),
+    ("ACC-06", "OS Name: Microsoft Windows 11 Pro", "Processor: AMD Ryzen 5 5600G, 6 cores, 12 logical processors", "Total Physical Memory: 16,384 MB", "Disk: NVMe SSD 953 GB; HDD 1863 GB"),
+]
+# expected: cores, ram_gb (rounded), main storage type, meets spec (>=4 cores, >=8 GB, SSD system disk)
+INVENTORY = {"ACC-01": (10, 16, "ssd", "yes"), "ACC-02": (2, 8, "hdd", "no"), "ACC-03": (4, 8, "ssd", "yes"),
+             "ACC-04": (6, 4, "ssd", "no"), "ACC-05": (2, 4, "emmc", "no"), "ACC-06": (6, 16, "ssd", "yes")}
+
+
+def incident_history():
+    rows, n = [], 0
+    pcs = [("DSP-01", "KFL-DT300", "Dispatch"), ("DSP-02", "KFL-DT300", "Dispatch"), ("DSP-03", "KFL-DT300", "Dispatch"),
+           ("FIN-01", "KFL-DT500", "Finance"), ("HR-01", "KFL-DT500", "HR"), ("CALL-02", "KFL-LT14", "Call centre")]
+    for month in (1, 2, 3):
+        for day in range(2, 28, 3):
+            n += 1
+            pc, model, dept = pcs[n % 3] if n % 4 else pcs[3 + n % 3]
+            restart = model == "KFL-DT300"
+            hour = 14 + n % 3 if restart else 9 + n % 6
+            sym = "PC restarted by itself, unsaved work lost" if restart else ["Printer not found", "Forgot password", "Outlook slow"][n % 3]
+            rows.append([f"2027-{month:02d}-{day:02d} {hour:02d}:{(n * 7) % 60:02d}", pc, model, dept, sym])
+    return rows
+
+
+def seed_m2():
+    made, b = [], mod(2)
+    _put(b / "method-steps.csv", _csv(["letter", "step"], [(x, dict(METHOD)[x]) for x in METHOD_SHUFFLED]), made)
+    for pc, os_, cpu, ram, disk in SYSINFO:
+        _put(b / "sysinfo" / f"{pc}.txt", f"Host: {pc}\n{os_}\n{cpu}\n{ram}\n{disk}\n", made)
+    for cid, _, ev in CASES:
+        _put(b / "cases" / f"{cid}.txt", f"Case {cid}\n{ev}\n", made)
+    _put(b / "incident-history.csv", _csv(["opened", "pc", "model", "department", "symptom"], incident_history()), made)
+    _put(b / "dispatch-temps.csv", _csv(["time", "pc", "room_c", "cpu_c"], [(f"2027-03-1{d} {h:02d}:00", f"DSP-0{1 + d % 3}", 27 + h // 4, 61 + (h - 8) * 4)
+                                                                         for d in range(5) for h in range(8, 17)]), made)
+    return f"{b}: created {', '.join(made)}" if made else f"{b}: files already there"
+
+
+def _entries(text):
+    return [m.group(1) for m in re.finditer(r"(?ms)^##\s+.*?$\n(.*?)(?=^##\s|\Z)", text)]
+
+
+def _has_fields(entry):
+    return all(re.search(rf"(?im)^\s*[-*]?\s*\**{f}\**\s*:\s*\S", entry) for f in LOG_FIELDS)
+
+
+def its_m2_m1():
+    r = Report("IT Support U2 Mission 1: The troubleshooting method")
+    t = _txt(mod(2) / "method-order.txt")
+    got = re.findall(r"[A-G]", t.upper())
+    r.check(got == [x for x, _ in METHOD], "Seven steps in the right order", "write ITS/M2/method-order.txt with the letters in order, e.g. A,B,...")
+    e = _entries(_txt(mod(2) / "first-log.md"))
+    r.check(len(e) >= 1 and _has_fields(e[0]), "Log entry has Symptom, Theory, Test, Result, Fix and Verified", "write ITS/M2/first-log.md with a ## heading and the six fields")
+    return r
+
+
+def _ram(v):
+    try:
+        return int(round(float(str(v).replace(",", ""))))
+    except ValueError:
+        return None
+
+
+def its_m2_m2():
+    r = Report("IT Support U2 Mission 2: Inside the computer")
+    rows = _rows(r, mod(2) / "inventory.csv", "write ITS/M2/inventory.csv (id,cpu_cores,ram_gb,storage_type,meets_spec)")
+    got = {x.get("id", "").upper(): x for x in rows}
+    ok = sum(_ram(got.get(i, {}).get("cpu_cores")) == c and _ram(got.get(i, {}).get("ram_gb")) == g and _norm(got.get(i, {}).get("storage_type")) == s
+             for i, (c, g, s, _) in INVENTORY.items())
+    r.check(ok >= 5, f"Cores, RAM and storage type right for {ok}/6 PCs (need 5)", "physical cores, RAM in GB (1 GB = 1024 MB), ssd/hdd/emmc")
+    spec = sum(_norm(got.get(i, {}).get("meets_spec")) == m for i, (*_, m) in INVENTORY.items())
+    r.check(spec == 6, f"Spec decision right for {spec}/6", "spec: 4+ cores, 8+ GB RAM, SSD system disk")
+    t = _txt(mod(2) / "my-device.md")
+    r.check(re.search(r"(?i)\b\d+\s*GB\b", t) and re.search(r"(?i)cores?", t) and len(t.split()) >= 40, "Your own device recorded (40+ words)",
+            "run lil-check its-sysinfo and describe your own device in ITS/M2/my-device.md")
+    return r
+
+
+def its_m2_m3():
+    r = Report("IT Support U2 Mission 3: Disks, memory, power and heat")
+    rows = _rows(r, mod(2) / "diagnosis.csv", "write ITS/M2/diagnosis.csv (id,cause,evidence)")
+    got = {x.get("id", "").upper(): x for x in rows}
+    ok = sum(_norm(got.get(i, {}).get("cause")) == c for i, c, _ in CASES)
+    r.check(ok >= 6, f"Causes right: {ok}/7 (need 6)", "causes: " + ", ".join(CAUSES))
+    r.check(rows and all(len(got.get(i, {}).get("evidence", "")) >= 15 for i, _, _ in CASES), "Evidence quoted for every case",
+            "name the reading or log line that proves it")
+    return r
+
+
+def its_m2_m4():
+    r = Report("IT Support U2 Mission 4: Troubleshooting log and problem record (module proof)")
+    e = _entries(_txt(mod(2) / "troubleshooting-log.md"))
+    good = sum(_has_fields(x) for x in e)
+    r.check(good >= 5, f"Five or more complete log entries ({good})", "ITS/M2/troubleshooting-log.md: one ## entry per fault with the six fields")
+    t = _txt(mod(2) / "problem-record.md")
+    heads = [h.lower() for h in re.findall(r"(?m)^##\s+(.+?)\s*$", t)]
+    need = ["summary", "affected", "root cause", "workaround", "permanent fix"]
+    r.check(all(any(h.startswith(n) for h in heads) for n in need), "Problem record has Summary, Affected, Root cause, Workaround, Permanent fix",
+            "write ITS/M2/problem-record.md with those headings")
+    r.check("dt300" in t.lower().replace("-", ""), "Names the affected model", "which model do all the restarts share?")
+    r.check(re.search(r"(?i)overheat|temperature|heat|dust|cooling", t), "Root cause is heat-related", "compare restart times with dispatch-temps.csv")
+    return r
+
+
+def sysinfo_cli(argv):
+    """Print a short description of this computer (stdlib only)."""
+    import os
+    import platform
+    import shutil
+    ram = None
+    try:
+        if hasattr(os, "sysconf") and "SC_PHYS_PAGES" in os.sysconf_names:
+            ram = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")
+        elif platform.system() == "Windows":
+            import ctypes
+
+            class MS(ctypes.Structure):
+                _fields_ = [("l", ctypes.c_ulong), ("m", ctypes.c_ulong), ("t", ctypes.c_ulonglong)] + [(f"x{i}", ctypes.c_ulonglong) for i in range(6)]
+            m = MS()
+            m.l = ctypes.sizeof(MS)
+            ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m))
+            ram = m.t
+    except (OSError, ValueError, AttributeError):
+        ram = None
+    disk = shutil.disk_usage(os.path.abspath(os.sep))
+    print(f"OS:           {platform.system()} {platform.release()} ({platform.version()})")
+    print(f"Machine:      {platform.machine()}")
+    print(f"Processor:    {platform.processor() or 'see your system settings'}")
+    print(f"Logical CPUs: {os.cpu_count()}")
+    print(f"RAM:          {ram / 2**30:.1f} GB" if ram else "RAM:          not available; see your system settings")
+    print(f"System disk:  {disk.total / 2**30:.0f} GB total, {disk.free / 2**30:.0f} GB free")
+    return 0
+
+
+SEEDS = {"its-m1": seed_m1, "its-m2": seed_m2}
+CHECKS = {"its-m1-m1": its_m1_m1, "its-m1-m2": its_m1_m2, "its-m1-m3": its_m1_m3, "its-m1-m4": its_m1_m4,
+          "its-m2-m1": its_m2_m1, "its-m2-m2": its_m2_m2, "its-m2-m3": its_m2_m3, "its-m2-m4": its_m2_m4}

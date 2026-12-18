@@ -1,0 +1,14 @@
+files: [incident-history.csv, dispatch-temps.csv]
+steps:
+  - {en: "Write five log entries."}
+  - {en: "Find the pattern in the incidents."}
+  - {en: "Compare with temperatures."}
+  - {en: "Write the problem record."}
+  - {en: "Run lil-check its-m2-m4 and submit."}
+seed_rules: []
+expected:
+  - "Five complete log entries; problem record names KFL-DT300, heat root cause with evidence, realistic workaround and owned permanent fix."
+rubric:
+  - {criterion: "Log quality", weight: 35}
+  - {criterion: "Pattern analysis and evidence", weight: 35}
+  - {criterion: "Problem record usefulness", weight: 30}

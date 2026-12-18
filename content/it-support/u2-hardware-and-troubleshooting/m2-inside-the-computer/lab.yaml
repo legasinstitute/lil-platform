@@ -1,0 +1,13 @@
+files: [sysinfo/]
+steps:
+  - {en: "Read six system information files."}
+  - {en: "Fill the inventory with spec decisions."}
+  - {en: "Record your own device."}
+  - {en: "Run lil-check its-m2-m2."}
+seed_rules: []
+expected:
+  - "5+ PCs with correct cores, RAM, storage type; all six spec decisions right; own device described."
+rubric:
+  - {criterion: "Reading system information", weight: 40}
+  - {criterion: "Spec decisions", weight: 30}
+  - {criterion: "Own device and upgrade advice", weight: 30}

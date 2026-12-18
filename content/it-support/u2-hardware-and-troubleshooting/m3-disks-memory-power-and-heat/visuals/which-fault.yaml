@@ -1,0 +1,12 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "Slow and freezing: SMART"}
+  - {en: "Random crashes: memory test"}
+  - {en: "Off under load: PSU watts"}
+  - {en: "Off after time: temperatures"}
+  - {en: "After update: driver history"}
+  - {en: "Cannot save: disk space"}
+  - {en: "No signal: cables"}
+text_alternative: true
+status: to-build

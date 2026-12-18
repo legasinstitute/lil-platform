@@ -5,7 +5,7 @@ from pathlib import Path
 
 from lilcheck import ai_everyone, cc_checks, it_support, office, checks, online_safety, soc_lab
 
-COMMANDS = {"ai-bigram", "seed", "setup", "doctor", "reset", "busy", "api", "vulnapp", "sigma-test", "soc-view", "soc-tree", "setup-check"}
+COMMANDS = {"ai-bigram", "its-sysinfo", "seed", "setup", "doctor", "reset", "busy", "api", "vulnapp", "sigma-test", "soc-view", "soc-tree", "setup-check"}
 CONTENT = Path(__file__).resolve().parents[3] / "content"
 
 

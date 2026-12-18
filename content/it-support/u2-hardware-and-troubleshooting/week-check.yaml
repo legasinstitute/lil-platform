@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Troubleshooting starts by…"}, options: {en: ["identifying the problem and what changed", "replacing parts", "reinstalling Windows"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Theories should start with…"}, options: {en: ["the simplest, most common causes", "the rarest causes", "the most expensive part"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Before a risky fix you should…"}, options: {en: ["back up the user's data", "format the disk", "tell nobody"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "The step after implementing a fix is…"}, options: {en: ["verify the whole system and prevent a repeat", "close the ticket immediately", "order new parts"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "RAM is…"}, options: {en: ["fast working memory emptied at power-off", "permanent storage", "the power supply"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "The fastest common storage is…"}, options: {en: ["NVMe SSD", "HDD", "eMMC"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Shut-downs in hot afternoons with CPU at 98 C point to…"}, options: {en: ["overheating", "bad RAM", "a full disk"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Unstable mains power is reduced by…"}, options: {en: ["a UPS and surge protection", "a bigger monitor", "more RAM"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A problem record's Workaround says…"}, options: {en: ["what reduces harm until the permanent fix", "who caused it", "the ticket number"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Root cause analysis looks for…"}, options: {en: ["what repeated incidents share", "the user who complained most", "the oldest ticket"]}, answer: 0}
