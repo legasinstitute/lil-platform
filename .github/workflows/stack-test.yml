@@ -1,0 +1,71 @@
+name: stack-test
+# Builds the LIL Moodle image and boots the whole platform (PostgreSQL, Moodle, authentik) on a clean runner,
+# installs Moodle from the CLI, and checks that every service answers. Secrets are generated per run.
+on:
+  pull_request:
+    paths: ["deploy/**", "moodle/**", "identity/**", ".github/workflows/stack-test.yml"]
+  push:
+    branches: [main]
+    paths: ["deploy/**", "moodle/**", "identity/**", ".github/workflows/stack-test.yml"]
+permissions:
+  contents: read
+jobs:
+  stack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Generate throwaway secrets
+        working-directory: deploy
+        run: |
+          gen() { openssl rand -base64 36 | tr -d '/+='; }
+          {
+            echo "MOODLE_WWWROOT=http://localhost:8080"
+            echo "MOODLE_SSLPROXY=false"
+            echo "POSTGRES_PASSWORD=$(gen)"
+            echo "MOODLE_DB_PASS=$(gen)"
+            echo "AUTHENTIK_DB_PASS=$(gen)"
+            echo "AUTHENTIK_SECRET_KEY=$(gen)$(gen)"
+          } > .env
+          echo "ADMIN_PASS=$(gen)Aa1!" >> "$GITHUB_ENV"
+      - name: Validate compose file
+        working-directory: deploy
+        run: docker compose config --quiet
+      - name: Build Moodle image
+        working-directory: deploy
+        run: docker compose build moodle
+      - name: Start the stack
+        working-directory: deploy
+        run: docker compose up -d --wait --wait-timeout 300 postgres moodle authentik-server authentik-worker
+      - name: Install Moodle
+        working-directory: deploy
+        run: |
+          docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/install_database.php \
+            --agree-license --fullname="Legas Institute of Learning" --shortname="LIL" \
+            --adminuser=admin --adminpass="$ADMIN_PASS" --adminemail=admin@legasinstitute.com
+          docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/cfg.php --name=theme --set=lil
+          docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/cron.php --keep-alive=0
+      - name: Check Moodle answers with the LIL theme
+        run: |
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/login/index.php -o login.html && break; sleep 5; done
+          grep -q "theme-lil\|theme_lil\|/theme/lil" login.html || { echo "LIL theme not active"; exit 1; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/composer.json); test "$code" != "200"
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/config.php); test "$code" = "200" -o "$code" = "403" -o "$code" = "404"
+      - name: Check authentik answers and loaded the LIL blueprints
+        working-directory: deploy
+        run: |
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:9000/-/health/live/ && break; sleep 5; done
+          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:9000/-/health/ready/ && break; sleep 5; done
+          for i in $(seq 1 30); do
+            docker compose exec -T authentik-worker ak shell -c "from authentik.core.models import Group; import sys; sys.exit(0 if Group.objects.filter(name='lil-admin').exists() else 1)" && exit 0
+            sleep 10
+          done
+          echo "LIL blueprints were not applied"; exit 1
+      - name: Logs on failure
+        if: failure()
+        working-directory: deploy
+        run: docker compose logs --tail=200
+      - name: Tear down
+        if: always()
+        working-directory: deploy
+        run: docker compose down -v
