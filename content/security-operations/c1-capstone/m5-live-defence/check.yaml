@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Asked about something you do not know, you should…"}
+    options: {en: ["say so and explain how you would find out", "guess confidently", "change the subject"]}
+    answer: 0
+    feedback: {en: "Honesty is assessed."}
+  - id: q2
+    type: single
+    prompt: {en: "The best answer to 'show me the evidence' is…"}
+    options: {en: ["the log line, found quickly", "'trust me'", "a summary slide"]}
+    answer: 0
+    feedback: {en: "Have queries ready."}
+  - id: q3
+    type: single
+    prompt: {en: "A 10-minute presentation should…"}
+    options: {en: ["tell the story, impact and recommendations, not every log line", "read the full report", "show only tools"]}
+    answer: 0
+    feedback: {en: "Leave detail for questions."}
+licence: CC-BY-SA-4.0

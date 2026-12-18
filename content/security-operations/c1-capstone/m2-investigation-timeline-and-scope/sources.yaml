@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. All people, systems and data are fictional.
+references:
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", use: "technique IDs"}
+  - {title: "NIST SP 800-61 Rev. 3 (April 2025)", url: "https://csrc.nist.gov/pubs/sp/800/61/r3/final", use: "concepts only"}
+  - {title: "GTFOBins", url: "https://gtfobins.github.io/", use: "background on sudo shell escapes (find)"}

@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Seed the capstone and read the context."}
+  - {en: "Triage the queue."}
+  - {en: "Declare the incident."}
+  - {en: "Run lil-check soc-cap-m1."}
+seed_rules: []
+expected:
+  - "Five true positives (web shell, sudo escape, pg_dump by deploy, TXT tunnel, CreateAccessKey from 203.0.113.66) escalated and linked."
+  - "Noise and authorised work recognised (postgres nightly dump, mail server TXT, CHG-1450 key rotation, CHG-1451 jump host logon, scanner)."
+  - "SEV-1: customer database and backups."
+rubric:
+  - {criterion: "Triage accuracy", weight: 50}
+  - {criterion: "Declaration", weight: 50}

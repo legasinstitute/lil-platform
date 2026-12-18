@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Investigate each stage."}
+  - {en: "Build the UTC timeline."}
+  - {en: "Scope exactly."}
+  - {en: "Record queries."}
+  - {en: "Run lil-check soc-cap-m2."}
+seed_rules: []
+expected:
+  - "13 key events from 01:12 to 03:11 UTC in order."
+  - "Scope: nbo-portal01, nbo-db01, nbo-web02; www-data, deploy, portal-backup; 203.0.113.66; kfl-cdn-sync.test; bucket kfl-nbo-backups. Not nbo-web03, nbo-jump01 or w.kamau."
+  - "Assessed vs. observed steps marked."
+rubric:
+  - {criterion: "Timeline completeness and clocks", weight: 50}
+  - {criterion: "Scope accuracy", weight: 35}
+  - {criterion: "Reproducible queries", weight: 15}

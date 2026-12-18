@@ -1,0 +1,5 @@
+id: c1-capstone
+title: {en: "Capstone: the Nairobi portal intrusion (weeks 23-24)"}
+missions: [m1-brief-triage-and-declaration, m2-investigation-timeline-and-scope, m3-detections-and-hunt, m4-final-report-and-management-briefing, m5-live-defence]
+check: week-check.yaml
+module_proof: true

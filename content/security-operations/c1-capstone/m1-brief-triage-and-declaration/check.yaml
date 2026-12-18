@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The web access log is in Nairobi local time. To get UTC you…"}
+    options: {en: ["subtract three hours (the +0300 offset)", "add three hours", "leave it"]}
+    answer: 0
+    feedback: {en: "Use the offset in each line."}
+  - id: q2
+    type: single
+    prompt: {en: "A pg_dump at 23:15 by postgres from cron is most likely…"}
+    options: {en: ["the nightly backup", "exfiltration", "a web shell"]}
+    answer: 0
+    feedback: {en: "Compare with the pattern."}
+  - id: q3
+    type: single
+    prompt: {en: "A CreateAccessKey during CHG-1450 by w.kamau for ci-deploy is…"}
+    options: {en: ["a benign true positive", "a true positive", "a false positive"]}
+    answer: 0
+    feedback: {en: "Real and authorised."}
+licence: CC-BY-SA-4.0

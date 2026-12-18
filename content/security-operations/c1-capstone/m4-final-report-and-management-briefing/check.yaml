@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The volume of backups taken is measured from…"}
+    options: {en: ["bytesTransferredOut in the attacker's GetObject events", "the bucket size", "the number of files"]}
+    answer: 0
+    feedback: {en: "Measure, do not guess."}
+  - id: q2
+    type: single
+    prompt: {en: "A management briefing's 'Decisions needed' section should give…"}
+    options: {en: ["options and a recommendation", "event IDs", "the whole timeline"]}
+    answer: 0
+    feedback: {en: "Decisions are choices."}
+  - id: q3
+    type: single
+    prompt: {en: "On notification duties, the analyst should…"}
+    options: {en: ["state the facts and recommend legal review", "decide the legal position alone", "say nothing"]}
+    answer: 0
+    feedback: {en: "Legal decides."}
+licence: CC-BY-SA-4.0

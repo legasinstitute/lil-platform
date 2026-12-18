@@ -1,0 +1,9 @@
+kind: diagram
+budget_kb: 100
+steps:
+  - {en: "Internet to nbo-portal01."}
+  - {en: "nbo-portal01, nbo-web02, nbo-web03, nbo-db01, nbo-jump01."}
+  - {en: "AWS bucket kfl-nbo-backups and IAM user portal-backup."}
+  - {en: "Log sources per system."}
+text_alternative: true
+status: to-build

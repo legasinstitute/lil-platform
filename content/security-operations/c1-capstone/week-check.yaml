@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "The portal web log timestamps use…"}, options: {en: ["Nairobi local time with +0300", "UTC", "Lagos time"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "The attacker first ran code on the portal through…"}, options: {en: ["an uploaded PHP web shell", "a phishing email", "VPN"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Root on the portal came from…"}, options: {en: ["a sudo rule allowing find for www-data", "a kernel exploit", "a stolen password"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Movement to the database server used…"}, options: {en: ["the deploy user's SSH key", "RDP", "a VPN account"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Customer database contents left mainly by…"}, options: {en: ["DNS TXT tunnelling", "email", "USB"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "In AWS the attacker used…"}, options: {en: ["the portal-backup IAM user's key from .env", "the root account", "a console password"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Persistence in AWS was…"}, options: {en: ["a new access key for portal-backup", "a new bucket", "a Lambda function"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Second host with persistence:"}, options: {en: ["nbo-web02", "nbo-web03", "nbo-jump01"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "An authorised deploy logon from nbo-jump01 is…"}, options: {en: ["normal admin access", "lateral movement", "a web shell"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "The management briefing should be…"}, options: {en: ["one page, plain words, with decisions", "the full report", "a list of event IDs"]}, answer: 0}

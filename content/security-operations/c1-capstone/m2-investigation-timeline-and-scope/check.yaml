@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Reading id_ed25519 from /home/deploy/.ssh gives the attacker…"}
+    options: {en: ["the deploy user's private SSH key", "a password hash", "an AWS key"]}
+    answer: 0
+    feedback: {en: "Then they log on as deploy elsewhere."}
+  - id: q2
+    type: single
+    prompt: {en: "Many TXT queries with long random labels to one domain suggest…"}
+    options: {en: ["DNS tunnelling", "normal mail checks", "DNS caching"]}
+    answer: 0
+    feedback: {en: "Data encoded in names."}
+  - id: q3
+    type: single
+    prompt: {en: "A sudo rule allowing www-data to run find lets the attacker…"}
+    options: {en: ["start a root shell with -exec", "only list files", "nothing"]}
+    answer: 0
+    feedback: {en: "A classic shell escape."}
+licence: CC-BY-SA-4.0

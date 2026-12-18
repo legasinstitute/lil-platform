@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Plan the run of show."}
+  - {en: "Prepare questions and evidence."}
+  - {en: "Rehearse twice."}
+  - {en: "Run lil-check soc-cap-m5 and book a slot."}
+seed_rules: []
+expected:
+  - "Clear 10-minute story; 12+ anticipated questions with evidence pointers."
+  - "Panel rubric scores recorded by tutors."
+rubric:
+  - {criterion: "Clarity", weight: 20}
+  - {criterion: "Evidence", weight: 30}
+  - {criterion: "Judgement", weight: 25}
+  - {criterion: "Honesty", weight: 15}
+  - {criterion: "Professionalism", weight: 10}

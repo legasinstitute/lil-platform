@@ -1,0 +1,13 @@
+files: []
+steps:
+  - {en: "Write and test rules."}
+  - {en: "Hunt for further persistence."}
+  - {en: "Run lil-check soc-cap-m3."}
+seed_rules: []
+expected:
+  - "Rules cover 4+ behaviours (for example sudo find escape, pg_dump by non-postgres, cron curl|sh, TXT tunnel, CreateAccessKey from new IP, S3 GetObject from new IP, SSH from web server) with 10 or fewer false positives."
+  - "Hunt finds the deploy logon and cron persistence on nbo-web02."
+rubric:
+  - {criterion: "Coverage", weight: 40}
+  - {criterion: "Precision", weight: 30}
+  - {criterion: "Hunt", weight: 30}
