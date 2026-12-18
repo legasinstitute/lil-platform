@@ -49,6 +49,15 @@
     ]
    }
   },
+  "it-support": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "online-safety": {
    "before_week_1": [
     "labkit-essentials",

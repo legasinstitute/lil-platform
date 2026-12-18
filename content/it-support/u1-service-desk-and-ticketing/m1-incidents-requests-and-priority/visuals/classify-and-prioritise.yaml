@@ -1,0 +1,9 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "Did something stop working? Incident"}
+  - {en: "Is it a catalogue request? Service request"}
+  - {en: "Planned system change? Change"}
+  - {en: "Impact x urgency = priority"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Opened Monday 16:45"}
+  - {en: "15 minutes left Monday"}
+  - {en: "Clock stops at 17:00"}
+  - {en: "Restarts Tuesday 08:00"}
+  - {en: "Due Tuesday 08:15"}
+text_alternative: true
+status: to-build

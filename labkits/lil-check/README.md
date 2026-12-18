@@ -18,6 +18,7 @@ The checker inside every LIL Lab Kit. Python standard library only, works offlin
     lil-check soc-res-w1 ... soc-res-w4, soc-res-proof   Enterprise Residency (simulated KFL SOC) checks
     lil-check ai-w01-m1 ... ai-w04-m3   AI for Everyone checks; lil-check ai-bigram   the tiny text generator (week 1)
     lil-check of-w01-m1 ... of-w06-m3   Productivity and Office Skills checks (reads .odt, .ods, .odp and .ott files)
+    lil-check its-m1-m1 ... its-m1-m4   IT Support U1 service desk checks
     lil-check busy           practice: keep one CPU core busy (--memory adds 500 MB)
     lil-check api            practice courier API on 127.0.0.1:8765 (token printed at start)
     lil-check vulnapp        practice vulnerable app on 127.0.0.1:8766 (Computing Core week 9)

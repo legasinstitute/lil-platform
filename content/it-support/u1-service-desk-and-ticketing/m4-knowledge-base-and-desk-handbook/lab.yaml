@@ -1,0 +1,13 @@
+files: []
+steps:
+  - {en: "Write three KB articles."}
+  - {en: "Write the desk handbook."}
+  - {en: "Test an article with someone."}
+  - {en: "Run lil-check its-m1-m4 and submit."}
+seed_rules: []
+expected:
+  - "Three complete KB articles with tested steps and review dates; handbook covers hours, categories, priority, SLA, escalation."
+rubric:
+  - {criterion: "KB articles usable by others", weight: 45}
+  - {criterion: "Handbook complete and clear", weight: 40}
+  - {criterion: "Tested with a reader", weight: 15}

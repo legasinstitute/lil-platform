@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Response time is measured until…"}
+    options: {en: ["a person from IT starts work", "the automatic email", "the ticket is closed"]}
+    answer: 0
+    feedback: {en: "A human acknowledgement."}
+  - id: q2
+    type: single
+    prompt: {en: "A P3 ticket opened Saturday starts its clock…"}
+    options: {en: ["Monday 08:00", "Saturday", "Sunday 17:00"]}
+    answer: 0
+    feedback: {en: "Business hours only."}
+  - id: q3
+    type: single
+    prompt: {en: "A ticket breaches when…"}
+    options: {en: ["response or resolution is late", "only when both are late", "the user complains"]}
+    answer: 0
+    feedback: {en: "Either clock."}
+licence: CC-BY-SA-4.0

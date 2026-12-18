@@ -1,0 +1,11 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "'ur acct was locked…'"}
+  - {en: "Greeting and ticket number"}
+  - {en: "What happened"}
+  - {en: "What to do"}
+  - {en: "Next update"}
+  - {en: "Polite close"}
+text_alternative: true
+status: to-build
