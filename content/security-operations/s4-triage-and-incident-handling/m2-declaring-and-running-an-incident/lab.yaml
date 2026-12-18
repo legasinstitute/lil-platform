@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Confirm the story from the incident sources."}
+  - {en: "Write the incident declaration."}
+  - {en: "Write the stakeholder update."}
+  - {en: "Run lil-check soc-s4-m2."}
+seed_rules: []
+expected:
+  - "Severity SEV-1 with the reason (data out plus ransomware staging on critical servers)."
+  - "Named roles; next actions with owner and time."
+  - "Update in plain language, no event IDs or commands, with a fixed next-update time."
+  - "Variation: personal data raises legal and data protection involvement and possible notification; HR informed; update says so without speculation."
+rubric:
+  - {criterion: "Accuracy of the summary", weight: 30}
+  - {criterion: "Severity and reasoning", weight: 20}
+  - {criterion: "Roles and actions", weight: 25}
+  - {criterion: "Stakeholder update", weight: 25}

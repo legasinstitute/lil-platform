@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "An incident differs from an alert because…"}
+    options: {en: ["it is confirmed or strongly suspected and needs a coordinated response", "it has a higher score", "it comes from EDR"]}
+    answer: 0
+    feedback: {en: "Declaring starts a formal process."}
+  - id: q2
+    type: single
+    prompt: {en: "NIST SP 800-61 Rev. 3 organises incident response around…"}
+    options: {en: ["the six CSF 2.0 functions", "five kill-chain stages", "ISO 9001 clauses"]}
+    answer: 0
+    feedback: {en: "Govern, Identify, Protect, Detect, Respond, Recover."}
+  - id: q3
+    type: single
+    prompt: {en: "A good stakeholder update…"}
+    options: {en: ["says what is known, what is being done, what is needed and when the next update is", "lists every event ID", "names who is to blame"]}
+    answer: 0
+    feedback: {en: "Plain, factual, scheduled."}
+licence: CC-BY-SA-4.0

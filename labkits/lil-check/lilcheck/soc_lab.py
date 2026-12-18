@@ -423,3 +423,128 @@ def s3_proof():
 
 
 CHECKS.update({"soc-s3-m1": s3_m1, "soc-s3-m2": s3_m2, "soc-s3-m3": s3_m3, "soc-s3-m4": s3_m4, "soc-s3-proof": s3_proof})
+
+
+# ---------------- S4 ----------------
+def seed_s4():
+    made = []
+    alerts, _ = d.s4_alerts()
+    _put(soc("S4", "queue", "alerts.jsonl"), d.jl(alerts), made)
+    _put(soc("S4", "queue", "context", "assets.csv"), d.S4_ASSETS, made)
+    _put(soc("S4", "queue", "context", "users.csv"), d.S4_USERS, made)
+    _put(soc("S4", "queue", "context", "changes.csv"), d.S4_CHANGES, made)
+    files, _ = d.s4_incident()
+    for name, text in files.items():
+        _put(soc("S4", "incident", name), text, made)
+    return f"{soc('S4')}: created {len(made)} files" if made else f"{soc('S4')}: files already there"
+
+
+SEEDS["soc-s4"] = seed_s4
+
+
+def _csv_dicts(r, parts, hint):
+    import csv as _csv
+    t = _need_text(r, parts, hint)
+    if not t:
+        return []
+    return [{(k or "").strip().lower(): (v or "").strip() for k, v in row.items()} for row in _csv.DictReader(t.splitlines())]
+
+
+def _headings(r, text, names, label):
+    for n in names:
+        r.check(re.search(rf"(?im)^#+\s*{n}", text), f"{label}: section '{n}'", f"add a heading '## {n}'")
+
+
+def s4_m1():
+    r = Report("SOC S4 M1: Alert triage")
+    rows = _csv_dicts(r, ("S4", "m1", "triage.csv"), "write SOC/S4/m1/triage.csv (alert_id,verdict,priority,action,reason)")
+    _, key = d.s4_alerts()
+    got = {x.get("alert_id", ""): x for x in rows}
+    r.check(len(set(got) & set(key)) == len(key), f"All {len(key)} alerts triaged ({len(set(got) & set(key))})", "triage every alert in the queue")
+    norm = lambda v: v.lower().replace(" ", "_").replace("-", "_")
+    right = sum(norm(got.get(a, {}).get("verdict", "")) == v for a, v in key.items())
+    r.check(right >= 36, f"Verdicts correct: {right}/40 (need 36)", "recheck the context files: assets, users and the change calendar")
+    tps = [a for a, v in key.items() if v == "true_positive"]
+    missed = [a for a in tps if not (got.get(a, {}).get("priority", "").upper() in ("P1", "P2")
+                                       and re.search(r"escalat|contain|isolat|incident", got.get(a, {}).get("action", ""), re.I))]
+    r.check(not missed, "Every true positive escalated at P1/P2", f"{len(missed)} true positive(s) not escalated: never close a real attack")
+    short = [a for a, x in got.items() if len(x.get("reason", "")) < 15]
+    r.check(not short, "Every verdict has a reason", "give the evidence for each verdict in one sentence")
+    return r
+
+
+def s4_m2():
+    r = Report("SOC S4 M2: Declaring and running an incident")
+    t = _need_text(r, ("S4", "m2", "incident-declaration.md"), "write SOC/S4/m2/incident-declaration.md")
+    _headings(r, t, ["Summary", "Severity", "Impact", "Initial scope", "Roles", "Next actions"], "Declaration")
+    r.check(re.search(r"SEV[- ]?1\b", t, re.I), "Severity set to SEV-1", "use the KFL severity matrix: data leaving plus ransomware staging on critical servers")
+    u = _need_text(r, ("S4", "m2", "stakeholder-update.md"), "write SOC/S4/m2/stakeholder-update.md")
+    _headings(r, u, ["What happened", "What we are doing", "What we need from you", "Next update"], "Update")
+    r.check(not re.search(r"comsvcs|MiniDump|4624|EventID", u, re.I), "Update is in plain language", "leave event IDs and commands out of the management update")
+    return r
+
+
+def s4_m3():
+    r = Report("SOC S4 M3: Scoping and containment")
+    rows = _csv_dicts(r, ("S4", "m3", "scope.csv"), "write SOC/S4/m3/scope.csv (type,value,evidence)")
+    vals = {x.get("value", "") for x in rows}
+    low = {v.lower() for v in vals}
+    for kind in ("hosts", "accounts", "ips"):
+        miss = [v for v in d.S4_SCOPE[kind] if v.lower() not in low]
+        r.check(not miss, f"Scope includes all affected {kind}", f"{len(miss)} missing: follow the account and the connections")
+    bad = [v for v in d.S4_SCOPE["decoys"] if v.lower() in low]
+    r.check(not bad, "No unaffected systems or people in scope", "check: " + ", ".join(sorted(bad)) if bad else "")
+    r.check(all(len(x.get("evidence", "")) >= 10 for x in rows) and rows, "Each scope item cites evidence", "add the log line or query that puts each item in scope")
+    c = _need_text(r, ("S4", "m3", "containment.md"), "write SOC/S4/m3/containment.md")
+    _headings(r, c, ["Containment", "Evidence preservation", "Eradication", "Recovery"], "Plan")
+    _has(r, c, [(r"m\.kamara", "user account action"), (r"svc-backup", "service account action"), (r"isolat", "host isolation"),
+                (r"185\.220\.101\.44|203\.0\.113\.140", "block attacker IPs"), (r"memory|image|snapshot", "preserve evidence before wiping"),
+                (r"krbtgt|reset .*password|password .*reset|rotate", "credential reset after LSASS dump")], "Plan")
+    return r
+
+
+def _timeline_score(r, parts):
+    rows = _csv_dicts(r, parts, f"write SOC/{'/'.join(parts)} (utc_time,host,source,event,attack)")
+    if not rows:
+        return False
+    times = []
+    for x in rows:
+        m = re.search(r"(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(:\d{2})?)", x.get("utc_time", ""))
+        times.append((m.group(1), m.group(2)) if m else None)
+    r.check(all(times), "Every row has a full UTC date and time", "use YYYY-MM-DD HH:MM:SS in UTC")
+    seq = [t for t in times if t]
+    r.check(seq == sorted(seq), "Rows are in time order", "sort by utc_time")
+    lines = [(t, " ".join(x.values())) for t, x in zip(times, rows) if t]
+    found = 0
+    for hm, pat in d.S4_KEY_EVENTS:
+        ok = any(t[0] == "2027-08-10" and t[1][:5] == hm and re.search(pat, line, re.I) for t, line in lines)
+        found += ok
+        if not ok:
+            r.check(False, f"Key event near {hm} UTC", "an important event is missing or its time is off (check each source's clock)")
+    r.check(found == len(d.S4_KEY_EVENTS), f"Key events found: {found}/{len(d.S4_KEY_EVENTS)}", "")
+    att = sum(bool(re.search(r"T\d{4}", x.get("attack", ""))) for x in rows)
+    r.check(att >= 8, f"ATT&CK techniques on key rows ({att})", "tag key rows with technique IDs")
+    return found == len(d.S4_KEY_EVENTS)
+
+
+def s4_m4():
+    r = Report("SOC S4 M4: Building the timeline")
+    _timeline_score(r, ("S4", "m4", "timeline.csv"))
+    return r
+
+
+def s4_proof():
+    r = Report("SOC S4 proof: incident report and timeline")
+    _timeline_score(r, ("S4", "m4", "timeline.csv"))
+    t = _need_text(r, ("S4", "proof", "incident-report.md"), "write SOC/S4/proof/incident-report.md")
+    _headings(r, t, ["Executive summary", "Timeline", "Scope", "Root cause", "Impact", "Actions taken", "Recommendations", "Lessons learned"], "Report")
+    _, total = d.s4_incident()
+    gbs = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s*GB", t)]
+    r.check(any(abs(g - total / 1e9) / (total / 1e9) <= 0.1 for g in gbs), "Data volume estimate within 10%", "sum the bytes sent to the exfiltration address")
+    r.check(len(set(re.findall(r"\bT\d{4}(?:\.\d{3})?\b", t))) >= 6, "Six or more ATT&CK techniques named", "map the attacker's actions")
+    r.check(len(t.split()) >= 900, f"Report length ({len(t.split())} words, need 900+)", "explain each section fully")
+    r.info("Your tutor marks the report and timeline against the S4 rubric.")
+    return r
+
+
+CHECKS.update({"soc-s4-m1": s4_m1, "soc-s4-m2": s4_m2, "soc-s4-m3": s4_m3, "soc-s4-m4": s4_m4, "soc-s4-proof": s4_proof})

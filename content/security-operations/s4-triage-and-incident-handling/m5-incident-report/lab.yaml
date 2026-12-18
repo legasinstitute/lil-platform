@@ -1,0 +1,19 @@
+files: []
+steps:
+  - {en: "Write the report with all eight sections."}
+  - {en: "Measure the data volume."}
+  - {en: "Name ATT&CK techniques."}
+  - {en: "Keep the timeline passing."}
+  - {en: "Run lil-check soc-s4-proof and submit."}
+seed_rules: []
+expected:
+  - "Data volume about 4.4 GB, measured from Zeek and the firewall."
+  - "Root cause as a chain of control failures, no blame."
+  - "Recommendations: MFA number matching, restrict svc-backup logons, detect rclone and large new uploads, LSASS protection, tested restores."
+  - "Executive summary readable without technical knowledge."
+rubric:
+  - {criterion: "Accuracy and evidence", weight: 30}
+  - {criterion: "Root cause and impact", weight: 25}
+  - {criterion: "Recommendations", weight: 20}
+  - {criterion: "Writing for two audiences", weight: 15}
+  - {criterion: "Timeline", weight: 10}

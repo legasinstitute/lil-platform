@@ -1,0 +1,8 @@
+kind: diagram
+budget_kb: 100
+steps:
+  - {en: "Ring of six CSF 2.0 functions: Govern, Identify, Protect, Detect, Respond, Recover."}
+  - {en: "Inside Detect/Respond/Recover: detection and analysis, containment, eradication, recovery."}
+  - {en: "Lessons-learned arrow back to Govern and Protect."}
+text_alternative: true
+status: to-build

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Seed the S4 files and read the queue and context."}
+  - {en: "Triage all 40 alerts into triage.csv."}
+  - {en: "Escalate every true positive at P1/P2."}
+  - {en: "Record linked alerts and tuning needs in notes.md."}
+  - {en: "Run lil-check soc-s4-m1."}
+seed_rules: []
+expected:
+  - "36 or more of 40 verdicts correct; all 8 true positives escalated at P1/P2."
+  - "The four Freetown alerts (MFA fatigue, LSASS, rclone, shadow copies) are linked as one incident in notes.md."
+  - "Tuning notes for the spray threshold, print add-in and monitoring script."
+rubric:
+  - {criterion: "Verdict accuracy", weight: 40}
+  - {criterion: "No true positive missed", weight: 30}
+  - {criterion: "Quality of reasons", weight: 20}
+  - {criterion: "Linking and tuning notes", weight: 10}

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Why isolate a host with EDR rather than switch it off?"}
+    options: {en: ["memory evidence is kept and the attacker is cut off", "it is faster to restart later", "EDR deletes malware automatically"]}
+    answer: 0
+    feedback: {en: "Power off loses memory."}
+  - id: q2
+    type: single
+    prompt: {en: "After an LSASS dump on a laptop you should…"}
+    options: {en: ["reset every credential that was used on that laptop", "reset only the laptop owner's password", "reimage and do nothing else"]}
+    answer: 0
+    feedback: {en: "Any account that logged on there may be exposed."}
+  - id: q3
+    type: single
+    prompt: {en: "svc-backup logs on to FNA-FS01 every night. What makes the 02:58 logon suspicious?"}
+    options: {en: ["it came from FNA-FIN-02, not the backup server, at an unusual time", "it was a type 3 logon", "svc-backup is a service account"]}
+    answer: 0
+    feedback: {en: "Compare with the normal pattern."}
+licence: CC-BY-SA-4.0

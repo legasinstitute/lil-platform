@@ -4,6 +4,7 @@ import gzip
 import io
 import json
 import random
+import re
 from datetime import datetime, timedelta, timezone
 
 UTC = timezone.utc
@@ -569,3 +570,206 @@ jobs:
           PY
 """,
 }
+
+
+# ---------------- S4: alert queue and the Freetown incident ----------------
+S4_DAY = datetime(2027, 8, 10, tzinfo=UTC)
+S4_EXFIL_IP = "203.0.113.140"
+S4_VPN_IP = "185.220.101.44"
+S4_HOSTS = {"FNA-FIN-02": "10.20.1.32", "FNA-FS01": "10.20.1.10", "FNA-APP01": "10.20.1.12", "FNA-FS02": "10.20.1.11",
+            "FNA-HR-01": "10.20.1.40", "FNA-OPS-03": "10.20.1.51"}
+S4_SCOPE = {"hosts": {"FNA-FIN-02", "FNA-FS01", "FNA-APP01"}, "accounts": {"m.kamara", "svc-backup"},
+            "ips": {S4_VPN_IP, S4_EXFIL_IP}, "decoys": {"FNA-FS02", "FNA-HR-01", "h.conteh"}}
+# (UTC time, regex an analyst's timeline line must match) for the key events
+S4_KEY_EVENTS = [
+    ("02:11", r"mfa|push|prompt"), ("02:24", r"mfa|approv|accept"), ("02:25", r"vpn"),
+    ("02:31", r"rdp|logon ?type ?10|4624"), ("02:35", r"whoami|net (group|user)|discovery"),
+    ("02:41", r"lsass|minidump|comsvcs"), ("02:58", r"svc-backup"), ("03:02", r"rclone"),
+    ("03:02", r"203\.0\.113\.140"), ("03:51", r"FNA-APP01"),
+    ("03:53", r"vssadmin|shadow"), ("03:54", r"kfl-lock"), ("04:10", r"vpn"),
+]
+
+
+def _t(hms, base=None):
+    h, m, s = (int(x) for x in hms.split(":"))
+    return (base or S4_DAY) + timedelta(hours=h, minutes=m, seconds=s)
+
+
+def s4_alerts():
+    """40 alerts for the triage queue and the answer key {id: verdict}."""
+    rng = random.Random(20270810)
+    TP, FP, BTP = "true_positive", "false_positive", "benign_true_positive"
+    tpl = [
+        (TP, "Office application spawns command interpreter", "high", "ACC-FIN-07", "a.owusu", "EXCEL.EXE -> cmd.exe /c powershell -nop -w hidden -enc SQBFAFgA..."),
+        (TP, "Password spray against domain", "high", "LOS-DC01", "-", "41 accounts failed (0xC000006A) from 198.51.100.23 in 6 minutes"),
+        (TP, "User added to local Administrators", "medium", "NBO-APP02", "n.otieno", "tmpadmin added to Administrators; no change ticket"),
+        (TP, "Security log cleared", "high", "NBO-FS01", "j.mwangi", "EventID 1102 at 23:48 local; user not in IT"),
+        (TP, "MFA push fatigue", "high", "vpn-fna", "m.kamara", "23 push prompts in 13 minutes from 185.220.101.44, then approved"),
+        (TP, "Rclone execution on server", "high", "FNA-FS01", "svc-backup", r"rclone.exe copy D:\Finance remote:kfl-bk --transfers 8"),
+        (TP, "LSASS memory access", "critical", "FNA-FIN-02", "m.kamara", "rundll32.exe comsvcs.dll MiniDump 712 C:\\Users\\Public\\d.dmp full"),
+        (TP, "Shadow copy deletion attempt", "critical", "FNA-APP01", "svc-backup", "vssadmin delete shadows /all /quiet (blocked by EDR)"),
+        (FP, "Office application spawns command interpreter", "high", "LOS-FIN-11", "b.adebayo", r'EXCEL.EXE -> cmd.exe /c "C:\Program Files\KFL\addins\print.bat" (signed KFL add-in)'),
+        (FP, "Password spray against domain", "high", "FNA-DC01", "-", "12 failures for i.sesay only from 10.20.1.66 (her laptop) after password change"),
+        (FP, "DNS tunnelling suspected", "medium", "NBO-OPS-04", "p.wanjiku", "long query a1b2c3d4e5f6a7b8c9d0.cdn.cloudflare.com (CDN hash name)"),
+        (FP, "Suspicious PowerShell", "medium", "LOS-FS01", "NT AUTHORITY\\SYSTEM", r'powershell -nop -File "C:\ProgramData\KFLMon\check.ps1" (monitoring script)'),
+        (FP, "Impossible travel", "medium", "entra", "e.nkrumah", "Accra then Frankfurt 20 min apart; Frankfurt IP is KFL's cloud proxy egress"),
+        (FP, "Web shell request", "high", "nbo-portal01", "-", "GET /uploads/photo_2041.jpg 200 (image, no query string)"),
+        (BTP, "User added to local Administrators", "medium", "ACC-OPS-02", "svc-provision", "KFL\\newstarter4 added by svc-provision; ticket CHG-1188"),
+        (BTP, "CloudTrail logging stopped", "high", "aws", "trail-migration", "StopLogging during approved trail migration CHG-1101"),
+        (BTP, "Port scan detected", "medium", "LOS-SRV-09", "-", "10.10.5.5 touched 1,024 ports on 40 hosts (authorised vulnerability scanner)"),
+        (BTP, "New service installed", "low", "FNA-FS02", "svc-backup", "KFL Backup Agent 6.2 installed during maintenance window CHG-1203"),
+        (BTP, "Remote desktop from new source", "low", "FNA-HR-01", "h.conteh", "RDP from IT jump host 10.20.0.5 for ticket INC-5521"),
+    ]
+    # counts: 8 TP, 20 FP, 12 BTP
+    pick = tpl[:8] + [tpl[8 + i % 6] for i in range(20)] + [tpl[14 + i % 5] for i in range(12)]
+    rng.shuffle(pick)
+    alerts, key = [], {}
+    for i, (v, rule, sev, host, user, det) in enumerate(pick, 1):
+        aid = f"A-{4000 + i}"
+        t = S4_DAY - timedelta(hours=rng.randint(1, 30), minutes=rng.randint(0, 59))
+        fixed = {"MFA push fatigue": "02:24:41", "LSASS memory access": "02:41:08", "Rclone execution on server": "03:02:11",
+                 "Shadow copy deletion attempt": "03:53:05"}.get(rule)
+        if fixed:
+            t = _t(fixed)
+        alerts.append({"id": aid, "time": _iso(t), "rule": rule, "severity": sev, "host": host, "user": user, "details": det})
+        key[aid] = v
+    return alerts, key
+
+
+S4_ASSETS = """host,role,owner,criticality,notes
+ACC-FIN-07,finance laptop,a.owusu,high,Sysmon
+LOS-FIN-11,finance laptop,b.adebayo,high,Sysmon; KFL print add-in installed
+LOS-DC01,domain controller,IT,critical,
+FNA-DC01,domain controller,IT,critical,
+NBO-APP02,application server,IT,high,
+NBO-FS01,file server,IT,high,
+NBO-OPS-04,operations laptop,p.wanjiku,medium,
+LOS-FS01,file server,IT,high,KFLMon monitoring script runs every 15 minutes
+nbo-portal01,customer portal web server,IT,high,
+ACC-OPS-02,operations laptop,newstarter4,medium,
+LOS-SRV-09,server,IT,medium,
+FNA-FIN-02,finance laptop,m.kamara,high,Sysmon
+FNA-FS01,file server (finance shares),IT,critical,Sysmon
+FNA-FS02,backup server,IT,high,Sysmon
+FNA-APP01,ERP application server,IT,critical,Sysmon; EDR
+FNA-HR-01,HR laptop,h.conteh,medium,
+10.10.5.5,vulnerability scanner,SOC,medium,authorised to scan all KFL ranges
+10.20.0.5,IT jump host,IT,high,
+"""
+S4_USERS = """user,office,department,title,privileged,notes
+a.owusu,Accra,Finance,Accountant,no,
+b.adebayo,Lagos,Finance,Finance officer,no,
+i.sesay,Freetown,Operations,Dispatcher,no,changed password on the day of the alert
+j.mwangi,Nairobi,Sales,Account manager,no,
+n.otieno,Nairobi,IT,Systems administrator,yes,
+m.kamara,Freetown,Finance,Finance manager,no,VPN user; MFA push
+h.conteh,Freetown,HR,HR officer,no,
+e.nkrumah,Accra,Sales,Sales lead,no,
+p.wanjiku,Nairobi,Operations,Planner,no,
+svc-backup,all,IT,Service account (backups),yes,should only log on to FNA-FS02 and backup targets from FNA-FS02
+svc-provision,all,IT,Service account (joiners),yes,
+trail-migration,AWS,IT,Temporary migration role,yes,valid during CHG-1101 only
+"""
+S4_CHANGES = """change,start_utc,end_utc,description,owner
+CHG-1101,2027-08-08T20:00:00Z,2027-08-09T02:00:00Z,Move CloudTrail to the new organisation trail (StopLogging and DeleteTrail of the old trail expected),Cloud team
+CHG-1188,2027-08-08T07:00:00Z,2027-08-10T18:00:00Z,Joiner provisioning for Accra newstarter4,IT
+CHG-1203,2027-08-09T22:00:00Z,2027-08-10T01:30:00Z,Upgrade KFL Backup Agent on FNA-FS02,IT
+INC-5521,2027-08-09T09:00:00Z,2027-08-09T17:00:00Z,HR laptop fix via jump host,IT service desk
+"""
+
+
+def s4_incident():
+    """Return {filename: text} for the Freetown incident sources (attack plus noise)."""
+    rng = random.Random(20270811)
+    vpn, sec, sysm, conn, edr = [], [], [], [], []
+    # VPN appliance (UTC)
+    for k in range(23):
+        vpn.append({"time": _iso(_t("02:11:03") + timedelta(seconds=k * 35)), "user": "m.kamara", "src_ip": S4_VPN_IP, "event": "mfa_push_sent"})
+        vpn.append({"time": _iso(_t("02:11:03") + timedelta(seconds=k * 35 + 30)), "user": "m.kamara", "src_ip": S4_VPN_IP, "event": "mfa_push_timeout"})
+    vpn.append({"time": _iso(_t("02:24:40")), "user": "m.kamara", "src_ip": S4_VPN_IP, "event": "mfa_push_approved"})
+    vpn.append({"time": _iso(_t("02:25:02")), "user": "m.kamara", "src_ip": S4_VPN_IP, "event": "session_start", "assigned_ip": "10.20.8.55", "geo": "DE"})
+    vpn.append({"time": _iso(_t("04:10:15")), "user": "m.kamara", "src_ip": S4_VPN_IP, "event": "session_end", "assigned_ip": "10.20.8.55", "bytes_in": 15322110, "bytes_out": 2010442})
+    for _ in range(120):
+        u = rng.choice(["i.sesay", "h.conteh", "a.bangura", "r.koroma", "m.kamara"])
+        t = S4_DAY - timedelta(hours=rng.uniform(0, 48))
+        ip = f"41.191.{rng.randint(100, 120)}.{rng.randint(2, 250)}"
+        vpn += [{"time": _iso(t), "user": u, "src_ip": ip, "event": "mfa_push_sent"},
+                {"time": _iso(t + timedelta(seconds=8)), "user": u, "src_ip": ip, "event": "mfa_push_approved"},
+                {"time": _iso(t + timedelta(seconds=10)), "user": u, "src_ip": ip, "event": "session_start", "assigned_ip": f"10.20.8.{rng.randint(60, 120)}", "geo": "SL"}]
+    # Windows Security
+    H = S4_HOSTS
+    sec += [{"time": _iso(_t("02:31:12")), "EventID": 4624, "LogonType": 10, "TargetUserName": "m.kamara", "IpAddress": "10.20.8.55", "Computer": "FNA-FIN-02"},
+            {"time": _iso(_t("02:58:20")), "EventID": 4648, "SubjectUserName": "m.kamara", "TargetUserName": "svc-backup", "TargetServerName": "FNA-FS01", "Computer": "FNA-FIN-02"},
+            {"time": _iso(_t("02:58:22")), "EventID": 4624, "LogonType": 3, "TargetUserName": "svc-backup", "IpAddress": H["FNA-FIN-02"], "Computer": "FNA-FS01"},
+            {"time": _iso(_t("03:51:40")), "EventID": 4624, "LogonType": 3, "TargetUserName": "svc-backup", "IpAddress": H["FNA-FS01"], "Computer": "FNA-APP01"}]
+    for d in (1, 0):  # nightly backups: the normal pattern for svc-backup
+        sec.append({"time": _iso(S4_DAY - timedelta(days=d) + timedelta(hours=1, minutes=0, seconds=4)), "EventID": 4624, "LogonType": 3,
+                    "TargetUserName": "svc-backup", "IpAddress": H["FNA-FS02"], "Computer": "FNA-FS01"})
+        sec.append({"time": _iso(S4_DAY - timedelta(days=d) + timedelta(hours=1, minutes=0, seconds=9)), "EventID": 4624, "LogonType": 3,
+                    "TargetUserName": "svc-backup", "IpAddress": H["FNA-FS02"], "Computer": "FNA-APP01"})
+    sec.append({"time": _iso(_t("00:40:00") - timedelta(hours=15)), "EventID": 4624, "LogonType": 10, "TargetUserName": "h.conteh", "IpAddress": "10.20.0.5", "Computer": "FNA-HR-01"})
+    for _ in range(6000):
+        t = S4_DAY - timedelta(hours=rng.uniform(-6, 42))
+        u = rng.choice(["i.sesay", "h.conteh", "a.bangura", "r.koroma", "m.kamara"])
+        host = rng.choice(["FNA-FS01", "FNA-APP01", "FNA-DC01"])
+        ok = rng.random() < 0.97
+        e = {"time": _iso(t), "EventID": 4624 if ok else 4625, "LogonType": 3, "TargetUserName": u, "IpAddress": f"10.20.1.{rng.randint(30, 90)}", "Computer": host}
+        if not ok:
+            e["SubStatus"] = "0xC000006A"
+        sec.append(e)
+    # Sysmon process creation (EventID 1) and file create (11)
+    def p(hms, host, user, image, cmd, parent):
+        return {"time": _iso(_t(hms)), "EventID": 1, "Computer": host, "User": f"KFL\\{user}", "Image": image, "CommandLine": cmd, "ParentImage": parent}
+    C = r"C:\Windows\System32"
+    sysm += [p("02:35:50", "FNA-FIN-02", "m.kamara", C + r"\whoami.exe", "whoami /all", C + r"\cmd.exe"),
+             p("02:36:14", "FNA-FIN-02", "m.kamara", C + r"\net.exe", 'net group "domain admins" /domain', C + r"\cmd.exe"),
+             p("02:37:02", "FNA-FIN-02", "m.kamara", C + r"\nltest.exe", "nltest /dclist:kfl.local", C + r"\cmd.exe"),
+             p("02:41:07", "FNA-FIN-02", "m.kamara", C + r"\rundll32.exe", r"rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 712 C:\Users\Public\d.dmp full", C + r"\cmd.exe"),
+             p("03:02:10", "FNA-FS01", "svc-backup", r"C:\Users\Public\rclone.exe", r"rclone.exe copy D:\Finance remote:kfl-bk --transfers 8 --no-check-certificate", C + r"\cmd.exe"),
+             p("03:53:02", "FNA-APP01", "svc-backup", C + r"\vssadmin.exe", "vssadmin delete shadows /all /quiet", C + r"\cmd.exe"),
+             {"time": _iso(_t("03:54:30")), "EventID": 11, "Computer": "FNA-APP01", "User": "KFL\\svc-backup", "Image": C + r"\cmd.exe", "TargetFilename": r"C:\ProgramData\kfl-lock.exe"}]
+    for _ in range(4000):
+        t = S4_DAY - timedelta(hours=rng.uniform(-6, 42))
+        host = rng.choice(["FNA-FIN-02", "FNA-FS01", "FNA-APP01", "FNA-FS02"])
+        img = rng.choice([r"C:\Program Files\Google\Chrome\Application\chrome.exe", C + r"\svchost.exe", r"C:\Program Files\KFL\backup\kflbackup.exe", C + r"\taskhostw.exe"])
+        sysm.append({"time": _iso(t), "EventID": 1, "Computer": host, "User": "KFL\\" + ("svc-backup" if "backup" in img else rng.choice(["m.kamara", "SYSTEM"])),
+                     "Image": img, "CommandLine": f'"{img}"', "ParentImage": C + r"\services.exe"})
+    # EDR
+    edr.append({"time": _iso(_t("03:53:05")), "host": "FNA-APP01", "user": "svc-backup", "severity": "critical", "action": "blocked",
+                "title": "Ransomware behaviour: shadow copy deletion", "process": "vssadmin.exe"})
+    edr.append({"time": _iso(_t("03:54:31")), "host": "FNA-APP01", "user": "svc-backup", "severity": "high", "action": "quarantined",
+                "title": "Unknown executable dropped in ProgramData", "file": r"C:\ProgramData\kfl-lock.exe", "sha256": "9f2c" + "0" * 56 + "e1"})
+    # Zeek conn from the Freetown sensor (UTC) and exfil volume
+    total = 0
+    t = _t("03:02:14")
+    while t < _t("03:49:00"):
+        b = rng.randint(80_000_000, 110_000_000)
+        total += b
+        conn.append({"ts": t.timestamp(), "uid": f"C{rng.getrandbits(48):012x}", "id.orig_h": H["FNA-FS01"], "id.orig_p": rng.randint(49152, 65000),
+                     "id.resp_h": S4_EXFIL_IP, "id.resp_p": 443, "proto": "tcp", "service": "ssl", "duration": 55.0, "orig_bytes": b, "resp_bytes": rng.randint(20000, 60000), "conn_state": "SF"})
+        t += timedelta(seconds=60)
+    for _ in range(8000):
+        t = S4_DAY - timedelta(hours=rng.uniform(-6, 42))
+        src = rng.choice(list(H.values()))
+        conn.append({"ts": t.timestamp(), "uid": f"C{rng.getrandbits(48):012x}", "id.orig_h": src, "id.orig_p": rng.randint(49152, 65000),
+                     "id.resp_h": rng.choice(["52.97.1.10", "142.250.1.1", "104.16.1.1", "10.20.1.10"]), "id.resp_p": rng.choice([443, 443, 445, 53]),
+                     "proto": "tcp", "service": "ssl", "duration": round(rng.uniform(0.1, 30), 2), "orig_bytes": rng.randint(200, 90000), "resp_bytes": rng.randint(500, 900000), "conn_state": "SF"})
+    # Lagos HQ firewall: local time (Africa/Lagos, UTC+1), no zone in the timestamp
+    fw = ["local_time,action,src,dst,dport,bytes_out,rule"]
+    for c in conn:
+        if c["id.resp_h"] == S4_EXFIL_IP:
+            lt = datetime.fromtimestamp(c["ts"], UTC) + timedelta(hours=1)
+            fw.append(f"{lt:%Y-%m-%d %H:%M:%S},allow,{c['id.orig_h']},{S4_EXFIL_IP},443,{c['orig_bytes']},FNA-outbound-https")
+    for _ in range(3000):
+        lt = S4_DAY - timedelta(hours=rng.uniform(-6, 42)) + timedelta(hours=1)
+        fw.append(f"{lt:%Y-%m-%d %H:%M:%S},allow,10.20.1.{rng.randint(30, 90)},{rng.choice(['52.97.1.10', '142.250.1.1'])},443,{rng.randint(300, 90000)},FNA-outbound-https")
+    for lst in (vpn, sec, sysm, edr):
+        lst.sort(key=lambda e: e["time"])
+    conn.sort(key=lambda e: e["ts"])
+    readme = ("Freetown incident evidence (KFL). Sources and their clocks:\n"
+              "- vpn.jsonl: VPN appliance, UTC\n- security.jsonl: Windows Security (forwarded), UTC\n- sysmon.jsonl: Sysmon, UTC\n"
+              "- edr-alerts.jsonl: EDR console export, UTC\n- zeek-conn.jsonl: Freetown Zeek sensor, ts is Unix epoch seconds (UTC)\n"
+              "- fw-lagos.csv: Lagos HQ firewall export, local_time is Africa/Lagos local time (UTC+1, no daylight saving)\n")
+    return {"vpn.jsonl": jl(vpn), "security.jsonl": jl(sec), "sysmon.jsonl": jl(sysm), "edr-alerts.jsonl": jl(edr),
+            "zeek-conn.jsonl": jl(conn), "fw-lagos.csv": "\n".join([fw[0]] + sorted(fw[1:])) + "\n",
+            "README.txt": readme}, total

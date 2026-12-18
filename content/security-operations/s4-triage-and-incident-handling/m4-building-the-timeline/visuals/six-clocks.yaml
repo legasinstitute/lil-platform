@@ -1,0 +1,9 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "Six sources on one time axis."}
+  - {en: "Firewall rows one hour late (local time)."}
+  - {en: "Toggle: convert to UTC; rows align with Zeek."}
+  - {en: "Key events highlighted in order."}
+text_alternative: true
+status: to-build

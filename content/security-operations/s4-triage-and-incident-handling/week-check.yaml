@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A benign true positive is…"}, options: {en: ["real activity that was authorised", "an alert on something that did not happen", "a missed attack"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Context for triage comes from…"}, options: {en: ["the asset list, user list and change calendar", "the rule author only", "social media"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Every true positive must be…"}, options: {en: ["escalated with priority P1 or P2", "closed after a day", "tuned out"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "NIST SP 800-61 Rev. 3 was published in…"}, options: {en: ["2025", "2012", "2004"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Rev. 3 aligns incident response with…"}, options: {en: ["NIST CSF 2.0", "PCI DSS", "ITIL 3"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "SEV-1 at KFL includes…"}, options: {en: ["data leaving the company", "a blocked phishing email", "a single failed logon"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Before isolating or wiping a host you should consider…"}, options: {en: ["capturing memory and preserving evidence", "deleting logs", "renaming the host"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "After credential theft on a host you must…"}, options: {en: ["reset every credential exposed there", "only reboot the host", "wait for the attacker to return"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Lagos local time to UTC is…"}, options: {en: ["minus one hour", "plus one hour", "the same"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Zeek ts is…"}, options: {en: ["Unix epoch seconds", "local time", "milliseconds since 1900"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "A stakeholder update should avoid…"}, options: {en: ["jargon and guessing", "the next update time", "what you need from them"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "A blameless review asks…"}, options: {en: ["which controls and processes failed", "who to fire", "which tool to buy first"]}, answer: 0}

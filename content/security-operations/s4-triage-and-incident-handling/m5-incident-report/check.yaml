@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Data volume in an incident report should be…"}
+    options: {en: ["measured from the evidence, with the source", "estimated from file counts", "left out"]}
+    answer: 0
+    feedback: {en: "Sum the bytes sent."}
+  - id: q2
+    type: single
+    prompt: {en: "A blameless root cause describes…"}
+    options: {en: ["the controls and processes that failed", "the person who clicked", "the attacker's nationality"]}
+    answer: 0
+    feedback: {en: "Fix the system."}
+  - id: q3
+    type: single
+    prompt: {en: "Recommendations should include…"}
+    options: {en: ["owner, effort and the risk they reduce", "only tool names", "no priorities"]}
+    answer: 0
+    feedback: {en: "Make them actionable."}
+licence: CC-BY-SA-4.0
