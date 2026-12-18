@@ -1,2 +1,2 @@
 """lil-check: LIL Lab Kit checker. Standard library only, runs offline."""
-__version__ = "0.10.0"
+__version__ = "0.11.0"

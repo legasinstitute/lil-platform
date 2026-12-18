@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Seed S6 and read the export."}
+  - {en: "Redact with consistent tokens."}
+  - {en: "Keep the mapping separately."}
+  - {en: "Find and explain the injection."}
+  - {en: "Run lil-check soc-s6-m1."}
+seed_rules: []
+expected:
+  - "20 alerts kept; no user names, emails or 10.x IPs; consistent tokens."
+  - "W-7713 identified; injected text quoted; explained as indirect prompt injection."
+  - "Variation: no; data minimisation, access, logging, contracts and TLP still apply; tokens also reduce what a breach of the tool exposes."
+rubric:
+  - {criterion: "Redaction correctness", weight: 40}
+  - {criterion: "Injection found and explained", weight: 35}
+  - {criterion: "Reasoning", weight: 25}

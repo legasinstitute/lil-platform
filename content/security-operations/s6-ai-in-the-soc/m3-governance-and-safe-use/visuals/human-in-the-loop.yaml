@@ -1,0 +1,8 @@
+kind: diagram
+budget_kb: 100
+steps:
+  - {en: "AI drafts: summaries, notes, queries."}
+  - {en: "Human decides: verdict, close, contain, communicate."}
+  - {en: "Around it: Govern, Map, Measure, Manage."}
+text_alternative: true
+status: to-build

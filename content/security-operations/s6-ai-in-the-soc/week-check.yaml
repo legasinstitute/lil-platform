@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "LLMs can be confidently wrong because they…"}, options: {en: ["generate plausible text", "are always offline", "use SQL"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "A user agent telling the AI to close an alert is…"}, options: {en: ["indirect prompt injection", "a hallucination", "normal traffic"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Before sending alerts to an AI tool you should…"}, options: {en: ["replace personal data with consistent tokens", "add passwords for context", "send the token mapping too"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "TLP:RED intelligence in AI prompts is…"}, options: {en: ["never allowed", "allowed in any tool", "allowed if shortened"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Reviewing an AI note starts with…"}, options: {en: ["the evidence", "the note's verdict", "the model name"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "An ATT&CK ID that does not exist in a note is…"}, options: {en: ["an invented ID", "missed context", "prompt injection"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Missing a change window that has ended is…"}, options: {en: ["missed context", "hallucination", "excessive agency"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "The most dangerous AI triage error is…"}, options: {en: ["closing a real attack", "over-escalating", "long sentences"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "NIST AI RMF 'Measure' means…"}, options: {en: ["testing and tracking performance and risks", "writing the policy", "buying a tool"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Who owns AI output used in a decision?"}, options: {en: ["the analyst who accepts it", "the vendor", "nobody"]}, answer: 0}

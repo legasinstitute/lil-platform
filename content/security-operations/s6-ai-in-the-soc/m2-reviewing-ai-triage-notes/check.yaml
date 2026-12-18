@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "When reviewing an AI note you should read…"}
+    options: {en: ["the evidence first, then the note", "only the note", "only the verdict"]}
+    answer: 0
+    feedback: {en: "Avoid being framed by the note."}
+  - id: q2
+    type: single
+    prompt: {en: "A note that names a process not present in the evidence has…"}
+    options: {en: ["a hallucinated fact", "missed context", "a wrong ATT&CK ID"]}
+    answer: 0
+    feedback: {en: "It invented a fact."}
+  - id: q3
+    type: single
+    prompt: {en: "The most dangerous AI triage error is…"}
+    options: {en: ["closing a real attack", "over-escalating noise", "a typo"]}
+    answer: 0
+    feedback: {en: "False negatives let attacks through."}
+licence: CC-BY-SA-4.0
