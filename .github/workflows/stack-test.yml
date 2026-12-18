@@ -47,7 +47,7 @@ jobs:
       - name: Check Moodle answers with the LIL theme
         run: |
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8080/login/index.php -o login.html && break; sleep 5; done
-          grep -q "theme-lil\|theme_lil\|/theme/lil" login.html || { echo "LIL theme not active"; exit 1; }
+          grep -q "styles.php/lil/" login.html || { echo "LIL theme not active"; grep -o 'styles.php/[a-z_]*/' login.html | head; head -c 2000 login.html; exit 1; }
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/composer.json); test "$code" != "200"
           code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/config.php); test "$code" = "200" -o "$code" = "403" -o "$code" = "404"
       - name: Check authentik answers and loaded the LIL blueprints
