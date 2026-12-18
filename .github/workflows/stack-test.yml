@@ -43,7 +43,6 @@ jobs:
           docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/install_database.php \
             --agree-license --fullname="Legas Institute of Learning" --shortname="LIL" \
             --adminuser=admin --adminpass="$ADMIN_PASS" --adminemail=admin@legasinstitute.com
-          docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/cfg.php --name=theme --set=lil
           docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/cron.php --keep-alive=0
       - name: Check Moodle answers with the LIL theme
         run: |
