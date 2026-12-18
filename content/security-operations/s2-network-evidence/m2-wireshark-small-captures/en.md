@@ -60,7 +60,7 @@ The kit provides three small captures in `SOC/S2/pcaps/` (each under 20 MB, synt
 2. For `branch-login.pcapng`: find credentials sent in clear text (FTP and HTTP Basic), the server, and frame numbers. Write why this matters and what should replace it.
 3. For `printer.pcapng`: what is the printer talking to, and is it expected?
 4. Record SHA-256 of each capture before and after analysis.
-5. Write `SOC/S2/m2/notes.md` with frame numbers for every claim. Run `lil-check soc-s2-m2`.
+5. Write `SOC/S2/m2/notes.md` with the frame number on the same line as every claim; record the capture hashes; never copy a password into the notes. Run `lil-check soc-s2-m2`.
 
 ## Your variation
 

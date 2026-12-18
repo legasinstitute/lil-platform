@@ -46,7 +46,9 @@ def seed_s2():
     made = []
     for name, text in d.zeek_week().items():
         _put(soc("S2", "zeek", name), text, made)
-    _put(soc("S2", "pcaps", "README.txt"), "The three practice captures for S2 Mission 2 are on the course page for this kit version.\n", made)
+    from . import pcapng
+    for name, fn in (("hr-laptop.pcapng", pcapng.hr_laptop), ("branch-login.pcapng", pcapng.branch_login), ("printer.pcapng", pcapng.printer)):
+        _put(soc("S2", "pcaps", name), fn()[0], made)
     return f"{soc('S2')}: created {len(made)} files" if made else f"{soc('S2')}: files already there"
 
 
@@ -228,8 +230,38 @@ def s2_text(parts, title, items):
     return check
 
 
+def _frame_claims(r, text, claims, label):
+    """claims: [(regex for the line, frame number, description)]. A line must match the regex and contain the frame number."""
+    lines = text.splitlines()
+    for pat, frame, desc in claims:
+        ok = any(re.search(pat, l, re.I) and re.search(rf"(?<!\d){frame}(?!\d)", l) for l in lines)
+        r.check(ok, f"{label}: {desc} with its frame number", "put the frame number on the same line as the finding")
+
+
+def s2_m2():
+    from . import pcapng
+    r = Report("SOC S2 M2: Wireshark on small captures")
+    t = _need_text(r, ("S2", "m2", "notes.md"), "write SOC/S2/m2/notes.md")
+    _, hk = pcapng.hr_laptop()
+    _, bk = pcapng.branch_login()
+    _has(r, t, [(r"updates\.cloudsync-cdn\.example", "suspicious SNI"), (r"198\.51\.100\.199", "beacon destination"),
+                (r"Microsoft BITS", "BITS user agent"), (pcapng.sha256(pcapng.HR_OBJECT), "SHA-256 of the exported cfg.bin"),
+                (r"203\.0\.113\.40", "printer's unexpected internet peer")], "Notes")
+    _frame_claims(r, t, [(r"stage2/cfg\.bin|GET", hk["http_get"], "HTTP request for /stage2/cfg.bin"),
+                         (r"USER|depot-upload", bk["ftp_user"], "FTP user name"), (r"PASS|password", bk["ftp_pass"], "FTP password"),
+                         (r"Basic|camera-admin|Authorization", bk["http_basic"], "HTTP Basic credentials")], "Notes")
+    hashes = {n: pcapng.sha256(f()[0]) for n, f in (("hr-laptop", pcapng.hr_laptop), ("branch-login", pcapng.branch_login), ("printer", pcapng.printer))}
+    for n, h in hashes.items():
+        p = soc("S2", "pcaps", f"{n}.pcapng")
+        r.check(p.is_file() and pcapng.sha256(p.read_bytes()) == h, f"{n}.pcapng unchanged", "re-seed: never edit evidence")
+        r.check(h in t, f"Capture hash recorded for {n}", "record SHA-256 of each capture")
+    r.check("SAMPLE-not-real" not in t and "SAMPLE-cam-not-real" not in t, "Passwords not copied into the notes", "refer to the frame; do not repeat secrets")
+    return r
+
+
 CHECKS = {
     "soc-s1-m1": s1_m1, "soc-s1-m2": s1_m2, "soc-s1-m3": s1_m3, "soc-s1-m4": s1_m4, "soc-s1-m5": s1_m5, "soc-s1-m6": s1_m6, "soc-s1-proof": s1_proof,
+    "soc-s2-m2": lambda: s2_m2(),
     "soc-s2-m1": s2_text(("S2", "m1", "notes.md"), "SOC S2 M1: Zeek logs",
                          [(r"10\.40\.12\.33|NBO-HR-03", "beaconing host among rare destinations"), (r"198\.51\.100\.199", "rare destination"),
                           (r"1[.,]?9\s*GB|1[ ,]?900[ ,]?000[ ,]?000", "largest upload (about 1.9 GB)"), (r"10\.40\.30\.5|NBO-IT-LAB01", "scanning host")]),

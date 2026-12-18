@@ -461,7 +461,31 @@ def w10_m4():
     return r
 
 
+def w04_m3():
+    from . import pcapng
+    r = Report("Computing Core W4 M3: HTTP and TLS")
+    base = week(4)
+    _need(r, base / "http-notes.md", "write CC/W04/http-notes.md")
+    cap = base / "kfl-visit.pcapng"
+    if _need(r, cap, "run: lil-check seed cc-w04"):
+        b, key = pcapng.kfl_visit()
+        r.check(cap.read_bytes() == b, "kfl-visit.pcapng unchanged", "re-seed: do not edit the capture")
+    p = base / "pcap-notes.md"
+    if not _need(r, p, "write CC/W04/pcap-notes.md"):
+        return r
+    lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
+    _, key = pcapng.kfl_visit()
+    for pat, k, desc in [(r"DNS|query", "dns_query", "DNS query"), (r"DNS|answer|response", "dns_answer", "DNS answer"),
+                         (r"SYN|handshake", "syn_80", "TCP handshake (port 80)"), (r"GET|HTTP", "http_get", "unencrypted HTTP request"),
+                         (r"301|redirect", "http_301", "redirect to HTTPS"), (r"Client ?Hello|SNI", "client_hello", "TLS Client Hello")]:
+        n = key[k]
+        ok = any(re.search(pat, l, re.I) and re.search(rf"(?<!\d){n}(?!\d)", l) for l in lines)
+        r.check(ok, f"{desc}: frame {n}" if ok else f"{desc} with its frame number", "write the frame number on the same line")
+    r.check(any("www.kfl.example" in l for l in lines), "Server name (SNI) recorded", "read the server_name extension in the Client Hello")
+    return r
+
+
 CHECKS = {"cc-w01-m1": w01_m1, "cc-w01-m2": w01_m2, "cc-w01-m3": w01_m3, "cc-w02-m2": w02_m2,
-          "cc-w03-m1": w03_m1, "cc-w03-m2": w03_m2, "cc-w03-m3": w03_m3, "cc-w04-m1": w04_m1,
+          "cc-w03-m1": w03_m1, "cc-w03-m2": w03_m2, "cc-w03-m3": w03_m3, "cc-w04-m1": w04_m1, "cc-w04-m3": w04_m3,
           "cc-w06-m1": w06_m1, "cc-w07-m1": w07_m1, "cc-w07-m3": w07_m3, "cc-w08-m1": w08_m1, "cc-w08-m2": w08_m2,
           "cc-w09-m1": w09_m1, "cc-w09-m4": w09_m4, "cc-w10-m4": w10_m4}
