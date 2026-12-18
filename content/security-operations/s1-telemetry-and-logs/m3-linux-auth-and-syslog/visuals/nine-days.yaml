@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Day 1: SSH exposed; scanning starts."}
+  - {en: "Days 2-5: tens of thousands of failures."}
+  - {en: "Day 6: Accepted password for deploy."}
+  - {en: "Four minutes later: sudo bash, new UID 0 user, cron, keys."}
+  - {en: "Day 9: discovered."}
+text_alternative: true
+status: to-build

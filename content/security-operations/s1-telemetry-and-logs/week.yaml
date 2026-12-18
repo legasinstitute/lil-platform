@@ -1,0 +1,5 @@
+id: s1-telemetry-and-logs
+title: {en: "S1 Telemetry and logs (weeks 1-4)"}
+missions: [m1-windows-security-events, m2-sysmon, m3-linux-auth-and-syslog, m4-web-server-logs, m5-cloud-audit-logs, m6-sql-over-logs-with-duckdb, m7-log-source-map]
+check: week-check.yaml
+module_proof: true

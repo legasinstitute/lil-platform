@@ -1,0 +1,16 @@
+# Generator spec: Lagos DC and two servers, 2027-05-11 00:00-06:00 UTC. Invented; documentation IP ranges.
+seed: 20270511
+hosts: [LOS-DC01, LOS-FS01, LOS-APP01]
+events: 25000
+background: {4624: 0.35, 4634: 0.25, 4768: 0.1, 4769: 0.15, 4776: 0.05, 4672: 0.04, 4688: 0.06}
+attack:
+  ip: 198.51.100.23
+  username_guessing: {start: "01:12", end: "01:19", count: 1340, distinct_names: 1200, substatus: "0xC0000064"}
+  spray: {start: "01:21", end: "01:24", accounts: 214, substatus: "0xC000006A"}
+  success: {time: "01:24:51", user: t.adeyemi, logon_type: 3}
+  follow_on:
+    - {time: "01:27:02", id: 4648, host: LOS-FS01}
+    - {time: "01:27:40", id: 4720, host: LOS-FS01, new_user: svc-backup2}
+    - {time: "01:28:05", id: 4732, host: LOS-FS01, group: Administrators}
+    - {time: "01:31:12", id: 4688, host: LOS-FS01, cmd: "net user svc-backup2 /domain"}
+    - {time: "01:33:18", id: 1102, host: LOS-FS01, by: svc-backup2}

@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "GetCallerIdentity with an old leaked key."}
+  - {en: "ListBuckets."}
+  - {en: "PutBucketPolicy: photos bucket public."}
+  - {en: "CreateAccessKey: persistence."}
+  - {en: "StopLogging: AccessDenied by guardrail."}
+text_alternative: true
+status: to-build

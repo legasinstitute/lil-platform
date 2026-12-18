@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "EXCEL.EXE opens invoice.xlsm."}
+  - {en: "cmd.exe child with encoded PowerShell."}
+  - {en: "powershell.exe: DNS 22 and network 3 to the download host."}
+  - {en: "File 11: syncsvc.exe; registry 13: Run key."}
+  - {en: "syncsvc.exe beacons every ~60 s."}
+text_alternative: true
+status: to-build

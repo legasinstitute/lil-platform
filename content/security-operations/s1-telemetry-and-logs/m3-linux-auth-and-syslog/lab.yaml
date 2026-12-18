@@ -1,0 +1,17 @@
+files: [files/nbo-portal-spec.yaml]
+steps:
+  - {en: "Rank brute-force sources."}
+  - {en: "Identify the compromise."}
+  - {en: "List attacker actions."}
+  - {en: "Find three or more persistence mechanisms."}
+  - {en: "Write findings and containment steps."}
+seed_rules: []
+expected:
+  - "Compromise: deploy, password login from 203.0.113.77, correct date and time."
+  - "Persistence: UID 0 user sysupd, root cron download, root authorized_keys, plus the planted systemd service."
+  - "Containment: isolate or block, preserve evidence, remove persistence, rotate credentials and keys, disable password SSH, rebuild if root was gained."
+  - "Variation: subtract the 7-minute offset consistently, record the offset and how measured, keep raw times alongside corrected ones."
+rubric:
+  - {criterion: "Correct compromise identification", weight: 30}
+  - {criterion: "Complete action and persistence list", weight: 40}
+  - {criterion: "Sound containment", weight: 30}

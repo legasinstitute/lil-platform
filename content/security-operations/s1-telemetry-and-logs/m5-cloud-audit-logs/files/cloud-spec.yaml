@@ -1,0 +1,17 @@
+# Generator spec: CloudTrail (account 111122223333), Entra sign-ins, M365 audit. 2027-05-12..14 UTC. Invented.
+seed: 20270514
+cloudtrail_events: 40000
+aws_attack:
+  ip: 203.0.113.201
+  user: build-legacy
+  key_id: AKIAEXAMPLELEGACY01
+  sequence:
+    - {t: "00:58:03", event: GetCallerIdentity}
+    - {t: "00:58:40", event: ListBuckets}
+    - {t: "01:00:12", event: PutBucketPolicy, bucket: kfl-delivery-photos, public: true}
+    - {t: "01:02:11", event: CreateAccessKey}
+    - {t: "01:04:55", event: StopLogging, error: AccessDenied}
+m365:
+  user: f.mensah@kfl.example
+  impossible_travel: [{t: "2027-05-13T08:02Z", city: Accra}, {t: "2027-05-13T08:21Z", city: "Amsterdam (VPS)"}]
+  inbox_rule: {t: "2027-05-13T08:25Z", name: "..", forward_to: "acc-archive@mailbox.example", condition: "subject contains invoice"}

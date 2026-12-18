@@ -1,0 +1,15 @@
+files: [files/questions.md]
+steps:
+  - {en: "Load S1 datasets and VPN CSV in DuckDB."}
+  - {en: "Create a normalised UTC auth view across four sources."}
+  - {en: "Answer eight questions."}
+  - {en: "Save commented SQL."}
+seed_rules: []
+expected:
+  - "At least 7 of 8 result sets match lil-check."
+  - "View covers Windows, Linux SSH, VPN and AWS with normalised users and UTC."
+  - "Variation: window query over sign-ins grouped by user with count(DISTINCT country); false positive: VPN or mobile network egress in another country, travel."
+rubric:
+  - {criterion: "Correct results", weight: 55}
+  - {criterion: "Sound normalisation", weight: 25}
+  - {criterion: "Readable SQL", weight: 20}

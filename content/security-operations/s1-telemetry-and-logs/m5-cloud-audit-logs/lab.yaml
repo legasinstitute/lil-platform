@@ -1,0 +1,16 @@
+files: [files/cloud-spec.yaml]
+steps:
+  - {en: "List IAM and logging changes with success/failure."}
+  - {en: "Reconstruct the AWS attack and its credential."}
+  - {en: "Find impossible travel and the inbox rule in M365."}
+  - {en: "Write two incident stories with containment."}
+seed_rules: []
+expected:
+  - "AWS sequence: GetCallerIdentity, ListBuckets, PutBucketPolicy (public), CreateAccessKey, StopLogging denied; credential: old build-legacy key."
+  - "M365: user with impossible travel creates an external forwarding rule; not linked to AWS (separate incident)."
+  - "Containment steps specific to each."
+  - "Variation: logs are the only evidence after an incident; regulators and insurers expect retention; cost is small relative to an undetected breach."
+rubric:
+  - {criterion: "AWS reconstruction", weight: 40}
+  - {criterion: "M365 finding", weight: 30}
+  - {criterion: "Containment and communication", weight: 30}

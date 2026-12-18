@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Where are Ubuntu SSH logins logged?"}
+    options: {en: ["/var/log/auth.log and the journal", "/etc/ssh/sshd_config", "/var/log/apache2"]}
+    answer: 0
+    feedback: {en: "Also check rotated .1 and .gz files."}
+  - id: q2
+    type: single
+    prompt: {en: "A new user with UID 0 means…"}
+    options: {en: ["a second root account", "a normal user", "a service account"]}
+    answer: 0
+    feedback: {en: "UID 0 has full root rights."}
+  - id: q3
+    type: single
+    prompt: {en: "'Accepted password' after thousands of failures from the same IP suggests…"}
+    options: {en: ["a successful brute force", "a normal login", "a misconfigured cron"]}
+    answer: 0
+    feedback: {en: "The moment of compromise."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 150
+steps:
+  - {en: "Ama logs on in Accra: 4768 and 4769 on the domain controller."}
+  - {en: "Her laptop: 4624 logon type 2 and Sysmon process events."}
+  - {en: "She opens the file share: 4624 type 3 on the file server."}
+  - {en: "VPN gateway log: session from her home IP."}
+  - {en: "All five lined up on one timeline."}
+text_alternative: true
+status: to-build

@@ -1,0 +1,17 @@
+files: [files/accra-sysmon-spec.yaml]
+steps:
+  - {en: "Find Office-spawned processes."}
+  - {en: "Build and decode the process tree."}
+  - {en: "List network, DNS, file and registry artefacts."}
+  - {en: "Write findings with indicators and actions."}
+seed_rules:
+  - "Logs only: no malware, no executable payloads in any LIL file."
+expected:
+  - "Tree from EXCEL.EXE through cmd, powershell (decoded download cradle), syncsvc.exe identified with GUIDs."
+  - "Indicators: domain, IP, file path, Run key value, SHA256 from event 1 hashes."
+  - "Actions: isolate host, block indicators, hunt the hash/domain across endpoints, reset the user's credentials."
+  - "Variation: excluding PowerShell network events hides download cradles and C2; filter by known-good destinations or by signed parent instead."
+rubric:
+  - {criterion: "Correct process tree and decoding", weight: 40}
+  - {criterion: "Complete indicators", weight: 30}
+  - {criterion: "Sound actions", weight: 30}

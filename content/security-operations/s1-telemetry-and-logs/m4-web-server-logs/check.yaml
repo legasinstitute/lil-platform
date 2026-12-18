@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Behind a load balancer, the attacker's IP is usually in…"}
+    options: {en: ["X-Forwarded-For (if logged)", "the first field", "the status code"]}
+    answer: 0
+    feedback: {en: "The first field is the proxy."}
+  - id: q2
+    type: single
+    prompt: {en: "Thousands of 404s for /.env and /wp-admin are…"}
+    options: {en: ["automated scanning", "a successful breach", "normal customers"]}
+    answer: 0
+    feedback: {en: "Discovery noise, usually."}
+  - id: q3
+    type: single
+    prompt: {en: "POST /uploads/x.php?cmd=whoami returning 200 suggests…"}
+    options: {en: ["a working web shell", "a blocked attack", "a 404"]}
+    answer: 0
+    feedback: {en: "Treat as compromise."}
+licence: CC-BY-SA-4.0

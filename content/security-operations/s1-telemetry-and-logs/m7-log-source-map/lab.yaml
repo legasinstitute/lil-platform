@@ -1,0 +1,18 @@
+files: [files/kfl-environment.md]
+steps:
+  - {en: "Write the guide with overview diagram and eight source sections."}
+  - {en: "Add two tested queries per source."}
+  - {en: "Build a 20-technique coverage matrix."}
+  - {en: "Write five prioritised gaps."}
+  - {en: "Submit for tutor review."}
+seed_rules: []
+expected:
+  - "Guide covers 8+ sources with all fields; queries run on the S1 datasets."
+  - "coverage.csv has 20+ valid ATT&CK IDs with names and full/partial/none."
+  - "Gaps are specific with priority and justification."
+  - "Variation: argued from coverage gaps, e.g. EDR/Sysmon on all endpoints or DNS logs, with techniques covered and cost."
+rubric:
+  - {criterion: "Completeness and accuracy", weight: 35}
+  - {criterion: "Usable queries and gotchas", weight: 25}
+  - {criterion: "Coverage matrix", weight: 20}
+  - {criterion: "Gap analysis", weight: 20}

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Event 4625 with SubStatus 0xC0000064 means…"}
+    options: {en: ["the user name does not exist", "wrong password", "account locked"]}
+    answer: 0
+    feedback: {en: "Many of these across different names suggest username guessing."}
+  - id: q2
+    type: single
+    prompt: {en: "Logon type 10 is…"}
+    options: {en: ["RemoteInteractive (RDP)", "network logon to a share", "a service"]}
+    answer: 0
+    feedback: {en: "Type 10 = Remote Desktop."}
+  - id: q3
+    type: single
+    prompt: {en: "Event 1102 means…"}
+    options: {en: ["the Security log was cleared", "a user was created", "a successful logon"]}
+    answer: 0
+    feedback: {en: "Log clearing is a classic anti-forensics step."}
+licence: CC-BY-SA-4.0
