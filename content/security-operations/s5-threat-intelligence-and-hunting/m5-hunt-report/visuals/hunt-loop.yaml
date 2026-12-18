@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Intelligence gives a hypothesis."}
+  - {en: "Hunt with stacking and timing."}
+  - {en: "Findings."}
+  - {en: "Detections, incidents, shared intelligence."}
+  - {en: "Feedback sets new direction."}
+text_alternative: true
+status: to-build

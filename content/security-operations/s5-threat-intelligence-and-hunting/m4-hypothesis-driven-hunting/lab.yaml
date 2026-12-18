@@ -1,0 +1,18 @@
+files: []
+steps:
+  - {en: "State a hypothesis."}
+  - {en: "Stack task actions and rundll32 usage."}
+  - {en: "Run beacon timing analysis."}
+  - {en: "Record findings and new indicators."}
+  - {en: "Run lil-check soc-s5-m4."}
+seed_rules: []
+expected:
+  - "LOS-OPS-07 (ParcelLabelPrinter) and NBO-OPS-02 (OneDriveSyncCheck) found; benign tasks excluded."
+  - "New domain status-relay.test (and its IP) from NBO-OPS-02."
+  - "Interval about 300 s with about 10-12% variation."
+  - "Variation example: exfiltration over C2 visible as larger POSTs; needs proxy bytes_in per request or EDR file read events."
+rubric:
+  - {criterion: "Hypothesis quality", weight: 20}
+  - {criterion: "Correct findings without false positives", weight: 40}
+  - {criterion: "Method and queries shown", weight: 25}
+  - {criterion: "New indicators", weight: 15}

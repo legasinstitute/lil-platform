@@ -1,0 +1,8 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "Six levels: hashes, IPs, domains, artefacts, tools, TTPs."}
+  - {en: "Drag GRAIN TIDE items onto levels."}
+  - {en: "Show typical useful lifetime per level."}
+text_alternative: true
+status: to-build

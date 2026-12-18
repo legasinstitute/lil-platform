@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which is hardest for an attacker to change?"}
+    options: {en: ["their TTPs", "a file hash", "an IP address"]}
+    answer: 0
+    feedback: {en: "The top of the Pyramid of Pain."}
+  - id: q2
+    type: single
+    prompt: {en: "A low-confidence indicator on shared hosting should be…"}
+    options: {en: ["used for context, not blocking", "blocked at the firewall", "ignored completely"]}
+    answer: 0
+    feedback: {en: "Blocking it would hit legitimate sites."}
+  - id: q3
+    type: single
+    prompt: {en: "TLP:AMBER information may be shared with…"}
+    options: {en: ["your organisation and clients who need it to protect themselves", "anyone", "the public on social media"]}
+    answer: 0
+    feedback: {en: "TLP 2.0 definition."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,9 @@
+kind: diagram
+budget_kb: 100
+steps:
+  - {en: "Actor GRAIN TIDE in the centre."}
+  - {en: "Indicators --indicates--> actor."}
+  - {en: "Actor --uses--> attack-patterns (ATT&CK)."}
+  - {en: "KFL sighting of one indicator."}
+text_alternative: true
+status: to-build

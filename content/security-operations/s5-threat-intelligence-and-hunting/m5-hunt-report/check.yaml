@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A hunt report's method section should…"}
+    options: {en: ["let another analyst rerun the hunt", "hide the queries", "list only tools bought"]}
+    answer: 0
+    feedback: {en: "Repeatability."}
+  - id: q2
+    type: single
+    prompt: {en: "The best long-term outcome of a successful hunt is…"}
+    options: {en: ["a tested detection so the behaviour is caught automatically", "a one-off email", "deleting the logs"]}
+    answer: 0
+    feedback: {en: "Close the loop."}
+  - id: q3
+    type: single
+    prompt: {en: "'Not found' in a hunt…"}
+    options: {en: ["is a valid result if visibility was confirmed", "means the hunt failed", "should not be reported"]}
+    answer: 0
+    feedback: {en: "Report it with the data searched."}
+licence: CC-BY-SA-4.0

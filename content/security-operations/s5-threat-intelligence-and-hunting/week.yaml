@@ -1,0 +1,5 @@
+id: s5-threat-intelligence-and-hunting
+title: {en: "S5 Threat intelligence and hunting (weeks 17-20)"}
+missions: [m1-reading-threat-intelligence, m2-stix-and-sharing, m3-indicator-sweep, m4-hypothesis-driven-hunting, m5-hunt-report]
+check: week-check.yaml
+module_proof: true

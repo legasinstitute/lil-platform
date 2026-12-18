@@ -1,0 +1,7 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. GRAIN TIDE and its report are fictional.
+references:
+  - {title: "FIRST Traffic Light Protocol (TLP) 2.0", url: "https://www.first.org/tlp/", use: "label definitions, not copied"}
+  - {title: "OASIS STIX Version 2.1", url: "https://docs.oasis-open.org/cti/stix/v2.1/stix-v2.1.html", use: "object and pattern syntax"}
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", use: "technique IDs"}
+  - {title: "David J. Bianco, The Pyramid of Pain (2013)", url: "https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html", use: "concept only"}

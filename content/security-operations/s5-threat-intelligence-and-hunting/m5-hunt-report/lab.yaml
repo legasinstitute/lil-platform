@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Write the hunt report."}
+  - {en: "Write and test at least one Sigma rule against the fleet data."}
+  - {en: "Run lil-check soc-s5-proof and submit."}
+seed_rules: []
+expected:
+  - "Report names LOS-OPS-07, NBO-OPS-02 and status-relay.test with evidence."
+  - "Rule catches 2/2 malicious task creations, 5 or fewer false positives in 30 days."
+  - "Gaps: initial access for NBO-OPS-02, data stolen, hash not searchable without EDR."
+  - "Variation: TLP:AMBER or GREEN with management approval; share indicators and behaviour, not hostnames or user names."
+rubric:
+  - {criterion: "Reproducible method", weight: 25}
+  - {criterion: "Findings with evidence", weight: 25}
+  - {criterion: "Detection quality", weight: 25}
+  - {criterion: "Gaps and recommendations", weight: 15}
+  - {criterion: "Writing", weight: 10}

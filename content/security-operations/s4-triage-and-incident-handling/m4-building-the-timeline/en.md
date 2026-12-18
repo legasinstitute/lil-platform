@@ -38,7 +38,7 @@ A **timeline** is the backbone of an incident: every important event, in order, 
 
 ```sql
 -- DuckDB: Lagos firewall local time to UTC
-SELECT strptime(local_time, '%Y-%m-%d %H:%M:%S') - INTERVAL 1 HOUR AS utc_time, src, dst, bytes_out
+SELECT local_time::TIMESTAMP - INTERVAL 1 HOUR AS utc_time, src, dst, bytes_out
 FROM read_csv_auto('SOC/S4/incident/fw-lagos.csv') WHERE dst = '203.0.113.140' ORDER BY 1 LIMIT 5;
 -- Zeek epoch to UTC
 SELECT to_timestamp(ts) AT TIME ZONE 'UTC' AS utc_time, "id.orig_h", "id.resp_h", orig_bytes

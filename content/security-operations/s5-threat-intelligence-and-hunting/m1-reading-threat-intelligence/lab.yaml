@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Seed S5 and read the report."}
+  - {en: "Extract indicators with confidence."}
+  - {en: "Map behaviours to ATT&CK."}
+  - {en: "Write a TLP-marked summary."}
+  - {en: "Run lil-check soc-s5-m1."}
+seed_rules: []
+expected:
+  - "Seven indicators; 192.0.2.150 kept at low confidence."
+  - "Techniques T1566.002, T1053.005, T1218.011, T1071.001, T1041."
+  - "Summary marked TLP:AMBER with sweep and hunt actions."
+  - "Variation: not without the source's permission; ask the ISAC or point the partner to the ISAC."
+rubric:
+  - {criterion: "Complete and accurate extraction", weight: 40}
+  - {criterion: "Confidence and handling", weight: 30}
+  - {criterion: "Quality of the summary", weight: 30}
