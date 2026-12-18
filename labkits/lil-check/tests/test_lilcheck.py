@@ -128,3 +128,12 @@ class CLI(Base):
             self.assertEqual(main(["seed", "os-w01"]), 0)
             self.assertEqual(main(["os-w01-m1"]), 1)
         self.assertIn("not in this Lab Kit version", buf.getvalue())
+
+
+class SetupCheck(Base):
+    def test_every_course_runs_and_unknown_course_fails(self):
+        from lilcheck.setup_check import run
+        from lilcheck.paths import load
+        for course in load("tools.json")["courses"]:
+            self.assertIn("Setup check", run(course).render())
+        self.assertFalse(run("not-a-course").passed)

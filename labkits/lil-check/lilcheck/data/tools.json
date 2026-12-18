@@ -1,0 +1,270 @@
+{
+ "courses": {
+  "computing-core": {
+   "before_week_1": [
+    "labkit-essentials",
+    "git",
+    "python",
+    "vscodium",
+    "wsl",
+    "linux-cli",
+    "pip-cc"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w04": [
+     "wireshark"
+    ],
+    "w05": [
+     "github"
+    ],
+    "w08": [
+     "sqlite"
+    ]
+   }
+  },
+  "digital-essentials": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "libreoffice",
+    "thunderbird",
+    "vlc"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w06": [
+     "keepassxc",
+     "obs"
+    ]
+   }
+  },
+  "online-safety": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "keepassxc",
+    "authenticator"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
+  "security-operations": {
+   "before_week_1": [
+    "labkit-essentials",
+    "git",
+    "python",
+    "vscodium",
+    "wsl",
+    "linux-cli",
+    "pip-cc",
+    "pip-soc",
+    "duckdb-cli",
+    "wireshark",
+    "sigma-cli",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "s2": [
+     "zeek-optional"
+    ],
+    "s3": [
+     "navigator"
+    ]
+   },
+   "optional": [
+    "wazuh-optional"
+   ]
+  }
+ },
+ "tools": {
+  "authenticator": {
+   "name": "Authenticator app (phone)",
+   "phone": "Android: Aegis or 2FAS from Google Play. iPhone: 2FAS from the App Store.",
+   "purpose": "two-step verification codes",
+   "verify": null
+  },
+  "duckdb-cli": {
+   "apt": "not packaged: use the Python package (pip-soc) and run python3 -m duckdb, or download the CLI from duckdb.org and verify its checksum",
+   "brew": "duckdb",
+   "name": "DuckDB command-line tool",
+   "purpose": "SQL over log files",
+   "verify": "duckdb --version",
+   "version_re": "v([0-9.]+)",
+   "winget": "DuckDB.cli"
+  },
+  "firefox": {
+   "apt": "snap install firefox (preinstalled on Ubuntu)",
+   "brew": "--cask firefox",
+   "name": "Firefox",
+   "purpose": "web browser for labs and LIL",
+   "verify": null,
+   "winget": "Mozilla.Firefox"
+  },
+  "git": {
+   "apt": "git",
+   "brew": "git",
+   "min": "2.40",
+   "name": "Git",
+   "purpose": "version control",
+   "verify": "git --version",
+   "version_re": "git version ([0-9.]+)",
+   "winget": "Git.Git"
+  },
+  "github": {
+   "name": "GitHub account",
+   "purpose": "pushing repositories and pull requests",
+   "verify": null,
+   "web": "Create a free account at github.com, turn on two-factor authentication, then: gh auth login (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key"
+  },
+  "keepassxc": {
+   "apt": "keepassxc",
+   "brew": "--cask keepassxc",
+   "name": "KeePassXC",
+   "purpose": "password manager",
+   "verify": "keepassxc-cli --version",
+   "version_re": "([0-9]+\\.[0-9]+\\.[0-9]+)",
+   "winget": "KeePassXCTeam.KeePassXC"
+  },
+  "labkit-essentials": {
+   "macos": "Use the Ubuntu kit: tar xzf, then bash install.sh (needs python3 from Homebrew)",
+   "name": "LIL Lab Kit (Essentials)",
+   "purpose": "practice files and automatic checks",
+   "ubuntu": "Download lil-labkit-<version>-ubuntu.tar.gz, verify with sha256sum, tar xzf, bash install.sh",
+   "verify": "lil-check --version",
+   "version_re": "lil-check ([0-9.]+)",
+   "windows": "Download lil-labkit-<version>-windows-x64.zip from your course page, verify its SHA-256 (Get-FileHash), unzip, double-click install.cmd"
+  },
+  "libreoffice": {
+   "apt": "libreoffice",
+   "brew": "--cask libreoffice",
+   "name": "LibreOffice",
+   "purpose": "documents and spreadsheets",
+   "verify": "soffice --version",
+   "version_re": "LibreOffice ([0-9.]+)",
+   "winget": "TheDocumentFoundation.LibreOffice"
+  },
+  "linux-cli": {
+   "apt": "curl openssl age dnsutils sysstat tree htop shellcheck sqlite3 acl",
+   "brew": "curl openssl age bind htop shellcheck sqlite tree",
+   "name": "Linux command-line tools",
+   "note": "Install inside Ubuntu (WSL, VM or desktop)",
+   "purpose": "Computing Core weeks 1-4 and 9",
+   "verify": "shellcheck --version",
+   "version_re": "version: ([0-9.]+)"
+  },
+  "navigator": {
+   "name": "MITRE ATT&CK Navigator",
+   "purpose": "coverage layers (S3)",
+   "verify": null,
+   "web": "Use the hosted Navigator at mitre-attack.github.io/attack-navigator, or open the offline copy shipped in the SOC kit"
+  },
+  "obs": {
+   "apt": "obs-studio",
+   "brew": "--cask obs",
+   "name": "OBS Studio",
+   "purpose": "screen recording for project demos",
+   "verify": null,
+   "winget": "OBSProject.OBSStudio"
+  },
+  "pip-cc": {
+   "name": "Python packages for Computing Core",
+   "note": "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate)",
+   "pip": "pytest==9.2.0 requests==2.34.2",
+   "purpose": "tests and HTTP",
+   "verify": "python3 -c \"import pytest, requests\"",
+   "verify_windows": "py -c \"import pytest, requests\""
+  },
+  "pip-soc": {
+   "name": "Python packages for Security Operations",
+   "note": "Inside the same virtual environment as Computing Core, or a new one",
+   "pip": "duckdb==2.0.1 pandas==3.1.2 matplotlib==3.11.2 jupyterlab==4.7.0 pytest==9.2.0",
+   "purpose": "log analysis, notebooks and plots",
+   "verify": "python3 -c \"import duckdb, pandas, matplotlib\"",
+   "verify_windows": "py -c \"import duckdb, pandas, matplotlib\""
+  },
+  "python": {
+   "apt": "python3 python3-venv python3-pip pipx",
+   "brew": "python@3.13 pipx",
+   "min": "3.12",
+   "name": "Python 3.12 or newer",
+   "purpose": "scripts and data work",
+   "verify": "python3 --version",
+   "verify_windows": "py --version",
+   "version_re": "Python ([0-9.]+)",
+   "winget": "Python.Python.3.13"
+  },
+  "sigma-cli": {
+   "name": "sigma-cli",
+   "note": "pipx install sigma-cli==4.2.0, then: sigma plugin install splunk (or elasticsearch, kusto) for conversion",
+   "pipx": "sigma-cli==4.2.0",
+   "purpose": "validate and convert Sigma detection rules",
+   "verify": "sigma version",
+   "version_re": "([0-9]+\\.[0-9]+\\.[0-9]+)"
+  },
+  "sqlite": {
+   "apt": "sqlite3 sqlitebrowser",
+   "brew": "sqlite --cask db-browser-for-sqlite",
+   "name": "SQLite and DB Browser for SQLite",
+   "purpose": "databases (week 8)",
+   "verify": "sqlite3 --version",
+   "version_re": "^([0-9.]+)",
+   "winget": "DBBrowserForSQLite.DBBrowserForSQLite"
+  },
+  "thunderbird": {
+   "apt": "thunderbird",
+   "brew": "--cask thunderbird",
+   "name": "Thunderbird",
+   "purpose": "email client to open and save .eml practice emails",
+   "verify": null,
+   "winget": "Mozilla.Thunderbird"
+  },
+  "vlc": {
+   "apt": "vlc",
+   "brew": "--cask vlc",
+   "name": "VLC",
+   "purpose": "plays course videos offline",
+   "verify": null,
+   "winget": "VideoLAN.VLC"
+  },
+  "vscodium": {
+   "apt": "snap install codium --classic",
+   "brew": "--cask vscodium",
+   "name": "VSCodium",
+   "purpose": "code editor (open-source build of VS Code)",
+   "verify": "codium --version",
+   "version_re": "^([0-9.]+)",
+   "winget": "VSCodium.VSCodium"
+  },
+  "wazuh-optional": {
+   "name": "Wazuh (optional stretch, 8 GB RAM)",
+   "note": "Import the official Wazuh OVA into VirtualBox; never required by the course",
+   "purpose": "run a full SIEM locally against the same datasets",
+   "verify": null
+  },
+  "wireshark": {
+   "apt": "wireshark tshark (answer No to non-root capture unless you need live capture)",
+   "brew": "--cask wireshark",
+   "name": "Wireshark and tshark",
+   "purpose": "packet analysis",
+   "verify": "tshark --version",
+   "version_re": "TShark \\(Wireshark\\) ([0-9.]+)",
+   "winget": "WiresharkFoundation.Wireshark"
+  },
+  "wsl": {
+   "macos": "use a VirtualBox or UTM Ubuntu VM, or the browser Linux on the course page",
+   "name": "Ubuntu on WSL (Windows only)",
+   "purpose": "Linux lab",
+   "ubuntu": "not needed",
+   "verify": null,
+   "windows": "Administrator PowerShell: wsl --install -d Ubuntu-24.04, restart, create a Linux user"
+  },
+  "zeek-optional": {
+   "name": "Zeek (optional)",
+   "note": "Easiest: Docker or Podman with the official zeek/zeek image: docker run --rm -v $PWD:/pcap zeek/zeek zeek -r /pcap/file.pcap. Packages for Ubuntu are published on the openSUSE Build Service (security:zeek).",
+   "purpose": "turn your own captures into Zeek logs; LIL provides ready Zeek logs so this is optional",
+   "verify": null
+  }
+ }
+}

@@ -33,6 +33,8 @@ def main(argv=None) -> int:
     sub.add_parser("doctor", help="check this machine against the LIL minimum")
     s = sub.add_parser("seed", help="create practice files for a week")
     s.add_argument("lab", choices=sorted(ALL_SEEDS))
+    sc = sub.add_parser("setup-check", help="check the tools a course needs are installed")
+    sc.add_argument("course", help="digital-essentials, online-safety, computing-core or security-operations")
     b = sub.add_parser("busy", help="practice: keep one CPU core busy for 60 seconds")
     b.add_argument("--memory", action="store_true", help="also hold about 500 MB of memory")
     sub.add_parser("api", help="practice courier API on 127.0.0.1:8765")
@@ -56,6 +58,11 @@ def main(argv=None) -> int:
     if a.cmd == "seed":
         print(ALL_SEEDS[a.lab]())
         return 0
+    if a.cmd == "setup-check":
+        from .setup_check import run as setup_run
+        rep = setup_run(a.course)
+        print(rep.render())
+        return 0 if rep.passed else 1
     if a.cmd == "busy":
         return cc_lab.busy(memory=a.memory)
     if a.cmd == "api":

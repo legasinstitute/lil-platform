@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Generated from labkits/tools.yaml.
+verify:
+  - "winget IDs, apt package names and Homebrew names in labkits/tools.yaml against current repositories."
