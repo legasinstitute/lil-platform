@@ -1,0 +1,16 @@
+files: [files/zeek-week-spec.yaml]
+steps:
+  - {en: "Produce the network summary."}
+  - {en: "Find rare destinations."}
+  - {en: "Link the three largest uploads across logs by uid."}
+  - {en: "Find scanning hosts."}
+  - {en: "Save queries and notes."}
+seed_rules: []
+expected:
+  - "Summary, rare destinations and scanning hosts match lil-check's computation."
+  - "Largest uploads linked to DNS and TLS/HTTP by uid; the planted exfiltration upload is among them."
+  - "Variation: new software, travel, CDNs and cloud services create rare destinations; use allowlists, baselines over longer periods, combine with other signals (timing, size, newly registered domains)."
+rubric:
+  - {criterion: "Correct queries", weight: 45}
+  - {criterion: "Cross-log linking", weight: 30}
+  - {criterion: "Reasoning about false positives", weight: 25}

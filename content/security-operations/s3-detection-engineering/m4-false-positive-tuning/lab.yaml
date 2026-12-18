@@ -1,0 +1,16 @@
+files: [files/noisy-rule-spec.yaml]
+steps:
+  - {en: "Measure the noisy rule."}
+  - {en: "Group and explain false positives."}
+  - {en: "Tune with narrow documented filters; route one group."}
+  - {en: "Re-measure volume and recall."}
+  - {en: "Write the tuning note."}
+seed_rules: []
+expected:
+  - "After tuning: under 10 alerts per day on benign data; all attack-set positives still matched."
+  - "Each filter is narrow (path + signer/parent/account) and documented with a blind-spot assessment."
+  - "Variation: decline blanket exclusion; high-value targets need more monitoring; offer tuning of specific noisy behaviours and routing to reduce interruptions."
+rubric:
+  - {criterion: "Correct volume and recall results", weight: 35}
+  - {criterion: "Narrow, safe filters", weight: 40}
+  - {criterion: "Documentation and reasoning", weight: 25}

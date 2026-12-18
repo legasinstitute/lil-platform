@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Zeek writes…"}, options: {en: ["structured logs about traffic, not full packets", "full packet captures only", "firewall rules"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "conn.log id.resp_p is…"}, options: {en: ["the server port", "the client IP", "the protocol"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "dns.log rcode_name NXDOMAIN means…"}, options: {en: ["the name does not exist", "success", "timeout"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Wireshark filter for HTTP requests:"}, options: {en: ["http.request", "http.all", "web"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Export Objects > HTTP lets you…"}, options: {en: ["extract files transferred over clear-text HTTP", "decrypt HTTPS", "block hosts"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Beaconing is…"}, options: {en: ["regular check-ins from malware to its C2 server", "a Wi-Fi feature", "DNS caching"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Jitter makes beacons…"}, options: {en: ["less regular", "faster", "encrypted"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "DNS tunnelling shows…"}, options: {en: ["many unique, long, high-entropy subdomains", "few short queries", "only A records"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A self-signed certificate on an internal service is…"}, options: {en: ["a hygiene finding to review", "always an attack", "required"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "JA3 helps…"}, options: {en: ["recognise the same client software across IPs", "decrypt traffic", "find passwords"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "Confidence levels in a note…"}, options: {en: ["show how sure you are and why", "are optional decoration", "replace evidence"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "An authorised scan found in change tickets is…"}, options: {en: ["explained benign activity", "an incident", "a beacon"]}, answer: 0}

@@ -1,0 +1,17 @@
+files: [files/changes-spec.yaml]
+steps:
+  - {en: "Analyse TLS and certificate metadata."}
+  - {en: "Check change tickets for the scanner."}
+  - {en: "Write the eight-section investigation note."}
+  - {en: "Add indicators and an appendix."}
+  - {en: "Submit for tutor review."}
+seed_rules: []
+expected:
+  - "Beacon certificate (recent, look-alike), JA3 link to a Lagos host, outdated internal TLS service, scanner explained by a change ticket."
+  - "Note: findings with evidence and confidence, UTC timeline, indicators table, links and non-links, owned recommendations, reproducible appendix."
+  - "Variation: e.g. 'About 1.9 GB was uploaded to an attacker-controlled server on 6 June (high confidence); we cannot see the content (encrypted); we are treating HR data on that laptop as exposed and taking these steps...'"
+rubric:
+  - {criterion: "Correct findings", weight: 35}
+  - {criterion: "Evidence and confidence", weight: 25}
+  - {criterion: "Structure and clarity", weight: 25}
+  - {criterion: "Recommendations", weight: 15}

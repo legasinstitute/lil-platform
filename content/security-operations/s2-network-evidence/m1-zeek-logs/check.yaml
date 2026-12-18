@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which field links conn.log to dns.log and http.log?"}
+    options: {en: ["uid", "ts", "proto"]}
+    answer: 0
+    feedback: {en: "Every connection has a unique uid."}
+  - id: q2
+    type: single
+    prompt: {en: "conn_state S0 means…"}
+    options: {en: ["connection attempt with no reply", "normal close", "data transferred"]}
+    answer: 0
+    feedback: {en: "Many S0s suggest scanning or blocked traffic."}
+  - id: q3
+    type: single
+    prompt: {en: "orig_bytes much larger than resp_bytes suggests…"}
+    options: {en: ["an upload from the internal host", "a download", "a DNS query"]}
+    answer: 0
+    feedback: {en: "Possible data exfiltration."}
+licence: CC-BY-SA-4.0

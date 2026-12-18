@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "SNI reveals…"}
+    options: {en: ["the server name the client requested", "the page content", "the user's password"]}
+    answer: 0
+    feedback: {en: "Unless Encrypted Client Hello hides it."}
+  - id: q2
+    type: single
+    prompt: {en: "A JA3 hash fingerprints…"}
+    options: {en: ["how a client builds its TLS Client Hello", "the server certificate", "the DNS server"]}
+    answer: 0
+    feedback: {en: "Same tool, same fingerprint, across IPs."}
+  - id: q3
+    type: single
+    prompt: {en: "In an investigation note, 'the host is infected' is…"}
+    options: {en: ["an inference that needs a confidence level", "a raw fact", "an indicator"]}
+    answer: 0
+    feedback: {en: "Separate facts from inferences."}
+licence: CC-BY-SA-4.0

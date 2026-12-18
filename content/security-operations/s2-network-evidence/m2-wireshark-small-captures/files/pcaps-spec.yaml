@@ -1,0 +1,4 @@
+# Synthetic captures built at kit build time with scapy. Documentation IPs. Payloads harmless.
+hr_laptop: {client: 10.40.12.33, frames: 48000, sni: "updates.cloudsync-cdn.example", c2: 198.51.100.199, http_get: {host: 203.0.113.91, uri: /stage2/cfg.bin, ua: "Microsoft BITS/7.8", object_bytes: 2048}}
+branch_login: {ftp: {server: 192.0.2.50, user: "depot-upload", password: "SAMPLE-not-real"}, http_basic: {server: 192.0.2.51, user: "camera-admin"}}
+printer: {ip: 10.40.50.9, talks_to: ["10.40.0.10 (print server, expected)", "203.0.113.40:9100 (unexpected internet raw printing)"]}

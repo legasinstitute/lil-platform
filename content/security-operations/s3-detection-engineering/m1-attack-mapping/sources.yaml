@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "Technique IDs and names against the ATT&CK version pinned in the SOC kit."

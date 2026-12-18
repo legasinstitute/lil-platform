@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Install pinned sigma-cli."}
+  - {en: "Write five rules across three log sources."}
+  - {en: "Pass sigma check with full metadata."}
+  - {en: "Convert each rule."}
+  - {en: "Run lil-check."}
+seed_rules: []
+expected:
+  - "Five valid rules, three or more log sources, unique UUIDs, ATT&CK tags, falsepositives, level."
+  - "Each rule matches at least one event in its sample and none in a small benign sample."
+  - "Variation: use OriginalFileName (from the PE header, logged by Sysmon) or hashes, because Image path changes when renamed."
+rubric:
+  - {criterion: "Valid, well-formed rules", weight: 35}
+  - {criterion: "Sensible detection logic", weight: 40}
+  - {criterion: "Metadata and conversion", weight: 25}

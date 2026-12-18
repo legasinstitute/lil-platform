@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Compute DNS features per domain."}
+  - {en: "Review and classify the top five."}
+  - {en: "Estimate exfiltrated volume."}
+  - {en: "Save code and results."}
+seed_rules: []
+expected:
+  - "datalink-sync.example from NBO-ACC-02 identified as tunnelling; features match lil-check."
+  - "Legitimate high-volume domains named with reasons."
+  - "Volume estimate with stated bytes-per-query assumption."
+  - "Variation: email security (SPF/DKIM/DMARC), service verification and some security products need TXT; better: force resolvers, block direct outbound DNS, alert on tunnelling features, use DNS filtering."
+rubric:
+  - {criterion: "Correct features", weight: 35}
+  - {criterion: "Sound classification", weight: 35}
+  - {criterion: "Estimate and controls", weight: 30}

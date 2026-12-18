@@ -36,7 +36,7 @@ You parsed access logs in Computing Core Week 7. In the SOC the question changes
 | Scanning | thousands of 404s for `/wp-admin`, `/.git/config`, `/.env` | Automated discovery |
 | SQL injection | `id=1' UNION SELECT`, `%27%20OR%201%3D1` | Database attack (Computing Core Week 9) |
 | Path traversal | `../../etc/passwd`, `..%2f..%2f` | Reading files |
-| Command injection | `;id`, `$(whoami)`, `|nc ` | Running commands |
+| Command injection | `;id`, `$(whoami)`, `\|nc ` | Running commands |
 | Web shell | `POST /uploads/img_2041.php?cmd=whoami` returning 200 | Attacker control of the server |
 | Credential stuffing | many `POST /login` with 401 then a 302 | Account takeover |
 

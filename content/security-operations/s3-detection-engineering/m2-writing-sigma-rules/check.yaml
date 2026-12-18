@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "In a Sigma selection, a list of values means…"}
+    options: {en: ["OR", "AND", "NOT"]}
+    answer: 0
+    feedback: {en: "Multiple fields in one map are ANDed; list values are ORed."}
+  - id: q2
+    type: single
+    prompt: {en: "The modifier to match the end of a field is…"}
+    options: {en: ["|endswith", "|tail", "|last"]}
+    answer: 0
+    feedback: {en: "Also |startswith and |contains."}
+  - id: q3
+    type: single
+    prompt: {en: "sigma convert -t splunk…"}
+    options: {en: ["translates the rule to a Splunk query", "uploads to Splunk", "tests the rule"]}
+    answer: 0
+    feedback: {en: "Backends translate; testing is separate."}
+licence: CC-BY-SA-4.0

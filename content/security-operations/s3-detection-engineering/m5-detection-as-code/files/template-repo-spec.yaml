@@ -1,0 +1,4 @@
+# Template repository provided by the SOC kit (SOC/S3/template-repo/).
+files: [README.md, CHANGELOG.md, rules/.gitkeep, tests/.gitkeep, docs/runbook-template.md, .github/workflows/ci.yml]
+ci_steps: [sigma check rules/, lil-check sigma-test --all, sigma convert (target chosen by learner), completeness check (rule has tests and runbook, unique UUIDs)]
+pins: {sigma-cli: "pinned in kit manifest", python: "3.12"}

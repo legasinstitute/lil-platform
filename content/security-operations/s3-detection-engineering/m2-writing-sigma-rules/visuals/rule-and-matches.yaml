@@ -1,0 +1,9 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "A Sigma rule beside 20 events."}
+  - {en: "selection_parent alone: 6 matches."}
+  - {en: "Add selection_child: 2 matches."}
+  - {en: "Add a filter for the signed IT script: 1 match."}
+text_alternative: true
+status: to-build

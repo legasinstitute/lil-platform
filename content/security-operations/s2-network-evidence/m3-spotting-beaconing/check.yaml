@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A low coefficient of variation of intervals means…"}
+    options: {en: ["very regular timing", "random timing", "large uploads"]}
+    answer: 0
+    feedback: {en: "Machine-like regularity is a beacon signal."}
+  - id: q2
+    type: single
+    prompt: {en: "Jitter in malware beaconing is…"}
+    options: {en: ["random variation added to intervals", "packet loss", "encryption"]}
+    answer: 0
+    feedback: {en: "It hides regularity."}
+  - id: q3
+    type: single
+    prompt: {en: "A periodic connection seen from every host in the company is more likely…"}
+    options: {en: ["a legitimate service", "a targeted beacon", "data exfiltration"]}
+    answer: 0
+    feedback: {en: "Single-host patterns are more suspicious."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,12 @@
+# Generator spec: Nairobi Zeek JSON logs 2027-06-01..07 (conn, dns, http, ssl, files). Invented; documentation ranges.
+seed: 20270601
+internal_net: 10.40.0.0/16
+hosts: 60
+conn_lines: 2500000
+planted:
+  beacon: {host: NBO-HR-03 10.40.12.33, dest: 198.51.100.199:443, sni: "updates.cloudsync-cdn.example", interval_s: 60, jitter_pct: 8, days: [2, 3, 4, 5, 6, 7]}
+  exfil: {host: NBO-HR-03, dest: 198.51.100.199:443, day: 6, orig_bytes: 1900000000}
+  scan: {host: NBO-IT-LAB01 10.40.30.5, day: 4, hour: 14, s0_rej: 3800}
+  dns_tunnel: {host: NBO-ACC-02 10.40.15.20, domain: "t1.datalink-sync.example", day: 5, queries: 12000}
+  odd_tls: {host: NBO-SRV-APP 10.40.2.10, dest: 203.0.113.250:8443, self_signed: true}
+allowlist: [microsoft.com, windowsupdate.com, office.com, google.com, gstatic.com, cloudflare.com, amazonaws.com, kfl.example]

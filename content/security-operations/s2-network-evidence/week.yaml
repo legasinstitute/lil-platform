@@ -1,0 +1,5 @@
+id: s2-network-evidence
+title: {en: "S2 Network evidence (weeks 5-8)"}
+missions: [m1-zeek-logs, m2-wireshark-small-captures, m3-spotting-beaconing, m4-dns-tunnelling-basics, m5-tls-metadata-and-investigation-note]
+check: week-check.yaml
+module_proof: true

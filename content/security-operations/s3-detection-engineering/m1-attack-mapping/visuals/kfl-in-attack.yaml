@@ -1,0 +1,9 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "The ATT&CK matrix."}
+  - {en: "Red: techniques observed at KFL in S1/S2."}
+  - {en: "Green outline: visible with current logs."}
+  - {en: "Click a cell: the KFL evidence."}
+text_alternative: true
+status: to-build

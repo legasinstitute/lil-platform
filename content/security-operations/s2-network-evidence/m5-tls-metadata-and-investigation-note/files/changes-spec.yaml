@@ -1,0 +1,5 @@
+# Change tickets (invented), used to explain benign activity.
+changes:
+  - {id: CHG-1042, date: "2027-06-04", host: NBO-IT-LAB01, summary: "Quarterly internal vulnerability scan 14:00-15:00", approved_by: Wanjiru Kamau}
+  - {id: CHG-1050, date: "2027-06-05", host: NBO-SRV-APP, summary: "Monitoring agent certificate renewal postponed"}
+ja3_link: {hash: "generated", seen_s1_host: "LOS-FIN-11", seen_s2_host: "NBO-HR-03"}

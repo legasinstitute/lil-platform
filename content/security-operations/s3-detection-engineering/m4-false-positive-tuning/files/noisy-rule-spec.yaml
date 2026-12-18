@@ -1,0 +1,8 @@
+# Noisy rule and benign noise generators for S3 M4. Invented.
+rule: "suspicious_powershell.yml: Image endswith powershell.exe and CommandLine contains any of [-enc, -nop, Invoke-, DownloadString, -w hidden]"
+noise_groups:
+  - {name: it-deploy-agent, per_day: 310, image_parent: "C:\\Program Files\\KFL\\deploy\\agent.exe", user: svc-deploy, signer: "KFL Code Signing"}
+  - {name: server-monitoring, per_day: 60, script: "C:\\ProgramData\\KFLMon\\check.ps1", folder_writable_by_users: false}
+  - {name: soc-jump-host, per_day: 25, host: NBO-SOC-JUMP01}
+  - {name: misc, per_day: 5}
+attack_positives: [office-macro-chain, encoded-powershell]

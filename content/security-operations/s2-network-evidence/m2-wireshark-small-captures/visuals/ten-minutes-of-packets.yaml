@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "48,000 frames."}
+  - {en: "ip.addr == the laptop: 31,000."}
+  - {en: "Exclude Microsoft 365 by SNI: 2,400."}
+  - {en: "tls Client Hello + http.request: 60."}
+  - {en: "The 30 frames that tell the story."}
+text_alternative: true
+status: to-build

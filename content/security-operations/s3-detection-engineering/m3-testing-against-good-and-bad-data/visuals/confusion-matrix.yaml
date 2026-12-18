@@ -1,0 +1,9 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "Labelled dataset: 20 attacks, 2,000 benign."}
+  - {en: "Broad rule: TP 20, FP 300."}
+  - {en: "Add a filter: TP 19, FP 4."}
+  - {en: "Precision and recall update live."}
+text_alternative: true
+status: to-build

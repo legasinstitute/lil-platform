@@ -1,0 +1,7 @@
+kind: three-d
+tool: threejs
+budget_kb: 700
+objects: [uplink, zeek-sensor, laptops, servers, internet]
+flows: animated, thickness=bytes, colour=protocol
+text_alternative: true
+status: to-build

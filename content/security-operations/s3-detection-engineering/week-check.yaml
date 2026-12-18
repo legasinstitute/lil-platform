@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "ATT&CK tactics are…"}, options: {en: ["attacker goals", "malware families", "log sources"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "T1059.001 is…"}, options: {en: ["PowerShell", "Password Spraying", "Web Shell"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "ATT&CK Navigator is used to…"}, options: {en: ["visualise coverage and priorities on the matrix", "run attacks", "store logs"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Sigma rules are written in…"}, options: {en: ["YAML", "SQL", "PowerShell"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Sigma 'condition: selection and not filter' means…"}, options: {en: ["match selection unless filter also matches", "match either", "match neither"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "The |all modifier means…"}, options: {en: ["all listed values must match", "any value matches", "ignore case"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Recall answers…"}, options: {en: ["of the attacks, how many we caught", "of the alerts, how many were real", "rule speed"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A false negative is…"}, options: {en: ["an attack the rule missed", "a benign event that fired", "a correct silence"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A good tuning filter is…"}, options: {en: ["narrow and documented", "a whole host exclusion", "undocumented"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Alert fatigue leads to…"}, options: {en: ["missed real alerts", "faster SIEMs", "better recall"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "In detection-as-code, each rule ships with…"}, options: {en: ["tests and a runbook", "a password", "a screenshot"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "CI for detections should run…"}, options: {en: ["validation, tests and conversion on every pull request", "only once a year", "only in production"]}, answer: 0}

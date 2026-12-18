@@ -1,0 +1,5 @@
+id: s3-detection-engineering
+title: {en: "S3 Detection engineering (weeks 9-12)"}
+missions: [m1-attack-mapping, m2-writing-sigma-rules, m3-testing-against-good-and-bad-data, m4-false-positive-tuning, m5-detection-as-code]
+check: week-check.yaml
+module_proof: true

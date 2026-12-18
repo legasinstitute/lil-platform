@@ -1,0 +1,17 @@
+files: [files/template-repo-spec.yaml]
+steps:
+  - {en: "Create the repository from the template."}
+  - {en: "Add five rules with tests and runbooks."}
+  - {en: "Make CI green with check, tests, conversion and completeness."}
+  - {en: "Merge each rule by reviewed PR."}
+  - {en: "Submit for tutor review."}
+seed_rules: []
+expected:
+  - "lil-check soc-s3-proof: 5 rules valid, each with positive/negative tests passing, runbook present, unique IDs, CI configuration present and last run green."
+  - "Runbooks include triage steps, TP/FP indicators, response and escalation."
+  - "Variation: tests fail immediately on the rename (good); update the pipeline field mapping (pySigma processing pipeline) rather than every rule, retest, and record in CHANGELOG."
+rubric:
+  - {criterion: "Rule and test quality", weight: 35}
+  - {criterion: "CI and repository practice", weight: 25}
+  - {criterion: "Runbooks", weight: 25}
+  - {criterion: "Review process", weight: 15}

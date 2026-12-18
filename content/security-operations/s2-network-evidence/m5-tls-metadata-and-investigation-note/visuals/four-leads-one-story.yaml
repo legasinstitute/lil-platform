@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Lead 1: beacon from HR-03 (high confidence)."}
+  - {en: "Lead 2: 1.9 GB upload to the same server (linked, high)."}
+  - {en: "Lead 3: DNS tunnel from ACC-02 (separate host; link unproven)."}
+  - {en: "Lead 4: scanner = authorised IT scan (not malicious)."}
+  - {en: "One story, with confidence for each link."}
+text_alternative: true
+status: to-build

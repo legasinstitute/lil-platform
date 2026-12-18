@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "400 alerts per day."}
+  - {en: "Group by parent: IT agent 310, monitoring 60, SOC jump host 25, other 5."}
+  - {en: "Narrow filter on the signed IT agent: 90."}
+  - {en: "Narrow filter on the monitoring script: 30."}
+  - {en: "Route jump host to dashboard: 5 alerts, recall unchanged."}
+text_alternative: true
+status: to-build

@@ -1,0 +1,9 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "HR laptop: dots every 60 s all night; tight histogram."}
+  - {en: "Teams: frequent, irregular, many hosts."}
+  - {en: "Windows Update: regular but on every host and allowlisted."}
+  - {en: "Add ±50% jitter: histogram widens, persistence remains."}
+text_alternative: true
+status: to-build

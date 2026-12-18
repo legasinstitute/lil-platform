@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "A 3 KB file."}
+  - {en: "Split into 30-byte chunks."}
+  - {en: "Each chunk base32-encoded into a subdomain."}
+  - {en: "Queries flow through the company resolver."}
+  - {en: "The attacker's name server reassembles the file."}
+text_alternative: true
+status: to-build

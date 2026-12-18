@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "Wireshark 4.x field names (tls.handshake.extensions_server_name)."

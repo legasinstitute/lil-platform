@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Show only TLS Client Hello packets:"}
+    options: {en: ["tls.handshake.type == 1", "tls.client", "ssl.hello"]}
+    answer: 0
+    feedback: {en: "Then add the SNI field as a column."}
+  - id: q2
+    type: single
+    prompt: {en: "Follow > TCP Stream…"}
+    options: {en: ["reconstructs the conversation between two endpoints", "deletes packets", "decrypts TLS"]}
+    answer: 0
+    feedback: {en: "Readable only if not encrypted."}
+  - id: q3
+    type: single
+    prompt: {en: "Before analysing a capture you should…"}
+    options: {en: ["record its SHA-256 and work on a copy", "delete old frames", "convert it to text"]}
+    answer: 0
+    feedback: {en: "Preserve evidence integrity."}
+licence: CC-BY-SA-4.0
