@@ -1,0 +1,5 @@
+id: u3-windows-administration
+title: {en: "U3 Windows administration (weeks 5-6)"}
+missions: [m1-users-groups-and-share-permissions, m2-updates-and-software, m3-event-logs-and-windows-runbook]
+check: week-check.yaml
+module_proof: true

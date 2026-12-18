@@ -1,0 +1,5 @@
+id: u4-linux-desktop-support
+title: {en: "U4 Linux desktop support (weeks 7-8)"}
+missions: [m1-files-from-the-command-line, m2-users-packages-services-and-disks, m3-logs-and-linux-runbook]
+check: week-check.yaml
+module_proof: true

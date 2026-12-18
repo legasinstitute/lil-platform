@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "169.254.x.x means…"}
+    options: {en: ["DHCP did not answer", "a perfect setting", "a public address"]}
+    answer: 0
+    feedback: {en: "APIPA."}
+  - id: q2
+    type: single
+    prompt: {en: "The default gateway is…"}
+    options: {en: ["the router to other networks", "the DNS server", "the printer"]}
+    answer: 0
+    feedback: {en: "Way out."}
+  - id: q3
+    type: single
+    prompt: {en: "Two PCs with the same IP cause…"}
+    options: {en: ["an address conflict", "faster internet", "nothing"]}
+    answer: 0
+    feedback: {en: "Duplicate IP."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The 3-2-1 rule means…"}
+    options: {en: ["3 copies, 2 kinds of storage, 1 off-site", "3 backups a day", "2 disks and 1 USB"]}
+    answer: 0
+    feedback: {en: "Copies."}
+  - id: q2
+    type: single
+    prompt: {en: "A backup is proven by…"}
+    options: {en: ["a restore test", "a green icon", "the job starting"]}
+    answer: 0
+    feedback: {en: "Restore."}
+  - id: q3
+    type: single
+    prompt: {en: "Cloud sync alone is not a backup because…"}
+    options: {en: ["deletions and encryption sync too", "it is too fast", "it is free"]}
+    answer: 0
+    feedback: {en: "Versioning matters."}
+licence: CC-BY-SA-4.0

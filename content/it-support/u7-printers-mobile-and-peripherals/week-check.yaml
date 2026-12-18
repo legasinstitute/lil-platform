@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Printers should have…"}, options: {en: ["a reserved or fixed IP address", "a new address every day", "no address"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "The spooler…"}, options: {en: ["passes print jobs to the printer", "cleans the toner", "assigns IPs"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Faded pages with streaks suggest…"}, options: {en: ["low toner", "a driver problem", "a stuck spooler"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "MDM is used to…"}, options: {en: ["enforce settings and wipe company data", "download games", "track location secretly"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Company email on a rooted phone is…"}, options: {en: ["not allowed", "fine", "required"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A lost company phone is…"}, options: {en: ["a security incident", "not IT's concern", "ignored"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Sound from the wrong device is fixed in…"}, options: {en: ["sound settings and the meeting app", "the BIOS", "DNS"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Dock problems with a known vendor fix need…"}, options: {en: ["a firmware update", "a new laptop", "new RAM"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Unpowered USB hubs can cause…"}, options: {en: ["devices to drop out", "faster printing", "lockouts"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Check first…"}, options: {en: ["cables, inputs and settings", "the motherboard", "the firewall"]}, answer: 0}

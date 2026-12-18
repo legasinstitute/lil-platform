@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "grep 'Failed password'"}
+  - {en: "awk: take the IP"}
+  - {en: "sort"}
+  - {en: "uniq -c"}
+  - {en: "sort -nr"}
+text_alternative: true
+status: to-build

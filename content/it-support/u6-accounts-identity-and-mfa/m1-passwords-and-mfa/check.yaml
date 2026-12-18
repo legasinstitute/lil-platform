@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A strong password policy prefers…"}
+    options: {en: ["long passphrases not on breached lists", "short complex passwords changed monthly", "the user's name plus a number"]}
+    answer: 0
+    feedback: {en: "Length and uniqueness."}
+  - id: q2
+    type: single
+    prompt: {en: "The strongest MFA is…"}
+    options: {en: ["a passkey or security key", "an SMS code", "an email code"]}
+    answer: 0
+    feedback: {en: "Phishing-resistant."}
+  - id: q3
+    type: single
+    prompt: {en: "Before a password reset you must…"}
+    options: {en: ["verify the person's identity", "ask for their old password", "email the new password to anyone who asks"]}
+    answer: 0
+    feedback: {en: "Verify."}
+licence: CC-BY-SA-4.0

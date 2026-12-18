@@ -1,0 +1,13 @@
+files: [backup-jobs.csv, backups/finance-2027-04-10.zip]
+steps:
+  - {en: "Read `ITS/M8/backup-jobs.csv` and answer `backup-questions.md` in `ITS/M8/backup-answers.csv` (`question,answer`)."}
+  - {en: "Restore `finance/invoices-march.csv` from `ITS/M8/backups/finance-2027-04-10.zip` into `ITS/M8/restored/invoices-march.csv`."}
+  - {en: "Write `ITS/M8/restore-record.md` with sections What was restored, Steps, Result (include the SHA-256), Time taken, Issues found."}
+  - {en: "Run `lil-check its-m8-m2`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Backup answers right; file restored intact; complete record with hash."
+rubric:
+  - {criterion: "Log analysis", weight: 30}
+  - {criterion: "Restore and hash", weight: 40}
+  - {criterion: "Record quality", weight: 30}

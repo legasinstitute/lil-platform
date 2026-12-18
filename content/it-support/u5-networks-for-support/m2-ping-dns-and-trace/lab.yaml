@@ -1,0 +1,11 @@
+files: [cases/]
+steps:
+  - {en: "Read every case in `ITS/M5/cases/`."}
+  - {en: "Write `ITS/M5/network-diagnosis.csv` (`id,fault`) with: `cable_or_wifi`, `gateway`, `isp`, `dns`, `firewall_blocks_port`, `remote_site_down`."}
+  - {en: "Run `lil-check its-m5-m2`."}
+seed_rules: []
+expected:
+  - "5+ of 6 right."
+rubric:
+  - {criterion: "Correct diagnosis", weight: 80}
+  - {criterion: "Variation", weight: 20}

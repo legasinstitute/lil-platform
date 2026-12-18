@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Usable hosts in a /26 are…"}
+    options: {en: ["62", "64", "30"]}
+    answer: 0
+    feedback: {en: "2^6 - 2."}
+  - id: q2
+    type: single
+    prompt: {en: "The broadcast address has host bits…"}
+    options: {en: ["all 1", "all 0", "random"]}
+    answer: 0
+    feedback: {en: "All 1."}
+  - id: q3
+    type: single
+    prompt: {en: "192.168.1.130/26 is in network…"}
+    options: {en: ["192.168.1.128", "192.168.1.0", "192.168.1.192"]}
+    answer: 0
+    feedback: {en: "Block of 64."}
+licence: CC-BY-SA-4.0

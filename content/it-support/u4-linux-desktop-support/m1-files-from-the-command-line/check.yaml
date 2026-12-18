@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "find share -name '*.pdf' finds…"}
+    options: {en: ["PDF files by name", "files bigger than a PDF", "deleted files"]}
+    answer: 0
+    feedback: {en: "By name."}
+  - id: q2
+    type: single
+    prompt: {en: "du -sh shows…"}
+    options: {en: ["disk use of folders", "running processes", "users"]}
+    answer: 0
+    feedback: {en: "Disk usage."}
+  - id: q3
+    type: single
+    prompt: {en: "Before deleting old files you should…"}
+    options: {en: ["archive and confirm with the owner", "rm -rf everything", "reboot"]}
+    answer: 0
+    feedback: {en: "No recycle bin."}
+licence: CC-BY-SA-4.0

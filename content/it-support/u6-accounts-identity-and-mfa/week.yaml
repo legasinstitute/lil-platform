@@ -1,0 +1,5 @@
+id: u6-accounts-identity-and-mfa
+title: {en: "U6 Accounts, identity and MFA (weeks 11-12)"}
+missions: [m1-passwords-and-mfa, m2-joiners-movers-leavers, m3-access-review-and-jml-procedure]
+check: week-check.yaml
+module_proof: true

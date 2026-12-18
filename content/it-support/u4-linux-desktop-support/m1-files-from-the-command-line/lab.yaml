@@ -1,0 +1,13 @@
+files: [share/, questions.md]
+steps:
+  - {en: "Run `lil-check seed its-m4`, open a terminal (WSL, macOS or Linux) and `cd` into `ITS/M4`."}
+  - {en: "Answer the four Files questions in `questions.md` and write `ITS/M4/files-answers.csv` (`question,answer`)."}
+  - {en: "Write every command you used in `ITS/M4/commands.md`."}
+  - {en: "Run `lil-check its-m4-m1`."}
+seed_rules: []
+expected:
+  - "All four answers right; commands recorded."
+rubric:
+  - {criterion: "Correct answers", weight: 60}
+  - {criterion: "Commands recorded and repeatable", weight: 25}
+  - {criterion: "Variation", weight: 15}

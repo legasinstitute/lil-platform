@@ -1,0 +1,5 @@
+id: u8-security-hygiene-and-backups
+title: {en: "U8 Security hygiene and backups (week 15)"}
+missions: [m1-security-hygiene-check, m2-backups-and-restore-test]
+check: week-check.yaml
+module_proof: true

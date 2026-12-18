@@ -1,0 +1,12 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "name"}
+  - {en: "x (password in shadow)"}
+  - {en: "UID"}
+  - {en: "GID"}
+  - {en: "full name"}
+  - {en: "home"}
+  - {en: "shell"}
+text_alternative: true
+status: to-build

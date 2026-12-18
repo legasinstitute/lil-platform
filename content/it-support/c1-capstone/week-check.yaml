@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "In a busy queue you handle first…"}, options: {en: ["P1 tickets", "the oldest P4", "requests by friends"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Escalation means…"}, options: {en: ["passing work to the right team while keeping the user informed", "closing a ticket", "ignoring a ticket"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A suspicious email to many staff goes to…"}, options: {en: ["the security team as a P1", "the printer vendor", "nobody"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Repeated incidents need…"}, options: {en: ["a problem record", "a new category", "no action"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A good handover includes…"}, options: {en: ["ticket numbers, status and next steps", "only a greeting", "your passwords"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A KB article includes…"}, options: {en: ["Symptoms, Cause, Resolution, Applies to, review date", "only a title", "the user's name"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "SLA results show…"}, options: {en: ["where the desk met or missed its targets", "salaries", "network speed"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A lost company phone needs…"}, options: {en: ["lock and wipe of company data", "a reboot", "a new SIM only"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Improvements in a report should be…"}, options: {en: ["concrete with owners", "vague wishes", "about other teams only"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Your capstone log is useful for…"}, options: {en: ["portfolio interviews", "nothing", "deleting"]}, answer: 0}

@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "/26: block 64"}
+  - {en: "130 is in 128-191"}
+  - {en: "Network .128"}
+  - {en: "Broadcast .191"}
+  - {en: "62 usable"}
+text_alternative: true
+status: to-build

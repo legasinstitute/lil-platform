@@ -1,0 +1,13 @@
+files: [system/auth.log]
+steps:
+  - {en: "Read `ITS/M4/system/auth.log`."}
+  - {en: "Answer the three Logs questions in `ITS/M4/log-answers.csv` (`question,answer`)."}
+  - {en: "Write `ITS/M4/linux-runbook.md` (300+ words) with sections: New user, Software and updates, Services, Disk space, Logs, Remote help."}
+  - {en: "Run `lil-check its-m4-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Three log answers right; complete runbook."
+rubric:
+  - {criterion: "Log answers", weight: 40}
+  - {criterion: "Runbook completeness", weight: 40}
+  - {criterion: "Security response", weight: 20}

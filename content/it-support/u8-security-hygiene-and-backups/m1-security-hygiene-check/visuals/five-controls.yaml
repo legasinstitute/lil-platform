@@ -1,0 +1,10 @@
+kind: checklist
+budget_kb: 100
+steps:
+  - {en: "Antivirus on"}
+  - {en: "Firewall on"}
+  - {en: "Updated in 30 days"}
+  - {en: "No local admin"}
+  - {en: "Disk encrypted"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "pwd shows…"}, options: {en: ["the current folder", "the password", "running processes"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "ls -lS sorts by…"}, options: {en: ["size", "name", "date"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "du -sh shows…"}, options: {en: ["folder disk use", "free memory", "network speed"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "df -h shows…"}, options: {en: ["how full each file system is", "user groups", "logs"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Members of sudo can…"}, options: {en: ["run commands as root", "only print", "nothing special"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "apt list --upgradable shows…"}, options: {en: ["packages with updates", "installed users", "failed services"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "CUPS is…"}, options: {en: ["the Linux printing service", "a disk tool", "a firewall"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "auth.log records…"}, options: {en: ["logons, sudo and SSH", "print jobs only", "web pages"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "An OOM kill is caused by…"}, options: {en: ["running out of memory", "a full disk", "a bad password"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "rm in the shell…"}, options: {en: ["deletes without a recycle bin", "moves to trash", "renames"]}, answer: 0}

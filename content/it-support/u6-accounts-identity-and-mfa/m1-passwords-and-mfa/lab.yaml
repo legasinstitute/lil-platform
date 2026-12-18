@@ -1,0 +1,13 @@
+files: [candidate-passwords.csv, breached-passwords.txt, mfa-methods.txt]
+steps:
+  - {en: "Run `lil-check seed its-m6`. Read `candidate-passwords.csv` and `breached-passwords.txt`."}
+  - {en: "Write `ITS/M6/password-decisions.csv` (`id,decision`): `accept` or `reject`."}
+  - {en: "Write `ITS/M6/mfa-ranking.txt`: the four methods from `mfa-methods.txt`, one per line, strongest first."}
+  - {en: "Run `lil-check its-m6-m1`."}
+seed_rules: []
+expected:
+  - "9+ decisions right; MFA ranking right."
+rubric:
+  - {criterion: "Password decisions", weight: 50}
+  - {criterion: "MFA ranking", weight: 30}
+  - {criterion: "Variation", weight: 20}

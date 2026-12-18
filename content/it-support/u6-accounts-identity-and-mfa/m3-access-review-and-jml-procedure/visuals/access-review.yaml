@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Account"}
+  - {en: "Last logon"}
+  - {en: "Groups"}
+  - {en: "Finding"}
+  - {en: "Manager confirms"}
+text_alternative: true
+status: to-build

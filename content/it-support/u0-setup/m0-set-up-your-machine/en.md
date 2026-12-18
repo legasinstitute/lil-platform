@@ -84,7 +84,13 @@ It runs each tool's version command and reports PASS, MISSING or TOO OLD with th
 
 ### 4. Tools needed later in the course
 
-None: everything is installed now.
+**Before U4:** Ubuntu on WSL (Windows only), Linux command-line tools.
+
+```bash
+sudo apt install -y curl openssl age dnsutils sysstat tree htop shellcheck sqlite3 acl
+```
+- **Ubuntu on WSL (Windows only)** (windows): Administrator PowerShell: wsl --install -d Ubuntu-24.04, restart, create a Linux user
+- **Linux command-line tools** (note): Install inside Ubuntu (WSL, VM or desktop)
 
 ## Troubleshooting
 

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "KFL's rule is updates within…"}
+    options: {en: ["30 days", "1 year", "never"]}
+    answer: 0
+    feedback: {en: "Overdue after 30."}
+  - id: q2
+    type: single
+    prompt: {en: "A torrent client on an office PC is…"}
+    options: {en: ["unapproved software to remove", "approved", "required"]}
+    answer: 0
+    feedback: {en: "Licence and malware risk."}
+  - id: q3
+    type: single
+    prompt: {en: "Updates are best rolled out…"}
+    options: {en: ["to a test group first, then everyone", "to everyone at 10:00 on a weekday", "only when users ask"]}
+    answer: 0
+    feedback: {en: "Test first."}
+licence: CC-BY-SA-4.0

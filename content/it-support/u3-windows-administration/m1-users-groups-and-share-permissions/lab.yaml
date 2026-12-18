@@ -1,0 +1,13 @@
+files: [share-acls.txt]
+steps:
+  - {en: "Run `lil-check seed its-m3` and read `ITS/M3/share-acls.txt`."}
+  - {en: "Write `ITS/M3/acl-findings.csv` (`id,issue`) with the folder name as id and one issue each: `everyone_full_control`, `individual_user_entry`, `disabled_account_entry` or `ok`."}
+  - {en: "Write `ITS/M3/acl-fixes.ps1` with the commands to fix every unsafe entry (remove the bad entries; grant through groups or add the person to the right group)."}
+  - {en: "Run `lil-check its-m3-m1`."}
+seed_rules: []
+expected:
+  - "All five folders right; fix commands remove unsafe entries and grant via groups."
+rubric:
+  - {criterion: "Findings", weight: 50}
+  - {criterion: "Fix commands", weight: 35}
+  - {criterion: "Variation", weight: 15}

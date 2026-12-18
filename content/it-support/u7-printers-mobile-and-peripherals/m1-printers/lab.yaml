@@ -1,0 +1,11 @@
+files: [printer-tickets.csv]
+steps:
+  - {en: "Run `lil-check seed its-m7` and read `printer-tickets.csv`."}
+  - {en: "Write `ITS/M7/printer-diagnosis.csv` (`id,cause`): `ip_changed`, `spooler_stuck`, `driver`, `toner_low`, `wrong_default_printer`, `paper_jam`."}
+  - {en: "Run `lil-check its-m7-m1`."}
+seed_rules: []
+expected:
+  - "5+ of 6 right."
+rubric:
+  - {criterion: "Correct causes", weight: 80}
+  - {criterion: "Variation", weight: 20}

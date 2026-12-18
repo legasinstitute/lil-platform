@@ -1,0 +1,12 @@
+files: [hr-changes.csv, accounts.csv]
+steps:
+  - {en: "Read `ITS/M6/hr-changes.csv` and `accounts.csv`."}
+  - {en: "Write `ITS/M6/jml-actions.csv` (`id,action,groups_add,groups_remove`): action `create`, `move` or `disable`; groups separated by `;`."}
+  - {en: "Run `lil-check its-m6-m2`."}
+seed_rules: []
+expected:
+  - "All four actions with the right groups."
+rubric:
+  - {criterion: "Correct actions", weight: 50}
+  - {criterion: "Correct groups", weight: 30}
+  - {criterion: "Leaver checklist", weight: 20}

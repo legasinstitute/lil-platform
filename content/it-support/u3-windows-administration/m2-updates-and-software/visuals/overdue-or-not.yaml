@@ -1,0 +1,9 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "Last update date"}
+  - {en: "Days to today"}
+  - {en: "More than 30? overdue"}
+  - {en: "Schedule update"}
+text_alternative: true
+status: to-build

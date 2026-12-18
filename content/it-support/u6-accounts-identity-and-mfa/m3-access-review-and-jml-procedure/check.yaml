@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Enabled but unused for 120 days is…"}
+    options: {en: ["stale", "ok", "shared"]}
+    answer: 0
+    feedback: {en: "Over 90 days."}
+  - id: q2
+    type: single
+    prompt: {en: "A 'reception' account used by several people is…"}
+    options: {en: ["shared", "excess_admin", "ok"]}
+    answer: 0
+    feedback: {en: "No accountability."}
+  - id: q3
+    type: single
+    prompt: {en: "Admin rights for a sales officer are…"}
+    options: {en: ["excessive", "required", "normal"]}
+    answer: 0
+    feedback: {en: "Least privilege."}
+licence: CC-BY-SA-4.0

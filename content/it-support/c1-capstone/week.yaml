@@ -1,0 +1,5 @@
+id: c1-capstone
+title: {en: "Capstone: run the Accra service desk for a simulated week (week 16)"}
+missions: [m1-run-the-desk, m2-week-report-and-knowledge-updates]
+check: week-check.yaml
+module_proof: false

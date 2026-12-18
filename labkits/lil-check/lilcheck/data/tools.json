@@ -56,7 +56,12 @@
     "vscodium"
    ],
    "kit": "labkit-essentials",
-   "later": {}
+   "later": {
+    "u4": [
+     "wsl",
+     "linux-cli"
+    ]
+   }
   },
   "online-safety": {
    "before_week_1": [

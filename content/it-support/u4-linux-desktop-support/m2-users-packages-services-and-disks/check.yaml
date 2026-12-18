@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "UID 1000 or more usually means…"}
+    options: {en: ["a human user", "root", "a printer"]}
+    answer: 0
+    feedback: {en: "System accounts are lower."}
+  - id: q2
+    type: single
+    prompt: {en: "systemctl --failed lists…"}
+    options: {en: ["failed services", "failed logons", "full disks"]}
+    answer: 0
+    feedback: {en: "Services."}
+  - id: q3
+    type: single
+    prompt: {en: "Packages from -security are…"}
+    options: {en: ["security fixes", "games", "drivers only"]}
+    answer: 0
+    feedback: {en: "Install promptly."}
+licence: CC-BY-SA-4.0

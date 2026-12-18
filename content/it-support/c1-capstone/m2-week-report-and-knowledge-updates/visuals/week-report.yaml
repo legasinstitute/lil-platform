@@ -1,0 +1,11 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Summary"}
+  - {en: "Volume"}
+  - {en: "Priorities and SLA"}
+  - {en: "Escalations"}
+  - {en: "Problems"}
+  - {en: "Improvements"}
+text_alternative: true
+status: to-build

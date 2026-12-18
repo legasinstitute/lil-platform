@@ -1,0 +1,13 @@
+files: [peripheral-tickets.csv]
+steps:
+  - {en: "Read `ITS/M7/peripheral-tickets.csv`."}
+  - {en: "Write `ITS/M7/peripheral-diagnosis.csv` (`id,cause`): `default_audio_device`, `projector_input`, `dock_firmware`, `usb_power`, `bluetooth_pairing`, `cable`."}
+  - {en: "Write `ITS/M7/device-guide.md` (300+ words) with sections: Printers, Mobile devices, Audio and video, Docks and monitors, When to escalate."}
+  - {en: "Run `lil-check its-m7-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "5+ of 6 right; complete guide."
+rubric:
+  - {criterion: "Diagnosis", weight: 40}
+  - {criterion: "Guide completeness", weight: 40}
+  - {criterion: "Escalation rules", weight: 20}

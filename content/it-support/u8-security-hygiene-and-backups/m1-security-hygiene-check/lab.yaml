@@ -1,0 +1,11 @@
+files: [endpoints.csv]
+steps:
+  - {en: "Run `lil-check seed its-m8`. Read `ITS/M8/endpoints.csv`."}
+  - {en: "Write `ITS/M8/hygiene.csv` (`pc,issues`): issues separated by `;` from `av_off`, `firewall_off`, `updates_overdue`, `local_admin`, `no_encryption`, or `none`."}
+  - {en: "Run `lil-check its-m8-m1`."}
+seed_rules: []
+expected:
+  - "5+ of 6 PCs right."
+rubric:
+  - {criterion: "Correct issues", weight: 70}
+  - {criterion: "Own device check", weight: 30}

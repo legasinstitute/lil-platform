@@ -1,0 +1,11 @@
+files: [mobile-devices.csv, mobile-policy.md]
+steps:
+  - {en: "Read `ITS/M7/mobile-devices.csv` and `mobile-policy.md` (today: 12 April 2027)."}
+  - {en: "Write `ITS/M7/mobile-findings.csv` (`id,finding`)."}
+  - {en: "Run `lil-check its-m7-m2`."}
+seed_rules: []
+expected:
+  - "6+ of 7 right."
+rubric:
+  - {criterion: "Correct findings", weight: 80}
+  - {criterion: "Variation", weight: 20}

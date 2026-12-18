@@ -1,0 +1,10 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "PC: IP and mask"}
+  - {en: "Switch"}
+  - {en: "Router: gateway"}
+  - {en: "DNS server"}
+  - {en: "DHCP lease"}
+text_alternative: true
+status: to-build

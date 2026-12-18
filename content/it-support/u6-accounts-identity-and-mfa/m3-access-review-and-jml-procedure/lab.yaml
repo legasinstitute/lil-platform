@@ -1,0 +1,12 @@
+files: [accounts.csv]
+steps:
+  - {en: "Write `ITS/M6/access-review.csv` (`id,finding`) with each account as id: `ok`, `stale`, `shared` or `excess_admin`."}
+  - {en: "Write `ITS/M6/jml-procedure.md` (300+ words) with sections: Joiners, Movers, Leavers, Approvals, MFA, Access review."}
+  - {en: "Run `lil-check its-m6-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "8+ of 9 findings right; complete procedure."
+rubric:
+  - {criterion: "Review findings", weight: 45}
+  - {criterion: "Procedure completeness", weight: 40}
+  - {criterion: "Clarity", weight: 15}

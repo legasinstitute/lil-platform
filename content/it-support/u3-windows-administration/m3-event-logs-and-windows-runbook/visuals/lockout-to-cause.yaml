@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Filter 4625"}
+  - {en: "Group by account"}
+  - {en: "Find the 4740"}
+  - {en: "Ask the user what changed"}
+text_alternative: true
+status: to-build

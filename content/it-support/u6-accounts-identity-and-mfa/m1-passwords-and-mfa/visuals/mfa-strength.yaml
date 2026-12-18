@@ -1,0 +1,9 @@
+kind: ranking
+budget_kb: 100
+steps:
+  - {en: "Passkey or security key"}
+  - {en: "Authenticator app"}
+  - {en: "SMS code"}
+  - {en: "Email code"}
+text_alternative: true
+status: to-build

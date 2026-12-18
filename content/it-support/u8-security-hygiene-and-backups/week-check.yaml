@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Most everyday attacks are stopped by…"}, options: {en: ["basic hygiene: updates, AV, firewall, no admin", "expensive tools only", "longer screensavers"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Local admin rights let malware…"}, options: {en: ["install itself", "print faster", "change DNS for others"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Disk encryption matters when…"}, options: {en: ["a device is lost or stolen", "printing", "on Wi-Fi only"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Suspected malware on a PC: you should…"}, options: {en: ["report to security and follow instructions", "investigate alone for days", "ignore it"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "3-2-1 includes…"}, options: {en: ["one copy off-site", "three passwords", "two printers"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Ransomware is resisted by…"}, options: {en: ["an offline or immutable backup copy", "cloud sync alone", "more RAM"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "'Destination full' in a backup log means…"}, options: {en: ["the backup storage needs space", "the source is empty", "success"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A restore test proves…"}, options: {en: ["the backup works", "the network is fast", "MFA works"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "SHA-256 hashes are used to…"}, options: {en: ["confirm a file is identical", "encrypt email", "speed up backups"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Restore records include…"}, options: {en: ["time taken and issues found", "user passwords", "nothing"]}, answer: 0}

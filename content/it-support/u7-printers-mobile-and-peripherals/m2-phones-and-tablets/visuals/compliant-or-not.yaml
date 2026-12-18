@@ -1,0 +1,10 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "OS version"}
+  - {en: "Screen lock"}
+  - {en: "Encrypted"}
+  - {en: "Rooted?"}
+  - {en: "Synced in 30 days"}
+text_alternative: true
+status: to-build

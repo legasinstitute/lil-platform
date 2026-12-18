@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Many 'Failed password for invalid user admin' lines suggest…"}
+    options: {en: ["automated password guessing", "a printer fault", "a full disk"]}
+    answer: 0
+    feedback: {en: "Brute force."}
+  - id: q2
+    type: single
+    prompt: {en: "An OOM kill means…"}
+    options: {en: ["RAM ran out and the kernel stopped a process", "the disk is full", "a user logged out"]}
+    answer: 0
+    feedback: {en: "Out of memory."}
+  - id: q3
+    type: single
+    prompt: {en: "SSH from the internet should use…"}
+    options: {en: ["keys, not passwords, or be closed", "short passwords", "the root account"]}
+    answer: 0
+    feedback: {en: "Reduce exposure."}
+licence: CC-BY-SA-4.0
