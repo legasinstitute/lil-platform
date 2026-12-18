@@ -1,0 +1,15 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Event 4624 is…"}, options: {en: ["a successful logon", "a failed logon", "log cleared"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Password spraying looks like…"}, options: {en: ["one or two failures across many accounts from one source", "many failures on one account", "one success"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Logon type 3 is…"}, options: {en: ["network logon", "RDP", "batch"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Event 4732 means…"}, options: {en: ["a member was added to a local security group", "a user logged off", "a process started"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Sysmon event 1 records…"}, options: {en: ["process creation with command line and parent", "DNS queries", "registry changes"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Encoded PowerShell (-enc) is decoded as…"}, options: {en: ["base64 of UTF-16LE text", "plain ASCII", "hex"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "On Ubuntu, SSH authentication is logged in…"}, options: {en: ["/var/log/auth.log", "/var/log/kern.log", "/etc/passwd"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A web request to an uploaded .php file returning 200 with command output suggests…"}, options: {en: ["a web shell", "a scanner", "a CDN"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "CloudTrail StopLogging is…"}, options: {en: ["defence evasion: high severity", "routine maintenance", "a billing event"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Impossible travel means…"}, options: {en: ["sign-ins from places too far apart for the time between them", "a slow VPN", "a lost phone"]}, answer: 0}
+  - {id: w11, type: single, prompt: {en: "DuckDB queries files…"}, options: {en: ["directly with SQL, no server needed", "only after import into Excel", "through a SIEM"]}, answer: 0}
+  - {id: w12, type: single, prompt: {en: "A log-source map should include…"}, options: {en: ["what each source records, misses, retains and who owns it", "only the volume", "passwords to access it"]}, answer: 0}

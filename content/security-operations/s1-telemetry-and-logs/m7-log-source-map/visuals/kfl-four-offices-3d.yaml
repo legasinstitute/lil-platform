@@ -1,0 +1,7 @@
+kind: three-d
+tool: threejs
+budget_kb: 700
+objects: [freetown-office, accra-office, lagos-office, nairobi-soc, aws]
+beacons: log-sources sized by volume, coloured by retention
+text_alternative: true
+status: to-build

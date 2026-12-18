@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which CloudTrail event can make a bucket public?"}
+    options: {en: ["PutBucketPolicy", "GetObject", "DescribeInstances"]}
+    answer: 0
+    feedback: {en: "Also PutBucketAcl."}
+  - id: q2
+    type: single
+    prompt: {en: "StopLogging in CloudTrail should be treated as…"}
+    options: {en: ["high severity defence evasion", "routine", "a billing event"]}
+    answer: 0
+    feedback: {en: "Attackers blind defenders first."}
+  - id: q3
+    type: single
+    prompt: {en: "A new inbox rule forwarding finance emails externally suggests…"}
+    options: {en: ["business email compromise", "a full mailbox", "spam filtering"]}
+    answer: 0
+    feedback: {en: "Classic mailbox takeover persistence."}
+licence: CC-BY-SA-4.0

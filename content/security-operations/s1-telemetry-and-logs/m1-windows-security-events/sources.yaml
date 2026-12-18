@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+data_sources:
+  - {name: "OTRF Security-Datasets", url: "https://github.com/OTRF/Security-Datasets", licence: "MIT (licence file checked 2026-12-18)", use: "selected event samples re-labelled into the KFL story"}
+verify:
+  - "Event field names and SubStatus codes against current Microsoft documentation."

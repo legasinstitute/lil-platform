@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "Sysmon event ID list and field names (current Sysinternals docs); community config names."

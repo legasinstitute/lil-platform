@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "Windows 4624 JSON."}
+  - {en: "Linux sshd line."}
+  - {en: "VPN CSV row."}
+  - {en: "CloudTrail JSON."}
+  - {en: "All four as rows of ts, source, host, user, src_ip, action, outcome."}
+text_alternative: true
+status: to-build

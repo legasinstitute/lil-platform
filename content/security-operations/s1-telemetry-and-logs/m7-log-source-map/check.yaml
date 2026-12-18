@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A log-source map should state what a source does NOT record because…"}
+    options: {en: ["it shows what you cannot prove", "it is shorter", "auditors like negatives"]}
+    answer: 0
+    feedback: {en: "Blind spots must be known."}
+  - id: q2
+    type: single
+    prompt: {en: "ATT&CK data sources help you…"}
+    options: {en: ["map which techniques your logs can detect", "encrypt logs", "store logs cheaply"]}
+    answer: 0
+    feedback: {en: "Coverage drives detection work."}
+  - id: q3
+    type: single
+    prompt: {en: "Retention matters because…"}
+    options: {en: ["investigations often start weeks after an attack", "it speeds up queries", "it is free"]}
+    answer: 0
+    feedback: {en: "Many intrusions are found late."}
+licence: CC-BY-SA-4.0

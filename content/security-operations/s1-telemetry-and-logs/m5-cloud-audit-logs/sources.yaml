@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "CloudTrail ConsoleLogin MFAUsed field location; Entra sign-in log field names."

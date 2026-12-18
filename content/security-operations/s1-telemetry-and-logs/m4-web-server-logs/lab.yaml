@@ -1,0 +1,17 @@
+files: [files/portal-week-spec.yaml]
+steps:
+  - {en: "Classify decoded requests and count each class."}
+  - {en: "Decide success per class with evidence."}
+  - {en: "Trace the web shell end to end."}
+  - {en: "Write findings for management and technical readers."}
+seed_rules: []
+expected:
+  - "Class counts within tolerance of the seeded data."
+  - "Web shell: upload time, file name, real client IP from X-Forwarded-For, decoded command list including .env read."
+  - "Management answer: yes, one compromise via upload; data exposure: environment file with credentials; actions."
+  - "Variation: he blocked the proxy, cutting off every customer; block the real client IP from X-Forwarded-For at the edge/WAF."
+rubric:
+  - {criterion: "Correct classification", weight: 25}
+  - {criterion: "Correct success decisions", weight: 30}
+  - {criterion: "Web shell trace", weight: 30}
+  - {criterion: "Clear management answer", weight: 15}

@@ -1,0 +1,16 @@
+files: [files/lagos-dc-spec.yaml]
+steps:
+  - {en: "Count events by ID and classify normal vs suspicious."}
+  - {en: "Characterise the spraying window."}
+  - {en: "Trace the compromised account for 30 minutes."}
+  - {en: "Write a 10-line timeline."}
+seed_rules:
+  - "Events are LIL-generated in Windows Security event format plus selected OTRF samples; all names, hosts and IPs are invented or documentation ranges."
+expected:
+  - "Spray window, IP, account count and SubStatus mix match the seeded data."
+  - "Timeline includes first 4624 from the attacker IP, 4648, 4720, 4732 and 1102 in order with correct hosts."
+  - "Variation: without 4688 command lines we cannot prove what processes ran with which arguments; look at Sysmon event 1, EDR telemetry, PowerShell logs (4103/4104), prefetch."
+rubric:
+  - {criterion: "Correct counts and spray analysis", weight: 30}
+  - {criterion: "Accurate account-misuse timeline", weight: 45}
+  - {criterion: "Clear interpretation", weight: 25}

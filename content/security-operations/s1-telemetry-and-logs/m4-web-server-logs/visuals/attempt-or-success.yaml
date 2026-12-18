@@ -1,0 +1,10 @@
+kind: linked-views
+budget_kb: 100
+steps:
+  - {en: "12 suspicious requests."}
+  - {en: "Status and size for each."}
+  - {en: "Next requests from the same client."}
+  - {en: "Error log lines at that second."}
+  - {en: "Verdict: attempt or success."}
+text_alternative: true
+status: to-build

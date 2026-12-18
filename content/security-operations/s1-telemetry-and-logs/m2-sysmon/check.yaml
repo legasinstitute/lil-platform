@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which Sysmon event links a process to a DNS lookup?"}
+    options: {en: ["Event 22", "Event 13", "Event 7"]}
+    answer: 0
+    feedback: {en: "Event 22 records QueryName and the Image that asked."}
+  - id: q2
+    type: single
+    prompt: {en: "Why use ProcessGuid instead of PID to build trees?"}
+    options: {en: ["PIDs are reused; GUIDs are unique", "GUIDs are shorter", "PIDs are not logged"]}
+    answer: 0
+    feedback: {en: "Reliable parent-child links."}
+  - id: q3
+    type: single
+    prompt: {en: "EXCEL.EXE starting powershell.exe -enc … is…"}
+    options: {en: ["highly suspicious", "normal for spreadsheets", "a Windows update"]}
+    answer: 0
+    feedback: {en: "Office spawning encoded PowerShell is a classic malware pattern."}
+licence: CC-BY-SA-4.0

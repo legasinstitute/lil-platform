@@ -1,0 +1,28 @@
+id: security-operations
+title: {en: "Security Operations"}
+entry: computing-core
+weeks: 28   # 24 teaching weeks + 4-week Enterprise Residency
+owner: "SOC authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "You join the KFL Security Operations Centre in Nairobi under SOC lead Wanjiru Kamau. KFL now runs offices in Freetown, Accra, Lagos and Nairobi. Every week the attacker hidden in the data gets a little smarter."
+nice_work_roles: [Defensive Cybersecurity, Incident Response, Threat Analysis]
+outcomes:
+  en:
+    - "Collect, parse and query Windows, Linux, network and cloud logs."
+    - "Investigate network evidence with Zeek and Wireshark."
+    - "Write, test and tune Sigma detections mapped to MITRE ATT&CK."
+    - "Triage alerts, run the incident lifecycle and write incident reports."
+    - "Run hypothesis-driven hunts and use threat intelligence."
+    - "Use AI tools in the SOC safely and check their output."
+modules:
+  - {id: s1, weeks: "1-4", title: "Telemetry and logs", proof: "Log source guide for KFL"}
+  - {id: s2, weeks: "5-8", title: "Network evidence", proof: "Network investigation note"}
+  - {id: s3, weeks: "9-12", title: "Detection engineering", proof: "5 tested detection rules with test data and documentation"}
+  - {id: s4, weeks: "13-16", title: "Triage and incident handling", proof: "Incident report and timeline"}
+  - {id: s5, weeks: "17-20", title: "Threat intelligence and hunting", proof: "Hunt report"}
+  - {id: s6, weeks: "21-22", title: "AI in the SOC", proof: "Written review of AI-generated triage notes"}
+  - {id: capstone, weeks: "23-24", title: "Capstone", proof: "Final report, management briefing, 20-minute live defence"}
+  - {id: residency, weeks: "25-28", title: "Enterprise Residency", proof: "Residency record"}
+optional_stretch: {en: "Learners with 8 GB machines may run Wazuh locally against the same datasets. Nothing in the path requires it."}
+award: {en: "LIL Certificate: Security Operations"}
