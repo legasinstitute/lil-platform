@@ -34,7 +34,7 @@ jobs:
           HOME=/tmp/home bash /tmp/kit/lil-labkit-*/install.sh
           HOME=/tmp/home /tmp/home/.local/bin/lil-check doctor | tee /tmp/doctor.txt
           grep -q "PASS  Kit files intact" /tmp/doctor.txt
-          for w in w01 w02 w03 w04 w05 w06 os-w01 os-w02 os-w03 os-w04 cc-w01 cc-w02 cc-w03 cc-w04 cc-w06 cc-w07 cc-w08 cc-w09 cc-w10 soc-s1 soc-s2; do HOME=/tmp/home /tmp/home/.local/bin/lil-check seed $w; done
+          for w in w01 w02 w03 w04 w05 w06 os-w01 os-w02 os-w03 os-w04 cc-w01 cc-w02 cc-w03 cc-w04 cc-w06 cc-w07 cc-w08 cc-w09 cc-w10 soc-s1 soc-s2 soc-s3; do HOME=/tmp/home /tmp/home/.local/bin/lil-check seed $w; done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lil-labkit
