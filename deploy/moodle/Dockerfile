@@ -23,7 +23,8 @@ COPY deploy/moodle/config.php /var/www/moodle/config.php
 COPY deploy/moodle/apache-moodle.conf /etc/apache2/sites-available/000-default.conf
 COPY deploy/moodle/php-moodle.ini /usr/local/etc/php/conf.d/zz-moodle.ini
 
-RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
+RUN echo 'ServerName localhost' > /etc/apache2/conf-available/servername.conf && a2enconf servername \
+ && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
  && a2enmod rewrite headers \
  && mkdir -p /var/moodledata \
  && chown -R www-data:www-data /var/moodledata \
@@ -31,4 +32,4 @@ RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
 
 VOLUME ["/var/moodledata"]
 # Healthy when Apache and PHP answer (any HTTP status: before installation Moodle redirects to its installer).
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD php -r '$h = @get_headers("http://127.0.0.1/"); exit($h ? 0 : 1);'
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD php -r '$c = stream_context_create(["http" => ["follow_location" => 0, "ignore_errors" => true]]); $h = @get_headers("http://127.0.0.1/", false, $c); exit($h ? 0 : 1);'
