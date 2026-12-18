@@ -1,0 +1,5 @@
+id: w04-using-ai-responsibly
+title: {en: "Risks: privacy, bias, made-up facts and ethics"}
+missions: [m1-privacy-and-confidential-data, m2-bias-and-fairness, m3-ai-assisted-proposal]
+check: week-check.yaml
+project: m3-ai-assisted-proposal

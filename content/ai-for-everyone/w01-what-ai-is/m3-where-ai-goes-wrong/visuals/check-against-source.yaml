@@ -1,0 +1,9 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "AI answer on the left."}
+  - {en: "Facts sheet on the right."}
+  - {en: "Matching lines green, contradictions coral."}
+  - {en: "Verdict and error type."}
+text_alternative: true
+status: to-build

@@ -1,0 +1,9 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "AI statement with citation."}
+  - {en: "Click to open the cited page."}
+  - {en: "Compare words and numbers."}
+  - {en: "Verdict."}
+text_alternative: true
+status: to-build

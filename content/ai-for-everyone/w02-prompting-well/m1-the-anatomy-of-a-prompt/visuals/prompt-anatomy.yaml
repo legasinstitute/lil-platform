@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Role"}
+  - {en: "Task"}
+  - {en: "Context"}
+  - {en: "Format"}
+  - {en: "Constraints"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A placeholder like [CUSTOMER NAME REMOVED] is used to…"}
+    options: {en: ["keep personal data out of the prompt", "make the prompt longer", "confuse the AI"]}
+    answer: 0
+    feedback: {en: "Privacy by design."}
+  - id: q2
+    type: single
+    prompt: {en: "'How to check' in a library entry says…"}
+    options: {en: ["what to verify in the answer", "who wrote the prompt", "the AI's name"]}
+    answer: 0
+    feedback: {en: "Checking is part of the template."}
+  - id: q3
+    type: single
+    prompt: {en: "A team library should be…"}
+    options: {en: ["reviewed when rules change", "written once and never changed", "kept secret from the team"]}
+    answer: 0
+    feedback: {en: "Keep it current."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,9 @@
+kind: sorting
+budget_kb: 100
+steps:
+  - {en: "OK"}
+  - {en: "Remove first"}
+  - {en: "Never"}
+  - {en: "Twelve KFL items to sort"}
+text_alternative: true
+status: to-build

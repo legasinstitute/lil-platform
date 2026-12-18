@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Seed week 1 files."}
+  - {en: "Classify the 15 systems."}
+  - {en: "Judge the 10 tasks."}
+  - {en: "Run lil-check ai-w01-m1."}
+seed_rules: []
+expected:
+  - "13+ of 15 systems and 9+ of 10 tasks correct, each with a reason."
+  - "Variation: examples such as keyboard suggestions (ML), photo search (ML), voice assistant (ML and generative)."
+rubric:
+  - {criterion: "Correct classification", weight: 50}
+  - {criterion: "Quality of reasons", weight: 30}
+  - {criterion: "Variation", weight: 20}

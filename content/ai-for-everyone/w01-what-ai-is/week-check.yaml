@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Software that follows rules written by people is…"}, options: {en: ["rule-based", "generative AI", "machine learning"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Machine learning systems…"}, options: {en: ["learn patterns from examples", "never make mistakes", "are written line by line by people"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Generative AI…"}, options: {en: ["creates new text, images or sound", "only sorts files", "is a type of printer"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A language model writes by…"}, options: {en: ["predicting the next piece of text", "searching the whole internet every time", "asking a person"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A hallucination is…"}, options: {en: ["a confident but false statement", "a slow answer", "a long answer"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Higher temperature makes output…"}, options: {en: ["more varied", "more accurate", "shorter"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "The best check for an AI answer about KFL is…"}, options: {en: ["the official KFL source", "asking the AI again", "a social media post"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "If the source is silent, the AI answer is…"}, options: {en: ["not in sources", "accurate", "rule-based"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Who is responsible for a decision made with AI help?"}, options: {en: ["the person who decides", "the AI", "nobody"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A poor task for AI alone is…"}, options: {en: ["deciding someone's pay", "drafting an email", "listing ideas"]}, answer: 0}

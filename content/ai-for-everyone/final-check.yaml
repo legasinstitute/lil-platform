@@ -1,0 +1,13 @@
+# Course completion: all Mission checks, final check (12 questions, 3 per week, pass 70%), and the week 4 project passed by a tutor.
+draw_per_week: 3
+banks:
+  - w01-what-ai-is/week-check.yaml
+  - w02-prompting-well/week-check.yaml
+  - w03-ai-at-work/week-check.yaml
+  - w04-using-ai-responsibly/week-check.yaml
+pass_mark_percent: 70
+attempts: unlimited, new draw each attempt, 24 hours between attempts
+project:
+  mission: w04-using-ai-responsibly/m3-ai-assisted-proposal
+  reviewed_by: tutor
+award: {en: "Certificate of Participation: AI for Everyone"}

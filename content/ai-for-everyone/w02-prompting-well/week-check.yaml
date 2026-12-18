@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "The five parts of a strong prompt include…"}, options: {en: ["role, task, context, format, constraints", "name, date, time, place, price", "subject, body, signature"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Context in a prompt is…"}, options: {en: ["the facts the AI needs", "the length limit", "the AI's job title"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Examples in a prompt help the AI…"}, options: {en: ["match the style you want", "remember you forever", "check facts"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "The first AI answer should be treated as…"}, options: {en: ["a draft", "final", "a legal document"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Every factual claim in a draft should be…"}, options: {en: ["checked against a source", "made bolder", "deleted"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "An unverifiable claim in a customer notice should be…"}, options: {en: ["removed or confirmed", "published", "doubled"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "In a prompt template, square brackets mark…"}, options: {en: ["placeholders", "comments for the AI", "errors"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Before pasting a complaint into an AI tool you should…"}, options: {en: ["remove names and contact details", "add the customer's PIN", "add more personal details"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A team prompt library entry should include…"}, options: {en: ["how to check the answer", "the AI's password", "nothing but the prompt"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Asking the AI to say when it is unsure…"}, options: {en: ["helps but does not replace checking", "guarantees accuracy", "is not allowed"]}, answer: 0}

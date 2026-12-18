@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Seed week 2."}
+  - {en: "Rewrite six prompts with five parts each."}
+  - {en: "Try two and compare."}
+  - {en: "Run lil-check ai-w02-m1."}
+seed_rules: []
+expected:
+  - "Six prompts, each with role, task, context, format and constraints, 40+ words."
+  - "Observed difference recorded for two prompts."
+rubric:
+  - {criterion: "All five parts present", weight: 40}
+  - {criterion: "Useful context", weight: 30}
+  - {criterion: "Comparison notes", weight: 30}

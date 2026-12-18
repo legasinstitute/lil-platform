@@ -26,8 +26,10 @@ tools:
   zeek-optional: {name: "Zeek (optional)", purpose: "turn your own captures into Zeek logs; LIL provides ready Zeek logs so this is optional", note: "Easiest: Docker or Podman with the official zeek/zeek image: docker run --rm -v $PWD:/pcap zeek/zeek zeek -r /pcap/file.pcap. Packages for Ubuntu are published on the openSUSE Build Service (security:zeek).", verify: null}
   navigator: {name: "MITRE ATT&CK Navigator", purpose: "coverage layers (S3)", web: "Use the hosted Navigator at mitre-attack.github.io/attack-navigator, or open the offline copy shipped in the SOC kit", verify: null}
   wazuh-optional: {name: "Wazuh (optional stretch, 8 GB RAM)", purpose: "run a full SIEM locally against the same datasets", note: "Import the official Wazuh OVA into VirtualBox; never required by the course", verify: null}
+  ai-assistant: {name: "An AI assistant you are allowed to use", purpose: "practising prompts (optional: every lab also works with the practice outputs in the Lab Kit)", web: "Use your organisation's approved assistant if you have one; otherwise a free plan of a major assistant whose terms allow your age (some require 18+). Never paste personal or confidential data. No paid plan is needed.", verify: null}
 courses:
   digital-essentials: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice, thunderbird, vlc], later: {w06: [keepassxc, obs]}}
   online-safety: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, keepassxc, authenticator], later: {}}
   computing-core: {kit: labkit-essentials, before_week_1: [labkit-essentials, git, python, vscodium, wsl, linux-cli, pip-cc], later: {w04: [wireshark], w05: [github], w08: [sqlite]}}
+  ai-for-everyone: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice, ai-assistant], later: {}}
   security-operations: {kit: labkit-essentials, before_week_1: [labkit-essentials, git, python, vscodium, wsl, linux-cli, pip-cc, pip-soc, duckdb-cli, wireshark, sigma-cli, github], later: {s2: [zeek-optional], s3: [navigator]}, optional: [wazuh-optional]}

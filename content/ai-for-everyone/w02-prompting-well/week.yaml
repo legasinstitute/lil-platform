@@ -1,0 +1,4 @@
+id: w02-prompting-well
+title: {en: "Prompting well and checking answers"}
+missions: [m1-the-anatomy-of-a-prompt, m2-iterate-and-check, m3-a-team-prompt-library]
+check: week-check.yaml

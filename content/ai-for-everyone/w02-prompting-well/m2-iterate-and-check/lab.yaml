@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Underline every claim."}
+  - {en: "Check each against the facts sheet."}
+  - {en: "Fix the notice."}
+  - {en: "Run lil-check ai-w02-m2."}
+seed_rules: []
+expected:
+  - "Claims 1, 3 and 5 incorrect; 2, 4 and 6 correct; fixes given."
+  - "Final notice: 24 hours in Freetown, helpline hours correct, no cash."
+  - "Variation: without the facts sheet the AI cannot know KFL's real rules; it may approve the errors."
+rubric:
+  - {criterion: "Claim verdicts", weight: 40}
+  - {criterion: "Corrected notice", weight: 40}
+  - {criterion: "Variation", weight: 20}

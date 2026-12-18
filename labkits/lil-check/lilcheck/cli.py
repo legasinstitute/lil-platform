@@ -8,9 +8,10 @@ from .online_safety import CHECKS as OS_CHECKS, SEEDS as OS_SEEDS
 from . import cc_lab
 from .cc_checks import CHECKS as CC_CHECKS
 from . import soc_lab
+from . import ai_everyone
 
-ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS, **cc_lab.SEEDS, **soc_lab.SEEDS}
-ALL_CHECKS = {**CHECKS, **OS_CHECKS, **CC_CHECKS, **soc_lab.CHECKS}
+ALL_SEEDS = {**seeds.SEEDS, **OS_SEEDS, **cc_lab.SEEDS, **soc_lab.SEEDS, **ai_everyone.SEEDS}
+ALL_CHECKS = {**CHECKS, **OS_CHECKS, **CC_CHECKS, **soc_lab.CHECKS, **ai_everyone.CHECKS}
 from .paths import lil_home
 
 PLANNED = "This check is not in this Lab Kit version yet. Your tutor reviews this Mission by hand."
@@ -57,6 +58,8 @@ def main(argv=None) -> int:
     rs.add_argument("lab", choices=sorted(ALL_SEEDS))
     p.epilog = "To check a lab: lil-check <lab>, for example lil-check w02-m1 or lil-check os-w01-m1."
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "ai-bigram":
+        return ai_everyone.bigram_cli(argv[1:])
     if argv and not argv[0].startswith("-") and argv[0] not in sub.choices:
         return run_check(argv[0])
     a = p.parse_args(argv)

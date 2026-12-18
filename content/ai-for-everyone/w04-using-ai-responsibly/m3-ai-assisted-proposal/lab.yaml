@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Choose a problem and a safe use."}
+  - {en: "Write the proposal."}
+  - {en: "Check and list every claim."}
+  - {en: "Keep the prompt log."}
+  - {en: "Run lil-check ai-w04-m3 and submit."}
+seed_rules: []
+expected:
+  - "Six sections; realistic trial with a human checker; risks controlled; 8+ checked claims; honest AI-use note."
+rubric:
+  - {criterion: "Problem and proposal", weight: 30}
+  - {criterion: "Risks and controls", weight: 25}
+  - {criterion: "Claim checking", weight: 25}
+  - {criterion: "Clarity and AI-use note", weight: 20}

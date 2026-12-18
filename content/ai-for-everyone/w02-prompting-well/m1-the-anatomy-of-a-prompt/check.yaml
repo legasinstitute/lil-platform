@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Which part tells the AI the facts it needs?"}
+    options: {en: ["context", "role", "format"]}
+    answer: 0
+    feedback: {en: "Context carries the information."}
+  - id: q2
+    type: single
+    prompt: {en: "'Under 120 words, no refund promises' is…"}
+    options: {en: ["a constraint", "a role", "a task"]}
+    answer: 0
+    feedback: {en: "Limits and rules."}
+  - id: q3
+    type: single
+    prompt: {en: "Asking the AI to say when it is unsure…"}
+    options: {en: ["reduces but does not remove made-up answers", "guarantees the truth", "is pointless"]}
+    answer: 0
+    feedback: {en: "You still check."}
+licence: CC-BY-SA-4.0

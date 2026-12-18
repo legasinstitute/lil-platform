@@ -1,0 +1,13 @@
+files: []
+steps:
+  - {en: "Read the facts sheet."}
+  - {en: "Check all ten answers."}
+  - {en: "Run lil-check ai-w01-m3."}
+seed_rules: []
+expected:
+  - "9+ of 10 correct; 4 accurate (A1, A3, A6, A8), 6 errors typed correctly."
+  - "Variation: 6 of 10 wrong, some harmful (hazardous goods, claims); stop or restrict the chatbot and keep a person on customer answers."
+rubric:
+  - {criterion: "Accuracy judgements", weight: 50}
+  - {criterion: "Error types and evidence", weight: 30}
+  - {criterion: "Advice", weight: 20}

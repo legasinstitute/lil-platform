@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Before a manager uses an AI-calculated figure you should…"}
+    options: {en: ["recompute it with a method others can repeat", "round it", "trust it if it looks reasonable"]}
+    answer: 0
+    feedback: {en: "Decisions need checked numbers."}
+  - id: q2
+    type: single
+    prompt: {en: "Counting rows that meet a condition uses…"}
+    options: {en: ["COUNTIF", "SUM", "LEN"]}
+    answer: 0
+    feedback: {en: "COUNTIF or COUNTIFS."}
+  - id: q3
+    type: single
+    prompt: {en: "A pivot table is useful to…"}
+    options: {en: ["summarise by group", "encrypt data", "send email"]}
+    answer: 0
+    feedback: {en: "Totals and counts by route."}
+licence: CC-BY-SA-4.0

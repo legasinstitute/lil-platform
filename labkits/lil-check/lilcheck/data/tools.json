@@ -1,5 +1,15 @@
 {
  "courses": {
+  "ai-for-everyone": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "libreoffice",
+    "ai-assistant"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "computing-core": {
    "before_week_1": [
     "labkit-essentials",
@@ -79,6 +89,12 @@
   }
  },
  "tools": {
+  "ai-assistant": {
+   "name": "An AI assistant you are allowed to use",
+   "purpose": "practising prompts (optional: every lab also works with the practice outputs in the Lab Kit)",
+   "verify": null,
+   "web": "Use your organisation's approved assistant if you have one; otherwise a free plan of a major assistant whose terms allow your age (some require 18+). Never paste personal or confidential data. No paid plan is needed."
+  },
   "authenticator": {
    "name": "Authenticator app (phone)",
    "phone": "Android: Aegis or 2FAS from Google Play. iPhone: 2FAS from the App Store.",

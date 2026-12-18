@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A language model writes by…"}
+    options: {en: ["predicting the next piece of text", "looking up a database of facts", "copying one website"]}
+    answer: 0
+    feedback: {en: "One token at a time."}
+  - id: q2
+    type: single
+    prompt: {en: "A fluent answer is…"}
+    options: {en: ["not necessarily true", "always true", "always copied"]}
+    answer: 0
+    feedback: {en: "Fluency is not accuracy."}
+  - id: q3
+    type: single
+    prompt: {en: "Low temperature makes output…"}
+    options: {en: ["safer and more repetitive", "more random", "longer"]}
+    answer: 0
+    feedback: {en: "It favours likely words."}
+licence: CC-BY-SA-4.0

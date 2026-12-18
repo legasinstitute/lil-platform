@@ -1,0 +1,9 @@
+kind: chart
+budget_kb: 100
+steps:
+  - {en: "Freetown rate bar"}
+  - {en: "Provinces rate bar"}
+  - {en: "80% line from the higher rate"}
+  - {en: "Gap highlighted"}
+text_alternative: true
+status: to-build

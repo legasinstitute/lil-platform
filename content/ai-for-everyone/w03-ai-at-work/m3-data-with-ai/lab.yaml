@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Recompute five figures."}
+  - {en: "Record the method."}
+  - {en: "Run lil-check ai-w03-m3."}
+seed_rules: []
+expected:
+  - "Total fees 261,638 (AI wrong); late deliveries 150 (AI right); busiest route Freetown city (AI wrong); Bo average 67.4 hours (AI right); parcels over 30 kg 186 (AI wrong)."
+rubric:
+  - {criterion: "Correct figures", weight: 60}
+  - {criterion: "Method", weight: 30}
+  - {criterion: "Variation", weight: 10}

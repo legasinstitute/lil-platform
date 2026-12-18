@@ -1,0 +1,13 @@
+files: []
+steps:
+  - {en: "Sort twelve items."}
+  - {en: "Redact the complaint."}
+  - {en: "Run lil-check ai-w04-m1."}
+seed_rules: []
+expected:
+  - "11+ of 12 correct; all 'never' items caught (P03, P05, P07, P08, P11)."
+  - "Redacted complaint keeps KFL-88213 and '3 days late'; no name, email, phone or address."
+rubric:
+  - {criterion: "Sorting", weight: 50}
+  - {criterion: "Redaction", weight: 40}
+  - {criterion: "Variation", weight: 10}

@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Draft with claims highlighted."}
+  - {en: "Each claim against the facts sheet."}
+  - {en: "Corrections applied."}
+  - {en: "Final notice."}
+text_alternative: true
+status: to-build

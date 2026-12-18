@@ -1,0 +1,13 @@
+files: []
+steps:
+  - {en: "Write eight library entries."}
+  - {en: "Include privacy and checking steps."}
+  - {en: "Run lil-check ai-w02-m3."}
+seed_rules: []
+expected:
+  - "8+ entries with all four parts."
+  - "Placeholders used instead of real personal data."
+rubric:
+  - {criterion: "Usefulness", weight: 40}
+  - {criterion: "Privacy steps", weight: 30}
+  - {criterion: "Checking steps", weight: 30}

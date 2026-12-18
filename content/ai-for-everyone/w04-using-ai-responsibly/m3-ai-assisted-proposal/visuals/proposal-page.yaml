@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Summary"}
+  - {en: "Problem with evidence"}
+  - {en: "Proposal with checker"}
+  - {en: "Risks and controls"}
+  - {en: "AI-use note"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Selection rate is…"}
+    options: {en: ["selected divided by applicants in the group", "applicants divided by days", "the number rejected"]}
+    answer: 0
+    feedback: {en: "Per group."}
+  - id: q2
+    type: single
+    prompt: {en: "A ratio of 0.47 under the four-fifths rule of thumb is…"}
+    options: {en: ["a warning sign", "proof of fairness", "irrelevant"]}
+    answer: 0
+    feedback: {en: "Below 0.8."}
+  - id: q3
+    type: single
+    prompt: {en: "If the tool seems unfair you should…"}
+    options: {en: ["pause automatic decisions and add human review", "keep using it quietly", "delete the data"]}
+    answer: 0
+    feedback: {en: "People decide."}
+licence: CC-BY-SA-4.0
