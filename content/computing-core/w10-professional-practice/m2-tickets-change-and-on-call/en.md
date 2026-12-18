@@ -51,9 +51,9 @@ Kwame shows a real-looking change record for "Upgrade the courier integration se
 
 ## Lab
 
-1. Rewrite the five poor tickets in `CC/W10/tickets.md` (Lab Kit) so they can be acted on, and set a priority for each with a reason.
+1. Rewrite the five poor tickets in `CC/W10/tickets.md` (Lab Kit) so they can be acted on, and set a priority for each with a reason, in `CC/W10/tickets-rewritten.md`, one `## Ticket N` section per ticket.
 2. Write a change record `CC/W10/change-record.md` for deploying your Week 6 `report.py` to the courier server via cron, using the template.
-3. Work through the simulated incident in `CC/W10/incident-sim.md` (timed messages reveal what is happening): write your status updates at each stage, decide when to escalate, and write the post-incident review.
+3. Work through the simulated incident in `CC/W10/incident-sim.md` (timed messages reveal what is happening): write your status updates at each stage, decide when to escalate, and write the post-incident review, in `CC/W10/incident-response.md`.
 4. Run `lil-check cc-w10-m2`.
 
 ## Your variation

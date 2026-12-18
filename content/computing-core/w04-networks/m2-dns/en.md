@@ -74,7 +74,7 @@ The office router has a manual DNS entry left from last year's migration. He rem
 
 1. Look up A, AAAA, MX, TXT and NS records for two real organisations' domains of your choice (a bank, a university). Record command and result in `CC/W04/dns-lookups.md`.
 2. Compare your normal resolver's answer with 1.1.1.1's for one name. Find your current resolver address.
-3. Solve the three DNS cases in `CC/W04/dns-cases.md` (Lab Kit): explain the cause and the fix.
+3. Solve the three DNS cases in `CC/W04/dns-cases.md` (Lab Kit): explain the cause and the fix in `CC/W04/dns-answers.md`, one `## Case N` section per case.
 4. Run `lil-check cc-w04-m2`.
 
 ## Your variation

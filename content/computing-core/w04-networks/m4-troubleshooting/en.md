@@ -53,8 +53,8 @@ Kwame, by phone with Abu:
 ## Lab
 
 1. Run steps 1–7 on your own connection and save commands and output in `CC/W04/troubleshoot-own.md`.
-2. Work through the five remote cases in `CC/W04/net-cases/` (Lab Kit). Each case gives you the output of the commands you "ask" for in order; record which commands you would run, what the output tells you, the fault layer and the fix.
-3. Write one full incident note for case 3 using `CC/W04/incident-note-template.md`.
+2. Work through the five remote cases in `CC/W04/net-cases/` (Lab Kit). Each case gives you the output of the commands you "ask" for in order; record which commands you would run, what the output tells you, the fault layer and the fix in `CC/W04/net-cases-answers.md`, one `## Case N` section per case.
+3. Write one full incident note for case 3 using `CC/W04/incident-note-template.md`; save it as `CC/W04/incident-note-case3.md`.
 4. Run `lil-check cc-w04-m4`.
 
 ## Your variation
