@@ -35,6 +35,11 @@ def main(argv=None) -> int:
     s.add_argument("lab", choices=sorted(ALL_SEEDS))
     sc = sub.add_parser("setup-check", help="check the tools a course needs are installed")
     sc.add_argument("course", help="digital-essentials, online-safety, computing-core or security-operations")
+    st = sub.add_parser("sigma-test", help="test Sigma rules against JSONL events")
+    st.add_argument("rule", nargs="?", help="rule file (.yml)")
+    st.add_argument("--positive", help="JSONL events the rule must match")
+    st.add_argument("--negative", help="JSONL events the rule must not match")
+    st.add_argument("--all", metavar="REPO", help="test every rules/**/*.yml with tests/<rule>/positive.jsonl and negative.jsonl")
     b = sub.add_parser("busy", help="practice: keep one CPU core busy for 60 seconds")
     b.add_argument("--memory", action="store_true", help="also hold about 500 MB of memory")
     sub.add_parser("api", help="practice courier API on 127.0.0.1:8765")
@@ -63,6 +68,33 @@ def main(argv=None) -> int:
         rep = setup_run(a.course)
         print(rep.render())
         return 0 if rep.passed else 1
+    if a.cmd == "sigma-test":
+        from pathlib import Path
+        from . import sigma
+        jobs = []
+        if a.all:
+            repo = Path(a.all)
+            for rule in sorted(repo.glob("rules/**/*.yml")):
+                t = repo / "tests" / rule.stem
+                jobs.append((rule, t / "positive.jsonl", t / "negative.jsonl"))
+        elif a.rule:
+            jobs.append((Path(a.rule), Path(a.positive) if a.positive else None, Path(a.negative) if a.negative else None))
+        else:
+            print("Give a rule file, or --all REPO")
+            return 2
+        failed = 0
+        for rule, pos, neg in jobs:
+            try:
+                for p in (pos, neg):
+                    if p is not None and not p.exists():
+                        raise sigma.SigmaError(f"missing test file {p}")
+                lines, ok = sigma.test(rule, pos, neg)
+            except (sigma.SigmaError, OSError) as e:
+                lines, ok = [f"Rule: {rule}", f"  ERROR  {e}", "  Result: NOT YET"], False
+            print("\n".join(lines))
+            failed += not ok
+        print(f"\n{len(jobs) - failed}/{len(jobs)} rule(s) passed")
+        return 1 if failed else 0
     if a.cmd == "busy":
         return cc_lab.busy(memory=a.memory)
     if a.cmd == "api":
