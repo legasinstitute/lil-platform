@@ -1,0 +1,11 @@
+files: [access-requests.csv, sample.txt]
+steps:
+  - {en: "Read `GRC/G6/access-requests.csv` and `GRC/G6/sample.txt`."}
+  - {en: "Write `GRC/G6/test-results.csv` (`id,result`) for the 15 sampled requests: `ok`, `no_approval`, `approved_after_grant`."}
+  - {en: "Run `lil-check grc-g6-m2`."}
+seed_rules: []
+expected:
+  - "All 15 results right."
+rubric:
+  - {criterion: "Correct results", weight: 70}
+  - {criterion: "Full-population comparison", weight: 30}

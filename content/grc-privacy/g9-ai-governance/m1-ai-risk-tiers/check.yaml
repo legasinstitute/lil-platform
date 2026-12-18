@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "AI that screens job applicants is…"}
+    options: {en: ["high risk", "minimal risk", "prohibited"]}
+    answer: 0
+    feedback: {en: "Employment."}
+  - id: q2
+    type: single
+    prompt: {en: "A website chatbot must…"}
+    options: {en: ["tell people they are talking to AI", "pretend to be human", "collect IDs"]}
+    answer: 0
+    feedback: {en: "Transparency."}
+  - id: q3
+    type: single
+    prompt: {en: "Spam filters are usually…"}
+    options: {en: ["minimal risk", "high risk", "prohibited"]}
+    answer: 0
+    feedback: {en: "Low impact."}
+licence: CC-BY-SA-4.0

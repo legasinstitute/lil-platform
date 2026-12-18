@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Risk to people"}
+  - {en: "Likelihood"}
+  - {en: "Severity"}
+  - {en: "Measure"}
+  - {en: "Residual"}
+text_alternative: true
+status: to-build

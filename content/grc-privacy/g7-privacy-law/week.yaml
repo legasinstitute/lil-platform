@@ -1,0 +1,5 @@
+id: g7-privacy-law
+title: {en: "G7 Privacy law: GDPR principles and African laws (weeks 13-14)"}
+missions: [m1-principles-and-lawful-bases, m2-breaches-and-rights, m3-records-of-processing-and-dpia]
+check: week-check.yaml
+module_proof: true

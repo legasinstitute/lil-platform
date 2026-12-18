@@ -1,0 +1,5 @@
+id: g5-policies-and-controls
+title: {en: "G5 Policies and controls (weeks 9-10)"}
+missions: [m1-the-document-hierarchy, m2-control-types, m3-kfl-policy-set]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `GRC/G9/ai-policy.md` (300+ words) with sections Purpose, Scope, Allowed uses, Prohibited uses, Data rules, Human oversight, Inventory and review."}
+  - {en: "Run `lil-check grc-g9-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Complete, practical policy with data rules and oversight."
+rubric:
+  - {criterion: "Clear allowed and prohibited uses", weight: 35}
+  - {criterion: "Data rules", weight: 30}
+  - {criterion: "Oversight and inventory", weight: 35}

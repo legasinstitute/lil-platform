@@ -1,0 +1,12 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Purpose"}
+  - {en: "Scope"}
+  - {en: "Allowed"}
+  - {en: "Prohibited"}
+  - {en: "Data rules"}
+  - {en: "Human oversight"}
+  - {en: "Inventory"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,9 @@
+kind: cycle
+budget_kb: 100
+steps:
+  - {en: "Govern"}
+  - {en: "Map"}
+  - {en: "Measure"}
+  - {en: "Manage"}
+text_alternative: true
+status: to-build

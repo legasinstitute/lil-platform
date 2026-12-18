@@ -1,0 +1,11 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Purpose"}
+  - {en: "Roles"}
+  - {en: "Three lines"}
+  - {en: "Risk appetite"}
+  - {en: "Reporting"}
+  - {en: "Review"}
+text_alternative: true
+status: to-build

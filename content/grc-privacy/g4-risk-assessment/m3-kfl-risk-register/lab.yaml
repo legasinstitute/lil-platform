@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Write `GRC/G4/risk-register.csv` with at least ten risks and all columns above (build it in Calc, export as CSV)."}
+  - {en: "Run `lil-check grc-g4-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "10+ consistent risks with owners, controls and residual scores."
+rubric:
+  - {criterion: "Risk statements", weight: 25}
+  - {criterion: "Consistent scoring", weight: 30}
+  - {criterion: "Owners and controls", weight: 30}
+  - {criterion: "Review approach", weight: 15}

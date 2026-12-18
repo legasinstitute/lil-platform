@@ -1,0 +1,9 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "Needed activity? If no: avoid"}
+  - {en: "Within appetite? accept"}
+  - {en: "Insurable or contractable? transfer"}
+  - {en: "Otherwise mitigate"}
+text_alternative: true
+status: to-build

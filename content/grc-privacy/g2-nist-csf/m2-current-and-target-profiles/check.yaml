@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Gap is…"}
+    options: {en: ["target minus current", "current minus target", "importance times target"]}
+    answer: 0
+    feedback: {en: "How far to go."}
+  - id: q2
+    type: single
+    prompt: {en: "A target profile is set by…"}
+    options: {en: ["risks, laws, customers and budget", "copying another company", "the lowest cost"]}
+    answer: 0
+    feedback: {en: "Context."}
+  - id: q3
+    type: single
+    prompt: {en: "CSF tiers describe…"}
+    options: {en: ["the organisation's overall approach", "one control's score", "a law"]}
+    answer: 0
+    feedback: {en: "Not KFL's 0-4 scale."}
+licence: CC-BY-SA-4.0

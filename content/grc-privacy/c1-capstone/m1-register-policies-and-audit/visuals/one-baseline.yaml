@@ -1,0 +1,10 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "Freetown"}
+  - {en: "Accra"}
+  - {en: "Lagos"}
+  - {en: "Nairobi"}
+  - {en: "Kigali (planned)"}
+text_alternative: true
+status: to-build

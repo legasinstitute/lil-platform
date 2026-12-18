@@ -1,0 +1,11 @@
+files: [questionnaire.csv]
+steps:
+  - {en: "Read `GRC/G8/questionnaire.csv`."}
+  - {en: "Write `GRC/G8/questionnaire-review.csv` (`id,finding`) with `ok`, `missing_evidence`, `outdated_evidence`, `weak_commitment`."}
+  - {en: "Run `lil-check grc-g8-m2`."}
+seed_rules: []
+expected:
+  - "5+ of 6 right."
+rubric:
+  - {criterion: "Correct findings", weight: 70}
+  - {criterion: "Follow-up email", weight: 30}

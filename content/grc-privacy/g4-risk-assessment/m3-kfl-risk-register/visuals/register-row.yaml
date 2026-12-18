@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Risk statement"}
+  - {en: "Owner"}
+  - {en: "Inherent score"}
+  - {en: "Treatment and controls"}
+  - {en: "Residual score"}
+text_alternative: true
+status: to-build

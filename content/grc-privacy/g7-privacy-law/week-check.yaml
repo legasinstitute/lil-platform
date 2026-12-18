@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Data minimisation means…"}, options: {en: ["collect only what is needed", "collect everything", "delete everything"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Nigeria's regulator is…"}, options: {en: ["the NDPC", "the ICO", "the CNIL"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Under GDPR a reportable breach goes to the regulator within…"}, options: {en: ["72 hours", "7 days", "90 days"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A newsletter subscription relies on…"}, options: {en: ["consent", "vital interests", "public task"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Telling paramedics a blood group in an emergency is…"}, options: {en: ["vital interests", "consent", "marketing"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "ROPA stands for…"}, options: {en: ["records of processing activities", "rules of personal access", "risk of personal attack"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "A DPIA ends with…"}, options: {en: ["a decision and residual risk", "a payment", "nothing"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Storage limitation means…"}, options: {en: ["keep data no longer than needed", "buy more storage", "store abroad"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Data subjects can usually…"}, options: {en: ["access and correct their data", "never see their data", "edit others' data"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Before relying on a country's law you should…"}, options: {en: ["check its current status", "assume it exists", "copy another country"]}, answer: 0}

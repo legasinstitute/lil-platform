@@ -1,0 +1,9 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. Frameworks and laws are summarised in LIL's own words; no standard text is copied.
+references:
+  - {title: "NIST Cybersecurity Framework 2.0 (public domain)", url: "https://www.nist.gov/cyberframework", use: "structure and category codes"}
+  - {title: "NIST AI Risk Management Framework 1.0 (public domain)", url: "https://www.nist.gov/itl/ai-risk-management-framework", use: "functions"}
+  - {title: "Regulation (EU) 2016/679 (GDPR)", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", use: "principles and lawful bases, summarised"}
+  - {title: "Nigeria Data Protection Act 2023", url: "https://ndpc.gov.ng/", use: "breach notification, summarised"}
+  - {title: "Regulation (EU) 2024/1689 (AI Act)", url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", use: "risk tiers, summarised"}
+  - {title: "ISO/IEC 27001:2022 (concepts only; the standard is not reproduced)", url: "https://www.iso.org/standard/27001", use: "clause numbers and theme names only"}

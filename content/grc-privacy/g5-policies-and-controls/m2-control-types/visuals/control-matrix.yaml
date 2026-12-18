@@ -1,0 +1,9 @@
+kind: matrix
+budget_kb: 100
+steps:
+  - {en: "Preventive"}
+  - {en: "Detective"}
+  - {en: "Corrective"}
+  - {en: "x Administrative, Technical, Physical"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,11 @@
+files: [rmf-activities.csv]
+steps:
+  - {en: "Read `GRC/G9/rmf-activities.csv`."}
+  - {en: "Write `GRC/G9/rmf.csv` (`id,function`) with `govern`, `map`, `measure`, `manage`."}
+  - {en: "Run `lil-check grc-g9-m2`."}
+seed_rules: []
+expected:
+  - "7+ of 8 right."
+rubric:
+  - {criterion: "Correct functions", weight: 70}
+  - {criterion: "Oversight design", weight: 30}

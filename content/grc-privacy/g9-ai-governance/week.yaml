@@ -1,0 +1,5 @@
+id: g9-ai-governance
+title: {en: "G9 AI governance (weeks 17-18)"}
+missions: [m1-ai-risk-tiers, m2-managing-ai-risk, m3-kfl-ai-use-policy]
+check: week-check.yaml
+module_proof: true

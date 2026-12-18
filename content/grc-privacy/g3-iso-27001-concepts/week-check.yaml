@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "ISO/IEC 27001 specifies…"}, options: {en: ["an information security management system", "a firewall product", "a privacy law"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Clause 6 covers…"}, options: {en: ["planning, including risk assessment", "internal audit", "improvement"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Clause 10 covers…"}, options: {en: ["improvement and corrective action", "context", "leadership"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Management review is in clause…"}, options: {en: ["9", "4", "7"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Annex A 2022 themes are…"}, options: {en: ["organizational, people, physical, technological", "network, host, app, data", "red, amber, green, blue"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Clear desk is a … control"}, options: {en: ["physical", "people", "technological"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Malware protection is a … control"}, options: {en: ["technological", "organizational", "people"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Certification audits are repeated…"}, options: {en: ["yearly surveillance, recertification every 3 years", "never", "daily"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "The SoA justifies…"}, options: {en: ["why each control is or is not applied", "staff holidays", "only costs"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "ISO standards text…"}, options: {en: ["is copyrighted; describe in your own words", "is public domain", "must be pasted into policies"]}, answer: 0}

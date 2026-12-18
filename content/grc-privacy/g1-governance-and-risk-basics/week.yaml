@@ -1,0 +1,5 @@
+id: g1-governance-and-risk-basics
+title: {en: "G1 Governance and risk basics (weeks 1-2)"}
+missions: [m1-governance-and-the-three-lines, m2-the-language-of-risk, m3-governance-charter]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The most reliable evidence is usually…"}
+    options: {en: ["a system-generated export for the period", "a verbal assurance", "a blank template"]}
+    answer: 0
+    feedback: {en: "Independent."}
+  - id: q2
+    type: single
+    prompt: {en: "Training slides prove…"}
+    options: {en: ["that training material exists, not completion", "completion", "nothing at all"]}
+    answer: 0
+    feedback: {en: "Relevance."}
+  - id: q3
+    type: single
+    prompt: {en: "Evidence should cover…"}
+    options: {en: ["the whole audit period", "one good day", "next year"]}
+    answer: 0
+    feedback: {en: "Sufficient."}
+licence: CC-BY-SA-4.0

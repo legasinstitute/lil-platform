@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A standard is…"}, options: {en: ["specific mandatory requirements", "optional advice", "a step list"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "A procedure is…"}, options: {en: ["step-by-step instructions", "a statement of intent", "a law"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Policies are approved by…"}, options: {en: ["management or the board", "any staff member", "suppliers"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Detective controls…"}, options: {en: ["notice events", "prevent all events", "restore systems"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Restoring from backup is…"}, options: {en: ["corrective", "preventive", "detective"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Training is an … control"}, options: {en: ["administrative", "physical", "technical"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Locks are … controls"}, options: {en: ["physical", "technical", "administrative"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Policy statements use…"}, options: {en: ["must", "might", "could maybe"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Every document needs…"}, options: {en: ["owner, version and review date", "a logo only", "a password"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Defence in depth means…"}, options: {en: ["layers of controls", "one control", "no prevention"]}, answer: 0}

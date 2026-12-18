@@ -1,0 +1,5 @@
+id: c1-capstone
+title: {en: "Capstone: KFL GRC baseline (weeks 19-20)"}
+missions: [m1-register-policies-and-audit, m2-board-briefing]
+check: week-check.yaml
+module_proof: false

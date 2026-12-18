@@ -1,0 +1,14 @@
+files: [brief.md]
+steps:
+  - {en: "Run `lil-check seed grc-cap` and read the brief."}
+  - {en: "Write `GRC/CAP/risk-register.csv` (G4 columns, 15+ risks)."}
+  - {en: "Write three or more policies in `GRC/CAP/policies/` (G5 template)."}
+  - {en: "Write `GRC/CAP/audit-report.md` (500+ words) with sections Objective, Scope, Method, Sample, Findings, Conclusion."}
+  - {en: "Run `lil-check grc-cap-m1`."}
+seed_rules: []
+expected:
+  - "Consistent register, three complete policies, evidenced audit report."
+rubric:
+  - {criterion: "Risk register", weight: 35}
+  - {criterion: "Policies", weight: 30}
+  - {criterion: "Audit report", weight: 35}

@@ -1,0 +1,12 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Version and owner"}
+  - {en: "Purpose"}
+  - {en: "Scope"}
+  - {en: "Policy statements"}
+  - {en: "Roles"}
+  - {en: "Exceptions"}
+  - {en: "Review"}
+text_alternative: true
+status: to-build

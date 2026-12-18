@@ -1,0 +1,11 @@
+files: [statements.csv]
+steps:
+  - {en: "Read `GRC/G1/statements.csv`."}
+  - {en: "Write `GRC/G1/vocabulary.csv` (`id,term`) with `threat`, `vulnerability`, `impact`, `control` or `risk`."}
+  - {en: "Run `lil-check grc-g1-m2`."}
+seed_rules: []
+expected:
+  - "9+ of 10 right."
+rubric:
+  - {criterion: "Correct terms", weight: 70}
+  - {criterion: "Rewritten risk statements", weight: 30}

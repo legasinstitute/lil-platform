@@ -1,0 +1,13 @@
+files: [processing.csv, principle-cases.csv]
+steps:
+  - {en: "Run `lil-check seed grc-g7`. Read `processing.csv` and `principle-cases.csv`."}
+  - {en: "Write `GRC/G7/lawful-bases.csv` (`id,basis`): `consent`, `contract`, `legal_obligation`, `vital_interests`, `public_task`, `legitimate_interests`."}
+  - {en: "Write `GRC/G7/principles.csv` (`id,principle`): `transparency`, `purpose_limitation`, `data_minimisation`, `accuracy`, `storage_limitation`, `integrity_and_confidentiality`, `accountability`."}
+  - {en: "Run `lil-check grc-g7-m1`."}
+seed_rules: []
+expected:
+  - "7+ bases and 6+ principles right."
+rubric:
+  - {criterion: "Lawful bases", weight: 45}
+  - {criterion: "Principles", weight: 35}
+  - {criterion: "Local authority research", weight: 20}

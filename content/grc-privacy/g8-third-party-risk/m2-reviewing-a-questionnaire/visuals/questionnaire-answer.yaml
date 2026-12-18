@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Claim"}
+  - {en: "Evidence"}
+  - {en: "Date and scope"}
+  - {en: "Gap"}
+text_alternative: true
+status: to-build

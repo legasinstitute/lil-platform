@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Likelihood 4 and impact 4 give…"}
+    options: {en: ["16: high", "8: medium", "20: critical"]}
+    answer: 0
+    feedback: {en: "10-16 high."}
+  - id: q2
+    type: single
+    prompt: {en: "Residual risk is…"}
+    options: {en: ["risk after controls", "risk before controls", "the cost of controls"]}
+    answer: 0
+    feedback: {en: "After."}
+  - id: q3
+    type: single
+    prompt: {en: "A heat map shows…"}
+    options: {en: ["risks by likelihood and impact", "office temperatures", "network traffic"]}
+    answer: 0
+    feedback: {en: "Grid."}
+licence: CC-BY-SA-4.0

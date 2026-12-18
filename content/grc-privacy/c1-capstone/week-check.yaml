@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A GRC baseline includes…"}, options: {en: ["risk register, policies and audit", "only a firewall", "only training"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Policies should be driven by…"}, options: {en: ["the top risks", "fashion", "supplier advice only"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Audit samples should be…"}, options: {en: ["representative", "the best cases", "invented to pass"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Board papers should be…"}, options: {en: ["short and decision-focused", "very long", "technical only"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Different offices may face…"}, options: {en: ["different laws", "identical laws always", "no laws"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Risk appetite is approved by…"}, options: {en: ["the board", "auditors", "suppliers"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "A good finding includes…"}, options: {en: ["condition, criteria, cause, effect, recommendation", "only a rating", "a name to blame"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Supplier risks belong in…"}, options: {en: ["the risk register", "nowhere", "the marketing plan"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "AI risks should be…"}, options: {en: ["inventoried and tiered", "ignored", "banned everywhere"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A capstone review tests…"}, options: {en: ["your reasoning and evidence", "your typing speed", "nothing"]}, answer: 0}

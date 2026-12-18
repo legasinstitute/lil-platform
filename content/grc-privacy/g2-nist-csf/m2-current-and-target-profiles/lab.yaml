@@ -1,0 +1,13 @@
+files: [profile.csv]
+steps:
+  - {en: "Read `GRC/G2/profile.csv`."}
+  - {en: "Write `GRC/G2/gaps.csv` (`category,gap,priority_score`) for all twelve."}
+  - {en: "Write the three category codes with the highest priority scores in `GRC/G2/top3.txt`, separated by commas."}
+  - {en: "Run `lil-check grc-g2-m2`."}
+seed_rules: []
+expected:
+  - "11+ gaps right; correct top three."
+rubric:
+  - {criterion: "Gap arithmetic", weight: 40}
+  - {criterion: "Prioritisation", weight: 40}
+  - {criterion: "Dependency reasoning", weight: 20}

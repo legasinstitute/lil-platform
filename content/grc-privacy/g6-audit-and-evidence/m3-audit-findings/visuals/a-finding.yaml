@@ -1,0 +1,11 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Condition"}
+  - {en: "Criteria"}
+  - {en: "Cause"}
+  - {en: "Effect"}
+  - {en: "Recommendation"}
+  - {en: "Rating"}
+text_alternative: true
+status: to-build

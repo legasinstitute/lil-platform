@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Paying staff salaries relies on…"}
+    options: {en: ["contract", "consent", "vital interests"]}
+    answer: 0
+    feedback: {en: "Employment contract."}
+  - id: q2
+    type: single
+    prompt: {en: "Keeping CVs forever breaks…"}
+    options: {en: ["storage limitation", "accuracy", "transparency"]}
+    answer: 0
+    feedback: {en: "Retention."}
+  - id: q3
+    type: single
+    prompt: {en: "Consent must be…"}
+    options: {en: ["freely given, specific and withdrawable", "assumed", "permanent"]}
+    answer: 0
+    feedback: {en: "Real choice."}
+licence: CC-BY-SA-4.0

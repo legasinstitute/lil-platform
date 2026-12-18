@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "CCTV recording is mainly…"}
+    options: {en: ["detective", "corrective", "administrative"]}
+    answer: 0
+    feedback: {en: "It records."}
+  - id: q2
+    type: single
+    prompt: {en: "MFA is…"}
+    options: {en: ["preventive and technical", "corrective and physical", "detective and administrative"]}
+    answer: 0
+    feedback: {en: "Stops access."}
+  - id: q3
+    type: single
+    prompt: {en: "Defence in depth means…"}
+    options: {en: ["layering preventive, detective and corrective controls", "one strong control", "no controls"]}
+    answer: 0
+    feedback: {en: "Layers."}
+licence: CC-BY-SA-4.0

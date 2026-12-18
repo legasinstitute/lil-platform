@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Policies in a baseline should answer…"}
+    options: {en: ["the top risks", "random topics", "only HR"]}
+    answer: 0
+    feedback: {en: "Risk-based."}
+  - id: q2
+    type: single
+    prompt: {en: "An internal audit report includes…"}
+    options: {en: ["objective, scope, method, sample, findings", "only praise", "no evidence"]}
+    answer: 0
+    feedback: {en: "Structure."}
+  - id: q3
+    type: single
+    prompt: {en: "Group risks should consider…"}
+    options: {en: ["each office's laws and operations", "only head office", "only IT"]}
+    answer: 0
+    feedback: {en: "Context."}
+licence: CC-BY-SA-4.0

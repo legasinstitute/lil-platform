@@ -1,0 +1,29 @@
+id: grc-privacy
+title: {en: "GRC and Privacy"}
+entry: digital-essentials
+weeks: 20
+owner: "GRC and Privacy authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group now runs offices in Freetown, Accra, Lagos and Nairobi and plans a fifth in Kigali. Customers, banks and regulators ask hard questions about risk, security and personal data. Ngozi Eze, Head of Risk and Compliance at KFL Group in Lagos, hires you as a GRC analyst. Together you build KFL's first proper risk register, policy set, audit programme and privacy records."
+nice_work_roles: [Cybersecurity Policy and Planning, Privacy Compliance, Security Control Assessment]
+outcomes:
+  en:
+    - "Explain governance, risk and compliance and the three lines model."
+    - "Use NIST CSF 2.0 profiles and ISO/IEC 27001 concepts to plan security."
+    - "Assess, score, treat and record risks in a register."
+    - "Write policies and choose controls; test controls and report audit findings."
+    - "Apply data protection principles from GDPR and African laws, including breach handling."
+    - "Assess third-party and AI risks and write a board briefing."
+modules:
+  - {id: g1, weeks: "1-2", title: "Governance and risk basics", proof: "Governance charter"}
+  - {id: g2, weeks: "3-4", title: "NIST CSF 2.0", proof: "CSF profile report"}
+  - {id: g3, weeks: "5-6", title: "ISO/IEC 27001 concepts", proof: "ISMS scope and Statement of Applicability"}
+  - {id: g4, weeks: "7-8", title: "Risk assessment", proof: "KFL risk register"}
+  - {id: g5, weeks: "9-10", title: "Policies and controls", proof: "KFL policy set"}
+  - {id: g6, weeks: "11-12", title: "Audit and evidence", proof: "Audit findings"}
+  - {id: g7, weeks: "13-14", title: "Privacy law: GDPR principles and African laws", proof: "Records of processing and a DPIA"}
+  - {id: g8, weeks: "15-16", title: "Third-party risk", proof: "Vendor risk assessment"}
+  - {id: g9, weeks: "17-18", title: "AI governance", proof: "KFL AI use policy"}
+  - {id: capstone, weeks: "19-20", title: "Capstone: KFL GRC baseline", proof: "Risk register, policy set, audit report and board briefing"}
+award: {en: "LIL Certificate: GRC and Privacy"}

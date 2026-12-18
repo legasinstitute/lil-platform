@@ -1,0 +1,10 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "Board and committees"}
+  - {en: "First line: management and operations"}
+  - {en: "Second line: risk, compliance, security"}
+  - {en: "Third line: internal audit"}
+  - {en: "External assurance"}
+text_alternative: true
+status: to-build

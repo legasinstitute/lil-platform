@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Write `GRC/G3/soa.csv` (`control,applicable,justification,status`) with at least 12 controls, including at least one justified exclusion."}
+  - {en: "Write `GRC/G3/isms-scope.md` (200+ words) with sections Scope, Interested parties, Boundaries, Exclusions."}
+  - {en: "Run `lil-check grc-g3-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "12+ justified SoA rows; clear scope with justified exclusions."
+rubric:
+  - {criterion: "SoA quality", weight: 50}
+  - {criterion: "Scope clarity", weight: 30}
+  - {criterion: "Justified exclusions", weight: 20}

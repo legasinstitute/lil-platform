@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Quarter"}
+  - {en: "Action"}
+  - {en: "Owner"}
+  - {en: "Cost"}
+  - {en: "Category"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,9 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "Organizational"}
+  - {en: "People"}
+  - {en: "Physical"}
+  - {en: "Technological"}
+text_alternative: true
+status: to-build

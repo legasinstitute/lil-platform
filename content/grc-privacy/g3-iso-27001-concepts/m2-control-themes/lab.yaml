@@ -1,0 +1,11 @@
+files: [controls.csv]
+steps:
+  - {en: "Read `GRC/G3/controls.csv`."}
+  - {en: "Write `GRC/G3/themes.csv` (`id,theme`) with `organizational`, `people`, `physical`, `technological`."}
+  - {en: "Run `lil-check grc-g3-m2`."}
+seed_rules: []
+expected:
+  - "14+ of 16 right."
+rubric:
+  - {criterion: "Correct themes", weight: 80}
+  - {criterion: "Variation", weight: 20}

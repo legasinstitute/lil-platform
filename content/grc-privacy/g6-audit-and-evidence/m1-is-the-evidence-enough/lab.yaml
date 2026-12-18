@@ -1,0 +1,11 @@
+files: [evidence.csv]
+steps:
+  - {en: "Run `lil-check seed grc-g6`. Read `GRC/G6/evidence.csv`."}
+  - {en: "Write `GRC/G6/evidence-review.csv` (`id,sufficient`) with `yes` or `no`."}
+  - {en: "Run `lil-check grc-g6-m1`."}
+seed_rules: []
+expected:
+  - "7+ of 8 right."
+rubric:
+  - {criterion: "Correct judgements", weight: 60}
+  - {criterion: "Better evidence requests", weight: 40}

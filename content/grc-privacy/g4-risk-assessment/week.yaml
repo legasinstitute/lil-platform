@@ -1,0 +1,5 @@
+id: g4-risk-assessment
+title: {en: "G4 Risk assessment (weeks 7-8)"}
+missions: [m1-scoring-risk, m2-treating-risk, m3-kfl-risk-register]
+check: week-check.yaml
+module_proof: true

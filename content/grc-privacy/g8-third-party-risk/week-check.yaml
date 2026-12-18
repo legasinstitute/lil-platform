@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Many breaches start…"}, options: {en: ["at suppliers", "only inside IT", "on paper"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "A payroll provider is usually tier…"}, options: {en: ["high", "low", "none"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Cleaning services without access are…"}, options: {en: ["low", "critical", "high"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A claim without proof is…"}, options: {en: ["missing evidence", "ok", "a certificate"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Check ISO certificates for…"}, options: {en: ["scope and validity", "colour", "font"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A DPA is…"}, options: {en: ["a data processing agreement", "a debit payment account", "a domain name"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Supplier breach notice to you should be…"}, options: {en: ["faster than your own legal deadline", "slower", "optional"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Offboarding a supplier includes…"}, options: {en: ["returning or deleting data and removing access", "nothing", "paying twice"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "TPRM depth depends on…"}, options: {en: ["tier", "supplier size only", "price"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Decisions on suppliers are…"}, options: {en: ["approve, conditional or reject", "always approve", "always reject"]}, answer: 0}

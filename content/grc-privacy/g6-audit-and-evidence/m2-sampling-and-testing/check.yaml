@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A sample is…"}
+    options: {en: ["a representative subset of the population", "the whole population", "the auditor's guess"]}
+    answer: 0
+    feedback: {en: "Subset."}
+  - id: q2
+    type: single
+    prompt: {en: "An approval dated after access was granted is…"}
+    options: {en: ["an exception", "fine", "not relevant"]}
+    answer: 0
+    feedback: {en: "Criteria failed."}
+  - id: q3
+    type: single
+    prompt: {en: "During testing you must…"}
+    options: {en: ["record what you find without changing evidence", "fix records quietly", "skip failures"]}
+    answer: 0
+    feedback: {en: "Integrity."}
+licence: CC-BY-SA-4.0
