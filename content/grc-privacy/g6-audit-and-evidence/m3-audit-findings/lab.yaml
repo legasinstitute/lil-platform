@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `GRC/G6/audit-findings.md` with at least two findings, each under a `##` heading with lines `Condition:`, `Criteria:`, `Cause:`, `Effect:`, `Recommendation:`, `Rating:`. Cite the exception IDs."}
+  - {en: "Run `lil-check grc-g6-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Two or more complete, evidenced, rated findings."
+rubric:
+  - {criterion: "Five parts complete", weight: 40}
+  - {criterion: "Evidence and fairness", weight: 30}
+  - {criterion: "Actionable recommendations", weight: 30}

@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "The EU AI Act is…"}, options: {en: ["risk-based", "a ban on all AI", "only for robots"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Social scoring of citizens by authorities is…"}, options: {en: ["prohibited", "minimal risk", "limited risk"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Credit decisions by AI are…"}, options: {en: ["high risk", "minimal risk", "not regulated anywhere"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Deepfakes must be…"}, options: {en: ["labelled", "hidden", "banned for everyone always"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "NIST AI RMF functions are…"}, options: {en: ["Govern, Map, Measure, Manage", "Identify, Protect, Detect, Respond", "Plan, Do, Check, Act"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Mapping means…"}, options: {en: ["understanding context and possible harms", "drawing roads", "buying tools"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "ISO/IEC 42001 covers…"}, options: {en: ["AI management systems", "payment cards", "cabling"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Human oversight means…"}, options: {en: ["people review AI outputs that affect others", "AI reviews people", "no one checks"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "An AI use policy sets…"}, options: {en: ["allowed uses, prohibited uses and data rules", "salaries", "office hours"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Before relying on AI laws you…"}, options: {en: ["check their current status", "assume they apply everywhere", "ignore them"]}, answer: 0}

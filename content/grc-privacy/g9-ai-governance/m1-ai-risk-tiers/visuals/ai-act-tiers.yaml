@@ -1,0 +1,9 @@
+kind: pyramid
+budget_kb: 100
+steps:
+  - {en: "Prohibited"}
+  - {en: "High risk"}
+  - {en: "Limited risk: transparency"}
+  - {en: "Minimal risk"}
+text_alternative: true
+status: to-build

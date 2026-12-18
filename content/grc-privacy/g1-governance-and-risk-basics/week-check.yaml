@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "GRC stands for…"}, options: {en: ["governance, risk and compliance", "growth, revenue and cost", "general rules and controls"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "The second line…"}, options: {en: ["sets frameworks, advises and challenges", "gives independent assurance", "runs daily operations"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Internal audit reports to…"}, options: {en: ["the audit committee", "the IT helpdesk", "suppliers"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A vulnerability is…"}, options: {en: ["a weakness a threat can use", "a harmful actor", "a consequence"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A control…"}, options: {en: ["reduces likelihood or impact", "is a threat", "is an impact"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "'Cyber attack' alone is…"}, options: {en: ["a vague threat, not a risk statement", "a complete risk", "a control"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Risk appetite is set by…"}, options: {en: ["the board", "the IT intern", "customers"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Compliance means…"}, options: {en: ["following laws, contracts and own policies", "doing what the board likes", "buying insurance"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Separation of duties means…"}, options: {en: ["the designer of a control is not its only checker", "everyone does everything", "no one checks"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A good risk statement names…"}, options: {en: ["threat, vulnerability and impact", "only a date", "only a person"]}, answer: 0}

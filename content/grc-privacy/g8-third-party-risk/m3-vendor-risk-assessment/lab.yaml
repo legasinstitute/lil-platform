@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `GRC/G8/vendor-assessment.md` (300+ words) with sections Supplier, Tier, Findings, Contract requirements, Decision, Monitoring, and a clear decision."}
+  - {en: "Run `lil-check grc-g8-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Complete assessment with justified decision and conditions."
+rubric:
+  - {criterion: "Findings", weight: 30}
+  - {criterion: "Contract requirements", weight: 30}
+  - {criterion: "Decision and monitoring", weight: 40}

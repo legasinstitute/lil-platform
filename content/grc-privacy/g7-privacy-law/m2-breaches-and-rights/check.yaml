@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Under GDPR and the NDPA, the regulator is notified within…"}
+    options: {en: ["72 hours of awareness", "30 days", "one year"]}
+    answer: 0
+    feedback: {en: "72 hours."}
+  - id: q2
+    type: single
+    prompt: {en: "A stolen, encrypted laptop with the key safe is usually…"}
+    options: {en: ["recorded but not reported", "reported to the press", "ignored without record"]}
+    answer: 0
+    feedback: {en: "Low risk."}
+  - id: q3
+    type: single
+    prompt: {en: "Before answering an access request you…"}
+    options: {en: ["verify identity", "send everything to anyone", "refuse always"]}
+    answer: 0
+    feedback: {en: "Verify."}
+licence: CC-BY-SA-4.0

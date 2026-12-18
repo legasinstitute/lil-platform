@@ -1,0 +1,13 @@
+files: [risks.csv]
+steps:
+  - {en: "Run `lil-check seed grc-g4`. Read `GRC/G4/risks.csv`."}
+  - {en: "Write `GRC/G4/scored.csv` (`id,score,rating`)."}
+  - {en: "Draw `GRC/G4/heat-map.md` as a 5 x 5 markdown table with the risk IDs in the right cells."}
+  - {en: "Run `lil-check grc-g4-m1`."}
+seed_rules: []
+expected:
+  - "All ten scores and ratings right; correct heat map."
+rubric:
+  - {criterion: "Scores and ratings", weight: 50}
+  - {criterion: "Heat map", weight: 30}
+  - {criterion: "Impact definitions", weight: 20}

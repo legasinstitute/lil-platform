@@ -1,0 +1,10 @@
+kind: scale
+budget_kb: 100
+steps:
+  - {en: "Statement"}
+  - {en: "Email"}
+  - {en: "Screenshot"}
+  - {en: "Signed record"}
+  - {en: "System export for the period"}
+text_alternative: true
+status: to-build

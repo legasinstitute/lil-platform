@@ -1,0 +1,10 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "Personal data involved?"}
+  - {en: "Risk to people?"}
+  - {en: "Report within 72 hours"}
+  - {en: "High risk? tell people"}
+  - {en: "Always record"}
+text_alternative: true
+status: to-build

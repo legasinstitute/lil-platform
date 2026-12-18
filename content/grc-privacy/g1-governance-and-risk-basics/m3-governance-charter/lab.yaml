@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `GRC/G1/governance-charter.md` (300+ words) with sections Purpose, Roles, Three lines, Risk appetite, Reporting, Review."}
+  - {en: "Run `lil-check grc-g1-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "All six sections; realistic roles and appetite."
+rubric:
+  - {criterion: "Roles and lines", weight: 35}
+  - {criterion: "Appetite statement", weight: 35}
+  - {criterion: "Reporting and review", weight: 30}

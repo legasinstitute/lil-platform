@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Tier"}
+  - {en: "Key findings"}
+  - {en: "Decision"}
+  - {en: "Conditions and dates"}
+text_alternative: true
+status: to-build

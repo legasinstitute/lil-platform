@@ -1,0 +1,5 @@
+id: g6-audit-and-evidence
+title: {en: "G6 Audit and evidence (weeks 11-12)"}
+missions: [m1-is-the-evidence-enough, m2-sampling-and-testing, m3-audit-findings]
+check: week-check.yaml
+module_proof: true

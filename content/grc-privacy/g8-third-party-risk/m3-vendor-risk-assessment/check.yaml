@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A conditional approval needs…"}
+    options: {en: ["specific conditions and dates", "no follow-up", "a new supplier"]}
+    answer: 0
+    feedback: {en: "Track it."}
+  - id: q2
+    type: single
+    prompt: {en: "Contracts should include…"}
+    options: {en: ["breach notice, audit rights and exit terms", "only the price", "nothing on data"]}
+    answer: 0
+    feedback: {en: "Protection."}
+  - id: q3
+    type: single
+    prompt: {en: "Monitoring includes…"}
+    options: {en: ["yearly review and certificate expiry", "nothing after signing", "daily site visits"]}
+    answer: 0
+    feedback: {en: "Ongoing."}
+licence: CC-BY-SA-4.0

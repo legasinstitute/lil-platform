@@ -1,0 +1,11 @@
+files: [activities.csv]
+steps:
+  - {en: "Run `lil-check seed grc-g2`. Read `GRC/G2/activities.csv`."}
+  - {en: "Write `GRC/G2/functions.csv` (`id,function`) with `govern`, `identify`, `protect`, `detect`, `respond`, `recover`."}
+  - {en: "Run `lil-check grc-g2-m1`."}
+seed_rules: []
+expected:
+  - "14+ of 16 right."
+rubric:
+  - {criterion: "Correct functions", weight: 80}
+  - {criterion: "Variation", weight: 20}

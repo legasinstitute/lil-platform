@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A DPIA is needed before…"}
+    options: {en: ["high-risk processing such as tracking workers", "printing a letter", "every email"]}
+    answer: 0
+    feedback: {en: "High risk."}
+  - id: q2
+    type: single
+    prompt: {en: "ROPA records…"}
+    options: {en: ["purpose, basis, data, recipients, retention, security", "only names", "passwords"]}
+    answer: 0
+    feedback: {en: "Accountability."}
+  - id: q3
+    type: single
+    prompt: {en: "Necessity asks…"}
+    options: {en: ["is there a less intrusive way", "how much it costs", "who built it"]}
+    answer: 0
+    feedback: {en: "Proportionality."}
+licence: CC-BY-SA-4.0

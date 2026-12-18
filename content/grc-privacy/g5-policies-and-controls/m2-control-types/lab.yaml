@@ -1,0 +1,11 @@
+files: [controls.csv]
+steps:
+  - {en: "Read `GRC/G5/controls.csv`."}
+  - {en: "Write `GRC/G5/control-types.csv` (`id,function,category`)."}
+  - {en: "Run `lil-check grc-g5-m2`."}
+seed_rules: []
+expected:
+  - "10+ of 12 right."
+rubric:
+  - {criterion: "Correct types", weight: 70}
+  - {criterion: "Layered example", weight: 30}

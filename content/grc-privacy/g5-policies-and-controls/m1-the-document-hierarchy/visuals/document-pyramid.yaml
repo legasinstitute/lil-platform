@@ -1,0 +1,9 @@
+kind: pyramid
+budget_kb: 100
+steps:
+  - {en: "Policy"}
+  - {en: "Standards"}
+  - {en: "Procedures"}
+  - {en: "Guidelines (advice)"}
+text_alternative: true
+status: to-build

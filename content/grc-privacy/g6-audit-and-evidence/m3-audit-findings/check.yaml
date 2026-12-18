@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Criteria in a finding are…"}
+    options: {en: ["what should be", "what was found", "who is to blame"]}
+    answer: 0
+    feedback: {en: "The rule."}
+  - id: q2
+    type: single
+    prompt: {en: "Findings should name…"}
+    options: {en: ["facts and IDs, not blame individuals", "the guilty person", "nothing specific"]}
+    answer: 0
+    feedback: {en: "Fair."}
+  - id: q3
+    type: single
+    prompt: {en: "A recommendation should be…"}
+    options: {en: ["practical with an owner", "vague", "punitive"]}
+    answer: 0
+    feedback: {en: "Actionable."}
+licence: CC-BY-SA-4.0

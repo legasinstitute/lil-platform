@@ -1,0 +1,9 @@
+kind: bar-chart
+budget_kb: 100
+steps:
+  - {en: "Current level"}
+  - {en: "Target level"}
+  - {en: "Gap"}
+  - {en: "Priority score"}
+text_alternative: true
+status: to-build

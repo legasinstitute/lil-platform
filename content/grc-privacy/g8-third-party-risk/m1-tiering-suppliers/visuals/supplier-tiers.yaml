@@ -1,0 +1,9 @@
+kind: pyramid
+budget_kb: 100
+steps:
+  - {en: "Critical: full assessment"}
+  - {en: "High: questionnaire and evidence"}
+  - {en: "Medium: short questionnaire"}
+  - {en: "Low: basic checks"}
+text_alternative: true
+status: to-build

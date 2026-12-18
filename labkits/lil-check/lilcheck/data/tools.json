@@ -49,6 +49,15 @@
     ]
    }
   },
+  "grc-privacy": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "libreoffice"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "it-support": {
    "before_week_1": [
     "labkit-essentials",

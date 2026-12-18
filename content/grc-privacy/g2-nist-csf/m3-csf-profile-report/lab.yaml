@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `GRC/G2/csf-profile.md` (300+ words) with sections Summary, Scope, Current profile, Target profile, Gaps and priorities, Roadmap, naming your top three category codes."}
+  - {en: "Run `lil-check grc-g2-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Complete sections; priorities linked to business risk; realistic roadmap."
+rubric:
+  - {criterion: "Clarity for management", weight: 35}
+  - {criterion: "Priorities and reasoning", weight: 35}
+  - {criterion: "Roadmap realism", weight: 30}

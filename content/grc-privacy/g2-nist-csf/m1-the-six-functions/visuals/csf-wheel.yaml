@@ -1,0 +1,11 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "Govern"}
+  - {en: "Identify"}
+  - {en: "Protect"}
+  - {en: "Detect"}
+  - {en: "Respond"}
+  - {en: "Recover"}
+text_alternative: true
+status: to-build

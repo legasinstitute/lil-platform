@@ -1,0 +1,11 @@
+files: [ai-uses.csv]
+steps:
+  - {en: "Run `lil-check seed grc-g9`. Read `GRC/G9/ai-uses.csv`."}
+  - {en: "Write `GRC/G9/ai-tiers.csv` (`id,tier`) with `prohibited`, `high`, `limited`, `minimal`."}
+  - {en: "Run `lil-check grc-g9-m1`."}
+seed_rules: []
+expected:
+  - "7+ of 8 right."
+rubric:
+  - {criterion: "Correct tiers", weight: 80}
+  - {criterion: "Variation", weight: 20}

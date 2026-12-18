@@ -1,0 +1,11 @@
+files: [treatment-cases.csv]
+steps:
+  - {en: "Read `GRC/G4/treatment-cases.csv`."}
+  - {en: "Write `GRC/G4/treatments.csv` (`id,treatment`) with `mitigate`, `transfer`, `avoid`, `accept`."}
+  - {en: "Run `lil-check grc-g4-m2`."}
+seed_rules: []
+expected:
+  - "7+ of 8 right."
+rubric:
+  - {criterion: "Correct treatments", weight: 70}
+  - {criterion: "Acceptance record", weight: 30}

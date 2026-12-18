@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "NIST CSF 2.0 has how many functions?"}, options: {en: ["six", "five", "four"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Supply chain risk management sits in…"}, options: {en: ["Govern", "Detect", "Recover"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Log monitoring belongs to…"}, options: {en: ["Detect", "Protect", "Govern"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Restoring from backup belongs to…"}, options: {en: ["Recover", "Identify", "Govern"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "PR.AA covers…"}, options: {en: ["identity, authentication and access", "awareness training", "asset inventory"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A current profile shows…"}, options: {en: ["where you are now", "where you want to be", "the budget"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Priority score in this course is…"}, options: {en: ["gap times importance", "target plus current", "importance minus gap"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "CSF is…"}, options: {en: ["voluntary and free", "a paid certification", "a Nigerian law"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Before ordering priorities also check…"}, options: {en: ["dependencies and quick wins", "font sizes", "staff birthdays"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Profile reports are written for…"}, options: {en: ["non-specialist decision makers", "only engineers", "customers"]}, answer: 0}

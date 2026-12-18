@@ -1,0 +1,9 @@
+kind: cycle
+budget_kb: 100
+steps:
+  - {en: "Plan: 4, 5, 6"}
+  - {en: "Do: 7, 8"}
+  - {en: "Check: 9"}
+  - {en: "Act: 10"}
+text_alternative: true
+status: to-build

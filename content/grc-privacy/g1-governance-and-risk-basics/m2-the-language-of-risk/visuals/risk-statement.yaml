@@ -1,0 +1,8 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Threat"}
+  - {en: "because Vulnerability"}
+  - {en: "leading to Impact"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `GRC/G5/access-control-policy.md`, `GRC/G5/acceptable-use-policy.md` and `GRC/G5/backup-policy.md` (250+ words each) with Version and Owner lines and sections Purpose, Scope, Policy statements, Roles, Exceptions, Review."}
+  - {en: "Run `lil-check grc-g5-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Three complete, testable policies."
+rubric:
+  - {criterion: "Testable statements", weight: 40}
+  - {criterion: "Template completeness", weight: 30}
+  - {criterion: "Clarity", weight: 30}

@@ -1,0 +1,11 @@
+files: [activities.csv]
+steps:
+  - {en: "Run `lil-check seed grc-g1` and read `GRC/G1/activities.csv`."}
+  - {en: "Write `GRC/G1/lines.csv` (`id,line`) with `first`, `second` or `third`."}
+  - {en: "Run `lil-check grc-g1-m1`."}
+seed_rules: []
+expected:
+  - "9+ of 10 right."
+rubric:
+  - {criterion: "Correct lines", weight: 80}
+  - {criterion: "Variation", weight: 20}

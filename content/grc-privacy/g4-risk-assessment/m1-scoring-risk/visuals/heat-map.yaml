@@ -1,0 +1,9 @@
+kind: grid
+budget_kb: 100
+steps:
+  - {en: "Impact 1-5 across"}
+  - {en: "Likelihood 1-5 down"}
+  - {en: "Cells coloured by rating"}
+  - {en: "Risk IDs placed"}
+text_alternative: true
+status: to-build

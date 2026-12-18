@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A board briefing should end with…"}
+    options: {en: ["the decisions needed", "a glossary", "a joke"]}
+    answer: 0
+    feedback: {en: "Ask clearly."}
+  - id: q2
+    type: single
+    prompt: {en: "Boards decide on…"}
+    options: {en: ["risk appetite and budget", "firewall rules", "printer drivers"]}
+    answer: 0
+    feedback: {en: "Governance."}
+  - id: q3
+    type: single
+    prompt: {en: "Jargon in board papers should be…"}
+    options: {en: ["avoided", "maximised", "in footnotes only"]}
+    answer: 0
+    feedback: {en: "Plain words."}
+licence: CC-BY-SA-4.0

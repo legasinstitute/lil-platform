@@ -33,5 +33,6 @@ courses:
   computing-core: {kit: labkit-essentials, before_week_1: [labkit-essentials, git, python, vscodium, wsl, linux-cli, pip-cc], later: {w04: [wireshark], w05: [github], w08: [sqlite]}}
   ai-for-everyone: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice, ai-assistant], later: {}}
   it-support: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, vscodium], later: {u4: [wsl, linux-cli]}}
+  grc-privacy: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice], later: {}}
   productivity-office: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice], later: {}}
   security-operations: {kit: labkit-essentials, before_week_1: [labkit-essentials, git, python, vscodium, wsl, linux-cli, pip-cc, pip-soc, duckdb-cli, wireshark, sigma-cli, github], later: {s2: [zeek-optional], s3: [navigator]}, optional: [wazuh-optional]}

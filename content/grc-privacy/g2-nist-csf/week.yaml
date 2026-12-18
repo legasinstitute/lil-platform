@@ -1,0 +1,5 @@
+id: g2-nist-csf
+title: {en: "G2 NIST CSF 2.0 (weeks 3-4)"}
+missions: [m1-the-six-functions, m2-current-and-target-profiles, m3-csf-profile-report]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The SoA lists…"}
+    options: {en: ["controls, applicability, justification and status", "staff salaries", "only implemented controls"]}
+    answer: 0
+    feedback: {en: "All controls."}
+  - id: q2
+    type: single
+    prompt: {en: "Exclusions must be…"}
+    options: {en: ["justified", "hidden", "random"]}
+    answer: 0
+    feedback: {en: "Auditors check."}
+  - id: q3
+    type: single
+    prompt: {en: "A scope names…"}
+    options: {en: ["offices, services, systems and interfaces", "only the CEO", "nothing"]}
+    answer: 0
+    feedback: {en: "Boundaries."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: g8-third-party-risk
+title: {en: "G8 Third-party risk (weeks 15-16)"}
+missions: [m1-tiering-suppliers, m2-reviewing-a-questionnaire, m3-vendor-risk-assessment]
+check: week-check.yaml
+module_proof: true

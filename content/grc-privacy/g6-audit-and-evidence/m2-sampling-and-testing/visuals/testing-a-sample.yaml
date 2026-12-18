@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Pick sampled ID"}
+  - {en: "Find record"}
+  - {en: "Compare with criteria"}
+  - {en: "Record result"}
+text_alternative: true
+status: to-build

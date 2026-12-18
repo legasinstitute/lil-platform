@@ -1,0 +1,11 @@
+kind: table
+budget_kb: 100
+steps:
+  - {en: "Consent"}
+  - {en: "Contract"}
+  - {en: "Legal obligation"}
+  - {en: "Vital interests"}
+  - {en: "Public task"}
+  - {en: "Legitimate interests"}
+text_alternative: true
+status: to-build

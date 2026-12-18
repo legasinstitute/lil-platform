@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A supplier whose failure stops deliveries is…"}
+    options: {en: ["critical", "low", "medium"]}
+    answer: 0
+    feedback: {en: "Criticality."}
+  - id: q2
+    type: single
+    prompt: {en: "Assessment depth depends on…"}
+    options: {en: ["the tier", "the supplier's logo", "alphabetical order"]}
+    answer: 0
+    feedback: {en: "Proportionate."}
+  - id: q3
+    type: single
+    prompt: {en: "Third-party risk management includes…"}
+    options: {en: ["tiering, assessing, contracting, monitoring, offboarding", "only signing contracts", "nothing after signing"]}
+    answer: 0
+    feedback: {en: "Lifecycle."}
+licence: CC-BY-SA-4.0

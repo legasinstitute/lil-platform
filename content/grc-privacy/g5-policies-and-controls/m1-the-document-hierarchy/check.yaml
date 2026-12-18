@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A policy is…"}
+    options: {en: ["a short mandatory statement of intent", "a list of steps", "optional advice"]}
+    answer: 0
+    feedback: {en: "High level."}
+  - id: q2
+    type: single
+    prompt: {en: "A guideline is…"}
+    options: {en: ["recommended, not mandatory", "mandatory", "a law"]}
+    answer: 0
+    feedback: {en: "Advice."}
+  - id: q3
+    type: single
+    prompt: {en: "Step-by-step instructions are a…"}
+    options: {en: ["procedure", "policy", "standard"]}
+    answer: 0
+    feedback: {en: "How to."}
+licence: CC-BY-SA-4.0

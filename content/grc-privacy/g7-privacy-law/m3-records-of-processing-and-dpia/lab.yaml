@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Write `GRC/G7/ropa.csv` with at least six processing activities and all eight columns."}
+  - {en: "Write `GRC/G7/dpia.md` (350+ words) for the driver-tracking app with sections Description, Necessity, Risks to people, Measures, Residual risk, Decision."}
+  - {en: "Run `lil-check grc-g7-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Six complete ROPA rows; thorough DPIA with decision."
+rubric:
+  - {criterion: "ROPA completeness", weight: 35}
+  - {criterion: "DPIA risks and measures", weight: 45}
+  - {criterion: "Decision reasoning", weight: 20}

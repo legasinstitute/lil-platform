@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Reliable evidence is…"}, options: {en: ["independent or system-generated", "a verbal statement", "a blank form"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Relevant evidence shows…"}, options: {en: ["the control itself", "something nearby", "the auditor's office"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A population is…"}, options: {en: ["all items the control applied to", "the sample", "the audit team"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Exceptions are…"}, options: {en: ["sampled items that fail the criteria", "items not sampled", "good results"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Design testing checks…"}, options: {en: ["whether the control is well designed", "the logo", "salaries"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Operating effectiveness checks…"}, options: {en: ["whether it worked over the period", "the colour scheme", "the budget"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "The 'Effect' part describes…"}, options: {en: ["the risk or impact", "the policy", "the auditor"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Findings are rated…"}, options: {en: ["high, medium or low", "A to Z", "never"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Management responses include…"}, options: {en: ["actions and due dates", "excuses only", "nothing"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "During testing you…"}, options: {en: ["record facts as found", "change records", "ignore failures"]}, answer: 0}

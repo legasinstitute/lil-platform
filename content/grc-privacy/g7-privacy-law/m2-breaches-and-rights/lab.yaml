@@ -1,0 +1,13 @@
+files: [breaches.csv]
+steps:
+  - {en: "Read `GRC/G7/breaches.csv`."}
+  - {en: "Write `GRC/G7/breach-decisions.csv` (`id,notify_regulator`) with `yes` or `no`."}
+  - {en: "Draft `GRC/G7/breach-notice.md` for X2: what happened, data affected, steps taken, contact, and when it is sent relative to the 72-hour clock."}
+  - {en: "Run `lil-check grc-g7-m2`."}
+seed_rules: []
+expected:
+  - "6 decisions right; complete notice."
+rubric:
+  - {criterion: "Correct decisions", weight: 45}
+  - {criterion: "Notice quality", weight: 35}
+  - {criterion: "Staff message", weight: 20}

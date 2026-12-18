@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A risk owner should be…"}
+    options: {en: ["a role with authority over the risk", "the IT team in general", "an external auditor"]}
+    answer: 0
+    feedback: {en: "Accountable."}
+  - id: q2
+    type: single
+    prompt: {en: "Residual score must be…"}
+    options: {en: ["no higher than inherent", "always zero", "higher than inherent"]}
+    answer: 0
+    feedback: {en: "Controls reduce."}
+  - id: q3
+    type: single
+    prompt: {en: "Registers are reviewed…"}
+    options: {en: ["regularly and after major changes", "once ever", "only by auditors"]}
+    answer: 0
+    feedback: {en: "Living document."}
+licence: CC-BY-SA-4.0

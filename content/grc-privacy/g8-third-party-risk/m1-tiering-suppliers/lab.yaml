@@ -1,0 +1,11 @@
+files: [vendors.csv]
+steps:
+  - {en: "Run `lil-check seed grc-g8`. Read `GRC/G8/vendors.csv`."}
+  - {en: "Write `GRC/G8/tiers.csv` (`id,tier`) with `critical`, `high`, `medium`, `low`."}
+  - {en: "Run `lil-check grc-g8-m1`."}
+seed_rules: []
+expected:
+  - "7+ of 8 right."
+rubric:
+  - {criterion: "Correct tiers", weight: 80}
+  - {criterion: "Variation", weight: 20}

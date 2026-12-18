@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `GRC/CAP/board-briefing.md` (400+ words) with sections Summary, Top risks, Compliance, Decisions needed, mentioning risk appetite and costs."}
+  - {en: "Run `lil-check grc-cap-m2`, then submit the capstone for tutor review."}
+seed_rules: []
+expected:
+  - "Clear briefing with decisions; confident defence."
+rubric:
+  - {criterion: "Clarity for the board", weight: 40}
+  - {criterion: "Decisions and costs", weight: 30}
+  - {criterion: "Defence in review", weight: 30}

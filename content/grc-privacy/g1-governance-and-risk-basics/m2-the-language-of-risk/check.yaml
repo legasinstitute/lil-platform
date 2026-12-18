@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "'No MFA on email' is a…"}
+    options: {en: ["vulnerability", "threat", "control"]}
+    answer: 0
+    feedback: {en: "A weakness."}
+  - id: q2
+    type: single
+    prompt: {en: "A full risk statement includes…"}
+    options: {en: ["threat, vulnerability and impact", "only the threat", "only a control"]}
+    answer: 0
+    feedback: {en: "Three parts."}
+  - id: q3
+    type: single
+    prompt: {en: "Risk appetite is…"}
+    options: {en: ["how much risk the board accepts", "the number of risks", "the cost of controls"]}
+    answer: 0
+    feedback: {en: "Governance decision."}
+licence: CC-BY-SA-4.0

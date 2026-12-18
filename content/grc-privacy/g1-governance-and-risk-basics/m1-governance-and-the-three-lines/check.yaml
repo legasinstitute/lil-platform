@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Internal audit is the…"}
+    options: {en: ["third line", "first line", "second line"]}
+    answer: 0
+    feedback: {en: "Independent assurance."}
+  - id: q2
+    type: single
+    prompt: {en: "IT administrators applying updates are…"}
+    options: {en: ["first line", "second line", "third line"]}
+    answer: 0
+    feedback: {en: "They run operations."}
+  - id: q3
+    type: single
+    prompt: {en: "Who sets risk appetite?"}
+    options: {en: ["the board", "the newest employee", "the external auditor"]}
+    answer: 0
+    feedback: {en: "Governance."}
+licence: CC-BY-SA-4.0

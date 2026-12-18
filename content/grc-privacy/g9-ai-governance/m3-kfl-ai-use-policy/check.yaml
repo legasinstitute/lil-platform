@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Personal data in unapproved AI tools is…"}
+    options: {en: ["prohibited", "encouraged", "required"]}
+    answer: 0
+    feedback: {en: "Data rules."}
+  - id: q2
+    type: single
+    prompt: {en: "Decisions affecting people need…"}
+    options: {en: ["human review", "no review", "a faster model"]}
+    answer: 0
+    feedback: {en: "Oversight."}
+  - id: q3
+    type: single
+    prompt: {en: "An AI inventory records…"}
+    options: {en: ["systems, tiers, owners and review dates", "staff birthdays", "passwords"]}
+    answer: 0
+    feedback: {en: "Govern."}
+licence: CC-BY-SA-4.0

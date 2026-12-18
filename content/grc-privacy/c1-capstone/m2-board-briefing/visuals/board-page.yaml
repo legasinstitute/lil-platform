@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Summary"}
+  - {en: "Top risks"}
+  - {en: "Compliance"}
+  - {en: "Decisions needed"}
+text_alternative: true
+status: to-build

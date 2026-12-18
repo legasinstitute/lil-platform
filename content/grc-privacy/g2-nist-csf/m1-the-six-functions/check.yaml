@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The function added in CSF 2.0 is…"}
+    options: {en: ["Govern", "Detect", "Recover"]}
+    answer: 0
+    feedback: {en: "At the centre."}
+  - id: q2
+    type: single
+    prompt: {en: "MFA for remote access belongs to…"}
+    options: {en: ["Protect", "Detect", "Recover"]}
+    answer: 0
+    feedback: {en: "PR.AA."}
+  - id: q3
+    type: single
+    prompt: {en: "The CSF is…"}
+    options: {en: ["a voluntary common language", "a law everywhere", "a certification"]}
+    answer: 0
+    feedback: {en: "Framework."}
+licence: CC-BY-SA-4.0

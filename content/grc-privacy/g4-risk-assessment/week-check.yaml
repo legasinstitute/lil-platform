@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Risk score in this course is…"}, options: {en: ["likelihood times impact", "likelihood plus impact", "impact minus likelihood"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "A score of 12 is…"}, options: {en: ["high", "low", "critical"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A score of 25 is…"}, options: {en: ["critical", "medium", "low"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Inherent risk is…"}, options: {en: ["before controls", "after controls", "the appetite"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "The most common treatment is…"}, options: {en: ["mitigate", "avoid", "ignore"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Transferring risk does not transfer…"}, options: {en: ["accountability for customers' data", "financial loss", "insurance premiums"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Accepting a risk requires…"}, options: {en: ["documented approval by the owner", "nothing", "a supplier signature"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A risk owner is…"}, options: {en: ["a role with authority", "any staff member", "the auditor"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Heat maps place risks by…"}, options: {en: ["likelihood and impact", "date and office", "cost and supplier"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Quantitative risk analysis expresses risk in…"}, options: {en: ["money or probabilities", "colours only", "words only"]}, answer: 0}
