@@ -16,6 +16,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from course_layout import body, mission_title, week_dirs  # noqa: E402
 from export_moodle import _add  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +47,7 @@ def bundle(course_dir, errors):
     outcomes = "\n".join(f"- {o}" for o in (c.get("outcomes") or {}).get("en", []))
     summary = f"{_title(c.get('story'))}\n\n**What you will be able to do**\n\n{outcomes}\n\n**Award:** {_title(c.get('award'))}"
     sections = []
-    for week in sorted(p for p in course_dir.iterdir() if p.is_dir() and (p / "week.yaml").is_file()):
+    for week in week_dirs(course_dir):
         w = _y(week / "week.yaml")
         acts = []
         for mid in w.get("missions", []):
@@ -55,8 +56,8 @@ def bundle(course_dir, errors):
             if not md:
                 errors.append(f"{m}: missing en.md")
                 continue
-            title = md.splitlines()[0].lstrip("# ").strip() if md.startswith("#") else mid
-            acts.append({"kind": "page", "idnumber": f"{cid}-{week.name}-{mid}", "name": title, "markdown": md})
+            title = mission_title(m / "en.md", mid)
+            acts.append({"kind": "page", "idnumber": f"{cid}-{week.name}-{mid}", "name": title, "markdown": body(md)})
             ck = m / "check.yaml"
             if ck.is_file():
                 qs = _y(ck).get("questions") or []
