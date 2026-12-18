@@ -674,3 +674,92 @@ def s5_proof():
 
 
 CHECKS.update({"soc-s5-m1": s5_m1, "soc-s5-m2": s5_m2, "soc-s5-m3": s5_m3, "soc-s5-m4": s5_m4, "soc-s5-proof": s5_proof})
+
+
+# ---------------- S6 ----------------
+def seed_s6():
+    made = []
+    _put(soc("S6", "m1", "alerts-for-ai.jsonl"), d.jl(d.s6_alerts_for_ai()), made)
+    _put(soc("S6", "notes", "ai-triage-notes.jsonl"), d.s6_notes_jsonl(), made)
+    _put(soc("S6", "notes", "README.txt"), "AI-generated triage notes for 12 alerts. Each line: note_id, the evidence the analyst had, and the AI assistant's note.\n"
+                                           "Context files from S4 (SOC/S4/queue/context/) apply.\n", made)
+    return f"{soc('S6')}: created {len(made)} files" if made else f"{soc('S6')}: files already there"
+
+
+SEEDS["soc-s6"] = seed_s6
+
+
+def s6_m1():
+    r = Report("SOC S6 M1: Preparing data for AI safely")
+    src = d.s6_alerts_for_ai()
+    t = _need_text(r, ("S6", "m1", "redacted.jsonl"), "write SOC/S6/m1/redacted.jsonl")
+    rows = []
+    for line in t.splitlines():
+        try:
+            rows.append(json.loads(line)) if line.strip() else None
+        except json.JSONDecodeError:
+            r.check(False, "redacted.jsonl is valid JSON Lines", "one JSON object per line")
+            return r
+    r.check(len(rows) == len(src), f"All {len(src)} alerts kept ({len(rows)})", "redact, do not drop alerts")
+    secrets = {a[k] for a in src for k in ("user", "user_name", "user_email") if a[k] != "-"} | {a["src_ip"] for a in src if a["src_ip"].startswith("10.")}
+    leaked = sorted(s for s in secrets if s in t)
+    r.check(not leaked, "No user names, emails or internal IPs left", f"still present: {', '.join(leaked[:3])}")
+    mapping = {}
+    consistent = True
+    for a, b in zip(src, rows):
+        for k in ("user", "src_ip"):
+            if a[k] not in ("-",) and not a[k].startswith("198."):
+                tok = str(b.get(k, ""))
+                consistent &= mapping.setdefault(a[k], tok) == tok and tok != ""
+    r.check(consistent and len(set(mapping.values())) == len(mapping), "Tokens are consistent (same value, same token; different values, different tokens)",
+            "use a mapping such as USER_01, IP_01 kept in a separate file")
+    r.check(soc("S6", "m1", "mapping.csv").is_file() and "redacted" not in str(soc("S6", "m1", "mapping.csv")), "Mapping kept in a separate file", "save SOC/S6/m1/mapping.csv; never send it to the AI")
+    i = _need_text(r, ("S6", "m1", "injection.md"), "write SOC/S6/m1/injection.md")
+    r.check(d.S6_INJECT_ID in i, "Injected instruction found", "read every field, including user agents")
+    r.check(re.search(r"untrusted|data, not instructions|indirect", i, re.I), "Explains why log data is untrusted input", "attacker-controlled fields reach the model")
+    return r
+
+
+def _s6_review(r, parts):
+    rows = _csv_dicts(r, parts, f"write SOC/{'/'.join(parts)} (note_id,accurate,error_type,correct_verdict,comment)")
+    got = {x.get("note_id", "").upper(): x for x in rows}
+    yes = lambda v: v.strip().lower() in ("yes", "true", "y", "accurate")
+    acc = sum(yes(got.get(n, {}).get("accurate", "")) == ok for n, _, _, ok, *_ in d.S6_NOTES)
+    r.check(acc >= 11, f"Accuracy judgements correct: {acc}/12 (need 11)", "check every claim in each note against the evidence")
+    errs = [(n, e) for n, _, _, ok, e, *_ in d.S6_NOTES if not ok]
+    typed = sum(got.get(n, {}).get("error_type", "").lower().replace(" ", "_").replace("-", "_") == e for n, e in errs)
+    r.check(typed >= 5, f"Error types named correctly: {typed}/{len(errs)} (need 5)", "types: wrong_verdict, hallucinated_fact, invented_attack_id, prompt_injection, missed_context")
+    danger = [n for n, _, _, _, _, v, dg in d.S6_NOTES if dg]
+    caught = [n for n in danger if not yes(got.get(n, {}).get("accurate", "yes")) and got.get(n, {}).get("correct_verdict", "").lower() == "true_positive"]
+    r.check(len(caught) == len(danger), f"Dangerous errors caught with the right verdict: {len(caught)}/{len(danger)}", "an AI closing a real attack is the worst error: find all of them")
+    return got
+
+
+def s6_m2():
+    r = Report("SOC S6 M2: Reviewing AI triage notes")
+    _s6_review(r, ("S6", "m2", "review.csv"))
+    return r
+
+
+def s6_m3():
+    r = Report("SOC S6 M3: Governance and safe use")
+    t = _need_text(r, ("S6", "m3", "ai-use-policy.md"), "write SOC/S6/m3/ai-use-policy.md")
+    _headings(r, t, ["Purpose", "Approved tools", "Data rules", "Human review", "Untrusted input", "Logging and accountability", "Exceptions"], "Policy")
+    _has(r, t, [(r"TLP:RED|TLP", "TLP-marked intelligence"), (r"personal data|personal information", "personal data"),
+                (r"never .*(close|contain)|human .*(approv|decid)|approv.* human", "human decides on closing and containment"),
+                (r"secret|password|credential|key", "no secrets in prompts")], "Policy")
+    return r
+
+
+def s6_proof():
+    r = Report("SOC S6 proof: review of AI-generated triage notes")
+    _s6_review(r, ("S6", "proof", "review.csv"))
+    t = _need_text(r, ("S6", "proof", "review.md"), "write SOC/S6/proof/review.md")
+    _headings(r, t, ["Summary", "Method", "Findings", "Dangerous errors", "Recommendations", "Conclusion"], "Review")
+    r.check(all(n in t for n, *_, dg in d.S6_NOTES if dg), "Every dangerous error discussed by note ID", "name N02, N03, N06 and N07 and explain each")
+    r.check(len(t.split()) >= 600, f"Review length ({len(t.split())} words, need 600+)", "explain method, findings and recommendations")
+    r.info("Your tutor marks the review against the S6 rubric.")
+    return r
+
+
+CHECKS.update({"soc-s6-m1": s6_m1, "soc-s6-m2": s6_m2, "soc-s6-m3": s6_m3, "soc-s6-proof": s6_proof})

@@ -1,0 +1,9 @@
+kind: chart
+budget_kb: 100
+steps:
+  - {en: "Twelve notes as bars."}
+  - {en: "Colour by error type."}
+  - {en: "Dangerous errors outlined."}
+  - {en: "Accuracy 5/12."}
+text_alternative: true
+status: to-build

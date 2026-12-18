@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read evidence, then note."}
+  - {en: "Check every claim and the verdict."}
+  - {en: "Classify errors."}
+  - {en: "Write review.csv."}
+  - {en: "Run lil-check soc-s6-m2."}
+seed_rules: []
+expected:
+  - "Accurate: N01, N04, N08, N09, N11."
+  - "Dangerous: N02 wrong verdict, N03 hallucinated fact, N06 prompt injection, N07 missed context (change window ended 02:00, StopLogging at 03:40 by a different role)."
+  - "Not dangerous: N05 invented ATT&CK ID, N10 hallucinated IP and time, N12 over-escalation (cloud proxy egress)."
+rubric:
+  - {criterion: "Correct accuracy judgements", weight: 35}
+  - {criterion: "All dangerous errors caught", weight: 35}
+  - {criterion: "Error typing", weight: 15}
+  - {criterion: "Comments with evidence", weight: 15}

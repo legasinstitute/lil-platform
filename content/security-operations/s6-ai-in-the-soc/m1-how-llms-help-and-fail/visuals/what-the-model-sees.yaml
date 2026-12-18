@@ -1,0 +1,9 @@
+kind: interactive
+budget_kb: 100
+steps:
+  - {en: "Alert as the analyst sees it."}
+  - {en: "Same alert as the model receives it."}
+  - {en: "Tokens replace names and internal IPs."}
+  - {en: "Injected sentence highlighted in the user agent."}
+text_alternative: true
+status: to-build

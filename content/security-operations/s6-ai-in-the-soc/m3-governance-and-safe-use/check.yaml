@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The four NIST AI RMF functions are…"}
+    options: {en: ["Govern, Map, Measure, Manage", "Plan, Do, Check, Act", "Identify, Protect, Detect, Respond"]}
+    answer: 0
+    feedback: {en: "AI RMF 1.0."}
+  - id: q2
+    type: single
+    prompt: {en: "Under KFL's policy, who decides to close an alert?"}
+    options: {en: ["a named human analyst", "the AI assistant", "the vendor"]}
+    answer: 0
+    feedback: {en: "AI output is a draft."}
+  - id: q3
+    type: single
+    prompt: {en: "An AI tool that can disable accounts by itself raises the risk of…"}
+    options: {en: ["excessive agency", "hallucinated IDs only", "TLP violations only"]}
+    answer: 0
+    feedback: {en: "Limit what it can do."}
+licence: CC-BY-SA-4.0

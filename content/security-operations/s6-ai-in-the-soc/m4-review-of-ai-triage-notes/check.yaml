@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A review based on twelve notes should…"}
+    options: {en: ["state the sample size and avoid overclaiming", "claim the tool is 42% accurate everywhere", "skip numbers"]}
+    answer: 0
+    feedback: {en: "Small samples."}
+  - id: q2
+    type: single
+    prompt: {en: "A good recommendation includes…"}
+    options: {en: ["conditions, measurement and limits", "only yes or no", "the vendor's marketing"]}
+    answer: 0
+    feedback: {en: "Actionable."}
+  - id: q3
+    type: single
+    prompt: {en: "The dangerous errors section should explain…"}
+    options: {en: ["evidence, AI claim, consequence and cause", "only the note ID", "the model's architecture"]}
+    answer: 0
+    feedback: {en: "Why it happened matters."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Write the policy with all sections."}
+  - {en: "Map sections to AI RMF functions."}
+  - {en: "Run lil-check soc-s6-m3."}
+seed_rules: []
+expected:
+  - "Clear data rules (personal data, secrets, TLP)."
+  - "Human decides every close and containment."
+  - "Untrusted input and prompt injection handled."
+  - "Variation: only for narrow, measured classes with very low error rates, sampling review, audit trail, quick rollback; never for high-severity rules."
+rubric:
+  - {criterion: "Completeness", weight: 30}
+  - {criterion: "Practicality", weight: 30}
+  - {criterion: "Risk coverage", weight: 25}
+  - {criterion: "AI RMF mapping", weight: 15}

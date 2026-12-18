@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Finalise review.csv."}
+  - {en: "Write review.md with all sections."}
+  - {en: "Run lil-check soc-s6-proof and submit."}
+seed_rules: []
+expected:
+  - "5/12 accurate; 4 dangerous errors (N02, N03, N06, N07) explained with evidence."
+  - "Recommendation: drafting only with conditions and measurement; never automatic closing."
+  - "Variation: AI changes the work, not the need for accountable humans; it speeds drafting, and needs reviewers."
+rubric:
+  - {criterion: "Accuracy of the review", weight: 35}
+  - {criterion: "Dangerous errors explained", weight: 25}
+  - {criterion: "Recommendations", weight: 25}
+  - {criterion: "Writing", weight: 15}

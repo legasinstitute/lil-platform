@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. The AI triage notes are written for this course.
+references:
+  - {title: "OWASP Top 10 for LLM Applications 2025 (OWASP GenAI Security Project)", url: "https://genai.owasp.org/llm-top-10/", use: "risk names, not copied. VERIFY whether a newer edition is current at launch"}
+  - {title: "NIST AI Risk Management Framework (AI RMF 1.0), NIST AI 100-1, January 2023", url: "https://www.nist.gov/itl/ai-risk-management-framework", use: "functions Govern, Map, Measure, Manage"}
+  - {title: "NIST AI 600-1, Generative AI Profile (July 2024)", url: "https://doi.org/10.6028/NIST.AI.600-1", use: "concepts only"}

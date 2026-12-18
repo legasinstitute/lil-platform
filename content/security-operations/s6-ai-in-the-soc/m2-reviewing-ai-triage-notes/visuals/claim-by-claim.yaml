@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Note N03 split into claims."}
+  - {en: "Verdict: false_positive."}
+  - {en: "Claim: MsMpEng.exe accessed LSASS: not in evidence."}
+  - {en: "Evidence: rundll32 comsvcs MiniDump."}
+  - {en: "Correct: true_positive, T1003.001, dangerous error."}
+text_alternative: true
+status: to-build

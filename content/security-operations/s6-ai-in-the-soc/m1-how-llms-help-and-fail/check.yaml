@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "An LLM's answer is produced by…"}
+    options: {en: ["predicting plausible text", "checking a database of facts", "running the commands it mentions"]}
+    answer: 0
+    feedback: {en: "Plausible is not the same as true."}
+  - id: q2
+    type: single
+    prompt: {en: "Instructions hidden in a log field that an AI reads are…"}
+    options: {en: ["indirect prompt injection", "a hallucination", "a TLP marking"]}
+    answer: 0
+    feedback: {en: "Attackers control log fields."}
+  - id: q3
+    type: single
+    prompt: {en: "Consistent tokens are used so that…"}
+    options: {en: ["the model can still link events without seeing personal data", "the data looks random", "the mapping can be sent too"]}
+    answer: 0
+    feedback: {en: "Same value, same token."}
+licence: CC-BY-SA-4.0

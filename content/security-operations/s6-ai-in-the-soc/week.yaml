@@ -1,0 +1,5 @@
+id: s6-ai-in-the-soc
+title: {en: "S6 AI in the SOC (weeks 21-22)"}
+missions: [m1-how-llms-help-and-fail, m2-reviewing-ai-triage-notes, m3-governance-and-safe-use, m4-review-of-ai-triage-notes]
+check: week-check.yaml
+module_proof: true
