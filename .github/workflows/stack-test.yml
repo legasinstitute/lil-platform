@@ -3,10 +3,10 @@ name: stack-test
 # installs Moodle from the CLI, and checks that every service answers. Secrets are generated per run.
 on:
   pull_request:
-    paths: ["deploy/**", "moodle/**", "identity/**", ".github/workflows/stack-test.yml"]
+    paths: ["deploy/**", "moodle/**", "identity/**", "content/**", "tools/build_moodle_bundle.py", "tools/export_moodle.py", ".github/workflows/stack-test.yml"]
   push:
     branches: [main]
-    paths: ["deploy/**", "moodle/**", "identity/**", ".github/workflows/stack-test.yml"]
+    paths: ["deploy/**", "moodle/**", "identity/**", "content/**", "tools/build_moodle_bundle.py", "tools/export_moodle.py", ".github/workflows/stack-test.yml"]
 permissions:
   contents: read
 jobs:
@@ -44,6 +44,23 @@ jobs:
             --agree-license --fullname="Legas Institute of Learning" --shortname="LIL" \
             --adminuser=admin --adminpass="$ADMIN_PASS" --adminemail=admin@legasinstitute.com
           docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/cron.php --keep-alive=0
+      - name: Import all LIL courses (twice, to prove re-runs are safe)
+        working-directory: deploy
+        run: |
+          pip install --quiet pyyaml==6.0.2
+          python3 ../tools/build_moodle_bundle.py --out /tmp/bundles
+          docker compose cp /tmp/bundles moodle:/tmp/bundles
+          for run in 1 2; do
+            for b in /tmp/bundles/*.json; do
+              docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_import.php --bundle=/tmp/bundles/$(basename "$b")
+            done
+          done
+          q() { docker compose exec -T postgres psql -U postgres -d moodle -tAc "$1"; }
+          test "$(q "SELECT COUNT(*) FROM mdl_course WHERE idnumber IN ('computing-core','digital-essentials','online-safety','security-operations')")" = 4
+          test "$(q "SELECT COUNT(*) FROM mdl_page")" = 111
+          test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 139
+          test "$(q "SELECT COUNT(*) FROM mdl_quiz WHERE sumgrades = 0")" = 0
+          echo "4 courses, 111 pages, 139 quizzes, all quizzes have questions"
       - name: Check Moodle answers with the LIL theme
         run: |
           for i in $(seq 1 30); do curl -fsS http://localhost:8080/login/index.php -o login.html && break; sleep 5; done
