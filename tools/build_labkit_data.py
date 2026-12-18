@@ -13,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "labkits/lil-check/lilcheck/data"
 SOURCES = {
+    "tools.json": "labkits/tools.yaml",
     "os-w01-audit-key.json": "content/online-safety/w01-accounts/m1-how-passwords-are-stolen/files/password-audit-key.yaml",
     "os-w02-emails.json": "content/online-safety/w02-scams/m1-anatomy-of-a-phishing-email/files/phishing-emails.yaml",
     "os-w02-messages.json": "content/online-safety/w02-scams/m2-sms-and-whatsapp-scams/files/messages.yaml",

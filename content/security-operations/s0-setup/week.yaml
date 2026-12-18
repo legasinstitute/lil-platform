@@ -1,0 +1,5 @@
+id: s0-setup
+title: {en: "Before you start: setup"}
+missions: [m0-set-up-your-machine]
+check: none
+generated_from: labkits/tools.yaml

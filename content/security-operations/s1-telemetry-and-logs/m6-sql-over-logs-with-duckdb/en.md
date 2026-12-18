@@ -72,7 +72,7 @@ Three accounts across Lagos, Nairobi and AWS: two already known, one new (a VPN 
 
 ## Lab
 
-1. Install DuckDB (the kit includes it; or `pip install duckdb==1.2.*` pinned per kit) and load the S1 datasets from Missions 1, 3, 4 and 5 plus `SOC/S1/m6/vpn.csv`.
+1. Make sure DuckDB is installed as in the setup mission (`lil-check setup-check security-operations`), then load the S1 datasets from Missions 1, 3, 4 and 5 plus `SOC/S1/m6/vpn.csv`.
 2. Create the normalised `auth` view over at least four sources, all in UTC, users normalised to lower-case short names.
 3. Answer the eight questions in `SOC/S1/m6/questions.md` (from simple counts to multi-source joins and a window function finding "failures followed by success within 5 minutes from the same IP").
 4. Save your SQL in `SOC/S1/m6/answers.sql` with `-- Q1` style comments.
