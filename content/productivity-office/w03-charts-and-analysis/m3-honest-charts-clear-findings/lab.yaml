@@ -1,0 +1,13 @@
+files: [charts-to-critique.csv]
+steps:
+  - {en: "Classify eight charts."}
+  - {en: "Write three or more findings with numbers."}
+  - {en: "Add a separate recommendation."}
+  - {en: "Run lil-check of-w03-m3."}
+seed_rules: []
+expected:
+  - "7+ of 8 chart problems right; findings state total fees and top route with numbers; recommendation separate."
+rubric:
+  - {criterion: "Chart critique", weight: 35}
+  - {criterion: "Findings with numbers and meaning", weight: 45}
+  - {criterion: "Facts vs recommendation", weight: 20}

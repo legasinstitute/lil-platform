@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Column chart of fees by route."}
+  - {en: "Daily parcels pivot and line chart."}
+  - {en: "Titles and axis titles."}
+  - {en: "Run lil-check of-w03-m2."}
+seed_rules: []
+expected:
+  - "Column/bar chart and line chart, both titled with axis labels; value axis from zero."
+rubric:
+  - {criterion: "Right chart for the question", weight: 35}
+  - {criterion: "Titles and labels", weight: 35}
+  - {criterion: "Clean design", weight: 20}
+  - {criterion: "Variation", weight: 10}

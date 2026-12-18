@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "To find the approved version you should…"}
+    options: {en: ["open the files and read status and version", "pick the newest file", "pick the name with FINAL"]}
+    answer: 0
+    feedback: {en: "Content tells the truth."}
+  - id: q2
+    type: single
+    prompt: {en: "Dates in file names should be…"}
+    options: {en: ["YYYY-MM-DD", "DD-MM-YY", "written in words"]}
+    answer: 0
+    feedback: {en: "Sorts correctly."}
+  - id: q3
+    type: single
+    prompt: {en: "You may delete a file when it is…"}
+    options: {en: ["an exact duplicate, and you record it", "old", "a draft"]}
+    answer: 0
+    feedback: {en: "Archive drafts."}
+licence: CC-BY-SA-4.0

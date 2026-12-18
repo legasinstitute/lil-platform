@@ -19,9 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 THEME = ROOT / "moodle" / "theme" / "lil"
 LEARN = "https://learn.legasinstitute.com/"
-ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "computing-core", "security-operations"]
+ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "computing-core", "security-operations"]
 ENTRY = {"open": "Open to everyone", "essentials": "After Digital Essentials (or a placement check)", "computing-core": "After Computing Core"}
-LEVEL = {"digital-essentials": "Foundations", "online-safety": "Foundations", "ai-for-everyone": "Foundations", "computing-core": "Core", "security-operations": "Career path"}
+LEVEL = {"digital-essentials": "Foundations", "online-safety": "Foundations", "ai-for-everyone": "Foundations", "productivity-office": "Foundations", "computing-core": "Core", "security-operations": "Career path"}
 E = html.escape
 
 

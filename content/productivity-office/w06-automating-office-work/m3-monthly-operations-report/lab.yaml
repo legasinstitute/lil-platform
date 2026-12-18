@@ -1,0 +1,15 @@
+files: [deliveries-feb.csv]
+steps:
+  - {en: "Build the workbook."}
+  - {en: "Write the memo and export PDF."}
+  - {en: "Build the briefing."}
+  - {en: "Check consistency."}
+  - {en: "Run lil-check of-w06-m3 and submit."}
+seed_rules: []
+expected:
+  - "Correct February figures by formula; 2+ titled charts; memo with headings, table, page numbers and total fees; 5 to 8 short slides; PDF; numbers consistent across files."
+rubric:
+  - {criterion: "Accurate workbook", weight: 30}
+  - {criterion: "Clear memo", weight: 25}
+  - {criterion: "Effective briefing", weight: 20}
+  - {criterion: "Consistency and checking", weight: 25}

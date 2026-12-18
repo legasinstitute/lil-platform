@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Route in B2"}
+  - {en: "Search Rates column A"}
+  - {en: "Exact match row"}
+  - {en: "Return column 2"}
+  - {en: "Multiply by weight"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,11 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Sender and date"}
+  - {en: "Recipient"}
+  - {en: "Reference"}
+  - {en: "Salutation"}
+  - {en: "Body: why, facts, request"}
+  - {en: "Closing and signature"}
+text_alternative: true
+status: to-build

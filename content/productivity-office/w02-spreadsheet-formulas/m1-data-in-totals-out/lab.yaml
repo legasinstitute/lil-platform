@@ -1,0 +1,15 @@
+files: [deliveries-jan.csv]
+steps:
+  - {en: "Seed and import the CSV."}
+  - {en: "Rename to Data and save as .ods."}
+  - {en: "Build the Summary formulas."}
+  - {en: "Format numbers."}
+  - {en: "Run lil-check of-w02-m1."}
+seed_rules: []
+expected:
+  - "240 rows imported; Summary with 5 labelled formula results matching the data."
+rubric:
+  - {criterion: "Clean import", weight: 25}
+  - {criterion: "Correct formulas", weight: 50}
+  - {criterion: "Formatting and layout", weight: 15}
+  - {criterion: "Variation", weight: 10}

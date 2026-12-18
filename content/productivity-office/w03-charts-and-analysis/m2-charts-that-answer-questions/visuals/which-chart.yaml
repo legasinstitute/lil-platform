@@ -1,0 +1,9 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "Compare categories: column or bar"}
+  - {en: "Change over time: line"}
+  - {en: "Few parts of a whole: pie"}
+  - {en: "Two numbers related: scatter"}
+text_alternative: true
+status: to-build

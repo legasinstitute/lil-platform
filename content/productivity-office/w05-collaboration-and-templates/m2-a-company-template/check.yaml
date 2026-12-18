@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Opening a template…"}
+    options: {en: ["creates a new untitled copy", "edits the template", "deletes it"]}
+    answer: 0
+    feedback: {en: "The template stays safe."}
+  - id: q2
+    type: single
+    prompt: {en: "A date in a template should be…"}
+    options: {en: ["a field", "typed", "left out"]}
+    answer: 0
+    feedback: {en: "Fields update."}
+  - id: q3
+    type: single
+    prompt: {en: "Custom styles are named for…"}
+    options: {en: ["their purpose", "their colour", "the author"]}
+    answer: 0
+    feedback: {en: "KFL Address, KFL Body."}
+licence: CC-BY-SA-4.0

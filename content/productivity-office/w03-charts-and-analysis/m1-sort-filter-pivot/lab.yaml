@@ -1,0 +1,15 @@
+files: [deliveries-jan.csv]
+steps:
+  - {en: "Seed, import and save as analysis.ods."}
+  - {en: "Use AutoFilter, then clear it."}
+  - {en: "Build the route pivot."}
+  - {en: "Check the grand total."}
+  - {en: "Run lil-check of-w03-m1."}
+seed_rules: []
+expected:
+  - "AutoFilter present; pivot with count and sum of fees for each of 6 routes; grand total matches."
+rubric:
+  - {criterion: "Safe sort and filter", weight: 25}
+  - {criterion: "Correct pivot", weight: 50}
+  - {criterion: "Checking", weight: 15}
+  - {criterion: "Variation", weight: 10}

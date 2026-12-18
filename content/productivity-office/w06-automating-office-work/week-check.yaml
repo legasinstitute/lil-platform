@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "To fix hundreds of messy cells you should…"}, options: {en: ["use formulas", "retype them", "ignore them"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "PROPER(TRIM(A2)) turns '  AMINATA  KOROMA ' into…"}, options: {en: ["Aminata Koroma", "AMINATA KOROMA", "aminata koroma"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "The original messy data should be…"}, options: {en: ["kept on its own sheet", "overwritten", "deleted"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Duplicates are easiest to find…"}, options: {en: ["after cleaning", "before cleaning", "by guessing"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Mail merge needs…"}, options: {en: ["a letter with fields and a data source", "a template only", "a slide deck"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Filtering merge records prevents…"}, options: {en: ["letters to the wrong people", "spelling errors", "large files"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "After a merge you should…"}, options: {en: ["spot-check the letters", "send without reading", "delete the template"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A monthly report's numbers should…"}, options: {en: ["match across workbook, memo and slides", "differ between files", "be typed by hand"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Percentage change from 100 to 110 is…"}, options: {en: ["10%", "110%", "1.1%"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Paste Special > Values only is useful to…"}, options: {en: ["freeze cleaned results", "copy formulas", "insert images"]}, answer: 0}

@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Plan a briefing starting from…"}, options: {en: ["the decision you need", "the template colours", "the number of slides"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Each slide should carry…"}, options: {en: ["one idea", "every detail", "three topics"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Words per slide in this course are kept to…"}, options: {en: ["40 or fewer", "200 or more", "exactly 100"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Speaker notes are…"}, options: {en: ["seen by the presenter, not the audience", "printed on every slide", "deleted before presenting"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Slide layouts help because…"}, options: {en: ["every slide gets a real title box", "they add animations", "they make files smaller"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A list of figures on a slide is better shown as…"}, options: {en: ["a chart that makes the point", "smaller text", "a longer list"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Alternative text is for…"}, options: {en: ["people who cannot see the image", "search engines only", "the file name"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Rehearse Timings records…"}, options: {en: ["time spent on each slide", "your voice", "the audience"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Likely manager questions include…"}, options: {en: ["cost, risk and alternatives", "your favourite colour", "the font name"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Online, before presenting you should…"}, options: {en: ["turn off notifications and test the microphone", "share your whole desktop with email open", "skip testing"]}, answer: 0}

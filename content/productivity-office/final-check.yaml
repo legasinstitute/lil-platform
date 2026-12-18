@@ -1,0 +1,15 @@
+# Course completion: all Mission checks, final check (18 questions, 3 per week, pass 70%), and the week 6 project passed by a tutor.
+draw_per_week: 3
+banks:
+  - w01-professional-documents/week-check.yaml
+  - w02-spreadsheet-formulas/week-check.yaml
+  - w03-charts-and-analysis/week-check.yaml
+  - w04-presentations/week-check.yaml
+  - w05-collaboration-and-templates/week-check.yaml
+  - w06-automating-office-work/week-check.yaml
+pass_mark_percent: 70
+attempts: unlimited, new draw each attempt, 24 hours between attempts
+project:
+  mission: w06-automating-office-work/m3-monthly-operations-report
+  reviewed_by: tutor
+award: {en: "Certificate of Participation: Productivity and Office Skills"}

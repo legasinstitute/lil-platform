@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A column chart starting at Le 190,000 instead of zero…"}
+    options: {en: ["exaggerates differences", "is more accurate", "is required"]}
+    answer: 0
+    feedback: {en: "Truncated axis."}
+  - id: q2
+    type: single
+    prompt: {en: "A strong finding includes…"}
+    options: {en: ["a number, a comparison and meaning", "only an adjective", "a joke"]}
+    answer: 0
+    feedback: {en: "Number plus meaning."}
+  - id: q3
+    type: single
+    prompt: {en: "Recommendations should be…"}
+    options: {en: ["separate from facts", "hidden inside facts", "left out always"]}
+    answer: 0
+    feedback: {en: "Keep them apart."}
+licence: CC-BY-SA-4.0

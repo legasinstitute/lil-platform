@@ -1,0 +1,9 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "Manual formatting"}
+  - {en: "Navigator: empty"}
+  - {en: "Styles applied"}
+  - {en: "Navigator: four headings"}
+text_alternative: true
+status: to-build

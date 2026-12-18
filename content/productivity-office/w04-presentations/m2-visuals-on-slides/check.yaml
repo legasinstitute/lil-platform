@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Alternative text should…"}
+    options: {en: ["describe what the image shows or means", "repeat the file name", "be left empty for charts"]}
+    answer: 0
+    feedback: {en: "Say what matters."}
+  - id: q2
+    type: single
+    prompt: {en: "Body text on slides should be at least…"}
+    options: {en: ["24 pt", "10 pt", "8 pt"]}
+    answer: 0
+    feedback: {en: "Readable from the back."}
+  - id: q3
+    type: single
+    prompt: {en: "Before reusing an image from the web you should…"}
+    options: {en: ["check its licence", "resize it", "rename it"]}
+    answer: 0
+    feedback: {en: "Licence first."}
+licence: CC-BY-SA-4.0

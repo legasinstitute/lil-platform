@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Raw data and results should be…"}
+    options: {en: ["on separate sheets", "mixed together", "in one cell"]}
+    answer: 0
+    feedback: {en: "Never type over raw data."}
+  - id: q2
+    type: single
+    prompt: {en: "COUNTIF counts…"}
+    options: {en: ["cells that match a condition", "all numbers", "sheets"]}
+    answer: 0
+    feedback: {en: "Condition."}
+  - id: q3
+    type: single
+    prompt: {en: "A number that shows left-aligned after import is probably…"}
+    options: {en: ["text, not a number", "negative", "a date"]}
+    answer: 0
+    feedback: {en: "Check the import."}
+licence: CC-BY-SA-4.0

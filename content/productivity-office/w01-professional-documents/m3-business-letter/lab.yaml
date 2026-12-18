@@ -1,0 +1,14 @@
+files: [letter-brief.md]
+steps:
+  - {en: "Read the brief."}
+  - {en: "Write the letter with nine parts."}
+  - {en: "Save .odt, export .pdf, save .docx."}
+  - {en: "Run lil-check of-w01-m3."}
+seed_rules: []
+expected:
+  - "All brief facts present; reference; 'Dear Mr Bah' with 'Yours sincerely'; plain English; PDF and DOCX present."
+rubric:
+  - {criterion: "Correct layout", weight: 30}
+  - {criterion: "Content and accuracy", weight: 30}
+  - {criterion: "Plain English", weight: 25}
+  - {criterion: "File formats", weight: 15}

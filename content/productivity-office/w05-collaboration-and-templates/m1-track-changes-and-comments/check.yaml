@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Rejecting a tracked deletion…"}
+    options: {en: ["keeps the original text", "removes the text", "deletes the comment"]}
+    answer: 0
+    feedback: {en: "Reject undoes the change."}
+  - id: q2
+    type: single
+    prompt: {en: "'Accept All' on another party's edits…"}
+    options: {en: ["is risky without reading each change", "is always safe", "is required"]}
+    answer: 0
+    feedback: {en: "Read each one."}
+  - id: q3
+    type: single
+    prompt: {en: "Before sending a final version you should…"}
+    options: {en: ["make sure no tracked changes remain", "add more changes", "remove all comments by others"]}
+    answer: 0
+    feedback: {en: "Clean final."}
+licence: CC-BY-SA-4.0

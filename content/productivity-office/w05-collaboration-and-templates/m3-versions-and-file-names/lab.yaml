@@ -1,0 +1,14 @@
+files: [shared-drive/]
+steps:
+  - {en: "Open each file."}
+  - {en: "Move the approved version to clean/."}
+  - {en: "Archive the others; delete the duplicate."}
+  - {en: "Write versions.csv."}
+  - {en: "Run lil-check of-w05-m3."}
+seed_rules: []
+expected:
+  - "Approved v1.2 alone in clean/ with rule-based name; four archived with rule-based names; duplicate deleted and logged."
+rubric:
+  - {criterion: "Correct version chosen", weight: 40}
+  - {criterion: "Naming rule", weight: 30}
+  - {criterion: "Archive and log", weight: 30}

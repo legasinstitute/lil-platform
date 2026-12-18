@@ -1,0 +1,7 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "List of six figures"}
+  - {en: "One chart with a title that states the point"}
+text_alternative: true
+status: to-build

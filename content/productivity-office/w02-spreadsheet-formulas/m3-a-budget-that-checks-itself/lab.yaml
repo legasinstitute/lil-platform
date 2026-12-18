@@ -1,0 +1,15 @@
+files: [budget-q1.csv]
+steps:
+  - {en: "Import and name the sheet."}
+  - {en: "Add total, variance, share."}
+  - {en: "Add grand total and check cell."}
+  - {en: "Add conditional formatting."}
+  - {en: "Run lil-check of-w02-m3."}
+seed_rules: []
+expected:
+  - "Correct totals, variances and shares; absolute reference in share; overspend highlighted; check cell OK."
+rubric:
+  - {criterion: "Correct calculations", weight: 45}
+  - {criterion: "Absolute references", weight: 20}
+  - {criterion: "Conditional formatting and checks", weight: 25}
+  - {criterion: "Variation", weight: 10}

@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Rehearse twice with timings."}
+  - {en: "Write rehearsal.csv."}
+  - {en: "Write rehearsal notes and likely questions."}
+  - {en: "Export the PDF handout."}
+  - {en: "Run lil-check of-w04-m3."}
+seed_rules: []
+expected:
+  - "Timing per slide totalling 5 to 7 minutes; changes after rehearsal; prepared answers; PDF handout."
+rubric:
+  - {criterion: "Timing within limits", weight: 30}
+  - {criterion: "Improvements after rehearsal", weight: 30}
+  - {criterion: "Prepared answers", weight: 25}
+  - {criterion: "Handout", weight: 15}

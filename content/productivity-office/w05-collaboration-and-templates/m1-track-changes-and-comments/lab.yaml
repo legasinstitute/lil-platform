@@ -1,0 +1,14 @@
+files: [agreement-from-customer.odt, review-brief.md]
+steps:
+  - {en: "Open Manage Changes."}
+  - {en: "Accept or reject five changes."}
+  - {en: "Reply to the comment."}
+  - {en: "Save and run lil-check of-w05-m1."}
+seed_rules: []
+expected:
+  - "No pending changes; accepted and rejected text exactly as the brief; reply names both contacts."
+rubric:
+  - {criterion: "Correct decisions", weight: 50}
+  - {criterion: "No changes left open", weight: 20}
+  - {criterion: "Professional reply", weight: 20}
+  - {criterion: "Variation", weight: 10}

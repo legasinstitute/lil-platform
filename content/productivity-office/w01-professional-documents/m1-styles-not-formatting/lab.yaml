@@ -1,0 +1,14 @@
+files: [memo-raw.odt]
+steps:
+  - {en: "Seed the files."}
+  - {en: "Apply Title, Heading 1 and list styles."}
+  - {en: "Modify a style once."}
+  - {en: "Check the Navigator."}
+  - {en: "Save as memo-styled.odt and run lil-check of-w01-m1."}
+seed_rules: []
+expected:
+  - "Title style on the first line; four Heading 1 section titles; three-item bulleted list; no body text styled as headings."
+rubric:
+  - {criterion: "Correct styles", weight: 60}
+  - {criterion: "Structure visible in Navigator", weight: 20}
+  - {criterion: "Variation", weight: 20}

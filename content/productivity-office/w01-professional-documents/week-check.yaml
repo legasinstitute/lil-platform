@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A style is…"}, options: {en: ["a named set of formatting tied to a role", "a font", "a template file only"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Headings should use…"}, options: {en: ["Heading styles", "bold and a bigger size", "capital letters"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A table of contents needs…"}, options: {en: ["Heading styles in the document", "page breaks", "a header row"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Page numbers belong in…"}, options: {en: ["a footer or header as a field", "the body, typed", "the file name"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A4 paper is…"}, options: {en: ["210 x 297 mm", "8.5 x 11 inches", "the same as A5"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Tables should have…"}, options: {en: ["a clear header row", "a sentence in every cell", "merged cells everywhere"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "'Yours faithfully' goes with…"}, options: {en: ["Dear Sir or Madam", "Dear Mr Bah", "Hi team"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "PDF is chosen because…"}, options: {en: ["the layout stays the same for every reader", "it is easier to edit", "it holds formulas"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "To work with Word users you can…"}, options: {en: ["save a .docx copy", "only send .odt", "print and scan"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Plain English means…"}, options: {en: ["short sentences, active verbs, exact facts", "long formal phrases", "no numbers"]}, answer: 0}

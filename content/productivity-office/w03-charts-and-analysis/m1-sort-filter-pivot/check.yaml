@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Before sorting you should…"}
+    options: {en: ["select the whole table", "select one column", "delete the header"]}
+    answer: 0
+    feedback: {en: "Keep rows together."}
+  - id: q2
+    type: single
+    prompt: {en: "Filtering rows…"}
+    options: {en: ["hides them", "deletes them", "sorts them"]}
+    answer: 0
+    feedback: {en: "Hidden, not gone."}
+  - id: q3
+    type: single
+    prompt: {en: "After the data changes, a pivot table needs…"}
+    options: {en: ["Refresh", "nothing", "to be deleted"]}
+    answer: 0
+    feedback: {en: "Right-click > Refresh."}
+licence: CC-BY-SA-4.0

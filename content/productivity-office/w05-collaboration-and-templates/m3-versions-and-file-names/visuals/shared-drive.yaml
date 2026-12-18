@@ -1,0 +1,9 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "Six messy names"}
+  - {en: "clean/: one approved file"}
+  - {en: "archive/: four versions"}
+  - {en: "versions.csv log"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The last argument 0 in VLOOKUP means…"}
+    options: {en: ["exact match only", "return column zero", "ignore errors"]}
+    answer: 0
+    feedback: {en: "Always exact for names."}
+  - id: q2
+    type: single
+    prompt: {en: "#N/A from a lookup usually means…"}
+    options: {en: ["the key was not found", "the sheet is full", "division by zero"]}
+    answer: 0
+    feedback: {en: "Check spelling and spaces."}
+  - id: q3
+    type: single
+    prompt: {en: "=IF(E2>30;'heavy';'standard') returns heavy when…"}
+    options: {en: ["E2 is more than 30", "E2 is 30", "E2 is text"]}
+    answer: 0
+    feedback: {en: "Test then true value."}
+licence: CC-BY-SA-4.0

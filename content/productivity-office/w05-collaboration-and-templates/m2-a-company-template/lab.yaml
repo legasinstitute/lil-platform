@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "New document, A4."}
+  - {en: "Header or footer with address."}
+  - {en: "Two KFL styles, used."}
+  - {en: "Date field and placeholders."}
+  - {en: "Save as .ott and run lil-check of-w05-m2."}
+seed_rules: []
+expected:
+  - "Valid .ott; two custom KFL styles used; date field; address in header/footer; placeholders."
+rubric:
+  - {criterion: "Styles", weight: 30}
+  - {criterion: "Header, footer and fields", weight: 30}
+  - {criterion: "Placeholders and usability", weight: 25}
+  - {criterion: "Variation", weight: 15}

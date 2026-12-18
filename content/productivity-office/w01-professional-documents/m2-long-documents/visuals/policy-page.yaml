@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Page style: A4"}
+  - {en: "Title and TOC"}
+  - {en: "Heading 1 sections"}
+  - {en: "Checks table"}
+  - {en: "Footer field: page number"}
+text_alternative: true
+status: to-build

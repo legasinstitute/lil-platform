@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Numbers in the memo and slides must…"}
+    options: {en: ["match the workbook", "be rounded differently", "be estimated"]}
+    answer: 0
+    feedback: {en: "One source of truth."}
+  - id: q2
+    type: single
+    prompt: {en: "Percentage change is…"}
+    options: {en: ["(new - old) / old", "new / old", "new - old"]}
+    answer: 0
+    feedback: {en: "Change over the starting value."}
+  - id: q3
+    type: single
+    prompt: {en: "Raw data in the report workbook should be…"}
+    options: {en: ["kept unchanged on its own sheet", "edited to fit", "removed"]}
+    answer: 0
+    feedback: {en: "Keep it."}
+licence: CC-BY-SA-4.0
