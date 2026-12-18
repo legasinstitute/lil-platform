@@ -30,4 +30,5 @@ RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
  && chown -R root:root /var/www/moodle && chmod -R a+rX /var/www/moodle
 
 VOLUME ["/var/moodledata"]
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD php -r 'exit(@file_get_contents("http://127.0.0.1/login/index.php") === false ? 1 : 0);'
+# Healthy when Apache and PHP answer (any HTTP status: before installation Moodle redirects to its installer).
+HEALTHCHECK --interval=30s --timeout=5s --start-period=60s CMD php -r '$h = @get_headers("http://127.0.0.1/"); exit($h ? 0 : 1);'
