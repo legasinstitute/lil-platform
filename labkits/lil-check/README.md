@@ -6,6 +6,8 @@ The checker inside every LIL Lab Kit. Python standard library only, works offlin
     lil-check doctor         check this machine against the LIL Workstation minimum
     lil-check seed w02       create practice files for a week (w01 to w06; os-w01 to os-w04; cc-w01 to cc-w10)
     lil-check reset w02      move W02 to W02-old and create fresh practice files
+    lil-check sigma-test RULE --positive P.jsonl --negative N.jsonl   test a Sigma rule (or --all REPO)
+    lil-check setup-check COURSE   check a course's tools are installed
     lil-check busy           practice: keep one CPU core busy (--memory adds 500 MB)
     lil-check api            practice courier API on 127.0.0.1:8765 (token printed at start)
     lil-check vulnapp        practice vulnerable app on 127.0.0.1:8766 (Computing Core week 9)
@@ -25,3 +27,5 @@ Answer keys are bundled so learners get instant feedback; they are formative. Gr
 
 Practice services listen on 127.0.0.1 only. Computing Core data is generated deterministically, so checks recompute answers from the same seed. Not yet in this version: the week 1 dashboard images (text readings instead) and the week 4 packet capture (on the course page).
 Computing Core checks run learner code (fee.py, report.sh, vulnapp.py) in a separate process with a time limit, against generated practice data in a temporary folder. Module 1 proof and the capstone are tutor-reviewed; their automatic pre-checks come in a later version.
+
+Third-party code: `lilcheck/_vendor/yaml` is PyYAML 6.0.2's pure-Python parser (MIT licence included), vendored so the Sigma tester needs no installs. The Sigma tester is a teaching tool; it supports common modifiers and conditions, not correlation rules.
