@@ -58,7 +58,7 @@ In Word the same steps are on the **Home** (styles), **References** (table of co
 
 ## Lab
 
-Your Lab Kit puts `W05/driver-handbook-messy.odt` (14 pages, invented content) in your folder.
+Your Lab Kit puts `W05/driver-handbook-messy.odt` (15 pages, invented content) in your folder.
 
 1. Apply Heading 1 and Heading 2 styles to every heading. Remove all hand formatting from headings.
 2. Insert an automatic table of contents after the title page.
@@ -66,7 +66,7 @@ Your Lab Kit puts `W05/driver-handbook-messy.odt` (14 pages, invented content) i
 4. Convert the three fake tables made with spaces into real tables with header rows.
 5. Add alt text to the two images.
 6. Change the Heading 1 style colour once and confirm every chapter heading changed. Update the table of contents.
-7. Export as PDF. Save the editable file. Name both with the file rule.
+7. Export as PDF. Save the editable file as .odt. Save both in `W05` and name both with the file rule.
 8. Run `lil-check w05-m2` (it inspects the .odt for heading styles, a contents index, page number fields and alt text).
 
 ## Your variation

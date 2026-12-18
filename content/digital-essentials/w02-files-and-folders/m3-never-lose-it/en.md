@@ -55,10 +55,10 @@ On Ubuntu, she can use **Backups** (Déjà Dup), which runs on a schedule and ca
 
 ## Lab
 
-1. Draw (on paper or in a text file) a 3-2-1 plan for KFL's front-desk laptop: where each copy lives and how often it is made.
+1. Write a 3-2-1 plan in `W02/backup-plan.md` for KFL's front-desk laptop: where each copy lives and how often it is made.
 2. Back up `Documents/LIL/W02/KFL` to a USB drive or second disk into `backup_YYYY-MM-DD`. If you have no USB drive, use the second folder your Lab Kit created at `LIL/W02/pretend-usb`, and say so in your log.
 3. Delete one file from `KFL`, restore it from the backup and open it.
-4. Start a backup log: date, what was backed up, where, restore tested yes or no.
+4. Start a backup log `W02/backup-log.csv` with columns: date, what was backed up, where, restore tested (yes or no).
 5. In any cloud drive you already use (or the LIL practice drive described in your Lab Kit), share one test file with a classmate or with your own second email address as **viewer**. Then change it to **editor** and back to **viewer**. Screenshot the sharing settings.
 6. Run `lil-check w02-m3`.
 

@@ -63,10 +63,10 @@ When the booking site shows an error, she presses **Windows + Shift + S**, drags
 ## Lab
 
 1. Run the Shortcut trainer in Windows or Ubuntu mode until you score 18 out of 20.
-2. Time yourself on the practice booking form in `W05/booking-practice.html` twice: once with the mouse, once with the keyboard only. Record both times.
-3. Make a screenshot of the practice form's error message (click **Submit** with an empty field), mark the error, blur or cover the sample phone number, and save it named by the file rule.
-4. Write a three-line IT report to go with the screenshot: doing, expected, happened.
-5. Make a one-page shortcut card for the front desk with the ten shortcuts that would save them most time.
+2. Time yourself on the practice booking form in `W05/booking-practice.html` twice: once with the mouse, once with the keyboard only. Record both times in `W05/keyboard-times.md` as `mouse: N seconds` and `keyboard: N seconds`.
+3. Make a screenshot of the practice form's error message (click **Submit** with an empty field), mark the error, blur or cover the sample phone number, and save it in `W05` named by the file rule (for example `2028-01-10_booking-error_kfl.png`).
+4. Write a three-line IT report in `W05/it-report.md`: doing, expected, happened (copy the exact error text).
+5. Make a one-page shortcut card for the front desk in `W05/shortcut-card.md` with the ten shortcuts that would save them most time.
 6. Run `lil-check w05-m1`.
 
 ## Your variation

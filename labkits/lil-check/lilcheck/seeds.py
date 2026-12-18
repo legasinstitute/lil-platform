@@ -93,6 +93,9 @@ def seed_w05():
     header, recs, blank = deliveries_rows()
     base = lil_home() / "W05"
     base.mkdir(parents=True, exist_ok=True)
+    for name, data in (("booking-practice.html", fm.BOOKING_HTML.encode()), ("driver-handbook-messy.odt", fm.odt_messy_handbook())):
+        if not (base / name).exists():
+            (base / name).write_bytes(data)
     out = base / "kfl-deliveries-2027-01.csv"
     if out.exists():
         return f"{out} already exists. Use 'lil-check reset w05' to start again."
