@@ -8,7 +8,7 @@ outcomes:
   - "See how training text and settings (temperature) shape the output."
   - "Explain why fluent answers can still be false."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

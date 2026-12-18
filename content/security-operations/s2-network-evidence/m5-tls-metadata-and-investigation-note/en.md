@@ -8,7 +8,7 @@ outcomes:
   - "Combine Zeek, Wireshark, beacon and DNS evidence into one investigation."
   - "Write a network investigation note with evidence, confidence and recommendations."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

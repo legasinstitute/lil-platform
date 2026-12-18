@@ -8,7 +8,7 @@ outcomes:
   - "Generate, store and use unique passwords for real accounts."
   - "Back up the vault and plan for forgetting the master passphrase."
 kit: "lil-online-safety@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

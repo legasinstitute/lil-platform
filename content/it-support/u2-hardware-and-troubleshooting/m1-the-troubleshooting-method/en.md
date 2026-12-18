@@ -8,7 +8,7 @@ outcomes:
   - "Ask good questions before touching anything."
   - "Record a fault in a structured log entry."
 kit: "lil-its@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

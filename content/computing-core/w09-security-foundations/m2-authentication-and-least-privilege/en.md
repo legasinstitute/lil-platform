@@ -8,7 +8,7 @@ outcomes:
   - "Review accounts and privileges on Linux and Windows and remove what is not needed."
   - "Design role-based access for a small organisation."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

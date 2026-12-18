@@ -8,7 +8,7 @@ outcomes:
   - "Spot misquoted and invented citations."
   - "Write research notes with real references."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

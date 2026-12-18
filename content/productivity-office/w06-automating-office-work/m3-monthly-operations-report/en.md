@@ -8,7 +8,7 @@ outcomes:
   - "Combine a workbook, a memo and a short briefing that agree with each other."
   - "Check every number before it goes to managers."
 kit: "lil-office@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

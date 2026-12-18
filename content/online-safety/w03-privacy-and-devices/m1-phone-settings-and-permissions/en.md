@@ -8,7 +8,7 @@ outcomes:
   - "Review and reduce app permissions on Android and iPhone."
   - "Remove apps that are unused, unknown or over-privileged."
 kit: "lil-online-safety@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

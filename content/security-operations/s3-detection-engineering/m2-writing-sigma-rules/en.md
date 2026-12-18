@@ -8,7 +8,7 @@ outcomes:
   - "Use field modifiers (contains, startswith, endswith, all, re, base64offset) correctly."
   - "Convert rules to a query language with sigma-cli and understand backend limits."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

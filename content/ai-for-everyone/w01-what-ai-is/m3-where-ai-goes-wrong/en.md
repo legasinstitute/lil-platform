@@ -8,7 +8,7 @@ outcomes:
   - "Name the kind of error: made-up fact, wrong reasoning, or not in the sources."
   - "Record evidence for every judgement."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

@@ -8,7 +8,7 @@ outcomes:
   - "Separate approved public exposure from abuse."
   - "Ship a tested detection for activity in unused regions."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

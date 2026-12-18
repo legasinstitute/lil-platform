@@ -8,7 +8,7 @@ outcomes:
   - "Detect risky cloud activity: console logins without MFA, new access keys, policy changes, logging disabled, impossible travel."
   - "Explain the shared responsibility model for logging."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

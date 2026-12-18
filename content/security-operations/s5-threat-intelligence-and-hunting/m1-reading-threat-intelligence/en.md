@@ -8,7 +8,7 @@ outcomes:
   - "Extract indicators and behaviours from a report with their confidence and handling rules."
   - "Judge what is worth acting on using the Pyramid of Pain, source reliability and TLP."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

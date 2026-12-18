@@ -8,7 +8,7 @@ outcomes:
   - "Build privacy steps and checking steps into every template."
   - "Write prompts other people can use safely."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

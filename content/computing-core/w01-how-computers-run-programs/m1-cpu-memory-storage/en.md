@@ -8,7 +8,7 @@ outcomes:
   - "Read a machine's CPU cores, RAM and storage from the command line on Windows and Linux."
   - "Predict which component limits a slow machine."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

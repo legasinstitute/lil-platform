@@ -8,7 +8,7 @@ outcomes:
   - "Read a backup job log and act on failures."
   - "Prove backups work with a restore test."
 kit: "lil-its@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

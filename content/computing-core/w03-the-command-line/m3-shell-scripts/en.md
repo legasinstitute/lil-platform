@@ -8,7 +8,7 @@ outcomes:
   - "Make scripts safe: set -euo pipefail, quoting, checks before acting."
   - "Schedule a script with cron and write its output to a dated report."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

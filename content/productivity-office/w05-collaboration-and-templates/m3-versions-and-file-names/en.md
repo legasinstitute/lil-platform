@@ -8,7 +8,7 @@ outcomes:
   - "Name files with a consistent rule."
   - "Archive old versions and record what you did."
 kit: "lil-office@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

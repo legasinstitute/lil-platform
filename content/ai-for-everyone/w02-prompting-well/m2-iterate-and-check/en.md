@@ -8,7 +8,7 @@ outcomes:
   - "List every factual claim in a draft and check each against a source."
   - "Correct the draft before it is used."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

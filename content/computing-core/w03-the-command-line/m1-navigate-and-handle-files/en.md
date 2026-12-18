@@ -8,7 +8,7 @@ outcomes:
   - "Create, copy, move, rename and delete files and folders safely from the shell."
   - "Use wildcards and tab completion; read files with cat, less, head and tail."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

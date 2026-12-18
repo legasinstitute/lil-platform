@@ -8,7 +8,7 @@ outcomes:
   - "Recognise common file types and the programs that open them."
   - "Compress and extract ZIP files."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

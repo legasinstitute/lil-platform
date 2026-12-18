@@ -8,7 +8,7 @@ outcomes:
   - "Build column and line charts in Calc."
   - "Title and label charts so they stand alone."
 kit: "lil-office@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

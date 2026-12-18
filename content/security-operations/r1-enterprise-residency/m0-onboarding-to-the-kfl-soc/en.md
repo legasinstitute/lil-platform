@@ -8,7 +8,7 @@ outcomes:
   - "Use a shared context file and handovers to keep continuity across shifts."
   - "Understand how the residency is assessed and recorded."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

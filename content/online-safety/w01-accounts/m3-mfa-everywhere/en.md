@@ -8,7 +8,7 @@ outcomes:
   - "Turn on an authenticator app or passkey for email, social media and banking."
   - "Store recovery codes safely and avoid SMS where better options exist."
 kit: "lil-online-safety@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

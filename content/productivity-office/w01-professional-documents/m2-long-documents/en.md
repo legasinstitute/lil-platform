@@ -8,7 +8,7 @@ outcomes:
   - "Insert an automatic table of contents."
   - "Turn text into a clear table."
 kit: "lil-office@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

@@ -8,7 +8,7 @@ outcomes:
   - "Use search operators to narrow results to official and recent sources."
   - "Prefer primary sources and record where every fact came from."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

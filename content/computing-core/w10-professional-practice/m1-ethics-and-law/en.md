@@ -8,7 +8,7 @@ outcomes:
   - "Apply data protection principles to everyday IT work."
   - "Decide and justify what to do in common ethical dilemmas at work."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

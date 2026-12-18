@@ -8,7 +8,7 @@ outcomes:
   - "Automate a query-based report in Python with parameters."
   - "Present findings with numbers, caveats and a recommendation."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

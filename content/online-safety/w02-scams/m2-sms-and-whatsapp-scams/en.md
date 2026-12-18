@@ -8,7 +8,7 @@ outcomes:
   - "Protect a WhatsApp account from takeover with two-step verification."
   - "Respond safely to a message from a 'friend' asking for money or codes."
 kit: "lil-online-safety@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

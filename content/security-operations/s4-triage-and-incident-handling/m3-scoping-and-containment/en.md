@@ -8,7 +8,7 @@ outcomes:
   - "Choose containment that stops the attacker without destroying evidence."
   - "Plan eradication and recovery, including credential resets after credential theft."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

@@ -8,7 +8,7 @@ outcomes:
   - "Switch between windows, tabs and desktops quickly."
   - "Take, annotate and share a screenshot that shows exactly the problem."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

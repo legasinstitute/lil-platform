@@ -8,7 +8,7 @@ outcomes:
   - "Join, present and chair a video meeting on Jitsi with good audio and etiquette."
   - "Write minutes with decisions and actions, and send them the same day."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

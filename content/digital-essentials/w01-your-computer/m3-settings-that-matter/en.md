@@ -8,7 +8,7 @@ outcomes:
   - "Turn on accessibility features: zoom, high contrast, screen reader, captions."
   - "Choose power settings that save battery without losing work."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

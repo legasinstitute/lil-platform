@@ -8,7 +8,7 @@ outcomes:
   - "Use context (assets, users, change calendar) to separate real attacks from noise and from authorised activity."
   - "Escalate every true positive without delay and record why."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

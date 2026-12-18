@@ -8,7 +8,7 @@ outcomes:
   - "Demonstrate SQL injection on a practice app and fix it with parameters."
   - "Map attacks to defences and to the kill chain."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

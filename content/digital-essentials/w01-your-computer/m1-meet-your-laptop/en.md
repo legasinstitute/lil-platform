@@ -8,7 +8,7 @@ outcomes:
   - "Find your own computer's processor, memory, storage and operating system."
   - "Fill in a laptop checklist the way an IT team does."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

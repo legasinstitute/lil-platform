@@ -8,7 +8,7 @@ outcomes:
   - "Detect scanning, credential attacks, injection attempts and web shells from logs."
   - "Separate attack attempts from successful attacks using status codes and follow-on requests."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

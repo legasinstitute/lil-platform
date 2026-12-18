@@ -8,7 +8,7 @@ outcomes:
   - "Map observed attacker behaviour from S1 and S2 to techniques with evidence."
   - "Prioritise techniques for detection by threat relevance and visibility."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

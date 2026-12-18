@@ -8,7 +8,7 @@ outcomes:
   - "Explain private and public addresses, NAT, DHCP and the default gateway."
   - "Plan a small office network with separate subnets."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

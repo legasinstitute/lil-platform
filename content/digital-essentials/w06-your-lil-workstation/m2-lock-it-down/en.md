@@ -8,7 +8,7 @@ outcomes:
   - "Turn on the firewall, automatic updates and disk encryption where the device supports it."
   - "Harden a web browser and use a standard (non-administrator) account for daily work."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 
