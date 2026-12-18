@@ -20,6 +20,7 @@ RUN git init -q /var/www/moodle \
 
 COPY moodle/theme/lil /var/www/moodle/public/theme/lil
 COPY deploy/moodle/config.php /var/www/moodle/config.php
+COPY deploy/moodle/lil_import.php /var/www/moodle/admin/cli/lil_import.php
 COPY deploy/moodle/apache-moodle.conf /etc/apache2/sites-available/000-default.conf
 COPY deploy/moodle/php-moodle.ini /usr/local/etc/php/conf.d/zz-moodle.ini
 
