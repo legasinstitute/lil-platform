@@ -244,3 +244,182 @@ CHECKS = {
                              (r"CHG-1042|authori[sz]ed scan", "scanner explained by change ticket"), (r"(?m)^#+\s*timeline", "timeline"),
                              (r"(?m)^#+\s*indicators", "indicators table"), (r"(?m)^#+\s*recommend", "recommendations")]),
 }
+
+
+# ---------------- S3 ----------------
+def _own_pyz():
+    """Bytes of the running lil-check.pyz, or a fresh one built from the source package."""
+    here = Path(__file__).resolve()
+    pyz = next((p for p in here.parents if p.suffix == ".pyz"), None)
+    if pyz and pyz.is_file():
+        return pyz.read_bytes()
+    import io
+    import zipapp
+    import shutil
+    import tempfile
+    tmp = Path(tempfile.mkdtemp())
+    try:
+        shutil.copytree(here.parent, tmp / "src" / "lilcheck", ignore=shutil.ignore_patterns("__pycache__"))
+        buf = io.BytesIO()
+        zipapp.create_archive(tmp / "src", buf, main="lilcheck.cli:main")
+        return buf.getvalue()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def seed_s3():
+    made = []
+    for name, events in d.s3_attack_sets().items():
+        _put(soc("S3", "attacks", f"{name}.jsonl"), d.jl(events), made)
+    _put(soc("S3", "benign-2w.jsonl"), d.jl(d.s3_benign()), made)
+    _put(soc("S3", "noisy", "suspicious_powershell.yml"), d.NOISY_RULE, made)
+    _put(soc("S3", "noisy", "suspicious_powershell.original.yml"), d.NOISY_RULE, made)
+    for name, text in d.TEMPLATE_REPO.items():
+        _put(soc("S3", "template-repo", *name.split("/")), text, made)
+    _put(soc("S3", "template-repo", "tools", "lil-check.pyz"), _own_pyz(), made)
+    for p in ("rules", "tests"):
+        soc("S3", p).mkdir(parents=True, exist_ok=True)
+    return f"{soc('S3')}: created {len(made)} files" if made else f"{soc('S3')}: files already there"
+
+
+SEEDS["soc-s3"] = seed_s3
+
+
+def _rules(folder):
+    return sorted(p for p in folder.rglob("*.yml") if p.is_file()) if folder.exists() else []
+
+
+def s3_m1():
+    r = Report("SOC S3 M1: ATT&CK mapping")
+    m = _need_text(r, ("S3", "m1", "mapping.csv"), "write SOC/S3/m1/mapping.csv")
+    rows = [l for l in m.splitlines()[1:] if l.strip()]
+    good = [l for l in rows if re.search(r"\bT\d{4}(\.\d{3})?\b", l) and len(l.split(",")) >= 3 and l.split(",")[-1].strip()]
+    r.check(len(rows) >= 15, f"15+ mappings ({len(rows)})", "map every attacker action from S1 and S2")
+    r.check(rows and len(good) == len(rows), "Every row has a technique ID and evidence", "add the technique ID and an evidence reference to each row")
+    p = _need_text(r, ("S3", "m1", "priorities.md"), "write SOC/S3/m1/priorities.md")
+    r.check(len(set(re.findall(r"\bT\d{4}(?:\.\d{3})?\b", p))) >= 10, "10 prioritised techniques", "list and justify 10 techniques")
+    lay = soc("S3", "m1", "kfl-observed.json")
+    if r.check(lay.is_file(), "kfl-observed.json layer exists", "export the Navigator layer"):
+        try:
+            j = json.loads(lay.read_text(encoding="utf-8"))
+            r.check(isinstance(j.get("techniques"), list) and j["techniques"], "Layer has techniques", "add observed techniques in Navigator, then export")
+        except json.JSONDecodeError:
+            r.check(False, "Layer is valid JSON", "re-export from ATT&CK Navigator")
+    return r
+
+
+def _sigma_load(r, path):
+    from . import sigma
+    try:
+        rule, det, cond = sigma.load_rule(path.read_text(encoding="utf-8"))
+        return rule
+    except Exception as e:  # noqa: BLE001
+        r.check(False, f"{path.name} is a valid Sigma rule", str(e))
+        return None
+
+
+def s3_m2():
+    from . import sigma
+    r = Report("SOC S3 M2: Writing Sigma rules")
+    rules = _rules(soc("S3", "rules"))
+    r.check(len(rules) >= 5, f"Five or more rules ({len(rules)})", "write rules in SOC/S3/rules/")
+    attacks = [e for p in sorted(soc("S3", "attacks").glob("*.jsonl")) for e in sigma.read_jsonl(p)] if soc("S3", "attacks").exists() else []
+    cats, ids = set(), set()
+    for p in rules:
+        rule = _sigma_load(r, p)
+        if not rule:
+            continue
+        meta = [k for k in ("title", "id", "level", "logsource", "falsepositives") if not rule.get(k)]
+        tags = [t for t in rule.get("tags", []) if re.match(r"attack\.t\d{4}", str(t))]
+        r.check(not meta and tags, f"{p.name}: metadata and ATT&CK tags", "add: " + ", ".join(meta + ([] if tags else ["attack.tXXXX tag"])))
+        ids.add(rule.get("id"))
+        ls = rule.get("logsource") or {}
+        cats.add(ls.get("category") or ls.get("service") or ls.get("product"))
+        try:
+            hits = sum(sigma.run_rule(p.read_text(encoding="utf-8"), attacks))
+            r.check(hits > 0, f"{p.name}: matches attack data ({hits} events)", "check field names against the events in SOC/S3/attacks")
+        except sigma.SigmaError as e:
+            r.check(False, f"{p.name}: runs in the tester", str(e))
+    r.check(len(ids) == len(rules), "Rule IDs are unique", "generate a new UUID for each rule")
+    r.check(len(cats) >= 3, f"Three or more log sources ({len(cats)})", "cover e.g. process_creation, security, linux, webserver, cloudtrail")
+    return r
+
+
+def s3_m3():
+    from . import sigma
+    r = Report("SOC S3 M3: Testing rules")
+    rules = _rules(soc("S3", "rules"))
+    if not r.check(rules, "Rules found in SOC/S3/rules", "do Mission 2 first"):
+        return r
+    for p in rules:
+        t = soc("S3", "tests", p.stem)
+        pos, neg = t / "positive.jsonl", t / "negative.jsonl"
+        if not r.check(pos.is_file() and neg.is_file(), f"{p.stem}: test files exist", f"create {t}/positive.jsonl and negative.jsonl"):
+            continue
+        np_, nn = len(sigma.read_jsonl(pos)), len(sigma.read_jsonl(neg))
+        r.check(np_ >= 3 and nn >= 50, f"{p.stem}: {np_} positives, {nn} negatives", "need 3+ positives and 50+ negatives (with near misses)")
+        try:
+            lines, ok = sigma.test(p, pos, neg)
+            r.check(ok, f"{p.stem}: passes its tests", lines[-2].strip())
+        except sigma.SigmaError as e:
+            r.check(False, f"{p.stem}: runs", str(e))
+    r.check(soc("S3", "m3", "results.md").is_file(), "results.md written", "record TP/FP/FN/TN, precision, recall and alerts per day")
+    return r
+
+
+def s3_m4():
+    from . import sigma
+    r = Report("SOC S3 M4: False-positive tuning")
+    rule = soc("S3", "noisy", "suspicious_powershell.yml")
+    if not r.check(rule.is_file(), "Tuned rule exists", "run: lil-check seed soc-s3"):
+        return r
+    text = rule.read_text(encoding="utf-8")
+    benign = sigma.read_jsonl(soc("S3", "benign-2w.jsonl"))
+    sets = d.s3_attack_sets()
+    must = [e for e in sets["office-macro-chain"] + sets["encoded-powershell"] if sigma.run_rule(d.NOISY_RULE, [e])[0]]
+    try:
+        per_day = sum(sigma.run_rule(text, benign)) / 14
+        caught = sum(sigma.run_rule(text, must))
+    except sigma.SigmaError as e:
+        r.check(False, "Tuned rule runs", str(e))
+        return r
+    r.check(per_day < 10, f"Alerts per day on benign data: {per_day:.1f} (need under 10)", "filter the IT agent and monitoring script narrowly; move the SOC jump host to a separate low-level rule")
+    r.check(caught == len(must), f"Still catches the attacks: {caught}/{len(must)}", "your filters are too wide; retest recall")
+    wide = re.search(r"(?im)^\s*(User|Computer)\s*(\|[a-z]+)?\s*:\s*['\"]?(svc-\*|KFL\\\\\*|\*)", text)
+    r.check(not wide, "No wide user or host wildcard filters", "filter on exact path plus signer or parent, not whole accounts or hosts")
+    r.check(soc("S3", "m4", "tuning-note.md").is_file(), "tuning-note.md written", "document each filter and its blind-spot assessment")
+    return r
+
+
+def s3_proof():
+    import subprocess as sp
+    r = Report("SOC S3 proof: detections repository")
+    repo = next((c for c in (soc("S3", "kfl-detections"), soc("S3", "template-repo")) if (c / "rules").is_dir()), None)
+    if not r.check(repo is not None, "Repository found (SOC/S3/kfl-detections)", "copy template-repo to kfl-detections and work there"):
+        return r
+    rules = _rules(repo / "rules")
+    r.check(len(rules) >= 5, f"Five or more rules ({len(rules)})", "add your five best rules")
+    from . import sigma
+    passed = 0
+    for p in rules:
+        t = repo / "tests" / p.stem
+        ok = (repo / "docs" / f"{p.stem}.md").is_file()
+        r.check(ok, f"{p.stem}: runbook present", f"write docs/{p.stem}.md from the runbook template")
+        try:
+            lines, ok2 = sigma.test(p, t / "positive.jsonl", t / "negative.jsonl")
+        except (sigma.SigmaError, OSError) as e:
+            ok2, lines = False, [str(e), str(e)]
+        passed += ok2
+        r.check(ok2, f"{p.stem}: tests pass", lines[-2].strip() if len(lines) > 1 else "add tests")
+    r.check((repo / ".github" / "workflows" / "ci.yml").is_file(), "CI workflow present", "keep .github/workflows/ci.yml from the template")
+    try:
+        log = sp.run(["git", "-C", str(repo), "log", "--merges", "--oneline"], capture_output=True, text=True, timeout=20).stdout
+        branches = sp.run(["git", "-C", str(repo), "log", "--oneline"], capture_output=True, text=True, timeout=20).stdout
+        r.check(len(branches.splitlines()) >= 6, "History shows the work in steps", "commit each rule through its own branch and pull request")
+    except (OSError, sp.TimeoutExpired):
+        r.info("git not available: history not checked")
+    r.info("Your tutor reviews the rules, tests, runbooks and pull requests against the S3 rubric.")
+    return r
+
+
+CHECKS.update({"soc-s3-m1": s3_m1, "soc-s3-m2": s3_m2, "soc-s3-m3": s3_m3, "soc-s3-m4": s3_m4, "soc-s3-proof": s3_proof})
