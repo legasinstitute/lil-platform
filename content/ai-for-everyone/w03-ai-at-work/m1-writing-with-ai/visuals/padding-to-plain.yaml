@@ -1,0 +1,9 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "Padded draft"}
+  - {en: "Plain final"}
+  - {en: "What was removed"}
+  - {en: "What was added"}
+text_alternative: true
+status: to-build

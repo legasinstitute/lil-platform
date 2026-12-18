@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Compute rates by region."}
+  - {en: "Compute the ratio."}
+  - {en: "Write the finding."}
+  - {en: "Run lil-check ai-w04-m2."}
+seed_rules: []
+expected:
+  - "Freetown 42.5%, Provinces 20.0%, ratio 0.47; below 0.8; pause and human review."
+  - "Variation: proxies such as phone prefix, school, address or language in CVs; biased training data."
+rubric:
+  - {criterion: "Correct rates and ratio", weight: 50}
+  - {criterion: "Interpretation", weight: 30}
+  - {criterion: "Recommendation", weight: 20}

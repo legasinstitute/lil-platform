@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The AI cites the right number but counts from the wrong date. That is…"}
+    options: {en: ["wrong reasoning", "a made-up fact", "fine"]}
+    answer: 0
+    feedback: {en: "Facts right, conclusion wrong."}
+  - id: q2
+    type: single
+    prompt: {en: "The source says nothing about the question. You should…"}
+    options: {en: ["record 'not in sources' and not guess", "accept the AI answer", "make up a better answer"]}
+    answer: 0
+    feedback: {en: "Silence is not confirmation."}
+  - id: q3
+    type: single
+    prompt: {en: "Which is a trusted source?"}
+    options: {en: ["the official KFL facts sheet", "the chatbot", "a guess"]}
+    answer: 0
+    feedback: {en: "The AI is not a source."}
+licence: CC-BY-SA-4.0

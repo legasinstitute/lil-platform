@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Padding in a draft is…"}, options: {en: ["words that do not help the reader", "useful detail", "a formula"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "A good customer email leads with…"}, options: {en: ["what happened and what happens next", "an apology paragraph", "company history"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "An edit log shows…"}, options: {en: ["what changed and why", "the AI's version", "the reader's name"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "A misquoted citation…"}, options: {en: ["exists but says something different", "does not exist", "is perfect"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Before citing a source you must…"}, options: {en: ["open and read it", "check its length", "ask the AI if it exists"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "An invented citation should be…"}, options: {en: ["removed", "replaced with a guess", "kept"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "A figure for a decision should be…"}, options: {en: ["recomputed by a person", "taken from AI as it is", "rounded up"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Which function counts rows that meet a condition?"}, options: {en: ["COUNTIF", "VLOOKUP", "UPPER"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A pivot table helps…"}, options: {en: ["summarise data by group", "write emails", "make passwords"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Disclosing AI use follows…"}, options: {en: ["the organisation's policy", "personal taste only", "the AI's instructions"]}, answer: 0}

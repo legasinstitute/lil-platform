@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A citation whose document exists but says something different is…"}
+    options: {en: ["misquoted", "supported", "proof"]}
+    answer: 0
+    feedback: {en: "Open it and compare."}
+  - id: q2
+    type: single
+    prompt: {en: "Before citing a source you should…"}
+    options: {en: ["open and read it", "trust the AI", "count the words"]}
+    answer: 0
+    feedback: {en: "Never cite unopened sources."}
+  - id: q3
+    type: single
+    prompt: {en: "A web-connected AI…"}
+    options: {en: ["can still misread sources", "is always right", "never cites"]}
+    answer: 0
+    feedback: {en: "Check anyway."}
+licence: CC-BY-SA-4.0

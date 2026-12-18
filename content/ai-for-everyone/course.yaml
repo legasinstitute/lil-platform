@@ -1,0 +1,16 @@
+id: ai-for-everyone
+title: {en: "AI for Everyone"}
+entry: open
+weeks: 4
+owner: "AI for Everyone author (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL's managers want every office worker to use AI assistants well and safely. Fatmata Bangura, head of KFL's office in Freetown, asks you to become the team's AI helper: learn what these tools really do, get good results from them, check everything they say, and keep KFL's data and customers safe."
+outcomes:
+  en:
+    - "Explain what AI, machine learning and generative AI are, and what they cannot do."
+    - "Write clear prompts and improve answers step by step."
+    - "Check every claim, citation and number an AI tool produces before using it."
+    - "Use AI for writing, research and data work, and say how you used it."
+    - "Protect personal and confidential data, and spot unfair results."
+award: {en: "Certificate of Participation: AI for Everyone"}

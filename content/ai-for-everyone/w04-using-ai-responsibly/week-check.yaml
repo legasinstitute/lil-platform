@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Text typed into an AI tool…"}, options: {en: ["leaves your device", "never leaves your screen", "is encrypted forever by you"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "A password in an AI prompt is…"}, options: {en: ["never acceptable", "fine if short", "fine at night"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Redacting a document means…"}, options: {en: ["removing personal details and keeping useful facts", "deleting it", "translating it"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Bias in AI often comes from…"}, options: {en: ["unfair or unrepresentative training data", "screen brightness", "short prompts"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Selection rate is…"}, options: {en: ["selected divided by applicants", "applicants divided by selected", "the number of interviews"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Under the four-fifths rule of thumb, a ratio below 0.8 is…"}, options: {en: ["a warning sign", "proof of fairness", "required by law everywhere"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "If a tool seems unfair, first…"}, options: {en: ["pause automatic decisions and add human review", "stop counting", "hide the results"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Some AI services require users to be…"}, options: {en: ["18 or older", "under 13", "employed"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "A proposal's claims should be…"}, options: {en: ["sourced and checked", "invented for impact", "left vague"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Honest AI use means…"}, options: {en: ["saying what AI drafted and what you checked", "never mentioning AI", "letting AI decide"]}, answer: 0}

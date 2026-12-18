@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Start word: 'the'."}
+  - {en: "Counts of next words."}
+  - {en: "Pick one; repeat."}
+  - {en: "Real model: same idea, far more context."}
+text_alternative: true
+status: to-build

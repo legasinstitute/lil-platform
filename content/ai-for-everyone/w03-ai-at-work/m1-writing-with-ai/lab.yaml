@@ -1,0 +1,13 @@
+files: []
+steps:
+  - {en: "Rewrite the email."}
+  - {en: "Log five changes."}
+  - {en: "Disclose AI use."}
+  - {en: "Run lil-check ai-w03-m1."}
+seed_rules: []
+expected:
+  - "Short, specific email with reason, date, action and hours; clichés gone; five logged edits; disclosure."
+rubric:
+  - {criterion: "Clarity and specifics", weight: 50}
+  - {criterion: "Edit log", weight: 25}
+  - {criterion: "Disclosure and variation", weight: 25}

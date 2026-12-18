@@ -1,0 +1,9 @@
+kind: diagram
+budget_kb: 100
+steps:
+  - {en: "Rules written by people: if/then."}
+  - {en: "Patterns learned from many examples."}
+  - {en: "New content generated from learned patterns."}
+  - {en: "One KFL example under each."}
+text_alternative: true
+status: to-build

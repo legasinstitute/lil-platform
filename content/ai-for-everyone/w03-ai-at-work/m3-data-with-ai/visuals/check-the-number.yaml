@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "AI claim"}
+  - {en: "Formula or pivot"}
+  - {en: "Rows behind the number"}
+  - {en: "Verdict"}
+text_alternative: true
+status: to-build

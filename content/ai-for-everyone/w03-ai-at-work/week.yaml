@@ -1,0 +1,4 @@
+id: w03-ai-at-work
+title: {en: "AI for writing, research and data"}
+missions: [m1-writing-with-ai, m2-research-with-ai, m3-data-with-ai]
+check: week-check.yaml

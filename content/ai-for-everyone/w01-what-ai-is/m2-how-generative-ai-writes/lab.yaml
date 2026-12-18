@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Inspect the tiny model."}
+  - {en: "Generate at three temperatures."}
+  - {en: "Answer four questions."}
+  - {en: "Run lil-check ai-w01-m2."}
+seed_rules: []
+expected:
+  - "Three exact outputs pasted."
+  - "Explains next-word prediction and why output can be false; more data improves fluency but not truth-checking."
+rubric:
+  - {criterion: "Outputs and observations", weight: 40}
+  - {criterion: "Understanding of prediction", weight: 40}
+  - {criterion: "Variation", weight: 20}

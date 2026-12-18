@@ -1,0 +1,4 @@
+id: w01-what-ai-is
+title: {en: "What AI is and is not"}
+missions: [m1-ai-around-you, m2-how-generative-ai-writes, m3-where-ai-goes-wrong]
+check: week-check.yaml

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A mobile money PIN in an AI tool is…"}
+    options: {en: ["never acceptable", "OK if shortened", "OK in a personal account"]}
+    answer: 0
+    feedback: {en: "Never."}
+  - id: q2
+    type: single
+    prompt: {en: "A complaint containing a phone number should be…"}
+    options: {en: ["redacted before pasting", "pasted as it is", "deleted entirely"]}
+    answer: 0
+    feedback: {en: "Remove first, keep the facts."}
+  - id: q3
+    type: single
+    prompt: {en: "Text typed into an AI tool…"}
+    options: {en: ["is sent to the provider's computers", "stays only on your screen", "is always deleted at once"]}
+    answer: 0
+    feedback: {en: "It leaves your device."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,107 @@
+---
+id: m0-set-up-your-machine
+lang: en
+title: "Set up your machine for AI for Everyone"
+minutes: 90
+outcomes:
+  - "Install and verify every tool this course needs from official sources."
+  - "Configure the tools (and Linux lab and Python environment where needed)."
+  - "Pass lil-check setup-check before week 1."
+kit: "lil-labkit"
+signoff: {expert: pending, date: pending}
+---
+
+## Ticket
+
+**From:** Fatmata Bangura
+**Subject:** Before your first day
+
+Before week 1, set up your machine so every lab works the first time. Do it once, carefully, and check it with one command. If anything fails, the troubleshooting table and the course community will help; do not start week 1 with a broken setup.
+
+## Concept
+
+**What you install and why**
+
+| Tool | Used for |
+|---|---|
+| LIL Lab Kit (Essentials) | practice files and automatic checks |
+| Firefox | web browser for labs and LIL |
+| LibreOffice | documents and spreadsheets |
+| An AI assistant you are allowed to use | practising prompts (optional: every lab also works with the practice outputs in the Lab Kit) |
+
+**Minimum machine:** 4 GB RAM, 20 GB free disk, Windows 10/11, Ubuntu 22.04 or newer, or macOS 13 or newer. Phones can read lessons but cannot do the labs.
+
+**Install only from official sources**: the operating system's package manager (winget, apt, Homebrew) or the publisher's own site, never from adverts or file-sharing links (Digital Essentials Week 6).
+
+**Data cost**: total download for this course's setup is shown on the course page. On limited data, install over Wi-Fi, or ask your nearest LIL partner hub for the offline bundle.
+
+## Watch it done
+
+The course page has two short screen recordings: setup on Windows 11 and on Ubuntu 24.04, from a fresh machine to `lil-check setup-check ai-for-everyone` passing.
+
+## Lab
+
+### 1. Install the Lab Kit
+
+- **Windows:** Download lil-labkit-<version>-windows-x64.zip from your course page, verify its SHA-256 (Get-FileHash), unzip, double-click install.cmd
+- **Ubuntu:** Download lil-labkit-<version>-ubuntu.tar.gz, verify with sha256sum, tar xzf, bash install.sh
+- **macOS:** Use the Ubuntu kit: tar xzf, then bash install.sh (needs python3 from Homebrew)
+
+Then run `lil-check doctor` and `lil-check setup`.
+
+### 2. Install the course tools
+
+**Windows** (PowerShell; accept the prompts):
+
+```powershell
+winget install --id Mozilla.Firefox -e
+winget install --id TheDocumentFoundation.LibreOffice -e
+```
+
+**Ubuntu** (Terminal):
+
+```bash
+sudo apt update
+sudo snap install firefox (preinstalled on Ubuntu)
+sudo apt install -y libreoffice
+```
+
+**macOS** (Terminal, with Homebrew from brew.sh):
+
+```bash
+brew install --cask firefox
+brew install --cask libreoffice
+```
+
+- **An AI assistant you are allowed to use** (web): Use your organisation's approved assistant if you have one; otherwise a free plan of a major assistant whose terms allow your age (some require 18+). Never paste personal or confidential data. No paid plan is needed.
+
+### 3. Check everything
+
+```bash
+lil-check setup-check ai-for-everyone
+```
+
+It runs each tool's version command and reports PASS, MISSING or TOO OLD with the fix. Save its output as `setup-report.txt` in your LIL folder.
+
+### 4. Tools needed later in the course
+
+None: everything is installed now.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `winget` not found | Update "App Installer" from the Microsoft Store, then open a new terminal |
+| A command is "not recognised" after installing | Close and reopen the terminal (PATH is read at start) |
+| `sudo: unable to resolve host` or apt errors | `sudo apt update`; check internet; on WSL run `wsl --shutdown` in PowerShell and reopen |
+| No space left | Free space (Digital Essentials Week 1); need 20 GB free |
+| Company laptop blocks installs | Ask IT with this list, or use a personal machine or a LIL partner hub |
+| Anything else | Post the `lil-check setup-check` output (never passwords) in the course community |
+
+## Check
+
+Answer the questions in this Mission's check.
+
+## Workplace note
+
+New staff in IT roles usually set up their own workstation from a written build list on their first day, exactly like this. Doing it carefully, from official sources, and verifying with a command rather than by eye is a professional habit employers notice.

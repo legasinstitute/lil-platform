@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A claim in an AI draft is checked against…"}
+    options: {en: ["the official source", "the AI's confidence", "how fluent it sounds"]}
+    answer: 0
+    feedback: {en: "Sources, not style."}
+  - id: q2
+    type: single
+    prompt: {en: "A claim you cannot confirm should be…"}
+    options: {en: ["removed or confirmed before publishing", "kept as written", "made stronger"]}
+    answer: 0
+    feedback: {en: "Unverifiable is not safe."}
+  - id: q3
+    type: single
+    prompt: {en: "Follow-up prompts are best used to…"}
+    options: {en: ["make one clear improvement each time", "change everything at once", "avoid checking"]}
+    answer: 0
+    feedback: {en: "Iterate deliberately."}
+licence: CC-BY-SA-4.0

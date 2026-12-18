@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Purpose"}
+  - {en: "Prompt with placeholders"}
+  - {en: "Remove before pasting"}
+  - {en: "How to check"}
+text_alternative: true
+status: to-build
