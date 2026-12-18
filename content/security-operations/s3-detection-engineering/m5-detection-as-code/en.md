@@ -8,7 +8,7 @@ outcomes:
   - "Automate validation, conversion and testing on every pull request."
   - "Deliver five tested, documented detections as the Module S3 proof."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

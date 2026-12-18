@@ -8,7 +8,7 @@ outcomes:
   - "Recognise fake hotspots and risky network settings."
   - "Set up a phone hotspot securely and choose safer connections for sensitive tasks."
 kit: "lil-online-safety@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

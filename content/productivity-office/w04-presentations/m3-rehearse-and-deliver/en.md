@@ -8,7 +8,7 @@ outcomes:
   - "Prepare a handout and answers to likely questions."
   - "Deliver calmly, online or in the room."
 kit: "lil-office@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

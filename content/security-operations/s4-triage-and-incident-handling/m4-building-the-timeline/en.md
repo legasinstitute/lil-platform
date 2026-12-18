@@ -8,7 +8,7 @@ outcomes:
   - "Normalise every source's clock to UTC and detect clock and time-zone differences."
   - "Tag key events with ATT&CK techniques and their source."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

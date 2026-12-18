@@ -8,7 +8,7 @@ outcomes:
   - "Read laterally to judge an unfamiliar source."
   - "Trace an image or quote to its original context."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

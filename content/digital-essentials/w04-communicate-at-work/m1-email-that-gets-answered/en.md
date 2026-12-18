@@ -8,7 +8,7 @@ outcomes:
   - "Use To, Cc, Bcc, Reply and Reply all correctly."
   - "Attach, link and sign emails safely, and spot a suspicious one."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

@@ -8,7 +8,7 @@ outcomes:
   - "Use tables, page numbers, headers and footers correctly."
   - "Export to PDF and know when to send PDF or an editable file."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

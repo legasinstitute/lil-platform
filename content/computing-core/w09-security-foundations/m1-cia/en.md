@@ -8,7 +8,7 @@ outcomes:
   - "Classify KFL information by sensitivity and identify assets and threats."
   - "Write a simple risk register entry: likelihood, impact, controls, owner."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

@@ -8,7 +8,7 @@ outcomes:
   - "Say what happened, what the user should do and when they will hear next."
   - "Keep internal notes separate from user replies."
 kit: "lil-its@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

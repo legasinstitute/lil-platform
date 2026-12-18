@@ -8,7 +8,7 @@ outcomes:
   - "Set up an Ubuntu environment: WSL, VirtualBox or the browser fallback."
   - "Map common tasks between Windows and Linux."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

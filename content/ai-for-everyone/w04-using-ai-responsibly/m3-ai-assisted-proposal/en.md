@@ -8,7 +8,7 @@ outcomes:
   - "Check and source every factual claim."
   - "Explain honestly how AI was used."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

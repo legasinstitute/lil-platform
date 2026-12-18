@@ -8,7 +8,7 @@ outcomes:
   - "Use ping, nslookup, tracert and port tests."
   - "Name the fault and who should fix it."
 kit: "lil-its@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

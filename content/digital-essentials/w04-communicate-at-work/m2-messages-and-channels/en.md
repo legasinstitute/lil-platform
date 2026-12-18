@@ -8,7 +8,7 @@ outcomes:
   - "Write short work messages that can be acted on without follow-up questions."
   - "Keep work and personal chats separate and protect company information."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

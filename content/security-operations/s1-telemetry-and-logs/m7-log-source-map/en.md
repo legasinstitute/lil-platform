@@ -8,7 +8,7 @@ outcomes:
   - "Map log sources to the questions and ATT&CK techniques they can answer, and find gaps."
   - "Write a log source guide other analysts can use on shift."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

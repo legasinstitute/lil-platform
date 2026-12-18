@@ -8,7 +8,7 @@ outcomes:
   - "Give the AI the information it needs instead of hoping it knows."
   - "Use examples to show the style you want."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

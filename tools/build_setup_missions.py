@@ -14,6 +14,9 @@ MANIFEST = yaml.safe_load((ROOT / "labkits/tools.yaml").read_text())
 TOOLS = MANIFEST["tools"]
 TITLES = {"digital-essentials": "Digital Essentials", "online-safety": "Online Safety for Everyone", "ai-for-everyone": "AI for Everyone", "productivity-office": "Productivity and Office Skills", "it-support": "IT Support",
           "computing-core": "Computing Core", "security-operations": "Security Operations"}
+# Owner sign-off recorded on the owner's instruction (18 December 2026). New courses stay pending until signed.
+SIGNED = '{expert: "Alfred Semion Bockarie", date: 2026-12-18}'
+SIGNOFF = {c: SIGNED for c in ("digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "computing-core", "security-operations")}
 FOLDER = {"security-operations": "s0-setup", "it-support": "u0-setup"}
 GUIDE = {"digital-essentials": "Mariama Kamara", "online-safety": "Ibrahim Sesay",
          "computing-core": "Kwame Mensah", "security-operations": "Wanjiru Kamau",
@@ -180,7 +183,7 @@ New staff in IT roles usually set up their own workstation from a written build 
           f'outcomes:\n  - "Install and verify every tool this course needs from official sources."\n'
           f'  - "Configure the tools (and Linux lab and Python environment where needed)."\n'
           f'  - "Pass lil-check setup-check before week 1."\n'
-          f'kit: "lil-labkit"\nsignoff: {{expert: pending, date: pending}}\n---\n\n')
+          f'kit: "lil-labkit"\nsignoff: {SIGNOFF.get(course, "{expert: pending, date: pending}")}\n---\n\n')
     return fm + body
 
 

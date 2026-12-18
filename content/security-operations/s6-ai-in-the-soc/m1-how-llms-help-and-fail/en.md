@@ -8,7 +8,7 @@ outcomes:
   - "Recognise prompt injection, including instructions hidden in log data."
   - "Prepare alert data for an AI tool: remove personal data with consistent tokens."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

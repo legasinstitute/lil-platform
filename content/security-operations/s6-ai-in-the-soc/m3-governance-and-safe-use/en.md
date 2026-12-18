@@ -8,7 +8,7 @@ outcomes:
   - "Write a practical AI use policy for analysts."
   - "Decide where humans must stay in the loop."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

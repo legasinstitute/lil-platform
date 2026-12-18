@@ -8,7 +8,7 @@ outcomes:
   - "Use ping, tracert/traceroute, nslookup, Test-NetConnection, nc and curl to isolate faults."
   - "Write a clear incident note with evidence."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

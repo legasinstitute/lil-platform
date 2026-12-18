@@ -8,7 +8,7 @@ outcomes:
   - "Use SMART, memory tests, event logs and temperatures as evidence."
   - "Choose the right fix, and protect data first."
 kit: "lil-its@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

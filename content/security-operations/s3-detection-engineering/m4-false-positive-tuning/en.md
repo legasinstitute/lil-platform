@@ -8,7 +8,7 @@ outcomes:
   - "Tune rules with narrow, documented filters that do not open blind spots."
   - "Decide between tuning, accepting, or replacing a noisy rule."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

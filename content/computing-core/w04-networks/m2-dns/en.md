@@ -8,7 +8,7 @@ outcomes:
   - "Query A, AAAA, CNAME, MX and TXT records with nslookup, Resolve-DnsName and dig."
   - "Diagnose common DNS problems."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

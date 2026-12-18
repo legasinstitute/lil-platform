@@ -8,7 +8,7 @@ outcomes:
   - "Find the root cause behind repeated incidents."
   - "Write a problem record with workaround and permanent fix."
 kit: "lil-its@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

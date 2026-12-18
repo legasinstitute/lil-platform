@@ -8,7 +8,7 @@ outcomes:
   - "Normalise fields from different sources into a common schema."
   - "Join sources on user, host, IP and time windows to follow an attacker across logs."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

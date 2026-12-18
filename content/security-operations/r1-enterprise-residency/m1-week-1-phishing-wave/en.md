@@ -8,7 +8,7 @@ outcomes:
   - "Investigate a business email compromise from phishing click to mailbox rule."
   - "Ship a tested detection for malicious inbox rules."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

@@ -8,7 +8,7 @@ outcomes:
   - "Remove personal details while keeping the useful facts."
   - "Explain why data typed into a tool may leave your control."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

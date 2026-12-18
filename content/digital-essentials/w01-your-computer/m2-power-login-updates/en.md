@@ -8,7 +8,7 @@ outcomes:
   - "Sign in, lock the screen and sign out safely."
   - "Check for and install operating system updates."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

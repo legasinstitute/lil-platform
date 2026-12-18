@@ -8,7 +8,7 @@ outcomes:
   - "Summarise who talked to whom, how much and for how long, with zeek-cut, DuckDB or Python."
   - "Find unusual connections: rare destinations, large transfers, odd ports and long connections."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

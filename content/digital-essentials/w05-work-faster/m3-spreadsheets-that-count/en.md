@@ -8,7 +8,7 @@ outcomes:
   - "Use formulas: SUM, AVERAGE, COUNTIF, SUMIF, IF, with relative and absolute references."
   - "Sort, filter, freeze headers and make one chart that answers a question."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

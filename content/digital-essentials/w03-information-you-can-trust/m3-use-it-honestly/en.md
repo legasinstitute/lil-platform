@@ -8,7 +8,7 @@ outcomes:
   - "Cite sources so a reader can find them in one step."
   - "Use AI assistants as a starting point, then verify and disclose."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 

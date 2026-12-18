@@ -8,7 +8,7 @@ outcomes:
   - "Reflect on feedback and growth."
   - "Prepare the record for supervisor sign-off and employers."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

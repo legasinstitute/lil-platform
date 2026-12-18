@@ -8,7 +8,7 @@ outcomes:
   - "Process files line by line and handle missing files and bad lines."
   - "Rewrite the Week 3 shell report as a Python program."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

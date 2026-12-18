@@ -8,7 +8,7 @@ outcomes:
   - "Write functions with parameters, return values and docstrings."
   - "Test functions with assert and simple test cases."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

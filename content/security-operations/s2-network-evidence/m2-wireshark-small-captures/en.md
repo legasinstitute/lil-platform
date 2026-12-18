@@ -8,7 +8,7 @@ outcomes:
   - "Use display filters for hosts, protocols, DNS, HTTP and TLS handshakes."
   - "Extract evidence from a capture: requests, credentials sent in clear text, transferred files."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

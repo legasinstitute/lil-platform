@@ -8,7 +8,7 @@ outcomes:
   - "List, inspect and stop processes from the command line on Windows and Linux."
   - "Tell a normal process from a suspicious one using evidence."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

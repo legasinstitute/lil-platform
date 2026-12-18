@@ -8,7 +8,7 @@ outcomes:
   - "Read Sysmon events 1, 3, 11, 13 and 22 and follow parent-child process chains."
   - "Spot malicious behaviour in process trees: Office spawning shells, encoded PowerShell, persistence."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

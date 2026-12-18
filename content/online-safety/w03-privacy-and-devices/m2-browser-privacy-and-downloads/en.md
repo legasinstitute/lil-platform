@@ -8,7 +8,7 @@ outcomes:
   - "Recognise fake download buttons, fake update pop-ups and scareware."
   - "Manage what the browser remembers: cookies, history, saved passwords."
 kit: "lil-online-safety@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

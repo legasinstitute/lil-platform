@@ -8,7 +8,7 @@ outcomes:
   - "Change passwords, end sessions and check account recovery settings after a compromise."
   - "Report without shame so others are protected."
 kit: "lil-online-safety@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

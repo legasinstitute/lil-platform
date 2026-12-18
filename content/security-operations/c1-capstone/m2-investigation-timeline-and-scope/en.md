@@ -8,7 +8,7 @@ outcomes:
   - "Build a UTC timeline that converts every clock correctly."
   - "Scope hosts, accounts and infrastructure exactly, with evidence."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

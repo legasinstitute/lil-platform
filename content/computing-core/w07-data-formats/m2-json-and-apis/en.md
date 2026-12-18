@@ -8,7 +8,7 @@ outcomes:
   - "Call a web API safely with urllib or requests: status codes, timeouts, tokens from the environment."
   - "Transform nested JSON into flat CSV rows."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

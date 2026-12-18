@@ -8,7 +8,7 @@ outcomes:
   - "Recompute figures with spreadsheet formulas."
   - "Record your method so others can repeat it."
 kit: "lil-ai-everyone@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

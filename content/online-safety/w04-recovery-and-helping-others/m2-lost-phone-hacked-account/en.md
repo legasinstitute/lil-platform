@@ -8,7 +8,7 @@ outcomes:
   - "Recover a hacked email or social media account using official recovery routes."
   - "Write a personal recovery sheet without storing secrets in it."
 kit: "lil-online-safety@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

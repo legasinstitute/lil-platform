@@ -8,7 +8,7 @@ outcomes:
   - "Write valid STIX indicator patterns and a bundle by hand."
   - "Explain how platforms such as MISP and TAXII servers share intelligence."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

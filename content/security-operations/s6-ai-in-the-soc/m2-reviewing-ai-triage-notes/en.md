@@ -8,7 +8,7 @@ outcomes:
   - "Classify errors: wrong verdict, hallucinated fact, invented ATT&CK ID, prompt injection, missed context."
   - "Find the dangerous errors first: real attacks the AI would close."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

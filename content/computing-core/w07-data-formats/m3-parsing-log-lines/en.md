@@ -8,7 +8,7 @@ outcomes:
   - "Parse web server access logs and application key=value logs."
   - "Produce counts, time series and anomalies from parsed logs."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

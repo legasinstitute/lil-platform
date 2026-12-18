@@ -8,7 +8,7 @@ outcomes:
   - "Explain how TLS protects a connection and what a certificate proves."
   - "Inspect requests and certificates with curl and a browser, and read a Wireshark capture."
 kit: "lil-computing-core@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

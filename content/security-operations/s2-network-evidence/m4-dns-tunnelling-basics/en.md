@@ -8,7 +8,7 @@ outcomes:
   - "Measure query length, entropy, unique subdomains and record types per domain."
   - "Detect tunnelling in dns.log and distinguish it from CDNs and security products."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

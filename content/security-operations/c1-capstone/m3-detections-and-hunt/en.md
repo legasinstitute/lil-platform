@@ -8,7 +8,7 @@ outcomes:
   - "Keep false positives low against the real evidence."
   - "Hunt for persistence the alerts did not show."
 kit: "lil-soc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 ## Ticket

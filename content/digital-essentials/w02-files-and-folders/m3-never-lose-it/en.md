@@ -8,7 +8,7 @@ outcomes:
   - "Back up a folder to external storage and restore a file from it."
   - "Share a cloud file with the right person and the right permission."
 kit: "lil-workstation-essentials@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-18}
 ---
 
 
