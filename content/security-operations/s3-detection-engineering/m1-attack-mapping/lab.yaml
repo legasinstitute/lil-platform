@@ -1,0 +1,15 @@
+files: []
+steps:
+  - {en: "Map all S1 and S2 attacker actions with evidence."}
+  - {en: "Build observed and coverage Navigator layers."}
+  - {en: "Choose and justify 10 priority techniques."}
+seed_rules: []
+expected:
+  - "All technique IDs valid on the current ATT&CK version; every mapping cites evidence."
+  - "Navigator layers load in ATT&CK Navigator."
+  - "Priorities balance relevance, visibility and impact with reasons."
+  - "Variation: tool presence is not behaviour; map only malicious behaviour with context; benign admin use creates noise and wrong coverage claims."
+rubric:
+  - {criterion: "Accurate mapping with evidence", weight: 45}
+  - {criterion: "Valid Navigator layers", weight: 20}
+  - {criterion: "Justified priorities", weight: 35}

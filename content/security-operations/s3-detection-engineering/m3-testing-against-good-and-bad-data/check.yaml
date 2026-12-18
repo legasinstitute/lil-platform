@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Precision answers…"}
+    options: {en: ["of the alerts, how many were real attacks", "of the attacks, how many we caught", "how fast the rule runs"]}
+    answer: 0
+    feedback: {en: "TP / (TP + FP)."}
+  - id: q2
+    type: single
+    prompt: {en: "A near-miss negative sample is…"}
+    options: {en: ["benign activity that looks similar to the attack", "an attack event", "a corrupted log"]}
+    answer: 0
+    feedback: {en: "They catch over-broad rules."}
+  - id: q3
+    type: single
+    prompt: {en: "A rule that never fires on its positive samples probably has…"}
+    options: {en: ["a field name or logic bug", "perfect precision", "too much data"]}
+    answer: 0
+    feedback: {en: "Tests catch it before deployment."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: [files/pcaps-spec.yaml]
+steps:
+  - {en: "Analyse hr-laptop: conversations, SNI, HTTP, exported objects."}
+  - {en: "Find clear-text credentials in branch-login."}
+  - {en: "Assess printer traffic."}
+  - {en: "Record capture hashes."}
+  - {en: "Write notes with frame numbers."}
+seed_rules:
+  - "Captures are generated synthetically; exported objects are harmless placeholder bytes."
+expected:
+  - "SNI, HTTP request and exported object hash match the seeded capture; capture hashes unchanged."
+  - "Credentials located by protocol and frame number without copying the password into the notes beyond what the task needs."
+  - "Variation: tshark -r hr-laptop.pcapng -Y dns.flags.response==0 -T fields -e dns.qry.name | sort | uniq -c | sort -rn"
+rubric:
+  - {criterion: "Correct evidence with frame numbers", weight: 50}
+  - {criterion: "Evidence handling", weight: 20}
+  - {criterion: "Interpretation and recommendations", weight: 30}

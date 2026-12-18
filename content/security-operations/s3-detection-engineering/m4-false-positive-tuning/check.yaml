@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The safest kind of filter is…"}
+    options: {en: ["narrow: exact path plus signer or parent", "excluding the whole IT team", "excluding a host"]}
+    answer: 0
+    feedback: {en: "Wide filters become attacker hiding places."}
+  - id: q2
+    type: single
+    prompt: {en: "Alert fatigue is dangerous because…"}
+    options: {en: ["analysts miss real alerts among false ones", "it costs electricity", "rules expire"]}
+    answer: 0
+    feedback: {en: "Noise hides signal."}
+  - id: q3
+    type: single
+    prompt: {en: "After tuning a rule you must…"}
+    options: {en: ["retest recall on attack samples", "delete its tests", "raise its level"]}
+    answer: 0
+    feedback: {en: "Make sure you did not stop catching the attack."}
+licence: CC-BY-SA-4.0

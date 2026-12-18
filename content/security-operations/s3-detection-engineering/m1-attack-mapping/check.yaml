@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "T1110.003 is…"}
+    options: {en: ["Password Spraying", "PowerShell", "Web Shell"]}
+    answer: 0
+    feedback: {en: "A sub-technique of T1110 Brute Force."}
+  - id: q2
+    type: single
+    prompt: {en: "In ATT&CK, tactics are…"}
+    options: {en: ["the attacker's goals (columns)", "specific tools", "malware names"]}
+    answer: 0
+    feedback: {en: "Techniques are how goals are reached."}
+  - id: q3
+    type: single
+    prompt: {en: "Map to ATT&CK based on…"}
+    options: {en: ["observed behaviour with evidence", "tool names alone", "alert titles"]}
+    answer: 0
+    feedback: {en: "Behaviour, not tools."}
+licence: CC-BY-SA-4.0

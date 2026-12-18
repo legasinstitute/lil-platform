@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Compute interval and size statistics per pair."}
+  - {en: "Define and justify a beacon score."}
+  - {en: "Review the top 10 with reasons."}
+  - {en: "Plot two interval histograms."}
+  - {en: "Save code and results."}
+seed_rules: []
+expected:
+  - "NBO-HR-03 -> 198.51.100.199:443 ranked in the top 3 and judged a beacon with reasons."
+  - "Legitimate periodic services identified as such with evidence (allowlist, many hosts)."
+  - "Variation: high jitter weakens CV but not long-run persistence, size similarity, single-host rarity and domain age; add per-night counts, connection-size clustering, and process context."
+rubric:
+  - {criterion: "Correct statistics", weight: 35}
+  - {criterion: "Justified score and ranking", weight: 30}
+  - {criterion: "Sound triage of candidates", weight: 35}

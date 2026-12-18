@@ -1,0 +1,3 @@
+# Labelled attack and benign datasets for S3 (JSONL, normalised field names per logsource). Invented plus OTRF samples (MIT).
+attack_sets: [office-macro-chain, password-spray, new-local-admin, log-cleared, ssh-bruteforce-success, web-shell-commands, cloudtrail-stoplogging, run-key-persistence, encoded-powershell, dns-tunnel-queries]
+benign_two_weeks: {events: 400000, includes_near_misses: [it-signed-powershell, user-typos, helpdesk-account-creation, laptop-provisioning-admins, backup-jobs, monitoring-agents]}

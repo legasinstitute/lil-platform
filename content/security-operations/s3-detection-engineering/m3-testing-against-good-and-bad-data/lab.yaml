@@ -1,0 +1,17 @@
+files: [files/labelled-sets-spec.yaml]
+steps:
+  - {en: "Build positive and negative test sets per rule."}
+  - {en: "Run tests and record measures."}
+  - {en: "Measure alert volume on two weeks of benign data."}
+  - {en: "Fix a revealed bug."}
+seed_rules: []
+expected:
+  - "Every rule matches all its positives and no negatives after fixes."
+  - "Results table with correct TP/FP/FN/TN, precision, recall and alerts per day."
+  - "Bug fix described with before/after."
+  - "Variation: alerts are usually right but most attacks are missed; acceptable as a high-confidence rule alongside broader detections or hunting."
+rubric:
+  - {criterion: "Quality of test sets", weight: 30}
+  - {criterion: "Correct measures", weight: 30}
+  - {criterion: "Volume and bug fixing", weight: 25}
+  - {criterion: "Interpretation", weight: 15}

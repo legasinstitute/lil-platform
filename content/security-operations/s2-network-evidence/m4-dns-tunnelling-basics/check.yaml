@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "DNS tunnelling hides data in…"}
+    options: {en: ["subdomain labels of queries", "the IP header", "TLS certificates"]}
+    answer: 0
+    feedback: {en: "The attacker's name server receives the queries."}
+  - id: q2
+    type: single
+    prompt: {en: "High Shannon entropy in labels suggests…"}
+    options: {en: ["encoded or random data", "a typo", "a short domain"]}
+    answer: 0
+    feedback: {en: "Base32/base64/hex look random."}
+  - id: q3
+    type: single
+    prompt: {en: "Best control against DNS tunnelling:"}
+    options: {en: ["force all DNS through logged company resolvers and block direct DNS out", "block all DNS", "use longer passwords"]}
+    answer: 0
+    feedback: {en: "Visibility and control of the path."}
+licence: CC-BY-SA-4.0

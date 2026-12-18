@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Idea from a priority technique."}
+  - {en: "Branch, Sigma rule, tests, runbook."}
+  - {en: "Pull request; CI runs check, tests, conversion."}
+  - {en: "Review and fixes."}
+  - {en: "Merge; deployment; status experimental -> test -> stable."}
+text_alternative: true
+status: to-build

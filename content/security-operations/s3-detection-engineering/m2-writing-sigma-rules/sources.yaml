@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing.
+verify:
+  - "sigma-cli version pin (v4.x at time of writing) and plugin names; Detection Rule License wording."
