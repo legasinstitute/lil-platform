@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "An alert inside an approved change window, by the named owner, doing what the change describes, is usually…"}
+    options: {en: ["a benign true positive", "a false positive", "a true positive"]}
+    answer: 0
+    feedback: {en: "It happened and it was authorised."}
+  - id: q2
+    type: single
+    prompt: {en: "The rule says 'password spray' but one account failed 12 times on its own laptop. This is…"}
+    options: {en: ["a false positive", "a true positive", "a benign true positive"]}
+    answer: 0
+    feedback: {en: "A spray tries many accounts; the rule fired on something else."}
+  - id: q3
+    type: single
+    prompt: {en: "You are unsure whether an alert is malicious. You should…"}
+    options: {en: ["escalate with your doubt written down", "close it to keep the queue short", "ignore it until tomorrow"]}
+    answer: 0
+    feedback: {en: "Never close a possible attack without evidence."}
+licence: CC-BY-SA-4.0

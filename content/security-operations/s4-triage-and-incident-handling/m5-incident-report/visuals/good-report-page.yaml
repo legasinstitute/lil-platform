@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Executive summary: plain words, impact, status."}
+  - {en: "Evidence citations next to claims."}
+  - {en: "Confirmed vs assessed wording."}
+  - {en: "Recommendations with owner and effort."}
+text_alternative: true
+status: to-build

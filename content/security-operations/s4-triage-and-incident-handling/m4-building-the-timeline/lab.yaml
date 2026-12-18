@@ -1,0 +1,18 @@
+files: []
+steps:
+  - {en: "Read each source's clock."}
+  - {en: "Extract key events with DuckDB or Python, converting to UTC."}
+  - {en: "Merge, sort, cut and tag with ATT&CK."}
+  - {en: "Write clock notes."}
+  - {en: "Run lil-check soc-s4-m4."}
+seed_rules: []
+expected:
+  - "All 13 key events present at their UTC times, in order."
+  - "Firewall times converted from UTC+1; Zeek epoch converted."
+  - "Repeated MFA prompts summarised in one or two rows."
+  - "Variation: compare EDR alert time with the Sysmon event for the same action (vssadmin at 03:53:02); correct and note the offset in a column."
+rubric:
+  - {criterion: "Completeness of key events", weight: 35}
+  - {criterion: "Clock handling", weight: 30}
+  - {criterion: "Clarity and sourcing", weight: 20}
+  - {criterion: "ATT&CK tagging", weight: 15}

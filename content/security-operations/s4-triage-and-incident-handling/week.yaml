@@ -1,0 +1,5 @@
+id: s4-triage-and-incident-handling
+title: {en: "S4 Triage and incident handling (weeks 13-16)"}
+missions: [m1-alert-triage, m2-declaring-and-running-an-incident, m3-scoping-and-containment, m4-building-the-timeline, m5-incident-report]
+check: week-check.yaml
+module_proof: true

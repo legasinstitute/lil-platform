@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Real? Did the behaviour happen (raw event)?"}
+  - {en: "Malicious? Assets, users and change calendar."}
+  - {en: "How urgent? Impact and confidence give P1 to P4."}
+  - {en: "What next? Close, tune, ask, or escalate; write the reason."}
+text_alternative: true
+status: to-build

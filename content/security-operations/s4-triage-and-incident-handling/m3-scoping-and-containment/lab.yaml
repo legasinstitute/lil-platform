@@ -1,0 +1,18 @@
+files: []
+steps:
+  - {en: "Pivot from the account, hosts, credentials and external IPs."}
+  - {en: "Write scope.csv with evidence for each item."}
+  - {en: "Write the containment, preservation, eradication and recovery plan."}
+  - {en: "Run lil-check soc-s4-m3."}
+seed_rules: []
+expected:
+  - "Scope: FNA-FIN-02, FNA-FS01, FNA-APP01; m.kamara, svc-backup; 185.220.101.44, 203.0.113.140. Not FNA-FS02 or h.conteh."
+  - "Containment done together: disable and revoke both accounts, EDR isolation of the three hosts, block both IPs."
+  - "Memory capture of FNA-FIN-02 before anything else is changed there."
+  - "Reset all credentials exposed on FNA-FIN-02; MFA number matching; restore checks on FNA-APP01."
+  - "Variation: isolate, do not power off; memory and evidence would be lost; ERP downtime is planned with the owner."
+rubric:
+  - {criterion: "Scope accuracy and evidence", weight: 40}
+  - {criterion: "Containment choices and order", weight: 25}
+  - {criterion: "Evidence preservation", weight: 15}
+  - {criterion: "Eradication and recovery", weight: 20}

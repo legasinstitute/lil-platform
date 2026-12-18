@@ -1,0 +1,10 @@
+kind: 3d-model
+budget_kb: 400
+steps:
+  - {en: "VPN gateway to FNA-FIN-02 (RDP)."}
+  - {en: "FNA-FIN-02 LSASS dump; svc-backup used to FNA-FS01."}
+  - {en: "FNA-FS01 upload to 203.0.113.140."}
+  - {en: "FNA-FS01 to FNA-APP01; blocked shadow copy deletion."}
+  - {en: "Grey path: normal 01:00 backups from FNA-FS02."}
+text_alternative: true
+status: to-build
