@@ -25,6 +25,8 @@ SOURCES = {
 }
 # Templates bundled byte-for-byte (learners fill them in).
 RAW = {
+    "soc-s1-questions.md": "content/security-operations/s1-telemetry-and-logs/m6-sql-over-logs-with-duckdb/files/questions.md",
+    "soc-s1-kfl-environment.md": "content/security-operations/s1-telemetry-and-logs/m7-log-source-map/files/kfl-environment.md",
     "os-w01-password-audit.csv": "content/online-safety/w01-accounts/m1-how-passwords-are-stolen/files/password-audit.csv",
     "os-w01-kfl-accounts.csv": "content/online-safety/w01-accounts/m2-a-password-manager/files/kfl-accounts.csv",
     "os-w01-mfa-guide-template.md": "content/online-safety/w01-accounts/m3-mfa-everywhere/files/mfa-guide-template.md",

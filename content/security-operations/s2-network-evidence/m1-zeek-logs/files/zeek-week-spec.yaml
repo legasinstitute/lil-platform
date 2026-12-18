@@ -2,7 +2,7 @@
 seed: 20270601
 internal_net: 10.40.0.0/16
 hosts: 60
-conn_lines: 2500000
+conn_lines: 200000
 planted:
   beacon: {host: NBO-HR-03 10.40.12.33, dest: 198.51.100.199:443, sni: "updates.cloudsync-cdn.example", interval_s: 60, jitter_pct: 8, days: [2, 3, 4, 5, 6, 7]}
   exfil: {host: NBO-HR-03, dest: 198.51.100.199:443, day: 6, orig_bytes: 1900000000}

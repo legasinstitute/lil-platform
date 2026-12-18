@@ -60,7 +60,7 @@ Wanjiru loads 24 hours of Nairobi Zeek JSON into DuckDB: 410,000 connections. "R
 
 ## Lab
 
-The kit provides `SOC/S2/zeek/` with 7 days of Nairobi Zeek logs (conn, dns, http, ssl, files) in JSON, about 2.5 million lines.
+The kit provides `SOC/S2/zeek/` with 7 days of Nairobi Zeek logs (conn, dns, http, ssl, x509) in JSON, about 250,000 lines, plus `hosts.csv` mapping IPs to host names.
 
 1. Produce the "network summary": top 10 talkers by bytes out, top 10 destination ports, connection states.
 2. Find destinations contacted by only one internal host on any day (exclude destinations in `SOC/S2/zeek/allowlist.csv`).

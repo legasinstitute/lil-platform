@@ -49,7 +49,7 @@ Wanjiru reviews `ssl.log` and `x509.log`: the beacon's certificate was issued 10
 ## Lab: Module S2 proof
 
 1. Analyse `ssl.log` and `x509.log`: SNIs, certificate issuers and ages, versions, JA3 hashes. Find the internal service with an outdated configuration and the external certificate linked to the beacon.
-2. Check the kit's change-ticket log `SOC/S2/changes.csv` for the scanning activity.
+2. Check the kit's change-ticket log `SOC/S2/zeek/changes.csv` for the scanning activity.
 3. Write `SOC/S2/network-investigation-note.md` following the eight sections. Include every finding from Missions 1–5, with confidence and links and non-links.
 4. Include an indicators table and an appendix with your queries.
 5. Run `lil-check soc-s2-proof`, then submit for tutor review against the S2 rubric.
