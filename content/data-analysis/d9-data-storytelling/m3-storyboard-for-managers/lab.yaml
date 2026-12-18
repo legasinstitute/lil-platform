@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `DATA/D9/storyboard.md` with at least six `## Slide` sections, each with `Message:` and `Visual:` lines."}
+  - {en: "Run `lil-check da-d9-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Six or more slides with clear messages and fitting visuals."
+rubric:
+  - {criterion: "Narrative", weight: 40}
+  - {criterion: "Messages", weight: 30}
+  - {criterion: "Visual choices", weight: 30}

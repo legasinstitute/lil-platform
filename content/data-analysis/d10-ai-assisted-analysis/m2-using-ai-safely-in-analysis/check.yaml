@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A prompt log records…"}
+    options: {en: ["prompts, outputs and checks", "passwords", "salaries"]}
+    answer: 0
+    feedback: {en: "Traceable."}
+  - id: q2
+    type: single
+    prompt: {en: "AI may…"}
+    options: {en: ["draft code and text for review", "supply final numbers unchecked", "decide metrics alone"]}
+    answer: 0
+    feedback: {en: "Assistant."}
+  - id: q3
+    type: single
+    prompt: {en: "Without an approved tool you should…"}
+    options: {en: ["use practice data and describe the method", "use any tool with real data", "skip the work"]}
+    answer: 0
+    feedback: {en: "Safe."}
+licence: CC-BY-SA-4.0

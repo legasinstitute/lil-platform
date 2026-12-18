@@ -1,0 +1,9 @@
+kind: scatter
+budget_kb: 100
+steps:
+  - {en: "Weight"}
+  - {en: "Hours"}
+  - {en: "Trend line"}
+  - {en: "r"}
+text_alternative: true
+status: to-build

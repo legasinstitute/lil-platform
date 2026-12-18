@@ -1,0 +1,10 @@
+files: [drivers.csv]
+steps:
+  - {en: "Create `DATA/D5/driver_performance.csv` with columns `driver_id,name,deliveries,on_time_rate` (delivered only; rate 0-1 with 3 decimals)."}
+  - {en: "Run `lil-check da-d5-m2`."}
+seed_rules: []
+expected:
+  - "23+ of 24 rows right."
+rubric:
+  - {criterion: "Correct results", weight: 70}
+  - {criterion: "Safe merge and checks", weight: 30}

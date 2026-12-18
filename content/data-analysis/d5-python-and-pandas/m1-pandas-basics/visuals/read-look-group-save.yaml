@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "read_csv"}
+  - {en: "info and describe"}
+  - {en: "groupby and agg"}
+  - {en: "to_csv"}
+text_alternative: true
+status: to-build

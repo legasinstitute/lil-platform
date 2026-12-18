@@ -1,0 +1,5 @@
+id: d8-visualisation-and-dashboards
+title: {en: "D8 Visualisation and dashboards (weeks 15-16)"}
+missions: [m1-the-right-chart, m2-building-charts, m3-kfl-dashboard]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,10 @@
+kind: checklist
+budget_kb: 100
+steps:
+  - {en: "Shape"}
+  - {en: "Duplicates"}
+  - {en: "Blanks"}
+  - {en: "Distinct labels"}
+  - {en: "Ranges"}
+text_alternative: true
+status: to-build

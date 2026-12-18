@@ -1,0 +1,11 @@
+files: [relationships.csv]
+steps:
+  - {en: "Run `lil-check seed da-d4` and read `DATA/D4/relationships.csv`."}
+  - {en: "Write `DATA/D4/cardinality.csv` (`id,cardinality`): `one_to_one`, `one_to_many`, `many_to_many`."}
+  - {en: "Run `lil-check da-d4-m1`."}
+seed_rules: []
+expected:
+  - "5+ of 6 right."
+rubric:
+  - {criterion: "Correct cardinality", weight: 80}
+  - {criterion: "Variation", weight: 20}

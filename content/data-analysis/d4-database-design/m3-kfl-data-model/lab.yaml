@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Write `DATA/D4/erd.md` with a Mermaid erDiagram of at least four entities and three relationships."}
+  - {en: "Write `DATA/D4/data-model.md` (250+ words) with sections Entities, Keys, Relationships, Constraints, Decisions."}
+  - {en: "Run `lil-check da-d4-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Correct ER diagram and complete documentation."
+rubric:
+  - {criterion: "ER diagram", weight: 40}
+  - {criterion: "Constraints and keys", weight: 30}
+  - {criterion: "Decisions", weight: 30}

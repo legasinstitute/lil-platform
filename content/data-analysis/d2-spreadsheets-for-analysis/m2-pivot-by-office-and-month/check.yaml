@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A two-way pivot shows…"}
+    options: {en: ["one category in rows and one in columns", "a single number", "a chart only"]}
+    answer: 0
+    feedback: {en: "Cross-tab."}
+  - id: q2
+    type: single
+    prompt: {en: "Grand totals help you…"}
+    options: {en: ["check nothing was lost", "add colour", "hide rows"]}
+    answer: 0
+    feedback: {en: "Check."}
+  - id: q3
+    type: single
+    prompt: {en: "To export a pivot to CSV…"}
+    options: {en: ["paste as values on a sheet and save that sheet as CSV", "print it", "screenshot it"]}
+    answer: 0
+    feedback: {en: "Values."}
+licence: CC-BY-SA-4.0

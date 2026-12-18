@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "r = 0.05 means…"}
+    options: {en: ["a negligible linear relationship", "a strong cause", "perfect correlation"]}
+    answer: 0
+    feedback: {en: "Near zero."}
+  - id: q2
+    type: single
+    prompt: {en: "Correlation is not causation because…"}
+    options: {en: ["other factors may drive both", "maths is wrong", "it is always zero"]}
+    answer: 0
+    feedback: {en: "Confounders."}
+  - id: q3
+    type: single
+    prompt: {en: "Limitations should be…"}
+    options: {en: ["stated honestly", "hidden", "skipped"]}
+    answer: 0
+    feedback: {en: "Trust."}
+licence: CC-BY-SA-4.0

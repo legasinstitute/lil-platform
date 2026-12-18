@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Calculate the on-time rate for each office (1 decimal place)."}
+  - {en: "Write `DATA/D2/spreadsheet-report.md` (250+ words) with sections Summary, Method, On-time by office, Recommendation, stating each office's rate."}
+  - {en: "Run `lil-check da-d2-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Correct rates; fair comparison; useful recommendation."
+rubric:
+  - {criterion: "Correct rates", weight: 40}
+  - {criterion: "Clear method", weight: 25}
+  - {criterion: "Fair, useful recommendation", weight: 35}

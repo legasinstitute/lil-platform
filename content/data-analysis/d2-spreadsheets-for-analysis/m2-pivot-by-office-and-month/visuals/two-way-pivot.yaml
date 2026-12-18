@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Rows: office"}
+  - {en: "Columns: month"}
+  - {en: "Values: count"}
+  - {en: "Grand total 3,000"}
+text_alternative: true
+status: to-build

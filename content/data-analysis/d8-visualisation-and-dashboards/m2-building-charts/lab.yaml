@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Save at least four PNG charts in `DATA/D8/charts/`."}
+  - {en: "Write `DATA/D8/charts.md` with one line per chart naming its file, question and insight."}
+  - {en: "Run `lil-check da-d8-m2`."}
+seed_rules: []
+expected:
+  - "Four titled, labelled PNG charts with explanations."
+rubric:
+  - {criterion: "Chart quality", weight: 60}
+  - {criterion: "Explanations", weight: 25}
+  - {criterion: "Accessibility variation", weight: 15}

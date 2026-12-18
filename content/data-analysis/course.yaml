@@ -1,0 +1,30 @@
+id: data-analysis
+title: {en: "Data Analysis"}
+entry: digital-essentials
+weeks: 20
+owner: "Data Analysis authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group delivered 3,000 parcels across Freetown, Accra, Lagos and Nairobi in the first half of 2027, and nobody is sure whether service is getting better. Achieng Otieno, Head of Data at KFL Group in Nairobi, brings you into her small analytics team. You learn to ask good questions, query, clean, analyse and visualise data, and finally present KFL's delivery performance to its managers."
+nice_work_roles: [Data Analysis]
+outcomes:
+  en:
+    - "Turn business questions into analysis plans with clear metrics."
+    - "Analyse data in spreadsheets, SQL and Python with pandas."
+    - "Design simple relational databases."
+    - "Clean messy data and document every change."
+    - "Use descriptive statistics, comparisons and correlation correctly."
+    - "Build honest charts and dashboards, tell a data story, and check AI-assisted analysis."
+modules:
+  - {id: d1, weeks: "1-2", title: "Thinking with data", proof: "Analysis plan"}
+  - {id: d2, weeks: "3-4", title: "Spreadsheets for analysis", proof: "Spreadsheet report"}
+  - {id: d3, weeks: "5-6", title: "SQL querying", proof: "Advanced queries and notes"}
+  - {id: d4, weeks: "7-8", title: "Database design and modelling", proof: "Data model"}
+  - {id: d5, weeks: "9-10", title: "Python and pandas", proof: "Monthly trend script"}
+  - {id: d6, weeks: "11-12", title: "Data cleaning", proof: "Cleaning log and data dictionary"}
+  - {id: d7, weeks: "13-14", title: "Statistics for decisions", proof: "Statistics report"}
+  - {id: d8, weeks: "15-16", title: "Visualisation and dashboards", proof: "KFL dashboard"}
+  - {id: d9, weeks: "17-18", title: "Data storytelling", proof: "Storyboard"}
+  - {id: d10, weeks: "19", title: "AI-assisted analysis and its pitfalls", proof: "AI review"}
+  - {id: capstone, weeks: "20", title: "Capstone: KFL delivery performance", proof: "Analysis, dashboard, report and presentation"}
+award: {en: "LIL Certificate: Data Analysis"}

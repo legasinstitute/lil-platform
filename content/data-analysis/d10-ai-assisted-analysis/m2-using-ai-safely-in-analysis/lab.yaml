@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `DATA/D10/ai-review.md` (300+ words) with sections Task, Prompts, What the AI got right, What it got wrong, How I checked, Rules for my team."}
+  - {en: "Run `lil-check da-d10-m2`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Honest review with concrete checks and rules."
+rubric:
+  - {criterion: "Honest assessment", weight: 35}
+  - {criterion: "Checks", weight: 35}
+  - {criterion: "Team rules", weight: 30}

@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Calculate Pearson r between weight_kg and actual_hours for delivered parcels."}
+  - {en: "Write `DATA/D7/stats-report.md` (250+ words) with sections Question, Data, Method, Results, Limitations, Recommendation, stating r (3 decimals) and explaining correlation versus causation."}
+  - {en: "Run `lil-check da-d7-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Correct r; honest, clear report."
+rubric:
+  - {criterion: "Correct statistics", weight: 35}
+  - {criterion: "Interpretation and limitations", weight: 40}
+  - {criterion: "Recommendation", weight: 25}

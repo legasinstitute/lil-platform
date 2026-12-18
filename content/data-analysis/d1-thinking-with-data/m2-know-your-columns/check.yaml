@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Averaging delivery IDs is…"}
+    options: {en: ["meaningless", "useful", "required"]}
+    answer: 0
+    feedback: {en: "Identifier."}
+  - id: q2
+    type: single
+    prompt: {en: "Ratings 1-5 are…"}
+    options: {en: ["ordinal", "continuous", "identifiers"]}
+    answer: 0
+    feedback: {en: "Ordered categories."}
+  - id: q3
+    type: single
+    prompt: {en: "A blank rating means…"}
+    options: {en: ["not rated, not zero", "zero stars", "five stars"]}
+    answer: 0
+    feedback: {en: "Missing."}
+licence: CC-BY-SA-4.0

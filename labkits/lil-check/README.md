@@ -20,6 +20,7 @@ The checker inside every LIL Lab Kit. Python standard library only, works offlin
     lil-check of-w01-m1 ... of-w06-m3   Productivity and Office Skills checks (reads .odt, .ods, .odp and .ott files)
     lil-check its-m1-m1 ... its-m8-m2, its-cap-m1, its-cap-m2   IT Support checks; lil-check its-sysinfo   summary of this computer (U2)
     lil-check grc-g1-m1 ... grc-g9-m3, grc-cap-m1, grc-cap-m2   GRC and Privacy checks
+    lil-check da-d1-m1 ... da-d10-m2, da-cap-m1, da-cap-m2   Data Analysis checks (runs your SQL files against a fresh copy of kfl.db)
     lil-check busy           practice: keep one CPU core busy (--memory adds 500 MB)
     lil-check api            practice courier API on 127.0.0.1:8765 (token printed at start)
     lil-check vulnapp        practice vulnerable app on 127.0.0.1:8766 (Computing Core week 9)

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "'Revenue doubled' when it rose 40% is…"}
+    options: {en: ["unsupported", "supported", "precise"]}
+    answer: 0
+    feedback: {en: "Wrong number."}
+  - id: q2
+    type: single
+    prompt: {en: "A causal claim from correlation is…"}
+    options: {en: ["misleading", "supported", "precise"]}
+    answer: 0
+    feedback: {en: "Not causation."}
+  - id: q3
+    type: single
+    prompt: {en: "Good headlines are…"}
+    options: {en: ["true, precise and fair", "dramatic", "vague"]}
+    answer: 0
+    feedback: {en: "Credible."}
+licence: CC-BY-SA-4.0

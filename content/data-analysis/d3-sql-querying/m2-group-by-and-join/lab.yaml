@@ -1,0 +1,10 @@
+files: []
+steps:
+  - {en: "Write `q06.sql` to `q10.sql` in `DATA/D3/` for tasks q06 to q10."}
+  - {en: "Run `lil-check da-d3-m2`."}
+seed_rules: []
+expected:
+  - "All five queries right."
+rubric:
+  - {criterion: "Correct queries", weight: 80}
+  - {criterion: "Variation", weight: 20}

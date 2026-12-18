@@ -1,0 +1,5 @@
+id: c1-capstone
+title: {en: "Capstone: KFL delivery performance (week 20)"}
+missions: [m1-analysis-and-dashboard, m2-report-and-presentation]
+check: week-check.yaml
+module_proof: false

@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "With skewed data, report…"}, options: {en: ["median as well as mean", "only the mean", "only the maximum"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Standard deviation shows…"}, options: {en: ["spread", "the centre", "the count"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "p90 is useful for…"}, options: {en: ["setting delivery promises", "naming files", "counting rows"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "An A/B test needs…"}, options: {en: ["random assignment", "chosen favourites", "one group"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A small p-value suggests…"}, options: {en: ["the difference is unlikely to be chance alone", "no difference", "an error"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Statistical significance is not…"}, options: {en: ["practical importance", "a calculation", "a probability"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Correlation ranges from…"}, options: {en: ["-1 to +1", "0 to 100", "1 to 10"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Correlation shows…"}, options: {en: ["association, not causation", "causation", "nothing"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Always report…"}, options: {en: ["the count behind a statistic", "only percentages", "only charts"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Testing many things and reporting only significant ones…"}, options: {en: ["misleads", "is best practice", "is required"]}, answer: 0}

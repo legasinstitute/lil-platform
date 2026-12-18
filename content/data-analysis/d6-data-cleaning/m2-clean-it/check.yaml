@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Cleaning should be done…"}
+    options: {en: ["in code on a copy", "by hand on the original", "by deleting the file"]}
+    answer: 0
+    feedback: {en: "Repeatable."}
+  - id: q2
+    type: single
+    prompt: {en: "Impossible values should be…"}
+    options: {en: ["removed or fixed with a record", "silently guessed", "kept"]}
+    answer: 0
+    feedback: {en: "Record."}
+  - id: q3
+    type: single
+    prompt: {en: "Blank ratings should be…"}
+    options: {en: ["kept as blanks", "set to 0", "set to 5"]}
+    answer: 0
+    feedback: {en: "Legitimate missing."}
+licence: CC-BY-SA-4.0

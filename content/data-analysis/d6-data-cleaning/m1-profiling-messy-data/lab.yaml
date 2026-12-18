@@ -1,0 +1,11 @@
+files: [deliveries-messy.csv, questions.md]
+steps:
+  - {en: "Run `lil-check seed da-d6`. Profile `DATA/D6/deliveries-messy.csv`."}
+  - {en: "Write `DATA/D6/profile-answers.csv` (`question,answer`) for q1 to q5."}
+  - {en: "Run `lil-check da-d6-m1`."}
+seed_rules: []
+expected:
+  - "4+ of 5 right."
+rubric:
+  - {criterion: "Correct profile", weight: 70}
+  - {criterion: "Impact reasoning", weight: 30}

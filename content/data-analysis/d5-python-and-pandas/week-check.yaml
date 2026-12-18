@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "pd.read_csv loads…"}, options: {en: ["a CSV into a DataFrame", "a chart", "a database"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "df.head() shows…"}, options: {en: ["the first rows", "the last column", "statistics"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "df[df['office'] == 'Lagos']…"}, options: {en: ["filters rows", "renames columns", "sorts"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "groupby().agg()…"}, options: {en: ["summarises by group", "draws", "merges"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "NaN means…"}, options: {en: ["a missing value", "zero", "not a number type error always"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "merge joins tables…"}, options: {en: ["on a key column", "by row number always", "randomly"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "validate in merge helps…"}, options: {en: ["catch duplicate keys", "speed up", "add colour"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "dt.strftime('%Y-%m') gives…"}, options: {en: ["year-month text", "day names", "hours"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Scripts should avoid…"}, options: {en: ["hard-coded personal paths", "comments", "functions"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "A boolean mean gives…"}, options: {en: ["a proportion", "a sum of text", "an error"]}, answer: 0}

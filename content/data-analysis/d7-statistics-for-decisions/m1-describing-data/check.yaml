@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The median is…"}
+    options: {en: ["the middle value", "the most common value", "the average"]}
+    answer: 0
+    feedback: {en: "Robust."}
+  - id: q2
+    type: single
+    prompt: {en: "p90 is…"}
+    options: {en: ["the value 90% of data fall below", "90% of the mean", "the top 10 rows"]}
+    answer: 0
+    feedback: {en: "Percentile."}
+  - id: q3
+    type: single
+    prompt: {en: "Sample standard deviation divides by…"}
+    options: {en: ["n - 1", "n + 1", "2"]}
+    answer: 0
+    feedback: {en: "Sample."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Change over time is best shown with…"}
+    options: {en: ["a line chart", "a pie", "a scatter"]}
+    answer: 0
+    feedback: {en: "Time."}
+  - id: q2
+    type: single
+    prompt: {en: "A box plot compares…"}
+    options: {en: ["distributions between groups", "parts of a whole", "one number"]}
+    answer: 0
+    feedback: {en: "Spread."}
+  - id: q3
+    type: single
+    prompt: {en: "Pie charts are suitable for…"}
+    options: {en: ["a few parts of a whole", "time series", "many categories"]}
+    answer: 0
+    feedback: {en: "Sparingly."}
+licence: CC-BY-SA-4.0

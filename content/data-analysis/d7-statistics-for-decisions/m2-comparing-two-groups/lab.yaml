@@ -1,0 +1,11 @@
+files: [ab-test.csv]
+steps:
+  - {en: "Read `DATA/D7/ab-test.csv`."}
+  - {en: "Write `DATA/D7/ab-answers.csv` (`question,answer`) for q1 to q6 as listed in `questions.md`."}
+  - {en: "Run `lil-check da-d7-m2`."}
+seed_rules: []
+expected:
+  - "5+ of 6 right."
+rubric:
+  - {criterion: "Correct calculation", weight: 60}
+  - {criterion: "Interpretation", weight: 40}

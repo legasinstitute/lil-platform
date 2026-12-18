@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Rates pA, pB"}
+  - {en: "Pooled p"}
+  - {en: "Standard error"}
+  - {en: "z"}
+  - {en: "p-value"}
+text_alternative: true
+status: to-build

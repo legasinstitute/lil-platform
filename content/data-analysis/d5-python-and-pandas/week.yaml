@@ -1,0 +1,5 @@
+id: d5-python-and-pandas
+title: {en: "D5 Python and pandas (weeks 9-10)"}
+missions: [m1-pandas-basics, m2-groupby-and-merge, m3-monthly-trend-script]
+check: week-check.yaml
+module_proof: true

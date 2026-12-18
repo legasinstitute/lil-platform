@@ -1,0 +1,10 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "Flat orders sheet"}
+  - {en: "customers"}
+  - {en: "products"}
+  - {en: "orders"}
+  - {en: "order_items"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `q11.sql` to `q14.sql` in `DATA/D3/`."}
+  - {en: "Write `DATA/D3/sql-notes.md` (200+ words) with sections Questions answered, Findings, Query explanations."}
+  - {en: "Run `lil-check da-d3-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Four correct queries; clear notes."
+rubric:
+  - {criterion: "Correct queries", weight: 60}
+  - {criterion: "Clear explanations", weight: 40}

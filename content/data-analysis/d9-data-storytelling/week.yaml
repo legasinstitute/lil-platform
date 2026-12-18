@@ -1,0 +1,5 @@
+id: d9-data-storytelling
+title: {en: "D9 Data storytelling (weeks 17-18)"}
+missions: [m1-headlines-the-data-supports, m2-an-insight-memo, m3-storyboard-for-managers]
+check: week-check.yaml
+module_proof: true

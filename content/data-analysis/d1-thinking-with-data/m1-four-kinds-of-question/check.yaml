@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "'Why did returns spike in April?' is…"}
+    options: {en: ["diagnostic", "descriptive", "predictive"]}
+    answer: 0
+    feedback: {en: "Why."}
+  - id: q2
+    type: single
+    prompt: {en: "'How many drivers should we hire?' is…"}
+    options: {en: ["prescriptive", "descriptive", "diagnostic"]}
+    answer: 0
+    feedback: {en: "What to do."}
+  - id: q3
+    type: single
+    prompt: {en: "An answerable question names…"}
+    options: {en: ["metric, period and decision", "only the topic", "the tool"]}
+    answer: 0
+    feedback: {en: "Specific."}
+licence: CC-BY-SA-4.0

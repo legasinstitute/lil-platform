@@ -1,0 +1,5 @@
+id: d4-database-design
+title: {en: "D4 Database design and modelling (weeks 7-8)"}
+missions: [m1-relationships, m2-a-normalised-schema, m3-kfl-data-model]
+check: week-check.yaml
+module_proof: true

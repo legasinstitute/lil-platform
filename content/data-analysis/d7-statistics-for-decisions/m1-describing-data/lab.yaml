@@ -1,0 +1,11 @@
+files: [deliveries.csv, questions.md]
+steps:
+  - {en: "Run `lil-check seed da-d7`. Filter `DATA/D7/deliveries.csv` to Lagos, city route, delivered."}
+  - {en: "Write `DATA/D7/descriptive-answers.csv` (`question,answer`) for q1 to q5 (2 decimals)."}
+  - {en: "Run `lil-check da-d7-m1`."}
+seed_rules: []
+expected:
+  - "4+ of 5 right."
+rubric:
+  - {criterion: "Correct statistics", weight: 70}
+  - {criterion: "Manager sentence", weight: 30}

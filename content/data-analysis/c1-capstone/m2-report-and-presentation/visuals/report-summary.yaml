@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Headline"}
+  - {en: "Three numbers"}
+  - {en: "Recommendation"}
+  - {en: "Decision"}
+text_alternative: true
+status: to-build

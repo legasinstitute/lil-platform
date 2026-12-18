@@ -1,0 +1,10 @@
+kind: pyramid
+budget_kb: 100
+steps:
+  - {en: "Headline"}
+  - {en: "Finding 1"}
+  - {en: "Finding 2"}
+  - {en: "Finding 3"}
+  - {en: "Recommendation"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,5 @@
+id: d6-data-cleaning
+title: {en: "D6 Data cleaning (weeks 11-12)"}
+missions: [m1-profiling-messy-data, m2-clean-it, m3-cleaning-log-and-data-dictionary]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,11 @@
+kind: table
+budget_kb: 100
+steps:
+  - {en: "Identifier"}
+  - {en: "Nominal"}
+  - {en: "Ordinal"}
+  - {en: "Discrete"}
+  - {en: "Continuous"}
+  - {en: "Datetime"}
+text_alternative: true
+status: to-build

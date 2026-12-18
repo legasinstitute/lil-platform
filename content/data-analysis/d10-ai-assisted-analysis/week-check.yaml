@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "AI analysis errors include…"}, options: {en: ["invented numbers and wrong filters", "never any errors", "only spelling"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Before running AI-written code you should…"}, options: {en: ["read and understand it", "run it blindly", "delete it"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A number from an AI summary must be…"}, options: {en: ["recomputed", "trusted", "doubled"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Blanks treated as zeros by AI…"}, options: {en: ["distort averages", "are always right", "do not matter"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Causal overreach means…"}, options: {en: ["claiming causes from correlation", "using causes correctly", "a chart"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Prompt logs help…"}, options: {en: ["trace and review AI use", "hide AI use", "speed up laptops"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Personal data in unapproved AI tools is…"}, options: {en: ["not allowed", "encouraged", "required"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Good AI uses include…"}, options: {en: ["drafting code for review", "choosing metrics alone", "inventing data"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Team AI rules should be…"}, options: {en: ["concrete", "vague", "secret"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "AI speeds analysis up when…"}, options: {en: ["outputs are checked", "outputs are copied", "data is pasted freely"]}, answer: 0}

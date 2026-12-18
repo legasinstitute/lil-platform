@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A report's Limitations section…"}
+    options: {en: ["states data gaps and uncertainty", "is optional", "hides problems"]}
+    answer: 0
+    feedback: {en: "Honest."}
+  - id: q2
+    type: single
+    prompt: {en: "Presentations should end with…"}
+    options: {en: ["the decision needed", "a long appendix", "nothing"]}
+    answer: 0
+    feedback: {en: "Ask."}
+  - id: q3
+    type: single
+    prompt: {en: "'How do you define on time?' is answered by…"}
+    options: {en: ["your metric definition", "a guess", "the slide colour"]}
+    answer: 0
+    feedback: {en: "Definitions."}
+licence: CC-BY-SA-4.0

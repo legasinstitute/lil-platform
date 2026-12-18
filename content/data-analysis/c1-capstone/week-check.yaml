@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A capstone analysis should be…"}, options: {en: ["reproducible from raw data", "typed by hand", "copied"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "KPIs need…"}, options: {en: ["exact definitions", "rounding up", "no definitions"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Before joining, check…"}, options: {en: ["key uniqueness and row counts", "fonts", "nothing"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Charts should…"}, options: {en: ["answer the managers' questions", "fill space", "be 3D"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Limitations are…"}, options: {en: ["stated honestly", "hidden", "skipped"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Recommendations should be…"}, options: {en: ["specific, owned and dated", "vague", "secret"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "A storyboard has…"}, options: {en: ["a message and visual per slide", "only titles", "SQL"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Diagnostic findings explain…"}, options: {en: ["why", "what only", "when only"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Numbers in the report must…"}, options: {en: ["match the KPI file", "differ", "be estimated"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "In Q&A, uncertainty should be…"}, options: {en: ["acknowledged", "denied", "ignored"]}, answer: 0}

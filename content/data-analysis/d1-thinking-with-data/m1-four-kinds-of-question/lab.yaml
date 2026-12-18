@@ -1,0 +1,11 @@
+files: [questions.csv]
+steps:
+  - {en: "Run `lil-check seed da-d1` and read `DATA/D1/questions.csv`."}
+  - {en: "Write `DATA/D1/question-types.csv` (`id,type`): `descriptive`, `diagnostic`, `predictive`, `prescriptive`."}
+  - {en: "Run `lil-check da-d1-m1`."}
+seed_rules: []
+expected:
+  - "7+ of 8 right."
+rubric:
+  - {criterion: "Correct types", weight: 70}
+  - {criterion: "Rewritten questions", weight: 30}

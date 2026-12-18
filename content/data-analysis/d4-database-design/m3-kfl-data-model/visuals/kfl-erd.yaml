@@ -1,0 +1,9 @@
+kind: er-diagram
+budget_kb: 100
+steps:
+  - {en: "CUSTOMER"}
+  - {en: "DELIVERY"}
+  - {en: "DRIVER"}
+  - {en: "OFFICE"}
+text_alternative: true
+status: to-build

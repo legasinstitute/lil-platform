@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "savefig(dpi=150)…"}
+    options: {en: ["saves a sharp image", "deletes the chart", "prints"]}
+    answer: 0
+    feedback: {en: "Resolution."}
+  - id: q2
+    type: single
+    prompt: {en: "Highlight colour should be used…"}
+    options: {en: ["only for what matters", "on every bar", "never"]}
+    answer: 0
+    feedback: {en: "Focus."}
+  - id: q3
+    type: single
+    prompt: {en: "A chart title should…"}
+    options: {en: ["state the point", "be 'Figure 1'", "be blank"]}
+    answer: 0
+    feedback: {en: "Message."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The pyramid principle puts…"}
+    options: {en: ["the answer first", "the method first", "the appendix first"]}
+    answer: 0
+    feedback: {en: "Lead with it."}
+  - id: q2
+    type: single
+    prompt: {en: "Each finding needs…"}
+    options: {en: ["a number and a comparison", "an adjective", "a chart only"]}
+    answer: 0
+    feedback: {en: "Evidence."}
+  - id: q3
+    type: single
+    prompt: {en: "Next steps often include…"}
+    options: {en: ["further analysis or a test", "nothing", "blaming staff"]}
+    answer: 0
+    feedback: {en: "Continue."}
+licence: CC-BY-SA-4.0

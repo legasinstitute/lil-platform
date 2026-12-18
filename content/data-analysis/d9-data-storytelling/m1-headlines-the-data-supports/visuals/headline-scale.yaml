@@ -1,0 +1,8 @@
+kind: scale
+budget_kb: 100
+steps:
+  - {en: "Supported"}
+  - {en: "Unsupported"}
+  - {en: "Misleading"}
+text_alternative: true
+status: to-build

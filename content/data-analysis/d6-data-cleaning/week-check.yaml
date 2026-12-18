@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Profiling means…"}, options: {en: ["measuring data quality first", "drawing charts", "deleting rows"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "drop_duplicates() removes…"}, options: {en: ["repeated rows", "blank columns", "outliers"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "str.strip() removes…"}, options: {en: ["spaces at the ends", "all letters", "numbers"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "ISO dates look like…"}, options: {en: ["2027-01-28", "28/01/2027", "Jan 28 27"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Impossible values should be…"}, options: {en: ["removed or fixed and recorded", "ignored", "averaged"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "The original file should be…"}, options: {en: ["kept unchanged", "overwritten", "deleted"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Legitimate blanks are…"}, options: {en: ["kept as missing", "filled with zero", "deleted rows"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A data dictionary lists…"}, options: {en: ["column meanings and allowed values", "users", "servers"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Cleaning in code helps…"}, options: {en: ["repeat it next month", "hide changes", "skip checks"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Inconsistent labels distort…"}, options: {en: ["group totals", "file size only", "nothing"]}, answer: 0}

@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A supported headline is…"}, options: {en: ["shown by the data at that precision", "exciting", "vague"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Cherry-picking periods is…"}, options: {en: ["misleading", "fair", "required"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "An insight memo starts with…"}, options: {en: ["the headline", "the method", "the appendix"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Findings should include…"}, options: {en: ["numbers and comparisons", "only feelings", "only charts"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "A storyboard plans…"}, options: {en: ["messages and visuals per slide", "database tables", "SQL"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Message lines in order should…"}, options: {en: ["tell the story", "repeat the title", "be blank"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "The 'Ask' slide…"}, options: {en: ["states the decision needed", "thanks everyone only", "lists references"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Precise headlines name…"}, options: {en: ["the figure and comparison", "no numbers", "the analyst"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Public numbers should be…"}, options: {en: ["checked against the data", "rounded up generously", "guessed"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Data stories should be…"}, options: {en: ["true, clear and fair", "dramatic", "long"]}, answer: 0}

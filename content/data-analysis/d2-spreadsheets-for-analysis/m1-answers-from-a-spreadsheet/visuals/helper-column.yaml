@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Add column on_time"}
+  - {en: "IF(AND(...))"}
+  - {en: "Fill down"}
+  - {en: "Rate = on time / delivered"}
+text_alternative: true
+status: to-build

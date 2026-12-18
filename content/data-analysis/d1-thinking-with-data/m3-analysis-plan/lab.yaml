@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `DATA/D1/analysis-plan.md` (250+ words) with sections Question, Stakeholders, Data, Metrics, Method, Risks."}
+  - {en: "Run `lil-check da-d1-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Complete plan with precise metrics."
+rubric:
+  - {criterion: "Clear question", weight: 25}
+  - {criterion: "Precise metrics", weight: 40}
+  - {criterion: "Method and risks", weight: 35}

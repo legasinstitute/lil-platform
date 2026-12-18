@@ -1,0 +1,9 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "deliveries.driver_id"}
+  - {en: "drivers.driver_id"}
+  - {en: "Matched rows"}
+  - {en: "Group and count"}
+text_alternative: true
+status: to-build

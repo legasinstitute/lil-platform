@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "AI-generated numbers should be…"}
+    options: {en: ["recomputed before use", "trusted if fluent", "rounded"]}
+    answer: 0
+    feedback: {en: "Verify."}
+  - id: q2
+    type: single
+    prompt: {en: "'X caused Y' from correlation is…"}
+    options: {en: ["causal overreach", "proof", "a chart type"]}
+    answer: 0
+    feedback: {en: "Overreach."}
+  - id: q3
+    type: single
+    prompt: {en: "Confidential data in unapproved AI tools is…"}
+    options: {en: ["not allowed", "fine if quick", "required"]}
+    answer: 0
+    feedback: {en: "Data rules."}
+licence: CC-BY-SA-4.0

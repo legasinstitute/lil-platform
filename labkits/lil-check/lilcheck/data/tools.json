@@ -33,6 +33,22 @@
     ]
    }
   },
+  "data-analysis": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "libreoffice",
+    "python",
+    "vscodium",
+    "pip-data"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "d3": [
+     "sqlite"
+    ]
+   }
+  },
   "digital-essentials": {
    "before_week_1": [
     "labkit-essentials",
@@ -223,6 +239,14 @@
    "purpose": "tests and HTTP",
    "verify": "python3 -c \"import pytest, requests\"",
    "verify_windows": "py -c \"import pytest, requests\""
+  },
+  "pip-data": {
+   "name": "Python packages for Data Analysis",
+   "note": "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate)",
+   "pip": "pandas==3.1.2 matplotlib==3.11.2 jupyterlab==4.7.0",
+   "purpose": "data analysis, notebooks and charts",
+   "verify": "python3 -c \"import pandas, matplotlib\"",
+   "verify_windows": "py -c \"import pandas, matplotlib\""
   },
   "pip-soc": {
    "name": "Python packages for Security Operations",

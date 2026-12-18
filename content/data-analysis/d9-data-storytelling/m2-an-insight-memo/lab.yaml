@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `DATA/D9/insight-memo.md` (250+ words) with sections Headline, Context, Findings, Recommendation, Next steps, stating total deliveries for the half-year."}
+  - {en: "Run `lil-check da-d9-m2`."}
+seed_rules: []
+expected:
+  - "Clear headline; evidenced findings; actionable recommendation."
+rubric:
+  - {criterion: "Headline", weight: 25}
+  - {criterion: "Evidence", weight: 40}
+  - {criterion: "Recommendation and next steps", weight: 35}

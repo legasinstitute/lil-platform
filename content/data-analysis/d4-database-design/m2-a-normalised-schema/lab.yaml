@@ -1,0 +1,12 @@
+files: [orders-flat.csv]
+steps:
+  - {en: "Write `DATA/D4/schema.sql` creating `customers`, `products`, `orders` and `order_items` with primary keys and foreign keys."}
+  - {en: "Test it: `sqlite3 test.db < schema.sql` (or DB Browser)."}
+  - {en: "Run `lil-check da-d4-m2`."}
+seed_rules: []
+expected:
+  - "Four tables, keys and foreign keys, no repeated details."
+rubric:
+  - {criterion: "Correct tables", weight: 35}
+  - {criterion: "Keys and constraints", weight: 40}
+  - {criterion: "Inserts variation", weight: 25}

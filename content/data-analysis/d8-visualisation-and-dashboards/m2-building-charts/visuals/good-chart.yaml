@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Title states the point"}
+  - {en: "Axis labels and units"}
+  - {en: "Sorted bars"}
+  - {en: "One highlight colour"}
+text_alternative: true
+status: to-build
