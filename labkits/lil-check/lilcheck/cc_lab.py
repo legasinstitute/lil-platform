@@ -63,6 +63,8 @@ def seed_w01():
     for d in load("cc-w01-dashboards-spec.json")["dashboards"]:
         shown = {k: v for k, v in d.items() if k not in ("key", "id")}
         _write(base, f"dashboards/{d['id']}.txt", "Dashboard reading (practice, invented):\n" + "\n".join(f"  {k}: {v}" for k, v in shown.items()) + "\n", made)
+        from .dashboards import render
+        _write(base, f"dashboards/{d['id']}.svg", render(d), made)
     return _done(base, made)
 
 
