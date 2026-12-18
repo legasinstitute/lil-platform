@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Work five shifts from the queue."}
+  - {en: "Write daily shift log entries with handovers."}
+  - {en: "Investigate and write up the week's incident."}
+  - {en: "Ship one tested detection improvement."}
+  - {en: "Run lil-check soc-res-w1; attend the Friday review."}
+seed_rules: []
+expected:
+  - "Phishing domain kfl-logistcs.example; clickers a.bangura, s.okafor, f.mensah; f.mensah compromised (sign-in from 198.51.100.200; rule '.' forwarding to fm.archive@mailbox-free.example)."
+  - "Rule: New-InboxRule forwarding outside kfl.example excluding the approved counsel domain."
+rubric:
+  - {criterion: "Triage accuracy and escalation", weight: 30}
+  - {criterion: "Shift log and handovers", weight: 20}
+  - {criterion: "Incident write-up", weight: 30}
+  - {criterion: "Detection improvement", weight: 20}

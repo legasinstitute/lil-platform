@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. KFL, Harbour Couriers and all people and data are fictional.
+references:
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", use: "technique IDs"}

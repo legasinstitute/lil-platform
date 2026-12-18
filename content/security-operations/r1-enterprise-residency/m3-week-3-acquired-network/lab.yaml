@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Work five shifts from the queue."}
+  - {en: "Write daily shift log entries with handovers."}
+  - {en: "Investigate and write up the week's incident."}
+  - {en: "Ship one tested detection improvement."}
+  - {en: "Run lil-check soc-res-w3; attend the Friday review."}
+seed_rules: []
+expected:
+  - "hc-srv01: brute force from 198.51.100.150, Administrator logon, Defender disabled, AnyDesk installed; recommend isolation and closing RDP."
+  - "Rule: Set-MpPreference DisableRealtimeMonitoring $true."
+rubric:
+  - {criterion: "Triage accuracy and escalation", weight: 30}
+  - {criterion: "Shift log and handovers", weight: 20}
+  - {criterion: "Incident write-up", weight: 30}
+  - {criterion: "Detection improvement", weight: 20}

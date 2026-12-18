@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Your residency record should describe the setting as…"}
+    options: {en: ["exactly what it was", "a job at a real company", "vague"]}
+    answer: 0
+    feedback: {en: "Never overstate."}
+  - id: q2
+    type: single
+    prompt: {en: "Hours in the record must match…"}
+    options: {en: ["the hours log", "a round number", "the timetable"]}
+    answer: 0
+    feedback: {en: "Consistency."}
+  - id: q3
+    type: single
+    prompt: {en: "Supervisor feedback in the record is…"}
+    options: {en: ["copied accurately, including criticism", "only the positive parts", "rewritten"]}
+    answer: 0
+    feedback: {en: "Honesty."}
+licence: CC-BY-SA-4.0

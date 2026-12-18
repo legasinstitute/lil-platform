@@ -1124,3 +1124,128 @@ CAP_ATTACK_GROUPS = {
     "S3 backup download from new IP": lambda e: e.get("eventName") == "GetObject" and e.get("sourceIPAddress") == CAP_IP,
     "SSH key logon from web server": lambda e: e.get("program") == "sshd" and e.get("src_ip") == CAP_HOSTS["nbo-portal01"],
 }
+
+
+# ---------------- Enterprise Residency: simulated KFL SOC, four weeks ----------------
+RES_START = datetime(2028, 1, 10, tzinfo=UTC)  # Monday, week 1
+
+
+def _res_day(w, d, hms="09:00:00"):
+    return _t(hms, RES_START + timedelta(days=7 * (w - 1) + d))
+
+
+# Per week: alert templates (verdict, rule, severity, host, user, details); attack templates repeat once, noise repeats to fill the queue.
+RES_TEMPLATES = {
+    1: {"tp": [("Inbox rule forwards to external address", "high", "m365", "f.mensah", "New-InboxRule '.' ForwardTo fm.archive@mailbox-free.example, MarkAsRead"),
+               ("Sign-in from new country after phishing click", "high", "entra", "f.mensah", "Sign-in from 198.51.100.200 (NL) 14 minutes after clicking kfl-logistcs.example link"),
+               ("Phishing link clicked", "medium", "proxy", "a.bangura", "GET https://kfl-logistcs.example/inv/KFL-5531 (typosquat of kfl-logistics) 200"),
+               ("Phishing link clicked", "medium", "proxy", "s.okafor", "GET https://kfl-logistcs.example/inv/KFL-5538 200"),
+               ("Phishing link clicked", "medium", "proxy", "f.mensah", "GET https://kfl-logistcs.example/inv/KFL-5540 200, then POST /login")],
+          "fp": [("Phishing link clicked", "medium", "proxy", "c.eze", "GET https://kfl-logistics.example/track (KFL's real domain, flagged by a lookalike rule)"),
+                 ("Impossible travel", "medium", "entra", "e.nkrumah", "Accra then Frankfurt; Frankfurt is KFL's cloud proxy egress"),
+                 ("Mass email sent", "low", "m365", "comms", "Monthly newsletter from comms@kfl.example to 1,200 staff")],
+          "btp": [("Inbox rule forwards to external address", "medium", "m365", "legal", "Rule forwarding legal@ mails to external counsel, approved CHG-2001"),
+                  ("Phishing simulation link clicked", "low", "proxy", "r.koroma", "Click on IT phishing simulation campaign SIM-12")]},
+    2: {"tp": [("Large upload to unsanctioned cloud storage", "high", "proxy", "k.boateng", "2.3 GB in 41 POSTs to personal-drive.example from LOS-OPS-05 over 2 evenings"),
+               ("Removable storage mounted", "medium", "LOS-OPS-05", "k.boateng", "USB mass storage SanDisk 64 GB mounted, 812 files written"),
+               ("Access to unusual share", "medium", "LOS-FS01", "k.boateng", "Read 1,900 files in \\\\LOS-FS01\\Contracts (not accessed by this user in 90 days)")],
+          "fp": [("Large upload to unsanctioned cloud storage", "high", "proxy", "o.balogun", "700 MB to sharepoint.com (KFL tenant, sanctioned)"),
+                 ("Removable storage mounted", "medium", "ACC-FIN-07", "a.owusu", "YubiKey security key (HID, not storage)"),
+                 ("Password spray against domain", "high", "LOS-DC01", "-", "8 failures for b.adebayo only after password change")],
+          "btp": [("Large upload to unsanctioned cloud storage", "medium", "proxy", "marketing", "Video uploads to the KFL YouTube channel, approved CHG-2044"),
+                  ("Access to unusual share", "low", "LOS-FS01", "auditor1", "External auditor read access to Finance share, CHG-2050")]},
+    3: {"tp": [("RDP brute force", "high", "hc-srv01", "-", "3,400 failed RDP logons for Administrator from 198.51.100.150 in 2 hours (Harbour Couriers network)"),
+               ("Successful logon after brute force", "critical", "hc-srv01", "Administrator", "4624 type 10 from 198.51.100.150 after 3,400 failures"),
+               ("Defender real-time protection disabled", "critical", "hc-srv01", "Administrator", "powershell Set-MpPreference -DisableRealtimeMonitoring $true"),
+               ("Remote access tool installed", "high", "hc-srv01", "Administrator", "AnyDesk.exe --install C:\\ProgramData\\AnyDesk --silent")],
+          "fp": [("RDP brute force", "medium", "LOS-SRV-09", "-", "40 failures from 10.10.5.5 during authorised scan"),
+                 ("Remote access tool installed", "medium", "NBO-HR-02", "it-admin", "KFL-approved Quick Assist launched by service desk"),
+                 ("Suspicious PowerShell", "medium", "LOS-FS01", "SYSTEM", "KFLMon monitoring script")],
+          "btp": [("Defender real-time protection disabled", "medium", "LOS-BLD-01", "svc-build", "Exclusion and temporary disable during approved build-server tuning CHG-2101"),
+                  ("New service installed", "low", "FNA-FS02", "svc-backup", "Backup agent upgrade CHG-2108")]},
+    4: {"tp": [("EC2 instances launched in unused region", "critical", "aws", "dev-sandbox", "RunInstances x12 g5.12xlarge in eu-north-1 from 203.0.113.250"),
+               ("IAM key used from new IP", "high", "aws", "dev-sandbox", "Access key used from 203.0.113.250 (never seen); key was committed to a public repo 3 days ago"),
+               ("Security group opened to the internet", "medium", "aws", "dev-sandbox", "AuthorizeSecurityGroupIngress 0.0.0.0/0 tcp/22 on sg-mining in eu-north-1")],
+          "fp": [("EC2 instances launched in unused region", "medium", "aws", "ci-deploy", "RunInstances in af-south-1 (KFL's main region; rule region list out of date)"),
+                 ("Root account activity", "high", "aws", "-", "AWS Health event attributed to root in the console view, no API calls"),
+                 ("Impossible travel", "medium", "entra", "e.nkrumah", "Cloud proxy egress again")],
+          "btp": [("S3 bucket made public", "high", "aws", "web-deploy", "PutBucketPolicy public read on kfl-marketing-assets (website images), approved CHG-2160"),
+                  ("Security group opened to the internet", "low", "aws", "web-deploy", "tcp/443 on the public website load balancer, CHG-2160")]},
+}
+RES_FACTS = {
+    1: [(r"kfl-logistcs\.example", "phishing domain"), (r"f\.mensah", "compromised account"), (r"198\.51\.100\.200", "attacker sign-in IP"),
+        (r"mailbox-free\.example|fm\.archive", "forwarding address"), (r"a\.bangura", "other clicker"), (r"s\.okafor", "other clicker")],
+    2: [(r"k\.boateng", "user"), (r"personal-drive\.example", "destination"), (r"2\.3\s*GB", "volume"), (r"USB|removable", "USB copy"),
+        (r"Contracts", "share accessed"), (r"\bHR\b|human resources", "HR involvement")],
+    3: [(r"hc-srv01", "host"), (r"198\.51\.100\.150", "attacker IP"), (r"Administrator", "account"), (r"DisableRealtimeMonitoring|Defender", "defence evasion"),
+        (r"AnyDesk", "remote tool"), (r"Harbour Couriers", "acquired network")],
+    4: [(r"dev-sandbox", "IAM user"), (r"eu-north-1", "region"), (r"\b12\b", "instance count"), (r"203\.0\.113\.250", "attacker IP"),
+        (r"public repo|github|committed", "key exposure route"), (r"CHG-2160", "public bucket was approved")],
+}
+RES_ATTACK = {
+    1: [{"_category": "m365", "Operation": "New-InboxRule", "UserId": "f.mensah@kfl.example", "ForwardTo": "fm.archive@mailbox-free.example", "Name": ".", "ClientIP": "198.51.100.200"}],
+    2: [{"_category": "proxy", "user": "k.boateng", "host": "LOS-OPS-05", "domain": "personal-drive.example", "method": "POST", "bytes_out": 56_000_000 + i} for i in range(41)],
+    3: [{"_category": "process_creation", "Computer": "hc-srv01", "User": "Administrator", "Image": r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",
+         "CommandLine": "powershell.exe -c Set-MpPreference -DisableRealtimeMonitoring $true", "ParentImage": r"C:\Windows\explorer.exe"}],
+    4: [{"_category": "cloudtrail", "eventName": "RunInstances", "awsRegion": "eu-north-1", "userIdentity.userName": "dev-sandbox", "sourceIPAddress": "203.0.113.250",
+         "requestParameters.instanceType": "g5.12xlarge"}],
+}
+
+
+def res_noise(w):
+    """Benign events for week w that a detection rule must not fire on."""
+    rng = random.Random(7000 + w)
+    out = []
+    for i in range(400):
+        if w == 1:
+            out.append({"_category": "m365", "Operation": rng.choice(["New-InboxRule", "Set-InboxRule", "MailItemsAccessed"]),
+                        "UserId": f"{rng.choice(USERS)}@kfl.example", "ForwardTo": rng.choice(["", "", "team@kfl.example", "counsel@lawfirm.example" if i % 97 == 0 else ""]),
+                        "Name": rng.choice(["Move newsletters", "Invoices", "Archive"]), "ClientIP": f"41.191.{rng.randint(100, 120)}.{rng.randint(2, 250)}"})
+        elif w == 2:
+            out.append({"_category": "proxy", "user": rng.choice(USERS), "host": f"LOS-OPS-{rng.randint(1, 9):02d}",
+                        "domain": rng.choice(["kfl.sharepoint.com", "www.youtube.com", "outlook.office365.com", "personal-drive.example"]),
+                        "method": rng.choice(["GET", "POST"]), "bytes_out": rng.randint(200, 3_000_000)})
+            if out[-1]["domain"] == "personal-drive.example":
+                out[-1].update(method="GET", bytes_out=rng.randint(200, 900))
+        elif w == 3:
+            out.append({"_category": "process_creation", "Computer": rng.choice(["LOS-BLD-01", "LOS-FS01", "ACC-FIN-07"]), "User": rng.choice(["svc-build", "SYSTEM", "a.owusu"]),
+                        "Image": r"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe",
+                        "CommandLine": rng.choice(["powershell.exe -c Get-MpComputerStatus", "powershell.exe -c Update-MpSignature",
+                                                   r"powershell.exe -c Add-MpPreference -ExclusionPath C:\Build"]), "ParentImage": r"C:\Windows\System32\svchost.exe"})
+        else:
+            out.append({"_category": "cloudtrail", "eventName": rng.choice(["RunInstances", "DescribeInstances", "TerminateInstances"]),
+                        "awsRegion": rng.choice(["af-south-1", "af-south-1", "eu-west-1"]), "userIdentity.userName": rng.choice(["ci-deploy", "w.kamau", "dev-sandbox"]),
+                        "sourceIPAddress": f"41.90.64.{rng.randint(10, 20)}", "requestParameters.instanceType": rng.choice(["t3.medium", "m6i.large"])})
+    return out
+
+
+def res_queue(w):
+    """60 alerts for week w (5 days) and the answer key."""
+    rng = random.Random(8000 + w)
+    T = RES_TEMPLATES[w]
+    items = [("true_positive", *x) for x in T["tp"]]
+    n_btp = 12
+    items += [("benign_true_positive", *T["btp"][i % len(T["btp"])]) for i in range(n_btp)]
+    items += [("false_positive", *T["fp"][i % len(T["fp"])]) for i in range(60 - len(items))]
+    rng.shuffle(items)
+    alerts, key = [], {}
+    for i, (v, rule, sev, host, user, det) in enumerate(items, 1):
+        aid = f"R{w}-{i:03d}"
+        t = _res_day(w, rng.randint(0, 4), f"{rng.randint(7, 18):02d}:{rng.randint(0, 59):02d}:00")
+        alerts.append({"id": aid, "time": _iso(t), "rule": rule, "severity": sev, "host": host, "user": user, "details": det})
+        key[aid] = v
+    alerts.sort(key=lambda a: a["time"])
+    return alerts, key
+
+
+RES_CONTEXT = """# KFL SOC residency: context for all four weeks
+
+Changes approved: CHG-2001 (legal@ forwarding to external counsel), CHG-2044 (marketing video uploads to YouTube),
+CHG-2050 (external auditor read access to Finance share), CHG-2101 (build server Defender tuning on LOS-BLD-01),
+CHG-2108 (backup agent upgrade on FNA-FS02), CHG-2160 (public marketing assets bucket kfl-marketing-assets and website load balancer).
+Phishing simulation campaign SIM-12 runs in week 1.
+k.boateng resigned; last working day is Friday of week 2 (HR ticket HR-4410).
+Harbour Couriers (HC) was acquired by KFL last month; its network (hc-*) joined the SOC's monitoring in week 3. RDP on hc-srv01 is exposed to the internet pending migration.
+KFL's AWS regions in use: af-south-1 (main), eu-west-1 (backups). The dev-sandbox IAM user belongs to the developer programme.
+KFL's real domain is kfl-logistics.example. 10.10.5.5 is the authorised vulnerability scanner. Frankfurt egress is the KFL cloud proxy.
+"""

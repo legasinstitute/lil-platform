@@ -1,0 +1,5 @@
+id: r1-enterprise-residency
+title: {en: "Enterprise Residency: the KFL SOC (weeks 25-28)"}
+missions: [m0-onboarding-to-the-kfl-soc, m1-week-1-phishing-wave, m2-week-2-insider-data-theft, m3-week-3-acquired-network, m4-week-4-cloud-abuse, m5-residency-record]
+check: week-check.yaml
+module_proof: true

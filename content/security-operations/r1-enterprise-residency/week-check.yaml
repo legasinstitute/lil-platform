@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A handover must include…"}, options: {en: ["open items, owner and next step", "only closed alerts", "your opinion of colleagues"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Queue order in the KFL SOC is…"}, options: {en: ["P1 first, then severity and age", "oldest first only", "alphabetical"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Before calling an alert authorised you check…"}, options: {en: ["the context file and change records", "the alert colour", "nothing"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Business email compromise often ends with…"}, options: {en: ["inbox rules hiding or forwarding mail", "a blue screen", "a printer error"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Insider cases are routed to…"}, options: {en: ["the shift lead and HR", "the team chat", "the user"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Exposed RDP plus Defender disabled plus AnyDesk is…"}, options: {en: ["a ransomware precursor pattern", "normal IT work", "a phishing test"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Crypto-mining in the cloud is ATT&CK…"}, options: {en: ["T1496 Resource Hijacking", "T1566 Phishing", "T1490 Inhibit System Recovery"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A leaked cloud key should be…"}, options: {en: ["revoked and rotated at once", "ignored", "renamed"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "The residency record must state…"}, options: {en: ["the true setting and hours", "a job title you did not hold", "only highlights"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Feedback in the Friday review should be…"}, options: {en: ["recorded and acted on", "ignored", "deleted"]}, answer: 0}
