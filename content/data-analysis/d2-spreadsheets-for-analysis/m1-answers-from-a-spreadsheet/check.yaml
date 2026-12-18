@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "COUNTIFS counts rows that…"}
+    options: {en: ["meet several conditions", "are blank", "are numbers"]}
+    answer: 0
+    feedback: {en: "Multiple criteria."}
+  - id: q2
+    type: single
+    prompt: {en: "A helper column…"}
+    options: {en: ["calculates a flag or value for each row", "deletes data", "is a chart"]}
+    answer: 0
+    feedback: {en: "Row-level."}
+  - id: q3
+    type: single
+    prompt: {en: "Dates imported as text…"}
+    options: {en: ["must be converted before MONTH() works", "are fine", "are numbers"]}
+    answer: 0
+    feedback: {en: "Check import."}
+licence: CC-BY-SA-4.0

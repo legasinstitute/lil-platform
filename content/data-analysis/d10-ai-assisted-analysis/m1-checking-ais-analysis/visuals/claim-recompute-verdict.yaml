@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Read claim"}
+  - {en: "Recompute"}
+  - {en: "Compare"}
+  - {en: "Verdict"}
+text_alternative: true
+status: to-build

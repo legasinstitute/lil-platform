@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Write `DATA/CAP/report.md` (600+ words) with sections Summary, Data and method, Findings, Recommendations, Limitations, stating total deliveries."}
+  - {en: "Write `DATA/CAP/slides.md` with six or more `## Slide` sections."}
+  - {en: "Run `lil-check da-cap-m2`, then submit the capstone for tutor review and present."}
+seed_rules: []
+expected:
+  - "Complete report, clear storyboard, confident presentation."
+rubric:
+  - {criterion: "Report quality", weight: 40}
+  - {criterion: "Presentation", weight: 35}
+  - {criterion: "Handling questions", weight: 25}

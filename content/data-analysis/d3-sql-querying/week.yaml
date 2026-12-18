@@ -1,0 +1,5 @@
+id: d3-sql-querying
+title: {en: "D3 SQL querying (weeks 5-6)"}
+missions: [m1-select-where-and-order, m2-group-by-and-join, m3-ctes-subqueries-and-windows]
+check: week-check.yaml
+module_proof: true

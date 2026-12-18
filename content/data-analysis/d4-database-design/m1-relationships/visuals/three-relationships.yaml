@@ -1,0 +1,8 @@
+kind: er-diagram
+budget_kb: 100
+steps:
+  - {en: "one-to-one"}
+  - {en: "one-to-many"}
+  - {en: "many-to-many with junction"}
+text_alternative: true
+status: to-build

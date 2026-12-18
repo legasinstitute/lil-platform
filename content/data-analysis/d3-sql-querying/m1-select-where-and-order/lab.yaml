@@ -1,0 +1,11 @@
+files: [kfl.db, tasks.md]
+steps:
+  - {en: "Run `lil-check seed da-d3`. Open `DATA/D3/kfl.db` in DB Browser for SQLite or `sqlite3`."}
+  - {en: "Write `q01.sql` to `q05.sql` in `DATA/D3/` for tasks q01 to q05 in `tasks.md`."}
+  - {en: "Run `lil-check da-d3-m1`."}
+seed_rules: []
+expected:
+  - "All five queries return the right rows."
+rubric:
+  - {criterion: "Correct queries", weight: 80}
+  - {criterion: "Own query", weight: 20}

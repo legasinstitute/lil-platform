@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `DATA/D6/cleaning-log.md` (200+ words) with sections Source, Problems found, Rules applied, Rows removed, Checks."}
+  - {en: "Write `DATA/D6/data-dictionary.csv` (`column,type,description,allowed_values`) for all 13 columns."}
+  - {en: "Run `lil-check da-d6-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Complete log with counts; dictionary for every column."
+rubric:
+  - {criterion: "Cleaning log", weight: 50}
+  - {criterion: "Data dictionary", weight: 50}

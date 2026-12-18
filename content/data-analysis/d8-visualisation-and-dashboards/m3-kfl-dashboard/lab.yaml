@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Save `DATA/D8/dashboard/dashboard.png` or `dashboard.html`."}
+  - {en: "Write `DATA/D8/dashboard/dashboard-spec.md` (200+ words) with sections Audience, Questions, KPIs, Charts, Data source, Refresh, stating total deliveries and the on-time rate (1 decimal)."}
+  - {en: "Run `lil-check da-d8-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Clear dashboard with correct KPIs and complete spec."
+rubric:
+  - {criterion: "Dashboard clarity", weight: 45}
+  - {criterion: "Correct KPIs", weight: 25}
+  - {criterion: "Specification", weight: 30}

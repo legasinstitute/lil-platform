@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Settings"}
+  - {en: "Load"}
+  - {en: "Transform"}
+  - {en: "Save"}
+  - {en: "Summary print"}
+text_alternative: true
+status: to-build

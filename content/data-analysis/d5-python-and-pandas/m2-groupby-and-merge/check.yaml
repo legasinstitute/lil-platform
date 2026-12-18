@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A boolean column's mean is…"}
+    options: {en: ["the share of True values", "always 1", "an error"]}
+    answer: 0
+    feedback: {en: "Proportion."}
+  - id: q2
+    type: single
+    prompt: {en: "validate='one_to_one' in merge…"}
+    options: {en: ["checks keys are unique on both sides", "sorts", "deletes duplicates silently"]}
+    answer: 0
+    feedback: {en: "Safety."}
+  - id: q3
+    type: single
+    prompt: {en: "Before blaming a driver, check…"}
+    options: {en: ["route mix, volume and data quality", "nothing", "their name"]}
+    answer: 0
+    feedback: {en: "Context."}
+licence: CC-BY-SA-4.0

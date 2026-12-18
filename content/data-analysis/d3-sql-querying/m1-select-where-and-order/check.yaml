@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "WHERE…"}
+    options: {en: ["filters rows", "sorts rows", "joins tables"]}
+    answer: 0
+    feedback: {en: "Filter."}
+  - id: q2
+    type: single
+    prompt: {en: "To find missing values use…"}
+    options: {en: ["IS NULL", "= NULL", "== ''"]}
+    answer: 0
+    feedback: {en: "NULL."}
+  - id: q3
+    type: single
+    prompt: {en: "ORDER BY fee_usd DESC sorts…"}
+    options: {en: ["highest first", "lowest first", "randomly"]}
+    answer: 0
+    feedback: {en: "Descending."}
+licence: CC-BY-SA-4.0

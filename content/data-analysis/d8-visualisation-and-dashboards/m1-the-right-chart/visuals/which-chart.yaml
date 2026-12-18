@@ -1,0 +1,11 @@
+kind: decision-diagram
+budget_kb: 100
+steps:
+  - {en: "Compare"}
+  - {en: "Over time"}
+  - {en: "Relationship"}
+  - {en: "Distribution"}
+  - {en: "Part of whole"}
+  - {en: "Headline"}
+text_alternative: true
+status: to-build

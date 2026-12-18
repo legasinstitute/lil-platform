@@ -1,0 +1,8 @@
+kind: bar-chart
+budget_kb: 100
+steps:
+  - {en: "Office"}
+  - {en: "On-time rate"}
+  - {en: "Sorted best to worst"}
+text_alternative: true
+status: to-build

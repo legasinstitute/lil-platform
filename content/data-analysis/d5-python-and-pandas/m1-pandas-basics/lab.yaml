@@ -1,0 +1,11 @@
+files: [deliveries.csv]
+steps:
+  - {en: "Run `lil-check seed da-d5`. Work in `DATA/D5/` with a notebook or script."}
+  - {en: "Create `DATA/D5/office_summary.csv` with columns `office,deliveries,total_fee,avg_rating` (2 decimals). Save your `.py` or `.ipynb` in the same folder."}
+  - {en: "Run `lil-check da-d5-m1`."}
+seed_rules: []
+expected:
+  - "Four correct rows; script saved."
+rubric:
+  - {criterion: "Correct summary", weight: 70}
+  - {criterion: "Clean, rerunnable code", weight: 30}

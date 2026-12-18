@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Build an office x month pivot of delivery counts (months 1 to 6)."}
+  - {en: "Write `DATA/D2/pivot.csv` with columns `office,1,2,3,4,5,6` and one row per office."}
+  - {en: "Run `lil-check da-d2-m2`."}
+seed_rules: []
+expected:
+  - "All 24 cells right."
+rubric:
+  - {criterion: "Correct pivot", weight: 80}
+  - {criterion: "Totals check", weight: 20}

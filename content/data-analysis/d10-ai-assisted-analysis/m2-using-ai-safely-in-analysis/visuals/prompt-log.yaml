@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Prompt"}
+  - {en: "Output"}
+  - {en: "Check"}
+  - {en: "Decision"}
+text_alternative: true
+status: to-build

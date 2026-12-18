@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "pd.to_datetime…"}
+    options: {en: ["converts text to dates", "deletes dates", "rounds numbers"]}
+    answer: 0
+    feedback: {en: "Dates."}
+  - id: q2
+    type: single
+    prompt: {en: "A README's How to run section lists…"}
+    options: {en: ["exact commands", "the author's hobbies", "nothing"]}
+    answer: 0
+    feedback: {en: "Reproducible."}
+  - id: q3
+    type: single
+    prompt: {en: "Printing a total at the end helps…"}
+    options: {en: ["check nothing was lost", "slow the script", "hide errors"]}
+    answer: 0
+    feedback: {en: "Check."}
+licence: CC-BY-SA-4.0

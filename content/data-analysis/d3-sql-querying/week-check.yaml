@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "SELECT chooses…"}, options: {en: ["columns", "tables to delete", "files"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "WHERE filters…"}, options: {en: ["rows", "groups", "columns"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "GROUP BY…"}, options: {en: ["makes one row per group", "sorts", "deletes"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "HAVING filters…"}, options: {en: ["groups", "rows before grouping", "tables"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "An INNER JOIN keeps…"}, options: {en: ["matching rows only", "all rows of both", "no rows"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "Missing values are tested with…"}, options: {en: ["IS NULL", "= NULL", "LIKE NULL"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "A CTE is…"}, options: {en: ["a named query step", "a chart", "an index"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Window functions…"}, options: {en: ["calculate over related rows without collapsing them", "delete rows", "draw charts"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "ISO dates compare correctly as text because…"}, options: {en: ["YYYY-MM-DD sorts in time order", "SQLite guesses", "they are numbers"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "After joining you should check…"}, options: {en: ["row counts for duplication", "nothing", "colours"]}, answer: 0}

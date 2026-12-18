@@ -1,0 +1,10 @@
+kind: wireframe
+budget_kb: 100
+steps:
+  - {en: "KPI cards"}
+  - {en: "On-time by office"}
+  - {en: "Monthly trend"}
+  - {en: "Distribution"}
+  - {en: "Worst routes"}
+text_alternative: true
+status: to-build

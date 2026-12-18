@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Write `DATA/D6/deliveries-clean.csv` with the same columns: no duplicates, no negative weights, ISO dates, offices exactly Freetown, Accra, Lagos or Nairobi."}
+  - {en: "Run `lil-check da-d6-m2`."}
+seed_rules: []
+expected:
+  - "389 rows, standardised dates and offices."
+rubric:
+  - {criterion: "Correct result", weight: 60}
+  - {criterion: "Rules applied in code", weight: 25}
+  - {criterion: "Test variation", weight: 15}

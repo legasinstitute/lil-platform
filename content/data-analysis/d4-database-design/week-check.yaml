@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "A primary key…"}, options: {en: ["uniquely identifies a row", "is always a name", "can repeat"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "A foreign key…"}, options: {en: ["refers to another table's key", "is a password", "is a chart"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Many-to-many needs…"}, options: {en: ["a junction table", "nothing", "a view"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Normalisation reduces…"}, options: {en: ["redundancy and anomalies", "security", "rows always"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "An insert anomaly is…"}, options: {en: ["cannot add data without unrelated data", "a fast insert", "a delete"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "3NF means non-key columns depend on…"}, options: {en: ["the key, the whole key, nothing but the key", "other columns", "nothing"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "SQLite enforces foreign keys after…"}, options: {en: ["PRAGMA foreign_keys = ON", "nothing", "a restart"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Mermaid erDiagram is…"}, options: {en: ["a text format for ER diagrams", "a database", "a spreadsheet"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "NOT NULL means…"}, options: {en: ["a value is required", "a value is forbidden", "zero"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Data model documents record…"}, options: {en: ["entities, keys, relationships and decisions", "passwords", "salaries"]}, answer: 0}

@@ -1,0 +1,11 @@
+kind: storyboard
+budget_kb: 100
+steps:
+  - {en: "Situation"}
+  - {en: "Complication"}
+  - {en: "Evidence"}
+  - {en: "Resolution"}
+  - {en: "Cost"}
+  - {en: "Ask"}
+text_alternative: true
+status: to-build

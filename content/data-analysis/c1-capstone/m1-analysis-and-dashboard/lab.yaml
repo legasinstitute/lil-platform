@@ -1,0 +1,14 @@
+files: [brief.md, deliveries.csv, customers.csv, drivers.csv]
+steps:
+  - {en: "Run `lil-check seed da-cap` and read the brief."}
+  - {en: "Write `DATA/CAP/kpis.csv` (`metric,value`) with the five KPIs, produced by your code."}
+  - {en: "Save three or more charts in `DATA/CAP/charts/` and your script or notebook in `DATA/CAP/`."}
+  - {en: "Run `lil-check da-cap-m1`."}
+seed_rules: []
+expected:
+  - "Correct KPIs, three good charts, reproducible code."
+rubric:
+  - {criterion: "Correct KPIs", weight: 30}
+  - {criterion: "Analysis depth", weight: 35}
+  - {criterion: "Charts", weight: 20}
+  - {criterion: "Reproducibility", weight: 15}

@@ -1,0 +1,11 @@
+files: [deliveries.csv]
+steps:
+  - {en: "Open `DATA/D1/deliveries.csv` in Calc and look at each column."}
+  - {en: "Write `DATA/D1/column-types.csv` (`column,type`) for the ten columns listed in the Concept table: delivery_id, date, office, route, parcels, weight_kg, fee_usd, actual_hours, status, rating. Types: `identifier`, `nominal`, `ordinal`, `discrete`, `continuous`, `datetime`."}
+  - {en: "Run `lil-check da-d1-m2`."}
+seed_rules: []
+expected:
+  - "9+ of 10 right."
+rubric:
+  - {criterion: "Correct types", weight: 80}
+  - {criterion: "Missing value reasoning", weight: 20}

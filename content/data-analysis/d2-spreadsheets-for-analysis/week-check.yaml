@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "AVERAGEIF averages…"}, options: {en: ["matching rows", "all rows", "blank rows"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "SUMIFS adds values that…"}, options: {en: ["meet several conditions", "are text", "are negative"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A helper column on_time is…"}, options: {en: ["a 1 or 0 flag per row", "a chart", "a pivot"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "MONTH(B2) returns…"}, options: {en: ["the month number", "the month name always", "the year"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Pivot tables summarise by…"}, options: {en: ["grouping categories", "sorting only", "deleting rows"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A grand total helps you…"}, options: {en: ["check nothing was lost", "change data", "colour cells"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Comparing offices fairly needs…"}, options: {en: ["the same metric definition", "different metrics", "no definitions"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Check spreadsheet answers…"}, options: {en: ["a second way", "never", "by guessing"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Saving one sheet as CSV saves…"}, options: {en: ["only that sheet's values", "the whole workbook with formulas", "charts"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Route mix matters because…"}, options: {en: ["regional and city promises differ", "it changes colours", "it is required by law"]}, answer: 0}

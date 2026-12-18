@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Random assignment helps because…"}
+    options: {en: ["other differences balance out", "it is faster", "it guarantees B wins"]}
+    answer: 0
+    feedback: {en: "Fair comparison."}
+  - id: q2
+    type: single
+    prompt: {en: "p < 0.05 means…"}
+    options: {en: ["the difference is unlikely to be chance alone", "B is 5% better", "the test failed"]}
+    answer: 0
+    feedback: {en: "Significance."}
+  - id: q3
+    type: single
+    prompt: {en: "Significance is not…"}
+    options: {en: ["practical importance", "a number", "a test"]}
+    answer: 0
+    feedback: {en: "Size matters."}
+licence: CC-BY-SA-4.0

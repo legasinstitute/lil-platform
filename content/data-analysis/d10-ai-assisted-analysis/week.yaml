@@ -1,0 +1,5 @@
+id: d10-ai-assisted-analysis
+title: {en: "D10 AI-assisted analysis and its pitfalls (week 19)"}
+missions: [m1-checking-ais-analysis, m2-using-ai-safely-in-analysis]
+check: week-check.yaml
+module_proof: true

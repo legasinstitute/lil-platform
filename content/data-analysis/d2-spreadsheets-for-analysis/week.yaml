@@ -1,0 +1,5 @@
+id: d2-spreadsheets-for-analysis
+title: {en: "D2 Spreadsheets for analysis (weeks 3-4)"}
+missions: [m1-answers-from-a-spreadsheet, m2-pivot-by-office-and-month, m3-spreadsheet-report]
+check: week-check.yaml
+module_proof: true

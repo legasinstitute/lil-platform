@@ -1,0 +1,5 @@
+id: d1-thinking-with-data
+title: {en: "D1 Thinking with data (weeks 1-2)"}
+missions: [m1-four-kinds-of-question, m2-know-your-columns, m3-analysis-plan]
+check: week-check.yaml
+module_proof: true

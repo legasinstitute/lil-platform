@@ -1,0 +1,11 @@
+files: [chart-questions.csv]
+steps:
+  - {en: "Run `lil-check seed da-d8` and read `DATA/D8/chart-questions.csv`."}
+  - {en: "Write `DATA/D8/chart-choices.csv` (`id,chart`): `bar`, `line`, `scatter`, `histogram`, `box`, `heatmap`, `pie`, `kpi`."}
+  - {en: "Run `lil-check da-d8-m1`."}
+seed_rules: []
+expected:
+  - "7+ of 8 right."
+rubric:
+  - {criterion: "Correct choices", weight: 80}
+  - {criterion: "Redraw variation", weight: 20}

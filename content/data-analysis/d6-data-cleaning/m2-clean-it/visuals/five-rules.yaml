@@ -1,0 +1,9 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "416 rows"}
+  - {en: "- 16 duplicates"}
+  - {en: "- 11 invalid"}
+  - {en: "389 clean rows"}
+text_alternative: true
+status: to-build

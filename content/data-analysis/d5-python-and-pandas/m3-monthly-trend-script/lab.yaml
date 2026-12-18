@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Create `DATA/D5/monthly_trend.csv` with columns `month,deliveries,revenue` (month as YYYY-MM) from a script saved in `DATA/D5/`."}
+  - {en: "Write `DATA/D5/README.md` (120+ words) with sections Purpose, How to run, Inputs, Outputs."}
+  - {en: "Run `lil-check da-d5-m3`, then submit for tutor review."}
+seed_rules: []
+expected:
+  - "Correct trend; runnable script; clear README."
+rubric:
+  - {criterion: "Correct output", weight: 40}
+  - {criterion: "Script quality", weight: 35}
+  - {criterion: "README", weight: 25}

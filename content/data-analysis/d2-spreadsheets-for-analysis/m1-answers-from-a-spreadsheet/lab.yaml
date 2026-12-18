@@ -1,0 +1,13 @@
+files: [deliveries.csv, questions.md]
+steps:
+  - {en: "Run `lil-check seed da-d2`, open `DATA/D2/deliveries.csv` in Calc (comma separator) and save as `analysis.ods`."}
+  - {en: "Answer q1 to q4 in `questions.md` using formulas and helper columns."}
+  - {en: "Write `DATA/D2/answers.csv` (`question,answer`)."}
+  - {en: "Run `lil-check da-d2-m1`."}
+seed_rules: []
+expected:
+  - "All four answers right."
+rubric:
+  - {criterion: "Correct answers", weight: 70}
+  - {criterion: "Checked a second way", weight: 15}
+  - {criterion: "Variation", weight: 15}

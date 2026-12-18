@@ -1,0 +1,12 @@
+files: [ai-claims.csv]
+steps:
+  - {en: "Run `lil-check seed da-d10`. Read `DATA/D10/ai-claims.csv`."}
+  - {en: "Recompute each claim from `deliveries.csv`."}
+  - {en: "Write `DATA/D10/claim-checks.csv` (`id,verdict`): `correct` or `incorrect`."}
+  - {en: "Run `lil-check da-d10-m1`."}
+seed_rules: []
+expected:
+  - "7+ of 8 right."
+rubric:
+  - {criterion: "Correct verdicts", weight: 70}
+  - {criterion: "Code review variation", weight: 30}

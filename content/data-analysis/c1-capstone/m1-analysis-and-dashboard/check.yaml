@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "KPIs should be produced…"}
+    options: {en: ["by code from raw data", "by hand", "by AI unchecked"]}
+    answer: 0
+    feedback: {en: "Reproducible."}
+  - id: q2
+    type: single
+    prompt: {en: "Diagnostic analysis looks for…"}
+    options: {en: ["why something happens", "only totals", "colours"]}
+    answer: 0
+    feedback: {en: "Why."}
+  - id: q3
+    type: single
+    prompt: {en: "Joining tables requires checking…"}
+    options: {en: ["row counts", "fonts", "nothing"]}
+    answer: 0
+    feedback: {en: "No duplication."}
+licence: CC-BY-SA-4.0

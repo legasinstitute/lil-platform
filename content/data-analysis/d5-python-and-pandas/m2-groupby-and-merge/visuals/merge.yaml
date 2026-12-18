@@ -1,0 +1,9 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "perf by driver_id"}
+  - {en: "drivers table"}
+  - {en: "merge on driver_id"}
+  - {en: "name added"}
+text_alternative: true
+status: to-build

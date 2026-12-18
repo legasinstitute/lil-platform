@@ -1,0 +1,9 @@
+kind: table
+budget_kb: 100
+steps:
+  - {en: "column"}
+  - {en: "type"}
+  - {en: "description"}
+  - {en: "allowed values"}
+text_alternative: true
+status: to-build

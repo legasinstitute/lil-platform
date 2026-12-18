@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "An update anomaly is…"}
+    options: {en: ["inconsistent copies after changing one", "a fast query", "a missing table"]}
+    answer: 0
+    feedback: {en: "Redundancy."}
+  - id: q2
+    type: single
+    prompt: {en: "Customer name belongs in…"}
+    options: {en: ["customers", "order_items", "every order row"]}
+    answer: 0
+    feedback: {en: "One place."}
+  - id: q3
+    type: single
+    prompt: {en: "order_items' primary key is…"}
+    options: {en: ["order_id and product_id together", "quantity", "customer_name"]}
+    answer: 0
+    feedback: {en: "Composite."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,9 @@
+kind: histogram
+budget_kb: 100
+steps:
+  - {en: "Distribution"}
+  - {en: "Mean"}
+  - {en: "Median"}
+  - {en: "p90"}
+text_alternative: true
+status: to-build

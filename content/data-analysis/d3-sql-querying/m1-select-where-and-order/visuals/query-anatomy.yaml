@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "SELECT"}
+  - {en: "FROM"}
+  - {en: "WHERE"}
+  - {en: "ORDER BY"}
+  - {en: "LIMIT"}
+text_alternative: true
+status: to-build

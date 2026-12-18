@@ -1,0 +1,5 @@
+id: d7-statistics-for-decisions
+title: {en: "D7 Statistics for decisions (weeks 13-14)"}
+missions: [m1-describing-data, m2-comparing-two-groups, m3-statistics-report]
+check: week-check.yaml
+module_proof: true

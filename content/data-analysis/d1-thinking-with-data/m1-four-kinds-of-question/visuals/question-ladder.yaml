@@ -1,0 +1,9 @@
+kind: ladder
+budget_kb: 100
+steps:
+  - {en: "Descriptive: what happened"}
+  - {en: "Diagnostic: why"}
+  - {en: "Predictive: what next"}
+  - {en: "Prescriptive: what to do"}
+text_alternative: true
+status: to-build

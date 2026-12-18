@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Compare categories with…"}, options: {en: ["a bar chart", "a line chart", "a pie of many slices"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Show distribution with…"}, options: {en: ["a histogram", "a KPI card", "a pie"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "Show two numbers' relationship with…"}, options: {en: ["a scatter plot", "a bar chart", "a table"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Bars should start at…"}, options: {en: ["zero", "the minimum", "any value"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "3D charts…"}, options: {en: ["distort and should be avoided", "are clearer", "are required"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "A heatmap shows…"}, options: {en: ["a value across two categories", "one number", "a route"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Colour-blind-safe palettes…"}, options: {en: ["help all readers", "are optional decoration", "are illegal"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A dashboard's KPIs go…"}, options: {en: ["at the top", "hidden", "in footnotes"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Dashboard specs record…"}, options: {en: ["source and refresh", "nothing", "salaries"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Metabase in this course is…"}, options: {en: ["optional", "required", "banned"]}, answer: 0}

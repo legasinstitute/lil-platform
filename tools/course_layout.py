@@ -9,7 +9,9 @@ _RANK = {"c": 1, "r": 2}  # capstone after the teaching weeks, residency last; w
 
 def week_dirs(course_dir: Path):
     weeks = [p for p in course_dir.iterdir() if p.is_dir() and (p / "week.yaml").is_file()]
-    return sorted(weeks, key=lambda p: (_RANK.get(p.name[0], 0), p.name))
+    def natural(name):
+        return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", name)]
+    return sorted(weeks, key=lambda p: (_RANK.get(p.name[0], 0), natural(p.name)))
 
 
 def front_matter(md: str) -> dict:

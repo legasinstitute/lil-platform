@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Group by office and driver"}
+  - {en: "Count"}
+  - {en: "Rank within office"}
+  - {en: "Keep rank 1"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,11 @@
+files: [headlines.csv]
+steps:
+  - {en: "Run `lil-check seed da-d9`. Read `DATA/D9/headlines.csv` and check each against the data."}
+  - {en: "Write `DATA/D9/headline-review.csv` (`id,verdict`): `supported`, `unsupported`, `misleading`."}
+  - {en: "Run `lil-check da-d9-m1`."}
+seed_rules: []
+expected:
+  - "6+ of 7 right."
+rubric:
+  - {criterion: "Correct verdicts", weight: 70}
+  - {criterion: "Rewrites", weight: 30}

@@ -56,11 +56,11 @@ jobs:
             done
           done
           q() { docker compose exec -T postgres psql -U postgres -d moodle -tAc "$1"; }
-          test "$(q "SELECT COUNT(*) FROM mdl_course WHERE idnumber IN ('ai-for-everyone','computing-core','digital-essentials','grc-privacy','it-support','online-safety','productivity-office','security-operations')")" = 8
-          test "$(q "SELECT COUNT(*) FROM mdl_page")" = 201
-          test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 258
+          test "$(q "SELECT COUNT(*) FROM mdl_course WHERE idnumber IN ('ai-for-everyone','computing-core','data-analysis','digital-essentials','grc-privacy','it-support','online-safety','productivity-office','security-operations')")" = 9
+          test "$(q "SELECT COUNT(*) FROM mdl_page")" = 233
+          test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 301
           test "$(q "SELECT COUNT(*) FROM mdl_quiz WHERE sumgrades = 0")" = 0
-          echo "8 courses, 201 pages, 258 quizzes, all quizzes have questions"
+          echo "9 courses, 233 pages, 301 quizzes, all quizzes have questions"
       - name: Check Moodle answers with the LIL theme
         run: |
           for i in $(seq 1 30); do curl -fsS http://localhost:8080/login/index.php -o login.html && break; sleep 5; done

@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "df.info() shows…"}
+    options: {en: ["columns, types and non-null counts", "a chart", "only the first row"]}
+    answer: 0
+    feedback: {en: "Look first."}
+  - id: q2
+    type: single
+    prompt: {en: "mean() on a column with NaN…"}
+    options: {en: ["skips the missing values", "returns 0", "crashes always"]}
+    answer: 0
+    feedback: {en: "Missing skipped."}
+  - id: q3
+    type: single
+    prompt: {en: "to_csv(index=False)…"}
+    options: {en: ["saves without the row index column", "deletes the file", "saves an Excel file"]}
+    answer: 0
+    feedback: {en: "Clean CSV."}
+licence: CC-BY-SA-4.0
