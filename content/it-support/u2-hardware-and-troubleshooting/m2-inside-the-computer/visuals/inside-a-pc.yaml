@@ -1,0 +1,11 @@
+kind: labelled-diagram
+budget_kb: 100
+steps:
+  - {en: "CPU and cooler"}
+  - {en: "RAM slots"}
+  - {en: "M.2 NVMe slot"}
+  - {en: "SATA ports"}
+  - {en: "Power supply"}
+  - {en: "Fans"}
+text_alternative: true
+status: to-build

@@ -1,0 +1,5 @@
+id: u2-hardware-and-troubleshooting
+title: {en: "U2 Hardware and the troubleshooting method (weeks 3-4)"}
+missions: [m1-the-troubleshooting-method, m2-inside-the-computer, m3-disks-memory-power-and-heat, m4-troubleshooting-log-and-problem-record]
+check: week-check.yaml
+module_proof: true

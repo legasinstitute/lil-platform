@@ -60,6 +60,8 @@ def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "ai-bigram":
         return ai_everyone.bigram_cli(argv[1:])
+    if argv and argv[0] == "its-sysinfo":
+        return it_support.sysinfo_cli(argv[1:])
     if argv and not argv[0].startswith("-") and argv[0] not in sub.choices:
         return run_check(argv[0])
     a = p.parse_args(argv)

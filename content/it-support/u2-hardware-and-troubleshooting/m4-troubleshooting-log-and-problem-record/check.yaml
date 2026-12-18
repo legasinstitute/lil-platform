@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A problem is…"}
+    options: {en: ["the unknown root cause of one or more incidents", "a single urgent ticket", "a service request"]}
+    answer: 0
+    feedback: {en: "Root cause."}
+  - id: q2
+    type: single
+    prompt: {en: "A known error has…"}
+    options: {en: ["a known cause and a workaround", "no cause yet", "been deleted"]}
+    answer: 0
+    feedback: {en: "Document it."}
+  - id: q3
+    type: single
+    prompt: {en: "To find what repeated incidents share, look at…"}
+    options: {en: ["model, location, time and recent changes", "the user's name only", "ticket colours"]}
+    answer: 0
+    feedback: {en: "Patterns."}
+licence: CC-BY-SA-4.0

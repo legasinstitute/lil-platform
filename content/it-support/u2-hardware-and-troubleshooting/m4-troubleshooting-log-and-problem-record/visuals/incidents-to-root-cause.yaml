@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Filter 'restarted'"}
+  - {en: "All KFL-DT300, Dispatch"}
+  - {en: "Times: 14:00-17:00"}
+  - {en: "Temperatures rise to 93 C"}
+  - {en: "Root cause: heat"}
+text_alternative: true
+status: to-build

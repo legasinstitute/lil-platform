@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "The first step of troubleshooting is…"}
+    options: {en: ["identify the problem and ask what changed", "reinstall the operating system", "replace the hard disk"]}
+    answer: 0
+    feedback: {en: "Understand first."}
+  - id: q2
+    type: single
+    prompt: {en: "If your test disproves the theory you should…"}
+    options: {en: ["form a new theory or escalate", "apply the fix anyway", "close the ticket"]}
+    answer: 0
+    feedback: {en: "Loop back."}
+  - id: q3
+    type: single
+    prompt: {en: "You must never open…"}
+    options: {en: ["a power supply", "a desktop side panel", "a keyboard battery cover"]}
+    answer: 0
+    feedback: {en: "Dangerous charge."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,13 @@
+files: [method-steps.csv]
+steps:
+  - {en: "Seed the files."}
+  - {en: "Order the method."}
+  - {en: "Write a six-field log entry."}
+  - {en: "Run lil-check its-m2-m1."}
+seed_rules: []
+expected:
+  - "Correct order A to G; log entry with all six fields, theory tested before fix."
+rubric:
+  - {criterion: "Method order", weight: 30}
+  - {criterion: "Log entry quality", weight: 50}
+  - {criterion: "Questions variation", weight: 20}

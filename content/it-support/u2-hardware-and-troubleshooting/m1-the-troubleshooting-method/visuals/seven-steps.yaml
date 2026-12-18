@@ -1,0 +1,12 @@
+kind: cycle
+budget_kb: 100
+steps:
+  - {en: "Identify"}
+  - {en: "Theory"}
+  - {en: "Test (fail: new theory or escalate)"}
+  - {en: "Plan"}
+  - {en: "Implement"}
+  - {en: "Verify and prevent"}
+  - {en: "Document"}
+text_alternative: true
+status: to-build
