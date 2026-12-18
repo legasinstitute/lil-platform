@@ -1,0 +1,10 @@
+files: []
+steps:
+  - {en: "Seed the residency and read the context."}
+  - {en: "Start the hours log."}
+  - {en: "Prepare questions for the first check-in."}
+seed_rules: []
+expected:
+  - "Hours log started; context read; questions prepared."
+rubric:
+  - {criterion: "Preparation", weight: 100}

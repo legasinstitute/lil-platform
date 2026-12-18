@@ -1,0 +1,12 @@
+files: []
+steps:
+  - {en: "Complete the hours log."}
+  - {en: "Write the record."}
+  - {en: "Run lil-check soc-res-proof and submit."}
+seed_rules: []
+expected:
+  - "120+ hours; four weeks passing; accurate, evidence-indexed record stating the simulated setting."
+rubric:
+  - {criterion: "Accuracy", weight: 40}
+  - {criterion: "Evidence", weight: 30}
+  - {criterion: "Reflection", weight: 30}

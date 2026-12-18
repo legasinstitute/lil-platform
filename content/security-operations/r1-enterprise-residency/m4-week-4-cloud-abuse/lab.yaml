@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Work five shifts from the queue."}
+  - {en: "Write daily shift log entries with handovers."}
+  - {en: "Investigate and write up the week's incident."}
+  - {en: "Ship one tested detection improvement."}
+  - {en: "Run lil-check soc-res-w4; attend the Friday review."}
+seed_rules: []
+expected:
+  - "dev-sandbox key leaked in a public repo, used from 203.0.113.250 to launch 12 g5.12xlarge in eu-north-1; revoke key, terminate instances, check billing; CHG-2160 bucket is approved."
+  - "Rule: RunInstances outside af-south-1 and eu-west-1."
+rubric:
+  - {criterion: "Triage accuracy and escalation", weight: 30}
+  - {criterion: "Shift log and handovers", weight: 20}
+  - {criterion: "Incident write-up", weight: 30}
+  - {criterion: "Detection improvement", weight: 20}

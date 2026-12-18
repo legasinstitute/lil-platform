@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Insider cases should involve…"}
+    options: {en: ["HR and legal through the shift lead", "the user's colleagues", "social media"]}
+    answer: 0
+    feedback: {en: "Handle discreetly."}
+  - id: q2
+    type: single
+    prompt: {en: "An upload to KFL's SharePoint tenant is…"}
+    options: {en: ["sanctioned", "exfiltration", "malware"]}
+    answer: 0
+    feedback: {en: "Know your sanctioned services."}
+  - id: q3
+    type: single
+    prompt: {en: "A YubiKey triggering a removable-storage alert is…"}
+    options: {en: ["a false positive", "data theft", "a benign true positive"]}
+    answer: 0
+    feedback: {en: "It is not storage."}
+licence: CC-BY-SA-4.0

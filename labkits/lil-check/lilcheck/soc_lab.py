@@ -896,3 +896,81 @@ def cap_proof():
 
 
 CHECKS.update({"soc-cap-m1": cap_m1, "soc-cap-m2": cap_m2, "soc-cap-m3": cap_m3, "soc-cap-m4": cap_m4, "soc-cap-m5": cap_m5, "soc-cap-proof": cap_proof})
+
+
+# ---------------- Enterprise Residency (simulated KFL SOC) ----------------
+def res(*parts):
+    return soc("RES", *parts)
+
+
+def seed_res():
+    made = []
+    _put(res("context.md"), d.RES_CONTEXT, made)
+    for w in range(1, 5):
+        alerts, _ = d.res_queue(w)
+        _put(res(f"w{w}", "queue", "alerts.jsonl"), d.jl(alerts), made)
+        _put(res(f"w{w}", "detection-data", "attack.jsonl"), d.jl(d.RES_ATTACK[w]), made)
+        _put(res(f"w{w}", "detection-data", "normal.jsonl"), d.jl(d.res_noise(w)), made)
+    return f"{res()}: created {len(made)} files" if made else f"{res()}: files already there"
+
+
+SEEDS["soc-res"] = seed_res
+
+
+def _res_week(w, r=None):
+    from . import sigma
+    r = r or Report(f"SOC residency week {w}")
+    rows = _csv_dicts(r, ("RES", f"w{w}", "triage.csv"), f"write SOC/RES/w{w}/triage.csv (alert_id,verdict,priority,action,reason)")
+    _, key = d.res_queue(w)
+    got = {x.get("alert_id", ""): x for x in rows}
+    norm = lambda v: v.lower().replace(" ", "_").replace("-", "_")
+    right = sum(norm(got.get(a, {}).get("verdict", "")) == v for a, v in key.items())
+    r.check(right >= 54, f"Week {w} verdicts correct: {right}/60 (need 54)", "use SOC/RES/context.md")
+    missed = [a for a, v in key.items() if v == "true_positive" and not (got.get(a, {}).get("priority", "").upper() in ("P1", "P2")
+              and re.search(r"escalat|contain|isolat|incident", got.get(a, {}).get("action", ""), re.I))]
+    r.check(not missed, f"Week {w}: every true positive escalated", f"{len(missed)} not escalated")
+    log = _need_text(r, ("RES", f"w{w}", "shift-log.md"), f"write SOC/RES/w{w}/shift-log.md")
+    days = re.findall(r"(?im)^#+\s*day\s*([1-5])\b", log)
+    r.check(len(set(days)) == 5, f"Week {w}: five daily entries", "one '## Day N' section per shift")
+    r.check(len(re.findall(r"(?i)handover", log)) >= 5, f"Week {w}: a handover in every shift", "end each day with open items, owners and next steps")
+    inc = _need_text(r, ("RES", f"w{w}", "incident.md"), f"write SOC/RES/w{w}/incident.md")
+    _has(r, inc, d.RES_FACTS[w], f"Week {w} incident")
+    rules = _rules(res(f"w{w}", "rules"))
+    if r.check(rules, f"Week {w}: a detection improvement in SOC/RES/w{w}/rules", "write or tune one Sigma rule for this week's attack"):
+        att, normal = d.RES_ATTACK[w], d.res_noise(w)
+        hit = fp = 0
+        for p in rules:
+            try:
+                txt = p.read_text(encoding="utf-8")
+                hit = max(hit, sum(sigma.run_rule(txt, att)))
+                fp += sum(sigma.run_rule(txt, normal))
+            except sigma.SigmaError as e:
+                r.check(False, f"{p.name} runs", str(e))
+        r.check(hit == len(att), f"Week {w}: rule catches the attack ({hit}/{len(att)})", "test against detection-data/attack.jsonl")
+        r.check(fp <= 3, f"Week {w}: false positives on normal data: {fp} (need 3 or fewer)", "test against detection-data/normal.jsonl")
+    return r
+
+
+def res_proof():
+    import csv as _csv
+    r = Report("SOC residency record")
+    for w in range(1, 5):
+        sub = _res_week(w)
+        r.check(sub.passed, f"Week {w} complete", f"run lil-check soc-res-w{w} and fix what it reports")
+    hrs = _csv_dicts(r, ("RES", "record", "hours.csv"), "write SOC/RES/record/hours.csv (date,start_utc,end_utc,hours,activity)")
+    total = 0.0
+    for x in hrs:
+        try:
+            total += float(x.get("hours", 0))
+        except ValueError:
+            pass
+    r.check(total >= 120, f"Logged hours: {total:.0f} (need 120)", "the residency is four weeks of about 30 hours")
+    t = _need_text(r, ("RES", "record", "residency-record.md"), "write SOC/RES/record/residency-record.md")
+    _headings(r, t, ["Overview", "Hours", "Work completed", "Incidents", "Detections", "Supervisor feedback", "Reflection", "Evidence index"], "Record")
+    r.check(re.search(r"(?i)simulated", t), "Record states it is the simulated KFL SOC residency", "be accurate about where the residency took place")
+    r.info("The residency supervisor (tutor) confirms hours and adds feedback before the record is issued.")
+    return r
+
+
+CHECKS.update({f"soc-res-w{w}": (lambda w=w: _res_week(w)) for w in range(1, 5)})
+CHECKS["soc-res-proof"] = res_proof

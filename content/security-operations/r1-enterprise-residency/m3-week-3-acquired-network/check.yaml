@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "An internet-exposed RDP server in an acquired network is…"}
+    options: {en: ["a high-risk entry point to fix quickly", "normal", "irrelevant to KFL"]}
+    answer: 0
+    feedback: {en: "Acquisitions inherit risk."}
+  - id: q2
+    type: single
+    prompt: {en: "Disabling Defender real-time protection right after a suspicious logon is…"}
+    options: {en: ["defence evasion (T1562.001)", "maintenance", "a false positive"]}
+    answer: 0
+    feedback: {en: "Check for an approved change."}
+  - id: q3
+    type: single
+    prompt: {en: "Quick Assist launched by the service desk is…"}
+    options: {en: ["approved remote support", "an attack", "ransomware"]}
+    answer: 0
+    feedback: {en: "Context."}
+licence: CC-BY-SA-4.0

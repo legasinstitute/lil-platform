@@ -1,0 +1,16 @@
+files: []
+steps:
+  - {en: "Work five shifts from the queue."}
+  - {en: "Write daily shift log entries with handovers."}
+  - {en: "Investigate and write up the week's incident."}
+  - {en: "Ship one tested detection improvement."}
+  - {en: "Run lil-check soc-res-w2; attend the Friday review."}
+seed_rules: []
+expected:
+  - "k.boateng: 2.3 GB to personal-drive.example, USB copy, unusual reads of the Contracts share; escalated to HR via the shift lead."
+  - "Rule: POST to personal-drive.example (unsanctioned), not GET browsing."
+rubric:
+  - {criterion: "Triage accuracy and escalation", weight: 30}
+  - {criterion: "Shift log and handovers", weight: 20}
+  - {criterion: "Incident write-up", weight: 30}
+  - {criterion: "Detection improvement", weight: 20}
