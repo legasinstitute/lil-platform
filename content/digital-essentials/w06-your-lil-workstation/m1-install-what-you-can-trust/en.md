@@ -53,11 +53,11 @@ Mariama installs LibreOffice on the Bo laptop:
 
 This is the start of your course project: the LIL Workstation, the machine you will use in every later LIL course.
 
-1. Install the LIL Lab Kit following the illustrated guide in your course page for your system (Windows 10/11 or Ubuntu 24.04). Before running it, compute the SHA-256 of the kit you downloaded and compare it with the hash on the LIL download page. Record both.
-2. Run `lil-check doctor`. It verifies the kit's signature and reports your machine against the LIL minimum (Week 1). Save its report.
-3. Install from a store or package manager: a web browser (Firefox or Chrome), LibreOffice, a password manager (KeePassXC or Bitwarden), and VLC. Record source and version for each.
+1. Install the LIL Lab Kit following the illustrated guide in your course page for your system (Windows 10/11 or Ubuntu 24.04). Before running it, compute the SHA-256 of the kit you downloaded and compare it with the hash on the LIL download page. Record both in `W06/install-log.md`.
+2. Run `lil-check doctor`. It verifies the kit's signature and reports your machine against the LIL minimum (Week 1). Save its output as `W06/doctor-report.txt`.
+3. Install from a store or package manager: a web browser (Firefox or Chrome), LibreOffice, a password manager (KeePassXC or Bitwarden), and VLC. Record name, version and source for each in the Software table of `W06/build-record.md`.
 4. Download one tool from a publisher website (the course page names it), verify its checksum, then install it.
-5. List every program installed on your machine (Windows: **Settings > Apps > Installed apps**; Ubuntu: `apt list --installed` for packages, App Center for apps). Remove at least two you do not need and record why.
+5. List every program installed on your machine (Windows: **Settings > Apps > Installed apps**; Ubuntu: `apt list --installed` for packages, App Center for apps). Remove at least two you do not need and record each in `W06/install-log.md` as `removed: NAME, because ...`.
 6. Run `lil-check w06-m1`.
 
 ## Your variation

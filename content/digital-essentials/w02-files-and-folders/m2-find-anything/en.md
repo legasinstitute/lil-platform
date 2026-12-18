@@ -61,7 +61,7 @@ On Ubuntu she uses **Ctrl + F** in Files, selects the files, right-clicks and ch
 
 Use the KFL folder you sorted in Mission 1.
 
-1. Find, using search only, every invoice from Sierra Cement. Write how many there are.
+1. Find, using search only, every invoice from Sierra Cement. Write how many there are in `W02/find-answers.md` (one line per answer for steps 1 to 3).
 2. Find every photo taken in January 2027.
 3. Find the most recent price list.
 4. Put the Sierra Cement invoices and the most recent price list into one ZIP named with the rule.

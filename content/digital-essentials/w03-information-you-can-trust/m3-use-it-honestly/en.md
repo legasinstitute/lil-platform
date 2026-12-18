@@ -57,10 +57,10 @@ Mariama builds a short notice on safe tyre pressure:
 
 ## Lab
 
-1. Find two images you could legally use in the leaflet: one CC0 or CC BY, one CC BY-SA. Record the creator, licence, link and the credit line.
+1. Find two images you could legally use in the leaflet: one CC0 or CC BY, one CC BY-SA. Record the creator, licence, link and the credit line in `W03/image-credits.md`.
 2. Find one image you must not copy into the leaflet (all rights reserved). Explain in one line what you would do instead (link to it, ask permission, or find an open alternative).
-3. Ask an AI assistant: "Write five safety rules for loading a cargo truck, with sources." Do not include any KFL or personal details in the prompt. Then check every source it gives you. Record which sources exist, which do not, and which say something different from what the AI claimed.
-4. Write the one-page leaflet (in LibreOffice Writer or Word) with five rules, two images with credit lines, and a sources section. Every rule must trace to a source you checked. Export it as PDF named by the KFL rule.
+3. Ask an AI assistant: "Write five safety rules for loading a cargo truck, with sources." Do not include any KFL or personal details in the prompt. Then check every source it gives you. Record in `W03/ai-source-check.md`, as a table with one row per source, whether it exists, does not exist, or says something different from what the AI claimed.
+4. Write the one-page leaflet (in LibreOffice Writer or Word) with five rules, two images with credit lines, and a sources section. Every rule must trace to a source you checked. Export it to `W03` as PDF named `YYYY-MM-DD_safety-leaflet_kfl.pdf`.
 5. Run `lil-check w03-m3`.
 
 ## Your variation
