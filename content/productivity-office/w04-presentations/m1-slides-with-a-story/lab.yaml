@@ -1,0 +1,14 @@
+files: [briefing-brief.md]
+steps:
+  - {en: "Plan the sentence and decision."}
+  - {en: "Build 6 to 10 slides with layouts."}
+  - {en: "Keep slides short; write notes."}
+  - {en: "Save and run lil-check of-w04-m1."}
+seed_rules: []
+expected:
+  - "6 to 10 titled slides; no slide over 40 words; notes on 4+ slides; ends with a decision."
+rubric:
+  - {criterion: "Story and decision", weight: 35}
+  - {criterion: "Slide titles state points", weight: 25}
+  - {criterion: "Short slides, full notes", weight: 30}
+  - {criterion: "Variation", weight: 10}

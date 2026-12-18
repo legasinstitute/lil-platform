@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Click in data"}
+  - {en: "Insert > Pivot Table"}
+  - {en: "Route to Row Fields"}
+  - {en: "Fee to Data Fields: Sum and Count"}
+  - {en: "Result and grand total"}
+text_alternative: true
+status: to-build

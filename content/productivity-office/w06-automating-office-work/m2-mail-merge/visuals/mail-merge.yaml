@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Clean data"}
+  - {en: "Letter with fields"}
+  - {en: "Filter: owe more than 0"}
+  - {en: "Merged letters"}
+  - {en: "Spot-check"}
+text_alternative: true
+status: to-build

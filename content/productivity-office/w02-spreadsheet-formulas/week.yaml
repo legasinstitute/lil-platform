@@ -1,0 +1,4 @@
+id: w02-spreadsheet-formulas
+title: {en: "Spreadsheets: formulas and tables"}
+missions: [m1-data-in-totals-out, m2-lookups-and-decisions, m3-a-budget-that-checks-itself]
+check: week-check.yaml

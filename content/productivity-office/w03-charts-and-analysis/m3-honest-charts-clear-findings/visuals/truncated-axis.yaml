@@ -1,0 +1,8 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "Axis from Le 190,000: huge rise"}
+  - {en: "Axis from zero: small rise"}
+  - {en: "Same data"}
+text_alternative: true
+status: to-build

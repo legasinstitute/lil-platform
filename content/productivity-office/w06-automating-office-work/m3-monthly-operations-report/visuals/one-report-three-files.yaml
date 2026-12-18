@@ -1,0 +1,9 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Workbook: Summary formulas"}
+  - {en: "Memo: same figures and table"}
+  - {en: "Slides: chart and decision"}
+  - {en: "PDF for sending"}
+text_alternative: true
+status: to-build

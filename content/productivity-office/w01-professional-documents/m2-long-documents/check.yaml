@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Page numbers should be added as…"}
+    options: {en: ["a field", "typed numbers", "an image"]}
+    answer: 0
+    feedback: {en: "Fields update themselves."}
+  - id: q2
+    type: single
+    prompt: {en: "A table of contents is built from…"}
+    options: {en: ["Heading styles", "bold text", "page breaks"]}
+    answer: 0
+    feedback: {en: "No headings, no TOC."}
+  - id: q3
+    type: single
+    prompt: {en: "After editing headings you should…"}
+    options: {en: ["update the TOC", "delete the TOC", "print the document"]}
+    answer: 0
+    feedback: {en: "Right-click > Update Index."}
+licence: CC-BY-SA-4.0

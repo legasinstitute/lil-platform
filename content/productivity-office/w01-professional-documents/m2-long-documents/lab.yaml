@@ -1,0 +1,15 @@
+files: [driver-policy-raw.odt]
+steps:
+  - {en: "Apply Title and Heading 1."}
+  - {en: "Set A4 and add a footer page number."}
+  - {en: "Insert the TOC."}
+  - {en: "Make the vehicle checks a table."}
+  - {en: "Save and run lil-check of-w01-m2."}
+seed_rules: []
+expected:
+  - "A4 page; page number field in footer; TOC; eight Heading 1 sections; 3-column checks table with header row."
+rubric:
+  - {criterion: "Page layout and fields", weight: 30}
+  - {criterion: "Headings and TOC", weight: 35}
+  - {criterion: "Table", weight: 25}
+  - {criterion: "Variation", weight: 10}

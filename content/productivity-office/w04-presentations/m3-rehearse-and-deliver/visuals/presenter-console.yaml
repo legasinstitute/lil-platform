@@ -1,0 +1,9 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Current slide"}
+  - {en: "Next slide"}
+  - {en: "Notes"}
+  - {en: "Timer"}
+text_alternative: true
+status: to-build

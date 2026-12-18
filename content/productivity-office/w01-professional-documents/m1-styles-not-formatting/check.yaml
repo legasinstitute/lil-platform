@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Styles describe…"}
+    options: {en: ["what a piece of text is", "only the font colour", "the printer"]}
+    answer: 0
+    feedback: {en: "Mark text by its role."}
+  - id: q2
+    type: single
+    prompt: {en: "To change every heading's colour at once you…"}
+    options: {en: ["modify the heading style", "select each heading", "retype them"]}
+    answer: 0
+    feedback: {en: "Change the style once."}
+  - id: q3
+    type: single
+    prompt: {en: "The Navigator lists headings only when…"}
+    options: {en: ["they use Heading styles", "they are bold", "they are large"]}
+    answer: 0
+    feedback: {en: "Bold text is not a heading."}
+licence: CC-BY-SA-4.0

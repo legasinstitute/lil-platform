@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A good slide title…"}
+    options: {en: ["states the point", "is one word", "is left blank"]}
+    answer: 0
+    feedback: {en: "Point, not topic."}
+  - id: q2
+    type: single
+    prompt: {en: "Detail belongs in…"}
+    options: {en: ["speaker notes", "tiny text on the slide", "the slide footer"]}
+    answer: 0
+    feedback: {en: "Notes."}
+  - id: q3
+    type: single
+    prompt: {en: "A briefing for managers should end with…"}
+    options: {en: ["the decision you need", "a thank-you only", "a new topic"]}
+    answer: 0
+    feedback: {en: "Ask clearly."}
+licence: CC-BY-SA-4.0

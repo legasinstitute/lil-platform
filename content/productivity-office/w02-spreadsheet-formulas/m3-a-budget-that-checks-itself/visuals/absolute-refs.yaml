@@ -1,0 +1,8 @@
+kind: before-after
+budget_kb: 100
+steps:
+  - {en: "=F2/F10 filled down: wrong"}
+  - {en: "=F2/$F$10 filled down: right"}
+  - {en: "Shares add to 100%"}
+text_alternative: true
+status: to-build

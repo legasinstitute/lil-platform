@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "Raw data should be…"}, options: {en: ["kept unchanged on its own sheet", "typed over with results", "deleted after use"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "Every formula starts with…"}, options: {en: ["=", "#", "$"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "COUNTIF(G2:G241;'late') counts…"}, options: {en: ["cells equal to late", "all cells", "numbers over 241"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "VLOOKUP's exact-match setting is…"}, options: {en: ["0 or FALSE", "1 or TRUE", "2"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "#N/A in a lookup means…"}, options: {en: ["the key was not found", "a circular reference", "the file is read-only"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "$A$2 is…"}, options: {en: ["an absolute reference", "a currency", "a range name"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "Variance in this course is…"}, options: {en: ["budget minus actual", "actual times budget", "budget plus actual"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "Shares of a total should add to…"}, options: {en: ["100%", "0%", "the number of rows"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "Conditional formatting is useful because…"}, options: {en: ["problems are highlighted automatically", "it hides errors", "it prints faster"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Before trusting totals you should…"}, options: {en: ["compare with the status bar or a second method", "trust the first answer", "round everything to zero"]}, answer: 0}

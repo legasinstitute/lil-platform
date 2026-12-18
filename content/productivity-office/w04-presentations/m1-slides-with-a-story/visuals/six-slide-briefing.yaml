@@ -1,0 +1,11 @@
+kind: storyboard
+budget_kb: 100
+steps:
+  - {en: "Title"}
+  - {en: "What happened"}
+  - {en: "Why it matters"}
+  - {en: "Recommendation"}
+  - {en: "Cost and risk"}
+  - {en: "Decision needed"}
+text_alternative: true
+status: to-build

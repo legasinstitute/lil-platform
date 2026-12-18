@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Open Manage Changes"}
+  - {en: "Read change and author"}
+  - {en: "Accept insertion"}
+  - {en: "Reject deletion"}
+  - {en: "Reply to comment"}
+text_alternative: true
+status: to-build

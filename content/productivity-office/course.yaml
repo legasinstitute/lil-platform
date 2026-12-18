@@ -1,0 +1,17 @@
+id: productivity-office
+title: {en: "Productivity and Office Skills"}
+entry: open
+weeks: 6
+owner: "Productivity and Office Skills author (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL's operations team in Freetown runs on documents, spreadsheets and slides. Mohamed Sesay, the Operations Manager, needs an office assistant who can produce work that looks professional, gets the numbers right and saves the team hours every week. Each week he sends you real tasks; by the end you produce KFL's monthly operations report on your own."
+outcomes:
+  en:
+    - "Produce professional documents with styles, page layout, tables and contents pages, and export them as PDF and Word files."
+    - "Build spreadsheets with correct formulas, lookups, absolute references and self-checking budgets."
+    - "Analyse data with sorting, filters, pivot tables and honest charts, and write clear findings."
+    - "Design and deliver short presentations with one idea per slide, speaker notes and visuals."
+    - "Collaborate with tracked changes, comments, templates, version control and clear file names."
+    - "Save time with data cleaning formulas and mail merge, and produce a complete monthly report."
+award: {en: "Certificate of Participation: Productivity and Office Skills"}

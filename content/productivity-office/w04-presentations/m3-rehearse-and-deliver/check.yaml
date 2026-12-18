@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "If your rehearsal runs over time you should…"}
+    options: {en: ["cut content", "speak faster", "skip the decision slide"]}
+    answer: 0
+    feedback: {en: "Cut, don't rush."}
+  - id: q2
+    type: single
+    prompt: {en: "The Presenter Console shows…"}
+    options: {en: ["your notes and timer to you only", "your notes to the audience", "nothing useful"]}
+    answer: 0
+    feedback: {en: "Private view."}
+  - id: q3
+    type: single
+    prompt: {en: "A handout is usually sent…"}
+    options: {en: ["after the talk, so people listen", "instead of the talk", "never"]}
+    answer: 0
+    feedback: {en: "Listen first."}
+licence: CC-BY-SA-4.0

@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "'  AMINATA  KOROMA '"}
+  - {en: "TRIM and PROPER"}
+  - {en: "Phone: digits only"}
+  - {en: "Last 8 digits"}
+  - {en: "+232 76 123 456"}
+text_alternative: true
+status: to-build

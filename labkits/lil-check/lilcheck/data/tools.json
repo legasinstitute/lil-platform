@@ -59,6 +59,15 @@
    "kit": "labkit-essentials",
    "later": {}
   },
+  "productivity-office": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "libreoffice"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "security-operations": {
    "before_week_1": [
     "labkit-essentials",

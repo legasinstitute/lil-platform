@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Add a chart or table."}
+  - {en: "Insert an image with alternative text."}
+  - {en: "Check sizes, contrast and word counts."}
+  - {en: "Run lil-check of-w04-m2."}
+seed_rules: []
+expected:
+  - "Chart or table from the analysis; image with meaningful alt text; readable, short slides."
+rubric:
+  - {criterion: "Data shown visually", weight: 35}
+  - {criterion: "Alt text and image licence", weight: 30}
+  - {criterion: "Readable design", weight: 25}
+  - {criterion: "Variation", weight: 10}

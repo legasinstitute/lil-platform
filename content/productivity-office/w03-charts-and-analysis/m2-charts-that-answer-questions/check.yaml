@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "To show change over time use…"}
+    options: {en: ["a line chart", "a pie chart", "a table only"]}
+    answer: 0
+    feedback: {en: "Time: line."}
+  - id: q2
+    type: single
+    prompt: {en: "A good chart title…"}
+    options: {en: ["states the main point", "says 'Chart 1'", "is left empty"]}
+    answer: 0
+    feedback: {en: "Say the point."}
+  - id: q3
+    type: single
+    prompt: {en: "Column chart value axes should start at…"}
+    options: {en: ["zero", "the smallest value", "any number"]}
+    answer: 0
+    feedback: {en: "Bars compare lengths."}
+licence: CC-BY-SA-4.0

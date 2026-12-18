@@ -1,0 +1,4 @@
+id: w05-collaboration-and-templates
+title: {en: "Collaboration, versions and templates"}
+missions: [m1-track-changes-and-comments, m2-a-company-template, m3-versions-and-file-names]
+check: week-check.yaml

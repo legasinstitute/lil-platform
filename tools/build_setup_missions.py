@@ -12,12 +12,12 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = yaml.safe_load((ROOT / "labkits/tools.yaml").read_text())
 TOOLS = MANIFEST["tools"]
-TITLES = {"digital-essentials": "Digital Essentials", "online-safety": "Online Safety for Everyone", "ai-for-everyone": "AI for Everyone",
+TITLES = {"digital-essentials": "Digital Essentials", "online-safety": "Online Safety for Everyone", "ai-for-everyone": "AI for Everyone", "productivity-office": "Productivity and Office Skills",
           "computing-core": "Computing Core", "security-operations": "Security Operations"}
 FOLDER = {"security-operations": "s0-setup"}
 GUIDE = {"digital-essentials": "Mariama Kamara", "online-safety": "Ibrahim Sesay",
          "computing-core": "Kwame Mensah", "security-operations": "Wanjiru Kamau",
-         "ai-for-everyone": "Fatmata Bangura"}
+         "ai-for-everyone": "Fatmata Bangura", "productivity-office": "Mohamed Sesay"}
 
 
 def tool_lines(ids):

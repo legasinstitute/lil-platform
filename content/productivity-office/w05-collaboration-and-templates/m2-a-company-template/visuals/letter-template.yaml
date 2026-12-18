@@ -1,0 +1,10 @@
+kind: annotated-example
+budget_kb: 100
+steps:
+  - {en: "Header: company"}
+  - {en: "KFL Address style"}
+  - {en: "Date field"}
+  - {en: "[Placeholders]"}
+  - {en: "Footer: address"}
+text_alternative: true
+status: to-build

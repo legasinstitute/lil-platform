@@ -1,0 +1,15 @@
+files: [rates-2027.csv]
+steps:
+  - {en: "Add the Rates sheet."}
+  - {en: "Add three columns."}
+  - {en: "Write lookup, multiplication and IF."}
+  - {en: "Fill down and spot-check."}
+  - {en: "Run lil-check of-w02-m2."}
+seed_rules: []
+expected:
+  - "new_rate, new_fee and band correct for all 240 rows; exact-match lookup with absolute range."
+rubric:
+  - {criterion: "Correct lookups", weight: 40}
+  - {criterion: "Correct IF and arithmetic", weight: 30}
+  - {criterion: "Spot-checks", weight: 15}
+  - {criterion: "Variation", weight: 15}

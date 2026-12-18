@@ -1,0 +1,4 @@
+id: w03-charts-and-analysis
+title: {en: "Charts and simple analysis"}
+missions: [m1-sort-filter-pivot, m2-charts-that-answer-questions, m3-honest-charts-clear-findings]
+check: week-check.yaml

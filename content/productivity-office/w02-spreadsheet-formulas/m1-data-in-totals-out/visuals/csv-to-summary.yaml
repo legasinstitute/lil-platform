@@ -1,0 +1,10 @@
+kind: step-through
+budget_kb: 100
+steps:
+  - {en: "Text Import: comma, UTF-8"}
+  - {en: "Data sheet: 240 rows"}
+  - {en: "Summary labels"}
+  - {en: "Formulas"}
+  - {en: "Status bar check"}
+text_alternative: true
+status: to-build

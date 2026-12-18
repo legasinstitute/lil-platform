@@ -1,0 +1,14 @@
+files: [customers-raw.csv]
+steps:
+  - {en: "Import to Raw."}
+  - {en: "Clean names and phones with formulas."}
+  - {en: "Paste values to Clean and remove duplicates."}
+  - {en: "Run lil-check of-w06-m1."}
+seed_rules: []
+expected:
+  - "12 unique customers; proper-case trimmed names; phones +232 NN NNN NNN; formulas used."
+rubric:
+  - {criterion: "Correct cleaning", weight: 45}
+  - {criterion: "Formulas, not hand edits", weight: 25}
+  - {criterion: "Duplicates removed safely", weight: 20}
+  - {criterion: "Variation", weight: 10}

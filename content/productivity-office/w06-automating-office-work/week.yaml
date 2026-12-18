@@ -1,0 +1,4 @@
+id: w06-automating-office-work
+title: {en: "Automating repetitive office work"}
+missions: [m1-clean-data-with-formulas, m2-mail-merge, m3-monthly-operations-report]
+check: week-check.yaml

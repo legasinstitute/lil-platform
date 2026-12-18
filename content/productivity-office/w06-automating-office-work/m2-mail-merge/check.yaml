@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Mail merge combines…"}
+    options: {en: ["one letter with a data source", "two letters", "a chart and a slide"]}
+    answer: 0
+    feedback: {en: "Letter plus data."}
+  - id: q2
+    type: single
+    prompt: {en: "To avoid writing to customers who paid you…"}
+    options: {en: ["filter the records", "delete them from the letter", "send to all"]}
+    answer: 0
+    feedback: {en: "Filter."}
+  - id: q3
+    type: single
+    prompt: {en: "After merging you should…"}
+    options: {en: ["count and spot-check the letters", "send immediately", "delete the data"]}
+    answer: 0
+    feedback: {en: "Check first."}
+licence: CC-BY-SA-4.0

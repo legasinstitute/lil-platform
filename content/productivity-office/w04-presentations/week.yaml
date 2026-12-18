@@ -1,0 +1,4 @@
+id: w04-presentations
+title: {en: "Presentations that persuade"}
+missions: [m1-slides-with-a-story, m2-visuals-on-slides, m3-rehearse-and-deliver]
+check: week-check.yaml

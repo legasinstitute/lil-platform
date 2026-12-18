@@ -1,0 +1,14 @@
+files: []
+steps:
+  - {en: "Write the letter with fields."}
+  - {en: "Connect the data and filter."}
+  - {en: "Merge to a single document."}
+  - {en: "Check and run lil-check of-w06-m2."}
+seed_rules: []
+expected:
+  - "Template with database fields; one letter for each of the 8 customers who owe; none for zero balances; amounts correct."
+rubric:
+  - {criterion: "Correct fields and data connection", weight: 30}
+  - {criterion: "Correct filter", weight: 30}
+  - {criterion: "Polite, clear letter", weight: 25}
+  - {criterion: "Checking", weight: 15}
