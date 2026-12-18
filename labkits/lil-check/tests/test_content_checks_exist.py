@@ -3,7 +3,7 @@ import re
 import unittest
 from pathlib import Path
 
-from lilcheck import ai_everyone, cc_checks, office, checks, online_safety, soc_lab
+from lilcheck import ai_everyone, cc_checks, it_support, office, checks, online_safety, soc_lab
 
 COMMANDS = {"ai-bigram", "seed", "setup", "doctor", "reset", "busy", "api", "vulnapp", "sigma-test", "soc-view", "soc-tree", "setup-check"}
 CONTENT = Path(__file__).resolve().parents[3] / "content"
@@ -13,7 +13,7 @@ class ContentChecksExist(unittest.TestCase):
     @unittest.skipUnless(CONTENT.is_dir(), "content folder not present")
     def test_all_mentioned_checks_exist(self):
         names = set()
-        for m in (checks, online_safety, cc_checks, soc_lab, ai_everyone, office):
+        for m in (checks, online_safety, cc_checks, soc_lab, ai_everyone, office, it_support):
             names |= set(m.CHECKS)
         missing = set()
         for p in CONTENT.rglob("en.md"):

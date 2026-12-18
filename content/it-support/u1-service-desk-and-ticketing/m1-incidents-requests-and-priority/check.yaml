@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "'The printer jams on every page' is…"}
+    options: {en: ["an incident", "a service request", "a change"]}
+    answer: 0
+    feedback: {en: "Something stopped working."}
+  - id: q2
+    type: single
+    prompt: {en: "High impact and low urgency gives…"}
+    options: {en: ["P3", "P1", "P4"]}
+    answer: 0
+    feedback: {en: "Read the matrix."}
+  - id: q3
+    type: single
+    prompt: {en: "Installing updates on all PCs this Saturday is…"}
+    options: {en: ["a change", "an incident", "a service request"]}
+    answer: 0
+    feedback: {en: "Planned change needing approval."}
+licence: CC-BY-SA-4.0

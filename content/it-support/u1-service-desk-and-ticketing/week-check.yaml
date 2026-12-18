@@ -1,0 +1,13 @@
+draw: 10
+shuffle_options: true   # options are stored correct-first; the importer shuffles them
+questions:
+  - {id: w1, type: single, prompt: {en: "The service desk is…"}, options: {en: ["the single point of contact between users and IT", "the server room", "the finance team"]}, answer: 0}
+  - {id: w2, type: single, prompt: {en: "An incident is…"}, options: {en: ["something that worked and has stopped or got worse", "a request for new software", "a planned change"]}, answer: 0}
+  - {id: w3, type: single, prompt: {en: "A new email account for a starter is…"}, options: {en: ["a service request", "an incident", "a problem"]}, answer: 0}
+  - {id: w4, type: single, prompt: {en: "Impact measures…"}, options: {en: ["how much of the business is affected", "how angry the user is", "how long the ticket is"]}, answer: 0}
+  - {id: w5, type: single, prompt: {en: "Urgency measures…"}, options: {en: ["how soon the business is hurt", "how many users exist", "the ticket number"]}, answer: 0}
+  - {id: w6, type: single, prompt: {en: "High impact, high urgency is…"}, options: {en: ["P1", "P3", "P4"]}, answer: 0}
+  - {id: w7, type: single, prompt: {en: "In business hours, a P2 opened Monday 16:45 must be answered by…"}, options: {en: ["Tuesday 08:15", "Monday 17:15", "Tuesday 16:45"]}, answer: 0}
+  - {id: w8, type: single, prompt: {en: "A good reply always says…"}, options: {en: ["when the user will hear next", "every possible cause", "nothing about timing"]}, answer: 0}
+  - {id: w9, type: single, prompt: {en: "KB articles should include…"}, options: {en: ["numbered steps and a review date", "passwords", "the user's private data"]}, answer: 0}
+  - {id: w10, type: single, prompt: {en: "Escalating a P1 to the manager is…"}, options: {en: ["hierarchical escalation", "functional escalation", "a service request"]}, answer: 0}

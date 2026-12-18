@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Every user reply should include…"}
+    options: {en: ["the ticket number and when they will hear next", "the user's password", "a list of possible causes"]}
+    answer: 0
+    feedback: {en: "Reference and timing."}
+  - id: q2
+    type: single
+    prompt: {en: "Technical detail for the team belongs in…"}
+    options: {en: ["an internal note", "the reply to the user", "the ticket title"]}
+    answer: 0
+    feedback: {en: "Internal notes."}
+  - id: q3
+    type: single
+    prompt: {en: "During an outage you should…"}
+    options: {en: ["give regular updates at the times you promised", "stay silent until fixed", "blame the provider publicly"]}
+    answer: 0
+    feedback: {en: "Keep promises."}
+licence: CC-BY-SA-4.0

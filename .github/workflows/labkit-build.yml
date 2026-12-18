@@ -34,7 +34,7 @@ jobs:
           HOME=/tmp/home bash /tmp/kit/lil-labkit-*/install.sh
           HOME=/tmp/home /tmp/home/.local/bin/lil-check doctor | tee /tmp/doctor.txt
           grep -q "PASS  Kit files intact" /tmp/doctor.txt
-          for w in w01 w02 w03 w04 w05 w06 os-w01 os-w02 os-w03 os-w04 cc-w01 cc-w02 cc-w03 cc-w04 cc-w06 cc-w07 cc-w08 cc-w09 cc-w10 soc-s1 soc-s2 soc-s3 soc-s4 soc-s5 soc-s6 soc-cap soc-res ai-w01 ai-w02 ai-w03 ai-w04 of-w01 of-w02 of-w03 of-w04 of-w05 of-w06; do HOME=/tmp/home /tmp/home/.local/bin/lil-check seed $w; done
+          for w in w01 w02 w03 w04 w05 w06 os-w01 os-w02 os-w03 os-w04 cc-w01 cc-w02 cc-w03 cc-w04 cc-w06 cc-w07 cc-w08 cc-w09 cc-w10 soc-s1 soc-s2 soc-s3 soc-s4 soc-s5 soc-s6 soc-cap soc-res ai-w01 ai-w02 ai-w03 ai-w04 of-w01 of-w02 of-w03 of-w04 of-w05 of-w06 its-m1; do HOME=/tmp/home /tmp/home/.local/bin/lil-check seed $w; done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: lil-labkit
@@ -62,7 +62,7 @@ jobs:
           $out = & $cmd doctor | Out-String
           Write-Host $out
           if ($out -notmatch 'PASS  Kit files intact') { throw 'kit integrity check failed' }
-          foreach ($w in 'w01','w02','w03','w04','w05','w06','os-w01','os-w02','os-w03','os-w04','cc-w01','cc-w03','cc-w07','cc-w08','cc-w10','ai-w01','ai-w04','of-w01','of-w05') { & $cmd seed $w; if ($LASTEXITCODE) { throw "seed $w failed" } }
+          foreach ($w in 'w01','w02','w03','w04','w05','w06','os-w01','os-w02','os-w03','os-w04','cc-w01','cc-w03','cc-w07','cc-w08','cc-w10','ai-w01','ai-w04','of-w01','of-w05','its-m1') { & $cmd seed $w; if ($LASTEXITCODE) { throw "seed $w failed" } }
 
   attest:
     if: github.event_name == 'push'

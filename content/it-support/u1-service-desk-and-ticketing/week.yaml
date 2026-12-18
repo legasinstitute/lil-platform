@@ -1,0 +1,5 @@
+id: u1-service-desk-and-ticketing
+title: {en: "U1 The service desk and ticketing (weeks 1-2)"}
+missions: [m1-incidents-requests-and-priority, m2-sla-clocks, m3-writing-to-users, m4-knowledge-base-and-desk-handbook]
+check: week-check.yaml
+module_proof: true

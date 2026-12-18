@@ -1,0 +1,20 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "A KB article's Resolution should be…"}
+    options: {en: ["numbered steps someone else can follow", "a paragraph of guesses", "the user's password"]}
+    answer: 0
+    feedback: {en: "Tested steps."}
+  - id: q2
+    type: single
+    prompt: {en: "'Last reviewed' dates help…"}
+    options: {en: ["find stale articles", "make articles longer", "hide old articles"]}
+    answer: 0
+    feedback: {en: "Trust needs review."}
+  - id: q3
+    type: single
+    prompt: {en: "Passing a ticket to the network team is…"}
+    options: {en: ["functional escalation", "hierarchical escalation", "closing the ticket"]}
+    answer: 0
+    feedback: {en: "To a specialist team."}
+licence: CC-BY-SA-4.0

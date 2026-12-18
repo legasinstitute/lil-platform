@@ -1,0 +1,15 @@
+files: [tickets.csv]
+steps:
+  - {en: "Seed the files."}
+  - {en: "Classify each ticket."}
+  - {en: "Set impact, urgency and priority."}
+  - {en: "Write tickets-triaged.csv."}
+  - {en: "Run lil-check its-m1-m1."}
+seed_rules: []
+expected:
+  - "18+ types right; 16+ impact/urgency pairs right; priorities follow the matrix."
+rubric:
+  - {criterion: "Ticket types", weight: 30}
+  - {criterion: "Impact and urgency judgement", weight: 40}
+  - {criterion: "Matrix applied", weight: 15}
+  - {criterion: "Variation", weight: 15}

@@ -1,0 +1,14 @@
+files: [sla-clocks.csv]
+steps:
+  - {en: "Read the SLA table."}
+  - {en: "Calculate due times."}
+  - {en: "Decide breaches."}
+  - {en: "Write sla-results.csv."}
+  - {en: "Run lil-check its-m1-m2."}
+seed_rules: []
+expected:
+  - "9+ of 10 due-time pairs exact; all breaches right."
+rubric:
+  - {criterion: "Correct due times", weight: 50}
+  - {criterion: "Correct breaches", weight: 30}
+  - {criterion: "Variation: causes and improvements", weight: 20}

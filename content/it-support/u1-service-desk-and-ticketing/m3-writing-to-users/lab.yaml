@@ -1,0 +1,14 @@
+files: [replies-to-fix.md]
+steps:
+  - {en: "Read the three replies."}
+  - {en: "Rewrite each with the six parts."}
+  - {en: "Give R2 a next-update time."}
+  - {en: "Run lil-check its-m1-m3."}
+seed_rules: []
+expected:
+  - "Greeting, ticket number, plain explanation, steps, next update, polite close; no jargon or blame."
+rubric:
+  - {criterion: "Clear and polite", weight: 35}
+  - {criterion: "Specific steps and next update", weight: 35}
+  - {criterion: "No jargon or blame", weight: 15}
+  - {criterion: "Internal note variation", weight: 15}

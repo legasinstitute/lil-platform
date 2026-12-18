@@ -1,0 +1,28 @@
+id: it-support
+title: {en: "IT Support"}
+entry: digital-essentials
+weeks: 16
+owner: "IT Support authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL has opened an office in Accra with 60 staff, a warehouse and a call centre. Ama Owusu, the IT Support Lead, runs a two-person service desk and needs a third. You join her team: you answer tickets, fix computers, printers, accounts and networks, and keep the office safe and backed up. At the end you run the desk on your own for a simulated week."
+nice_work_roles: [Technical Support Specialist, System Administration]
+outcomes:
+  en:
+    - "Run a service desk: classify, prioritise and track tickets against SLAs, and write clearly to users."
+    - "Troubleshoot hardware and software with a repeatable method and document the fix."
+    - "Administer Windows and Linux desktops: users, software, updates, storage and logs."
+    - "Diagnose common network problems with standard tools."
+    - "Manage accounts, passwords and multi-factor authentication safely."
+    - "Support printers, phones and peripherals, and apply security hygiene and backups."
+modules:
+  - {id: u1, weeks: "1-2", title: "The service desk and ticketing", proof: "Desk handbook and three knowledge base articles"}
+  - {id: u2, weeks: "3-4", title: "Hardware and the troubleshooting method", proof: "Troubleshooting log for five faults"}
+  - {id: u3, weeks: "5-6", title: "Windows administration", proof: "Windows build and admin runbook"}
+  - {id: u4, weeks: "7-8", title: "Linux desktop support", proof: "Linux support runbook"}
+  - {id: u5, weeks: "9-10", title: "Networks for support staff", proof: "Network fault diagnosis report"}
+  - {id: u6, weeks: "11-12", title: "Accounts, identity and MFA", proof: "Joiner, mover, leaver procedure"}
+  - {id: u7, weeks: "13-14", title: "Printers, mobile and peripherals", proof: "Device support guide"}
+  - {id: u8, weeks: "15", title: "Security hygiene and backups", proof: "Backup and restore test record"}
+  - {id: capstone, weeks: "16", title: "Capstone: run the Accra service desk for a simulated week", proof: "Ticket log, KB updates and week report"}
+award: {en: "LIL Certificate: IT Support"}
