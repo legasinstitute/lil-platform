@@ -89,7 +89,8 @@ def seed_w04():
     for c in load("cc-w04-net-cases-spec.json")["cases"]:
         shown = {k: v for k, v in c.items() if k != "key"}
         _write(base, f"net-cases/case-{c['id']}.txt", "\n".join(f"{k}: {v}" for k, v in shown.items()) + "\n", made)
-    _write(base, "kfl-visit-README.txt", "The practice capture kfl-visit.pcapng is on the course page for this kit version.\n", made)
+    from . import pcapng
+    _write(base, "kfl-visit.pcapng", pcapng.kfl_visit()[0], made)
     return _done(base, made)
 
 

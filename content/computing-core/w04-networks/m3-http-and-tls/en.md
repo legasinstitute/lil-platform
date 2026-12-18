@@ -75,7 +75,7 @@ echo | openssl s_client -connect portal.kfl.example:443 -servername portal.kfl.e
 
 1. Use `curl -I` and `curl -v` on three public HTTPS sites; record status codes, three headers and the TLS version in `CC/W04/http-notes.md`.
 2. Check the certificate of two sites with your browser (padlock > certificate) and with `openssl s_client`: subject, issuer, expiry.
-3. Open `CC/W04/kfl-visit.pcapng` (Lab Kit; a synthetic capture of a laptop visiting the KFL website) in Wireshark. Find: the DNS query and answer, the TCP handshake, the TLS Client Hello and its server name, and the first HTTP request that was sent unencrypted to port 80 and redirected. Record frame numbers.
+3. Open `CC/W04/kfl-visit.pcapng` (Lab Kit; a synthetic capture of a laptop visiting the KFL website) in Wireshark. Find: the DNS query and answer, the TCP handshake, the TLS Client Hello and its server name, and the first HTTP request that was sent unencrypted to port 80 and redirected. Record frame numbers in `CC/W04/pcap-notes.md`, one finding per line.
 4. Match the 12 API responses in `CC/W04/api-responses.txt` to their meaning and the right action.
 5. Run `lil-check cc-w04-m3`.
 
