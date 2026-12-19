@@ -70,6 +70,17 @@ jobs:
           test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 301
           test "$(q "SELECT COUNT(*) FROM mdl_quiz WHERE sumgrades = 0")" = 0
           echo "9 courses, 233 pages, 301 quizzes, all quizzes have questions"
+      - name: Learner entry points (site home, self enrolment, sign-up redirect)
+        working-directory: deploy
+        run: |
+          out=$(docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_site.php 2>&1); echo "$out"
+          echo "$out" | grep -q "self enrolment open in 9 courses"
+          loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/start.php?action=signup")
+          echo "$loc"; echo "$loc" | grep -q "^https://id.example.test/if/flow/lil-learner-signup/?next=%2Fapplication%2Fo%2Fauthorize%2F"
+          loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/start.php")
+          echo "$loc"; echo "$loc" | grep -q "^https://id.example.test/application/o/authorize/"
+          curl -sL -c /tmp/cj -b /tmp/cj -o /tmp/home.html -w 'home: %{http_code} %{url_effective}\n' "http://localhost:8080/?redirect=0"
+          grep -q "Create your free account" /tmp/home.html || { grep -o '<title>[^<]*' /tmp/home.html; exit 1; }
       - name: Check Moodle answers with the LIL theme
         run: |
           for i in $(seq 1 30); do curl -fsS http://localhost:8080/login/index.php -o login.html && break; sleep 5; done

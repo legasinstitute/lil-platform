@@ -125,13 +125,31 @@ docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/upgrade.
 docker compose $PROFILE up -d
 o=$(grep '^MOODLE_OIDC_SECRET=' .env | cut -d= -f2- | docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_oauth2.php --idp=https://id.legasinstitute.com 2>&1 | tail -3 | tr '\n' ' ')
 note "SSO: $o"
+o=$(docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_site.php 2>&1 | tail -2 | tr '\n' ' ')
+note "Moodle home: $o"
+if [ -n "${PROFILE:-}" ]; then
+  a=$(curl -s -o /dev/null -w '%{redirect_url}' https://learn.legasinstitute.com/lil/start.php || true)
+  c=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$a" | cut -c1-120 || true)
+  note "Sign-in path: start -> ${a%%\?*} -> $c"
+fi
+docker compose logs --since 15m authentik-server 2>/dev/null | grep -iE 'invalid_request|malformed|"error"|token' | grep -v healthcheck | tail -4 | cut -c1-400 | sed 's/^/::warning title=aklog::/' || true
 docker compose exec -T authentik-worker ak shell -c "
-from authentik.blueprints.models import BlueprintInstance
+import os, time
+from authentik.providers.oauth2.models import OAuth2Provider
 from authentik.stages.identification.models import IdentificationStage
-print(' '.join(f'{b.path.split(\"/\")[-1]}={b.status}' for b in BlueprintInstance.objects.filter(path__startswith='custom/')))
+p = None
+for _ in range(30):
+    p = OAuth2Provider.objects.filter(name='lil-moodle').first()
+    if p: break
+    time.sleep(5)
+sec = os.environ.get('MOODLE_OIDC_SECRET', '')
+if p and sec:
+    p.client_secret = sec
+    p.grant_types = ['authorization_code', 'refresh_token']
+    p.save()
 s = IdentificationStage.objects.filter(name='default-authentication-identification').first()
-print('signup-link=' + str(s.enrollment_flow if s else None) + ' recovery-link=' + str(s.recovery_flow if s else None))
-" 2>&1 | grep -v "^{\|^###\|imported automatically" | tail -4 | sed "s/^/::notice title=identity::/" || true
+print('sso-provider=' + ('ok' if p and sec and p.client_secret == sec else 'NOT SET') + ' grants=' + str(p.grant_types if p else None) + ' signup-link=' + str(bool(s and s.enrollment_flow)) + ' recovery-link=' + str(bool(s and s.recovery_flow)))
+" 2>&1 | grep -E '^sso-provider|Error' | tail -3 | sed "s/^/::notice title=identity::/" || true
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 IMP=""

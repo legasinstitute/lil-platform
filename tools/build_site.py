@@ -19,6 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 THEME = ROOT / "moodle" / "theme" / "lil"
 LEARN = "https://learn.legasinstitute.com/"
+START = LEARN + "lil/start.php"
+SIGNUP = START + "?action=signup"
 ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "grc-privacy", "data-analysis", "computing-core", "security-operations"]
 ENTRY = {"open": "Open to everyone", "essentials": "After Digital Essentials (or a placement check)", "computing-core": "After Computing Core"}
 LEVEL = {"digital-essentials": "Foundations", "online-safety": "Foundations", "ai-for-everyone": "Foundations", "productivity-office": "Foundations", "it-support": "Career path", "grc-privacy": "Career path", "data-analysis": "Career path", "computing-core": "Core", "security-operations": "Career path"}
@@ -69,13 +71,14 @@ def page(title, body, current, depth=0):
 <header class="site"><div class="wrap">
 <a class="brand" href="{up}index.html"><img src="{up}logo.svg" alt="" width="40" height="40">Legas Institute of Learning</a>
 <nav aria-label="Main"><ul>{items}</ul></nav>
+<p class="account"><a class="btn ghost small" href="{START}">Log in</a> <a class="btn small" href="{SIGNUP}">Create free account</a></p>
 </div></header>
 <main id="main" class="wrap">
 {body}
 </main>
 <footer class="site"><div class="wrap">
 <p>Legas Institute of Learning (LIL). Free online technology learning.<br>Course content is openly licensed (CC BY-SA 4.0) unless stated otherwise.</p>
-<p><a href="{up}verify.html">Verify a certificate</a> · <a href="{LEARN}">Learner sign-in</a></p>
+<p><a href="{up}verify.html">Verify a certificate</a> · <a href="{START}">Log in</a> · <a href="{SIGNUP}">Create free account</a></p>
 </div></footer>
 </body>
 </html>
@@ -134,7 +137,7 @@ def build(out):
 <h1>{E(c['title'])}</h1>
 <p class="lead">{E(c['story'])}</p>
 <p class="meta">{c['weeks']} weeks · {E(c['entry'])} · {E(c['award'])}</p>
-<p><a class="btn" href="{LEARN}">Start learning</a></p>
+<p><a class="btn" href="{START}?wantsurl=%2Fcourse%2Fview.php%3Fname%3D{c['id']}">Start this course</a> <a class="btn ghost" href="{SIGNUP}">New here? Create a free account</a></p>
 <h2>What you will be able to do</h2><ul>{outc}</ul>
 <h2>Week by week</h2><ol class="weeks">{plan}</ol>
 """
