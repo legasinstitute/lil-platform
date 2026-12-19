@@ -60,8 +60,8 @@ jobs:
           for i in $(seq 1 40); do sleep 10; ssh $O root@"$SERVER_IP" hostname 2>/dev/null | grep -qi rescue && break; done
           ssh $O root@"$SERVER_IP" 'set -e; P=$(lsblk -lnpbo NAME,FSTYPE,SIZE | awk "\$2==\"ext4\"{print \$3, \$1}" | sort -n | tail -1 | cut -d" " -f2); mount "$P" /mnt; install -m 700 -d /mnt/root/.ssh; touch /mnt/root/.ssh/authorized_keys; chmod 600 /mnt/root/.ssh/authorized_keys'
           ssh $O root@"$SERVER_IP" 'cat >> /mnt/root/.ssh/authorized_keys; sort -u -o /mnt/root/.ssh/authorized_keys /mnt/root/.ssh/authorized_keys' < ~/.ssh/id.pub
-          diag=$(ssh $O root@"$SERVER_IP" 'lsblk -lno NAME,FSTYPE,SIZE,LABEL | tr "\n" ";"; echo; findmnt -no SOURCE /mnt; wc -l < /mnt/root/.ssh/authorized_keys; ls -ld /mnt/root /mnt/root/.ssh; grep -hiE "^\s*(PermitRootLogin|PasswordAuthentication|AuthorizedKeysFile|PubkeyAuthentication)" /mnt/etc/ssh/sshd_config /mnt/etc/ssh/sshd_config.d/*.conf 2>/dev/null; ls /mnt/etc/cloud/cloud.cfg.d 2>/dev/null | tr "\n" " "' 2>&1 | tr '\n' '|')
-          echo "::notice title=bootstrap::diag $diag"
+          ssh $O root@"$SERVER_IP" 'lsblk -lno NAME,FSTYPE,SIZE,LABEL; findmnt -no SOURCE /mnt; wc -l < /mnt/root/.ssh/authorized_keys; ls -ld /mnt/root/.ssh; grep -hiE "^[[:space:]]*(PermitRootLogin|PasswordAuthentication|AuthorizedKeysFile|PubkeyAuthentication)" /mnt/etc/ssh/sshd_config /mnt/etc/ssh/sshd_config.d/*.conf; ls /mnt/etc/cloud/cloud.cfg.d' > diag.txt 2>/dev/null || true
+          while read -r l; do echo "::notice title=diag::$l"; done < diag.txt
           ssh $O root@"$SERVER_IP" 'umount /mnt' 
           echo "::notice title=bootstrap::key written from rescue system"
           api -X POST "https://api.hetzner.cloud/v1/servers/$SID/actions/reboot" > /dev/null
