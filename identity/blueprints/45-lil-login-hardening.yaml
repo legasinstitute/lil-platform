@@ -49,5 +49,8 @@ entries:
     id: reputation
     identifiers: {name: lil-signin-reputation}
     attrs: {check_ip: true, check_username: false, threshold: -20}
+  # A reputation policy passes when the score is at or BELOW the threshold (a "bad actor" match), so it is negated:
+  # the flow is allowed unless the network's reputation has dropped to -20 or lower.
   - model: authentik_policies.policybinding
     identifiers: {target: !Find [authentik_flows.flow, [slug, default-authentication-flow]], policy: !KeyOf reputation, order: 0}
+    attrs: {negate: true}
