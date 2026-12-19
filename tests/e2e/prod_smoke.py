@@ -82,9 +82,10 @@ def ak_flow(flow_url, username, password):
         if csrf:
             h["X-authentik-CSRF"] = csrf
         st, hd, body = req(method, api, data, h)
-        if st == 302 and hd.get("Location", "").startswith("/api/v3/flows/executor/"):
-            api = urllib.parse.urljoin(IDP, hd["Location"])  # the executor normalises its query string
-            st, hd, body = req(method, api, data, h)
+        for _ in range(5):
+            if st == 302 and hd.get("Location", "").startswith("/api/v3/flows/executor/"):
+                api = urllib.parse.urljoin(IDP, hd["Location"])  # after a POST, or to normalise its query string
+                st, hd, body = req("GET", api, None, h)
         try:
             return json.loads(body or b"{}") | ({} if body else {"_status": st, "_location": hd.get("Location"), "_type": hd.get("Content-Type")})
         except ValueError:
@@ -93,6 +94,8 @@ def ak_flow(flow_url, username, password):
     ch = call("GET")
     for _ in range(6):
         comp = ch.get("component")
+        print("  step:", comp, sorted(k for k in ch if k not in ("flow_info", "pending_user_avatar")),
+              {k: ch.get(k) for k in ("device_challenges", "configuration_stages", "password_fields", "response_errors") if k in ch})
         if comp == "ak-stage-identification":
             ch = call("POST", {"component": comp, "uid_field": username})
         elif comp == "ak-stage-password":
@@ -100,7 +103,7 @@ def ak_flow(flow_url, username, password):
         elif comp == "xak-flow-redirect":
             return urllib.parse.urljoin(IDP, ch["to"])
         else:
-            check("sign-in page reached a known step", False, {k: ch.get(k) for k in ("component", "response_errors", "error_message", "_status", "_body")})
+            check("sign-in page reached a known step", False, {k: ch.get(k) for k in ("component", "response_errors", "error_message", "_status", "_location", "_body")})
             return None
     return None
 

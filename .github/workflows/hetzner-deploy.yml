@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-') || startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-')
+    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-') || startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-') || startsWith(github.head_ref, 'f40-')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -76,7 +76,7 @@ jobs:
       - name: Provision and deploy
         run: ssh lil 'bash /opt/lil/infra/hetzner/provision.sh'
       - name: Production smoke test (throwaway learner, removed afterwards)
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || startsWith(github.head_ref, 'f40-')
         run: |
           u="smoke$(openssl rand -hex 4)"; pw="Lil-$(openssl rand -base64 24 | tr -d '/+=\n')"; echo "::add-mask::$pw"
           sleep 20
@@ -87,5 +87,5 @@ jobs:
           grep '^FAIL' /tmp/smoke.txt | sed 's/^/::error title=smoke::/' || true
           exit $rc
       - name: Diagnose sign-up path (read-only)
-        if: startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-')
+        if: startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-') || startsWith(github.head_ref, 'f40-')
         run: ssh lil 'bash /opt/lil/infra/hetzner/diagnose.sh'
