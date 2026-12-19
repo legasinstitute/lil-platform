@@ -106,8 +106,8 @@ cd "$LIL/deploy"
 PROFILE=""
 grep -q '^CLOUDFLARE_TUNNEL_TOKEN=CHANGE_ME' .env || PROFILE="--profile public"
 docker compose $PROFILE build -q moodle
-docker compose $PROFILE up -d --wait --wait-timeout 600
-note "stack running: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
+docker compose up -d --wait --wait-timeout 600 postgres moodle authentik-server authentik-worker
+note "core services running: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 if [ ! -f /srv/lil/.moodle-installed ]; then
   docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/install_database.php \
@@ -117,6 +117,8 @@ if [ ! -f /srv/lil/.moodle-installed ]; then
   note "Moodle installed"
 fi
 docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/upgrade.php --non-interactive > /dev/null || true
+docker compose $PROFILE up -d
+note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 if [ -d /opt/lil-bundles ]; then
   docker compose cp /opt/lil-bundles/. moodle:/tmp/bundles > /dev/null
