@@ -8,4 +8,5 @@
   generates all passwords on the server (`/opt/lil/deploy/.env`, `/root/lil-credentials.txt`, mode 600), starts the stack,
   installs Moodle once, imports all courses, and sets nightly backups (`backup.sh`, 14 days, in `/srv/lil/backups`).
 - No inbound web ports: Hetzner firewall `lil-fw` and ufw allow only SSH and ping.
+- Email: Brevo (domain verified with brevo-code, DKIM brevo1/brevo2, SPF include:spf.brevo.com, DMARC quarantine).
 - Owner access: Hetzner web console as root; `cat /root/lil-credentials.txt` shows the admin logins.

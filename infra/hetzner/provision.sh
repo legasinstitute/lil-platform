@@ -136,4 +136,10 @@ note "nightly backups at 02:15 to /srv/lil/backups (plus Hetzner server backups)
 m=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php || true)
 a=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9000/-/health/live/ || true)
 note "health: Moodle login page HTTP $m; authentik HTTP $a; public tunnel: ${PROFILE:+on}${PROFILE:-off}"
+if [ -n "$PROFILE" ]; then
+  sleep 20
+  pl=$(curl -s -o /dev/null -w '%{http_code}' https://learn.legasinstitute.com/login/index.php || true)
+  pi=$(curl -s -o /dev/null -w '%{http_code}' https://id.legasinstitute.com/-/health/live/ || true)
+  note "public: learn.legasinstitute.com HTTP $pl; id.legasinstitute.com HTTP $pi"
+fi
 note "disk: $(df -h / | awk 'NR==2{print $5" used of "$2}'); memory: $(free -m | awk '/Mem/{print $3"/"$2" MB"}')"
