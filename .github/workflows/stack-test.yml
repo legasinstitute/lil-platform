@@ -44,6 +44,13 @@ jobs:
             --agree-license --fullname="Legas Institute of Learning" --shortname="LIL" \
             --adminuser=admin --adminpass="$ADMIN_PASS" --adminemail=admin@legasinstitute.com
           docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/cron.php --keep-alive=0
+      - name: Configure single sign-on (no network discovery needed)
+        working-directory: deploy
+        run: |
+          out=$(echo "test-secret-$RANDOM" | docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_oauth2.php --idp=https://id.example.test)
+          echo "$out"; echo "$out" | grep -q "available for login: yes"
+          out=$(echo "second-run" | docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_oauth2.php --idp=https://id.example.test)
+          echo "$out" | grep -q "available for login: yes"
       - name: Import all LIL courses (twice, to prove re-runs are safe)
         working-directory: deploy
         run: |

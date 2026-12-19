@@ -17,7 +17,7 @@ gen() { openssl rand -base64 36 | tr -d '/+=\n' | cut -c1-32; }
 # ---------- packages and automatic security updates ----------
 apt-get update -qq
 apt-get -y -qq -o Dpkg::Options::=--force-confold upgrade
-apt-get -y -qq install docker.io docker-compose-v2 unattended-upgrades fail2ban ufw rsync jq curl ca-certificates > /dev/null
+apt-get -y -qq install docker.io docker-compose-v2 unattended-upgrades fail2ban ufw rsync jq curl ca-certificates rclone > /dev/null
 cat > /etc/apt/apt.conf.d/52lil-unattended <<'C'
 Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-Time "03:30";
@@ -87,14 +87,22 @@ if [ ! -f "$ENVF" ]; then
   { echo "MOODLE_ADMIN_PASS=$(gen)Aa1!"; echo "AUTHENTIK_BOOTSTRAP_PASSWORD=$(gen)"; echo "AUTHENTIK_BOOTSTRAP_EMAIL=legasinstitute@gmail.com"; } >> "$ENVF"
   note "created deploy/.env with new random passwords"
 fi
+grep -q '^BACKUP_PASSPHRASE=' "$ENVF" || echo "BACKUP_PASSPHRASE=$(gen)$(gen)" >> "$ENVF"
+grep -q '^MOODLE_OIDC_SECRET=' "$ENVF" || echo "MOODLE_OIDC_SECRET=$(gen)$(gen)" >> "$ENVF"
 setkey() { if [ -s "$2" ]; then v=$(cat "$2"); sed -i "s|^$1=.*|$1=$v|" "$ENVF"; rm -f "$2"; fi; }
 setkey SMTP_KEY /root/.lil-smtp-key
 setkey CLOUDFLARE_TUNNEL_TOKEN /root/.lil-tunnel-token
 chmod 600 "$ENVF"
+if [ -s /root/.lil-offsite ]; then
+  install -m 700 -d /root/.config/rclone
+  install -m 600 /root/.lil-offsite /root/.config/rclone/rclone.conf; rm -f /root/.lil-offsite
+  note "off-site backup storage configured"
+fi
 {
   echo "LIL production credentials (keep private). Generated $(date -u +%F)."
   echo "Moodle: https://learn.legasinstitute.com  user: admin  password: $(grep ^MOODLE_ADMIN_PASS= "$ENVF" | cut -d= -f2-)"
   echo "authentik: https://id.legasinstitute.com  user: akadmin  password: $(grep ^AUTHENTIK_BOOTSTRAP_PASSWORD= "$ENVF" | cut -d= -f2-)"
+  echo "Off-site backup passphrase (needed to decrypt backups; store in Bitwarden): $(grep ^BACKUP_PASSPHRASE= "$ENVF" | cut -d= -f2-)"
 } > /root/lil-credentials.txt
 chmod 600 /root/lil-credentials.txt
 umask 022
@@ -104,7 +112,7 @@ cd "$LIL/deploy"
 PROFILE=""
 grep -q '^CLOUDFLARE_TUNNEL_TOKEN=CHANGE_ME' .env || PROFILE="--profile public"
 docker compose $PROFILE build -q moodle
-docker compose up -d --wait --wait-timeout 600 postgres moodle authentik-server authentik-worker
+docker compose up -d --wait --wait-timeout 600 postgres moodle authentik-server authentik-worker site
 
 if [ ! -f /srv/lil/.moodle-installed ]; then
   docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/install_database.php \
@@ -115,6 +123,8 @@ if [ ! -f /srv/lil/.moodle-installed ]; then
 fi
 docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/upgrade.php --non-interactive > /dev/null || true
 docker compose $PROFILE up -d
+o=$(grep '^MOODLE_OIDC_SECRET=' .env | cut -d= -f2- | docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_oauth2.php --idp=https://id.legasinstitute.com | tail -1)
+note "SSO: $o"
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 IMP=""
