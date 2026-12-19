@@ -66,10 +66,49 @@ else:
 if ident:
     status.append("signup-link=" + str(bool(ident.enrollment_flow)))
     status.append("recovery-link=" + str(bool(ident.recovery_flow)))
-# Safety net: a reputation binding must be negated (the policy matches bad actors). An un-negated one blocks every sign-in.
+# Sign-in policy bindings, all in one transaction (see identity/blueprints/45-lil-login-hardening.yaml).
+from django.db import transaction
+from authentik.flows.models import FlowStageBinding
+from authentik.policies.expression.models import ExpressionPolicy
 from authentik.policies.models import PolicyBinding
-for b in PolicyBinding.objects.filter(policy__name="lil-signin-reputation", negate=False):
-    b.negate = True
-    b.save()
-    status.append("reputation-binding=fixed")
+from authentik.policies.reputation.models import ReputationPolicy
+from authentik.stages.authenticator_validate.models import AuthenticatorValidateStage
+
+
+def bind(target, policy, negate):
+    PolicyBinding.objects.update_or_create(target=target, policy=policy, defaults={"order": 0, "negate": negate, "enabled": True})
+
+
+for _ in range(30):
+    staff = ExpressionPolicy.objects.filter(name="lil-is-staff").first()
+    activate = ExpressionPolicy.objects.filter(name="lil-signup-activate").first()
+    rep = ReputationPolicy.objects.filter(name="lil-signin-reputation").first()
+    if staff and activate and rep:
+        break
+    time.sleep(5)
+login = Flow.objects.filter(slug="default-authentication-flow").first()
+staff_stage = AuthenticatorValidateStage.objects.filter(name="lil-staff-mfa").first()
+default_mfa = FlowStageBinding.objects.filter(target=login, stage__name="default-authentication-mfa-validation").first() if login else None
+if login and staff and staff_stage and default_mfa:
+    with transaction.atomic():
+        default_mfa.evaluate_on_plan = False
+        default_mfa.re_evaluate_policies = True
+        default_mfa.save()
+        bind(default_mfa, staff, True)
+        sb, _ = FlowStageBinding.objects.update_or_create(
+            target=login, stage=staff_stage, defaults={"order": 31, "evaluate_on_plan": False, "re_evaluate_policies": True})
+        bind(sb, staff, False)
+    status.append("staff-passkey=on")
+else:
+    status.append("staff-passkey=NOT SET")
+if login and rep:
+    bind(login, rep, True)  # negated: the policy matches bad actors
+    status.append("lockout=on")
+signup = Flow.objects.filter(slug="lil-learner-signup").first()
+act = FlowStageBinding.objects.filter(target=signup, stage__name="lil-learner-signup-activate").first() if signup else None
+if act and activate:
+    bind(act, activate, False)
+    status.append("signup-code=on")
+else:
+    status.append("signup-code=NOT SET")
 print("identity: " + " ".join(status))

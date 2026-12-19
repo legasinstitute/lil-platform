@@ -115,7 +115,7 @@ jobs:
             sleep 10
           done
           out=$(docker compose exec -T authentik-worker ak shell -c "$(cat ../identity/scripts/ak_secrets.py)" 2>&1 | grep -E '^identity:|Error|Traceback' || true)
-          echo "$out"; echo "$out" | grep -q "sso-provider=ok" && echo "$out" | grep -q "google=on"
+          echo "$out"; for w in sso-provider=ok google=on staff-passkey=on lockout=on signup-code=on; do echo "$out" | grep -q "$w" || { echo "missing $w"; exit 1; }; done
       - name: End-to-end sign-up, sign-in, lockout, staff MFA and password reset
         working-directory: deploy
         run: |

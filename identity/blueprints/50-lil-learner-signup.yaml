@@ -42,12 +42,6 @@ entries:
       check_have_i_been_pwned: true
       hibp_allowed_count: 0
       error_message: "Use at least 12 characters that are not in known data breaches."
-  - model: authentik_stages_prompt.promptstage
-    id: signup-details
-    identifiers: {name: lil-learner-signup-details}
-    attrs:
-      fields: [!KeyOf s-username, !KeyOf s-name, !KeyOf s-email, !KeyOf s-password, !KeyOf s-password-repeat, !KeyOf s-age]
-      validation_policies: [!KeyOf learner-password-policy, !KeyOf signup-unique]
   # Email and username must be free. An unconfirmed account (never activated, never signed in) that holds them
   # is released, so nobody can squat someone else's email by starting a sign-up and walking away.
   - model: authentik_policies_expression.expressionpolicy
@@ -69,6 +63,12 @@ entries:
             ak_message("That username is taken. Please choose another.")
             return False
         return True
+  - model: authentik_stages_prompt.promptstage
+    id: signup-details
+    identifiers: {name: lil-learner-signup-details}
+    attrs:
+      fields: [!KeyOf s-username, !KeyOf s-name, !KeyOf s-email, !KeyOf s-password, !KeyOf s-password-repeat, !KeyOf s-age]
+      validation_policies: [!KeyOf learner-password-policy, !KeyOf signup-unique]
   - model: authentik_stages_user_write.userwritestage
     id: signup-write
     identifiers: {name: lil-learner-signup-write}
@@ -108,7 +108,7 @@ entries:
     id: activate-binding
     identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-activate, order: 35}
     attrs: {evaluate_on_plan: false, re_evaluate_policies: true}
-  - {model: authentik_policies.policybinding, identifiers: {target: !KeyOf activate-binding, policy: !KeyOf signup-activate-data, order: 0}}
+
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-login, order: 40}}
   # The confirmation link often opens in another browser or app than the one that started sign-up.
   # So we never resume the old Moodle sign-in request; we send the now signed-in learner to a fresh one.

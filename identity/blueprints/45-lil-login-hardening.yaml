@@ -3,6 +3,9 @@
 #   exactly as on the staff sign-in flow, so the learner path is not a way around staff MFA.
 # - Learners may add a passkey or authenticator app; email codes are only for confirming addresses, never a login factor.
 # - Repeated failed passwords from one network slow down and then block sign-in for a while.
+# The bindings that attach these policies (and the staff passkey stage) to the sign-in flow are made together, in one
+# database transaction, by identity/scripts/ak_secrets.py: blueprint re-applies of policy bindings fail with a
+# uniqueness error in this authentik version, and a stage bound without its policy would hit every learner.
 version: 1
 metadata:
   name: LIL - Sign-in hardening
@@ -28,29 +31,9 @@ entries:
         if user.is_superuser:
             return True
         return user.all_groups().filter(name__startswith="lil-").exclude(name="lil-learner").exists()
-  # Everyone except staff: optional MFA.
-  - model: authentik_flows.flowstagebinding
-    id: default-mfa-binding
-    identifiers: {target: !Find [authentik_flows.flow, [slug, default-authentication-flow]], stage: !Find [authentik_stages_authenticator_validate.authenticatorvalidatestage, [name, default-authentication-mfa-validation]], order: 30}
-    attrs: {evaluate_on_plan: false, re_evaluate_policies: true}
-  - model: authentik_policies.policybinding
-    identifiers: {target: !KeyOf default-mfa-binding, policy: !KeyOf is-staff, order: 0}
-    attrs: {negate: true}
-  # Staff: passkey required (set up on first sign-in if missing).
-  - model: authentik_flows.flowstagebinding
-    id: staff-mfa-binding
-    identifiers: {target: !Find [authentik_flows.flow, [slug, default-authentication-flow]], stage: !Find [authentik_stages_authenticator_validate.authenticatorvalidatestage, [name, lil-staff-mfa]], order: 31}
-    attrs: {evaluate_on_plan: false, re_evaluate_policies: true}
-  - model: authentik_policies.policybinding
-    identifiers: {target: !KeyOf staff-mfa-binding, policy: !KeyOf is-staff, order: 0}
   # Lockout. Mobile networks in Sierra Leone share addresses widely (carrier NAT), so the bar is set high
   # enough that one person's mistakes do not block a whole network; failed attempts per sign-in are capped at 5.
   - model: authentik_policies_reputation.reputationpolicy
     id: reputation
     identifiers: {name: lil-signin-reputation}
     attrs: {check_ip: true, check_username: false, threshold: -20}
-  # A reputation policy passes when the score is at or BELOW the threshold (a "bad actor" match), so it is negated:
-  # the flow is allowed unless the network's reputation has dropped to -20 or lower.
-  - model: authentik_policies.policybinding
-    identifiers: {target: !Find [authentik_flows.flow, [slug, default-authentication-flow]], policy: !KeyOf reputation, order: 0}
-    attrs: {negate: true}
