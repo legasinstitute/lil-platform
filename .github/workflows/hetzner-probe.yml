@@ -41,7 +41,7 @@ jobs:
         run: |
           [ -n "$KEY" ] || { echo "::notice title=ssh::no key"; exit 0; }
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/id; chmod 600 ~/.ssh/id
-          ssh-keygen -y -f ~/.ssh/id > /dev/null && echo "::notice title=ssh::private key format OK" || echo "::notice title=ssh::private key could not be read"
+          ssh-keygen -y -f ~/.ssh/id > ~/.ssh/id.pub && echo "::notice title=ssh::private key format OK, md5 $(ssh-keygen -l -E md5 -f ~/.ssh/id.pub | awk '{print $2}')" || echo "::notice title=ssh::private key could not be read"
           nc -z -w 5 "$SERVER_IP" 22 && echo "::notice title=ssh::port 22 open" || echo "::notice title=ssh::port 22 closed"
           out=$(ssh -i ~/.ssh/id -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 root@"$SERVER_IP" \
             '. /etc/os-release; echo "os=$PRETTY_NAME kernel=$(uname -r) up=$(uptime -p) disk=$(df -h / | awk "NR==2{print \$2\" \"\$5}") mem=$(free -m | awk "/Mem/{print \$2}")MB"' 2>&1) \
