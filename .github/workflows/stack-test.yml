@@ -86,7 +86,7 @@ jobs:
           out=$(docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_site.php 2>&1); echo "$out"
           echo "$out" | grep -q "self enrolment open in 9 courses"
           loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/start.php?action=signup")
-          echo "$loc"; echo "$loc" | grep -qx "https://id.example.test/if/flow/lil-learner-signup/"
+          echo "$loc"; echo "$loc" | grep -qx "https://id.example.test/flows/-/cancel/?next=%2Fif%2Fflow%2Flil-learner-signup%2F"
           loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/start.php")
           echo "$loc"; echo "$loc" | grep -q "^https://id.example.test/application/o/authorize/"
           curl -sL -c /tmp/cj -b /tmp/cj -o /tmp/home.html -w 'home: %{http_code} %{url_effective}\n' "http://localhost:8080/?redirect=0"
