@@ -73,6 +73,8 @@ services:
       AUTHENTIK_EMAIL__PASSWORD: ${SMTP_KEY:-}
       AUTHENTIK_EMAIL__USE_TLS: "true"
       AUTHENTIK_EMAIL__FROM: ${MAIL_FROM:-noreply@legasinstitute.com}
+      AUTHENTIK_BOOTSTRAP_PASSWORD: ${AUTHENTIK_BOOTSTRAP_PASSWORD:-}
+      AUTHENTIK_BOOTSTRAP_EMAIL: ${AUTHENTIK_BOOTSTRAP_EMAIL:-}
     depends_on:
       postgres: {condition: service_healthy}
     volumes:
