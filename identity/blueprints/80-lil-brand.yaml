@@ -37,3 +37,7 @@ entries:
         .pf-c-login__footer,.pf-c-login__footer .pf-c-list,ak-brand-links,.pf-c-login__main-footer-band-item a[href*="goauthentik"]{display:none !important}
         ak-locale-select,ak-locale-selector,.ak-locale-select,[aria-label="Select language"]{display:none !important}
         :focus-visible{outline:3px solid #E8735A;outline-offset:2px}
+        .branding-logo,.pf-c-brand img{max-height:4.5rem !important;width:auto !important}
+        .pf-c-login__main-header.pf-c-brand{padding-top:1.5rem;padding-bottom:.5rem}
+        .source-button-promoted{background:#FFFFFF !important;color:#0E6B66 !important;border:2px solid #0E6B66 !important}
+        .source-button-promoted:hover{background:#D7ECE8 !important}
