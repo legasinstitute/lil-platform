@@ -5,11 +5,18 @@
 require_once(__DIR__ . '/../../config.php');
 
 $action = optional_param('action', 'login', PARAM_ALPHA);
-$wantsurl = optional_param('wantsurl', '/my/courses.php', PARAM_LOCALURL);
+$wantsurl = optional_param('wantsurl', '', PARAM_LOCALURL);
+if ($wantsurl === '' && !empty($_COOKIE['lil_wants'])) {
+    $wantsurl = clean_param($_COOKIE['lil_wants'], PARAM_LOCALURL);
+}
+if ($wantsurl === '') {
+    $wantsurl = '/my/courses.php';
+}
 $PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/lil/start.php', ['action' => $action]));
 
 if (isloggedin() && !isguestuser()) {
+    setcookie('lil_wants', '', ['expires' => 1, 'path' => '/', 'secure' => is_https(), 'httponly' => true, 'samesite' => 'Lax']);
     redirect(new moodle_url($wantsurl));
 }
 $issuer = null;
@@ -25,9 +32,10 @@ $returnurl = new moodle_url('/auth/oauth2/login.php', ['wantsurl' => $wantsurl, 
 $client = \core\oauth2\api::get_user_oauth_client($issuer, $returnurl);
 $url = $client->get_login_url()->out(false);
 if ($action === 'signup') {
-    // Start on the sign-up page; when it finishes, authentik continues the sign-in request back to Moodle.
+    // Sign-up ends with email confirmation, often in another browser, so it cannot resume this request.
+    // Remember where the learner was heading; the sign-up flow returns them here, signed in.
+    setcookie('lil_wants', $wantsurl, ['expires' => time() + 86400, 'path' => '/', 'secure' => is_https(), 'httponly' => true, 'samesite' => 'Lax']);
     $parts = parse_url($url);
-    $idp = $parts['scheme'] . '://' . $parts['host'];
-    $url = $idp . '/if/flow/lil-learner-signup/?next=' . rawurlencode($parts['path'] . '?' . $parts['query']);
+    $url = $parts['scheme'] . '://' . $parts['host'] . '/if/flow/lil-learner-signup/';
 }
 redirect($url);

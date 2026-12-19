@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-')
+    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-') || startsWith(github.head_ref, 'f32-')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -70,3 +70,6 @@ jobs:
           [ -z "$TUNNEL" ] || printf '%s' "$TUNNEL" | ssh lil 'umask 077; cat > /root/.lil-tunnel-token'
       - name: Provision and deploy
         run: ssh lil 'bash /opt/lil/infra/hetzner/provision.sh'
+      - name: Diagnose sign-up path (read-only)
+        if: startsWith(github.head_ref, 'f32-')
+        run: ssh lil 'bash /opt/lil/infra/hetzner/diagnose.sh'
