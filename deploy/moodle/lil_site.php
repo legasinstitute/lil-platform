@@ -52,8 +52,10 @@ course_get_format(SITEID)->update_course_format_options(['numsections' => 1]);
 
 // Sign-in help
 set_config('forgottenpasswordurl', $idp . '/if/flow/lil-recovery/');
-set_config('auth_instructions', 'New to LIL? <a href="' . $start . '?action=signup">Create your free account</a>. '
-    . 'Already have one? Choose "Log in with your LIL account" below.');
+set_config('auth_instructions', '<p><strong>New to LIL?</strong> One free account opens every course.</p>'
+    . '<p><a class="btn btn-primary btn-lg me-2 mb-2" href="' . $start . '?action=signup">Create your free account</a>'
+    . '<a class="btn btn-outline-primary btn-lg mb-2" href="' . $start . '">Log in with your LIL account</a></p>');
+set_config('forcelogin', 0);
 set_config('authloginviaemail', 1);
 set_config('guestloginbutton', 0);
 set_config('registerauth', '');
