@@ -1,0 +1,11 @@
+Hello {{ user.name|default:user.username }},
+
+Your code to confirm your email and finish creating your free LIL account:
+
+    {{ token }}
+
+Type it on the sign-up page. It works for {{ expires|timeuntil }}.
+
+If you did not try to create a LIL account, ignore this email.
+
+Legas Institute of Learning - https://legasinstitute.com

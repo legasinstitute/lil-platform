@@ -116,6 +116,7 @@ def main():
     check("verification email arrives", msg is not None)
     code = re.search(r"\b(\d{6})\b", (msg or {}).get("Text", "")) if msg else None
     check("email contains a 6-digit code", bool(code), (msg or {}).get("Text", "")[:300])
+    check("email is LIL-branded", "Legas Institute of Learning" in (msg or {}).get("HTML", "") and "goauthentik" not in (msg or {}).get("HTML", ""), (msg or {}).get("HTML", "")[:200])
     out = ak_shell(f"from authentik.core.models import User; u=User.objects.get(username='{user}'); print('ACTIVE', u.is_active)")
     check("account is inactive before the code", "ACTIVE False" in out, out[-300:])
     ch = s.send("ak-stage-authenticator-email", code="000000")

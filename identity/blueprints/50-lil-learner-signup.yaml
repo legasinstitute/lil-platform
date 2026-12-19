@@ -82,7 +82,7 @@ entries:
   - model: authentik_stages_authenticator_email.authenticatoremailstage
     id: signup-code
     identifiers: {name: lil-learner-signup-code}
-    attrs: {friendly_name: Email address, use_global_settings: true, subject: Your LIL verification code, token_expiry: minutes=15}
+    attrs: {friendly_name: Email address, use_global_settings: true, subject: Your LIL verification code, token_expiry: minutes=15, template: lil_code.html}
   # After the code is accepted: activate the account (and nothing else).
   - model: authentik_policies_expression.expressionpolicy
     id: signup-activate-data
@@ -130,7 +130,7 @@ entries:
   - model: authentik_stages_email.emailstage
     id: recovery-email
     identifiers: {name: lil-recovery-email}
-    attrs: {use_global_settings: true, activate_user_on_success: false, subject: Reset your LIL password, template: email/password_reset.html, token_expiry: minutes=30}
+    attrs: {use_global_settings: true, activate_user_on_success: false, subject: Reset your LIL password, template: lil_reset.html, token_expiry: minutes=30}
   - model: authentik_stages_prompt.promptstage
     id: recovery-password
     identifiers: {name: lil-recovery-new-password}
