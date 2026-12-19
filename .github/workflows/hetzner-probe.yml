@@ -15,19 +15,19 @@ jobs:
       - name: Which secrets are set (names only)
         env:
           S_LIL_DEPLOY: ${{ secrets.LIL_DEPLOY }}
-          S_HTOKEN: ${{ secrets.HTOKEN }}
+          S_HCLOUD_TOKEN: ${{ secrets.HCLOUD_TOKEN }}
           S_SERVER_SECRETS: ${{ secrets.SERVER_SECRETS }}
           S_BREVO_SMTP_KEY: ${{ secrets.BREVO_SMTP_KEY }}
           S_BREVO_SMTP_LOGIN: ${{ secrets.BREVO_SMTP_LOGIN }}
           S_BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           S_CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
         run: |
-          for n in LIL_DEPLOY HTOKEN SERVER_SECRETS BREVO_SMTP_KEY BREVO_SMTP_LOGIN BREVO_API_KEY CLOUDFLARE_TUNNEL_TOKEN; do
+          for n in LIL_DEPLOY HCLOUD_TOKEN SERVER_SECRETS BREVO_SMTP_KEY BREVO_SMTP_LOGIN BREVO_API_KEY CLOUDFLARE_TUNNEL_TOKEN; do
             v="S_$n"; if [ -n "${!v}" ]; then echo "::notice title=secret::$n is set"; else echo "::notice title=secret::$n is NOT set"; fi
           done
       - name: Hetzner API (server status, image, ISO)
         env:
-          HTOKEN: ${{ secrets.HTOKEN }}
+          HTOKEN: ${{ secrets.HCLOUD_TOKEN }}
         run: |
           [ -n "$HTOKEN" ] || { echo "::notice title=hetzner::no token"; exit 0; }
           curl -fsS -H "Authorization: Bearer $HTOKEN" "https://api.hetzner.cloud/v1/servers?per_page=50" -o servers.json || { echo "::notice title=hetzner::API call failed"; exit 0; }
