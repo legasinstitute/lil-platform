@@ -93,6 +93,8 @@ def ak_flow(flow_url, username, password):
     ch = call("GET")
     for _ in range(6):
         comp = ch.get("component")
+        print("  step:", comp, sorted(k for k in ch if k not in ("flow_info", "pending_user_avatar")),
+              {k: ch.get(k) for k in ("device_challenges", "configuration_stages", "password_fields", "response_errors") if k in ch})
         if comp == "ak-stage-identification":
             ch = call("POST", {"component": comp, "uid_field": username})
         elif comp == "ak-stage-password":

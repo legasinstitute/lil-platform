@@ -76,7 +76,7 @@ jobs:
       - name: Provision and deploy
         run: ssh lil 'bash /opt/lil/infra/hetzner/provision.sh'
       - name: Production smoke test (throwaway learner, removed afterwards)
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || startsWith(github.head_ref, 'f40-')
         run: |
           u="smoke$(openssl rand -hex 4)"; pw="Lil-$(openssl rand -base64 24 | tr -d '/+=\n')"; echo "::add-mask::$pw"
           sleep 20
