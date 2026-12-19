@@ -125,6 +125,13 @@ docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/upgrade.
 docker compose $PROFILE up -d
 o=$(grep '^MOODLE_OIDC_SECRET=' .env | cut -d= -f2- | docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_oauth2.php --idp=https://id.legasinstitute.com 2>&1 | tail -3 | tr '\n' ' ')
 note "SSO: $o"
+docker compose exec -T authentik-worker ak shell -c "
+from authentik.blueprints.models import BlueprintInstance
+from authentik.stages.identification.models import IdentificationStage
+print(' '.join(f'{b.path.split(\"/\")[-1]}={b.status}' for b in BlueprintInstance.objects.filter(path__startswith='custom/')))
+s = IdentificationStage.objects.filter(name='default-authentication-identification').first()
+print('signup-link=' + str(s.enrollment_flow if s else None) + ' recovery-link=' + str(s.recovery_flow if s else None))
+" 2>&1 | grep -v "^{\|^###\|imported automatically" | tail -4 | sed "s/^/::notice title=identity::/" || true
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 IMP=""

@@ -106,5 +106,6 @@ entries:
   - model: authentik_stages_identification.identificationstage
     identifiers: {name: default-authentication-identification}
     attrs:
-      enrollment_flow: !KeyOf signup-flow
-      recovery_flow: !KeyOf recovery-flow
+      user_fields: [username, email]
+      enrollment_flow: !Find [authentik_flows.flow, [slug, lil-learner-signup]]
+      recovery_flow: !Find [authentik_flows.flow, [slug, lil-recovery]]
