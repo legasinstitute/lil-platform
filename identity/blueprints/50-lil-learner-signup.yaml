@@ -1,0 +1,110 @@
+# Learner self sign-up with email verification, password recovery by email, and links from the default sign-in page.
+# New learners join the lil-learner group only; they cannot reach admin interfaces (user type external).
+version: 1
+metadata:
+  name: LIL - Learner sign-up and recovery
+entries:
+  - model: authentik_flows.flow
+    id: signup-flow
+    identifiers: {slug: lil-learner-signup}
+    attrs: {name: LIL learner sign-up, title: Create your free LIL account, designation: enrollment, authentication: require_unauthenticated}
+  - model: authentik_stages_prompt.prompt
+    id: s-username
+    identifiers: {name: lil-signup-username}
+    attrs: {field_key: username, label: Username, type: username, required: true, placeholder: Choose a username, placeholder_expression: false, order: 0}
+  - model: authentik_stages_prompt.prompt
+    id: s-name
+    identifiers: {name: lil-signup-name}
+    attrs: {field_key: name, label: Full name (first and last), type: text, required: true, placeholder: e.g. Aminata Kamara, placeholder_expression: false, order: 1}
+  - model: authentik_stages_prompt.prompt
+    id: s-email
+    identifiers: {name: lil-signup-email}
+    attrs: {field_key: email, label: Email, type: email, required: true, placeholder: you@example.com, placeholder_expression: false, order: 2}
+  - model: authentik_stages_prompt.prompt
+    id: s-password
+    identifiers: {name: lil-signup-password}
+    attrs: {field_key: password, label: Password, type: password, required: true, placeholder: At least 12 characters, placeholder_expression: false, order: 3}
+  - model: authentik_stages_prompt.prompt
+    id: s-password-repeat
+    identifiers: {name: lil-signup-password-repeat}
+    attrs: {field_key: password_repeat, label: Repeat password, type: password, required: true, placeholder: Repeat password, placeholder_expression: false, order: 4}
+  - model: authentik_stages_prompt.prompt
+    id: s-age
+    identifiers: {name: lil-signup-age}
+    attrs: {field_key: age_confirmed, label: I am 17 or older and accept the LIL learner terms, type: checkbox, required: true, placeholder: "", placeholder_expression: false, order: 5}
+  - model: authentik_policies_password.passwordpolicy
+    id: learner-password-policy
+    identifiers: {name: lil-learner-password-policy}
+    attrs:
+      password_field: password
+      length_min: 12
+      check_static_rules: true
+      check_have_i_been_pwned: true
+      hibp_allowed_count: 0
+      error_message: "Use at least 12 characters that are not in known data breaches."
+  - model: authentik_stages_prompt.promptstage
+    id: signup-details
+    identifiers: {name: lil-learner-signup-details}
+    attrs:
+      fields: [!KeyOf s-username, !KeyOf s-name, !KeyOf s-email, !KeyOf s-password, !KeyOf s-password-repeat, !KeyOf s-age]
+      validation_policies: [!KeyOf learner-password-policy]
+  - model: authentik_stages_user_write.userwritestage
+    id: signup-write
+    identifiers: {name: lil-learner-signup-write}
+    attrs:
+      user_creation_mode: always_create
+      user_type: external
+      user_path_template: lil/learners
+      create_users_as_inactive: true
+      create_users_group: !Find [authentik_core.group, [name, lil-learner]]
+  - model: authentik_stages_email.emailstage
+    id: signup-email
+    identifiers: {name: lil-learner-signup-verify}
+    attrs: {use_global_settings: true, activate_user_on_success: true, subject: Confirm your LIL account, template: email/account_confirmation.html, token_expiry: hours=24}
+  - model: authentik_stages_user_login.userloginstage
+    id: signup-login
+    identifiers: {name: lil-learner-signup-login}
+    attrs: {session_duration: days=14}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-details, order: 10}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-write, order: 20}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-email, order: 30}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-login, order: 40}}
+
+  # Password recovery by email
+  - model: authentik_flows.flow
+    id: recovery-flow
+    identifiers: {slug: lil-recovery}
+    attrs: {name: LIL password recovery, title: Reset your LIL password, designation: recovery, authentication: require_unauthenticated}
+  - model: authentik_stages_identification.identificationstage
+    id: recovery-ident
+    identifiers: {name: lil-recovery-identification}
+    attrs: {user_fields: [email, username], pretend_user_exists: true}
+  - model: authentik_stages_email.emailstage
+    id: recovery-email
+    identifiers: {name: lil-recovery-email}
+    attrs: {use_global_settings: true, activate_user_on_success: false, subject: Reset your LIL password, template: email/password_reset.html, token_expiry: minutes=30}
+  - model: authentik_stages_prompt.promptstage
+    id: recovery-password
+    identifiers: {name: lil-recovery-new-password}
+    attrs:
+      fields: [!KeyOf s-password, !KeyOf s-password-repeat]
+      validation_policies: [!KeyOf learner-password-policy]
+  - model: authentik_stages_user_write.userwritestage
+    id: recovery-write
+    identifiers: {name: lil-recovery-write}
+    attrs: {user_creation_mode: never_create}
+  - model: authentik_stages_user_login.userloginstage
+    id: recovery-login
+    identifiers: {name: lil-recovery-login}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-ident, order: 10}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-email, order: 20}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-password, order: 30}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-write, order: 40}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-login, order: 50}}
+
+  # Show "Sign up" and "Forgot password?" on the default sign-in page
+  - model: authentik_stages_identification.identificationstage
+    identifiers: {name: default-authentication-identification}
+    attrs:
+      enrollment_flow: !KeyOf signup-flow
+      recovery_flow: !KeyOf recovery-flow

@@ -3,7 +3,7 @@ name: hetzner-deploy
 on:
   push:
     branches: [main]
-    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "theme/**", "content/**", "tools/build_moodle_bundle.py", ".github/workflows/hetzner-deploy.yml"]
+    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "theme/**", "content/**", "site/**", "tools/build_moodle_bundle.py", "tools/build_site.py", ".github/workflows/hetzner-deploy.yml"]
   pull_request:
     paths: ["infra/hetzner/**", ".github/workflows/hetzner-deploy.yml"]
 permissions:
@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner')
+    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -49,16 +49,23 @@ jobs:
         run: |
           pip install --quiet pyyaml==6.0.2
           python3 tools/build_moodle_bundle.py --out /tmp/bundles | tail -1
+          python3 tools/build_site.py | tail -1
       - name: Copy code and bundles
         run: |
           ssh lil 'command -v rsync > /dev/null || (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq rsync > /dev/null)'
-          rsync -az --delete --exclude .git --exclude build --exclude site/dist --exclude deploy/.env ./ lil:/opt/lil/
+          rsync -az --delete --exclude .git --exclude build --exclude deploy/.env ./ lil:/opt/lil/
           rsync -az --delete /tmp/bundles/ lil:/opt/lil-bundles/
       - name: Send secrets to the server (files readable by root only)
         env:
           SMTP: ${{ secrets.BREVO_SMTP_KEY }}
           TUNNEL: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+          R2_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
         run: |
+          if [ -n "$R2_ID" ] && [ -n "$R2_KEY" ] && [ -n "$R2_ENDPOINT" ]; then
+            printf '[offsite]\ntype = s3\nprovider = Cloudflare\naccess_key_id = %s\nsecret_access_key = %s\nendpoint = %s\nno_check_bucket = true\n' "$R2_ID" "$R2_KEY" "$R2_ENDPOINT" | ssh lil 'umask 077; cat > /root/.lil-offsite'
+          fi
           [ -z "$SMTP" ] || printf '%s' "$SMTP" | ssh lil 'umask 077; cat > /root/.lil-smtp-key'
           [ -z "$TUNNEL" ] || printf '%s' "$TUNNEL" | ssh lil 'umask 077; cat > /root/.lil-tunnel-token'
       - name: Provision and deploy
