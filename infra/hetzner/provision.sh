@@ -123,7 +123,7 @@ if [ ! -f /srv/lil/.moodle-installed ]; then
 fi
 docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/upgrade.php --non-interactive > /dev/null || true
 docker compose $PROFILE up -d
-o=$(grep '^MOODLE_OIDC_SECRET=' .env | cut -d= -f2- | docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_oauth2.php --idp=https://id.legasinstitute.com | tail -1)
+o=$(grep '^MOODLE_OIDC_SECRET=' .env | cut -d= -f2- | docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_oauth2.php --idp=https://id.legasinstitute.com 2>&1 | tail -3 | tr '\n' ' ')
 note "SSO: $o"
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
