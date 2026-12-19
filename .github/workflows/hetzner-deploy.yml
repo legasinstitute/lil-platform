@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-') || startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-')
+    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-') || startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-') || startsWith(github.head_ref, 'f40-')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -87,5 +87,5 @@ jobs:
           grep '^FAIL' /tmp/smoke.txt | sed 's/^/::error title=smoke::/' || true
           exit $rc
       - name: Diagnose sign-up path (read-only)
-        if: startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-')
+        if: startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-') || startsWith(github.head_ref, 'f40-')
         run: ssh lil 'bash /opt/lil/infra/hetzner/diagnose.sh'
