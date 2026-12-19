@@ -21,9 +21,11 @@ foreach (\core\oauth2\api::get_all_issuers(true) as $i) {
 }
 if (!$issuer) {
     // Created without a base URL so Moodle does not try network discovery; endpoints are set below.
-    $issuer = new \core\oauth2\issuer(0, (object) ['name' => 'LIL account', 'clientid' => $opts['clientid'], 'clientsecret' => $secret]);
+    $issuer = new \core\oauth2\issuer(0, (object) ['name' => 'LIL account', 'image' => 'https://legasinstitute.com/favicon.svg',
+        'clientid' => $opts['clientid'], 'clientsecret' => $secret]);
     $issuer->create();
 }
+$issuer->set('image', 'https://legasinstitute.com/favicon.svg');
 $issuer->set('clientid', $opts['clientid']);
 $issuer->set('clientsecret', $secret);
 $issuer->set('baseurl', "$idp/application/o/{$opts['app']}/");
