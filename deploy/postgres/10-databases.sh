@@ -1,5 +1,6 @@
 #!/bin/sh
 # Creates the Moodle and authentik databases, each with its own user. Runs once, on first start.
+# The learner portal database is created by ensure-portal.sh (also works on an existing server).
 set -eu
 psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres <<SQL
 CREATE ROLE moodle LOGIN PASSWORD '${MOODLE_DB_PASS}';

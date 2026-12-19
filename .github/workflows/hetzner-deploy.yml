@@ -3,7 +3,7 @@ name: hetzner-deploy
 on:
   push:
     branches: [main]
-    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "theme/**", "content/**", "site/**", "tools/build_moodle_bundle.py", "tools/build_site.py", ".github/workflows/hetzner-deploy.yml"]
+    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "moodle/**", "portal/**", "tools/build_portal_courses.py", "content/**", "site/**", "tools/build_moodle_bundle.py", "tools/build_site.py", ".github/workflows/hetzner-deploy.yml"]
   pull_request:
     paths: ["infra/hetzner/**", ".github/workflows/hetzner-deploy.yml"]
 permissions:

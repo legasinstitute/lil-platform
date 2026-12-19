@@ -1,0 +1,16 @@
+{% extends "students/base.html" %}
+{% block title %}Welcome{% endblock %}
+{% block content %}
+<section class="hero">
+<h1>Your LIL student account</h1>
+<p class="lead">One free account for everything at LIL: your courses, your progress, your certificates and your records.</p>
+<p class="actions"><a class="btn" href="{% url 'signup' %}">Create your free account</a> <a class="btn ghost" href="{% url 'login' %}">Log in</a></p>
+<p class="meta">You can use Google or your email address. It takes about two minutes.</p>
+</section>
+<h2>How it works</h2>
+<ol class="steps">
+<li><h3>Create your account</h3><p>With Google, or with your email and a 6-digit code we send you.</p></li>
+<li><h3>Tell us about you</h3><p>A short enrolment form, like any school. It helps us suggest the right course.</p></li>
+<li><h3>Start learning</h3><p>Pick a course and go straight in. Everything is free.</p></li>
+</ol>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "students/base.html" %}
+{% block title %}Documents{% endblock %}
+{% block content %}
+<h1>My documents</h1>
+<p class="lead">Optional. Add school results (WASSCE), certificates, diplomas or degrees. We use them to suggest the right level and to recognise what you already know.</p>
+<p class="note">Your files are encrypted. Only you and LIL administrators can open them, and every time an administrator opens one it is recorded. You can delete them at any time.</p>
+{% if docs %}
+<table class="docs"><caption class="sr">Documents on file</caption>
+<thead><tr><th scope="col">Document</th><th scope="col">Type</th><th scope="col">Year</th><th scope="col">Status</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+<tbody>{% for d in docs %}<tr>
+<td>{{ d.title }}{% if d.issuer %}<br><span class="meta">{{ d.issuer }}</span>{% endif %}</td><td>{{ d.get_kind_display }}</td><td>{{ d.year|default:"" }}</td>
+<td>{% if d.verified %}<span class="tag">Verified</span>{% else %}<span class="tag coral">Not yet checked</span>{% endif %}</td>
+<td class="row-actions"><a href="{% url 'document_file' d.pk %}">Download</a>
+<form method="post" action="{% url 'document_delete' d.pk %}" class="inline">{% csrf_token %}<button class="link" type="submit">Delete</button></form></td>
+</tr>{% endfor %}</tbody></table>
+{% endif %}
+<h2>Add a document</h2>
+<form method="post" enctype="multipart/form-data" class="form" novalidate>{% csrf_token %}
+{% for e in form.non_field_errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+<div class="cols">{% include "students/_field.html" with field=form.kind %}{% include "students/_field.html" with field=form.title %}</div>
+<div class="cols">{% include "students/_field.html" with field=form.issuer %}{% include "students/_field.html" with field=form.year %}</div>
+{% include "students/_field.html" with field=form.file %}
+<p><button class="btn" type="submit">Upload</button></p>
+<p class="meta">Photos are converted to clean JPEG files (this also removes location data). PDFs must not be password-protected.</p>
+</form>
+{% endblock %}

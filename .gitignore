@@ -18,3 +18,7 @@ dist/
 .DS_Store
 build/
 site/dist/
+portal/courses.json
+portal/staticfiles/
+portal/test.sqlite3
+portal/media/

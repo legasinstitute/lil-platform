@@ -1,0 +1,31 @@
+{% extends "students/base.html" %}
+{% block title %}Profile{% endblock %}
+{% block content %}
+<h1>My profile</h1>
+<p class="meta">Student number <strong class="mono">{{ s.student_number }}</strong> · Sign-in, password and Google are managed in <a href="{{ IDP_URL }}/if/user/">your LIL account settings</a>.</p>
+<form method="post" class="form" novalidate>{% csrf_token %}
+<fieldset><legend>About you</legend>
+<div class="cols">{% include "students/_field.html" with field=form.first_name %}{% include "students/_field.html" with field=form.middle_name %}{% include "students/_field.html" with field=form.last_name %}</div>
+<div class="cols">{% include "students/_field.html" with field=form.preferred_name %}{% include "students/_field.html" with field=form.date_of_birth %}{% include "students/_field.html" with field=form.gender %}</div>
+<div class="cols">{% include "students/_field.html" with field=form.phone %}{% include "students/_field.html" with field=form.country %}{% include "students/_field.html" with field=form.city %}</div>
+</fieldset>
+<fieldset><legend>Education, work and goals</legend>
+<div class="cols">{% include "students/_field.html" with field=form.education_level %}{% include "students/_field.html" with field=form.institution %}{% include "students/_field.html" with field=form.employment %}</div>
+<div class="cols">{% include "students/_field.html" with field=form.goal %}{% include "students/_field.html" with field=form.hours_per_week %}{% include "students/_field.html" with field=form.device %}</div>
+{% include "students/_field.html" with field=form.interests %}
+{% include "students/_field.html" with field=form.heard_from %}
+{% include "students/_field.html" with field=form.news_opt_in %}
+</fieldset>
+<p><button class="btn" type="submit">Save</button></p>
+</form>
+<h2>Your data</h2>
+<p><a class="btn ghost small" href="{% url 'my_data' %}">Download my data</a></p>
+{% if s.deletion_requested_at %}
+<p class="note">You asked us to delete your account on {{ s.deletion_requested_at|date:"j F Y" }}. An administrator will complete it within 30 days.</p>
+{% else %}
+<details class="danger"><summary>Delete my account</summary>
+<p>This deletes your documents now and asks an administrator to remove your LIL account and course records within 30 days. It cannot be undone.</p>
+<form method="post" action="{% url 'request_deletion' %}">{% csrf_token %}<button class="btn danger small" type="submit">Delete my account</button></form>
+</details>
+{% endif %}
+{% endblock %}

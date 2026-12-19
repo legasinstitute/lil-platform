@@ -54,6 +54,28 @@ jobs:
       - run: pip install pyyaml==6.0.2
       - run: python3 tools/validate_blueprints.py
 
+  portal-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r portal/requirements.txt
+      - name: Course catalogue for the portal
+        run: python3 tools/build_portal_courses.py
+      - name: Portal tests and checks
+        working-directory: portal
+        env: {PORTAL_TESTING: "1", PORTAL_MEDIA: /tmp/portal-media}
+        run: |
+          python3 manage.py check
+          python3 manage.py makemigrations --check --dry-run
+          python3 manage.py test tests -v 1
+      - name: Deployment checks (production settings)
+        working-directory: portal
+        env: {PORTAL_SECRET_KEY: "ci-only-0123456789-abcdefghijklmnopqrstuvwxyz-ABCDEFGH", PORTAL_OIDC_SECRET: x, PORTAL_INTERNAL_KEY: x}
+        run: python3 manage.py check --deploy --fail-level WARNING
+
   theme-check:
     runs-on: ubuntu-24.04
     env:

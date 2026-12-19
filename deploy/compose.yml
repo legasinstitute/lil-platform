@@ -34,6 +34,8 @@ services:
       MOODLE_SMTP_USER: ${SMTP_LOGIN:-}
       MOODLE_SMTP_PASS: ${SMTP_KEY:-}
       MOODLE_NOREPLY: ${MAIL_FROM:-noreply@legasinstitute.com}
+      PORTAL_INTERNAL_KEY: ${PORTAL_INTERNAL_KEY:-}
+      PORTAL_PUBLIC_URL: ${PORTAL_URL:-https://my.legasinstitute.com}
     depends_on:
       postgres: {condition: service_healthy}
     volumes:
@@ -78,6 +80,7 @@ services:
       MOODLE_OIDC_SECRET: ${MOODLE_OIDC_SECRET:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      PORTAL_OIDC_SECRET: ${PORTAL_OIDC_SECRET:-}
     depends_on:
       postgres: {condition: service_healthy}
     volumes:
@@ -97,6 +100,31 @@ services:
     volumes:
       - ak-data:/data
       - ../identity/blueprints:/blueprints/custom:ro
+
+  portal:
+    # Learner portal (my.legasinstitute.com): sign-up, enrolment, dashboard, documents. Reached only through the tunnel.
+    image: ${PORTAL_IMAGE:-lil-portal:local}
+    build:
+      context: ..
+      dockerfile: portal/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp"]
+    environment:
+      PORTAL_SECRET_KEY: ${PORTAL_SECRET_KEY:?required}
+      PORTAL_DB_HOST: postgres
+      PORTAL_DB_PASS: ${PORTAL_DB_PASS:?required}
+      PORTAL_OIDC_SECRET: ${PORTAL_OIDC_SECRET:?required}
+      PORTAL_INTERNAL_KEY: ${PORTAL_INTERNAL_KEY:?required}
+      PORTAL_FILE_KEY: ${PORTAL_FILE_KEY:-}
+      PORTAL_URL: ${PORTAL_URL:-https://my.legasinstitute.com}
+      PORTAL_INSECURE: ${PORTAL_INSECURE:-0}
+    depends_on:
+      postgres: {condition: service_healthy}
+    volumes:
+      - portal-data:/data
+    ports:
+      - "127.0.0.1:${PORTAL_LOCAL_PORT:-8090}:8000"
 
   site:
     # Public website (legasinstitute.com), static files built by tools/build_site.py. No published ports.
@@ -127,3 +155,4 @@ volumes:
   pgdata:
   moodledata:
   ak-data:
+  portal-data:

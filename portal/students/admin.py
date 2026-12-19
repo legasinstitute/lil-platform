@@ -1,0 +1,76 @@
+from django.contrib import admin
+from django.urls import reverse
+from django.utils import timezone
+from django.utils.html import format_html
+
+from .models import AuditEvent, Document, Enrolment, Student
+
+
+class DocumentInline(admin.TabularInline):
+    model = Document
+    extra = 0
+    can_delete = False
+    fields = ["kind", "title", "issuer", "year", "uploaded_at", "verified", "open"]
+    readonly_fields = ["kind", "title", "issuer", "year", "uploaded_at", "open"]
+
+    def open(self, obj):
+        # Opening a learner's document is recorded in the audit log.
+        return format_html('<a href="{}">Download</a>', reverse("document_file", args=[obj.pk])) if obj.pk else ""
+
+
+class EnrolmentInline(admin.TabularInline):
+    model = Enrolment
+    extra = 0
+    can_delete = False
+    readonly_fields = ["course_id", "started_at", "last_opened_at"]
+
+
+@admin.register(Student)
+class StudentAdmin(admin.ModelAdmin):
+    list_display = ["student_number", "first_name", "last_name", "email", "country", "education_level", "goal", "onboarded_at", "deletion_requested_at"]
+    list_filter = ["education_level", "goal", "country", "employment"]
+    search_fields = ["student_number", "first_name", "last_name", "user__email"]
+    readonly_fields = ["sub", "student_number", "user", "date_of_birth", "accepted_terms_at", "accepted_privacy_at", "onboarded_at", "deletion_requested_at", "created_at", "updated_at"]
+    inlines = [EnrolmentInline, DocumentInline]
+
+    def email(self, obj):
+        return obj.user.email
+
+    def has_delete_permission(self, request, obj=None):
+        return request.user.is_superuser
+
+
+@admin.register(Document)
+class DocumentAdmin(admin.ModelAdmin):
+    list_display = ["student", "kind", "title", "year", "uploaded_at", "verified"]
+    list_filter = ["kind", "verified"]
+    search_fields = ["student__student_number", "student__last_name", "title"]
+    readonly_fields = ["student", "kind", "title", "issuer", "year", "original_name", "content_type", "size", "sha256", "stored_name", "uploaded_at", "verified_by", "verified_at", "open"]
+    exclude = []
+    actions = ["mark_verified"]
+
+    def open(self, obj):
+        return format_html('<a href="{}">Download (recorded in the audit log)</a>', reverse("document_file", args=[obj.pk]))
+
+    @admin.action(description="Mark as verified")
+    def mark_verified(self, request, queryset):
+        queryset.update(verified=True, verified_by=request.user.email, verified_at=timezone.now())
+
+    def has_add_permission(self, request):
+        return False
+
+
+@admin.register(AuditEvent)
+class AuditAdmin(admin.ModelAdmin):
+    list_display = ["at", "actor", "action", "student", "detail", "ip"]
+    list_filter = ["action"]
+    search_fields = ["actor", "student__student_number", "detail"]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

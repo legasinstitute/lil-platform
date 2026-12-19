@@ -3,10 +3,10 @@ name: stack-test
 # installs Moodle from the CLI, and checks that every service answers. Secrets are generated per run.
 on:
   pull_request:
-    paths: ["deploy/**", "moodle/**", "identity/**", "content/**", "tools/build_moodle_bundle.py", "tools/export_moodle.py", ".github/workflows/stack-test.yml", "tests/e2e/**"]
+    paths: ["deploy/**", "moodle/**", "identity/**", "content/**", "tools/build_moodle_bundle.py", "tools/export_moodle.py", ".github/workflows/stack-test.yml", "tests/e2e/**", "portal/**"]
   push:
     branches: [main]
-    paths: ["deploy/**", "moodle/**", "identity/**", "content/**", "tools/build_moodle_bundle.py", "tools/export_moodle.py", ".github/workflows/stack-test.yml", "tests/e2e/**"]
+    paths: ["deploy/**", "moodle/**", "identity/**", "content/**", "tools/build_moodle_bundle.py", "tools/export_moodle.py", ".github/workflows/stack-test.yml", "tests/e2e/**", "portal/**"]
 permissions:
   contents: read
 jobs:
@@ -36,6 +36,12 @@ jobs:
             echo "SMTP_KEY=ci"
             echo "GOOGLE_CLIENT_ID=ci-test-id.apps.googleusercontent.com"
             echo "GOOGLE_CLIENT_SECRET=ci-test-secret"
+            echo "PORTAL_SECRET_KEY=$(gen)$(gen)"
+            echo "PORTAL_DB_PASS=$(gen)"
+            echo "PORTAL_OIDC_SECRET=$(gen)"
+            echo "PORTAL_INTERNAL_KEY=$(gen)"
+            echo "PORTAL_FILE_KEY=$(openssl rand -base64 32 | tr '+/' '-_')"
+            echo "PORTAL_INSECURE=1"
           } > .env
           pw="$(gen)Aa1!"; echo "::add-mask::$pw"; echo "ADMIN_PASS=$pw" >> "$GITHUB_ENV"
       - name: Validate compose file
@@ -43,10 +49,13 @@ jobs:
         run: docker compose config --quiet
       - name: Build Moodle image
         working-directory: deploy
-        run: docker compose build moodle
+        run: docker compose build moodle portal
       - name: Start the stack
         working-directory: deploy
-        run: docker compose up -d --wait --wait-timeout 300 postgres moodle authentik-server authentik-worker mailpit
+        run: |
+          docker compose up -d --wait --wait-timeout 300 postgres
+          sh postgres/ensure-portal.sh
+          docker compose up -d --wait --wait-timeout 300 postgres moodle authentik-server authentik-worker mailpit portal
       - name: Install Moodle
         working-directory: deploy
         run: |
@@ -86,7 +95,7 @@ jobs:
           out=$(docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_site.php 2>&1); echo "$out"
           echo "$out" | grep -q "self enrolment open in 9 courses"
           loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/start.php?action=signup")
-          echo "$loc"; echo "$loc" | grep -qx "https://id.example.test/flows/-/cancel/?next=%2Fif%2Fflow%2Flil-learner-signup%2F"
+          echo "$loc"; echo "$loc" | grep -qx "https://my.legasinstitute.com/signup/"
           loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/start.php")
           echo "$loc"; echo "$loc" | grep -q "^https://id.example.test/application/o/authorize/"
           curl -sL -c /tmp/cj -b /tmp/cj -o /tmp/home.html -w 'home: %{http_code} %{url_effective}\n' "http://localhost:8080/?redirect=0"
@@ -115,11 +124,23 @@ jobs:
             sleep 10
           done
           out=$(docker compose exec -T authentik-worker ak shell -c "$(cat ../identity/scripts/ak_secrets.py)" 2>&1 | grep -E '^identity:|Error|Traceback' || true)
-          echo "$out"; for w in sso-provider=ok google=on staff-passkey=on lockout=on signup-code=on; do echo "$out" | grep -q "$w" || { echo "missing $w"; exit 1; }; done
+          echo "$out"; for w in sso-provider=ok portal-sso=ok google=on staff-passkey=on lockout=on signup-code=on; do echo "$out" | grep -q "$w" || { echo "missing $w"; exit 1; }; done
       - name: End-to-end sign-up, sign-in, lockout, staff MFA and password reset
         working-directory: deploy
         run: |
           python3 ../tests/e2e/auth_flows.py --ak http://127.0.0.1:9000 --mail http://127.0.0.1:8025
+      - name: Learner portal answers, and Moodle can reach it privately
+        working-directory: deploy
+        run: |
+          curl -fsS http://127.0.0.1:8090/healthz
+          curl -fsS http://127.0.0.1:8090/ | grep -q "Create your free account"
+          loc=$(curl -s -o /dev/null -w '%{redirect_url}' http://127.0.0.1:8090/login/); echo "$loc"
+          echo "$loc" | grep -q "^https://id.legasinstitute.com/application/o/authorize/?.*client_id=lil-portal"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8090/internal/learner?email=x@example.test"); test "$code" = "404"
+          out=$(docker compose exec -T moodle php -r 'require "/var/www/moodle/config.php"; require_once $CFG->dirroot."/local/lil/lib.php"; echo json_encode(local_lil_portal_record("nobody@example.test"));')
+          echo "$out"; echo "$out" | grep -q '"found":false'
+          docker compose exec -T moodle php -r 'require "/var/www/moodle/config.php"; echo core_plugin_manager::instance()->get_plugin_info("local_lil") ? "local_lil installed\n" : exit(1);'
+          for p in enrol.php start.php; do code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080/lil/$p?course=it-support"); echo "$p $code"; test "$code" = "303" -o "$code" = "302"; done
       - name: Logs on failure
         if: failure()
         working-directory: deploy

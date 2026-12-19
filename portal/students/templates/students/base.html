@@ -1,0 +1,39 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}My LIL{% endblock %} | Legas Institute of Learning</title>
+<link rel="icon" href="{% static 'portal/favicon.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'portal/styles.css' %}">
+<link rel="stylesheet" href="{% static 'portal/portal.css' %}">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="{{ SITE_URL }}/"><img src="{% static 'portal/logo.svg' %}" alt="" width="40" height="40">Legas Institute of Learning</a>
+{% if user.is_authenticated and user.student.onboarded %}
+<nav aria-label="Account"><ul>
+<li><a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a></li>
+<li><a href="{% url 'courses' %}" {% if request.resolver_match.url_name == 'courses' %}aria-current="page"{% endif %}>Courses</a></li>
+<li><a href="{% url 'documents' %}" {% if request.resolver_match.url_name == 'documents' %}aria-current="page"{% endif %}>Documents</a></li>
+<li><a href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>Profile</a></li>
+{% if user.is_staff %}<li><a href="/admin/">Staff</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="btn ghost small" type="submit">Log out</button></form>
+{% else %}
+<p class="account"><a class="btn ghost small" href="{% url 'login' %}">Log in</a> <a class="btn small" href="{% url 'signup' %}">Create free account</a></p>
+{% endif %}
+</div></header>
+<main id="main" class="wrap">
+{% for m in messages %}<p class="flash {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer class="site"><div class="wrap">
+<p>Legas Institute of Learning · Free, hands-on technology courses</p>
+<p><a href="{% url 'privacy' %}">Privacy</a> · <a href="{% url 'terms' %}">Learner terms</a> · <a href="{{ SITE_URL }}/">legasinstitute.com</a></p>
+</div></footer>
+</body>
+</html>

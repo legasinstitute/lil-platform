@@ -111,11 +111,11 @@ entries:
 
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-login, order: 40}}
   # The confirmation link often opens in another browser or app than the one that started sign-up.
-  # So we never resume the old Moodle sign-in request; we send the now signed-in learner to a fresh one.
+  # So we never resume an old sign-in request; the now signed-in learner goes to the portal (enrolment, then courses).
   - model: authentik_stages_redirect.redirectstage
     id: signup-done
     identifiers: {name: lil-learner-signup-done}
-    attrs: {mode: static, target_static: "https://learn.legasinstitute.com/lil/start.php", keep_context: false}
+    attrs: {mode: static, target_static: "https://my.legasinstitute.com/login/?next=/", keep_context: false}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-done, order: 50}}
 
   # Password recovery by email

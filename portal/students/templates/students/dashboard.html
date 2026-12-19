@@ -1,0 +1,21 @@
+{% extends "students/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="welcome">
+<h1>Hello, {{ s.display_name }}</h1>
+<p class="meta">Student number <strong class="mono">{{ s.student_number }}</strong> · Enrolled {{ s.onboarded_at|date:"j F Y" }}</p>
+</section>
+<h2>My courses</h2>
+{% if enrolled %}
+<div class="grid">{% for e, c in enrolled %}{% include "students/_course.html" with c=c started=True why="" %}{% endfor %}</div>
+{% else %}
+<p class="note">You have not started a course yet. Pick one below, or browse <a href="{% url 'courses' %}">all courses</a>.</p>
+{% endif %}
+<h2>Recommended for you</h2>
+<div class="grid">{% for c, why in recommended %}{% include "students/_course.html" with c=c why=why started=False %}{% endfor %}</div>
+<h2>My records</h2>
+<div class="grid">
+<article class="card"><h3>Documents</h3><p>{% if doc_count %}{{ doc_count }} document{{ doc_count|pluralize }} on file.{% else %}Add your WASSCE results, certificates, diplomas or degrees (optional). They help us suggest the right level.{% endif %}</p><p><a class="btn ghost small" href="{% url 'documents' %}">Manage documents</a></p></article>
+<article class="card"><h3>Profile</h3><p>Keep your name, contact details and goals up to date. Your certificates use your name as written here.</p><p><a class="btn ghost small" href="{% url 'profile' %}">Edit profile</a></p></article>
+</div>
+{% endblock %}

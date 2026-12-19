@@ -19,8 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 THEME = ROOT / "moodle" / "theme" / "lil"
 LEARN = "https://learn.legasinstitute.com/"
-START = LEARN + "lil/start.php"
-SIGNUP = START + "?action=signup"
+PORTAL = "https://my.legasinstitute.com/"
+START = PORTAL + "login/"
+SIGNUP = PORTAL + "signup/"
 ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "grc-privacy", "data-analysis", "computing-core", "security-operations"]
 ENTRY = {"open": "Open to everyone", "essentials": "After Digital Essentials (or a placement check)", "computing-core": "After Computing Core"}
 LEVEL = {"digital-essentials": "Foundations", "online-safety": "Foundations", "ai-for-everyone": "Foundations", "productivity-office": "Foundations", "it-support": "Career path", "grc-privacy": "Career path", "data-analysis": "Career path", "computing-core": "Core", "security-operations": "Career path"}
@@ -137,7 +138,7 @@ def build(out):
 <h1>{E(c['title'])}</h1>
 <p class="lead">{E(c['story'])}</p>
 <p class="meta">{c['weeks']} weeks · {E(c['entry'])} · {E(c['award'])}</p>
-<p><a class="btn" href="{START}?wantsurl=%2Fcourse%2Fview.php%3Fname%3D{c['id']}">Start this course</a> <a class="btn ghost" href="{SIGNUP}">New here? Create a free account</a></p>
+<p><a class="btn" href="{PORTAL}go/{c['id']}/">Start this course</a> <a class="btn ghost" href="{SIGNUP}">New here? Create a free account</a></p>
 <h2>What you will be able to do</h2><ul>{outc}</ul>
 <h2>Week by week</h2><ol class="weeks">{plan}</ol>
 """

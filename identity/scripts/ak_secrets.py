@@ -26,6 +26,19 @@ if provider and secret:
     provider.save()
 status.append("sso-provider=" + ("ok" if provider and secret and provider.client_secret == secret else "NOT SET"))
 
+portal = None
+for _ in range(30):
+    portal = OAuth2Provider.objects.filter(name="lil-portal").first()
+    if portal:
+        break
+    time.sleep(5)
+psecret = os.environ.get("PORTAL_OIDC_SECRET", "")
+if portal and psecret:
+    portal.client_secret = psecret
+    portal.grant_types = ["authorization_code", "refresh_token"]
+    portal.save()
+status.append("portal-sso=" + ("ok" if portal and psecret and portal.client_secret == psecret else "NOT SET"))
+
 gid, gsecret = os.environ.get("GOOGLE_CLIENT_ID", ""), os.environ.get("GOOGLE_CLIENT_SECRET", "")
 ident = IdentificationStage.objects.filter(name="default-authentication-identification").first()
 enroll = None
