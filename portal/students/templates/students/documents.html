@@ -16,7 +16,7 @@
 {% endif %}
 <h2>Add a document</h2>
 <form method="post" enctype="multipart/form-data" class="form" novalidate>{% csrf_token %}
-{% for e in form.non_field_errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+{% include "students/_errors.html" %}
 <div class="cols">{% include "students/_field.html" with field=form.kind %}{% include "students/_field.html" with field=form.title %}</div>
 <div class="cols">{% include "students/_field.html" with field=form.issuer %}{% include "students/_field.html" with field=form.year %}</div>
 {% include "students/_field.html" with field=form.file %}

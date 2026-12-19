@@ -164,22 +164,22 @@ echo '15 2 * * * root /usr/local/sbin/lil-backup >> /var/log/lil-backup.log 2>&1
 note "nightly backups at 02:15 to /srv/lil/backups (plus Hetzner server backups)"
 
 # ---------- health ----------
-m=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php || true)
+m=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php?loginredirect=0 || true)
 a=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9000/-/health/live/ || true)
 p=$(docker compose exec -T portal python3 -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/healthz').status)" 2>/dev/null || echo down)
 g=$(docker compose exec -T moodle php -r 'echo @file_get_contents("http://portal:8000/healthz") ?: "unreachable";' 2>/dev/null || true)
 note "health: Moodle login page HTTP $m; authentik HTTP $a; portal $p; Moodle->portal $g; public tunnel: ${PROFILE:+on}${PROFILE:-off}"
 if [ -n "$PROFILE" ]; then
   sleep 20
-  pl=$(curl -s -o /dev/null -w '%{http_code}' https://learn.legasinstitute.com/login/index.php || true)
+  pl=$(curl -s -o /dev/null -w '%{http_code}' https://learn.legasinstitute.com/login/index.php?loginredirect=0 || true)
   pi=$(curl -s -o /dev/null -w '%{http_code}' https://id.legasinstitute.com/-/health/live/ || true)
   ps=$(curl -s -o /dev/null -w "%{http_code}" https://legasinstitute.com/ || true)
   pm=$(curl -s -o /dev/null -w "%{http_code}" https://my.legasinstitute.com/healthz || true)
   pli=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://my.legasinstitute.com/login/ | cut -c1-90 || true)
   note "public: site HTTP $ps; learn HTTP $pl; id HTTP $pi; portal HTTP $pm; portal login -> $pli"
   t() { curl -s -o /dev/null -w '%{time_starttransfer}s' "$1" || echo "?"; }
-  note "speed (first byte, from the server through Cloudflare): site $(t https://legasinstitute.com/) / again $(t https://legasinstitute.com/); learn login $(t https://learn.legasinstitute.com/login/index.php); portal $(t https://my.legasinstitute.com/); id $(t https://id.legasinstitute.com/-/health/live/)"
-  m1=$(curl -s -o /dev/null -w '%{time_starttransfer}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php || true)
+  note "speed (first byte, from the server through Cloudflare): site $(t https://legasinstitute.com/) / again $(t https://legasinstitute.com/); learn login $(t https://learn.legasinstitute.com/login/index.php?loginredirect=0); portal $(t https://my.legasinstitute.com/); id $(t https://id.legasinstitute.com/-/health/live/)"
+  m1=$(curl -s -o /dev/null -w '%{time_starttransfer}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php?loginredirect=0 || true)
   note "speed at origin (no network): Moodle login ${m1}s"
 fi
 note "disk: $(df -h / | awk 'NR==2{print $5" used of "$2}'); memory: $(free -m | awk '/Mem/{print $3"/"$2" MB"}')"

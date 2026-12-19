@@ -1,7 +1,7 @@
 <article class="card">
 <span class="tag">{{ c.level }}</span>
 <h3>{{ c.title }}</h3>
-<p>{{ c.story|truncatewords:28 }}</p>
+<p>{{ c.summary }}</p>
 <p class="meta">{{ c.weeks }} weeks · {{ c.entry }}</p>
 {% if why %}<p class="why">{{ why }}</p>{% endif %}
 <form method="post" action="{% url 'start_course' c.id %}">{% csrf_token %}<button class="btn small" type="submit">{% if started %}Continue{% else %}Start this course{% endif %}</button></form>

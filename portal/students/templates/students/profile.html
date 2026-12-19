@@ -4,6 +4,7 @@
 <h1>My profile</h1>
 <p class="meta">Student number <strong class="mono">{{ s.student_number }}</strong> · Sign-in, password and Google are managed in <a href="{{ IDP_URL }}/if/user/">your LIL account settings</a>.</p>
 <form method="post" class="form" novalidate>{% csrf_token %}
+{% include "students/_errors.html" %}
 <fieldset><legend>About you</legend>
 <div class="cols">{% include "students/_field.html" with field=form.first_name %}{% include "students/_field.html" with field=form.middle_name %}{% include "students/_field.html" with field=form.last_name %}</div>
 <div class="cols">{% include "students/_field.html" with field=form.preferred_name %}{% include "students/_field.html" with field=form.date_of_birth %}{% include "students/_field.html" with field=form.gender %}</div>

@@ -2,11 +2,13 @@ from datetime import date
 
 from django import forms
 
+from .countries import CHOICES as COUNTRIES
 from .models import DOC_KINDS, EDUCATION_LEVELS, EMPLOYMENT, GOALS, Student
 
 MIN_AGE = 17
 DEVICES = [("", "Choose…"), ("phone", "Phone only"), ("laptop", "Laptop or desktop"), ("both", "Both"), ("shared", "Shared or café computer")]
 HOURS = [("", "Choose…"), ("2", "About 2 hours"), ("5", "About 5 hours"), ("10", "About 10 hours"), ("15", "15 hours or more")]
+GENDERS = [("", "Prefer not to say"), ("Female", "Female"), ("Male", "Male"), ("Other", "Another identity")]
 HEARD = [("", "Choose…"), ("friend", "A friend or family"), ("social", "Social media"), ("school", "School or university"),
          ("work", "Work"), ("search", "Search engine"), ("event", "An event"), ("other", "Other")]
 
@@ -16,6 +18,8 @@ class OnboardingForm(forms.ModelForm):
     hours_per_week = forms.TypedChoiceField(choices=HOURS, coerce=int, label="Time you can give each week")
     device = forms.ChoiceField(choices=DEVICES, label="What will you study on?")
     heard_from = forms.ChoiceField(choices=HEARD, required=False, label="How did you hear about LIL?")
+    country = forms.ChoiceField(choices=COUNTRIES, label="Country you live in")
+    gender = forms.ChoiceField(choices=GENDERS, required=False, label="Gender (optional)")
     education_level = forms.ChoiceField(choices=[("", "Choose…")] + EDUCATION_LEVELS, label="Highest education completed")
     employment = forms.ChoiceField(choices=[("", "Choose…")] + EMPLOYMENT, label="What do you do now?")
     goal = forms.ChoiceField(choices=[("", "Choose…")] + GOALS, label="Your main goal")
@@ -44,11 +48,13 @@ class OnboardingForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         for name in ("first_name", "last_name", "country", "city"):
             self.fields[name].required = True
-        self.fields["country"].initial = self.fields["country"].initial or "Sierra Leone"
-        for f in self.fields.values():
-            if isinstance(f.widget, forms.CheckboxInput):
-                continue
-            f.widget.attrs.setdefault("autocomplete", "on")
+        if not self.initial.get("country"):
+            self.initial["country"] = "Sierra Leone"
+        self.fields["phone"].widget.attrs.update({"type": "tel", "inputmode": "tel", "autocomplete": "tel"})
+        for name, ac in (("first_name", "given-name"), ("middle_name", "additional-name"), ("last_name", "family-name"),
+                         ("preferred_name", "nickname"), ("city", "address-level2"), ("country", "country-name")):
+            self.fields[name].widget.attrs["autocomplete"] = ac
+        self.fields["date_of_birth"].widget.attrs["autocomplete"] = "bday"
 
     def clean_date_of_birth(self):
         d = self.cleaned_data["date_of_birth"]

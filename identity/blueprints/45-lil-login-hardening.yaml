@@ -20,6 +20,10 @@ entries:
   - model: authentik_stages_authenticator_validate.authenticatorvalidatestage
     identifiers: {name: default-authentication-mfa-validation}
     attrs: {device_classes: [static, totp, webauthn], not_configured_action: skip}
+  # Stay signed in for 14 days (not just until the browser closes), across the portal and Moodle.
+  - model: authentik_stages_user_login.userloginstage
+    identifiers: {name: default-authentication-login}
+    attrs: {session_duration: days=14}
   - model: authentik_stages_password.passwordstage
     identifiers: {name: default-authentication-password}
     attrs: {failed_attempts_before_cancel: 5}

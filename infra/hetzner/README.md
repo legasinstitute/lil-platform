@@ -17,5 +17,6 @@
   the public site is cached at Cloudflare's edge for 10 minutes (so a site deploy shows within 10 minutes);
   portal `/static/` and Moodle's revisioned theme, JavaScript and font URLs are cached as their own headers say.
   Signed-in pages are never cached.
+- The LIL account pages (`id.`) cache `/static/` for a day.
 - Zone settings: HTTP/3, 0-RTT, Early Hints, Brotli and Smart Tiered Cache are on.
 - Every deploy logs first-byte times through Cloudflare and at the origin.

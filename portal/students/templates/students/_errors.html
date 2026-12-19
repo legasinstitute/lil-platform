@@ -1,0 +1,7 @@
+{% if form.errors %}
+<div class="error-summary" role="alert" tabindex="-1" id="errors">
+<h2>Please check {{ form.errors|length }} thing{{ form.errors|length|pluralize }} below</h2>
+<ul>{% for field in form %}{% if field.errors %}<li><a href="#{{ field.id_for_label }}">{{ field.label }}: {{ field.errors.0 }}</a></li>{% endif %}{% endfor %}
+{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}

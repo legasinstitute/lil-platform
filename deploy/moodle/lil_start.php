@@ -9,6 +9,14 @@ $wantsurl = optional_param('wantsurl', '', PARAM_LOCALURL);
 if ($wantsurl === '' && !empty($_COOKIE['lil_wants'])) {
     $wantsurl = clean_param($_COOKIE['lil_wants'], PARAM_LOCALURL);
 }
+if ($wantsurl === '' && !empty($SESSION->wantsurl)) {
+    // Moodle sends visitors here (alternate login page) after noting the page they wanted.
+    try {
+        $wantsurl = (new moodle_url($SESSION->wantsurl))->out_as_local_url(false);
+    } catch (\Throwable $e) {
+        $wantsurl = '';
+    }
+}
 if ($wantsurl === '') {
     $wantsurl = '/my/courses.php';
 }
@@ -26,7 +34,7 @@ foreach (\core\oauth2\api::get_all_issuers(true) as $i) {
     }
 }
 if (!$issuer) {
-    redirect(new moodle_url('/login/index.php'));
+    redirect(new moodle_url('/login/index.php', ['loginredirect' => 0]));  // never loop back here
 }
 $returnurl = new moodle_url('/auth/oauth2/login.php', ['wantsurl' => $wantsurl, 'sesskey' => sesskey(), 'id' => $issuer->get('id')]);
 $client = \core\oauth2\api::get_user_oauth_client($issuer, $returnurl);

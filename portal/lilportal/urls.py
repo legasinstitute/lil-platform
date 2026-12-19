@@ -13,6 +13,7 @@ urlpatterns = [
     path("", views.home, name="home"),
     path("login/", OIDCAuthenticationRequestView.as_view(), name="login"),
     path("signup/", views.signup, name="signup"),
+    path("signup/email/", views.signup_email, name="signup_email"),
     path("logout/", views.logout_view, name="logout"),
     path("oidc/", include("mozilla_django_oidc.urls")),
     path("onboarding/", views.onboarding, name="onboarding"),
@@ -30,5 +31,6 @@ urlpatterns = [
     path("privacy/", views.privacy, name="privacy"),
     path("terms/", views.terms, name="terms"),
     path("healthz", views.healthz),
+    path("api/whoami", views.whoami, name="whoami"),
     path("admin/", admin.site.urls),
 ]

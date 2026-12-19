@@ -87,6 +87,7 @@ services:
       - ak-data:/data
       - ../identity/blueprints:/blueprints/custom:ro
       - ../identity/email-templates:/templates:ro
+      - ../identity/brand:/web/dist/custom:ro
     ports:
       - "127.0.0.1:${AUTHENTIK_LOCAL_PORT:-9000}:9000"
 
@@ -102,6 +103,7 @@ services:
       - ak-data:/data
       - ../identity/blueprints:/blueprints/custom:ro
       - ../identity/email-templates:/templates:ro
+      - ../identity/brand:/web/dist/custom:ro
 
   portal:
     # Learner portal (my.legasinstitute.com): sign-up, enrolment, dashboard, documents. Reached only through the tunnel.

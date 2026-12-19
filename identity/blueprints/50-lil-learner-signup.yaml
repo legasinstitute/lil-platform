@@ -144,6 +144,7 @@ entries:
   - model: authentik_stages_user_login.userloginstage
     id: recovery-login
     identifiers: {name: lil-recovery-login}
+    attrs: {session_duration: days=14}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-ident, order: 10}}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-email, order: 20}}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-password, order: 30}}

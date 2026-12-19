@@ -57,6 +57,10 @@ set_config('auth_instructions', '<p><strong>New to LIL?</strong> One free accoun
     . '<p><a class="btn btn-primary btn-lg me-2 mb-2" href="' . $portal . '/signup/">Create your free account</a>'
     . '<a class="btn btn-outline-primary btn-lg mb-2" href="' . $start . '">Log in with your LIL account</a></p>');
 set_config('forcelogin', 0);
+// Learners never see Moodle's own login form: "Log in" goes straight to LIL single sign-on.
+// Administrators can still reach the form at /login/index.php?loginredirect=0
+set_config('alternateloginurl', $start);
+set_config('sessiontimeout', 4 * 24 * 3600);  // stay signed in to courses for 4 days of inactivity
 set_config('authloginviaemail', 1);
 set_config('guestloginbutton', 0);
 set_config('registerauth', '');

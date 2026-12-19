@@ -1,0 +1,39 @@
+# LIL look for the LIL account pages (sign-in, sign-up, reset): logo, colours, fonts, no authentik branding.
+# Files in identity/brand are served by authentik at /static/dist/custom/ (mounted in deploy/compose.yml).
+version: 1
+metadata:
+  name: LIL - Brand
+entries:
+  - model: authentik_brands.brand
+    identifiers: {domain: authentik-default}
+    attrs:
+      branding_title: LIL account
+      branding_logo: /static/dist/custom/logo.svg
+      branding_favicon: /static/dist/custom/favicon.svg
+      branding_default_flow_background: /static/dist/custom/background.svg
+      branding_custom_css: |
+        @font-face{font-family:"Atkinson Hyperlegible";src:url(/static/dist/custom/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+        @font-face{font-family:"Atkinson Hyperlegible";src:url(/static/dist/custom/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+        @font-face{font-family:"Fraunces";src:url(/static/dist/custom/fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+        :root,:host{
+         --pf-global--FontFamily--sans-serif:"Atkinson Hyperlegible",system-ui,Arial,sans-serif;
+         --pf-global--FontFamily--heading--sans-serif:"Fraunces",Georgia,serif;
+         --pf-global--primary-color--100:#0E6B66;--pf-global--primary-color--200:#0A504C;
+         --pf-global--link--Color:#0E6B66;--pf-global--link--Color--hover:#0A504C;
+         --pf-global--active-color--100:#0E6B66;--pf-global--BorderRadius--sm:.5rem;
+         --pf-c-button--m-primary--BackgroundColor:#0E6B66;--pf-c-button--m-primary--hover--BackgroundColor:#0A504C;
+         --pf-c-button--BorderRadius:.6rem;--pf-c-button--FontWeight:700;
+         --pf-c-login__main--BorderRadius:.75rem;
+         --ak-flow-background:#FBF6EE;
+        }
+        body,.pf-c-login{background:#FBF6EE !important;color:#1C2B29}
+        .pf-c-login__main{border:1px solid #E8DCC6;border-radius:.75rem;box-shadow:none}
+        .pf-c-title,h1{font-family:"Fraunces",Georgia,serif}
+        .pf-c-button.pf-m-primary{background:#0E6B66;border-radius:.6rem;font-weight:700;min-height:2.9rem}
+        .pf-c-button.pf-m-primary:hover{background:#0A504C}
+        .pf-c-form-control{border-radius:.5rem}
+        .pf-c-check{gap:.6rem;align-items:flex-start}
+        .pf-c-check__label{margin-left:0}
+        .pf-c-login__footer,.pf-c-login__footer .pf-c-list,ak-brand-links,.pf-c-login__main-footer-band-item a[href*="goauthentik"]{display:none !important}
+        ak-locale-select,ak-locale-selector,.ak-locale-select,[aria-label="Select language"]{display:none !important}
+        :focus-visible{outline:3px solid #E8735A;outline-offset:2px}
