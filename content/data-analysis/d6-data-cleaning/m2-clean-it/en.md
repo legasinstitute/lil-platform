@@ -8,7 +8,7 @@ outcomes:
   - "Standardise labels and dates."
   - "Remove invalid and duplicate rows with a record."
 kit: "lil-data@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-19}
 ---
 
 ## Ticket

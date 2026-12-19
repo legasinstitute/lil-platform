@@ -8,7 +8,7 @@ outcomes:
   - "Tier suppliers by data, access and criticality."
   - "Match assessment depth to tier."
 kit: "lil-grc@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-19}
 ---
 
 ## Ticket

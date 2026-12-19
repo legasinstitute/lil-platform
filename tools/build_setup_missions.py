@@ -17,6 +17,8 @@ TITLES = {"digital-essentials": "Digital Essentials", "online-safety": "Online S
 # Owner sign-off recorded on the owner's instruction (18 December 2026). New courses stay pending until signed.
 SIGNED = '{expert: "Alfred Semion Bockarie", date: 2026-12-18}'
 SIGNOFF = {c: SIGNED for c in ("digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "computing-core", "security-operations")}
+SIGNED2 = '{expert: "Alfred Semion Bockarie", date: 2026-12-19}'
+SIGNOFF.update({c: SIGNED2 for c in ("grc-privacy", "data-analysis")})
 FOLDER = {"security-operations": "s0-setup", "it-support": "u0-setup", "grc-privacy": "g0-setup", "data-analysis": "d0-setup"}
 GUIDE = {"digital-essentials": "Mariama Kamara", "online-safety": "Ibrahim Sesay",
          "computing-core": "Kwame Mensah", "security-operations": "Wanjiru Kamau",
