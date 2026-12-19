@@ -130,9 +130,8 @@ from authentik.blueprints.models import BlueprintInstance
 from authentik.stages.identification.models import IdentificationStage
 print(' '.join(f'{b.path.split(\"/\")[-1]}={b.status}' for b in BlueprintInstance.objects.filter(path__startswith='custom/')))
 s = IdentificationStage.objects.filter(name='default-authentication-identification').first()
-print('sign-up link:', s and s.enrollment_flow, '| recovery link:', s and s.recovery_flow)
+print('signup-link=' + str(s.enrollment_flow if s else None) + ' recovery-link=' + str(s.recovery_flow if s else None))
 " 2>/dev/null | grep -v '^{' | sed 's/^/::notice title=identity::/' || true
-docker compose exec -T authentik-worker ak apply_blueprint custom/50-lil-learner-signup.yaml 2>&1 | grep -iE 'error|invalid|exception|warning' | head -5 | sed 's/^/::warning title=blueprint50::/' || true
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 IMP=""
