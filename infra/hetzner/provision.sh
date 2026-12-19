@@ -1,0 +1,139 @@
+#!/usr/bin/env bash
+# Idempotent provisioning of the LIL production server (Ubuntu 24.04). Run as root by .github/workflows/hetzner-deploy.yml.
+# Never prints secrets. Generated passwords stay on the server in /opt/lil/deploy/.env and /root/lil-credentials.txt (mode 600).
+set -euo pipefail
+export DEBIAN_FRONTEND=noninteractive
+note() { echo "::notice title=provision::$*"; }
+LIL=/opt/lil
+ENVF=$LIL/deploy/.env
+fail() {
+  echo "::error title=provision::failed at line $1: $2"
+  if [ -d "$LIL/deploy" ]; then cd "$LIL/deploy"; docker compose ps -a --format '{{.Service}} {{.State}} {{.Status}}' 2>&1 | sed 's/^/::warning title=ps::/'
+    for s in postgres moodle authentik-server authentik-worker cloudflared; do docker compose logs --tail 6 "$s" 2>&1 | tail -6 | sed "s/^/::warning title=$s::/"; done; fi
+}
+trap 'fail $LINENO "$BASH_COMMAND"' ERR
+gen() { openssl rand -base64 36 | tr -d '/+=\n' | cut -c1-32; }
+
+# ---------- packages and automatic security updates ----------
+apt-get update -qq
+apt-get -y -qq -o Dpkg::Options::=--force-confold upgrade
+apt-get -y -qq install docker.io docker-compose-v2 unattended-upgrades fail2ban ufw rsync jq curl ca-certificates > /dev/null
+cat > /etc/apt/apt.conf.d/52lil-unattended <<'C'
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "03:30";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+C
+printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
+
+# ---------- SSH: keys only ----------
+cat > /etc/ssh/sshd_config.d/00-lil-hardening.conf <<'C'
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin prohibit-password
+MaxAuthTries 3
+X11Forwarding no
+AllowAgentForwarding no
+C
+sshd -t && systemctl reload ssh
+note "SSH: key login only, password login off (Hetzner web console still works)"
+
+# ---------- firewall and brute-force protection ----------
+ufw default deny incoming > /dev/null
+ufw default allow outgoing > /dev/null
+ufw limit 22/tcp > /dev/null
+ufw --force enable > /dev/null
+systemctl enable --now fail2ban > /dev/null 2>&1
+note "ufw: only SSH inbound (rate limited); fail2ban on"
+
+# ---------- swap ----------
+if ! swapon --show | grep -q .; then
+  fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile > /dev/null && swapon /swapfile
+  grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
+  sysctl -qw vm.swappiness=10; echo 'vm.swappiness=10' > /etc/sysctl.d/90-lil.conf
+fi
+
+# ---------- data volume (never formats or deletes anything) ----------
+DATA=/srv/lil
+VOL=$(ls /dev/disk/by-id/scsi-0HC_Volume_* 2>/dev/null | head -1 || true)
+if [ -n "$VOL" ]; then
+  MP=$(findmnt -no TARGET "$(readlink -f "$VOL")" | head -1 || true)
+  if [ -z "$MP" ]; then
+    UUID=$(blkid -s UUID -o value "$VOL")
+    mkdir -p /mnt/lil-volume
+    grep -q "$UUID" /etc/fstab || echo "UUID=$UUID /mnt/lil-volume ext4 discard,nofail,defaults 0 2" >> /etc/fstab
+    mount /mnt/lil-volume; MP=/mnt/lil-volume
+  fi
+  mkdir -p "$MP/lil"; ln -sfn "$MP/lil" /srv/lil
+  note "data volume mounted at $MP (LIL data in $MP/lil, $(df -h "$MP" | awk 'NR==2{print $4}') free)"
+else
+  mkdir -p "$DATA"; note "no Hetzner volume found; data on the system disk"
+fi
+mkdir -p /srv/lil/backups /srv/lil/docker
+
+# ---------- Docker on the data volume ----------
+if [ ! -f /etc/docker/daemon.json ]; then
+  printf '{"data-root": "/srv/lil/docker", "log-driver": "local", "log-opts": {"max-size": "20m"}, "live-restore": true}\n' > /etc/docker/daemon.json
+  systemctl restart docker
+fi
+systemctl enable --now docker > /dev/null 2>&1
+note "docker $(docker version --format '{{.Server.Version}}') with data on /srv/lil/docker"
+
+# ---------- secrets on the server only ----------
+umask 077
+if [ ! -f "$ENVF" ]; then
+  sed -e "s|^POSTGRES_PASSWORD=.*|POSTGRES_PASSWORD=$(gen)|" -e "s|^MOODLE_DB_PASS=.*|MOODLE_DB_PASS=$(gen)|" \
+      -e "s|^AUTHENTIK_DB_PASS=.*|AUTHENTIK_DB_PASS=$(gen)|" -e "s|^AUTHENTIK_SECRET_KEY=.*|AUTHENTIK_SECRET_KEY=$(gen)$(gen)|" \
+      -e "s|^SMTP_LOGIN=.*|SMTP_LOGIN=c95d22001@smtp-brevo.com|" "$LIL/deploy/.env.example" > "$ENVF"
+  { echo "MOODLE_ADMIN_PASS=$(gen)Aa1!"; echo "AUTHENTIK_BOOTSTRAP_PASSWORD=$(gen)"; echo "AUTHENTIK_BOOTSTRAP_EMAIL=legasinstitute@gmail.com"; } >> "$ENVF"
+  note "created deploy/.env with new random passwords"
+fi
+setkey() { if [ -s "$2" ]; then v=$(cat "$2"); sed -i "s|^$1=.*|$1=$v|" "$ENVF"; rm -f "$2"; fi; }
+setkey SMTP_KEY /root/.lil-smtp-key
+setkey CLOUDFLARE_TUNNEL_TOKEN /root/.lil-tunnel-token
+chmod 600 "$ENVF"
+{
+  echo "LIL production credentials (keep private). Generated $(date -u +%F)."
+  echo "Moodle: https://learn.legasinstitute.com  user: admin  password: $(grep ^MOODLE_ADMIN_PASS= "$ENVF" | cut -d= -f2-)"
+  echo "authentik: https://id.legasinstitute.com  user: akadmin  password: $(grep ^AUTHENTIK_BOOTSTRAP_PASSWORD= "$ENVF" | cut -d= -f2-)"
+} > /root/lil-credentials.txt
+chmod 600 /root/lil-credentials.txt
+umask 022
+
+# ---------- stack ----------
+cd "$LIL/deploy"
+PROFILE=""
+grep -q '^CLOUDFLARE_TUNNEL_TOKEN=CHANGE_ME' .env || PROFILE="--profile public"
+docker compose $PROFILE build -q moodle
+docker compose up -d --wait --wait-timeout 600 postgres moodle authentik-server authentik-worker
+
+if [ ! -f /srv/lil/.moodle-installed ]; then
+  docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/install_database.php \
+    --agree-license --fullname="Legas Institute of Learning" --shortname="LIL" \
+    --adminuser=admin --adminpass="$(grep ^MOODLE_ADMIN_PASS= .env | cut -d= -f2-)" --adminemail=legasinstitute@gmail.com > /dev/null
+  touch /srv/lil/.moodle-installed
+  note "Moodle installed"
+fi
+docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/upgrade.php --non-interactive > /dev/null || true
+docker compose $PROFILE up -d
+note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
+
+IMP=""
+if [ -d /opt/lil-bundles ]; then
+  docker compose cp /opt/lil-bundles/. moodle:/tmp/bundles > /dev/null
+  for b in /opt/lil-bundles/*.json; do
+    docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_import.php --bundle=/tmp/bundles/$(basename "$b") > /tmp/imp.txt
+    IMP="$IMP $(basename "$b" .json)[$(tail -1 /tmp/imp.txt | grep -o '[0-9]* created' | head -1)]"
+  done
+  note "imported:$IMP"
+fi
+
+# ---------- nightly backups (14 days) ----------
+install -m 700 "$LIL/infra/hetzner/backup.sh" /usr/local/sbin/lil-backup
+echo '15 2 * * * root /usr/local/sbin/lil-backup >> /var/log/lil-backup.log 2>&1' > /etc/cron.d/lil-backup
+note "nightly backups at 02:15 to /srv/lil/backups (plus Hetzner server backups)"
+
+# ---------- health ----------
+m=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php || true)
+a=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9000/-/health/live/ || true)
+note "health: Moodle login page HTTP $m; authentik HTTP $a; public tunnel: ${PROFILE:+on}${PROFILE:-off}"
+note "disk: $(df -h / | awk 'NR==2{print $5" used of "$2}'); memory: $(free -m | awk '/Mem/{print $3"/"$2" MB"}')"

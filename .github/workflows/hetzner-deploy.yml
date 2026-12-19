@@ -1,0 +1,65 @@
+name: hetzner-deploy
+# Deploys LIL to the Hetzner server (5.222.86.24) over SSH with the deploy key. Secrets never leave GitHub or the server.
+on:
+  push:
+    branches: [main]
+    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "theme/**", "content/**", "tools/build_moodle_bundle.py", ".github/workflows/hetzner-deploy.yml"]
+  pull_request:
+    paths: ["infra/hetzner/**", ".github/workflows/hetzner-deploy.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hetzner-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      SERVER_IP: 5.222.86.24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: SSH key
+        env:
+          KEY: ${{ secrets.LIL_DEPLOY }}
+        run: |
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -t ed25519 "$SERVER_IP" > ~/.ssh/known_hosts 2>/dev/null
+          printf 'Host lil\n  HostName %s\n  User root\n  IdentityFile ~/.ssh/id_ed25519\n  BatchMode yes\n  ServerAliveInterval 30\n' "$SERVER_IP" > ~/.ssh/config
+          ssh lil 'echo ok' > /dev/null && echo "::notice title=ssh::deploy key login OK"
+      - name: Hetzner firewall (SSH and ping only)
+        env:
+          HTOKEN: ${{ secrets.HCLOUD_TOKEN }}
+        run: |
+          api() { curl -fsS -H "Authorization: Bearer $HTOKEN" -H "Content-Type: application/json" "$@"; }
+          H=https://api.hetzner.cloud/v1
+          SID=$(api "$H/servers?per_page=50" | jq -r --arg ip "$SERVER_IP" '.servers[]|select(.public_net.ipv4.ip==$ip)|.id')
+          RULES='[{"direction":"in","protocol":"tcp","port":"22","source_ips":["0.0.0.0/0","::/0"],"description":"SSH (keys only)"},{"direction":"in","protocol":"icmp","source_ips":["0.0.0.0/0","::/0"],"description":"ping"}]'
+          FID=$(api "$H/firewalls?name=lil-fw" | jq -r '.firewalls[0].id // empty')
+          if [ -z "$FID" ]; then
+            FID=$(api -X POST -d "{\"name\":\"lil-fw\",\"rules\":$RULES,\"apply_to\":[{\"type\":\"server\",\"server\":{\"id\":$SID}}]}" "$H/firewalls" | jq -r .firewall.id)
+          else
+            api -X POST -d "{\"rules\":$RULES}" "$H/firewalls/$FID/actions/set_rules" > /dev/null
+            api "$H/firewalls/$FID" | jq -e --argjson s "$SID" '.firewall.applied_to[]|select(.server.id==$s)' > /dev/null || \
+              api -X POST -d "{\"apply_to\":[{\"type\":\"server\",\"server\":{\"id\":$SID}}]}" "$H/firewalls/$FID/actions/apply_to_resources" > /dev/null
+          fi
+          echo "::notice title=firewall::lil-fw ($FID) applied: inbound SSH and ping only"
+      - name: Build course bundles
+        run: |
+          pip install --quiet pyyaml==6.0.2
+          python3 tools/build_moodle_bundle.py --out /tmp/bundles | tail -1
+      - name: Copy code and bundles
+        run: |
+          ssh lil 'command -v rsync > /dev/null || (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq rsync > /dev/null)'
+          rsync -az --delete --exclude .git --exclude build --exclude site/dist --exclude deploy/.env ./ lil:/opt/lil/
+          rsync -az --delete /tmp/bundles/ lil:/opt/lil-bundles/
+      - name: Send secrets to the server (files readable by root only)
+        env:
+          SMTP: ${{ secrets.BREVO_SMTP_KEY }}
+          TUNNEL: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+        run: |
+          [ -z "$SMTP" ] || printf '%s' "$SMTP" | ssh lil 'umask 077; cat > /root/.lil-smtp-key'
+          [ -z "$TUNNEL" ] || printf '%s' "$TUNNEL" | ssh lil 'umask 077; cat > /root/.lil-tunnel-token'
+      - name: Provision and deploy
+        run: ssh lil 'bash /opt/lil/infra/hetzner/provision.sh'
