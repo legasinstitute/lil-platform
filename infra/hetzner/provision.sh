@@ -24,7 +24,6 @@ Unattended-Upgrade::Automatic-Reboot-Time "03:30";
 Unattended-Upgrade::Remove-Unused-Dependencies "true";
 C
 printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
-note "packages and automatic security updates ready"
 
 # ---------- SSH: keys only ----------
 cat > /etc/ssh/sshd_config.d/00-lil-hardening.conf <<'C'
@@ -52,7 +51,6 @@ if ! swapon --show | grep -q .; then
   grep -q '^/swapfile' /etc/fstab || echo '/swapfile none swap sw 0 0' >> /etc/fstab
   sysctl -qw vm.swappiness=10; echo 'vm.swappiness=10' > /etc/sysctl.d/90-lil.conf
 fi
-note "swap: $(swapon --show=SIZE --noheadings | head -1)"
 
 # ---------- data volume (never formats or deletes anything) ----------
 DATA=/srv/lil
@@ -107,7 +105,6 @@ PROFILE=""
 grep -q '^CLOUDFLARE_TUNNEL_TOKEN=CHANGE_ME' .env || PROFILE="--profile public"
 docker compose $PROFILE build -q moodle
 docker compose up -d --wait --wait-timeout 600 postgres moodle authentik-server authentik-worker
-note "core services running: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 if [ ! -f /srv/lil/.moodle-installed ]; then
   docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/install_database.php \
@@ -120,11 +117,14 @@ docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/upgrade.
 docker compose $PROFILE up -d
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
+IMP=""
 if [ -d /opt/lil-bundles ]; then
   docker compose cp /opt/lil-bundles/. moodle:/tmp/bundles > /dev/null
   for b in /opt/lil-bundles/*.json; do
-    docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_import.php --bundle=/tmp/bundles/$(basename "$b") | tail -1 | sed "s/^/::notice title=import::$(basename "$b" .json): /"
+    docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_import.php --bundle=/tmp/bundles/$(basename "$b") > /tmp/imp.txt
+    IMP="$IMP $(basename "$b" .json)[$(tail -1 /tmp/imp.txt | grep -o '[0-9]* created' | head -1)]"
   done
+  note "imported:$IMP"
 fi
 
 # ---------- nightly backups (14 days) ----------
