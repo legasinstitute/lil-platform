@@ -1,0 +1,48 @@
+name: hetzner-probe
+# Read-only checks of the Hetzner server. Runs on pull requests that touch infra/hetzner.
+on:
+  pull_request:
+    paths: ["infra/hetzner/**", ".github/workflows/hetzner-probe.yml"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      SERVER_IP: 5.222.86.24
+    steps:
+      - name: Which secrets are set (names only)
+        env:
+          S_LIL_DEPLOY: ${{ secrets.LIL_DEPLOY }}
+          S_HTOKEN: ${{ secrets.HTOKEN }}
+          S_SERVER_SECRETS: ${{ secrets.SERVER_SECRETS }}
+          S_BREVO_SMTP_KEY: ${{ secrets.BREVO_SMTP_KEY }}
+          S_BREVO_SMTP_LOGIN: ${{ secrets.BREVO_SMTP_LOGIN }}
+          S_BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          S_CLOUDFLARE_TUNNEL_TOKEN: ${{ secrets.CLOUDFLARE_TUNNEL_TOKEN }}
+        run: |
+          for n in LIL_DEPLOY HTOKEN SERVER_SECRETS BREVO_SMTP_KEY BREVO_SMTP_LOGIN BREVO_API_KEY CLOUDFLARE_TUNNEL_TOKEN; do
+            v="S_$n"; if [ -n "${!v}" ]; then echo "::notice title=secret::$n is set"; else echo "::notice title=secret::$n is NOT set"; fi
+          done
+      - name: Hetzner API (server status, image, ISO)
+        env:
+          HTOKEN: ${{ secrets.HTOKEN }}
+        run: |
+          [ -n "$HTOKEN" ] || { echo "::notice title=hetzner::no token"; exit 0; }
+          curl -fsS -H "Authorization: Bearer $HTOKEN" "https://api.hetzner.cloud/v1/servers?per_page=50" -o servers.json || { echo "::notice title=hetzner::API call failed"; exit 0; }
+          jq -r --arg ip "$SERVER_IP" '.servers[] | select(.public_net.ipv4.ip==$ip) |
+            "id=\(.id) name=\(.name) status=\(.status) type=\(.server_type.name) location=\(.datacenter.location.name) image=\(.image.name // "none") iso=\(.iso.name // "none") rescue=\(.rescue_enabled) backups=\(.backup_window // "off") firewalls=\(.public_net.firewalls|length)"' servers.json \
+            | while read -r l; do echo "::notice title=hetzner::$l"; done
+          curl -fsS -H "Authorization: Bearer $HTOKEN" "https://api.hetzner.cloud/v1/ssh_keys" | jq -r '.ssh_keys[] | "ssh key: \(.name) \(.fingerprint)"' | while read -r l; do echo "::notice title=hetzner::$l"; done
+      - name: SSH with the deploy key (read-only)
+        env:
+          KEY: ${{ secrets.LIL_DEPLOY }}
+        run: |
+          [ -n "$KEY" ] || { echo "::notice title=ssh::no key"; exit 0; }
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/id; chmod 600 ~/.ssh/id
+          ssh-keygen -y -f ~/.ssh/id > /dev/null && echo "::notice title=ssh::private key format OK" || echo "::notice title=ssh::private key could not be read"
+          nc -z -w 5 "$SERVER_IP" 22 && echo "::notice title=ssh::port 22 open" || echo "::notice title=ssh::port 22 closed"
+          out=$(ssh -i ~/.ssh/id -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=10 root@"$SERVER_IP" \
+            '. /etc/os-release; echo "os=$PRETTY_NAME kernel=$(uname -r) up=$(uptime -p) disk=$(df -h / | awk "NR==2{print \$2\" \"\$5}") mem=$(free -m | awk "/Mem/{print \$2}")MB"' 2>&1) \
+            && echo "::notice title=ssh::login OK: $out" || echo "::notice title=ssh::login failed: $(echo "$out" | tail -1)"
