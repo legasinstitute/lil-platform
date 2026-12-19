@@ -185,6 +185,8 @@ def main():
     check("reset email contains a link", bool(link), (msg or {}).get("Text", "")[:300])
     s9 = Session()
     ch = s9.start("lil-recovery", "flow_token=" + (link.group(1) if link else ""))
+    if comp(ch) == "ak-stage-consent":  # authentik asks "continue here?" when the link opens in another browser
+        ch = s9.send("ak-stage-consent", token=ch.get("token", ""))
     check("reset link works in another browser", comp(ch) == "ak-stage-prompt", json.dumps(ch)[:300])
     new_pw = "Lil-" + secrets.token_urlsafe(14)
     ch = s9.send("ak-stage-prompt", password=new_pw, password_repeat=new_pw)
