@@ -1,0 +1,34 @@
+from django.contrib import admin
+from django.urls import include, path
+from django.views.generic import RedirectView
+from mozilla_django_oidc.views import OIDCAuthenticationRequestView
+
+from students import views
+
+admin.site.site_header = "LIL learner records"
+admin.site.site_title = "LIL admin"
+admin.site.login = RedirectView.as_view(url="/login/?next=/admin/")
+
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("login/", OIDCAuthenticationRequestView.as_view(), name="login"),
+    path("signup/", views.signup, name="signup"),
+    path("logout/", views.logout_view, name="logout"),
+    path("oidc/", include("mozilla_django_oidc.urls")),
+    path("onboarding/", views.onboarding, name="onboarding"),
+    path("dashboard/", views.dashboard, name="dashboard"),
+    path("courses/", views.courses, name="courses"),
+    path("courses/<slug:course_id>/start/", views.start_course, name="start_course"),
+    path("go/<slug:course_id>/", views.go, name="go"),
+    path("me/", views.profile, name="profile"),
+    path("me/data/", views.my_data, name="my_data"),
+    path("me/delete/", views.request_deletion, name="request_deletion"),
+    path("documents/", views.documents, name="documents"),
+    path("documents/<int:pk>/", views.document_file, name="document_file"),
+    path("documents/<int:pk>/delete/", views.document_delete, name="document_delete"),
+    path("internal/learner", views.internal_learner, name="internal_learner"),
+    path("privacy/", views.privacy, name="privacy"),
+    path("terms/", views.terms, name="terms"),
+    path("healthz", views.healthz),
+    path("admin/", admin.site.urls),
+]

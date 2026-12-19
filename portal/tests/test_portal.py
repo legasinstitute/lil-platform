@@ -1,0 +1,220 @@
+import io
+import json
+from datetime import date
+
+from cryptography.fernet import Fernet
+from django.contrib.auth import get_user_model
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import TestCase, override_settings
+from PIL import Image
+
+from students.auth import LilOIDCBackend
+from students.models import AuditEvent, Document, Enrolment, Student
+
+KEY = Fernet.generate_key().decode()
+
+
+def make_user(email="ama@example.test", staff=False, onboarded=True):
+    U = get_user_model()
+    u = U.objects.create_user(username="sub-" + email, email=email, is_staff=staff)
+    s = Student.objects.create(user=u, sub="sub-" + email, first_name="Ama", last_name="Kamara")
+    if onboarded:
+        from django.utils import timezone
+        s.onboarded_at = timezone.now()
+        s.date_of_birth = date(2000, 1, 1)
+        s.education_level = "sss"
+        s.goal = "first_job"
+        s.save()
+    return u, s
+
+
+def png_bytes():
+    out = io.BytesIO()
+    Image.new("RGB", (40, 30), (14, 107, 102)).save(out, format="PNG")
+    return out.getvalue()
+
+
+ONBOARD = {"first_name": "Fatmata", "last_name": "Sesay", "country": "Sierra Leone", "city": "Freetown",
+           "date_of_birth": "2001-05-04", "education_level": "sss", "employment": "seeking", "goal": "first_job",
+           "hours_per_week": "5", "device": "phone", "accept_terms": "on", "accept_privacy": "on"}
+
+
+@override_settings(FILE_KEY=KEY)
+class PortalTests(TestCase):
+    def test_anonymous_home_offers_signup_and_login(self):
+        r = self.client.get("/")
+        self.assertContains(r, "Create your free account")
+        self.assertContains(r, "/login/")
+
+    def test_signup_clears_unfinished_flow(self):
+        r = self.client.get("/signup/")
+        self.assertTrue(r["Location"].startswith("https://id.legasinstitute.com/flows/-/cancel/?next="))
+
+    def test_protected_pages_need_login(self):
+        for url in ("/dashboard/", "/courses/", "/documents/", "/me/", "/onboarding/"):
+            r = self.client.get(url)
+            self.assertEqual(r.status_code, 302, url)
+            self.assertIn("/login/", r["Location"])
+
+    def test_new_learner_must_onboard_first(self):
+        u, s = make_user(onboarded=False)
+        self.client.force_login(u)
+        self.assertRedirects(self.client.get("/dashboard/"), "/onboarding/")
+        self.assertRedirects(self.client.get("/courses/"), "/onboarding/")
+        r = self.client.post("/courses/it-support/start/")
+        self.assertRedirects(r, "/onboarding/", fetch_redirect_response=False)
+
+    def test_onboarding_saves_and_records_consent(self):
+        u, s = make_user(onboarded=False)
+        self.client.force_login(u)
+        r = self.client.post("/onboarding/", ONBOARD)
+        self.assertRedirects(r, "/dashboard/")
+        s.refresh_from_db()
+        self.assertTrue(s.onboarded)
+        self.assertIsNotNone(s.accepted_terms_at)
+        self.assertEqual(s.last_name, "Sesay")
+        self.assertTrue(s.student_number.startswith("LIL-"))
+        self.assertContains(self.client.get("/dashboard/"), s.student_number)
+
+    def test_onboarding_rejects_under_17_and_missing_consent(self):
+        u, s = make_user(onboarded=False)
+        self.client.force_login(u)
+        young = dict(ONBOARD, date_of_birth=f"{date.today().year - 15}-01-01")
+        self.assertContains(self.client.post("/onboarding/", young), "17 and over")
+        noconsent = {k: v for k, v in ONBOARD.items() if k != "accept_terms"}
+        r = self.client.post("/onboarding/", noconsent)
+        self.assertEqual(r.status_code, 200)
+        s.refresh_from_db()
+        self.assertFalse(s.onboarded)
+
+    def test_start_course_records_enrolment_and_goes_to_moodle(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        r = self.client.post("/courses/it-support/start/")
+        self.assertTrue(r["Location"].startswith("https://learn.legasinstitute.com/lil/start.php?wantsurl="))
+        self.assertIn("enrol.php%3Fcourse%3Dit-support", r["Location"])
+        self.assertTrue(Enrolment.objects.filter(student=s, course_id="it-support").exists())
+        self.assertEqual(self.client.post("/courses/not-a-course/start/").status_code, 404)
+        self.assertEqual(self.client.get("/courses/it-support/start/").status_code, 405)
+
+    def test_course_link_from_website_resumes_after_onboarding(self):
+        self.assertIn("/login/", self.client.get("/go/data-analysis/")["Location"])
+        u, s = make_user(onboarded=False)
+        self.client.force_login(u)
+        self.assertRedirects(self.client.get("/go/data-analysis/"), "/onboarding/")
+        r = self.client.post("/onboarding/", ONBOARD)
+        self.assertIn("enrol.php%3Fcourse%3Ddata-analysis", r["Location"])
+        self.assertTrue(Enrolment.objects.filter(student=s, course_id="data-analysis").exists())
+
+    def test_dashboard_recommends(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        r = self.client.get("/dashboard/")
+        self.assertContains(r, "Recommended for you")
+        self.assertContains(r, "Digital Essentials")
+
+    def test_document_upload_is_encrypted_and_cleaned(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        f = SimpleUploadedFile("photo.png", png_bytes(), content_type="image/png")
+        r = self.client.post("/documents/", {"kind": "wassce", "title": "WASSCE 2020", "year": 2020, "file": f})
+        self.assertRedirects(r, "/documents/")
+        d = Document.objects.get(student=s)
+        self.assertEqual(d.content_type, "image/jpeg")
+        from django.conf import settings
+        raw = (settings.MEDIA_ROOT / "documents" / d.stored_name).read_bytes()
+        self.assertNotIn(b"JFIF", raw[:64])  # stored encrypted
+        r = self.client.get(f"/documents/{d.pk}/")
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(r.content.startswith(b"\xff\xd8\xff"))
+        self.assertIn("attachment", r["Content-Disposition"])
+
+    def test_document_rejects_fake_and_active_files(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        fake = SimpleUploadedFile("cv.pdf", b"<html><script>alert(1)</script>", content_type="application/pdf")
+        self.assertContains(self.client.post("/documents/", {"kind": "other", "title": "x", "file": fake}), "Upload a PDF, JPG or PNG")
+        self.assertFalse(Document.objects.exists())
+
+    def test_other_learners_cannot_open_documents_staff_are_audited(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        self.client.post("/documents/", {"kind": "degree", "title": "BSc", "file": SimpleUploadedFile("d.png", png_bytes())})
+        d = Document.objects.get()
+        other, _ = make_user("other@example.test")
+        self.client.force_login(other)
+        self.assertEqual(self.client.get(f"/documents/{d.pk}/").status_code, 404)
+        self.assertEqual(self.client.post(f"/documents/{d.pk}/delete/").status_code, 404)
+        staff, _ = make_user("staff@example.test", staff=True)
+        self.client.force_login(staff)
+        self.assertEqual(self.client.get(f"/documents/{d.pk}/").status_code, 200)
+        self.assertTrue(AuditEvent.objects.filter(action="document_viewed_by_staff", student=s).exists())
+
+    def test_learner_can_delete_document_and_request_account_deletion(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        self.client.post("/documents/", {"kind": "degree", "title": "BSc", "file": SimpleUploadedFile("d.png", png_bytes())})
+        d = Document.objects.get()
+        self.client.post(f"/documents/{d.pk}/delete/")
+        self.assertFalse(Document.objects.exists())
+        self.client.post("/me/delete/")
+        s.refresh_from_db()
+        self.assertIsNotNone(s.deletion_requested_at)
+
+    def test_data_export(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        r = self.client.get("/me/data/")
+        data = json.loads(r.content)
+        self.assertEqual(data["student_number"], s.student_number)
+        self.assertNotIn("sub", data["profile"])
+
+    def test_internal_api_needs_key_and_is_never_public(self):
+        u, s = make_user()
+        url = "/internal/learner?email=AMA@example.test"
+        self.assertEqual(self.client.get(url).status_code, 404)
+        self.assertEqual(self.client.get(url, HTTP_X_LIL_KEY="wrong").status_code, 404)
+        self.assertEqual(self.client.get(url, HTTP_X_LIL_KEY="test-internal", HTTP_CF_CONNECTING_IP="1.2.3.4").status_code, 404)
+        r = self.client.get(url, HTTP_X_LIL_KEY="test-internal")
+        self.assertEqual(r.json()["onboarded"], True)
+        self.assertEqual(r.json()["last_name"], "Kamara")
+
+    def test_security_headers(self):
+        r = self.client.get("/")
+        self.assertIn("default-src 'self'", r["Content-Security-Policy"])
+        self.assertEqual(r["X-Frame-Options"], "DENY")
+
+    def test_logout_is_post_only(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        self.assertEqual(self.client.get("/logout/").status_code, 405)
+        r = self.client.post("/logout/")
+        self.assertIn("/end-session/", r["Location"])
+
+
+class StaticBuildTests(TestCase):
+    def test_every_template_static_reference_exists(self):
+        import re
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent / "students"
+        refs = set()
+        for t in (root / "templates").rglob("*.html"):
+            refs |= set(re.findall(r"{% static '([^']+)' %}", t.read_text()))
+        for r in refs:
+            self.assertTrue((root / "static" / r).exists(), r)
+
+
+class BackendTests(TestCase):
+    def test_learner_and_staff_flags(self):
+        b = LilOIDCBackend()
+        learner = b.create_user({"sub": "abc", "email": "l@example.test", "name": "Musa Conteh", "groups": ["lil-learner"]})
+        self.assertFalse(learner.is_staff)
+        self.assertEqual(learner.student.last_name, "Conteh")
+        tutor = b.create_user({"sub": "t1", "email": "t@example.test", "groups": ["lil-tutor"]})
+        self.assertTrue(tutor.is_staff)
+        self.assertFalse(tutor.is_superuser)
+        self.assertTrue(tutor.has_perm("students.view_student"))
+        admin = b.create_user({"sub": "a1", "email": "a@example.test", "groups": ["lil-admin"]})
+        self.assertTrue(admin.is_superuser)
+        b.update_user(tutor, {"sub": "t1", "email": "t@example.test", "groups": ["lil-learner"]})
+        self.assertFalse(tutor.is_staff)  # losing the group removes staff access on next sign-in

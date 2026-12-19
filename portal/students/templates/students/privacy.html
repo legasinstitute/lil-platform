@@ -1,0 +1,26 @@
+{% extends "students/base.html" %}
+{% block title %}Privacy notice{% endblock %}
+{% block content %}
+<article class="prose">
+<h1>Privacy notice</h1>
+<p class="meta">Legas Institute of Learning (LIL), Freetown, Sierra Leone. Contact: <a href="mailto:legasinstitute@gmail.com">legasinstitute@gmail.com</a></p>
+<h2>What we collect</h2>
+<ul>
+<li>Your LIL account: name, email address, and either a password (stored only as a secure hash) or your Google sign-in.</li>
+<li>Your enrolment form: names, date of birth, optional gender and phone, country and city, education, work, goals and how you heard about us.</li>
+<li>Your learning: the courses you start, your work, quiz results and certificates.</li>
+<li>Documents you choose to upload (optional): results, certificates, diplomas or degrees.</li>
+<li>Security records: sign-in times and network addresses, kept to protect accounts.</li>
+</ul>
+<h2>Why</h2>
+<p>To run your courses, issue and verify your certificates, suggest suitable courses, keep accounts safe, and improve LIL. We do not sell your data and we do not use it for advertising.</p>
+<h2>Who can see it</h2>
+<p>You, and LIL staff who need it for their role. Staff must sign in with a passkey. Every time staff open one of your documents it is recorded. Our servers are in the European Union (Hetzner, Finland); web traffic passes through Cloudflare; email is sent through Brevo; if you choose Google sign-in, Google confirms who you are.</p>
+<h2>How we protect it</h2>
+<p>Encrypted connections everywhere, encrypted document storage, nightly backups, strict access control, and automatic security updates.</p>
+<h2>How long we keep it</h2>
+<p>While your account is active. If you delete your account we remove your documents at once and your account and course records within 30 days, except the minimum record needed to verify a certificate we already issued.</p>
+<h2>Your choices</h2>
+<p>You can see and correct your profile, download your data, delete your documents, and delete your account, all from your <a href="{% url 'profile' %}">profile</a>. Questions or complaints: write to us at the address above.</p>
+</article>
+{% endblock %}

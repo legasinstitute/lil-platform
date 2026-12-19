@@ -123,7 +123,7 @@ def main():
     time.sleep(5)  # wrong codes are throttled for a few seconds
     ch = s.send("ak-stage-authenticator-email", code=code.group(1) if code else "")
     to = ch.get("to", "")
-    check("right code finishes sign-up and returns to Moodle", comp(ch) == "xak-flow-redirect" and to.endswith("/lil/start.php"), json.dumps(ch)[:300])
+    check("right code finishes sign-up and goes to the portal", comp(ch) == "xak-flow-redirect" and to.startswith("https://my.legasinstitute.com/login/"), json.dumps(ch)[:300])
     out = ak_shell(
         "from authentik.core.models import User; from authentik.stages.authenticator_email.models import EmailDevice; "
         f"u=User.objects.get(username='{user}'); print('ACTIVE', u.is_active, 'GROUPS', [g.name for g in u.groups.all()], 'TYPE', u.type, 'PATH', u.path)")
@@ -195,7 +195,7 @@ def main():
     check("reset link works in another browser", comp(ch) == "ak-stage-prompt", json.dumps(ch)[:300])
     new_pw = "Lil-" + secrets.token_urlsafe(14)
     ch = s9.send("ak-stage-prompt", password=new_pw, password_repeat=new_pw)
-    check("new password saved, learner sent to Moodle", comp(ch) == "xak-flow-redirect" and ch.get("to", "").endswith("/lil/start.php"), json.dumps(ch)[:300])
+    check("new password saved, learner sent to the portal", comp(ch) == "xak-flow-redirect" and ch.get("to", "").startswith("https://my.legasinstitute.com/login/"), json.dumps(ch)[:300])
     s10 = Session()
     s10.start("default-authentication-flow")
     s10.send("ak-stage-identification", uid_field=user)

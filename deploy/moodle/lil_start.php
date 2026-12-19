@@ -32,12 +32,7 @@ $returnurl = new moodle_url('/auth/oauth2/login.php', ['wantsurl' => $wantsurl, 
 $client = \core\oauth2\api::get_user_oauth_client($issuer, $returnurl);
 $url = $client->get_login_url()->out(false);
 if ($action === 'signup') {
-    // Sign-up ends with email confirmation, often in another browser, so it cannot resume this request.
-    // Remember where the learner was heading; the sign-up flow returns them here, signed in.
-    setcookie('lil_wants', $wantsurl, ['expires' => time() + 86400, 'path' => '/', 'secure' => is_https(), 'httponly' => true, 'samesite' => 'Lax']);
-    $parts = parse_url($url);
-    // Go through authentik's cancel endpoint first: it drops any half-finished sign-up kept in the browser
-    // (for example one abandoned at the code step), so "Create account" always starts clean.
-    $url = $parts['scheme'] . '://' . $parts['host'] . '/flows/-/cancel/?next=' . rawurlencode('/if/flow/lil-learner-signup/');
+    // New learners create their account and complete enrolment in the learner portal.
+    redirect((getenv('PORTAL_PUBLIC_URL') ?: 'https://my.legasinstitute.com') . '/signup/');
 }
 redirect($url);

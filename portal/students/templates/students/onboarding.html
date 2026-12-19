@@ -1,0 +1,30 @@
+{% extends "students/base.html" %}
+{% block title %}Enrolment{% endblock %}
+{% block content %}
+<h1>Student enrolment</h1>
+<p class="lead">Welcome! Before your first course, please complete your enrolment. Fields marked <span class="req">*</span> are required.</p>
+<form method="post" class="form" novalidate>{% csrf_token %}
+{% for e in form.non_field_errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+<fieldset><legend>About you</legend>
+<div class="cols">{% include "students/_field.html" with field=form.first_name %}{% include "students/_field.html" with field=form.middle_name %}{% include "students/_field.html" with field=form.last_name %}</div>
+<div class="cols">{% include "students/_field.html" with field=form.preferred_name %}{% include "students/_field.html" with field=form.date_of_birth %}{% include "students/_field.html" with field=form.gender %}</div>
+<div class="cols">{% include "students/_field.html" with field=form.phone %}{% include "students/_field.html" with field=form.country %}{% include "students/_field.html" with field=form.city %}</div>
+</fieldset>
+<fieldset><legend>Your education and work</legend>
+<div class="cols">{% include "students/_field.html" with field=form.education_level %}{% include "students/_field.html" with field=form.institution %}{% include "students/_field.html" with field=form.employment %}</div>
+</fieldset>
+<fieldset><legend>Your goals</legend>
+<div class="cols">{% include "students/_field.html" with field=form.goal %}{% include "students/_field.html" with field=form.hours_per_week %}{% include "students/_field.html" with field=form.device %}</div>
+{% include "students/_field.html" with field=form.interests %}
+{% include "students/_field.html" with field=form.heard_from %}
+</fieldset>
+<fieldset><legend>Agreements</legend>
+<p>Please read the <a href="{% url 'terms' %}" target="_blank" rel="noopener">learner terms</a> and the <a href="{% url 'privacy' %}" target="_blank" rel="noopener">privacy notice</a>.</p>
+{% include "students/_field.html" with field=form.accept_terms %}
+{% include "students/_field.html" with field=form.accept_privacy %}
+{% include "students/_field.html" with field=form.news_opt_in %}
+</fieldset>
+<p><button class="btn" type="submit">Complete enrolment</button></p>
+<p class="meta">After enrolling you can also add school results (WASSCE), certificates, diplomas or degrees. That is optional.</p>
+</form>
+{% endblock %}

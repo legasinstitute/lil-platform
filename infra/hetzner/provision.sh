@@ -89,6 +89,12 @@ if [ ! -f "$ENVF" ]; then
 fi
 grep -q '^BACKUP_PASSPHRASE=' "$ENVF" || echo "BACKUP_PASSPHRASE=$(gen)$(gen)" >> "$ENVF"
 grep -q '^MOODLE_OIDC_SECRET=' "$ENVF" || echo "MOODLE_OIDC_SECRET=$(gen)$(gen)" >> "$ENVF"
+# Learner portal (my.legasinstitute.com)
+grep -q '^PORTAL_SECRET_KEY=' "$ENVF" || echo "PORTAL_SECRET_KEY=$(gen)$(gen)" >> "$ENVF"
+grep -q '^PORTAL_DB_PASS=' "$ENVF" || echo "PORTAL_DB_PASS=$(gen)" >> "$ENVF"
+grep -q '^PORTAL_OIDC_SECRET=' "$ENVF" || echo "PORTAL_OIDC_SECRET=$(gen)$(gen)" >> "$ENVF"
+grep -q '^PORTAL_INTERNAL_KEY=' "$ENVF" || echo "PORTAL_INTERNAL_KEY=$(gen)$(gen)" >> "$ENVF"
+grep -q '^PORTAL_FILE_KEY=' "$ENVF" || echo "PORTAL_FILE_KEY=$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '\n')" >> "$ENVF"
 setkey() { if [ -s "$2" ]; then v=$(cat "$2"); sed -i "s|^$1=.*|$1=$v|" "$ENVF"; rm -f "$2"; fi; }
 setkey SMTP_KEY /root/.lil-smtp-key
 setkey CLOUDFLARE_TUNNEL_TOKEN /root/.lil-tunnel-token
@@ -114,8 +120,10 @@ umask 022
 cd "$LIL/deploy"
 PROFILE=""
 grep -q '^CLOUDFLARE_TUNNEL_TOKEN=CHANGE_ME' .env || PROFILE="--profile public"
-docker compose $PROFILE build -q moodle
-docker compose up -d --wait --wait-timeout 600 postgres moodle authentik-server authentik-worker site
+docker compose $PROFILE build -q moodle portal
+docker compose up -d --wait --wait-timeout 600 postgres
+sh "$LIL/deploy/postgres/ensure-portal.sh"
+docker compose up -d --wait --wait-timeout 600 postgres moodle authentik-server authentik-worker site portal
 
 if [ ! -f /srv/lil/.moodle-installed ]; then
   docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/install_database.php \
@@ -158,12 +166,16 @@ note "nightly backups at 02:15 to /srv/lil/backups (plus Hetzner server backups)
 # ---------- health ----------
 m=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php || true)
 a=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9000/-/health/live/ || true)
-note "health: Moodle login page HTTP $m; authentik HTTP $a; public tunnel: ${PROFILE:+on}${PROFILE:-off}"
+p=$(docker compose exec -T portal python3 -c "import urllib.request; print(urllib.request.urlopen('http://127.0.0.1:8000/healthz').status)" 2>/dev/null || echo down)
+g=$(docker compose exec -T moodle php -r 'echo @file_get_contents("http://portal:8000/healthz") ?: "unreachable";' 2>/dev/null || true)
+note "health: Moodle login page HTTP $m; authentik HTTP $a; portal $p; Moodle->portal $g; public tunnel: ${PROFILE:+on}${PROFILE:-off}"
 if [ -n "$PROFILE" ]; then
   sleep 20
   pl=$(curl -s -o /dev/null -w '%{http_code}' https://learn.legasinstitute.com/login/index.php || true)
   pi=$(curl -s -o /dev/null -w '%{http_code}' https://id.legasinstitute.com/-/health/live/ || true)
   ps=$(curl -s -o /dev/null -w "%{http_code}" https://legasinstitute.com/ || true)
-  note "public: site HTTP $ps; learn HTTP $pl; id HTTP $pi"
+  pm=$(curl -s -o /dev/null -w "%{http_code}" https://my.legasinstitute.com/healthz || true)
+  pli=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://my.legasinstitute.com/login/ | cut -c1-90 || true)
+  note "public: site HTTP $ps; learn HTTP $pl; id HTTP $pi; portal HTTP $pm; portal login -> $pli"
 fi
 note "disk: $(df -h / | awk 'NR==2{print $5" used of "$2}'); memory: $(free -m | awk '/Mem/{print $3"/"$2" MB"}')"

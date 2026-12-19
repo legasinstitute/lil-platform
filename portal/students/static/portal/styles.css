@@ -1,0 +1,44 @@
+/* LIL public site. Tokens follow the LIL design system (teal, coral, sand; Fraunces, Atkinson Hyperlegible, JetBrains Mono). */
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{--sand:#FBF6EE;--sand-2:#F3EADB;--line:#E8DCC6;--ink:#1C2B29;--ink-soft:#45544F;--teal:#0E6B66;--teal-deep:#0A504C;--teal-soft:#D7ECE8;--coral:#E8735A;--coral-strong:#B5442A;--surface:#FFFFFF;
+--sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;--serif:"Fraunces",Georgia,serif;--radius:.75rem}
+@media (prefers-color-scheme:dark){:root{--sand:#0B1A18;--sand-2:#0E1F1D;--line:#1F3a36;--ink:#F4EEE4;--ink-soft:#C9C2B6;--teal:#4FB8AD;--teal-deep:#7CCFC5;--teal-soft:#173733;--coral:#F4A28C;--coral-strong:#F4A28C;--surface:#102321}}
+*{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;background:var(--sand);color:var(--ink);font:1.0625rem/1.65 var(--sans)}
+a{color:var(--teal)}a:hover{color:var(--teal-deep)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.5rem 1rem;z-index:10}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header.site{border-bottom:1px solid var(--line);background:var(--sand)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.5rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;color:var(--ink);font-family:var(--serif);font-weight:600;font-size:1.15rem}
+.brand img{width:2.5rem;height:2.5rem}
+nav ul{display:flex;gap:1.25rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:700;color:var(--ink)}nav a[aria-current=page]{color:var(--teal);text-decoration:underline;text-underline-offset:.3em}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.2;color:var(--ink)}
+h1{font-size:clamp(2rem,4.5vw,3.25rem);margin:.2em 0 .4em}h2{font-size:1.75rem;margin:2.5rem 0 1rem}h3{font-size:1.2rem;margin:0 0 .4rem}
+.hero{padding:4rem 0 3rem}
+.hero p.lead{font-size:1.25rem;color:var(--ink-soft);max-width:42rem}
+.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:700;padding:.8rem 1.3rem;border-radius:var(--radius);text-decoration:none}
+.btn:hover{background:var(--teal-deep);color:#fff}
+@media (prefers-color-scheme:dark){.btn,.btn:hover{color:#0B1A18}}
+.btn.ghost{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.grid{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;display:flex;flex-direction:column;gap:.5rem}
+.card .meta{color:var(--ink-soft);font-size:.95rem}
+.tag{display:inline-block;background:var(--teal-soft);color:var(--teal-deep);border-radius:999px;padding:.1rem .7rem;font-size:.85rem;font-weight:700}
+.tag.coral{background:transparent;border:1px solid var(--coral-strong);color:var(--coral-strong)}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--coral);color:#fff;font-weight:700;margin-bottom:.5rem}
+.weeks{list-style:none;padding:0;display:grid;gap:.75rem}
+.weeks>li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:.5rem;padding:.9rem 1.1rem}
+.weeks>li ul{margin:.3rem 0 0;padding-left:1.2rem;color:var(--ink-soft)}
+footer.site{margin-top:4rem;border-top:1px solid var(--line);padding:2rem 0;color:var(--ink-soft);font-size:.95rem}
+footer.site .wrap{display:flex;gap:2rem;justify-content:space-between;flex-wrap:wrap}
+.note{background:var(--sand-2);border-radius:var(--radius);padding:1rem 1.2rem}
+
+.account{margin:0;display:flex;gap:.5rem;flex-wrap:wrap}.btn.small{padding:.5rem .9rem;font-size:.95rem}

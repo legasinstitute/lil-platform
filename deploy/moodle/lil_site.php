@@ -35,10 +35,11 @@ if ($cat) {
 set_config('frontpage', '6');            // Visitors: all courses.
 set_config('frontpageloggedin', '5,6');  // Signed in: my courses, then all courses.
 $start = (new moodle_url('/lil/start.php'))->out(false);
+$portal = getenv('PORTAL_PUBLIC_URL') ?: 'https://my.legasinstitute.com';
 $html = '<div class="lil-hero" style="padding:1.5rem 0">'
     . '<h2>Free, hands-on technology courses</h2>'
     . '<p>Create your free LIL account in two minutes, confirm your email, and start any course.</p>'
-    . '<p><a class="btn btn-primary btn-lg me-2 mb-2" href="' . $start . '?action=signup">Create your free account</a>'
+    . '<p><a class="btn btn-primary btn-lg me-2 mb-2" href="' . $portal . '/signup/">Create your free account</a>'
     . '<a class="btn btn-outline-primary btn-lg mb-2" href="' . $start . '">Log in</a></p>'
     . '<p class="small">One account for everything at LIL. Forgot your password? <a href="' . $idp . '/if/flow/lil-recovery/">Reset it here</a>.</p>'
     . '</div>';
@@ -53,7 +54,7 @@ course_get_format(SITEID)->update_course_format_options(['numsections' => 1]);
 // Sign-in help
 set_config('forgottenpasswordurl', $idp . '/if/flow/lil-recovery/');
 set_config('auth_instructions', '<p><strong>New to LIL?</strong> One free account opens every course.</p>'
-    . '<p><a class="btn btn-primary btn-lg me-2 mb-2" href="' . $start . '?action=signup">Create your free account</a>'
+    . '<p><a class="btn btn-primary btn-lg me-2 mb-2" href="' . $portal . '/signup/">Create your free account</a>'
     . '<a class="btn btn-outline-primary btn-lg mb-2" href="' . $start . '">Log in with your LIL account</a></p>');
 set_config('forcelogin', 0);
 set_config('authloginviaemail', 1);

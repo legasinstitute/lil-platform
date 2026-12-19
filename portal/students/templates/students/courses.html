@@ -1,0 +1,7 @@
+{% extends "students/base.html" %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<h1>All courses</h1>
+<p class="lead">Every course is free, hands-on, and ends with proof you can show an employer.</p>
+<div class="grid">{% for c in courses %}{% include "students/_course.html" with c=c started=False why="" %}{% endfor %}</div>
+{% endblock %}

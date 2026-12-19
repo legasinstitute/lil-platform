@@ -1,0 +1,37 @@
+/* Learner portal additions to the LIL public site styles. */
+.lead{font-size:1.15rem;color:var(--ink-soft);max-width:44rem}
+.meta{color:var(--ink-soft);font-size:.95rem}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap}
+form.inline{display:inline;margin:0}
+.flash{background:var(--teal-soft);color:var(--teal-deep);border-radius:var(--radius);padding:.8rem 1rem;margin:1.25rem 0 0;font-weight:700}
+.flash.error{background:#fde7e1;color:var(--coral-strong)}
+.form{max-width:56rem}
+fieldset{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:1rem 1.25rem 1.25rem;margin:1.25rem 0}
+legend{font-family:var(--serif);font-weight:600;font-size:1.15rem;padding:0 .4rem}
+.cols{display:grid;gap:0 1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.field{display:flex;flex-direction:column;gap:.3rem;margin:.6rem 0}
+.field label{font-weight:700}
+.field.check{flex-direction:row;align-items:flex-start;gap:.6rem}.field.check label{font-weight:400}
+.field input:not([type=checkbox]),.field select{font:inherit;padding:.65rem .75rem;border:1px solid #b9ab92;border-radius:.5rem;background:var(--sand);color:var(--ink);min-height:2.9rem;width:100%}
+.field input[type=checkbox]{width:1.3rem;height:1.3rem;margin-top:.2rem;accent-color:var(--teal)}
+.field input:focus-visible,.field select:focus-visible{outline:3px solid var(--coral);outline-offset:1px}
+.has-error input,.has-error select{border-color:var(--coral-strong)}
+.error{color:var(--coral-strong);font-weight:700;margin:0}
+.help{margin:0;color:var(--ink-soft);font-size:.9rem}
+.req{color:var(--coral-strong)}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+button.btn.ghost{border:2px solid var(--teal)}
+.btn.danger{background:var(--coral-strong)}
+button.link{background:none;border:0;color:var(--coral-strong);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+.card .why{background:var(--sand-2);border-radius:.5rem;padding:.5rem .7rem;font-size:.95rem;margin:0}
+.card form{margin-top:auto}
+.welcome{padding:2rem 0 0}
+table.docs{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);margin:1rem 0}
+table.docs th,table.docs td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+.row-actions{white-space:nowrap;display:flex;gap:.9rem}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+details.danger{border:1px solid var(--coral-strong);border-radius:var(--radius);padding:.8rem 1rem;max-width:40rem}
+details.danger summary{cursor:pointer;font-weight:700;color:var(--coral-strong)}
+.prose{max-width:44rem}.prose li{margin:.4rem 0}
+@media (max-width:40rem){header.site nav ul{gap:.8rem}.row-actions{flex-direction:column;gap:.3rem}}
