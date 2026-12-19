@@ -98,11 +98,13 @@ jobs:
           echo "$loc"; echo "$loc" | grep -qx "https://my.legasinstitute.com/signup/"
           loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/start.php")
           echo "$loc"; echo "$loc" | grep -q "^https://id.example.test/application/o/authorize/"
-          curl -sL -c /tmp/cj -b /tmp/cj -o /tmp/home.html -w 'home: %{http_code} %{url_effective}\n' "http://localhost:8080/?redirect=0"
+          curl -s -o /tmp/home.html "http://localhost:8080/login/index.php?loginredirect=0"
           grep -q "Create your free account" /tmp/home.html || { grep -o '<title>[^<]*' /tmp/home.html; exit 1; }
+          loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/login/index.php"); echo "login page -> $loc"
+          echo "$loc" | grep -q "/lil/start.php"
       - name: Check Moodle answers with the LIL theme
         run: |
-          for i in $(seq 1 30); do curl -fsS http://localhost:8080/login/index.php -o login.html && break; sleep 5; done
+          for i in $(seq 1 30); do curl -fsS "http://localhost:8080/login/index.php?loginredirect=0" -o login.html && break; sleep 5; done
           grep -q "styles.php/lil/" login.html || { echo "LIL theme not active"; grep -o 'styles.php/[a-z_]*/' login.html | head; head -c 2000 login.html; exit 1; }
           code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/composer.json); test "$code" != "200"
           code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/config.php); test "$code" = "200" -o "$code" = "403" -o "$code" = "404"

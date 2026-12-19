@@ -56,6 +56,13 @@ def home(request):
 
 
 def signup(request):
+    """Choose how to create the account: Google (one tap) or email with a 6-digit code."""
+    if request.user.is_authenticated:
+        return redirect("home")
+    return render(request, "students/signup.html")
+
+
+def signup_email(request):
     # Clear any half-finished sign-up kept in the browser, then open the sign-up form.
     return redirect(f"{settings.IDP_URL}/flows/-/cancel/?next=" + quote("/if/flow/lil-learner-signup/", safe=""))
 
@@ -246,6 +253,22 @@ def internal_learner(request):
         return JsonResponse({"found": False, "onboarded": False})
     return JsonResponse({"found": True, "onboarded": s.onboarded, "student_number": s.student_number,
                          "first_name": s.first_name, "last_name": s.last_name, "country": s.country, "city": s.city})
+
+
+@require_GET
+def whoami(request):
+    """For the public website header: is the visitor signed in, and what do we call them? First name only."""
+    origin = request.headers.get("Origin", "")
+    signed_in = request.user.is_authenticated
+    s = student_of(request) if signed_in else None
+    resp = JsonResponse({"signed_in": signed_in, "name": s.display_name if s and s.onboarded else "",
+                         "onboarded": bool(s and s.onboarded)})
+    if origin in settings.SITE_ORIGINS:
+        resp["Access-Control-Allow-Origin"] = origin
+        resp["Access-Control-Allow-Credentials"] = "true"
+    resp["Vary"] = "Origin, Cookie"
+    resp["Cache-Control"] = "private, no-store"
+    return resp
 
 
 def healthz(request):

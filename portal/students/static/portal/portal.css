@@ -35,3 +35,23 @@ details.danger{border:1px solid var(--coral-strong);border-radius:var(--radius);
 details.danger summary{cursor:pointer;font-weight:700;color:var(--coral-strong)}
 .prose{max-width:44rem}.prose li{margin:.4rem 0}
 @media (max-width:40rem){header.site nav ul{gap:.8rem}.row-actions{flex-direction:column;gap:.3rem}}
+main.wrap{padding-top:1.5rem;padding-bottom:3rem}
+.brand-short{display:none}
+.error-summary{border:3px solid var(--coral-strong);border-radius:var(--radius);background:#fff;padding:1rem 1.25rem;margin:1.25rem 0;max-width:56rem}
+.error-summary h2{margin:0 0 .5rem;font-size:1.2rem}
+.error-summary ul{margin:0;padding-left:1.2rem}.error-summary a{color:var(--coral-strong);font-weight:700}
+@media (max-width:40rem){
+  header.site .wrap{gap:.5rem .75rem;min-height:3.75rem}
+  .brand-full{display:none}.brand-short{display:inline}
+  header.site nav{order:3;width:100%;overflow-x:auto}
+  header.site nav ul{flex-wrap:nowrap;gap:1rem;padding-bottom:.5rem}
+  header.site nav a{white-space:nowrap}
+}
+.card .tag{align-self:flex-start}
+@media (max-width:40rem){header.site nav ul{justify-content:space-between;gap:.75rem}header.site nav a{font-size:.95rem}}
+.narrow{max-width:40rem}
+.choices{display:grid;gap:1rem;margin:1.5rem 0}
+.choice{display:block;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.25rem;text-decoration:none;color:var(--ink)}
+.choice:hover,.choice:focus-visible{border-color:var(--teal)}
+.choice-title{display:block;font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--teal);margin-bottom:.25rem}
+.choice-text{display:block;color:var(--ink-soft)}

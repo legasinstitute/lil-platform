@@ -46,8 +46,13 @@ class PortalTests(TestCase):
         self.assertContains(r, "Create your free account")
         self.assertContains(r, "/login/")
 
-    def test_signup_clears_unfinished_flow(self):
+    def test_signup_offers_google_and_email(self):
         r = self.client.get("/signup/")
+        self.assertContains(r, "Continue with Google")
+        self.assertContains(r, "/signup/email/")
+
+    def test_signup_clears_unfinished_flow(self):
+        r = self.client.get("/signup/email/")
         self.assertTrue(r["Location"].startswith("https://id.legasinstitute.com/flows/-/cancel/?next="))
 
     def test_protected_pages_need_login(self):
@@ -105,6 +110,20 @@ class PortalTests(TestCase):
         r = self.client.post("/onboarding/", ONBOARD)
         self.assertIn("enrol.php%3Fcourse%3Ddata-analysis", r["Location"])
         self.assertTrue(Enrolment.objects.filter(student=s, course_id="data-analysis").exists())
+
+    def test_recommendations_respect_prerequisites(self):
+        from students.catalogue import recommend
+        u, s = make_user()
+        s.interests = "cybersecurity"; s.save()
+        picks = recommend(s)
+        ids = [c["id"] for c, _ in picks]
+        self.assertNotIn("security-operations", ids)  # needs Computing Core first
+        self.assertNotIn("grc-privacy", ids)  # needs Digital Essentials first
+        self.assertEqual(ids[0], "digital-essentials")
+        picks = recommend(s, enrolled_ids=["digital-essentials"])
+        self.assertIn("grc-privacy", [c["id"] for c, _ in picks])
+        s.education_level = "bachelor"; s.save()
+        self.assertIn("grc-privacy", [c["id"] for c, _ in recommend(s)])
 
     def test_dashboard_recommends(self):
         u, s = make_user()
@@ -178,6 +197,32 @@ class PortalTests(TestCase):
         r = self.client.get(url, HTTP_X_LIL_KEY="test-internal")
         self.assertEqual(r.json()["onboarded"], True)
         self.assertEqual(r.json()["last_name"], "Kamara")
+
+    def test_whoami_for_the_public_website(self):
+        r = self.client.get("/api/whoami", HTTP_ORIGIN="https://legasinstitute.com")
+        self.assertEqual(r.json(), {"signed_in": False, "name": "", "onboarded": False})
+        self.assertEqual(r["Access-Control-Allow-Origin"], "https://legasinstitute.com")
+        self.assertEqual(r["Access-Control-Allow-Credentials"], "true")
+        self.assertNotIn("Access-Control-Allow-Origin", self.client.get("/api/whoami", HTTP_ORIGIN="https://evil.example").headers)
+        u, s = make_user()
+        self.client.force_login(u)
+        d = self.client.get("/api/whoami", HTTP_ORIGIN="https://www.legasinstitute.com").json()
+        self.assertEqual(d, {"signed_in": True, "name": "Ama", "onboarded": True})
+
+    def test_signed_in_logo_stays_in_the_portal_and_session_rolls(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        r = self.client.get("/dashboard/")
+        self.assertContains(r, '<a class="brand" href="/">')
+        self.assertIn("lil_portal", r.cookies)  # session refreshed on every visit (14 days of inactivity)
+
+    def test_onboarding_defaults_country_and_shows_error_summary(self):
+        u, s = make_user(onboarded=False)
+        self.client.force_login(u)
+        self.assertContains(self.client.get("/onboarding/"), '<option value="Sierra Leone" selected>')
+        r = self.client.post("/onboarding/", {"first_name": "A"})
+        self.assertContains(r, 'class="error-summary"')
+        self.assertContains(r, 'href="#id_last_name"')
 
     def test_security_headers(self):
         r = self.client.get("/")

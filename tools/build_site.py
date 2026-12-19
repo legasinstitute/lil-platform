@@ -23,7 +23,9 @@ PORTAL = "https://my.legasinstitute.com/"
 START = PORTAL + "login/"
 SIGNUP = PORTAL + "signup/"
 ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "grc-privacy", "data-analysis", "computing-core", "security-operations"]
-ENTRY = {"open": "Open to everyone", "essentials": "After Digital Essentials (or a placement check)", "computing-core": "After Computing Core"}
+ENTRY = {"open": "Open to everyone", "essentials": "After Digital Essentials (or a placement check)",
+         "digital-essentials": "After Digital Essentials", "computing-core": "After Computing Core"}
+REQUIRES = {"open": None, "essentials": "digital-essentials", "digital-essentials": "digital-essentials", "computing-core": "computing-core"}
 LEVEL = {"digital-essentials": "Foundations", "online-safety": "Foundations", "ai-for-everyone": "Foundations", "productivity-office": "Foundations", "it-support": "Career path", "grc-privacy": "Career path", "data-analysis": "Career path", "computing-core": "Core", "security-operations": "Career path"}
 E = html.escape
 
@@ -48,7 +50,7 @@ def courses():
             weeks.append((_en(wy.get("title")), ms))
         weeks_n = int(str(c.get("weeks", 0)).split()[0])
         out.append({"id": cid, "title": _en(c.get("title")), "story": _en(c.get("story")), "outcomes": (c.get("outcomes") or {}).get("en", []),
-                    "award": _en(c.get("award")) or "Certificate of Participation", "entry": ENTRY.get(str(c.get("entry")), str(c.get("entry"))),
+                    "award": _en(c.get("award")) or "Certificate of Participation", "entry": ENTRY.get(str(c.get("entry")), str(c.get("entry"))), "requires": REQUIRES.get(str(c.get("entry"))),
                     "weeks": weeks_n, "level": LEVEL.get(cid, ""), "plan": weeks})
     return out
 
@@ -72,7 +74,7 @@ def page(title, body, current, depth=0):
 <header class="site"><div class="wrap">
 <a class="brand" href="{up}index.html"><img src="{up}logo.svg" alt="" width="40" height="40">Legas Institute of Learning</a>
 <nav aria-label="Main"><ul>{items}</ul></nav>
-<p class="account"><a class="btn ghost small" href="{START}">Log in</a> <a class="btn small" href="{SIGNUP}">Create free account</a></p>
+<p class="account" data-account><a class="btn ghost small" href="{START}">Log in</a> <a class="btn small" href="{SIGNUP}">Create free account</a></p>
 </div></header>
 <main id="main" class="wrap">
 {body}
@@ -81,6 +83,7 @@ def page(title, body, current, depth=0):
 <p>Legas Institute of Learning (LIL). Free online technology learning.<br>Course content is openly licensed (CC BY-SA 4.0) unless stated otherwise.</p>
 <p><a href="{up}verify.html">Verify a certificate</a> · <a href="{START}">Log in</a> · <a href="{SIGNUP}">Create free account</a></p>
 </div></footer>
+<script src="{up}account.js" defer></script>
 </body>
 </html>
 """
@@ -100,6 +103,7 @@ def build(out):
     (out / "courses").mkdir(parents=True)
     (out / "fonts").mkdir()
     shutil.copy(ROOT / "site" / "src" / "styles.css", out / "styles.css")
+    shutil.copy(ROOT / "site" / "src" / "account.js", out / "account.js")
     for f in ("logo.svg", "favicon.svg"):
         svg = (THEME / "pix" / f).read_text(encoding="utf-8")
         svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)

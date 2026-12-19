@@ -1,0 +1,19 @@
+{% extends "students/base.html" %}
+{% block title %}Create your free account{% endblock %}
+{% block content %}
+<section class="hero narrow">
+<h1>Create your free LIL account</h1>
+<p class="lead">One account for all LIL courses. Choose how you want to sign up.</p>
+<div class="choices">
+<a class="choice" href="{% url 'login' %}?next=/">
+<span class="choice-title">Continue with Google</span>
+<span class="choice-text">Fastest. On the next page, press <strong>Google</strong> and choose your Google account. No password to remember.</span>
+</a>
+<a class="choice" href="{% url 'signup_email' %}">
+<span class="choice-title">Sign up with email</span>
+<span class="choice-text">Choose a username and password. We email you a 6-digit code to confirm your address.</span>
+</a>
+</div>
+<p class="meta">Already have an account? <a href="{% url 'login' %}">Log in</a>.</p>
+</section>
+{% endblock %}

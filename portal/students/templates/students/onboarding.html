@@ -4,7 +4,7 @@
 <h1>Student enrolment</h1>
 <p class="lead">Welcome! Before your first course, please complete your enrolment. Fields marked <span class="req">*</span> are required.</p>
 <form method="post" class="form" novalidate>{% csrf_token %}
-{% for e in form.non_field_errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+{% include "students/_errors.html" %}
 <fieldset><legend>About you</legend>
 <div class="cols">{% include "students/_field.html" with field=form.first_name %}{% include "students/_field.html" with field=form.middle_name %}{% include "students/_field.html" with field=form.last_name %}</div>
 <div class="cols">{% include "students/_field.html" with field=form.preferred_name %}{% include "students/_field.html" with field=form.date_of_birth %}{% include "students/_field.html" with field=form.gender %}</div>
