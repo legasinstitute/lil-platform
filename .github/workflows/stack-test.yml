@@ -132,6 +132,7 @@ jobs:
       - name: Learner portal answers, and Moodle can reach it privately
         working-directory: deploy
         run: |
+          set -x
           curl -fsS http://127.0.0.1:8090/healthz
           curl -fsS http://127.0.0.1:8090/ | grep -q "Create your free account"
           loc=$(curl -s -o /dev/null -w '%{redirect_url}' http://127.0.0.1:8090/login/); echo "$loc"

@@ -8,7 +8,7 @@ COPY moodle/theme/lil /src/moodle/theme/lil
 RUN python3 tools/build_portal_courses.py --out /src/courses.json
 
 FROM docker.io/library/python:3.13.18-slim-trixie
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORTAL_COURSES=/app/courses.json PORTAL_MEDIA=/data
+ENV HOME=/tmp PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORTAL_COURSES=/app/courses.json PORTAL_MEDIA=/data
 RUN useradd --system --uid 10001 --home /app portal && mkdir -p /data && chown portal /data
 WORKDIR /app
 COPY portal/requirements.txt /app/requirements.txt
