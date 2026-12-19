@@ -58,11 +58,12 @@ jobs:
           api -X POST -d "{\"type\":\"linux64\",\"ssh_keys\":[$KID]}" "https://api.hetzner.cloud/v1/servers/$SID/actions/enable_rescue" > /dev/null
           api -X POST "https://api.hetzner.cloud/v1/servers/$SID/actions/reset" > /dev/null
           for i in $(seq 1 40); do sleep 10; ssh $O root@"$SERVER_IP" hostname 2>/dev/null | grep -qi rescue && break; done
-          ssh $O root@"$SERVER_IP" 'set -e; P=$(lsblk -lnpbo NAME,FSTYPE,SIZE | awk "\$2==\"ext4\"{print \$3, \$1}" | sort -n | tail -1 | cut -d" " -f2); mount "$P" /mnt; install -m 700 -d /mnt/root/.ssh; touch /mnt/root/.ssh/authorized_keys; chmod 600 /mnt/root/.ssh/authorized_keys'
+          # Clean up the copy written by mistake to the attached 100 GB volume (only our own file, dirs only if empty)
+          ssh $O root@"$SERVER_IP" 'set -e; mkdir -p /vol; mount /dev/sdb /vol && { rm -f /vol/root/.ssh/authorized_keys; rmdir /vol/root/.ssh /vol/root 2>/dev/null || true; umount /vol; }' || true
+          ssh $O root@"$SERVER_IP" 'set -e; P=$(blkid -L cloudimg-rootfs || echo /dev/sda1); mount "$P" /mnt; test -f /mnt/etc/os-release; install -m 700 -d /mnt/root/.ssh; touch /mnt/root/.ssh/authorized_keys; chmod 600 /mnt/root/.ssh/authorized_keys'
           ssh $O root@"$SERVER_IP" 'cat >> /mnt/root/.ssh/authorized_keys; sort -u -o /mnt/root/.ssh/authorized_keys /mnt/root/.ssh/authorized_keys' < ~/.ssh/id.pub
-          ssh $O root@"$SERVER_IP" 'lsblk -lno NAME,FSTYPE,SIZE,LABEL; findmnt -no SOURCE /mnt; wc -l < /mnt/root/.ssh/authorized_keys; ls -ld /mnt/root/.ssh; grep -hiE "^[[:space:]]*(PermitRootLogin|PasswordAuthentication|AuthorizedKeysFile|PubkeyAuthentication)" /mnt/etc/ssh/sshd_config /mnt/etc/ssh/sshd_config.d/*.conf; ls /mnt/etc/cloud/cloud.cfg.d' > diag.txt 2>/dev/null || true
+          ssh $O root@"$SERVER_IP" 'findmnt -no SOURCE /mnt; grep PRETTY /mnt/etc/os-release; wc -l < /mnt/root/.ssh/authorized_keys; grep -hiE "^[[:space:]]*(PermitRootLogin|PasswordAuthentication|PubkeyAuthentication)" /mnt/etc/ssh/sshd_config /mnt/etc/ssh/sshd_config.d/*.conf; umount /mnt' > diag.txt 2>/dev/null || true
           while read -r l; do echo "::notice title=diag::$l"; done < diag.txt
-          ssh $O root@"$SERVER_IP" 'umount /mnt' 
           echo "::notice title=bootstrap::key written from rescue system"
           api -X POST "https://api.hetzner.cloud/v1/servers/$SID/actions/reboot" > /dev/null
           out=""; for i in $(seq 1 40); do sleep 10; out=$(ssh $O root@"$SERVER_IP" '. /etc/os-release; echo $PRETTY_NAME' 2>/dev/null) && [ -n "$out" ] && ! echo "$out" | grep -qi rescue && break; out=""; done
