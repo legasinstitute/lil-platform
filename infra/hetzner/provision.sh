@@ -127,6 +127,11 @@ o=$(grep '^MOODLE_OIDC_SECRET=' .env | cut -d= -f2- | docker compose exec -T -u 
 note "SSO: $o"
 o=$(docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_site.php 2>&1 | tail -2 | tr '\n' ' ')
 note "Moodle home: $o"
+if [ -n "${PROFILE:-}" ]; then
+  a=$(curl -s -o /dev/null -w '%{redirect_url}' https://learn.legasinstitute.com/lil/start.php || true)
+  c=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$a" | cut -c1-120 || true)
+  note "Sign-in path: start -> ${a%%\?*} -> $c"
+fi
 docker compose logs --since 15m authentik-server 2>/dev/null | grep -iE 'invalid_request|malformed|"error"|token' | grep -v healthcheck | tail -4 | cut -c1-400 | sed 's/^/::warning title=aklog::/' || true
 docker compose exec -T authentik-worker ak shell -c "
 import os, time
