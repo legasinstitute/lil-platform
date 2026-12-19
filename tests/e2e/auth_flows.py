@@ -144,6 +144,11 @@ def main():
     ch = signup(s4, f"owner{tag}", squat_email, pw)
     check("real owner can still sign up with that email", comp(ch) == "ak-stage-authenticator-email", json.dumps(ch)[:300])
 
+    # 3b. Leaving sign-up half-way and pressing "Create account" again starts clean
+    s3.req("GET", f"{ARGS.ak}/flows/-/cancel/?next=" + urllib.parse.quote("/if/flow/lil-learner-signup/"))
+    ch = s3.start("lil-learner-signup")
+    check("returning to sign-up after leaving starts a fresh form", comp(ch) == "ak-stage-prompt", json.dumps(ch)[:300])
+
     # 4. Sign-in with username, then with email
     for label, uid in (("username", user), ("email", email)):
         s5 = Session()
