@@ -20,7 +20,7 @@ for s in EmailStage.objects.all():
 " 2>&1 | grep -E '^(evt|stage)|Error' | mask | sed 's/^/::notice title=diag::/'
 echo "::group::sign-in flow applicability"
 sleep 20
-docker compose logs --since 30m authentik-worker 2>/dev/null | grep -iE "hardening|blueprint.*(error|fail|invalid)|EntryInvalidError|ValidationError" | tail -8 | cut -c1-700 | mask
+for b in 45-lil-login-hardening 50-lil-learner-signup 70-lil-google; do echo "== $b"; docker compose exec -T authentik-worker ak apply_blueprint custom/$b.yaml 2>&1 | grep -v "Imported related module" | grep -iE "error|invalid|fail|success|warn" | tail -4 | cut -c1-900 | mask; done
 docker compose exec -T authentik-worker ak shell -c "
 from authentik.flows.models import Flow
 from authentik.policies.models import PolicyBinding
