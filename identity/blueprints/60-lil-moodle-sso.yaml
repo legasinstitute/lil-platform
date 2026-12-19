@@ -1,5 +1,5 @@
 # Single sign-on for Moodle (learn.legasinstitute.com) through OpenID Connect.
-# The client secret comes from the server's environment (MOODLE_OIDC_SECRET), never from this repository.
+# The client secret is set on the server from MOODLE_OIDC_SECRET by infra/hetzner/provision.sh, never from this repository.
 version: 1
 metadata:
   name: LIL - Moodle single sign-on
@@ -20,7 +20,7 @@ entries:
     attrs:
       client_type: confidential
       client_id: lil-moodle
-      client_secret: !Env [MOODLE_OIDC_SECRET, ""]
+      grant_types: [authorization_code, refresh_token]
       redirect_uris:
         - {matching_mode: strict, url: "https://learn.legasinstitute.com/admin/oauth2callback.php"}
       authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
