@@ -177,5 +177,9 @@ if [ -n "$PROFILE" ]; then
   pm=$(curl -s -o /dev/null -w "%{http_code}" https://my.legasinstitute.com/healthz || true)
   pli=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://my.legasinstitute.com/login/ | cut -c1-90 || true)
   note "public: site HTTP $ps; learn HTTP $pl; id HTTP $pi; portal HTTP $pm; portal login -> $pli"
+  t() { curl -s -o /dev/null -w '%{time_starttransfer}s' "$1" || echo "?"; }
+  note "speed (first byte, from the server through Cloudflare): site $(t https://legasinstitute.com/) / again $(t https://legasinstitute.com/); learn login $(t https://learn.legasinstitute.com/login/index.php); portal $(t https://my.legasinstitute.com/); id $(t https://id.legasinstitute.com/-/health/live/)"
+  m1=$(curl -s -o /dev/null -w '%{time_starttransfer}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php || true)
+  note "speed at origin (no network): Moodle login ${m1}s"
 fi
 note "disk: $(df -h / | awk 'NR==2{print $5" used of "$2}'); memory: $(free -m | awk '/Mem/{print $3"/"$2" MB"}')"
