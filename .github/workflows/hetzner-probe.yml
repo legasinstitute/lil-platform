@@ -64,8 +64,9 @@ jobs:
           ssh $O root@"$SERVER_IP" 'cat >> /mnt/root/.ssh/authorized_keys; sort -u -o /mnt/root/.ssh/authorized_keys /mnt/root/.ssh/authorized_keys' < ~/.ssh/id.pub
           # Second copy that cloud-init does not manage, read by sshd through a drop-in
           ssh $O root@"$SERVER_IP" 'set -e; install -m 755 -d /mnt/etc/ssh/authorized_keys.d; cat > /mnt/etc/ssh/authorized_keys.d/root; chmod 644 /mnt/etc/ssh/authorized_keys.d/root; printf "AuthorizedKeysFile .ssh/authorized_keys /etc/ssh/authorized_keys.d/%%u\n" > /mnt/etc/ssh/sshd_config.d/10-lil-keys.conf' < ~/.ssh/id.pub
-          ssh $O root@"$SERVER_IP" 'grep -iE "authorized|ssh" /mnt/var/log/cloud-init.log | tail -5' > ci.txt 2>/dev/null || true
-          while read -r l; do echo "::notice title=cloudinit::$l"; done < ci.txt
+          # Hetzner forces a root password change on first login, which blocks non-interactive key logins: clear the flag
+          ssh $O root@"$SERVER_IP" 'chroot /mnt chage -d "$(date +%F)" root && chroot /mnt chage -l root | head -2' > ch.txt 2>&1 || true
+          while read -r l; do echo "::notice title=chage::$l"; done < ch.txt
           ssh $O root@"$SERVER_IP" 'findmnt -no SOURCE /mnt; grep PRETTY /mnt/etc/os-release; wc -l < /mnt/root/.ssh/authorized_keys; grep -hiE "^[[:space:]]*(PermitRootLogin|PasswordAuthentication|PubkeyAuthentication)" /mnt/etc/ssh/sshd_config /mnt/etc/ssh/sshd_config.d/*.conf; umount /mnt' > diag.txt 2>/dev/null || true
           while read -r l; do echo "::notice title=diag::$l"; done < diag.txt
           echo "::notice title=bootstrap::key written from rescue system"
