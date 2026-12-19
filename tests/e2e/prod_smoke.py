@@ -80,8 +80,11 @@ def ak_flow(flow_url, username, password):
         csrf = cookie("authentik_csrf", "id.legasinstitute.com")
         if csrf:
             h["X-authentik-CSRF"] = csrf
-        st, _, body = req(method, api, data, h)
-        return json.loads(body or b"{}")
+        st, hd, body = req(method, api, data, h)
+        try:
+            return json.loads(body or b"{}") | ({} if body else {"_status": st, "_location": hd.get("Location"), "_type": hd.get("Content-Type")})
+        except ValueError:
+            return {"_status": st, "_type": hd.get("Content-Type"), "_body": body[:200].decode(errors="replace")}
 
     ch = call("GET")
     for _ in range(6):
