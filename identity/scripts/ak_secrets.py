@@ -66,4 +66,10 @@ else:
 if ident:
     status.append("signup-link=" + str(bool(ident.enrollment_flow)))
     status.append("recovery-link=" + str(bool(ident.recovery_flow)))
+# Safety net: a reputation binding must be negated (the policy matches bad actors). An un-negated one blocks every sign-in.
+from authentik.policies.models import PolicyBinding
+for b in PolicyBinding.objects.filter(policy__name="lil-signin-reputation", negate=False):
+    b.negate = True
+    b.save()
+    status.append("reputation-binding=fixed")
 print("identity: " + " ".join(status))

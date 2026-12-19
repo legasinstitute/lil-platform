@@ -19,7 +19,8 @@ for s in EmailStage.objects.all():
     print('stage', s.name, 'activate', s.activate_user_on_success, 'valid_min', s.token_expiry, 'global', s.use_global_settings)
 " 2>&1 | grep -E '^(evt|stage)|Error' | mask | sed 's/^/::notice title=diag::/'
 echo "::group::sign-in flow applicability"
-sleep 60
+sleep 20
+docker compose logs --since 30m authentik-worker 2>/dev/null | grep -iE "hardening|blueprint.*(error|fail|invalid)|EntryInvalidError|ValidationError" | tail -8 | cut -c1-700 | mask
 docker compose exec -T authentik-worker ak shell -c "
 from authentik.flows.models import Flow
 from authentik.policies.models import PolicyBinding
