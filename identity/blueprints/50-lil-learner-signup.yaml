@@ -1,4 +1,4 @@
-# Learner self sign-up with email verification, password recovery by email, and links from the default sign-in page.
+# Learner self sign-up with a 6-digit email code (typed on the same page, so no links that break across browsers), password recovery by email, and links from the default sign-in page.
 # New learners join the lil-learner group only; they cannot reach admin interfaces (user type external).
 version: 1
 metadata:
@@ -47,7 +47,28 @@ entries:
     identifiers: {name: lil-learner-signup-details}
     attrs:
       fields: [!KeyOf s-username, !KeyOf s-name, !KeyOf s-email, !KeyOf s-password, !KeyOf s-password-repeat, !KeyOf s-age]
-      validation_policies: [!KeyOf learner-password-policy]
+      validation_policies: [!KeyOf learner-password-policy, !KeyOf signup-unique]
+  # Email and username must be free. An unconfirmed account (never activated, never signed in) that holds them
+  # is released, so nobody can squat someone else's email by starting a sign-up and walking away.
+  - model: authentik_policies_expression.expressionpolicy
+    id: signup-unique
+    identifiers: {name: lil-signup-unique}
+    attrs:
+      expression: |
+        from authentik.core.models import User
+        data = request.context.get("prompt_data", {})
+        email = (data.get("email") or "").strip().lower()
+        username = (data.get("username") or "").strip()
+        clash = User.objects.filter(email__iexact=email) | User.objects.filter(username__iexact=username)
+        stale = clash.filter(is_active=False, last_login__isnull=True, path="lil/learners")
+        stale.delete()
+        if User.objects.filter(email__iexact=email).exists():
+            ak_message("An account with this email already exists. Sign in instead, or reset your password.")
+            return False
+        if User.objects.filter(username__iexact=username).exists():
+            ak_message("That username is taken. Please choose another.")
+            return False
+        return True
   - model: authentik_stages_user_write.userwritestage
     id: signup-write
     identifiers: {name: lil-learner-signup-write}
@@ -57,17 +78,37 @@ entries:
       user_path_template: lil/learners
       create_users_as_inactive: true
       create_users_group: !Find [authentik_core.group, [name, lil-learner]]
-  - model: authentik_stages_email.emailstage
-    id: signup-email
-    identifiers: {name: lil-learner-signup-verify}
-    attrs: {use_global_settings: true, activate_user_on_success: true, subject: Confirm your LIL account, template: email/account_confirmation.html, token_expiry: hours=24}
+  # The learner types the 6-digit code we email them on the same page.
+  - model: authentik_stages_authenticator_email.authenticatoremailstage
+    id: signup-code
+    identifiers: {name: lil-learner-signup-code}
+    attrs: {friendly_name: Email address, use_global_settings: true, subject: Your LIL verification code, token_expiry: minutes=15}
+  # After the code is accepted: activate the account (and nothing else).
+  - model: authentik_policies_expression.expressionpolicy
+    id: signup-activate-data
+    identifiers: {name: lil-signup-activate}
+    attrs:
+      expression: |
+        request.context["flow_plan"].context["prompt_data"] = {"is_active": True}
+        return True
+  - model: authentik_stages_user_write.userwritestage
+    id: signup-activate
+    identifiers: {name: lil-learner-signup-activate}
+    attrs: {user_creation_mode: never_create}
   - model: authentik_stages_user_login.userloginstage
     id: signup-login
     identifiers: {name: lil-learner-signup-login}
     attrs: {session_duration: days=14}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-details, order: 10}}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-write, order: 20}}
-  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-email, order: 30}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !Find [authentik_stages_email.emailstage, [name, lil-learner-signup-verify]], order: 30}, state: absent}
+  - {model: authentik_stages_email.emailstage, identifiers: {name: lil-learner-signup-verify}, state: absent}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-code, order: 30}}
+  - model: authentik_flows.flowstagebinding
+    id: activate-binding
+    identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-activate, order: 35}
+    attrs: {evaluate_on_plan: false, re_evaluate_policies: true}
+  - {model: authentik_policies.policybinding, identifiers: {target: !KeyOf activate-binding, policy: !KeyOf signup-activate-data, order: 0}}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf signup-flow, stage: !KeyOf signup-login, order: 40}}
   # The confirmation link often opens in another browser or app than the one that started sign-up.
   # So we never resume the old Moodle sign-in request; we send the now signed-in learner to a fresh one.
@@ -108,6 +149,7 @@ entries:
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-password, order: 30}}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-write, order: 40}}
   - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf recovery-login, order: 50}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf recovery-flow, stage: !KeyOf signup-done, order: 60}}
 
   # Show "Sign up" and "Forgot password?" on the default sign-in page
   - model: authentik_stages_identification.identificationstage

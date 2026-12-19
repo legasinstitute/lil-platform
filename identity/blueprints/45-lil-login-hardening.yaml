@@ -1,0 +1,53 @@
+# Hardening of the default sign-in flow, which learners and staff both reach through Moodle and the portal.
+# - Staff (superusers and every lil-* group except lil-learner) must pass a biometric passkey every time,
+#   exactly as on the staff sign-in flow, so the learner path is not a way around staff MFA.
+# - Learners may add a passkey or authenticator app; email codes are only for confirming addresses, never a login factor.
+# - Repeated failed passwords from one network slow down and then block sign-in for a while.
+version: 1
+metadata:
+  name: LIL - Sign-in hardening
+entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs: {identifiers: {name: Default - Authentication flow}, required: false}
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs: {identifiers: {name: LIL - Passkey setup and staff MFA}, required: true}
+  - model: authentik_stages_authenticator_validate.authenticatorvalidatestage
+    identifiers: {name: default-authentication-mfa-validation}
+    attrs: {device_classes: [static, totp, webauthn], not_configured_action: skip}
+  - model: authentik_stages_password.passwordstage
+    identifiers: {name: default-authentication-password}
+    attrs: {failed_attempts_before_cancel: 5}
+  - model: authentik_policies_expression.expressionpolicy
+    id: is-staff
+    identifiers: {name: lil-is-staff}
+    attrs:
+      expression: |
+        user = request.context.get("pending_user")
+        if not user or not getattr(user, "pk", None):
+            return False
+        if user.is_superuser:
+            return True
+        return user.all_groups().filter(name__startswith="lil-").exclude(name="lil-learner").exists()
+  # Everyone except staff: optional MFA.
+  - model: authentik_flows.flowstagebinding
+    id: default-mfa-binding
+    identifiers: {target: !Find [authentik_flows.flow, [slug, default-authentication-flow]], stage: !Find [authentik_stages_authenticator_validate.authenticatorvalidatestage, [name, default-authentication-mfa-validation]], order: 30}
+    attrs: {evaluate_on_plan: false, re_evaluate_policies: true}
+  - model: authentik_policies.policybinding
+    identifiers: {target: !KeyOf default-mfa-binding, policy: !KeyOf is-staff, order: 0}
+    attrs: {negate: true}
+  # Staff: passkey required (set up on first sign-in if missing).
+  - model: authentik_flows.flowstagebinding
+    id: staff-mfa-binding
+    identifiers: {target: !Find [authentik_flows.flow, [slug, default-authentication-flow]], stage: !Find [authentik_stages_authenticator_validate.authenticatorvalidatestage, [name, lil-staff-mfa]], order: 31}
+    attrs: {evaluate_on_plan: false, re_evaluate_policies: true}
+  - model: authentik_policies.policybinding
+    identifiers: {target: !KeyOf staff-mfa-binding, policy: !KeyOf is-staff, order: 0}
+  # Lockout. Mobile networks in Sierra Leone share addresses widely (carrier NAT), so the bar is set high
+  # enough that one person's mistakes do not block a whole network; failed attempts per sign-in are capped at 5.
+  - model: authentik_policies_reputation.reputationpolicy
+    id: reputation
+    identifiers: {name: lil-signin-reputation}
+    attrs: {check_ip: true, check_username: false, threshold: -20}
+  - model: authentik_policies.policybinding
+    identifiers: {target: !Find [authentik_flows.flow, [slug, default-authentication-flow]], policy: !KeyOf reputation, order: 0}

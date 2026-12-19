@@ -1,0 +1,69 @@
+# Run on the server inside the authentik worker:  ak shell -c "$(cat identity/scripts/ak_secrets.py)"
+# Applies the values that must never be in the repository (they come from GitHub secrets via the server .env):
+#  - the Moodle OIDC client secret and grant types
+#  - the Google sign-in source (created only when GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET are set)
+# Prints one status line; never prints a secret.
+import os
+import time
+
+from authentik.core.models import Source
+from authentik.flows.models import Flow
+from authentik.providers.oauth2.models import OAuth2Provider
+from authentik.sources.oauth.models import OAuthSource, OAuthSourcePropertyMapping
+from authentik.stages.identification.models import IdentificationStage
+
+status = []
+provider = None
+for _ in range(30):
+    provider = OAuth2Provider.objects.filter(name="lil-moodle").first()
+    if provider:
+        break
+    time.sleep(5)
+secret = os.environ.get("MOODLE_OIDC_SECRET", "")
+if provider and secret:
+    provider.client_secret = secret
+    provider.grant_types = ["authorization_code", "refresh_token"]
+    provider.save()
+status.append("sso-provider=" + ("ok" if provider and secret and provider.client_secret == secret else "NOT SET"))
+
+gid, gsecret = os.environ.get("GOOGLE_CLIENT_ID", ""), os.environ.get("GOOGLE_CLIENT_SECRET", "")
+ident = IdentificationStage.objects.filter(name="default-authentication-identification").first()
+enroll = None
+for _ in range(30):
+    enroll = Flow.objects.filter(slug="lil-google-enrollment").first()
+    if enroll:
+        break
+    time.sleep(5)
+if gid and gsecret and enroll:
+    src, _ = OAuthSource.objects.update_or_create(
+        slug="google",
+        defaults={
+            "name": "Google",
+            "provider_type": "google",
+            "consumer_key": gid,
+            "consumer_secret": gsecret,
+            "enabled": True,
+            "promoted": True,
+            "user_matching_mode": "email_deny",
+            "user_path_template": "lil/learners",
+            "authentication_flow": Flow.objects.filter(slug="default-source-authentication").first(),
+            "enrollment_flow": enroll,
+        },
+    )
+    mapping = OAuthSourcePropertyMapping.objects.filter(name="lil-google-username").first()
+    if mapping:
+        src.user_property_mappings.add(mapping)
+    if ident:
+        ident.sources.add(src)
+    status.append("google=on")
+else:
+    # Not configured: make sure no half-configured button is shown.
+    for src in OAuthSource.objects.filter(slug="google"):
+        src.enabled = False
+        src.save()
+    status.append("google=off (" + ("no client id/secret" if not (gid and gsecret) else "enrollment flow missing") + ")")
+
+if ident:
+    status.append("signup-link=" + str(bool(ident.enrollment_flow)))
+    status.append("recovery-link=" + str(bool(ident.recovery_flow)))
+print("identity: " + " ".join(status))

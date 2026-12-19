@@ -92,6 +92,9 @@ grep -q '^MOODLE_OIDC_SECRET=' "$ENVF" || echo "MOODLE_OIDC_SECRET=$(gen)$(gen)"
 setkey() { if [ -s "$2" ]; then v=$(cat "$2"); sed -i "s|^$1=.*|$1=$v|" "$ENVF"; rm -f "$2"; fi; }
 setkey SMTP_KEY /root/.lil-smtp-key
 setkey CLOUDFLARE_TUNNEL_TOKEN /root/.lil-tunnel-token
+for k in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET; do grep -q "^$k=" "$ENVF" || echo "$k=" >> "$ENVF"; done
+setkey GOOGLE_CLIENT_ID /root/.lil-google-id
+setkey GOOGLE_CLIENT_SECRET /root/.lil-google-secret
 chmod 600 "$ENVF"
 if [ -s /root/.lil-offsite ]; then
   install -m 700 -d /root/.config/rclone
@@ -133,23 +136,8 @@ if [ -n "${PROFILE:-}" ]; then
   note "Sign-in path: start -> ${a%%\?*} -> $c"
 fi
 docker compose logs --since 15m authentik-server 2>/dev/null | grep -iE 'invalid_request|malformed|"error"|token' | grep -v healthcheck | tail -4 | cut -c1-400 | sed 's/^/::warning title=aklog::/' || true
-docker compose exec -T authentik-worker ak shell -c "
-import os, time
-from authentik.providers.oauth2.models import OAuth2Provider
-from authentik.stages.identification.models import IdentificationStage
-p = None
-for _ in range(30):
-    p = OAuth2Provider.objects.filter(name='lil-moodle').first()
-    if p: break
-    time.sleep(5)
-sec = os.environ.get('MOODLE_OIDC_SECRET', '')
-if p and sec:
-    p.client_secret = sec
-    p.grant_types = ['authorization_code', 'refresh_token']
-    p.save()
-s = IdentificationStage.objects.filter(name='default-authentication-identification').first()
-print('sso-provider=' + ('ok' if p and sec and p.client_secret == sec else 'NOT SET') + ' grants=' + str(p.grant_types if p else None) + ' signup-link=' + str(bool(s and s.enrollment_flow)) + ' recovery-link=' + str(bool(s and s.recovery_flow)))
-" 2>&1 | grep -E '^sso-provider|Error' | tail -3 | sed "s/^/::notice title=identity::/" || true
+o=$(docker compose exec -T authentik-worker ak shell -c "$(cat /opt/lil/identity/scripts/ak_secrets.py)" 2>&1 | grep -E '^identity:|Error' | tail -3 | tr '\n' ' ')
+note "$o"
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 IMP=""
