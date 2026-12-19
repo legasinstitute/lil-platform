@@ -32,7 +32,7 @@ $issuer->set('baseurl', "$idp/application/o/{$opts['app']}/");
 $issuer->set('loginscopes', 'openid profile email lil_names');
 $issuer->set('loginscopesoffline', 'openid profile email lil_names offline_access');
 $issuer->set('showonloginpage', \core\oauth2\issuer::EVERYWHERE);
-$issuer->set('loginpagename', 'Sign in with your LIL account');
+$issuer->set('loginpagename', 'your LIL account');
 $issuer->set('requireconfirmation', 0);
 $issuer->set('enabled', 1);
 $issuer->update();

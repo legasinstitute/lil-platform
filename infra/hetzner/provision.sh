@@ -150,6 +150,7 @@ if [ -n "$PROFILE" ]; then
   sleep 20
   pl=$(curl -s -o /dev/null -w '%{http_code}' https://learn.legasinstitute.com/login/index.php || true)
   pi=$(curl -s -o /dev/null -w '%{http_code}' https://id.legasinstitute.com/-/health/live/ || true)
-  note "public: learn.legasinstitute.com HTTP $pl; id.legasinstitute.com HTTP $pi"
+  ps=$(curl -s -o /dev/null -w "%{http_code}" https://legasinstitute.com/ || true)
+  note "public: site HTTP $ps; learn HTTP $pl; id HTTP $pi"
 fi
 note "disk: $(df -h / | awk 'NR==2{print $5" used of "$2}'); memory: $(free -m | awk '/Mem/{print $3"/"$2" MB"}')"
