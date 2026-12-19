@@ -100,7 +100,7 @@ def ak_flow(flow_url, username, password):
         elif comp == "xak-flow-redirect":
             return urllib.parse.urljoin(IDP, ch["to"])
         else:
-            check("sign-in page reached a known step", False, ch)
+            check("sign-in page reached a known step", False, {k: ch.get(k) for k in ("component", "response_errors", "error_message", "_status", "_body")})
             return None
     return None
 

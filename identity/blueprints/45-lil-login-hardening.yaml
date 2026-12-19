@@ -14,6 +14,9 @@ entries:
     attrs: {identifiers: {name: Default - Authentication flow}, required: false}
   - model: authentik_blueprints.metaapplyblueprint
     attrs: {identifiers: {name: LIL - Passkey setup and staff MFA}, required: true}
+  - model: authentik_flows.flow
+    identifiers: {slug: default-authentication-flow}
+    attrs: {title: Sign in to LIL}
   - model: authentik_stages_authenticator_validate.authenticatorvalidatestage
     identifiers: {name: default-authentication-mfa-validation}
     attrs: {device_classes: [static, totp, webauthn], not_configured_action: skip}
