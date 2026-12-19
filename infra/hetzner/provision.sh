@@ -131,7 +131,7 @@ from authentik.stages.identification.models import IdentificationStage
 print(' '.join(f'{b.path.split(\"/\")[-1]}={b.status}' for b in BlueprintInstance.objects.filter(path__startswith='custom/')))
 s = IdentificationStage.objects.filter(name='default-authentication-identification').first()
 print('signup-link=' + str(s.enrollment_flow if s else None) + ' recovery-link=' + str(s.recovery_flow if s else None))
-" 2>/dev/null | grep -v '^{' | sed 's/^/::notice title=identity::/' || true
+" 2>&1 | grep -v "^{\|^###\|imported automatically" | tail -4 | sed "s/^/::notice title=identity::/" || true
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 
 IMP=""
