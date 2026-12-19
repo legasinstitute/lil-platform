@@ -16,7 +16,7 @@ RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY portal /app
 COPY site/src/styles.css /app/students/static/portal/styles.css
 COPY --from=build /src/courses.json /app/courses.json
-RUN PORTAL_TESTING=1 python3 manage.py collectstatic --noinput -v 0 && rm -f /app/test.sqlite3 && chown -R portal /app/staticfiles
+RUN PORTAL_BUILD=1 python3 manage.py collectstatic --noinput -v 0 && rm -f /app/test.sqlite3 && chown -R portal /app/staticfiles
 USER portal
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD python3 -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=4).status == 200 else 1)"

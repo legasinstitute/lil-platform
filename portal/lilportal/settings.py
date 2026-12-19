@@ -13,8 +13,10 @@ def env(name, default=None, required=False):
 
 
 TESTING = env("PORTAL_TESTING") == "1"
+BUILD = env("PORTAL_BUILD") == "1"  # image build (collectstatic): no secrets needed, production static storage
+RELAXED = TESTING or BUILD
 DEBUG = env("PORTAL_DEBUG") == "1"
-SECRET_KEY = env("PORTAL_SECRET_KEY", "test-only-not-secret" if TESTING else None, required=True)
+SECRET_KEY = env("PORTAL_SECRET_KEY", "test-only-not-secret" if RELAXED else None, required=True)
 
 PORTAL_URL = env("PORTAL_URL", "https://my.legasinstitute.com").rstrip("/")
 LEARN_URL = env("LEARN_URL", "https://learn.legasinstitute.com").rstrip("/")
@@ -87,7 +89,7 @@ LOGOUT_REDIRECT_URL = "/"
 
 # OpenID Connect with the LIL account (authentik application "lil-portal")
 OIDC_RP_CLIENT_ID = env("PORTAL_OIDC_CLIENT_ID", "lil-portal")
-OIDC_RP_CLIENT_SECRET = env("PORTAL_OIDC_SECRET", "test" if TESTING else None, required=True)
+OIDC_RP_CLIENT_SECRET = env("PORTAL_OIDC_SECRET", "test" if RELAXED else None, required=True)
 OIDC_RP_SIGN_ALGO = "RS256"
 OIDC_RP_SCOPES = "openid email profile"
 _app = f"{IDP_URL}/application/o"
@@ -108,7 +110,7 @@ LEARNER_GROUP = "lil-learner"
 ADMIN_GROUPS = {"lil-admin", "authentik Admins"}
 
 # Moodle asks the portal whether a learner finished onboarding (server-to-server, inside Docker only).
-INTERNAL_KEY = env("PORTAL_INTERNAL_KEY", "test-internal" if TESTING else None, required=True)
+INTERNAL_KEY = env("PORTAL_INTERNAL_KEY", "test-internal" if RELAXED else None, required=True)
 
 # Uploaded documents: encrypted with this key (Fernet), stored outside the web root.
 FILE_KEY = env("PORTAL_FILE_KEY", "" if not TESTING else None)
@@ -145,7 +147,10 @@ CSRF_COOKIE_NAME = "lil_portal_csrf"
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "same-origin"
 SECURE_HSTS_SECONDS = 31536000 if SECURE else 0
-SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True  # every LIL host is HTTPS-only behind Cloudflare
+SECURE_SSL_REDIRECT = SECURE
+SECURE_REDIRECT_EXEMPT = [r"^healthz$", r"^internal/"]  # plain HTTP inside Docker only
+SILENCED_SYSTEM_CHECKS = ["security.W021"]  # HSTS preload list: a decision for the domain owner, not this app
 X_FRAME_OPTIONS = "DENY"
 
 LOGGING = {

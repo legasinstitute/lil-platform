@@ -192,6 +192,18 @@ class PortalTests(TestCase):
         self.assertIn("/end-session/", r["Location"])
 
 
+class StaticBuildTests(TestCase):
+    def test_every_template_static_reference_exists(self):
+        import re
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent / "students"
+        refs = set()
+        for t in (root / "templates").rglob("*.html"):
+            refs |= set(re.findall(r"{% static '([^']+)' %}", t.read_text()))
+        for r in refs:
+            self.assertTrue((root / "static" / r).exists(), r)
+
+
 class BackendTests(TestCase):
     def test_learner_and_staff_flags(self):
         b = LilOIDCBackend()
