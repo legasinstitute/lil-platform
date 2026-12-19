@@ -6,6 +6,12 @@ export DEBIAN_FRONTEND=noninteractive
 note() { echo "::notice title=provision::$*"; }
 LIL=/opt/lil
 ENVF=$LIL/deploy/.env
+fail() {
+  echo "::error title=provision::failed at line $1: $2"
+  if [ -d "$LIL/deploy" ]; then cd "$LIL/deploy"; docker compose ps -a --format '{{.Service}} {{.State}} {{.Status}}' 2>&1 | sed 's/^/::warning title=ps::/'
+    for s in postgres moodle authentik-server authentik-worker cloudflared; do docker compose logs --tail 6 "$s" 2>&1 | tail -6 | sed "s/^/::warning title=$s::/"; done; fi
+}
+trap 'fail $LINENO "$BASH_COMMAND"' ERR
 gen() { openssl rand -base64 36 | tr -d '/+=\n' | cut -c1-32; }
 
 # ---------- packages and automatic security updates ----------
