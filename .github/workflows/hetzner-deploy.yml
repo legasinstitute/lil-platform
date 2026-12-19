@@ -3,7 +3,7 @@ name: hetzner-deploy
 on:
   push:
     branches: [main]
-    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "moodle/**", "portal/**", "tools/build_portal_courses.py", "content/**", "site/**", "tools/build_moodle_bundle.py", "tools/build_site.py", ".github/workflows/hetzner-deploy.yml"]
+    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "moodle/**", "portal/**", "tools/build_portal_courses.py", "tests/e2e/prod_smoke.py", "content/**", "site/**", "tools/build_moodle_bundle.py", "tools/build_site.py", ".github/workflows/hetzner-deploy.yml"]
   pull_request:
     paths: ["infra/hetzner/**", ".github/workflows/hetzner-deploy.yml"]
 permissions:
@@ -75,6 +75,17 @@ jobs:
           [ -z "$TUNNEL" ] || printf '%s' "$TUNNEL" | ssh lil 'umask 077; cat > /root/.lil-tunnel-token'
       - name: Provision and deploy
         run: ssh lil 'bash /opt/lil/infra/hetzner/provision.sh'
+      - name: Production smoke test (throwaway learner, removed afterwards)
+        if: github.event_name == 'push'
+        run: |
+          u="smoke$(openssl rand -hex 4)"; pw="Lil-$(openssl rand -base64 24 | tr -d '/+=\n')"; echo "::add-mask::$pw"
+          sleep 20
+          printf '%s\n' "$pw" | ssh lil "bash /opt/lil/infra/hetzner/smoke-user.sh create $u"
+          set +e; python3 tests/e2e/prod_smoke.py "$u" "$pw" | tee /tmp/smoke.txt; rc=${PIPESTATUS[0]}; set -e
+          ssh lil "bash /opt/lil/infra/hetzner/smoke-user.sh delete $u"
+          echo "::notice title=smoke::$(grep -c '^PASS' /tmp/smoke.txt) passed, $(grep -c '^FAIL' /tmp/smoke.txt) failed"
+          grep '^FAIL' /tmp/smoke.txt | sed 's/^/::error title=smoke::/' || true
+          exit $rc
       - name: Diagnose sign-up path (read-only)
         if: startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-')
         run: ssh lil 'bash /opt/lil/infra/hetzner/diagnose.sh'

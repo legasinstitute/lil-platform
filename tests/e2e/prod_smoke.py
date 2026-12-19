@@ -1,0 +1,131 @@
+"""Production smoke test of the whole learner journey, with a throwaway account that is removed afterwards.
+
+portal -> LIL account sign-in -> enrolment form -> start a course -> Moodle course page.
+Run by the deploy workflow. The account is created and deleted by the caller (see hetzner-deploy.yml).
+Usage: python3 prod_smoke.py <username> <password>
+"""
+import http.cookiejar
+import json
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+PORTAL = "https://my.legasinstitute.com"
+IDP = "https://id.legasinstitute.com"
+FAILS = []
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+jar = http.cookiejar.CookieJar()
+op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar), NoRedirect)
+
+
+def check(name, ok, detail=""):
+    print(("PASS " if ok else "FAIL ") + name + ("" if ok else f"  -> {str(detail)[:300]}"))
+    if not ok:
+        FAILS.append(name)
+    return ok
+
+
+def req(method, url, data=None, headers=None):
+    body = None
+    h = {"User-Agent": "LIL-smoke-test/1.0", "Accept": "text/html,application/json"}
+    h.update(headers or {})
+    if isinstance(data, dict) and h.get("Content-Type") == "application/json":
+        body = json.dumps(data).encode()
+    elif isinstance(data, dict):
+        body = urllib.parse.urlencode(data).encode()
+        h["Content-Type"] = "application/x-www-form-urlencoded"
+    r = urllib.request.Request(url, data=body, method=method, headers=h)
+    try:
+        resp = op.open(r, timeout=60)
+        return resp.status, resp.headers, resp.read()
+    except urllib.error.HTTPError as e:
+        return e.code, e.headers, e.read()
+
+
+def cookie(name, host):
+    for c in jar:
+        if c.name == name and host.endswith(c.domain.lstrip(".")):
+            return c.value
+    return ""
+
+
+def follow(url, limit=15):
+    """GET and follow redirects by hand (so cookies on every host are kept). Returns (status, url, body)."""
+    for _ in range(limit):
+        st, hd, body = req("GET", url)
+        if st in (301, 302, 303, 307, 308):
+            url = urllib.parse.urljoin(url, hd["Location"])
+            continue
+        return st, url, body
+    return 0, url, b""
+
+
+def ak_flow(flow_url, username, password):
+    """Drive the LIL account sign-in page like the browser app does. Returns the URL it sends us to."""
+    parts = urllib.parse.urlsplit(flow_url)
+    slug = parts.path.rstrip("/").split("/")[-1]
+    api = f"{IDP}/api/v3/flows/executor/{slug}/?query=" + urllib.parse.quote(parts.query)
+    hdr = {"Content-Type": "application/json", "Accept": "application/json"}
+
+    def call(method, data=None):
+        h = dict(hdr)
+        csrf = cookie("authentik_csrf", "id.legasinstitute.com")
+        if csrf:
+            h["X-authentik-CSRF"] = csrf
+        st, _, body = req(method, api, data, h)
+        return json.loads(body or b"{}")
+
+    ch = call("GET")
+    for _ in range(6):
+        comp = ch.get("component")
+        if comp == "ak-stage-identification":
+            ch = call("POST", {"component": comp, "uid_field": username})
+        elif comp == "ak-stage-password":
+            ch = call("POST", {"component": comp, "password": password})
+        elif comp == "xak-flow-redirect":
+            return urllib.parse.urljoin(IDP, ch["to"])
+        else:
+            check("sign-in page reached a known step", False, ch)
+            return None
+    return None
+
+
+def main(username, password):
+    st, url, body = follow(PORTAL + "/login/?next=/")
+    check("portal sends you to the LIL account sign-in", "/if/flow/" in url and url.startswith(IDP), url)
+    nxt = ak_flow(url, username, password)
+    check("LIL account sign-in succeeds", bool(nxt), nxt)
+    if not nxt:
+        return
+    st, url, body = follow(nxt)
+    check("back on the portal, asked to enrol first", url.startswith(PORTAL + "/onboarding/") and st == 200, f"{st} {url}")
+    token = re.search(rb'name="csrfmiddlewaretoken" value="([^"]+)"', body)
+    form = {"csrfmiddlewaretoken": token.group(1).decode() if token else "", "first_name": "Smoke", "last_name": "Test",
+            "country": "Sierra Leone", "city": "Freetown", "date_of_birth": "1999-01-01", "education_level": "sss",
+            "employment": "student", "goal": "first_job", "hours_per_week": "5", "device": "phone",
+            "accept_terms": "on", "accept_privacy": "on"}
+    st, hd, body = req("POST", PORTAL + "/onboarding/", form, {"Referer": PORTAL + "/onboarding/"})
+    check("enrolment form is accepted", st == 302 and hd.get("Location", "").endswith("/dashboard/"), f"{st} {hd.get('Location')}")
+    st, url, body = follow(PORTAL + "/dashboard/")
+    check("dashboard shows a student number", st == 200 and b"LIL-" in body, st)
+    token = re.search(rb'name="csrfmiddlewaretoken" value="([^"]+)"', body)
+    st, hd, _ = req("POST", PORTAL + "/courses/digital-essentials/start/",
+                    {"csrfmiddlewaretoken": token.group(1).decode() if token else ""}, {"Referer": PORTAL + "/dashboard/"})
+    check("starting a course goes to Moodle", st == 302 and "learn.legasinstitute.com" in hd.get("Location", ""), hd.get("Location"))
+    st, url, body = follow(hd.get("Location", ""), limit=20)
+    ok = st == 200 and "/course/view.php" in url and b"Digital Essentials" in body
+    check("Moodle opens the course, signed in and enrolled", ok, f"{st} {url}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
+    print(f"{len(FAILS)} failure(s)")
+    sys.exit(1 if FAILS else 0)
