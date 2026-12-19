@@ -32,6 +32,8 @@ jobs:
             echo "SMTP_HOST=mailpit"
             echo "SMTP_PORT=1025"
             echo "SMTP_TLS=false"
+            echo "SMTP_LOGIN=ci"
+            echo "SMTP_KEY=ci"
             echo "GOOGLE_CLIENT_ID=ci-test-id.apps.googleusercontent.com"
             echo "GOOGLE_CLIENT_SECRET=ci-test-secret"
           } > .env
