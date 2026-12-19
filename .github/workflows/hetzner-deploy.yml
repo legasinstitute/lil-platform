@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-') || startsWith(github.head_ref, 'f32-')
+    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-') || startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-')
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -62,7 +62,12 @@ jobs:
           R2_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          GID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GSECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
         run: |
+          echo "::notice title=secrets::google id $([ -n "$GID" ] && echo set || echo MISSING), google secret $([ -n "$GSECRET" ] && echo set || echo MISSING)"
+          [ -z "$GID" ] || printf '%s' "$GID" | ssh lil 'umask 077; cat > /root/.lil-google-id'
+          [ -z "$GSECRET" ] || printf '%s' "$GSECRET" | ssh lil 'umask 077; cat > /root/.lil-google-secret'
           if [ -n "$R2_ID" ] && [ -n "$R2_KEY" ] && [ -n "$R2_ENDPOINT" ]; then
             printf '[offsite]\ntype = s3\nprovider = Cloudflare\naccess_key_id = %s\nsecret_access_key = %s\nendpoint = %s\nno_check_bucket = true\n' "$R2_ID" "$R2_KEY" "$R2_ENDPOINT" | ssh lil 'umask 077; cat > /root/.lil-offsite'
           fi
@@ -71,5 +76,5 @@ jobs:
       - name: Provision and deploy
         run: ssh lil 'bash /opt/lil/infra/hetzner/provision.sh'
       - name: Diagnose sign-up path (read-only)
-        if: startsWith(github.head_ref, 'f32-')
+        if: startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-')
         run: ssh lil 'bash /opt/lil/infra/hetzner/diagnose.sh'

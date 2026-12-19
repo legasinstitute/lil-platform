@@ -1,0 +1,42 @@
+# "Continue with Google". Google has already verified the email address, so there is no code step.
+# The source itself (with its client ID and secret) is created on the server by identity/scripts/ak_secrets.py,
+# because those values live in GitHub secrets, never in this repository.
+# If a Google email matches an existing LIL account, Google sign-in is refused (email_deny): the owner signs in
+# with their password once and connects Google from their account settings. This stops account takeover.
+version: 1
+metadata:
+  name: LIL - Google sign-in
+entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs: {identifiers: {name: LIL - Learner sign-up and recovery}, required: true}
+  - model: authentik_sources_oauth.oauthsourcepropertymapping
+    id: google-username
+    identifiers: {name: lil-google-username}
+    attrs:
+      expression: |
+        return {"username": info.get("email"), "email": info.get("email"), "name": info.get("name")}
+  - model: authentik_flows.flow
+    id: google-enroll
+    identifiers: {slug: lil-google-enrollment}
+    attrs: {name: LIL sign-up with Google, title: Welcome to LIL, designation: enrollment, authentication: require_unauthenticated}
+  - model: authentik_stages_prompt.promptstage
+    id: google-terms
+    identifiers: {name: lil-google-terms}
+    attrs:
+      fields: [!Find [authentik_stages_prompt.prompt, [name, lil-signup-age]]]
+  - model: authentik_stages_user_write.userwritestage
+    id: google-write
+    identifiers: {name: lil-google-write}
+    attrs:
+      user_creation_mode: always_create
+      user_type: external
+      user_path_template: lil/learners
+      create_users_as_inactive: false
+      create_users_group: !Find [authentik_core.group, [name, lil-learner]]
+  - model: authentik_stages_user_login.userloginstage
+    id: google-login
+    identifiers: {name: lil-google-login}
+    attrs: {session_duration: days=14}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf google-enroll, stage: !KeyOf google-terms, order: 10}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf google-enroll, stage: !KeyOf google-write, order: 20}}
+  - {model: authentik_flows.flowstagebinding, identifiers: {target: !KeyOf google-enroll, stage: !KeyOf google-login, order: 30}}

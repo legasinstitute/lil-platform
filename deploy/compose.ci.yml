@@ -1,0 +1,9 @@
+# Test-only additions for .github/workflows/stack-test.yml: a local mailbox so sign-up and reset emails can be read.
+services:
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: "true"
+      MP_SMTP_AUTH_ALLOW_INSECURE: "true"
+    ports:
+      - "127.0.0.1:8025:8025"
