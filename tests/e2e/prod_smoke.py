@@ -76,11 +76,15 @@ def ak_flow(flow_url, username, password):
     hdr = {"Content-Type": "application/json", "Accept": "application/json"}
 
     def call(method, data=None):
+        nonlocal api
         h = dict(hdr)
         csrf = cookie("authentik_csrf", "id.legasinstitute.com")
         if csrf:
             h["X-authentik-CSRF"] = csrf
         st, hd, body = req(method, api, data, h)
+        if st == 302 and hd.get("Location", "").startswith("/api/v3/flows/executor/"):
+            api = urllib.parse.urljoin(IDP, hd["Location"])  # the executor normalises its query string
+            st, hd, body = req(method, api, data, h)
         try:
             return json.loads(body or b"{}") | ({} if body else {"_status": st, "_location": hd.get("Location"), "_type": hd.get("Content-Type")})
         except ValueError:

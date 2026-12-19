@@ -1,0 +1,16 @@
+{% load i18n %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Your LIL verification code</title></head>
+<body style="margin:0;background:#FBF6EE;font-family:Arial,Helvetica,sans-serif;color:#1C2B29">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FBF6EE;padding:24px 0"><tr><td align="center">
+<table role="presentation" width="520" cellpadding="0" cellspacing="0" style="max-width:520px;width:100%;background:#FFFFFF;border:1px solid #E8DCC6;border-radius:12px">
+<tr><td style="padding:28px 32px 8px;font-family:Georgia,serif;font-size:20px;font-weight:bold;color:#0E6B66">Legas Institute of Learning</td></tr>
+<tr><td style="padding:8px 32px;font-size:16px;line-height:1.6">
+<p style="margin:0 0 12px">Hello {{ user.name|default:user.username }},</p>
+<p style="margin:0 0 16px">Here is your code to confirm your email address and finish creating your free LIL account:</p>
+<p style="margin:0 0 16px;font-family:'Courier New',monospace;font-size:34px;letter-spacing:8px;font-weight:bold;color:#1C2B29;background:#D7ECE8;border-radius:8px;padding:14px 0;text-align:center">{{ token }}</p>
+<p style="margin:0 0 12px">Type it on the sign-up page. It works for {{ expires|timeuntil }}.</p>
+<p style="margin:0 0 20px;color:#45544F;font-size:14px">If you did not try to create a LIL account, you can ignore this email. Nobody can use your address without this code.</p>
+</td></tr>
+<tr><td style="padding:16px 32px 28px;border-top:1px solid #E8DCC6;color:#45544F;font-size:13px">Free, hands-on technology courses · <a href="https://legasinstitute.com" style="color:#0E6B66">legasinstitute.com</a></td></tr>
+</table></td></tr></table>
+</body></html>
