@@ -18,3 +18,17 @@ from authentik.stages.email.models import EmailStage
 for s in EmailStage.objects.all():
     print('stage', s.name, 'activate', s.activate_user_on_success, 'valid_min', s.token_expiry, 'global', s.use_global_settings)
 " 2>&1 | grep -E '^(evt|stage)|Error' | mask | sed 's/^/::notice title=diag::/'
+echo "::group::sign-in flow applicability"
+sleep 60
+docker compose exec -T authentik-worker ak shell -c "
+from authentik.flows.models import Flow
+from authentik.policies.models import PolicyBinding
+f = Flow.objects.get(slug='default-authentication-flow')
+for b in PolicyBinding.objects.filter(target=f):
+    print('flowbinding', b.policy.name if b.policy else b, 'negate', b.negate, 'enabled', b.enabled)
+print('blueprint-45', __import__('authentik.blueprints.models', fromlist=['x']).BlueprintInstance.objects.filter(name='LIL - Sign-in hardening').values_list('status', 'last_applied').first())
+" 2>&1 | grep -E 'flowbinding|blueprint|Error' | mask
+a=$(curl -s -o /dev/null -w '%{redirect_url}' https://learn.legasinstitute.com/lil/start.php)
+curl -s -o /tmp/az.html -w 'authorize: %{http_code} %{redirect_url}\n' "$a" | mask
+grep -o '<title>[^<]*\|not applicable[^<]*\|Not Found[^<]*' /tmp/az.html | head -3
+echo "::endgroup::"
