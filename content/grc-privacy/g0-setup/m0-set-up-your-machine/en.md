@@ -8,7 +8,7 @@ outcomes:
   - "Configure the tools (and Linux lab and Python environment where needed)."
   - "Pass lil-check setup-check before week 1."
 kit: "lil-labkit"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-19}
 ---
 
 ## Ticket
