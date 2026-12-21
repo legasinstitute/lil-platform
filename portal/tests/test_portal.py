@@ -6,6 +6,7 @@ from cryptography.fernet import Fernet
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
+from django.conf import settings
 from PIL import Image
 
 from students.auth import LilOIDCBackend
@@ -370,3 +371,26 @@ class BackendTests(TestCase):
         self.assertTrue(admin.is_superuser)
         b.update_user(tutor, {"sub": "t1", "email": "t@example.test", "groups": ["lil-learner"]})
         self.assertFalse(tutor.is_staff)  # losing the group removes staff access on next sign-in
+
+
+class TaskCodeTests(TestCase):
+    def test_same_code_as_lil_check(self):
+        from students.labkeys import task_code
+        self.assertEqual(task_code("ABCD-EFGH-2345-WXYZ", "cc-w01-m2"), "TASK-DM6CF-VNHV3")
+
+    def test_internal_verify(self):
+        from unittest import mock
+        from students import labkeys
+        u, s = make_user()
+        H = {"HTTP_X_LIL_KEY": settings.INTERNAL_KEY}
+        code = labkeys.task_code(labkeys.lab_key(s), "cc-w01-m2")
+        with mock.patch("students.catalogue.task_check", return_value="cc-w01-m2"):
+            ok = self.client.post("/internal/task-verify", {"email": u.email, "task": "x-task", "code": code.lower()}, content_type="application/json", **H).json()
+            bad = self.client.post("/internal/task-verify", {"email": u.email, "task": "x-task", "code": "TASK-AAAAA-AAAAA"}, content_type="application/json", **H).json()
+        self.assertTrue(ok["ok"])
+        self.assertFalse(bad["ok"])
+        self.assertIn("lil-check cc-w01-m2", bad["reason"])
+        self.assertEqual(self.client.post("/internal/task-verify", {}, content_type="application/json").status_code, 404)
+        self.client.force_login(u)
+        self.assertContains(self.client.get("/courses/digital-essentials/"), "lil-check login " + labkeys.lab_key(s))
+

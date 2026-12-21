@@ -24,6 +24,9 @@ def run_check(name) -> int:
         return 0
     rep = fn()
     print(rep.render())
+    if rep.passed:
+        from .taskcode import footer
+        print("\n" + footer(name))
     return 0 if rep.passed else 1
 
 
@@ -33,6 +36,8 @@ def main(argv=None) -> int:
     sub = p.add_subparsers(dest="cmd")
     sub.add_parser("setup", help="create your LIL folder")
     sub.add_parser("doctor", help="check this machine against the LIL minimum")
+    lg = sub.add_parser("login", help="save your lab key (from your LIL account) so passed labs give a task code")
+    lg.add_argument("key")
     s = sub.add_parser("seed", help="create practice files for a week")
     s.add_argument("lab", choices=sorted(ALL_SEEDS))
     sc = sub.add_parser("setup-check", help="check the tools a course needs are installed")
@@ -70,6 +75,11 @@ def main(argv=None) -> int:
         lil_home().mkdir(parents=True, exist_ok=True)
         print(f"Your LIL folder: {lil_home()}")
         return 0
+    if a.cmd == "login":
+        from .taskcode import login
+        msg = login(a.key)
+        print(msg)
+        return 0 if msg.startswith("Lab key saved") else 2
     if a.cmd == "doctor":
         rep = doctor.run()
         print(rep.render())

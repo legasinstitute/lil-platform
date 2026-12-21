@@ -196,7 +196,9 @@ def course_detail(request, course_id):
         raise Http404
     e = request.student.enrolments.filter(course_id=course_id).first()
     ok, why = paths.can_start(request.student, course_id)
+    from . import labkeys
     return render(request, "students/course.html", {"c": c, "e": e, "allowed": ok or e is not None, "why": why,
+                                                    "lab_key": labkeys.lab_key(request.student),
                                                     "in_paths": catalogue.paths_for_course(course_id)})
 
 
@@ -234,6 +236,26 @@ def go(request, course_id):
     if s.enrolments.filter(course_id=course_id).exists():
         return redirect(learn_link(course_id))
     return redirect("course_detail", course_id=course_id)  # requirements and computer setup first
+
+
+@csrf_exempt
+@require_POST
+def internal_task_verify(request):
+    """Moodle asks whether a pasted task code is right for this learner and Task step."""
+    if not _internal_ok(request):
+        raise Http404
+    from . import labkeys
+    try:
+        d = json.loads(request.body)
+    except ValueError:
+        return JsonResponse({"error": "bad json"}, status=400)
+    s = Student.objects.filter(user__email__iexact=d.get("email", "")).first()
+    check = catalogue.task_check(d.get("task", ""))
+    if not s or not check:
+        return JsonResponse({"ok": False, "reason": "unknown learner or task"})
+    ok = labkeys.verify(s, check, d.get("code", ""))
+    return JsonResponse({"ok": ok, "check": check,
+                         "reason": "" if ok else f"That code does not match. Run lil-check {check} again and copy the task code it prints."})
 
 
 @login_required

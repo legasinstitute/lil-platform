@@ -18,6 +18,7 @@ urlpatterns = [
     path("oidc/", include("mozilla_django_oidc.urls")),
     path("onboarding/", views.onboarding, name="onboarding"),
     path("dashboard/", views.dashboard, name="dashboard"),
+    path("internal/task-verify", views.internal_task_verify, name="internal_task_verify"),
     path("paths/", views.paths_list, name="paths"),
     path("paths/<slug:path_id>/", views.path_detail, name="path_detail"),
     path("paths/<slug:path_id>/join/", views.join_path, name="join_path"),

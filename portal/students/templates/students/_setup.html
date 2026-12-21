@@ -5,6 +5,10 @@
 <p>It gives you the practice files and checks your work. <a href="{{ SITE_URL }}/setup.html">Full instructions and checksums</a>.</p>
 <p class="actions"><a class="btn small" href="{{ SITE_URL }}/downloads/lil-labkit-windows-x64.zip">Download for Windows</a> <a class="btn ghost small" href="{{ SITE_URL }}/downloads/lil-labkit-ubuntu.tar.gz">Download for Linux and macOS</a></p>
 <p class="meta">Windows: unzip, then double-click <code>install.cmd</code>. Linux and macOS: <code>tar xzf lil-labkit-ubuntu.tar.gz</code>, then <code>bash lil-labkit-*/install.sh</code>.</p></li>
+<li><h3>Save your lab key</h3>
+<p>Your personal lab key is <strong class="mono">{{ lab_key }}</strong>. After installing the Lab Kit, run this once:</p>
+<pre><code>lil-check login {{ lab_key }}</code></pre>
+<p class="meta">Each lesson has a Task step. When your lab passes, <code>lil-check</code> prints a task code that only works for you. Paste it into the Task step to unlock the questions about your work.</p></li>
 <li><h3>Install the course tools</h3>
 <ul class="tools">{% for t in s.tools %}<li><strong>{{ t.name }}</strong>: {{ t.purpose }}</li>{% endfor %}</ul>
 {% if s.windows %}<details open><summary>Windows (PowerShell)</summary><pre><code>{{ s.windows|join:"&#10;" }}</code></pre></details>{% endif %}

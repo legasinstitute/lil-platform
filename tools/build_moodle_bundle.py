@@ -9,6 +9,7 @@ Each bundle holds the course details, one section per week (setup week first), a
 """
 import argparse
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -41,6 +42,37 @@ def _title(x):
     return (x or {}).get("en", "") if isinstance(x, dict) else str(x or "")
 
 
+def _check_names():
+    import sys
+    sys.path.insert(0, str(ROOT / "labkits" / "lil-check"))
+    from lilcheck.cli import ALL_CHECKS
+    return set(ALL_CHECKS)
+
+
+CHECK_NAMES = None
+
+
+def task_for(md):
+    """The lil-check check this Mission's lab uses (first `lil-check NAME` that is a real check), or None."""
+    global CHECK_NAMES
+    if CHECK_NAMES is None:
+        CHECK_NAMES = _check_names()
+    for name in re.findall(r"lil-check ([a-z0-9][a-z0-9-]+)", md):
+        if name in CHECK_NAMES:
+            return name
+    return None
+
+
+def task_intro(check):
+    if check:
+        return (f"Do this Mission's lab on your computer, then run:\n\n    lil-check {check}\n\n"
+                "When the lab passes, lil-check prints your **task code** (TASK-XXXXX-XXXXX). Paste it below and submit. "
+                "The code is checked straight away and opens the questions about your work.\n\n"
+                "No task code yet? Save your lab key once: `lil-check login YOUR-LAB-KEY` (the key is on your course page in your LIL account).")
+    return ("Upload your evidence for this Mission's lab (files or a short write-up), then submit. "
+            "Submitting opens the questions; a tutor reviews your evidence.")
+
+
 def bundle(course_dir, errors):
     c = _y(course_dir / "course.yaml")
     cid = c.get("id", course_dir.name)
@@ -58,6 +90,10 @@ def bundle(course_dir, errors):
                 continue
             title = mission_title(m / "en.md", mid)
             acts.append({"kind": "page", "idnumber": f"{cid}-{week.name}-{mid}", "name": title, "markdown": body(md)})
+            if (m / "lab.yaml").is_file() and not mid.startswith("m0"):
+                chk = task_for(md)
+                acts.append({"kind": "task", "idnumber": f"{cid}-{week.name}-{mid}-task", "name": f"Task: {title}",
+                             "check": chk, "intro": task_intro(chk)})
             ck = m / "check.yaml"
             if ck.is_file():
                 qs = _y(ck).get("questions") or []
@@ -87,7 +123,8 @@ def main(argv=None):
         b = bundle(course, errors)
         pages = sum(x["kind"] == "page" for s in b["sections"] for x in s["activities"])
         quizzes = sum(x["kind"] == "quiz" for s in b["sections"] for x in s["activities"])
-        print(f"{course.name}: {len(b['sections'])} sections, {pages} pages, {quizzes} quizzes")
+        tasks = sum(x["kind"] == "task" for s in b["sections"] for x in s["activities"])
+        print(f"{course.name}: {len(b['sections'])} sections, {pages} pages, {tasks} tasks, {quizzes} quizzes")
         if not a.check:
             out.mkdir(parents=True, exist_ok=True)
             (out / f"{course.name}.json").write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")

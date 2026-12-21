@@ -22,6 +22,11 @@ def courses():
     return _data()["courses"]
 
 
+def task_check(task_idnumber):
+    """lil-check check name for a Moodle Task step idnumber, or None for evidence tasks."""
+    return _data().get("tasks", {}).get(task_idnumber)
+
+
 def all_paths():
     return _data()["paths"]
 
