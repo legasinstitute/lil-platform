@@ -17,7 +17,7 @@ gen() { openssl rand -base64 36 | tr -d '/+=\n' | cut -c1-32; }
 # ---------- packages and automatic security updates ----------
 apt-get update -qq
 apt-get -y -qq -o Dpkg::Options::=--force-confold upgrade
-apt-get -y -qq install docker.io docker-compose-v2 unattended-upgrades fail2ban ufw rsync jq curl ca-certificates rclone > /dev/null
+apt-get -y -qq install docker.io docker-compose-v2 unattended-upgrades fail2ban ufw rsync jq curl ca-certificates rclone age > /dev/null
 cat > /etc/apt/apt.conf.d/52lil-unattended <<'C'
 Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-Time "03:30";
@@ -104,6 +104,11 @@ for k in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET; do grep -q "^$k=" "$ENVF" || ech
 setkey GOOGLE_CLIENT_ID /root/.lil-google-id
 setkey GOOGLE_CLIENT_SECRET /root/.lil-google-secret
 chmod 600 "$ENVF"
+# Off-site storage settings may also arrive sealed with age to this server's SSH host key (only this server can open them).
+SEALED=$LIL/deploy/sealed/offsite.rclone.age
+if [ -s "$SEALED" ] && [ ! -s /root/.lil-offsite ] && ! cmp -s <(age -d -i /etc/ssh/ssh_host_ed25519_key "$SEALED" 2>/dev/null) /root/.config/rclone/rclone.conf; then
+  (umask 077; age -d -i /etc/ssh/ssh_host_ed25519_key "$SEALED" > /root/.lil-offsite) || { rm -f /root/.lil-offsite; echo "::warning title=offsite::sealed settings could not be opened on this server"; }
+fi
 if [ -s /root/.lil-offsite ]; then
   install -m 700 -d /root/.config/rclone
   install -m 600 /root/.lil-offsite /root/.config/rclone/rclone.conf; rm -f /root/.lil-offsite
@@ -164,6 +169,15 @@ fi
 install -m 700 "$LIL/infra/hetzner/backup.sh" /usr/local/sbin/lil-backup
 echo '15 2 * * * root /usr/local/sbin/lil-backup >> /var/log/lil-backup.log 2>&1' > /etc/cron.d/lil-backup
 note "nightly backups at 02:15 to /srv/lil/backups (plus Hetzner server backups)"
+if [ -f /root/.config/rclone/rclone.conf ] && grep -q '^\[offsite\]' /root/.config/rclone/rclone.conf; then
+  if rclone lsf offsite:lil-backups/ 2>/dev/null | grep -q "^$(date -u +%F).tar.enc$"; then
+    note "off-site: today's encrypted backup is already in R2"
+  else
+    /usr/local/sbin/lil-backup >> /var/log/lil-backup.log 2>&1 && rclone lsf offsite:lil-backups/ | grep -q "^$(date -u +%F).tar.enc$" \
+      && note "off-site: encrypted backup uploaded to R2 ($(rclone size --json offsite:lil-backups/ | jq -r '.bytes/1048576|floor') MB stored)" \
+      || echo "::warning title=offsite::upload to R2 failed; see /var/log/lil-backup.log"
+  fi
+fi
 
 # ---------- health ----------
 m=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: learn.legasinstitute.com' -H 'X-Forwarded-Proto: https' http://127.0.0.1:8080/login/index.php?loginredirect=0 || true)
