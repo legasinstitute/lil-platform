@@ -1,0 +1,20 @@
+# LIL operations server (lil-ops): monitoring now; Console, community and analytics join here.
+# Reached only over the private network (10.42.1.0/24) through the learning server's Cloudflare Tunnel. No public web ports.
+name: lil-ops
+services:
+  gatus:
+    image: ghcr.io/twin/gatus:v5.38.0
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      GATUS_CONFIG_PATH: /config/config.yaml
+    volumes:
+      - ./gatus.yaml:/config/config.yaml:ro
+      - gatus-data:/data
+    ports:
+      - "${OPS_PRIVATE_IP:?}:8080:8080"
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+volumes:
+  gatus-data:

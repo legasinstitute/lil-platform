@@ -1,0 +1,63 @@
+name: ops-deploy
+# Deploys the operations server (lil-ops) and links it to the learning server: private network, nightly backup copy,
+# status page. Secrets never leave GitHub or the servers.
+on:
+  push:
+    branches: [main]
+    paths: ["deploy/ops/**", "infra/ops/**", "infra/hetzner/backup.sh", ".github/workflows/ops-deploy.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hetzner-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      LEARN_IP: 5.222.86.24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: SSH to both servers
+        env:
+          KEY: ${{ secrets.LIL_DEPLOY }}
+          HTOKEN: ${{ secrets.HCLOUD_TOKEN }}
+        run: |
+          OPS_IP=$(curl -fsS -H "Authorization: Bearer $HTOKEN" "https://api.hetzner.cloud/v1/servers?name=lil-ops" | jq -r '.servers[0].public_net.ipv4.ip')
+          echo "OPS_IP=$OPS_IP" >> "$GITHUB_ENV"
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -t ed25519 "$LEARN_IP" "$OPS_IP" > ~/.ssh/known_hosts 2>/dev/null
+          for h in "lil $LEARN_IP" "ops $OPS_IP"; do set -- $h
+            printf 'Host %s\n  HostName %s\n  User root\n  IdentityFile ~/.ssh/id_ed25519\n  BatchMode yes\n  ServerAliveInterval 30\n  ControlMaster auto\n  ControlPath ~/.ssh/cm-%%r@%%h\n  ControlPersist 30m\n  ConnectionAttempts 5\n' "$1" "$2" >> ~/.ssh/config
+          done
+          ssh lil true && ssh ops true && echo "::notice title=ssh::both servers reachable (ops $OPS_IP)"
+      - name: Learning server joins the private network
+        run: |
+          scp -q infra/ops/private-net.sh lil:/usr/local/sbin/lil-private-net
+          ssh lil 'chmod 700 /usr/local/sbin/lil-private-net && /usr/local/sbin/lil-private-net && ip -4 -o addr show | awk "\$4 ~ /^10\\.42\\./ {print \"::notice title=network::learning server private \" \$4}"'
+      - name: Backup key (learning server) for the write-only copy on lil-ops
+        run: |
+          ssh lil '[ -f /root/.ssh/lil_ops_backup ] || ssh-keygen -q -t ed25519 -N "" -C lil-backup-to-ops -f /root/.ssh/lil_ops_backup; cat /root/.ssh/lil_ops_backup.pub' > /tmp/backup.pub
+          ssh ops 'cat > /root/.lil-backup-pubkey && chmod 600 /root/.lil-backup-pubkey' < /tmp/backup.pub
+      - name: Copy code and send secrets
+        env:
+          SMTP: ${{ secrets.BREVO_SMTP_KEY }}
+        run: |
+          ssh ops 'command -v rsync > /dev/null || (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq rsync > /dev/null)'
+          ssh ops 'mkdir -p /opt/lil'
+          rsync -az --delete --exclude .git --exclude deploy/.env --exclude deploy/ops/.env ./ ops:/opt/lil/
+          printf '%s' "$SMTP" | ssh ops 'umask 077; cat > /root/.lil-smtp-key'
+      - name: Provision lil-ops
+        run: ssh ops 'bash /opt/lil/infra/ops/provision.sh'
+      - name: Link the learning server to lil-ops
+        run: |
+          PRIV=$(ssh ops "grep ^OPS_PRIVATE_IP= /opt/lil/deploy/ops/.env | cut -d= -f2")
+          ssh lil "echo $PRIV > /root/.lil-ops-ip; chmod 600 /root/.lil-ops-ip"
+          scp -q infra/hetzner/backup.sh lil:/usr/local/sbin/lil-backup
+          ssh lil "chmod 700 /usr/local/sbin/lil-backup; curl -fsS -m 10 http://$PRIV:8080/api/v1/endpoints/statuses > /dev/null && echo '::notice title=link::learning server reaches the status monitor over the private network'"
+          # First copy now, so the restore drill has something to test tonight.
+          ssh lil 'd=$(ls -1d /srv/lil/backups/20??-??-?? | tail -1); rsync -a -e "ssh -i /root/.ssh/lil_ops_backup -o BatchMode=yes -o StrictHostKeyChecking=accept-new" "$d" "lilbackup@$(cat /root/.lil-ops-ip):./" && echo "::notice title=backup::copied $(basename $d) to lil-ops"'
+      - name: Restore drill (now)
+        run: |
+          ssh ops '/usr/local/sbin/lil-restore-drill' | tee /tmp/drill.txt
+          grep -q "drill ok" /tmp/drill.txt && echo "::notice title=drill::$(tail -1 /tmp/drill.txt)"
