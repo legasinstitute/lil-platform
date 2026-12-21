@@ -192,13 +192,13 @@
    "winget": "KeePassXCTeam.KeePassXC"
   },
   "labkit-essentials": {
-   "macos": "Use the Ubuntu kit: tar xzf, then bash install.sh (needs python3 from Homebrew)",
+   "macos": "Use the same Linux kit (lil-labkit-ubuntu.tar.gz): tar xzf, then bash lil-labkit-*/install.sh (needs python3: brew install python)",
    "name": "LIL Lab Kit (Essentials)",
    "purpose": "practice files and automatic checks",
-   "ubuntu": "Download lil-labkit-<version>-ubuntu.tar.gz, verify with sha256sum, tar xzf, bash install.sh",
+   "ubuntu": "Download https://legasinstitute.com/downloads/lil-labkit-ubuntu.tar.gz, check it with sha256sum against legasinstitute.com/setup.html, then: tar xzf lil-labkit-ubuntu.tar.gz and bash lil-labkit-*/install.sh",
    "verify": "lil-check --version",
    "version_re": "lil-check ([0-9.]+)",
-   "windows": "Download lil-labkit-<version>-windows-x64.zip from your course page, verify its SHA-256 (Get-FileHash), unzip, double-click install.cmd"
+   "windows": "Download https://legasinstitute.com/downloads/lil-labkit-windows-x64.zip, check its SHA-256 against legasinstitute.com/setup.html (PowerShell: Get-FileHash), unzip it, double-click install.cmd"
   },
   "libreoffice": {
    "apt": "libreoffice",
@@ -325,7 +325,7 @@
    "winget": "WiresharkFoundation.Wireshark"
   },
   "wsl": {
-   "macos": "use a VirtualBox or UTM Ubuntu VM, or the browser Linux on the course page",
+   "macos": "use a VirtualBox or UTM Ubuntu VM",
    "name": "Ubuntu on WSL (Windows only)",
    "purpose": "Linux lab",
    "ubuntu": "not needed",
