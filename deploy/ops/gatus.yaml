@@ -7,6 +7,7 @@ ui:
   title: "LIL status"
   header: "Legas Institute of Learning: service status"
   link: "https://legasinstitute.com"
+  logo: "https://legasinstitute.com/logo.svg"
   buttons:
     - name: "Website"
       link: "https://legasinstitute.com"
