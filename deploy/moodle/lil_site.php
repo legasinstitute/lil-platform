@@ -105,6 +105,12 @@ set_config('auth_instructions', '<p><strong>New to LIL?</strong> One free accoun
     . '<p><a class="btn btn-primary btn-lg me-2 mb-2" href="' . $portal . '/signup/">Create your free account</a>'
     . '<a class="btn btn-outline-primary btn-lg mb-2" href="' . $start . '">Log in with your LIL account</a></p>');
 set_config('forcelogin', 0);
+// Logging out of Moodle logs out of the portal and the LIL account too (auth_lil only adds that hook).
+$auths = array_filter(explode(',', (string) get_config('core', 'auth')));
+if (!in_array('lil', $auths, true)) {
+    $auths[] = 'lil';
+    set_config('auth', implode(',', $auths));
+}
 // Learners never see Moodle's own login form: "Log in" goes straight to LIL single sign-on.
 // Administrators can still reach the form at /login/index.php?loginredirect=0
 set_config('alternateloginurl', $start);

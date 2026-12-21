@@ -142,6 +142,15 @@ def main(username, password):
     st, url, body = follow("https://learn.legasinstitute.com/lil/enrol.php?course=it-support", limit=20)
     check("a career path stays locked until the Foundations path is done",
           url.startswith(PORTAL + "/courses/it-support/") and b"Foundations path" in body, f"{st} {url}")
+    st, url, body = follow(PORTAL + "/dashboard/")
+    token = re.search(rb'name="csrfmiddlewaretoken" value="([^"]+)"', body)
+    st, hd, _ = req("POST", PORTAL + "/logout/", {"csrfmiddlewaretoken": token.group(1).decode() if token else ""}, {"Referer": PORTAL + "/dashboard/"})
+    st, url, body = follow(urllib.parse.urljoin(PORTAL, hd.get("Location", "/")), limit=20)
+    check("log out ends on the portal home, signed out", url.rstrip("/") == PORTAL and b"Create your free account" in body, f"{st} {url}")
+    st, url, body = follow(PORTAL + "/login/")
+    check("after log out, signing in asks again (no automatic sign-in)", url.startswith(IDP + "/if/flow/"), f"{st} {url}")
+    st, url, body = follow("https://learn.legasinstitute.com/my/courses.php", limit=20)
+    check("Moodle is signed out too", url.startswith(IDP + "/if/flow/"), f"{st} {url}")
 
 
 if __name__ == "__main__":
