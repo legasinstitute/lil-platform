@@ -1,0 +1,62 @@
+name: hetzner-ops-server
+# Creates (once) the second LIL server and the private network both servers share. Idempotent: re-running changes nothing
+# that already exists. Spending approved by the owner on 2026-12-21 (one 8 GB server).
+on:
+  push:
+    branches: [main]
+    paths: ["infra/hetzner/ops-server.json", ".github/workflows/hetzner-ops-server.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: hetzner-ops-server
+  cancel-in-progress: false
+jobs:
+  ensure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      LEARN_IP: 5.222.86.24
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Server, network and firewall
+        env:
+          HTOKEN: ${{ secrets.HCLOUD_TOKEN }}
+          KEY: ${{ secrets.LIL_DEPLOY }}
+        run: |
+          set -euo pipefail
+          api() { curl -fsS -H "Authorization: Bearer $HTOKEN" -H "Content-Type: application/json" "$@"; }
+          H=https://api.hetzner.cloud/v1; C=infra/hetzner/ops-server.json
+          NAME=$(jq -r .name $C); TYPE=$(jq -r .server_type $C); IMAGE=$(jq -r .image $C)
+          LEARN=$(api "$H/servers?per_page=50" | jq -c --arg ip "$LEARN_IP" '.servers[]|select(.public_net.ipv4.ip==$ip)')
+          LEARN_ID=$(echo "$LEARN" | jq -r .id); LOC=$(echo "$LEARN" | jq -r .datacenter.location.name); ZONE=$(echo "$LEARN" | jq -r .datacenter.location.network_zone)
+          echo "learning server $LEARN_ID in $LOC ($ZONE)"
+          # SSH key: the public half of the deploy key.
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519
+          PUB=$(ssh-keygen -y -f ~/.ssh/id_ed25519)
+          KID=$(api "$H/ssh_keys?per_page=50" | jq -r --arg k "${PUB% *}" '.ssh_keys[]|select(.public_key|startswith($k))|.id' | head -1)
+          [ -n "$KID" ] || KID=$(api -X POST -d "$(jq -n --arg k "$PUB" '{name:"lil-deploy",public_key:$k}')" "$H/ssh_keys" | jq -r .ssh_key.id)
+          # Private network shared by both servers (free).
+          NID=$(api "$H/networks?name=$(jq -r .network.name $C)" | jq -r '.networks[0].id // empty')
+          if [ -z "$NID" ]; then
+            NID=$(api -X POST -d "$(jq -n --arg n "$(jq -r .network.name $C)" --arg r "$(jq -r .network.ip_range $C)" --arg s "$(jq -r .network.subnet $C)" --arg z "$ZONE" \
+              '{name:$n,ip_range:$r,subnets:[{type:"cloud",network_zone:$z,ip_range:$s}]}')" "$H/networks" | jq -r .network.id)
+          fi
+          attach() { # server id, private ip
+            api "$H/servers/$1" | jq -e --argjson n "$NID" '.server.private_net[]|select(.network==$n)' > /dev/null || \
+              api -X POST -d "{\"network\":$NID,\"ip\":\"$2\"}" "$H/servers/$1/actions/attach_to_network" > /dev/null
+          }
+          attach "$LEARN_ID" "$(jq -r .network.learn_ip $C)"
+          FID=$(api "$H/firewalls?name=lil-fw" | jq -r '.firewalls[0].id')
+          SID=$(api "$H/servers?name=$NAME" | jq -r '.servers[0].id // empty')
+          if [ -z "$SID" ]; then
+            BODY=$(jq -n --arg n "$NAME" --arg t "$TYPE" --arg i "$IMAGE" --arg l "$LOC" --argjson k "$KID" --argjson f "$FID" --argjson net "$NID" \
+              '{name:$n,server_type:$t,image:$i,location:$l,ssh_keys:[$k],firewalls:[{firewall:$f}],networks:[$net],public_net:{enable_ipv4:true,enable_ipv6:true},labels:{app:"lil",role:"ops"}}')
+            SID=$(api -X POST -d "$BODY" "$H/servers" | jq -r .server.id)
+            echo "::notice title=ops server::created $NAME ($SID, $TYPE in $LOC)"
+            for i in $(seq 1 60); do [ "$(api "$H/servers/$SID" | jq -r .server.status)" = running ] && break; sleep 5; done
+          fi
+          attach "$SID" "$(jq -r .network.ops_ip $C)"
+          api "$H/firewalls/$FID" | jq -e --argjson s "$SID" '.firewall.applied_to[]|select(.server.id==$s)' > /dev/null || \
+            api -X POST -d "{\"apply_to\":[{\"type\":\"server\",\"server\":{\"id\":$SID}}]}" "$H/firewalls/$FID/actions/apply_to_resources" > /dev/null
+          S=$(api "$H/servers/$SID")
+          echo "::notice title=ops server::$NAME $(echo "$S" | jq -r '.server.public_net.ipv4.ip') private $(echo "$S" | jq -r '.server.private_net[0].ip') status $(echo "$S" | jq -r .server.status) type $(echo "$S" | jq -r .server.server_type.name)"

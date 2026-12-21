@@ -1,0 +1,7 @@
+{
+  "name": "lil-ops",
+  "server_type": "cpx32",
+  "image": "ubuntu-24.04",
+  "purpose": "LIL Console, community (Zulip), analytics, monitoring. 4 vCPU / 8 GB, approved by the owner 2026-12-21.",
+  "network": {"name": "lil-net", "ip_range": "10.42.0.0/16", "subnet": "10.42.1.0/24", "learn_ip": "10.42.1.2", "ops_ip": "10.42.1.3"}
+}
