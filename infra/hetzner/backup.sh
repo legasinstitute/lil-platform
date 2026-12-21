@@ -30,6 +30,6 @@ if [ -f /root/.config/rclone/rclone.conf ] && grep -q '^\[offsite\]' /root/.conf
   # Heartbeat to the status page on lil-ops; no heartbeat for 26 hours sends an alert email.
   if [ -s /root/.lil-status-token ] && [ -s /root/.lil-ops-ip ]; then
     curl -fsS -m 10 -X POST -H "Authorization: Bearer $(cat /root/.lil-status-token)" \
-      "http://$(cat /root/.lil-ops-ip):8080/api/v1/endpoints/backups_backup-stored-off-site-r2/external?success=true" > /dev/null || true
+      "http://$(cat /root/.lil-ops-ip):8080/api/v1/endpoints/backups_backup-stored-off-site-in-r2/external?success=true" > /dev/null || true
   fi
 fi

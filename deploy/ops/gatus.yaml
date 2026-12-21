@@ -71,7 +71,7 @@ external-endpoints:
     heartbeat:
       interval: 26h
     alerts: [{type: email, failure-threshold: 1}]
-  - name: Backup stored off-site (R2)
+  - name: Backup stored off-site in R2
     group: Backups
     token: "${GATUS_PUSH_TOKEN}"
     heartbeat:
