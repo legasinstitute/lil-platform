@@ -67,6 +67,7 @@ chmod 600 "$ENVF"; umask 022
 cd "$OPS"
 docker compose pull -q
 docker compose up -d --remove-orphans
+docker compose restart gatus > /dev/null  # pick up a changed gatus.yaml (bind-mounted file is replaced by rsync)
 for i in $(seq 1 30); do curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" > /dev/null 2>&1 && break; sleep 2; done
 curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" > /dev/null && note "status monitor up on $PRIV:8080 ($(curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" | jq length) checks)"
 

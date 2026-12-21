@@ -18,7 +18,7 @@ s = Student.objects.get(user__email=os.environ['E'])
 t = next(k for k in catalogue._data()['tasks'] if k.startswith('digital-essentials-'))
 print('TASKLINE', t, labkeys.task_code(labkeys.lab_key(s), catalogue.task_check(t)))" 2>&1 | grep '^TASKLINE')
   read -r _ task code <<< "$out"
-  docker compose exec -T -u www-data moodle php admin/cli/lil_task_selftest.php --email="$email" --task="$task" --code="$code"
+  docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_task_selftest.php --email="$email" --task="$task" --code="$code"
   exit 0
 fi
 if [ "$action" = create ]; then
