@@ -32,19 +32,17 @@ Before week 1, set up your machine so every lab works the first time. Do it once
 
 **Install only from official sources**: the operating system's package manager (winget, apt, Homebrew) or the publisher's own site, never from adverts or file-sharing links (Digital Essentials Week 6).
 
-**Data cost**: total download for this course's setup is shown on the course page. On limited data, install over Wi-Fi, or ask your nearest LIL partner hub for the offline bundle.
+**Data cost**: the Lab Kit is small (under 1 MB on Linux and macOS, about 12 MB on Windows), but some tools are large (LibreOffice is about 350 MB). On limited data, install over Wi-Fi.
 
-## Watch it done
-
-The course page has two short screen recordings: setup on Windows 11 and on Ubuntu 24.04, from a fresh machine to `lil-check setup-check grc-privacy` passing.
+**Step-by-step page with download buttons:** https://legasinstitute.com/setup.html (also linked from your LIL dashboard before each course).
 
 ## Lab
 
 ### 1. Install the Lab Kit
 
-- **Windows:** Download lil-labkit-<version>-windows-x64.zip from your course page, verify its SHA-256 (Get-FileHash), unzip, double-click install.cmd
-- **Ubuntu:** Download lil-labkit-<version>-ubuntu.tar.gz, verify with sha256sum, tar xzf, bash install.sh
-- **macOS:** Use the Ubuntu kit: tar xzf, then bash install.sh (needs python3 from Homebrew)
+- **Windows:** Download https://legasinstitute.com/downloads/lil-labkit-windows-x64.zip, check its SHA-256 against legasinstitute.com/setup.html (PowerShell: Get-FileHash), unzip it, double-click install.cmd
+- **Ubuntu:** Download https://legasinstitute.com/downloads/lil-labkit-ubuntu.tar.gz, check it with sha256sum against legasinstitute.com/setup.html, then: tar xzf lil-labkit-ubuntu.tar.gz and bash lil-labkit-*/install.sh
+- **macOS:** Use the same Linux kit (lil-labkit-ubuntu.tar.gz): tar xzf, then bash lil-labkit-*/install.sh (needs python3: brew install python)
 
 Then run `lil-check doctor` and `lil-check setup`.
 
@@ -61,7 +59,7 @@ winget install --id TheDocumentFoundation.LibreOffice -e
 
 ```bash
 sudo apt update
-sudo snap install firefox (preinstalled on Ubuntu)
+sudo snap install firefox
 sudo apt install -y libreoffice
 ```
 
@@ -94,7 +92,7 @@ None: everything is installed now.
 | A command is "not recognised" after installing | Close and reopen the terminal (PATH is read at start) |
 | `sudo: unable to resolve host` or apt errors | `sudo apt update`; check internet; on WSL run `wsl --shutdown` in PowerShell and reopen |
 | No space left | Free space (Digital Essentials Week 1); need 20 GB free |
-| Company laptop blocks installs | Ask IT with this list, or use a personal machine or a LIL partner hub |
+| Company laptop blocks installs | Ask IT with this list, or use a personal machine |
 | Anything else | Post the `lil-check setup-check` output (never passwords) in the course community |
 
 ## Check

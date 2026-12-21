@@ -34,7 +34,7 @@ def tool_lines(ids):
         if t.get("apt"):
             a = t["apt"]
             if a.startswith("snap "):
-                apt.append(f"sudo {a}")
+                apt.append(f"sudo {a.split(' (')[0]}")
             elif a.startswith("not packaged"):
                 pass
             else:
@@ -100,7 +100,7 @@ git config --global core.autocrlf input     # Windows users: use 'true'
 3. In Ubuntu: `sudo apt update && sudo apt upgrade -y`, then install the Linux command-line tools listed above **inside Ubuntu**.
 4. Install the Lab Kit inside Ubuntu as well (`bash install.sh`), so `lil-check` works there too.
 
-If WSL will not install (older or locked-down machines), use VirtualBox with an Ubuntu 24.04 VM (4 GB RAM to spare), or the browser Linux on the course page.
+If WSL will not install (older or locked-down machines), use VirtualBox with an Ubuntu 24.04 VM (4 GB RAM to spare).
 """ if "wsl" in ids else ""
     pip_lines = block("bash", ["# inside the activated virtual environment"] + pip) if pip else ""
     pipx_lines = block("bash", ["pipx ensurepath   # once, then open a new terminal"] + pipx) if pipx else ""
@@ -123,11 +123,9 @@ Before week 1, set up your machine so every lab works the first time. Do it once
 
 **Install only from official sources**: the operating system's package manager (winget, apt, Homebrew) or the publisher's own site, never from adverts or file-sharing links (Digital Essentials Week 6).
 
-**Data cost**: total download for this course's setup is shown on the course page. On limited data, install over Wi-Fi, or ask your nearest LIL partner hub for the offline bundle.
+**Data cost**: the Lab Kit is small (under 1 MB on Linux and macOS, about 12 MB on Windows), but some tools are large (LibreOffice is about 350 MB). On limited data, install over Wi-Fi.
 
-## Watch it done
-
-The course page has two short screen recordings: setup on Windows 11 and on Ubuntu 24.04, from a fresh machine to `lil-check setup-check {course}` passing.
+**Step-by-step page with download buttons:** https://legasinstitute.com/setup.html (also linked from your LIL dashboard before each course).
 
 ## Lab
 
@@ -170,7 +168,7 @@ It runs each tool's version command and reports PASS, MISSING or TOO OLD with th
 | A command is "not recognised" after installing | Close and reopen the terminal (PATH is read at start) |
 | `sudo: unable to resolve host` or apt errors | `sudo apt update`; check internet; on WSL run `wsl --shutdown` in PowerShell and reopen |
 | No space left | Free space (Digital Essentials Week 1); need 20 GB free |
-| Company laptop blocks installs | Ask IT with this list, or use a personal machine or a LIL partner hub |
+| Company laptop blocks installs | Ask IT with this list, or use a personal machine |
 | Anything else | Post the `lil-check setup-check` output (never passwords) in the course community |
 
 ## Check

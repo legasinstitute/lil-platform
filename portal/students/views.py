@@ -13,7 +13,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import catalogue, vault
+from django.views.decorators.csrf import csrf_exempt
+
+from . import catalogue, paths, vault
 from .forms import DocumentForm, OnboardingForm, ProfileForm
 from .models import AuditEvent, Document, Enrolment, Student
 
@@ -92,8 +94,7 @@ def onboarding(request):
         messages.success(request, f"Welcome to LIL, {s.display_name}. Your student number is {s.student_number}.")
         then = request.session.pop("after_onboarding", None)
         if then and catalogue.by_id(then):
-            Enrolment.objects.update_or_create(student=s, course_id=then)
-            return redirect(learn_link(then))
+            return redirect("course_detail", course_id=then)
         return redirect("dashboard")
     return render(request, "students/onboarding.html", {"form": form})
 
@@ -103,19 +104,49 @@ def dashboard(request):
     s = request.student
     enrolled = list(s.enrolments.all())
     ids = [e.course_id for e in enrolled]
-    has_docs = s.documents.exists()
+    done = paths.completed_ids(s)
+    by_course = {e.course_id: e for e in enrolled}
+    foundation_rows = [(c, by_course.get(c["id"])) for c in paths.foundations()]
     return render(request, "students/dashboard.html", {
         "s": s,
         "enrolled": [(e, catalogue.by_id(e.course_id)) for e in enrolled if catalogue.by_id(e.course_id)],
-        "recommended": catalogue.recommend(s, ids, has_docs),
+        "foundation_rows": foundation_rows,
+        "foundations_done": paths.foundations_done(s, done),
+        "foundations_count": sum(1 for c, e in foundation_rows if e and e.completed_at),
+        "recommended": catalogue.recommend(s, ids, s.documents.exists(), foundations_done=paths.foundations_done(s, done)),
         "doc_count": s.documents.count(),
     })
 
 
+def _course_rows(student):
+    done = paths.completed_ids(student)
+    started = {e.course_id: e for e in student.enrolments.all()}
+    rows = []
+    for c in catalogue.courses():
+        ok, why = paths.can_start(student, c["id"], done)
+        rows.append({"c": c, "enrolment": started.get(c["id"]), "locked": not ok and c["id"] not in started, "why": why})
+    return rows
+
+
 @onboarded_required
 def courses(request):
-    ids = set(request.student.enrolments.values_list("course_id", flat=True))
-    return render(request, "students/courses.html", {"courses": catalogue.courses(), "started": ids})
+    rows = _course_rows(request.student)
+    return render(request, "students/courses.html", {
+        "foundation_rows": [r for r in rows if r["c"].get("level") == "Foundations"],
+        "other_rows": [r for r in rows if r["c"].get("level") != "Foundations"],
+        "foundations_done": paths.foundations_done(request.student),
+    })
+
+
+@onboarded_required
+def course_detail(request, course_id):
+    c = catalogue.by_id(course_id)
+    if not c:
+        raise Http404
+    e = request.student.enrolments.filter(course_id=course_id).first()
+    ok, why = paths.can_start(request.student, course_id)
+    return render(request, "students/course.html", {"c": c, "e": e, "allowed": ok or e is not None, "why": why,
+                                                    "requires": catalogue.by_id(c["requires"]) if c.get("requires") else None})
 
 
 def learn_link(course_id):
@@ -127,7 +158,16 @@ def learn_link(course_id):
 def start_course(request, course_id):
     if not catalogue.by_id(course_id):
         raise Http404
-    Enrolment.objects.update_or_create(student=request.student, course_id=course_id)
+    e = request.student.enrolments.filter(course_id=course_id).first()
+    if e is None:
+        ok, why = paths.can_start(request.student, course_id)
+        if not ok:
+            messages.error(request, why)
+            return redirect("course_detail", course_id=course_id)
+        if not request.POST.get("ready"):
+            return redirect("course_detail", course_id=course_id)
+        e = Enrolment.objects.create(student=request.student, course_id=course_id, setup_confirmed_at=timezone.now())
+    e.save()  # updates last_opened_at
     return redirect(learn_link(course_id))
 
 
@@ -140,8 +180,9 @@ def go(request, course_id):
     if not s.onboarded:
         request.session["after_onboarding"] = course_id
         return redirect("onboarding")
-    Enrolment.objects.update_or_create(student=s, course_id=course_id)
-    return redirect(learn_link(course_id))
+    if s.enrolments.filter(course_id=course_id).exists():
+        return redirect(learn_link(course_id))
+    return redirect("course_detail", course_id=course_id)  # requirements and computer setup first
 
 
 @onboarded_required
@@ -244,8 +285,7 @@ def document_delete(request, pk):
 @require_GET
 def internal_learner(request):
     """Server-to-server, for Moodle: is this learner onboarded, and what are their names? Never reachable publicly."""
-    key = request.headers.get("X-LIL-Key", "")
-    if "HTTP_CF_CONNECTING_IP" in request.META or not hmac.compare_digest(key, settings.INTERNAL_KEY):
+    if not _internal_ok(request):
         raise Http404
     email = request.GET.get("email", "").strip()
     s = Student.objects.filter(user__email__iexact=email).select_related("user").first() if email else None
@@ -269,6 +309,54 @@ def whoami(request):
     resp["Vary"] = "Origin, Cookie"
     resp["Cache-Control"] = "private, no-store"
     return resp
+
+
+def _internal_ok(request):
+    key = request.headers.get("X-LIL-Key", "")
+    return "HTTP_CF_CONNECTING_IP" not in request.META and hmac.compare_digest(key, settings.INTERNAL_KEY)
+
+
+@require_GET
+def internal_may_start(request):
+    """For Moodle's lil/enrol.php: may this learner start this course? Never reachable publicly."""
+    if not _internal_ok(request):
+        raise Http404
+    s = Student.objects.filter(user__email__iexact=request.GET.get("email", "").strip()).first()
+    course_id = request.GET.get("course", "")
+    if not s or not s.onboarded:
+        return JsonResponse({"allowed": False, "reason": "Complete your enrolment first.", "where": settings.PORTAL_URL + "/onboarding/"})
+    if s.enrolments.filter(course_id=course_id).exists():
+        return JsonResponse({"allowed": True})
+    ok, why = paths.can_start(s, course_id)
+    if ok:
+        return JsonResponse({"allowed": False, "reason": "Set up your computer first.", "where": f"{settings.PORTAL_URL}/courses/{course_id}/"})
+    return JsonResponse({"allowed": False, "reason": why, "where": f"{settings.PORTAL_URL}/courses/{course_id}/"})
+
+
+@csrf_exempt
+@require_POST
+def internal_progress(request):
+    """Moodle reports a learner's course progress (percentage of activities completed)."""
+    if not _internal_ok(request):
+        raise Http404
+    try:
+        data = json.loads(request.body)
+    except ValueError:
+        return JsonResponse({"ok": False}, status=400)
+    updated = 0
+    for item in data.get("items", [])[:500]:
+        s = Student.objects.filter(user__email__iexact=str(item.get("email", "")).strip()).first()
+        cid = str(item.get("course", ""))
+        if not s or not catalogue.by_id(cid):
+            continue
+        pct = max(0, min(100, int(item.get("percent") or 0)))
+        e, _ = Enrolment.objects.get_or_create(student=s, course_id=cid)
+        e.percent = pct
+        if pct >= 100 and not e.completed_at:
+            e.completed_at = timezone.now()
+        Enrolment.objects.filter(pk=e.pk).update(percent=e.percent, completed_at=e.completed_at)
+        updated += 1
+    return JsonResponse({"ok": True, "updated": updated})
 
 
 def healthz(request):

@@ -52,7 +52,7 @@ def summary(course, words=26):
     return out
 
 
-def recommend(student, enrolled_ids=(), has_documents=False):
+def recommend(student, enrolled_ids=(), has_documents=False, foundations_done=True):
     """Return [(course, reason)], best first, excluding courses already started.
 
     A course with a prerequisite is only suggested once the learner has started that prerequisite (or, for
@@ -77,6 +77,19 @@ def recommend(student, enrolled_ids=(), has_documents=False):
             if first:
                 add(first["id"], f"Start here: it opens {c['title']}" + (f" ({why[0].lower() + why[1:].rstrip('.')})." if why else "."))
 
+    if not foundations_done:
+        # The Foundations path comes first for everyone: suggest the next Foundations courses, Digital Essentials first.
+        order = ["digital-essentials", "online-safety", "productivity-office", "ai-for-everyone"]
+        whys = {"digital-essentials": "Start here: the everyday computer skills every other course builds on.",
+                "online-safety": "Part of the Foundations path: stay safe online from day one.",
+                "productivity-office": "Part of the Foundations path: documents, spreadsheets and email for work.",
+                "ai-for-everyone": "Part of the Foundations path: use AI tools safely and well."}
+        for cid in order:
+            if cid not in started:
+                c = by_id(cid)
+                if c:
+                    picks.append((c, whys[cid]))
+        return picks[:4]
     level = student.education_level or ""
     if level in BEGINNER and not has_documents:
         add("digital-essentials", "A strong start: the everyday computer skills every other course builds on.")

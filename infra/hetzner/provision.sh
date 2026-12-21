@@ -90,6 +90,8 @@ fi
 grep -q '^BACKUP_PASSPHRASE=' "$ENVF" || echo "BACKUP_PASSPHRASE=$(gen)$(gen)" >> "$ENVF"
 grep -q '^MOODLE_OIDC_SECRET=' "$ENVF" || echo "MOODLE_OIDC_SECRET=$(gen)$(gen)" >> "$ENVF"
 # Learner portal (my.legasinstitute.com)
+grep -q '^LIL_DOWNLOADS_DIR=' "$ENVF" || echo "LIL_DOWNLOADS_DIR=/opt/lil-downloads" >> "$ENVF"
+mkdir -p /opt/lil-downloads
 grep -q '^PORTAL_SECRET_KEY=' "$ENVF" || echo "PORTAL_SECRET_KEY=$(gen)$(gen)" >> "$ENVF"
 grep -q '^PORTAL_DB_PASS=' "$ENVF" || echo "PORTAL_DB_PASS=$(gen)" >> "$ENVF"
 grep -q '^PORTAL_OIDC_SECRET=' "$ENVF" || echo "PORTAL_OIDC_SECRET=$(gen)$(gen)" >> "$ENVF"
@@ -175,6 +177,8 @@ if [ -n "$PROFILE" ]; then
   pi=$(curl -s -o /dev/null -w '%{http_code}' https://id.legasinstitute.com/-/health/live/ || true)
   ps=$(curl -s -o /dev/null -w "%{http_code}" https://legasinstitute.com/ || true)
   pm=$(curl -s -o /dev/null -w "%{http_code}" https://my.legasinstitute.com/healthz || true)
+  pd=$(curl -s -o /dev/null -w "%{http_code} %{size_download}B" https://legasinstitute.com/downloads/lil-labkit-windows-x64.zip || true)
+  note "downloads: Windows Lab Kit HTTP $pd"
   pli=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://my.legasinstitute.com/login/ | cut -c1-90 || true)
   note "public: site HTTP $ps; learn HTTP $pl; id HTTP $pi; portal HTTP $pm; portal login -> $pli"
   t() { curl -s -o /dev/null -w '%{time_starttransfer}s' "$1" || echo "?"; }

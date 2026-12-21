@@ -55,3 +55,24 @@ main.wrap{padding-top:1.5rem;padding-bottom:3rem}
 .choice:hover,.choice:focus-visible{border-color:var(--teal)}
 .choice-title{display:block;font-family:var(--serif);font-weight:600;font-size:1.25rem;color:var(--teal);margin-bottom:.25rem}
 .choice-text{display:block;color:var(--ink-soft)}
+.progress{-webkit-appearance:none;appearance:none;width:100%;height:.55rem;border:0;background:var(--sand-2);border-radius:999px;overflow:hidden}
+.progress::-webkit-progress-bar{background:var(--sand-2);border-radius:999px}
+.progress::-webkit-progress-value{background:var(--teal);border-radius:999px}
+.progress::-moz-progress-bar{background:var(--teal);border-radius:999px}
+.progress.big{height:.8rem;max-width:30rem;margin:1rem 0 .3rem}
+.card.locked{opacity:.75}
+.why.lock,.note.lock{background:var(--sand-2)}
+.path{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.25rem;margin:1.5rem 0}
+.path h2{margin-top:0}.path h2 .meta{font-family:var(--sans);font-size:1rem;font-weight:400;margin-left:.5rem}
+.path-steps{list-style:none;padding:0;margin:0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}
+.path-steps li{border:2px solid var(--line);border-radius:.6rem;padding:.6rem .8rem;display:flex;flex-direction:column}
+.path-steps li.done{border-color:var(--teal);background:var(--teal-soft)}
+.path-steps li.done a::before{content:"✓ ";font-weight:700}
+.path-steps li.doing{border-color:var(--coral)}
+ol.setup{padding-left:1.25rem;max-width:52rem}ol.setup>li{margin:1rem 0}ol.setup h3{margin:.2rem 0 .4rem}
+ol.setup details{border:1px solid var(--line);border-radius:.5rem;background:var(--surface);padding:.5rem .8rem;margin:.5rem 0}
+ol.setup summary{cursor:pointer;font-weight:700}
+pre{background:#1C2B29;color:#F4EEE4;padding:.8rem 1rem;border-radius:.5rem;overflow-x:auto;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9rem}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+form.ready{margin:1.5rem 0;max-width:52rem}
+.setup-again{margin-top:1.5rem}

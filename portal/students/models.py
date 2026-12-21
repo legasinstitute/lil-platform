@@ -70,6 +70,8 @@ class Student(models.Model):
     accepted_terms_at = models.DateTimeField(null=True, blank=True)
     accepted_privacy_at = models.DateTimeField(null=True, blank=True)
     news_opt_in = models.BooleanField(default=False)
+    foundations_exempt = models.BooleanField(default=False, help_text="Prior learning verified by staff: may skip the Foundations path")
+    foundations_exempt_by = models.CharField(max_length=150, blank=True)
     onboarded_at = models.DateTimeField(null=True, blank=True)
     deletion_requested_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -107,6 +109,9 @@ class Enrolment(models.Model):
     course_id = models.CharField(max_length=60)
     started_at = models.DateTimeField(auto_now_add=True)
     last_opened_at = models.DateTimeField(auto_now=True)
+    setup_confirmed_at = models.DateTimeField(null=True, blank=True)
+    percent = models.PositiveSmallIntegerField(default=0, help_text="Activities completed, reported by Moodle")
+    completed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
         unique_together = [("student", "course_id")]

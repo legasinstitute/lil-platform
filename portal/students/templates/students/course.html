@@ -1,0 +1,26 @@
+{% extends "students/base.html" %}
+{% block title %}{{ c.title }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="{% url 'courses' %}">Courses</a> › {{ c.level }}</p>
+<h1>{{ c.title }}</h1>
+<p class="lead">{{ c.story }}</p>
+<p class="meta">{{ c.weeks }} weeks · {{ c.entry }} · {{ c.award }}</p>
+{% if c.outcomes %}<h2>What you will be able to do</h2><ul>{% for o in c.outcomes %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
+
+{% if e %}
+<progress class="progress big" max="100" value="{{ e.percent }}" aria-label="{{ e.percent }}% complete"></progress>
+<p class="meta">{% if e.completed_at %}Completed on {{ e.completed_at|date:"j F Y" }}{% else %}{{ e.percent }}% complete{% endif %}</p>
+<form method="post" action="{% url 'start_course' c.id %}">{% csrf_token %}<button class="btn" type="submit">{% if e.completed_at %}Review the course{% else %}Continue the course{% endif %}</button></form>
+<details class="setup-again"><summary>Set up another computer for this course</summary>{% include "students/_setup.html" %}</details>
+{% elif not allowed %}
+<div class="note lock"><p><strong>🔒 Not unlocked yet.</strong> {{ why }}</p><p><a href="{% url 'courses' %}">See your path</a></p></div>
+{% else %}
+<h2>Before you start: set up your computer</h2>
+<p>Every LIL course is hands-on: you work on your own computer with real tools. Do this once, before lesson 1. It takes 20 to 40 minutes.</p>
+{% include "students/_setup.html" %}
+<form method="post" action="{% url 'start_course' c.id %}" class="ready">{% csrf_token %}
+<div class="field check"><input type="checkbox" name="ready" id="ready" value="1" required> <label for="ready">My computer is set up and <code>{{ c.setup.check }}</code> shows PASS (or I will finish setup in the first lesson)</label></div>
+<button class="btn" type="submit">Start {{ c.title }}</button>
+</form>
+{% endif %}
+{% endblock %}
