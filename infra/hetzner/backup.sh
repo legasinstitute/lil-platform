@@ -27,4 +27,9 @@ if [ -f /root/.config/rclone/rclone.conf ] && grep -q '^\[offsite\]' /root/.conf
   rclone delete --quiet --min-age 30d offsite:lil-backups/ || true
   rm -f "/srv/lil/backups/$day.tar.enc"
   echo "$(date -u +%FT%TZ) off-site encrypted copy uploaded"
+  # Heartbeat to the status page on lil-ops; no heartbeat for 26 hours sends an alert email.
+  if [ -s /root/.lil-status-token ] && [ -s /root/.lil-ops-ip ]; then
+    curl -fsS -m 10 -X POST -H "Authorization: Bearer $(cat /root/.lil-status-token)" \
+      "http://$(cat /root/.lil-ops-ip):8080/api/v1/endpoints/backups_backup-stored-off-site-r2/external?success=true" > /dev/null || true
+  fi
 fi
