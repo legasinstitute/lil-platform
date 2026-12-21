@@ -14,6 +14,12 @@ sha256sum "$d"/* > "$d/SHA256SUMS"
 find /srv/lil/backups -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} +
 echo "$(date -u +%FT%TZ) local backup ok $(du -sh "$d" | cut -f1)"
 
+# Second copy on lil-ops over the private network (write-only account there); lil-ops restores it every night as a drill.
+if [ -f /root/.ssh/lil_ops_backup ] && [ -s /root/.lil-ops-ip ]; then
+  rsync -a -e "ssh -i /root/.ssh/lil_ops_backup -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20" \
+    "$d" "lilbackup@$(cat /root/.lil-ops-ip):./" && echo "$(date -u +%FT%TZ) copy on lil-ops ok" || echo "$(date -u +%FT%TZ) copy on lil-ops FAILED"
+fi
+
 if [ -f /root/.config/rclone/rclone.conf ] && grep -q '^\[offsite\]' /root/.config/rclone/rclone.conf; then
   BK=$(grep "^BACKUP_PASSPHRASE=" /opt/lil/deploy/.env | cut -d= -f2-); export BK
   tar -C /srv/lil/backups -cf - "$day" | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:BK > "/srv/lil/backups/$day.tar.enc"

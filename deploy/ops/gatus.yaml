@@ -1,0 +1,78 @@
+# LIL status and alerts. Public status page: https://status.legasinstitute.com
+# Alerts go by email after 3 failed checks in a row, and again when the service recovers.
+storage:
+  type: sqlite
+  path: /data/gatus.db
+ui:
+  title: "LIL status"
+  header: "Legas Institute of Learning: service status"
+  link: "https://legasinstitute.com"
+  buttons:
+    - name: "Website"
+      link: "https://legasinstitute.com"
+    - name: "My account"
+      link: "https://my.legasinstitute.com"
+alerting:
+  email:
+    from: "LIL status <noreply@legasinstitute.com>"
+    username: "${SMTP_LOGIN}"
+    password: "${SMTP_KEY}"
+    host: "smtp-relay.brevo.com"
+    port: 587
+    to: "${ALERT_EMAIL}"
+    default-alert:
+      enabled: true
+      failure-threshold: 3
+      success-threshold: 2
+      send-on-resolved: true
+      description: "LIL service check"
+endpoints:
+  - name: Website
+    group: Public
+    url: "https://legasinstitute.com/"
+    interval: 2m
+    conditions: ["[STATUS] == 200", "[RESPONSE_TIME] < 4000", "[CERTIFICATE_EXPIRATION] > 240h"]
+    alerts: [{type: email}]
+  - name: Lab Kit downloads
+    group: Public
+    url: "https://legasinstitute.com/downloads/SHA256SUMS"
+    interval: 10m
+    conditions: ["[STATUS] == 200", "[BODY] == pat(*lil-labkit*)"]
+    alerts: [{type: email}]
+  - name: Student accounts
+    group: Learning
+    url: "https://my.legasinstitute.com/healthz"
+    interval: 2m
+    conditions: ["[STATUS] == 200", "[BODY] == ok", "[RESPONSE_TIME] < 4000", "[CERTIFICATE_EXPIRATION] > 240h"]
+    alerts: [{type: email}]
+  - name: Learning platform
+    group: Learning
+    url: "https://learn.legasinstitute.com/login/index.php?loginredirect=0"
+    interval: 2m
+    conditions: ["[STATUS] == 200", "[RESPONSE_TIME] < 6000", "[CERTIFICATE_EXPIRATION] > 240h"]
+    alerts: [{type: email}]
+  - name: Sign-in
+    group: Learning
+    url: "https://id.legasinstitute.com/-/health/live/"
+    interval: 2m
+    conditions: ["[STATUS] == any(200, 204)", "[RESPONSE_TIME] < 4000", "[CERTIFICATE_EXPIRATION] > 240h"]
+    alerts: [{type: email}]
+  - name: Sign-in ready
+    group: Learning
+    url: "https://id.legasinstitute.com/-/health/ready/"
+    interval: 5m
+    conditions: ["[STATUS] == any(200, 204)"]
+    alerts: [{type: email}]
+external-endpoints:
+  - name: Backup copied to second server
+    group: Backups
+    token: "${GATUS_PUSH_TOKEN}"
+    heartbeat:
+      interval: 26h
+    alerts: [{type: email, failure-threshold: 1}]
+  - name: Restore drill
+    group: Backups
+    token: "${GATUS_PUSH_TOKEN}"
+    heartbeat:
+      interval: 26h
+    alerts: [{type: email, failure-threshold: 1}]
