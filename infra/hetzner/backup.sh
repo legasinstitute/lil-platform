@@ -16,7 +16,7 @@ echo "$(date -u +%FT%TZ) local backup ok $(du -sh "$d" | cut -f1)"
 
 # Second copy on lil-ops over the private network (write-only account there); lil-ops restores it every night as a drill.
 if [ -f /root/.ssh/lil_ops_backup ] && [ -s /root/.lil-ops-ip ]; then
-  rsync -a -e "ssh -i /root/.ssh/lil_ops_backup -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20" \
+  rsync -a --checksum --delete -e "ssh -i /root/.ssh/lil_ops_backup -o BatchMode=yes -o StrictHostKeyChecking=accept-new -o ConnectTimeout=20" \
     "$d" "lilbackup@$(cat /root/.lil-ops-ip):./" && echo "$(date -u +%FT%TZ) copy on lil-ops ok" || echo "$(date -u +%FT%TZ) copy on lil-ops FAILED"
 fi
 
