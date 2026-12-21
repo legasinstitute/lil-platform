@@ -26,7 +26,8 @@ jobs:
         run: |
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -t ed25519 "$SERVER_IP" > ~/.ssh/known_hosts 2>/dev/null
-          printf 'Host lil\n  HostName %s\n  User root\n  IdentityFile ~/.ssh/id_ed25519\n  BatchMode yes\n  ServerAliveInterval 30\n' "$SERVER_IP" > ~/.ssh/config
+          # One shared connection for the whole job: the server rate-limits new SSH connections (ufw limit).
+          printf 'Host lil\n  HostName %s\n  User root\n  IdentityFile ~/.ssh/id_ed25519\n  BatchMode yes\n  ServerAliveInterval 30\n  ControlMaster auto\n  ControlPath ~/.ssh/cm-%%r@%%h\n  ControlPersist 30m\n  ConnectionAttempts 5\n' "$SERVER_IP" > ~/.ssh/config
           ssh lil 'echo ok' > /dev/null && echo "::notice title=ssh::deploy key login OK"
       - name: Hetzner firewall (SSH and ping only)
         env:
