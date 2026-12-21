@@ -17,7 +17,7 @@ gen() { openssl rand -base64 36 | tr -d '/+=\n' | cut -c1-32; }
 # ---------- packages and automatic security updates ----------
 apt-get update -qq
 apt-get -y -qq -o Dpkg::Options::=--force-confold upgrade
-apt-get -y -qq install docker.io docker-compose-v2 unattended-upgrades fail2ban ufw rsync jq curl ca-certificates rclone age > /dev/null
+apt-get -y -qq install docker.io docker-compose-v2 unattended-upgrades fail2ban ufw rsync jq curl ca-certificates rclone > /dev/null
 cat > /etc/apt/apt.conf.d/52lil-unattended <<'C'
 Unattended-Upgrade::Automatic-Reboot "true";
 Unattended-Upgrade::Automatic-Reboot-Time "03:30";
@@ -104,11 +104,6 @@ for k in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET; do grep -q "^$k=" "$ENVF" || ech
 setkey GOOGLE_CLIENT_ID /root/.lil-google-id
 setkey GOOGLE_CLIENT_SECRET /root/.lil-google-secret
 chmod 600 "$ENVF"
-# Off-site storage settings may also arrive sealed with age to this server's SSH host key (only this server can open them).
-SEALED=$LIL/deploy/sealed/offsite.rclone.age
-if [ -s "$SEALED" ] && [ ! -s /root/.lil-offsite ] && ! cmp -s <(age -d -i /etc/ssh/ssh_host_ed25519_key "$SEALED" 2>/dev/null) /root/.config/rclone/rclone.conf; then
-  (umask 077; age -d -i /etc/ssh/ssh_host_ed25519_key "$SEALED" > /root/.lil-offsite) || { rm -f /root/.lil-offsite; echo "::warning title=offsite::sealed settings could not be opened on this server"; }
-fi
 if [ -s /root/.lil-offsite ]; then
   install -m 700 -d /root/.config/rclone
   install -m 600 /root/.lil-offsite /root/.config/rclone/rclone.conf; rm -f /root/.lil-offsite
