@@ -25,6 +25,7 @@ COPY deploy/moodle/config.php /var/www/moodle/config.php
 COPY deploy/moodle/lil_import.php /var/www/moodle/admin/cli/lil_import.php
 COPY deploy/moodle/lil_oauth2.php /var/www/moodle/admin/cli/lil_oauth2.php
 COPY deploy/moodle/lil_site.php /var/www/moodle/admin/cli/lil_site.php
+COPY deploy/moodle/lil_task_selftest.php /var/www/moodle/admin/cli/lil_task_selftest.php
 COPY deploy/moodle/lil_start.php /var/www/moodle/public/lil/start.php
 COPY deploy/moodle/lil_enrol.php /var/www/moodle/public/lil/enrol.php
 COPY deploy/moodle/lil_logout.php /var/www/moodle/public/lil/logout.php

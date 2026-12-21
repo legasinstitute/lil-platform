@@ -7,6 +7,20 @@ cd /opt/lil/deploy
 action=$1; user=$2
 [[ "$user" =~ ^smoke[0-9a-f]{8}$ ]] || { echo "refusing: not a smoke-test username"; exit 1; }
 email="$user@smoke-test.legasinstitute.com"
+if [ "$action" = task ]; then
+  # Task step end to end: the portal makes this learner's code for the first checked Digital Essentials task,
+  # Moodle receives a wrong code then the right one, and reports the grade and completion.
+  out=$(docker compose exec -T -e E="$email" portal python3 manage.py shell -c "
+import os
+from students import catalogue, labkeys
+from students.models import Student
+s = Student.objects.get(user__email=os.environ['E'])
+t = next(k for k in catalogue._data()['tasks'] if k.startswith('digital-essentials-'))
+print('TASKLINE', t, labkeys.task_code(labkeys.lab_key(s), catalogue.task_check(t)))" 2>&1 | grep '^TASKLINE')
+  read -r _ task code <<< "$out"
+  docker compose exec -T -u www-data moodle php admin/cli/lil_task_selftest.php --email="$email" --task="$task" --code="$code"
+  exit 0
+fi
 if [ "$action" = create ]; then
   IFS= read -r pw
   docker compose exec -T -e U="$user" -e E="$email" -e P="$pw" authentik-worker ak shell -c "

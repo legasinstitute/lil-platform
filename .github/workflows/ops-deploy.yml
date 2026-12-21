@@ -55,6 +55,8 @@ jobs:
         run: |
           PRIV=$(ssh ops "grep ^OPS_PRIVATE_IP= /opt/lil/deploy/ops/.env | cut -d= -f2")
           ssh lil "echo $PRIV > /root/.lil-ops-ip; chmod 600 /root/.lil-ops-ip"
+          ssh ops "grep ^GATUS_PUSH_TOKEN= /opt/lil/deploy/ops/.env | cut -d= -f2-" | ssh lil 'umask 077; cat > /root/.lil-status-token'
+          ssh lil 'curl -fsS -m 10 -X POST -H "Authorization: Bearer $(cat /root/.lil-status-token)" "http://$(cat /root/.lil-ops-ip):8080/api/v1/endpoints/backups_backup-stored-off-site-r2/external?success=true" > /dev/null && echo "::notice title=offsite::R2 heartbeat reaches the status page"' 
           scp -q infra/hetzner/backup.sh lil:/usr/local/sbin/lil-backup
           ssh lil "chmod 700 /usr/local/sbin/lil-backup; curl -fsS -m 10 http://$PRIV:8080/api/v1/endpoints/statuses > /dev/null && echo '::notice title=link::learning server reaches the status monitor over the private network'"
           # First copy now, so the restore drill has something to test tonight.
