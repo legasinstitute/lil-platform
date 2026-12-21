@@ -22,15 +22,26 @@ class EnrolmentInline(admin.TabularInline):
     model = Enrolment
     extra = 0
     can_delete = False
-    readonly_fields = ["course_id", "started_at", "last_opened_at"]
+    readonly_fields = ["course_id", "started_at", "last_opened_at", "setup_confirmed_at", "percent", "completed_at"]
 
 
 @admin.register(Student)
 class StudentAdmin(admin.ModelAdmin):
-    list_display = ["student_number", "first_name", "last_name", "email", "country", "education_level", "goal", "onboarded_at", "deletion_requested_at"]
-    list_filter = ["education_level", "goal", "country", "employment"]
+    list_display = ["student_number", "first_name", "last_name", "email", "country", "education_level", "goal", "foundations_exempt", "onboarded_at", "deletion_requested_at"]
+    list_filter = ["education_level", "goal", "country", "employment", "foundations_exempt"]
+    actions = ["exempt_foundations", "remove_exemption"]
+
+    @admin.action(description="Exempt from the Foundations path (prior learning verified)")
+    def exempt_foundations(self, request, queryset):
+        queryset.update(foundations_exempt=True, foundations_exempt_by=request.user.email)
+        for s in queryset:
+            AuditEvent.objects.create(actor=request.user.email, action="foundations_exempted", student=s)
+
+    @admin.action(description="Remove Foundations exemption")
+    def remove_exemption(self, request, queryset):
+        queryset.update(foundations_exempt=False, foundations_exempt_by="")
     search_fields = ["student_number", "first_name", "last_name", "user__email"]
-    readonly_fields = ["sub", "student_number", "user", "date_of_birth", "accepted_terms_at", "accepted_privacy_at", "onboarded_at", "deletion_requested_at", "created_at", "updated_at"]
+    readonly_fields = ["sub", "student_number", "user", "date_of_birth", "foundations_exempt", "foundations_exempt_by", "accepted_terms_at", "accepted_privacy_at", "onboarded_at", "deletion_requested_at", "created_at", "updated_at"]
     inlines = [EnrolmentInline, DocumentInline]
 
     def email(self, obj):

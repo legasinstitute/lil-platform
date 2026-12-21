@@ -6,7 +6,28 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_setup_missions as setup  # noqa: E402
 import build_site  # noqa: E402
+
+
+def _plain(md_line):
+    return md_line.lstrip("- ").replace("**", "")
+
+
+def setup_for(cid):
+    spec = setup.MANIFEST["courses"].get(cid)
+    if not spec:
+        return None
+    ids = spec["before_week_1"]
+    win, apt, brew, pip, pipx, other = setup.tool_lines([i for i in ids if i != "labkit-essentials"])
+    return {
+        "tools": [{"name": setup.TOOLS[i]["name"], "purpose": setup.TOOLS[i]["purpose"]} for i in ids],
+        "windows": win, "linux": (["sudo apt update"] + apt) if apt else [], "macos": brew,
+        "python": (["python3 -m venv ~/lil-venv", "source ~/lil-venv/bin/activate   # Windows: ~/lil-venv/Scripts/Activate.ps1"] + pip) if pip else [],
+        "pipx": (["pipx ensurepath"] + pipx) if pipx else [],
+        "notes": [_plain(o) for o in other], "wsl": "wsl" in ids,
+        "check": f"lil-check setup-check {cid}",
+    }
 
 
 def main(argv=None):
@@ -14,7 +35,7 @@ def main(argv=None):
     p.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "portal" / "courses.json"))
     a = p.parse_args(argv)
     keep = ("id", "title", "story", "outcomes", "award", "entry", "requires", "weeks", "level")
-    data = [{k: c[k] for k in keep} for c in build_site.courses()]
+    data = [dict({k: c[k] for k in keep}, setup=setup_for(c["id"])) for c in build_site.courses()]
     Path(a.out).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"portal catalogue: {len(data)} courses -> {a.out}")
 

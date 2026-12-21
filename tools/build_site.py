@@ -4,6 +4,8 @@
   python3 tools/build_site.py [--out site/dist]
 """
 import argparse
+import json
+import os
 import html
 import re
 import shutil
@@ -57,7 +59,7 @@ def courses():
 
 def page(title, body, current, depth=0):
     up = "../" * depth
-    nav = [("index.html", "Home"), ("courses.html", "Courses"), ("how-it-works.html", "How it works"), ("about.html", "About")]
+    nav = [("index.html", "Home"), ("courses.html", "Courses"), ("how-it-works.html", "How it works"), ("setup.html", "Set up"), ("about.html", "About")]
     items = "".join(f'<li><a href="{up}{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in nav)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -175,6 +177,7 @@ def build(out):
     verify = """<h1>Verify a certificate</h1>
 <p class="lead">Every LIL certificate carries a code. Certificate verification opens here when the first certificates are awarded.</p>
 """
+    (out / "setup.html").write_text(page("Set up your computer", setup_page(cs), "setup.html"), encoding="utf-8")
     (out / "verify.html").write_text(page("Verify a certificate", verify, ""), encoding="utf-8")
     (out / "404.html").write_text(page("Page not found", "<h1>Page not found</h1><p><a href=\"index.html\">Go to the home page</a></p>", ""), encoding="utf-8")
     return cs
@@ -188,7 +191,7 @@ def check(out):
         if t.count("<h1") != 1 or '<html lang="en">' not in t:
             errors.append(f"{p.relative_to(out)}: needs exactly one h1 and lang=en")
         for ref in re.findall(r'(?:href|src)="([^"#]+)"', t):
-            if ref.startswith(("http", "mailto:")):
+            if ref.startswith(("http", "mailto:", "downloads/")):  # downloads/ is published separately by the deploy
                 continue
             if not (p.parent / ref).resolve().is_file():
                 errors.append(f"{p.relative_to(out)}: broken link {ref}")
@@ -196,6 +199,54 @@ def check(out):
         if not (out / ref).is_file():
             errors.append(f"styles.css: missing {ref}")
     return errors
+
+
+def downloads():
+    """Lab Kit files published at /downloads/ (built by the deploy workflow). Empty when building locally."""
+    p = Path(os.environ.get("LIL_DOWNLOADS_JSON", ROOT / "dist" / "downloads.json"))
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def setup_page(cs):
+    d = downloads()
+    files = {f["kind"]: f for f in d.get("files", [])}
+    def row(kind, label):
+        f = files.get(kind)
+        size = f" ({f['size_mb']} MB)" if f else ""
+        sha = f'<br><span class="meta">SHA-256: <code>{E(f["sha256"])}</code></span>' if f else ""
+        return f'<li><a class="btn small" href="downloads/{E(f["name"]) if f else "lil-labkit-" + kind + (".zip" if kind == "windows-x64" else ".tar.gz")}">{label}{size}</a>{sha}</li>'
+    version = f"Lab Kit version {E(d['version'])}. " if d.get("version") else ""
+    course_links = "".join(f'<li><a href="courses/{c["id"]}.html">{E(c["title"])}</a></li>' for c in cs)
+    return f"""<h1>Set up your computer</h1>
+<p class="lead">Every LIL course is hands-on: you do the work on your own computer, with real tools, and the free LIL Lab Kit checks it. Set up once before each course. It takes 20 to 40 minutes.</p>
+<h2>1. What you need</h2>
+<p>A computer with Windows 10 or 11, Ubuntu 22.04 or newer, or macOS 13 or newer; 4 GB RAM; 20 GB free space; internet for the downloads. A phone can read lessons but cannot do the labs.</p>
+<h2 id="downloads">2. Download the LIL Lab Kit</h2>
+<p>{version}Free and open source. Only download it from this page.</p>
+<ul class="downloads">{row("windows-x64", "Download for Windows")}{row("ubuntu", "Download for Linux and macOS")}</ul>
+<h2>3. Check the download (recommended)</h2>
+<p>Make sure the file is exactly the one we published. The result must match the SHA-256 shown above.</p>
+<p><strong>Windows</strong> (PowerShell, in your Downloads folder):</p><pre><code>Get-FileHash .\\lil-labkit-windows-x64.zip</code></pre>
+<p><strong>Linux</strong>: <code>sha256sum lil-labkit-ubuntu.tar.gz</code> &nbsp; <strong>macOS</strong>: <code>shasum -a 256 lil-labkit-ubuntu.tar.gz</code></p>
+<h2>4. Install it</h2>
+<p><strong>Windows:</strong> right-click the zip, choose <em>Extract All</em>, open the folder and double-click <code>install.cmd</code>. Nothing else is needed: Python is included.</p>
+<p><strong>Linux and macOS</strong> (Terminal; macOS needs Python first: <code>brew install python</code>):</p>
+<pre><code>tar xzf lil-labkit-ubuntu.tar.gz
+bash lil-labkit-*/install.sh</code></pre>
+<p>Then open a new terminal and run:</p><pre><code>lil-check doctor</code></pre><p>Every line should say PASS.</p>
+<h2>5. Install your course's tools</h2>
+<p>Each course needs a few free tools. Your course's first lesson, and the course page in your LIL dashboard, list them with copy-and-paste commands for Windows, Linux and macOS. When you are done, this command checks everything for that course:</p>
+<pre><code>lil-check setup-check &lt;course&gt;</code></pre>
+<p>for example <code>lil-check setup-check digital-essentials</code>.</p>
+<ul>{course_links}</ul>
+<h2>Problems?</h2>
+<ul><li><code>lil-check</code> "not recognised": close and reopen the terminal.</li>
+<li>Windows blocks <code>install.cmd</code> ("Windows protected your PC"): choose <em>More info</em>, check the publisher and file hash above, then <em>Run anyway</em>.</li>
+<li>Company laptop blocks installs: ask your IT team, or use a personal computer.</li></ul>
+"""
 
 
 def main(argv=None):

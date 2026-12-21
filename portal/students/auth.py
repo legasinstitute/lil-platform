@@ -29,7 +29,7 @@ class LilOIDCBackend(OIDCAuthenticationBackend):
         if user.is_staff and not user.is_superuser:
             from django.contrib.auth.models import Permission
 
-            codenames = ["view_student", "view_document", "change_document", "view_enrolment", "view_auditevent"]
+            codenames = ["view_student", "change_student", "view_document", "change_document", "view_enrolment", "view_auditevent"]
             user.user_permissions.set(Permission.objects.filter(content_type__app_label="students", codename__in=codenames))
         student, created = Student.objects.get_or_create(user=user, defaults={"sub": claims["sub"]})
         if created and not student.first_name:

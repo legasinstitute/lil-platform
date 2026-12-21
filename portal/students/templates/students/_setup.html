@@ -1,0 +1,20 @@
+{% with s=c.setup %}
+<ol class="setup">
+<li><h3>Check your computer</h3><p>Windows 10 or 11, Ubuntu 22.04 or newer, or macOS 13 or newer, with 4 GB RAM and 20 GB free space. A phone can read lessons but cannot do the labs.</p></li>
+<li><h3>Install the free LIL Lab Kit</h3>
+<p>It gives you the practice files and checks your work. <a href="{{ SITE_URL }}/setup.html">Full instructions and checksums</a>.</p>
+<p class="actions"><a class="btn small" href="{{ SITE_URL }}/downloads/lil-labkit-windows-x64.zip">Download for Windows</a> <a class="btn ghost small" href="{{ SITE_URL }}/downloads/lil-labkit-ubuntu.tar.gz">Download for Linux and macOS</a></p>
+<p class="meta">Windows: unzip, then double-click <code>install.cmd</code>. Linux and macOS: <code>tar xzf lil-labkit-ubuntu.tar.gz</code>, then <code>bash lil-labkit-*/install.sh</code>.</p></li>
+<li><h3>Install the course tools</h3>
+<ul class="tools">{% for t in s.tools %}<li><strong>{{ t.name }}</strong>: {{ t.purpose }}</li>{% endfor %}</ul>
+{% if s.windows %}<details open><summary>Windows (PowerShell)</summary><pre><code>{{ s.windows|join:"&#10;" }}</code></pre></details>{% endif %}
+{% if s.linux %}<details><summary>Ubuntu / Linux (Terminal)</summary><pre><code>{{ s.linux|join:"&#10;" }}</code></pre></details>{% endif %}
+{% if s.macos %}<details><summary>macOS (Terminal, with Homebrew from brew.sh)</summary><pre><code>{{ s.macos|join:"&#10;" }}</code></pre></details>{% endif %}
+{% if s.python %}<details><summary>Python packages (all systems)</summary><pre><code>{{ s.python|join:"&#10;" }}</code></pre></details>{% endif %}
+{% if s.pipx %}<details><summary>Command-line tools via pipx</summary><pre><code>{{ s.pipx|join:"&#10;" }}</code></pre></details>{% endif %}
+{% for n in s.notes %}<p class="meta">{{ n }}</p>{% endfor %}
+{% if s.wsl %}<p class="meta">Windows users also need Ubuntu on WSL: open PowerShell as administrator, run <code>wsl --install -d Ubuntu-24.04</code>, restart, then install the Lab Kit inside Ubuntu too.</p>{% endif %}
+</li>
+<li><h3>Check everything</h3><p>Open a new terminal and run:</p><pre><code>{{ s.check }}</code></pre><p class="meta">Every line should say PASS. If not, it tells you exactly what to fix. The first lesson of the course repeats these steps in detail.</p></li>
+</ol>
+{% endwith %}

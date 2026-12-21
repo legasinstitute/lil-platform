@@ -3,7 +3,7 @@ name: hetzner-deploy
 on:
   push:
     branches: [main]
-    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "moodle/**", "portal/**", "tools/build_portal_courses.py", "tests/e2e/prod_smoke.py", "content/**", "site/**", "tools/build_moodle_bundle.py", "tools/build_site.py", ".github/workflows/hetzner-deploy.yml"]
+    paths: ["deploy/**", "infra/hetzner/**", "identity/**", "moodle/**", "portal/**", "tools/build_portal_courses.py", "tests/e2e/prod_smoke.py", "content/**", "site/**", "tools/build_moodle_bundle.py", "tools/build_site.py", "tools/build_labkit.py", "tools/publish_downloads.py", "labkits/**", ".github/workflows/hetzner-deploy.yml"]
   pull_request:
     paths: ["infra/hetzner/**", ".github/workflows/hetzner-deploy.yml"]
 permissions:
@@ -45,7 +45,18 @@ jobs:
               api -X POST -d "{\"apply_to\":[{\"type\":\"server\",\"server\":{\"id\":$SID}}]}" "$H/firewalls/$FID/actions/apply_to_resources" > /dev/null
           fi
           echo "::notice title=firewall::lil-fw ($FID) applied: inbound SSH and ping only"
+      - name: Build the Lab Kit downloads
+        env:
+          PY_EMBED_VERSION: "3.13.17"
+          PY_EMBED_SHA256: "9e35319bffedab8b36ad44d8f377cb4f1733bcec257a0b6d04d94f01486ddb38"
+        run: |
+          f="python-${PY_EMBED_VERSION}-embed-amd64.zip"
+          curl -fsSLo "/tmp/$f" "https://www.python.org/ftp/python/${PY_EMBED_VERSION}/$f"
+          echo "${PY_EMBED_SHA256}  /tmp/$f" | sha256sum -c -
+          python3 tools/build_labkit.py --python-embed "/tmp/$f" | tail -3
+          python3 tools/publish_downloads.py dist /tmp/downloads
       - name: Build course bundles
+        env: {LIL_DOWNLOADS_JSON: /tmp/downloads/downloads.json}
         run: |
           pip install --quiet pyyaml==6.0.2
           python3 tools/build_moodle_bundle.py --out /tmp/bundles | tail -1
@@ -55,6 +66,7 @@ jobs:
           ssh lil 'command -v rsync > /dev/null || (apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq rsync > /dev/null)'
           rsync -az --delete --exclude .git --exclude build --exclude deploy/.env ./ lil:/opt/lil/
           rsync -az --delete /tmp/bundles/ lil:/opt/lil-bundles/
+          rsync -az /tmp/downloads/ lil:/opt/lil-downloads/
       - name: Send secrets to the server (files readable by root only)
         env:
           SMTP: ${{ secrets.BREVO_SMTP_KEY }}

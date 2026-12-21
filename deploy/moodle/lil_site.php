@@ -1,6 +1,6 @@
 <?php
 // LIL: learner-facing Moodle settings. Safe to run on every deploy.
-// - Self enrolment (no key) in every LIL course, so signed-in learners can start any course.
+// - Enrolment only through the portal; activities open one after another (no skipping).
 // - Site home for visitors: "Create your free account" and "Log in" buttons, then the course list.
 // - Password reset and sign-in help point to the LIL account.
 define('CLI_SCRIPT', true);
@@ -11,24 +11,72 @@ require_once($CFG->dirroot . '/course/lib.php');
 \core\session\manager::set_user(get_admin());
 $idp = 'https://id.legasinstitute.com';
 
-// Self enrolment
-if (!enrol_is_enabled('self')) {
-    \core\plugininfo\enrol::enable_plugin('self', 1);
-}
+// Enrolment only through the portal (lil/enrol.php checks the Foundations path, prerequisites and computer setup).
+// Self enrolment is switched off in every LIL course; anyone who joined that way is moved to manual enrolment
+// first, so nobody loses access or progress.
+require_once($CFG->dirroot . '/local/lil/lib.php');
 $self = enrol_get_plugin('self');
+$manual = enrol_get_plugin('manual');
+$studentrole = $DB->get_field('role', 'id', ['shortname' => 'student']);
 $cat = $DB->get_record('course_categories', ['idnumber' => 'lil-courses']);
-$n = 0;
+$n = 0; $moved = 0; $sequenced = 0; $items = [];
 if ($cat) {
     foreach ($DB->get_records('course', ['category' => $cat->id]) as $course) {
-        $inst = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'self'], '*', IGNORE_MULTIPLE);
-        if (!$inst) {
-            $self->add_instance($course, ['status' => ENROL_INSTANCE_ENABLED, 'customint6' => 1, 'name' => 'Free enrolment',
-                'roleid' => $self->get_config('roleid', 5), 'password' => '', 'customint1' => 0, 'customint3' => 0]);
-        } else if ((int) $inst->status !== ENROL_INSTANCE_ENABLED || (int) $inst->customint6 !== 1) {
-            $DB->update_record('enrol', (object) ['id' => $inst->id, 'status' => ENROL_INSTANCE_ENABLED, 'customint6' => 1, 'password' => '']);
-        }
         $n++;
+        $minst = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual'], '*', IGNORE_MULTIPLE);
+        if (!$minst) {
+            $manual->add_default_instance($course);
+            $minst = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual'], '*', MUST_EXIST);
+        }
+        foreach ($DB->get_records('enrol', ['courseid' => $course->id, 'enrol' => 'self']) as $sinst) {
+            foreach ($DB->get_records('user_enrolments', ['enrolid' => $sinst->id]) as $ue) {
+                $manual->enrol_user($minst, $ue->userid, $studentrole, $ue->timestart, $ue->timeend, $ue->status);
+                $self->unenrol_user($sinst, $ue->userid);
+                $moved++;
+            }
+            $DB->set_field('enrol', 'status', ENROL_INSTANCE_DISABLED, ['id' => $sinst->id]);
+        }
+
+        // Step by step: every activity opens only when the one before it is complete.
+        // Lesson pages complete when opened; checks complete when passed (70%); the setup lesson is ticked by the learner.
+        $DB->set_field('course', 'enablecompletion', 1, ['id' => $course->id]);
+        $modinfo = get_fast_modinfo($course);
+        $first = true;
+        foreach ($modinfo->get_section_info_all() as $section) {
+            foreach ($modinfo->sections[$section->section] ?? [] as $cmid) {
+                $cm = $modinfo->get_cm($cmid);
+                if (!in_array($cm->modname, ['page', 'quiz'], true)) {
+                    continue;
+                }
+                $update = ['id' => $cm->id, 'completionexpected' => 0];
+                if ($cm->modname === 'quiz') {
+                    $update += ['completion' => COMPLETION_TRACKING_AUTOMATIC, 'completionview' => 0, 'completionpassgrade' => 1, 'completiongradeitemnumber' => 0];
+                } else if (strpos((string) $cm->idnumber, '-m0') !== false && $section->section <= 1) {
+                    $update += ['completion' => COMPLETION_TRACKING_MANUAL, 'completionview' => 0];
+                } else {
+                    $update += ['completion' => COMPLETION_TRACKING_AUTOMATIC, 'completionview' => 1];
+                }
+                $update['availability'] = $first ? null
+                    : json_encode(['op' => '&', 'c' => [['type' => 'completion', 'cm' => -1, 'e' => COMPLETION_COMPLETE]], 'showc' => [true]]);
+                $DB->update_record('course_modules', (object) $update);
+                $first = false;
+                $sequenced++;
+            }
+        }
+        rebuild_course_cache($course->id, true);
+        \cache::make('core', 'completion')->purge();
+
+        // Tell the portal where every LIL-account learner is in this course.
+        $sql = "SELECT u.* FROM {user} u JOIN {user_enrolments} ue ON ue.userid = u.id JOIN {enrol} e ON e.id = ue.enrolid
+                 WHERE e.courseid = :c AND u.deleted = 0 AND u.auth = 'oauth2'";
+        foreach ($DB->get_records_sql($sql, ['c' => $course->id]) as $u) {
+            $items[] = local_lil_progress_item($course, $u);
+        }
     }
+}
+$pushed = 0;
+foreach (array_chunk($items, 400) as $chunk) {
+    $pushed = local_lil_push_progress($chunk) && $pushed !== 'FAILED' ? $pushed + count($chunk) : 'FAILED';
 }
 
 // Site home for visitors and learners
@@ -65,4 +113,4 @@ set_config('authloginviaemail', 1);
 set_config('guestloginbutton', 0);
 set_config('registerauth', '');
 purge_caches(['theme' => false]);
-cli_writeln("LIL site home ready; self enrolment open in $n courses");
+cli_writeln("LIL site home ready; $n courses step by step ($sequenced activities); moved $moved self enrolments; progress sent for $pushed enrolments");

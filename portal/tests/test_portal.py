@@ -92,15 +92,61 @@ class PortalTests(TestCase):
         s.refresh_from_db()
         self.assertFalse(s.onboarded)
 
-    def test_start_course_records_enrolment_and_goes_to_moodle(self):
+    def test_start_needs_setup_confirmation_then_goes_to_moodle(self):
         u, s = make_user()
         self.client.force_login(u)
-        r = self.client.post("/courses/it-support/start/")
+        r = self.client.get("/courses/digital-essentials/")
+        self.assertContains(r, "set up your computer")
+        self.assertContains(r, "lil-labkit-windows-x64.zip")
+        self.assertContains(r, "lil-check setup-check digital-essentials")
+        r = self.client.post("/courses/digital-essentials/start/")
+        self.assertRedirects(r, "/courses/digital-essentials/", fetch_redirect_response=False)
+        r = self.client.post("/courses/digital-essentials/start/", {"ready": "1"})
         self.assertTrue(r["Location"].startswith("https://learn.legasinstitute.com/lil/start.php?wantsurl="))
-        self.assertIn("enrol.php%3Fcourse%3Dit-support", r["Location"])
-        self.assertTrue(Enrolment.objects.filter(student=s, course_id="it-support").exists())
+        self.assertIn("enrol.php%3Fcourse%3Ddigital-essentials", r["Location"])
+        self.assertIsNotNone(Enrolment.objects.get(student=s, course_id="digital-essentials").setup_confirmed_at)
         self.assertEqual(self.client.post("/courses/not-a-course/start/").status_code, 404)
         self.assertEqual(self.client.get("/courses/it-support/start/").status_code, 405)
+
+    def test_foundations_path_unlocks_career_paths(self):
+        from django.utils import timezone
+        u, s = make_user()
+        self.client.force_login(u)
+        r = self.client.post("/courses/it-support/start/", {"ready": "1"})
+        self.assertRedirects(r, "/courses/it-support/", fetch_redirect_response=False)
+        self.assertFalse(Enrolment.objects.filter(course_id="it-support").exists())
+        self.assertContains(self.client.get("/courses/it-support/"), "Finish the Foundations path first")
+        for cid in ("digital-essentials", "online-safety", "ai-for-everyone", "productivity-office"):
+            Enrolment.objects.create(student=s, course_id=cid, percent=100, completed_at=timezone.now())
+        r = self.client.post("/courses/it-support/start/", {"ready": "1"})
+        self.assertIn("learn.legasinstitute.com", r["Location"])
+        r = self.client.post("/courses/security-operations/start/", {"ready": "1"})
+        self.assertRedirects(r, "/courses/security-operations/", fetch_redirect_response=False)  # needs Computing Core
+
+    def test_staff_exemption_skips_foundations(self):
+        u, s = make_user()
+        s.foundations_exempt = True; s.save()
+        self.client.force_login(u)
+        self.assertIn("learn.legasinstitute.com", self.client.post("/courses/grc-privacy/start/", {"ready": "1"})["Location"])
+
+    def test_moodle_reports_progress_and_asks_permission(self):
+        u, s = make_user()
+        H = {"HTTP_X_LIL_KEY": "test-internal"}
+        body = json.dumps({"items": [{"email": "ama@example.test", "course": "online-safety", "percent": 100},
+                                     {"email": "ama@example.test", "course": "digital-essentials", "percent": 40}]})
+        self.assertEqual(self.client.post("/internal/progress", body, content_type="application/json").status_code, 404)
+        r = self.client.post("/internal/progress", body, content_type="application/json", **H)
+        self.assertEqual(r.json()["updated"], 2)
+        self.assertIsNotNone(Enrolment.objects.get(course_id="online-safety").completed_at)
+        self.assertIsNone(Enrolment.objects.get(course_id="digital-essentials").completed_at)
+        d = self.client.get("/internal/may-start?email=ama@example.test&course=data-analysis", **H).json()
+        self.assertFalse(d["allowed"])
+        self.assertIn("Foundations", d["reason"])
+        d = self.client.get("/internal/may-start?email=ama@example.test&course=online-safety", **H).json()
+        self.assertTrue(d["allowed"])
+        d = self.client.get("/internal/may-start?email=ama@example.test&course=ai-for-everyone", **H).json()
+        self.assertFalse(d["allowed"])  # allowed by the path, but computer setup comes first
+        self.assertIn("/courses/ai-for-everyone/", d["where"])
 
     def test_course_link_from_website_resumes_after_onboarding(self):
         self.assertIn("/login/", self.client.get("/go/data-analysis/")["Location"])
@@ -108,8 +154,7 @@ class PortalTests(TestCase):
         self.client.force_login(u)
         self.assertRedirects(self.client.get("/go/data-analysis/"), "/onboarding/")
         r = self.client.post("/onboarding/", ONBOARD)
-        self.assertIn("enrol.php%3Fcourse%3Ddata-analysis", r["Location"])
-        self.assertTrue(Enrolment.objects.filter(student=s, course_id="data-analysis").exists())
+        self.assertRedirects(r, "/courses/data-analysis/", fetch_redirect_response=False)
 
     def test_recommendations_respect_prerequisites(self):
         from students.catalogue import recommend
@@ -131,6 +176,7 @@ class PortalTests(TestCase):
         r = self.client.get("/dashboard/")
         self.assertContains(r, "Recommended for you")
         self.assertContains(r, "Digital Essentials")
+        self.assertContains(r, "Foundations path")
 
     def test_document_upload_is_encrypted_and_cleaned(self):
         u, s = make_user()

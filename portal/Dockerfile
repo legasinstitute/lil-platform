@@ -2,7 +2,8 @@
 FROM docker.io/library/python:3.13.18-slim-trixie AS build
 WORKDIR /src
 RUN pip install --no-cache-dir pyyaml==6.0.2
-COPY tools/build_site.py tools/build_portal_courses.py tools/course_layout.py /src/tools/
+COPY tools/build_site.py tools/build_portal_courses.py tools/build_setup_missions.py tools/course_layout.py /src/tools/
+COPY labkits/tools.yaml /src/labkits/tools.yaml
 COPY content /src/content
 COPY moodle/theme/lil /src/moodle/theme/lil
 RUN python3 tools/build_portal_courses.py --out /src/courses.json
