@@ -31,6 +31,8 @@ jobs:
             printf 'Host %s\n  HostName %s\n  User root\n  IdentityFile ~/.ssh/id_ed25519\n  BatchMode yes\n  ServerAliveInterval 30\n  ControlMaster auto\n  ControlPath ~/.ssh/cm-%%r@%%h\n  ControlPersist 30m\n  ConnectionAttempts 5\n' "$1" "$2" >> ~/.ssh/config
           done
           ssh lil true && ssh ops true && echo "::notice title=ssh::both servers reachable (ops $OPS_IP)"
+      - name: Learning server host key (public; used to seal settings only that server can open)
+        run: echo "::notice title=hostkey::$(ssh lil cat /etc/ssh/ssh_host_ed25519_key.pub | cut -d' ' -f1-2)"
       - name: Learning server joins the private network
         run: |
           scp -q infra/ops/private-net.sh lil:/usr/local/sbin/lil-private-net
