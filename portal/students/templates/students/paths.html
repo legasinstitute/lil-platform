@@ -1,0 +1,11 @@
+{% extends "students/base.html" %}
+{% block title %}Paths{% endblock %}
+{% block content %}
+<h1>Learning paths</h1>
+<p class="lead">Every course belongs to a path. Everyone starts with Digital Foundations; then join a career path. Courses in a path are taken in order, and each one unlocks the next.</p>
+{% if not foundations_done %}<p class="note">You can join a career path now. Its courses open when you finish the Foundations path.</p>{% endif %}
+{% for school, cards in schools %}
+<h2>{{ school }}</h2>
+<div class="grid">{% for card in cards %}{% include "students/_pathcard.html" with why="" %}{% endfor %}</div>
+{% endfor %}
+{% endblock %}

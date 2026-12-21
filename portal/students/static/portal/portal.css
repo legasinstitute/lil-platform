@@ -76,3 +76,16 @@ pre{background:#1C2B29;color:#F4EEE4;padding:.8rem 1rem;border-radius:.5rem;over
 code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
 form.ready{margin:1.5rem 0;max-width:52rem}
 .setup-again{margin-top:1.5rem}
+.path-steps li.next{border-color:var(--teal);border-style:dashed}
+.path-steps li.locked{opacity:.7}
+.path-steps li.locked a::before{content:"🔒 "}
+.path-steps li .why{font-size:.9rem;margin:.3rem 0 0}
+.path-steps.ordered{counter-reset:step;grid-template-columns:1fr}
+.path-steps.ordered li{flex-direction:row;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.path-steps.ordered li::before{counter-increment:step;content:counter(step);font-family:var(--mono);font-weight:700;color:var(--teal);min-width:1.4rem}
+.path-steps.ordered li .act{margin-left:auto}
+.tag.open{background:var(--teal-soft);color:var(--teal)}
+.planned{columns:2 16rem;margin:.5rem 0}
+.card.coming{background:transparent;border-style:dashed}
+.card.coming h3 a{color:var(--ink-soft)}
+.card.coming .tag{background:var(--sand-2);color:var(--ink-soft)}

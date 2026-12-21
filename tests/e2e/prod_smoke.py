@@ -140,8 +140,10 @@ def main(username, password):
     ok = st == 200 and "/course/view.php" in url and b"Digital Essentials" in body
     check("Moodle opens the course, signed in and enrolled", ok, f"{st} {url}")
     st, url, body = follow("https://learn.legasinstitute.com/lil/enrol.php?course=it-support", limit=20)
-    check("a career path stays locked until the Foundations path is done",
-          url.startswith(PORTAL + "/courses/it-support/") and b"Foundations path" in body, f"{st} {url}")
+    check("a career course stays locked until its path is joined and Foundations is done",
+          url.startswith(PORTAL + "/courses/it-support/") and b"IT Support path" in body, f"{st} {url}")
+    st, url, body = follow(PORTAL + "/paths/")
+    check("paths page lists every path", st == 200 and body.count(b'class="card') >= 25 and b"Digital Foundations" in body, f"{st} {url}")
     st, url, body = follow(PORTAL + "/dashboard/")
     token = re.search(rb'name="csrfmiddlewaretoken" value="([^"]+)"', body)
     st, hd, _ = req("POST", PORTAL + "/logout/", {"csrfmiddlewaretoken": token.group(1).decode() if token else ""}, {"Referer": PORTAL + "/dashboard/"})

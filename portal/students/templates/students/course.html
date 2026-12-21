@@ -1,10 +1,10 @@
 {% extends "students/base.html" %}
 {% block title %}{{ c.title }}{% endblock %}
 {% block content %}
-<p class="meta"><a href="{% url 'courses' %}">Courses</a> › {{ c.level }}</p>
+<p class="meta"><a href="{% url 'paths' %}">Paths</a> › {% for p in in_paths %}<a href="{% url 'path_detail' p.id %}">{{ p.title }}</a>{% if not forloop.last %} · {% endif %}{% endfor %}</p>
 <h1>{{ c.title }}</h1>
 <p class="lead">{{ c.story }}</p>
-<p class="meta">{{ c.weeks }} weeks · {{ c.entry }} · {{ c.award }}</p>
+<p class="meta">{{ c.weeks }} weeks · {{ c.award }} · part of {% for p in in_paths %}{{ p.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
 {% if c.outcomes %}<h2>What you will be able to do</h2><ul>{% for o in c.outcomes %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
 
 {% if e %}
@@ -13,7 +13,7 @@
 <form method="post" action="{% url 'start_course' c.id %}">{% csrf_token %}<button class="btn" type="submit">{% if e.completed_at %}Review the course{% else %}Continue the course{% endif %}</button></form>
 <details class="setup-again"><summary>Set up another computer for this course</summary>{% include "students/_setup.html" %}</details>
 {% elif not allowed %}
-<div class="note lock"><p><strong>🔒 Not unlocked yet.</strong> {{ why }}</p><p><a href="{% url 'courses' %}">See your path</a></p></div>
+<div class="note lock"><p><strong>🔒 Not unlocked yet.</strong> {{ why }}</p><p>{% for p in in_paths %}<a class="btn ghost small" href="{% url 'path_detail' p.id %}">Open {{ p.title }}</a> {% endfor %}</p></div>
 {% else %}
 <h2>Before you start: set up your computer</h2>
 <p>Every LIL course is hands-on: you work on your own computer with real tools. Do this once, before lesson 1. It takes 20 to 40 minutes.</p>

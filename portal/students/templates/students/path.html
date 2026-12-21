@@ -1,0 +1,33 @@
+{% extends "students/base.html" %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="{% url 'paths' %}">Paths</a> › {{ p.school }}</p>
+<h1>{{ p.title }}</h1>
+<p class="lead">{{ p.summary }}</p>
+<p class="meta">{{ p.weeks }} weeks · {{ p.entry_label }}</p>
+{% if p.status != 'open' %}
+<div class="note"><p>This path is being written. It opens when every course in it is ready and signed off by a subject expert.</p></div>
+{% elif not card.joined %}
+<form method="post" action="{% url 'join_path' p.id %}">{% csrf_token %}<button class="btn" type="submit">Join this path</button></form>
+{% if not card.allowed %}<p class="note lock">🔒 {{ card.why }} You can join now and start when it opens.</p>{% endif %}
+{% else %}
+{% if card.complete %}<p class="note">You completed every course in this path.</p>
+{% elif not card.allowed %}<p class="note lock">🔒 {{ card.why }}</p>{% endif %}
+<progress class="progress big" max="{{ card.total }}" value="{{ card.done }}" aria-label="{{ card.done }} of {{ card.total }} courses complete"></progress>
+<p class="meta">{{ card.done }} of {{ card.total }} courses complete</p>
+{% endif %}
+<h2>Courses, in order</h2>
+<ol class="path-steps ordered">
+{% for r in card.rows %}<li class="{{ r.state }}"><a href="{% url 'course_detail' r.c.id %}">{{ r.c.title }}</a>
+<span class="meta">{{ r.c.weeks }} weeks · {% if r.state == 'done' %}Completed{% elif r.state == 'doing' %}{{ r.e.percent }}% complete{% elif r.state == 'next' %}Ready to start{% else %}Locked{% endif %}</span>
+{% if card.joined and r.state == 'doing' %}<form class="act" method="post" action="{% url 'start_course' r.c.id %}">{% csrf_token %}<button class="btn small" type="submit">Continue</button></form>
+{% elif card.joined and r.state == 'next' %}<a class="btn small act" href="{% url 'course_detail' r.c.id %}">Get ready and start</a>{% endif %}
+{% if card.joined and card.allowed and r.why %}<p class="why">{{ r.why }}</p>{% endif %}</li>
+{% endfor %}
+{% if p.status == 'coming' %}<li class="locked"><strong>{{ p.title }}</strong> <span class="meta">Being written</span>
+<ul class="planned">{% for m in p.planned %}<li>{{ m }}</li>{% endfor %}</ul></li>{% endif %}
+</ol>
+<h2>Final project</h2>
+<p>{{ p.capstone }}</p>
+{% if card.joined and p.id != 'foundations' %}<form method="post" action="{% url 'leave_path' p.id %}">{% csrf_token %}<button class="btn ghost small" type="submit">Leave this path</button></form>{% endif %}
+{% endblock %}

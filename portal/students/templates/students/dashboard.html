@@ -5,20 +5,23 @@
 <h1>Hello, {{ s.display_name }}</h1>
 <p class="meta">Student number <strong class="mono">{{ s.student_number }}</strong> · Enrolled {{ s.onboarded_at|date:"j F Y" }}</p>
 </section>
+{% if foundations %}{% with card=foundations %}
 <section class="path">
-<h2>Foundations path <span class="meta">{{ foundations_count }} of 4 complete</span></h2>
-{% if foundations_done %}<p>Done. Every career path is open to you.</p>{% else %}<p>Everyone starts here. Complete these four courses, in any order, to unlock the career paths.</p>{% endif %}
-<ol class="path-steps">{% for c, e in foundation_rows %}<li class="{% if e.completed_at %}done{% elif e %}doing{% endif %}"><a href="{% url 'course_detail' c.id %}">{{ c.title }}</a>
-<span class="meta">{% if e.completed_at %}Completed{% elif e %}{{ e.percent }}%{% else %}Not started{% endif %}</span></li>{% endfor %}</ol>
+<h2><a href="{% url 'path_detail' card.p.id %}">{{ card.p.title }}</a> <span class="meta">{{ card.done }} of {{ card.total }} complete</span></h2>
+{% if foundations_done %}<p>Done. Your career paths are open.</p>{% else %}<p>Everyone starts here. Take these courses in order; each one unlocks the next, and finishing them opens the career paths.</p>{% endif %}
+<ol class="path-steps">{% for r in card.rows %}<li class="{{ r.state }}"><a href="{% url 'course_detail' r.c.id %}">{{ r.c.title }}</a>
+<span class="meta">{% if r.state == 'done' %}Completed{% elif r.state == 'doing' %}{{ r.e.percent }}%{% elif r.state == 'next' %}Up next{% else %}Locked{% endif %}</span></li>{% endfor %}</ol>
+{% if card.next %}<p>{% if card.next_e %}<form method="post" action="{% url 'start_course' card.next.id %}">{% csrf_token %}<button class="btn" type="submit">Continue {{ card.next.title }}</button></form>{% else %}<a class="btn" href="{% url 'course_detail' card.next.id %}">Start {{ card.next.title }}</a>{% endif %}</p>{% endif %}
 </section>
-<h2>My courses</h2>
-{% if enrolled %}
-<div class="grid">{% for e, c in enrolled %}{% include "students/_course.html" with c=c e=e locked=False why="" %}{% endfor %}</div>
+{% endwith %}{% endif %}
+<h2>My career paths</h2>
+{% if career %}
+<div class="grid">{% for card in career %}{% include "students/_pathcard.html" with why=card.why %}{% endfor %}</div>
 {% else %}
-<p class="note">You have not started a course yet. Begin with <a href="{% url 'course_detail' 'digital-essentials' %}">Digital Essentials</a>, or browse <a href="{% url 'courses' %}">all courses</a>.</p>
+<p class="note">You have not chosen a career path yet. You can choose one now; its courses open when you finish the Foundations path. <a href="{% url 'paths' %}">See all paths</a>.</p>
 {% endif %}
-<h2>Recommended for you</h2>
-<div class="grid">{% for c, why in recommended %}{% include "students/_course.html" with c=c why=why e=None locked=False %}{% endfor %}</div>
+{% if recommended %}<h2>Suggested paths for you</h2>
+<div class="grid">{% for p, why in recommended %}<article class="card"><span class="tag open">Open</span><h3><a href="{% url 'path_detail' p.id %}">{{ p.title }}</a></h3><p>{{ p.summary }}</p><p class="why">{{ why }}</p><p><a class="btn ghost small" href="{% url 'path_detail' p.id %}">See the path</a></p></article>{% endfor %}</div>{% endif %}
 <h2>My records</h2>
 <div class="grid">
 <article class="card"><h3>Documents</h3><p>{% if doc_count %}{{ doc_count }} document{{ doc_count|pluralize }} on file.{% else %}Add your WASSCE results, certificates, diplomas or degrees (optional). They help us suggest the right level.{% endif %}</p><p><a class="btn ghost small" href="{% url 'documents' %}">Manage documents</a></p></article>
