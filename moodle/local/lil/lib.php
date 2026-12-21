@@ -93,3 +93,19 @@ function local_lil_after_require_login() {
     }
     $SESSION->local_lil_ok = true;
 }
+
+
+/** Ask the portal whether a task code is right for this learner and Task step. */
+function local_lil_task_verify(string $email, string $task, string $code): ?array {
+    $base = getenv('PORTAL_INTERNAL_URL') ?: 'http://portal:8000';
+    $key = getenv('PORTAL_INTERNAL_KEY') ?: '';
+    if ($key === '') {
+        return null;
+    }
+    $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 6, 'ignore_errors' => true,
+        'header' => "X-LIL-Key: {$key}\r\nContent-Type: application/json\r\n",
+        'content' => json_encode(['email' => $email, 'task' => $task, 'code' => $code])]]);
+    $raw = @file_get_contents($base . '/internal/task-verify', false, $ctx);
+    $data = $raw ? json_decode($raw, true) : null;
+    return is_array($data) ? $data : null;
+}

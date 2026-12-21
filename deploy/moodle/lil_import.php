@@ -65,6 +65,55 @@ function lil_page(stdClass $course, int $section, array $a): string {
     return 'created';
 }
 
+/** Task step: an assignment. Checked tasks take a task code (graded at once by local_lil); evidence tasks take files or text. */
+function lil_task(stdClass $course, int $section, array $a): string {
+    global $DB, $CFG;
+    require_once($CFG->dirroot . '/mod/assign/locallib.php');
+    $intro = $a['intro'];
+    if ($cm = lil_find_cm($course, $a['idnumber'])) {
+        $DB->update_record('assign', (object)['id' => $cm->instance, 'name' => $a['name'], 'intro' => $intro, 'introformat' => FORMAT_MARKDOWN]);
+        return 'updated';
+    }
+    $checked = !empty($a['check']);
+    $m = lil_module_defaults($course, $section, 'assign', $a['name'], $a['idnumber']);
+    $m->intro = $intro;
+    $m->introformat = FORMAT_MARKDOWN;
+    $m->alwaysshowdescription = 1;
+    $m->submissiondrafts = 0;
+    $m->requiresubmissionstatement = 0;
+    $m->sendnotifications = 0;
+    $m->sendlatenotifications = 0;
+    $m->sendstudentnotifications = 1;
+    $m->allowsubmissionsfromdate = 0;
+    $m->duedate = 0;
+    $m->cutoffdate = 0;
+    $m->gradingduedate = 0;
+    $m->teamsubmission = 0;
+    $m->requireallteammemberssubmit = 0;
+    $m->blindmarking = 0;
+    $m->markingworkflow = 0;
+    $m->markingallocation = 0;
+    $m->attemptreopenmethod = 'untilpass';
+    $m->maxattempts = -1;
+    $m->grade = 100;
+    $m->gradepass = 50;
+    $m->assignsubmission_onlinetext_enabled = 1;
+    $m->assignsubmission_onlinetext_wordlimit = $checked ? 0 : 0;
+    $m->assignsubmission_file_enabled = $checked ? 0 : 1;
+    $m->assignsubmission_file_maxfiles = 5;
+    $m->assignsubmission_file_maxsizebytes = 10485760;
+    $m->assignfeedback_comments_enabled = 1;
+    $m->completion = COMPLETION_TRACKING_AUTOMATIC;
+    if ($checked) {
+        $m->completionusegrade = 1;
+        $m->completionpassgrade = 1;
+    } else {
+        $m->completionsubmit = 1;
+    }
+    add_moduleinfo($m, $course);
+    return 'created';
+}
+
 function lil_question_category(stdClass $course, string $idnumber, string $name): stdClass {
     global $DB;
     $cm = \core_question\local\bank\question_bank_helper::get_default_open_instance_system_type($course, true);
@@ -170,7 +219,7 @@ foreach ($bundle['sections'] as $i => $s) {
     $sec = $DB->get_record('course_sections', ['course' => $course->id, 'section' => $num], '*', MUST_EXIST);
     course_update_section($course, $sec, ['name' => $s['name']]);
     foreach ($s['activities'] as $a) {
-        $r = $a['kind'] === 'page' ? lil_page($course, $num, $a) : lil_quiz($course, $num, $a);
+        $r = $a['kind'] === 'page' ? lil_page($course, $num, $a) : ($a['kind'] === 'task' ? lil_task($course, $num, $a) : lil_quiz($course, $num, $a));
         $counts[$r]++;
     }
 }
