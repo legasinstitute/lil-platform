@@ -4,10 +4,14 @@ version: 1
 metadata:
   name: LIL - Brand
 entries:
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs: {identifiers: {name: LIL - Portal single sign-on}, required: true}
   - model: authentik_brands.brand
     identifiers: {domain: authentik-default}
     attrs:
       branding_title: LIL account
+      # Learners have no use for authentik's own user pages: send them to their portal instead.
+      default_application: !Find [authentik_core.application, [slug, lil-portal]]
       branding_logo: /static/dist/custom/logo.svg
       branding_favicon: /static/dist/custom/favicon.svg
       branding_default_flow_background: /static/dist/custom/background.svg

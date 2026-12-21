@@ -20,12 +20,14 @@ RUN git init -q /var/www/moodle \
 
 COPY moodle/theme/lil /var/www/moodle/public/theme/lil
 COPY moodle/local/lil /var/www/moodle/public/local/lil
+COPY moodle/auth/lil /var/www/moodle/public/auth/lil
 COPY deploy/moodle/config.php /var/www/moodle/config.php
 COPY deploy/moodle/lil_import.php /var/www/moodle/admin/cli/lil_import.php
 COPY deploy/moodle/lil_oauth2.php /var/www/moodle/admin/cli/lil_oauth2.php
 COPY deploy/moodle/lil_site.php /var/www/moodle/admin/cli/lil_site.php
 COPY deploy/moodle/lil_start.php /var/www/moodle/public/lil/start.php
 COPY deploy/moodle/lil_enrol.php /var/www/moodle/public/lil/enrol.php
+COPY deploy/moodle/lil_logout.php /var/www/moodle/public/lil/logout.php
 COPY deploy/moodle/apache-moodle.conf /etc/apache2/sites-available/000-default.conf
 COPY deploy/moodle/php-moodle.ini /usr/local/etc/php/conf.d/zz-moodle.ini
 

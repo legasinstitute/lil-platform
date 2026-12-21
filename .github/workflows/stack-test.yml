@@ -146,6 +146,9 @@ jobs:
           out=$(docker compose exec -T moodle php -r 'define("CLI_SCRIPT", true); require "/var/www/moodle/config.php"; require_once $CFG->dirroot."/local/lil/lib.php"; echo json_encode(local_lil_portal_record("nobody@example.test"));')
           echo "$out"; echo "$out" | grep -q '"found":false'
           docker compose exec -T moodle php -r 'define("CLI_SCRIPT", true); require "/var/www/moodle/config.php"; echo core_plugin_manager::instance()->get_plugin_info("local_lil") ? "local_lil installed\n" : exit(1);'
+          docker compose exec -T moodle php -r 'define("CLI_SCRIPT", true); require "/var/www/moodle/config.php"; echo get_config("core", "auth"), "\n"; exit(is_enabled_auth("lil") ? 0 : 1);'
+          loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/logout.php?return=https%3A%2F%2Fevil.example%2F"); echo "logout with a foreign return -> $loc"; echo "$loc" | grep -q "^https://my.legasinstitute.com/"
+          loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/logout.php?return=https%3A%2F%2Fid.legasinstitute.com%2Fflows%2F-%2Fdefault%2Finvalidation%2F"); echo "$loc" | grep -q "^https://id.legasinstitute.com/flows/"
           for p in enrol.php start.php; do code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080/lil/$p?course=it-support"); echo "$p $code"; test "$code" = "303" -o "$code" = "302"; done
       - name: Logs on failure
         if: failure()

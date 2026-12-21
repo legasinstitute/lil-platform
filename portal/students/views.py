@@ -69,14 +69,19 @@ def signup_email(request):
     return redirect(f"{settings.IDP_URL}/flows/-/cancel/?next=" + quote("/if/flow/lil-learner-signup/", safe=""))
 
 
-@require_POST
 def logout_view(request):
+    """Log out everywhere: this portal, Moodle, and the LIL account, then back to the portal home.
+
+    GET is accepted too because Moodle's own "Log out" sends learners here; logging out is harmless."""
     id_token = request.session.get("oidc_id_token")
     logout(request)
     params = {"post_logout_redirect_uri": settings.PORTAL_URL + "/"}
     if id_token:
         params["id_token_hint"] = id_token
-    return redirect(f"{settings.OIDC_OP_LOGOUT_ENDPOINT}?{urlencode(params)}")
+    end_session = f"{settings.OIDC_OP_LOGOUT_ENDPOINT}?{urlencode(params)}" if id_token else f"{settings.IDP_URL}/flows/-/default/invalidation/"
+    resp = redirect(f"{settings.LEARN_URL}/lil/logout.php?" + urlencode({"return": end_session}))
+    resp["Cache-Control"] = "no-store"
+    return resp
 
 
 @login_required

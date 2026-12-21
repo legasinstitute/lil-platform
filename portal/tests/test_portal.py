@@ -275,12 +275,19 @@ class PortalTests(TestCase):
         self.assertIn("default-src 'self'", r["Content-Security-Policy"])
         self.assertEqual(r["X-Frame-Options"], "DENY")
 
-    def test_logout_is_post_only(self):
+    def test_logout_ends_portal_moodle_and_account_sessions(self):
         u, s = make_user()
         self.client.force_login(u)
-        self.assertEqual(self.client.get("/logout/").status_code, 405)
+        session = self.client.session
+        session["oidc_id_token"] = "tok"
+        session.save()
         r = self.client.post("/logout/")
-        self.assertIn("/end-session/", r["Location"])
+        self.assertTrue(r["Location"].startswith("https://learn.legasinstitute.com/lil/logout.php?return="))
+        self.assertIn("end-session", r["Location"])
+        self.assertIn("id_token_hint%3Dtok", r["Location"])
+        self.assertRedirects(self.client.get("/dashboard/"), "/login/?next=/dashboard/", fetch_redirect_response=False)
+        r = self.client.get("/logout/")  # from Moodle's own Log out, already signed out here
+        self.assertIn("%2Fflows%2F-%2Fdefault%2Finvalidation%2F", r["Location"])
 
 
 class StaticBuildTests(TestCase):
