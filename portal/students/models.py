@@ -155,3 +155,18 @@ class AuditEvent(models.Model):
 
     class Meta:
         ordering = ["-at"]
+
+
+class PathEnrolment(models.Model):
+    """A learner has chosen a career path. Everyone is in the Foundations path without a row."""
+
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="path_enrolments")
+    path_id = models.CharField(max_length=60)
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [("student", "path_id")]
+        ordering = ["joined_at"]
+
+    def __str__(self):
+        return f"{self.student.student_number} in {self.path_id}"

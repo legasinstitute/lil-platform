@@ -9,7 +9,7 @@ from django.test import TestCase, override_settings
 from PIL import Image
 
 from students.auth import LilOIDCBackend
-from students.models import AuditEvent, Document, Enrolment, Student
+from students.models import AuditEvent, Document, Enrolment, PathEnrolment, Student
 
 KEY = Fernet.generate_key().decode()
 
@@ -56,7 +56,7 @@ class PortalTests(TestCase):
         self.assertTrue(r["Location"].startswith("https://id.legasinstitute.com/flows/-/cancel/?next="))
 
     def test_protected_pages_need_login(self):
-        for url in ("/dashboard/", "/courses/", "/documents/", "/me/", "/onboarding/"):
+        for url in ("/dashboard/", "/courses/", "/paths/", "/paths/foundations/", "/documents/", "/me/", "/onboarding/"):
             r = self.client.get(url)
             self.assertEqual(r.status_code, 302, url)
             self.assertIn("/login/", r["Location"])
@@ -108,45 +108,96 @@ class PortalTests(TestCase):
         self.assertEqual(self.client.post("/courses/not-a-course/start/").status_code, 404)
         self.assertEqual(self.client.get("/courses/it-support/start/").status_code, 405)
 
-    def test_foundations_path_unlocks_career_paths(self):
+    def test_foundations_courses_go_in_order(self):
+        from django.utils import timezone
+        u, s = make_user()
+        self.client.force_login(u)
+        r = self.client.post("/courses/online-safety/start/", {"ready": "1"})
+        self.assertRedirects(r, "/courses/online-safety/", fetch_redirect_response=False)
+        self.assertContains(self.client.get("/courses/online-safety/"), "Complete Digital Essentials first")
+        Enrolment.objects.create(student=s, course_id="digital-essentials", percent=100, completed_at=timezone.now())
+        self.assertIn("learn.legasinstitute.com", self.client.post("/courses/online-safety/start/", {"ready": "1"})["Location"])
+
+    def test_career_path_must_be_joined_and_opens_after_foundations(self):
         from django.utils import timezone
         u, s = make_user()
         self.client.force_login(u)
         r = self.client.post("/courses/it-support/start/", {"ready": "1"})
         self.assertRedirects(r, "/courses/it-support/", fetch_redirect_response=False)
-        self.assertFalse(Enrolment.objects.filter(course_id="it-support").exists())
+        self.assertContains(self.client.get("/courses/it-support/"), "Join the IT Support path")
+        r = self.client.post("/paths/it-support/join/")
+        self.assertRedirects(r, "/paths/it-support/", fetch_redirect_response=False)
+        self.assertTrue(PathEnrolment.objects.filter(student=s, path_id="it-support").exists())
         self.assertContains(self.client.get("/courses/it-support/"), "Finish the Foundations path first")
+        self.assertFalse(Enrolment.objects.filter(course_id="it-support").exists())
         for cid in ("digital-essentials", "online-safety", "ai-for-everyone", "productivity-office"):
             Enrolment.objects.create(student=s, course_id=cid, percent=100, completed_at=timezone.now())
-        r = self.client.post("/courses/it-support/start/", {"ready": "1"})
-        self.assertIn("learn.legasinstitute.com", r["Location"])
+        self.assertIn("learn.legasinstitute.com", self.client.post("/courses/it-support/start/", {"ready": "1"})["Location"])
+        # Security Operations path: Computing Core first, then Security Operations.
+        self.client.post("/paths/security-operations/join/")
         r = self.client.post("/courses/security-operations/start/", {"ready": "1"})
-        self.assertRedirects(r, "/courses/security-operations/", fetch_redirect_response=False)  # needs Computing Core
+        self.assertRedirects(r, "/courses/security-operations/", fetch_redirect_response=False)
+        self.assertContains(self.client.get("/courses/security-operations/"), "Complete Computing Core first")
+        self.assertIn("learn.legasinstitute.com", self.client.post("/courses/computing-core/start/", {"ready": "1"})["Location"])
+
+    def test_paths_pages(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        self.assertRedirects(self.client.get("/courses/"), "/paths/")
+        r = self.client.get("/paths/")
+        for text in ("Digital Foundations", "Security Operations", "Offensive Security", "Cybersecurity", "Coming soon"):
+            self.assertContains(r, text)
+        r = self.client.get("/paths/foundations/")
+        self.assertContains(r, "Courses, in order")
+        self.assertNotContains(r, "Join this path")  # everyone is in Foundations
+        r = self.client.get("/paths/offensive-security/")
+        self.assertContains(r, "being written")
+        self.assertContains(r, "Active Directory attacks")
+        self.client.post("/paths/offensive-security/join/")
+        self.assertFalse(PathEnrolment.objects.filter(path_id="offensive-security").exists())
+        self.client.post("/paths/data-analysis/join/")
+        self.client.post("/paths/data-analysis/leave/")
+        self.assertFalse(PathEnrolment.objects.filter(path_id="data-analysis").exists())
+        self.assertEqual(self.client.get("/paths/nope/").status_code, 404)
+        self.assertRedirects(self.client.get("/go/path/data-analysis/"), "/paths/data-analysis/", fetch_redirect_response=False)
+
+    def test_every_course_belongs_to_a_path(self):
+        from students import catalogue
+        ids = {cid for p in catalogue.all_paths() for cid in p["courses"]}
+        self.assertEqual(ids, {c["id"] for c in catalogue.courses()})
+        self.assertEqual(len(catalogue.all_paths()), 25)
 
     def test_staff_exemption_skips_foundations(self):
         u, s = make_user()
         s.foundations_exempt = True; s.save()
         self.client.force_login(u)
+        PathEnrolment.objects.create(student=s, path_id="grc-privacy")
         self.assertIn("learn.legasinstitute.com", self.client.post("/courses/grc-privacy/start/", {"ready": "1"})["Location"])
 
     def test_moodle_reports_progress_and_asks_permission(self):
         u, s = make_user()
         H = {"HTTP_X_LIL_KEY": "test-internal"}
         body = json.dumps({"items": [{"email": "ama@example.test", "course": "online-safety", "percent": 100},
-                                     {"email": "ama@example.test", "course": "digital-essentials", "percent": 40}]})
+                                     {"email": "ama@example.test", "course": "digital-essentials", "percent": 100},
+                                     {"email": "ama@example.test", "course": "ai-for-everyone", "percent": 40}]})
         self.assertEqual(self.client.post("/internal/progress", body, content_type="application/json").status_code, 404)
         r = self.client.post("/internal/progress", body, content_type="application/json", **H)
-        self.assertEqual(r.json()["updated"], 2)
+        self.assertEqual(r.json()["updated"], 3)
         self.assertIsNotNone(Enrolment.objects.get(course_id="online-safety").completed_at)
-        self.assertIsNone(Enrolment.objects.get(course_id="digital-essentials").completed_at)
+        self.assertIsNone(Enrolment.objects.get(course_id="ai-for-everyone").completed_at)
         d = self.client.get("/internal/may-start?email=ama@example.test&course=data-analysis", **H).json()
         self.assertFalse(d["allowed"])
+        self.assertIn("Join the Data Analysis path", d["reason"])
+        PathEnrolment.objects.create(student=s, path_id="data-analysis")
+        d = self.client.get("/internal/may-start?email=ama@example.test&course=data-analysis", **H).json()
         self.assertIn("Foundations", d["reason"])
         d = self.client.get("/internal/may-start?email=ama@example.test&course=online-safety", **H).json()
         self.assertTrue(d["allowed"])
-        d = self.client.get("/internal/may-start?email=ama@example.test&course=ai-for-everyone", **H).json()
+        Enrolment.objects.filter(course_id="ai-for-everyone").update(percent=100, completed_at=Enrolment.objects.get(course_id="online-safety").completed_at)
+        d = self.client.get("/internal/may-start?email=ama@example.test&course=productivity-office", **H).json()
         self.assertFalse(d["allowed"])  # allowed by the path, but computer setup comes first
-        self.assertIn("/courses/ai-for-everyone/", d["where"])
+        self.assertIn("/courses/productivity-office/", d["where"])
+        self.assertIn("Set up", d["reason"])
 
     def test_course_link_from_website_resumes_after_onboarding(self):
         self.assertIn("/login/", self.client.get("/go/data-analysis/")["Location"])
@@ -156,27 +207,30 @@ class PortalTests(TestCase):
         r = self.client.post("/onboarding/", ONBOARD)
         self.assertRedirects(r, "/courses/data-analysis/", fetch_redirect_response=False)
 
-    def test_recommendations_respect_prerequisites(self):
-        from students.catalogue import recommend
+    def test_path_link_from_website_resumes_after_onboarding(self):
+        u, s = make_user("b@example.test", onboarded=False)
+        self.client.force_login(u)
+        self.assertRedirects(self.client.get("/go/path/grc-privacy/"), "/onboarding/")
+        r = self.client.post("/onboarding/", ONBOARD)
+        self.assertRedirects(r, "/paths/grc-privacy/", fetch_redirect_response=False)
+
+    def test_recommendations_are_open_career_paths(self):
+        from students.catalogue import recommend_paths
         u, s = make_user()
         s.interests = "cybersecurity"; s.save()
-        picks = recommend(s)
-        ids = [c["id"] for c, _ in picks]
-        self.assertNotIn("security-operations", ids)  # needs Computing Core first
-        self.assertNotIn("grc-privacy", ids)  # needs Digital Essentials first
-        self.assertEqual(ids[0], "digital-essentials")
-        picks = recommend(s, enrolled_ids=["digital-essentials"])
-        self.assertIn("grc-privacy", [c["id"] for c, _ in picks])
-        s.education_level = "bachelor"; s.save()
-        self.assertIn("grc-privacy", [c["id"] for c, _ in recommend(s)])
+        ids = [p["id"] for p, _ in recommend_paths(s)]
+        self.assertEqual(ids[:2], ["security-operations", "grc-privacy"])
+        self.assertNotIn("offensive-security", ids)
+        self.assertNotIn("security-operations", [p["id"] for p, _ in recommend_paths(s, {"security-operations"})])
 
-    def test_dashboard_recommends(self):
+    def test_dashboard_shows_paths(self):
         u, s = make_user()
         self.client.force_login(u)
         r = self.client.get("/dashboard/")
-        self.assertContains(r, "Recommended for you")
-        self.assertContains(r, "Digital Essentials")
-        self.assertContains(r, "Foundations path")
+        self.assertContains(r, "Digital Foundations")
+        self.assertContains(r, "Start Digital Essentials")
+        self.assertContains(r, "My career paths")
+        self.assertContains(r, "Suggested paths for you")
 
     def test_document_upload_is_encrypted_and_cleaned(self):
         u, s = make_user()

@@ -3,7 +3,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
-from .models import AuditEvent, Document, Enrolment, Student
+from .models import AuditEvent, Document, Enrolment, PathEnrolment, Student
 
 
 class DocumentInline(admin.TabularInline):
@@ -25,6 +25,13 @@ class EnrolmentInline(admin.TabularInline):
     readonly_fields = ["course_id", "started_at", "last_opened_at", "setup_confirmed_at", "percent", "completed_at"]
 
 
+class PathEnrolmentInline(admin.TabularInline):
+    model = PathEnrolment
+    extra = 0
+    can_delete = False
+    readonly_fields = ["path_id", "joined_at"]
+
+
 @admin.register(Student)
 class StudentAdmin(admin.ModelAdmin):
     list_display = ["student_number", "first_name", "last_name", "email", "country", "education_level", "goal", "foundations_exempt", "onboarded_at", "deletion_requested_at"]
@@ -42,7 +49,7 @@ class StudentAdmin(admin.ModelAdmin):
         queryset.update(foundations_exempt=False, foundations_exempt_by="")
     search_fields = ["student_number", "first_name", "last_name", "user__email"]
     readonly_fields = ["sub", "student_number", "user", "date_of_birth", "foundations_exempt", "foundations_exempt_by", "accepted_terms_at", "accepted_privacy_at", "onboarded_at", "deletion_requested_at", "created_at", "updated_at"]
-    inlines = [EnrolmentInline, DocumentInline]
+    inlines = [PathEnrolmentInline, EnrolmentInline, DocumentInline]
 
     def email(self, obj):
         return obj.user.email

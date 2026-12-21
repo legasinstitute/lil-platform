@@ -56,6 +56,40 @@ def check_mission(mdir, release, errors):
             errors.append(f"{src}: licence must be one of {sorted(OPEN_LICENCES)}")
 
 
+def check_paths(root, course_ids):
+    """Every course belongs to a path; open paths list only built courses; entries and ids are valid."""
+    f = root / "paths.yaml"
+    if not f.is_file():
+        return [f"{f}: missing (every course must belong to a path)"]
+    errs, seen, members = [], set(), set()
+    for p in (yaml.safe_load(f.read_text(encoding="utf-8")) or {}).get("paths", []):
+        pid = p.get("id", "?")
+        if pid in seen:
+            errs.append(f"paths.yaml: duplicate path id {pid}")
+        seen.add(pid)
+        for field in ("title", "school", "entry", "status", "summary", "capstone"):
+            if not p.get(field):
+                errs.append(f"paths.yaml {pid}: missing {field}")
+        if p.get("entry") not in ("none", "foundations", "core"):
+            errs.append(f"paths.yaml {pid}: entry must be none, foundations or core")
+        if p.get("status") == "open" and not p.get("courses"):
+            errs.append(f"paths.yaml {pid}: an open path needs its courses")
+        if p.get("status") == "coming" and not (p.get("planned") and p.get("weeks")):
+            errs.append(f"paths.yaml {pid}: a coming path needs planned modules and weeks")
+        if p.get("status") == "open" and p.get("entry") == "core" and (p.get("courses") or [""])[0] != "computing-core":
+            errs.append(f"paths.yaml {pid}: core-entry paths start with computing-core")
+        for cid in p.get("courses") or []:
+            if cid not in course_ids:
+                errs.append(f"paths.yaml {pid}: unknown course {cid}")
+            members.add(cid)
+    if "foundations" not in seen:
+        errs.append("paths.yaml: the foundations path is required")
+    for cid in course_ids:
+        if cid not in members:
+            errs.append(f"course {cid} is not in any path (no course is offered on its own)")
+    return errs
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     release = "--release" in sys.argv
@@ -71,6 +105,7 @@ def main():
                 errors.append(f"{week}: missing week.yaml")
             for mission in sorted(p for p in week.iterdir() if p.is_dir()):
                 check_mission(mission, release and "_templates" not in mission.parts, errors)
+    errors += check_paths(root, [c.name for c in courses if "_templates" not in c.parts])
     for e in errors:
         print("ERROR", e)
     print(f"checked {len(courses)} course(s): {len(errors)} error(s)")

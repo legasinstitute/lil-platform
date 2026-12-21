@@ -17,7 +17,7 @@ from django.views.decorators.csrf import csrf_exempt
 
 from . import catalogue, paths, vault
 from .forms import DocumentForm, OnboardingForm, ProfileForm
-from .models import AuditEvent, Document, Enrolment, Student
+from .models import AuditEvent, Document, Enrolment, PathEnrolment, Student
 
 log = logging.getLogger("students")
 
@@ -97,50 +97,96 @@ def onboarding(request):
         s.save()
         audit(request, "onboarded", s)
         messages.success(request, f"Welcome to LIL, {s.display_name}. Your student number is {s.student_number}.")
-        then = request.session.pop("after_onboarding", None)
+        then = request.session.pop("after_onboarding", None) or ""
+        if then.startswith("path:") and catalogue.path_by_id(then[5:]):
+            return redirect("path_detail", path_id=then[5:])
         if then and catalogue.by_id(then):
             return redirect("course_detail", course_id=then)
         return redirect("dashboard")
     return render(request, "students/onboarding.html", {"form": form})
 
 
+def _path_cards(student, ids=None):
+    """Each path with the learner's progress in it, for the dashboard and the paths page."""
+    done = paths.completed_ids(student)
+    started = {e.course_id: e for e in student.enrolments.all()}
+    joined = paths.joined_ids(student)
+    cards = []
+    for p in catalogue.all_paths():
+        if ids is not None and p["id"] not in ids:
+            continue
+        ok, why, nxt = paths.path_state(student, p, done)
+        n_done = sum(1 for cid in p["courses"] if cid in done)
+        cards.append({"p": p, "joined": p["id"] in joined, "allowed": ok, "why": why, "rows": paths.rows(student, p, done, started),
+                      "done": n_done, "total": len(p["courses"]), "complete": p["status"] == "open" and n_done == len(p["courses"]),
+                      "next": catalogue.by_id(nxt) if nxt else None, "next_e": started.get(nxt) if nxt else None})
+    return cards
+
+
 @onboarded_required
 def dashboard(request):
     s = request.student
-    enrolled = list(s.enrolments.all())
-    ids = [e.course_id for e in enrolled]
-    done = paths.completed_ids(s)
-    by_course = {e.course_id: e for e in enrolled}
-    foundation_rows = [(c, by_course.get(c["id"])) for c in paths.foundations()]
+    joined = paths.joined_ids(s)
+    mine = _path_cards(s, joined)
     return render(request, "students/dashboard.html", {
         "s": s,
-        "enrolled": [(e, catalogue.by_id(e.course_id)) for e in enrolled if catalogue.by_id(e.course_id)],
-        "foundation_rows": foundation_rows,
-        "foundations_done": paths.foundations_done(s, done),
-        "foundations_count": sum(1 for c, e in foundation_rows if e and e.completed_at),
-        "recommended": catalogue.recommend(s, ids, s.documents.exists(), foundations_done=paths.foundations_done(s, done)),
+        "foundations": next(c for c in mine if c["p"]["id"] == paths.FOUNDATIONS) if catalogue.path_by_id(paths.FOUNDATIONS) else None,
+        "career": [c for c in mine if c["p"]["id"] != paths.FOUNDATIONS],
+        "foundations_done": paths.foundations_done(s),
+        "recommended": catalogue.recommend_paths(s, joined),
         "doc_count": s.documents.count(),
     })
 
 
-def _course_rows(student):
-    done = paths.completed_ids(student)
-    started = {e.course_id: e for e in student.enrolments.all()}
-    rows = []
-    for c in catalogue.courses():
-        ok, why = paths.can_start(student, c["id"], done)
-        rows.append({"c": c, "enrolment": started.get(c["id"]), "locked": not ok and c["id"] not in started, "why": why})
-    return rows
+@onboarded_required
+def paths_list(request):
+    cards = _path_cards(request.student)
+    schools = []
+    for c in cards:
+        if c["p"]["school"] not in [x[0] for x in schools]:
+            schools.append((c["p"]["school"], []))
+        schools[[x[0] for x in schools].index(c["p"]["school"])][1].append(c)
+    return render(request, "students/paths.html", {"schools": schools, "foundations_done": paths.foundations_done(request.student)})
 
 
 @onboarded_required
 def courses(request):
-    rows = _course_rows(request.student)
-    return render(request, "students/courses.html", {
-        "foundation_rows": [r for r in rows if r["c"].get("level") == "Foundations"],
-        "other_rows": [r for r in rows if r["c"].get("level") != "Foundations"],
-        "foundations_done": paths.foundations_done(request.student),
-    })
+    return redirect("paths")
+
+
+@onboarded_required
+def path_detail(request, path_id):
+    if not catalogue.path_by_id(path_id):
+        raise Http404
+    card = _path_cards(request.student, {path_id})[0]
+    return render(request, "students/path.html", {"card": card, "p": card["p"]})
+
+
+@require_POST
+@onboarded_required
+def join_path(request, path_id):
+    p = catalogue.path_by_id(path_id)
+    if not p:
+        raise Http404
+    if p["status"] != "open":
+        messages.error(request, "This path is being written and is not open yet.")
+    elif path_id != paths.FOUNDATIONS:
+        _, created = PathEnrolment.objects.get_or_create(student=request.student, path_id=path_id)
+        if created:
+            audit(request, "path_joined", request.student, path_id)
+            messages.success(request, f"You joined {p['title']}." + ("" if paths.foundations_done(request.student)
+                                                                     else " Its courses open when you finish the Foundations path."))
+    return redirect("path_detail", path_id=path_id)
+
+
+@require_POST
+@onboarded_required
+def leave_path(request, path_id):
+    n, _ = PathEnrolment.objects.filter(student=request.student, path_id=path_id).delete()
+    if n:
+        audit(request, "path_left", request.student, path_id)
+        messages.success(request, "You left the path. Your progress in its courses is kept.")
+    return redirect("paths")
 
 
 @onboarded_required
@@ -151,7 +197,7 @@ def course_detail(request, course_id):
     e = request.student.enrolments.filter(course_id=course_id).first()
     ok, why = paths.can_start(request.student, course_id)
     return render(request, "students/course.html", {"c": c, "e": e, "allowed": ok or e is not None, "why": why,
-                                                    "requires": catalogue.by_id(c["requires"]) if c.get("requires") else None})
+                                                    "in_paths": catalogue.paths_for_course(course_id)})
 
 
 def learn_link(course_id):
@@ -190,6 +236,17 @@ def go(request, course_id):
     return redirect("course_detail", course_id=course_id)  # requirements and computer setup first
 
 
+@login_required
+def go_path(request, path_id):
+    """Open a path from a link on legasinstitute.com, after sign-in and enrolment."""
+    if not catalogue.path_by_id(path_id):
+        raise Http404
+    if not student_of(request).onboarded:
+        request.session["after_onboarding"] = "path:" + path_id
+        return redirect("onboarding")
+    return redirect("path_detail", path_id=path_id)
+
+
 @onboarded_required
 def profile(request):
     s = request.student
@@ -209,7 +266,9 @@ def my_data(request):
         "student_number": s.student_number,
         "email": request.user.email,
         "profile": {f.name: str(getattr(s, f.name)) for f in Student._meta.fields if f.name not in ("id", "user", "sub")},
-        "courses": [{"course": e.course_id, "started": e.started_at.isoformat()} for e in s.enrolments.all()],
+        "paths": [{"path": pe.path_id, "joined": pe.joined_at.isoformat()} for pe in s.path_enrolments.all()],
+        "courses": [{"course": e.course_id, "started": e.started_at.isoformat(), "percent": e.percent,
+                     "completed": e.completed_at.isoformat() if e.completed_at else None} for e in s.enrolments.all()],
         "documents": [{"kind": d.kind, "title": d.title, "issuer": d.issuer, "year": d.year, "file": d.original_name,
                        "uploaded": d.uploaded_at.isoformat(), "verified": d.verified} for d in s.documents.all()],
     }

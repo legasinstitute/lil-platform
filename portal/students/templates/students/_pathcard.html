@@ -1,0 +1,10 @@
+<article class="card{% if card.p.status != 'open' %} coming{% endif %}">
+<span class="tag{% if card.p.status == 'open' %} open{% endif %}">{% if card.complete %}Completed{% elif card.joined %}Your path{% elif card.p.status == 'open' %}Open{% else %}Coming soon{% endif %}</span>
+<h3><a href="{% url 'path_detail' card.p.id %}">{{ card.p.title }}</a></h3>
+<p>{{ card.p.summary }}</p>
+<p class="meta">{{ card.p.weeks }} weeks · {% if card.p.status == 'open' %}{{ card.total }} course{{ card.total|pluralize }}{% else %}being written{% endif %} · {{ card.p.entry_label }}</p>
+{% if card.joined and card.p.status == 'open' %}<progress class="progress" max="{{ card.total }}" value="{{ card.done }}" aria-label="{{ card.done }} of {{ card.total }} courses complete"></progress>
+<p class="meta">{{ card.done }} of {{ card.total }} courses complete</p>{% endif %}
+{% if why %}<p class="why">{{ why }}</p>{% endif %}
+<p><a class="btn small{% if not card.joined %} ghost{% endif %}" href="{% url 'path_detail' card.p.id %}">{% if card.joined and card.next %}Continue: {{ card.next.title }}{% else %}See the path{% endif %}</a></p>
+</article>

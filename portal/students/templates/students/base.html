@@ -15,7 +15,7 @@
 {% if user.is_authenticated and user.student.onboarded %}
 <nav aria-label="Account"><ul>
 <li><a href="{% url 'dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a></li>
-<li><a href="{% url 'courses' %}" {% if request.resolver_match.url_name == 'courses' %}aria-current="page"{% endif %}>Courses</a></li>
+<li><a href="{% url 'paths' %}" {% if request.resolver_match.url_name == 'paths' or request.resolver_match.url_name == 'path_detail' %}aria-current="page"{% endif %}>Paths</a></li>
 <li><a href="{% url 'documents' %}" {% if request.resolver_match.url_name == 'documents' %}aria-current="page"{% endif %}>Documents</a></li>
 <li><a href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>Profile</a></li>
 {% if user.is_staff %}<li><a href="/admin/">Staff</a></li>{% endif %}
@@ -33,7 +33,7 @@
 </main>
 <footer class="site"><div class="wrap">
 <p>Legas Institute of Learning · Free, hands-on technology courses</p>
-<p><a href="{{ SITE_URL }}/">legasinstitute.com</a> · <a href="{{ SITE_URL }}/courses.html">All courses</a> · <a href="{% url 'privacy' %}">Privacy</a> · <a href="{% url 'terms' %}">Learner terms</a></p>
+<p><a href="{{ SITE_URL }}/">legasinstitute.com</a> · <a href="{{ SITE_URL }}/paths.html">All paths</a> · <a href="{% url 'privacy' %}">Privacy</a> · <a href="{% url 'terms' %}">Learner terms</a></p>
 </div></footer>
 </body>
 </html>

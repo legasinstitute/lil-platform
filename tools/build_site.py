@@ -59,7 +59,7 @@ def courses():
 
 def page(title, body, current, depth=0):
     up = "../" * depth
-    nav = [("index.html", "Home"), ("courses.html", "Courses"), ("how-it-works.html", "How it works"), ("setup.html", "Set up"), ("about.html", "About")]
+    nav = [("index.html", "Home"), ("paths.html", "Paths"), ("how-it-works.html", "How it works"), ("setup.html", "Set up"), ("about.html", "About")]
     items = "".join(f'<li><a href="{up}{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in nav)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -98,11 +98,55 @@ def card(c, depth=0):
             f'<p class="meta">{c["weeks"]} weeks · {E(c["entry"])}</p></article>')
 
 
+PATH_ENTRY = {"none": "Start here", "foundations": "After the Foundations path",
+              "core": "After the Foundations path; begins with Computing Core"}
+
+
+def paths(cs=None):
+    """content/paths.yaml resolved against the built courses. Every course belongs to at least one path."""
+    by = {c["id"]: c for c in (cs or courses())}
+    out = []
+    for p in _y(CONTENT / "paths.yaml")["paths"]:
+        ids = list(p.get("courses") or [])
+        if p["entry"] == "core" and "computing-core" not in ids:
+            ids.insert(0, "computing-core")
+        built = [i for i in ids if i in by]
+        weeks = sum(by[i]["weeks"] for i in built) + (int(p.get("weeks", 0)) if p["status"] == "coming" else 0)
+        out.append({"id": p["id"], "title": p["title"], "school": p["school"], "entry": p["entry"],
+                    "entry_label": PATH_ENTRY[p["entry"]], "status": p["status"], "summary": p.get("summary", ""),
+                    "courses": built, "planned": p.get("planned") or [], "capstone": p.get("capstone", ""), "weeks": weeks})
+    return out
+
+
+def path_card(p, up=""):
+    tag = "Open" if p["status"] == "open" else "Coming soon"
+    n = len(p["courses"]) + (1 if p["status"] == "coming" else 0)
+    return (f'<article class="card"><span class="tag{" coral" if p["status"] == "open" else ""}">{tag}</span>'
+            f'<h3><a href="{up}paths/{p["id"]}.html">{E(p["title"])}</a></h3><p>{E(p["summary"])}</p>'
+            f'<p class="meta">{p["weeks"]} weeks · {n} course{"s" if n != 1 else ""} · {E(p["entry_label"])}</p></article>')
+
+
+def paths_body(ps, up=""):
+    body = ('<h1>Learning paths</h1><p class="lead">Every LIL course belongs to a path. Everyone starts with the '
+            'Foundations path; then choose a career path. Courses in a path are taken in order, and each one unlocks the next.</p>')
+    schools = []
+    for p in ps:
+        if p["school"] not in schools:
+            schools.append(p["school"])
+    for school in schools:
+        group = [p for p in ps if p["school"] == school]
+        body += f'<h2>{E(school)}</h2><div class="grid">{"".join(path_card(p, up) for p in group)}</div>'
+    return body
+
+
 def build(out):
     cs = courses()
+    ps = paths(cs)
+    in_path = {cid: [p for p in ps if cid in p["courses"]] for cid in (c["id"] for c in cs)}
     if out.exists():
         shutil.rmtree(out)
     (out / "courses").mkdir(parents=True)
+    (out / "paths").mkdir()
     (out / "fonts").mkdir()
     shutil.copy(ROOT / "site" / "src" / "styles.css", out / "styles.css")
     shutil.copy(ROOT / "site" / "src" / "account.js", out / "account.js")
@@ -118,10 +162,13 @@ def build(out):
 <span class="tag coral">Free · Online · Hands-on</span>
 <h1>Learn technology by doing the real work.</h1>
 <p class="lead">LIL is a free online technology institute. Every course puts you inside a working company, Kestrel Freight &amp; Logistics, where you set up machines, fix problems, investigate incidents and write the reports a real team would expect.</p>
-<p><a class="btn" href="courses.html">Browse the courses</a> <a class="btn ghost" href="how-it-works.html">How it works</a></p>
+<p><a class="btn" href="paths.html">Browse the paths</a> <a class="btn ghost" href="how-it-works.html">How it works</a></p>
 </section>
-<h2>Start here</h2>
-<div class="grid">{"".join(card(c) for c in cs)}</div>
+<h2>Start here: the Foundations path</h2>
+<div class="grid">{"".join(path_card(p) for p in ps if p["id"] == "foundations")}</div>
+<h2>Career paths open now</h2>
+<div class="grid">{"".join(path_card(p) for p in ps if p["id"] != "foundations" and p["status"] == "open")}</div>
+<p><a href="paths.html">All {len(ps)} paths, including those being written</a></p>
 <h2>What makes LIL different</h2>
 <ol class="steps">
 <li><h3>Work on your own machine</h3><p>Each course starts with a setup mission. The free LIL Lab Kit installs the practice files and checks your work on Windows, macOS or Linux.</p></li>
@@ -131,24 +178,42 @@ def build(out):
 """
     (out / "index.html").write_text(page("Free hands-on technology courses", home, "index.html"), encoding="utf-8")
 
-    cat = "<h1>Courses</h1><p class=\"lead\">All courses are free. Start with Foundations if you are new to computers; go straight to Computing Core if you already use a computer confidently.</p>"
-    cat += f'<div class="grid">{"".join(card(c) for c in cs)}</div>'
-    cat += '<p class="note">More paths are being written, in data, cloud, software and further cybersecurity roles. They will appear here when they are ready to take learners.</p>'
-    (out / "courses.html").write_text(page("Courses", cat, "courses.html"), encoding="utf-8")
+    (out / "paths.html").write_text(page("Learning paths", paths_body(ps), "paths.html"), encoding="utf-8")
+    # Old links to courses.html keep working: same content.
+    (out / "courses.html").write_text(page("Learning paths", paths_body(ps), "paths.html"), encoding="utf-8")
+    titles = {c["id"]: c["title"] for c in cs}
+    for p in ps:
+        steps = "".join(f'<li><a href="../courses/{cid}.html">{E(titles[cid])}</a></li>' for cid in p["courses"])
+        if p["status"] == "coming":
+            steps += (f'<li><strong>{E(p["title"])}</strong> <span class="meta">(being written)</span><ul>'
+                      + "".join(f"<li>{E(m)}</li>" for m in p["planned"]) + "</ul></li>")
+        join = (f'<p><a class="btn" href="{PORTAL}go/path/{p["id"]}/">Join this path</a> <a class="btn ghost" href="{SIGNUP}">New here? Create a free account</a></p>'
+                if p["status"] == "open" else '<p class="note">This path is being written. It opens here when every course in it is ready and signed off.</p>')
+        body = f"""<p><a href="../paths.html">All paths</a></p>
+<span class="tag">{E(p['school'])}</span>
+<h1>{E(p['title'])}</h1>
+<p class="lead">{E(p['summary'])}</p>
+<p class="meta">{p['weeks']} weeks · {E(p['entry_label'])}</p>
+{join}
+<h2>Courses, in order</h2><ol class="weeks">{steps}</ol>
+<h2>Final project</h2><p>{E(p['capstone'])}</p>
+"""
+        (out / "paths" / f"{p['id']}.html").write_text(page(p["title"], body, "paths.html", depth=1), encoding="utf-8")
 
     for c in cs:
         plan = "".join(f"<li><strong>{E(t)}</strong><ul>{''.join(f'<li>{E(m)}</li>' for m in ms)}</ul></li>" for t, ms in c["plan"])
         outc = "".join(f"<li>{E(o)}</li>" for o in c["outcomes"])
-        body = f"""<p><a href="../courses.html">All courses</a></p>
-<span class="tag">{E(c['level'])}</span>
+        part = " · ".join(f'<a href="../paths/{p["id"]}.html">{E(p["title"])}</a>' for p in in_path[c["id"]])
+        body = f"""<p><a href="../paths.html">All paths</a> › {part}</p>
+<span class="tag">Course</span>
 <h1>{E(c['title'])}</h1>
 <p class="lead">{E(c['story'])}</p>
-<p class="meta">{c['weeks']} weeks · {E(c['entry'])} · {E(c['award'])}</p>
+<p class="meta">{c['weeks']} weeks · {E(c['award'])} · part of {part}</p>
 <p><a class="btn" href="{PORTAL}go/{c['id']}/">Start this course</a> <a class="btn ghost" href="{SIGNUP}">New here? Create a free account</a></p>
 <h2>What you will be able to do</h2><ul>{outc}</ul>
 <h2>Week by week</h2><ol class="weeks">{plan}</ol>
 """
-        (out / "courses" / f"{c['id']}.html").write_text(page(c["title"], body, "courses.html", depth=1), encoding="utf-8")
+        (out / "courses" / f"{c['id']}.html").write_text(page(c["title"], body, "paths.html", depth=1), encoding="utf-8")
 
     how = """<h1>How it works</h1>
 <ol class="steps">
@@ -219,7 +284,7 @@ def setup_page(cs):
         sha = f'<br><span class="meta">SHA-256: <code>{E(f["sha256"])}</code></span>' if f else ""
         return f'<li><a class="btn small" href="downloads/{E(f["name"]) if f else "lil-labkit-" + kind + (".zip" if kind == "windows-x64" else ".tar.gz")}">{label}{size}</a>{sha}</li>'
     version = f"Lab Kit version {E(d['version'])}. " if d.get("version") else ""
-    course_links = "".join(f'<li><a href="courses/{c["id"]}.html">{E(c["title"])}</a></li>' for c in cs)
+    course_links = "".join(f'<li><a href="courses/{c["id"]}.html">{E(c["title"])}</a>: <code>lil-check setup-check {c["id"]}</code></li>' for c in cs)
     return f"""<h1>Set up your computer</h1>
 <p class="lead">Every LIL course is hands-on: you do the work on your own computer, with real tools, and the free LIL Lab Kit checks it. Set up once before each course. It takes 20 to 40 minutes.</p>
 <h2>1. What you need</h2>
@@ -258,7 +323,7 @@ def main(argv=None):
     errs = check(out)
     for e in errs:
         print("ERROR", e)
-    print(f"site built: {len(list(out.rglob('*.html')))} pages, {len(cs)} courses, {len(errs)} error(s)")
+    print(f"site built: {len(list(out.rglob('*.html')))} pages, {len(cs)} courses, {len(paths(cs))} paths, {len(errs)} error(s)")
     return 1 if errs else 0
 
 
