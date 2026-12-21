@@ -126,13 +126,22 @@ def main(username, password):
     check("enrolment form is accepted", st == 302 and hd.get("Location", "").endswith("/dashboard/"), f"{st} {hd.get('Location')}")
     st, url, body = follow(PORTAL + "/dashboard/")
     check("dashboard shows a student number", st == 200 and b"LIL-" in body, st)
+    st, url, body = follow(PORTAL + "/courses/digital-essentials/")
+    check("course page shows computer setup with Lab Kit downloads",
+          st == 200 and b"lil-labkit-windows-x64.zip" in body and b"lil-check setup-check digital-essentials" in body, st)
+    st2, _, _ = req("GET", "https://legasinstitute.com/downloads/lil-labkit-windows-x64.zip")
+    check("Lab Kit download is available", st2 == 200, st2)
     token = re.search(rb'name="csrfmiddlewaretoken" value="([^"]+)"', body)
     st, hd, _ = req("POST", PORTAL + "/courses/digital-essentials/start/",
-                    {"csrfmiddlewaretoken": token.group(1).decode() if token else ""}, {"Referer": PORTAL + "/dashboard/"})
+                    {"csrfmiddlewaretoken": token.group(1).decode() if token else "", "ready": "1"},
+                    {"Referer": PORTAL + "/courses/digital-essentials/"})
     check("starting a course goes to Moodle", st == 302 and "learn.legasinstitute.com" in hd.get("Location", ""), hd.get("Location"))
     st, url, body = follow(hd.get("Location", ""), limit=20)
     ok = st == 200 and "/course/view.php" in url and b"Digital Essentials" in body
     check("Moodle opens the course, signed in and enrolled", ok, f"{st} {url}")
+    st, url, body = follow("https://learn.legasinstitute.com/lil/enrol.php?course=it-support", limit=20)
+    check("a career path stays locked until the Foundations path is done",
+          url.startswith(PORTAL + "/courses/it-support/") and b"Foundations path" in body, f"{st} {url}")
 
 
 if __name__ == "__main__":
