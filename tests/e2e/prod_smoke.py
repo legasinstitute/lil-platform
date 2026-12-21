@@ -146,6 +146,10 @@ def main(username, password):
     token = re.search(rb'name="csrfmiddlewaretoken" value="([^"]+)"', body)
     st, hd, _ = req("POST", PORTAL + "/logout/", {"csrfmiddlewaretoken": token.group(1).decode() if token else ""}, {"Referer": PORTAL + "/dashboard/"})
     st, url, body = follow(urllib.parse.urljoin(PORTAL, hd.get("Location", "/")), limit=20)
+    if url.startswith(IDP + "/if/flow/"):
+        # The LIL account's logout page runs in the browser: drive it the way the page's script does.
+        nxt = ak_flow(url, username, password)
+        st, url, body = follow(nxt, limit=20) if nxt else (0, url, b"")
     check("log out ends on the portal home, signed out", url.rstrip("/") == PORTAL and b"Create your free account" in body, f"{st} {url}")
     st, url, body = follow(PORTAL + "/login/")
     check("after log out, signing in asks again (no automatic sign-in)", url.startswith(IDP + "/if/flow/"), f"{st} {url}")
