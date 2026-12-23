@@ -71,7 +71,7 @@ function lil_task(stdClass $course, int $section, array $a): string {
     require_once($CFG->dirroot . '/mod/assign/locallib.php');
     $intro = $a['intro'];
     if ($cm = lil_find_cm($course, $a['idnumber'])) {
-        $DB->update_record('assign', (object)['id' => $cm->instance, 'name' => $a['name'], 'intro' => $intro, 'introformat' => FORMAT_MARKDOWN]);
+        $DB->update_record('assign', (object)['id' => $cm->instance, 'name' => $a['name'], 'intro' => $intro, 'introformat' => FORMAT_MARKDOWN, 'sendstudentnotifications' => 0]);
         return 'updated';
     }
     $checked = !empty($a['check']);
@@ -83,7 +83,7 @@ function lil_task(stdClass $course, int $section, array $a): string {
     $m->requiresubmissionstatement = 0;
     $m->sendnotifications = 0;
     $m->sendlatenotifications = 0;
-    $m->sendstudentnotifications = 1;
+    $m->sendstudentnotifications = 0;  // grading is instant/automatic; no email needed (and Moodle SMTP isn't for this)
     $m->allowsubmissionsfromdate = 0;
     $m->duedate = 0;
     $m->cutoffdate = 0;

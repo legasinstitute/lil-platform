@@ -20,7 +20,7 @@ class observer {
      * A learner submitted a Task step. Checked tasks (idnumber ...-task with a task code): grade 100 if the code is right,
      * 0 with feedback if not (a new attempt opens at once). Evidence tasks are left for tutors.
      */
-    public static function task_submitted(\mod_assign\event\assessable_submitted $event): void {
+    public static function task_submitted(\core\event\base $event): void {
         global $DB, $CFG;
         require_once($CFG->dirroot . '/mod/assign/locallib.php');
         require_once($CFG->dirroot . '/local/lil/lib.php');
