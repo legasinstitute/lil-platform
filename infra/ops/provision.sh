@@ -64,12 +64,32 @@ setkv ALERT_EMAIL "legasinstitute@gmail.com"
 [ -s /root/.lil-smtp-key ] && setkv SMTP_KEY "$(cat /root/.lil-smtp-key)"
 chmod 600 "$ENVF"; umask 022
 
+# Console secrets, generated once and kept in the ops .env. The OIDC secret is shared with the
+# learning server's authentik by ops-deploy.yml so the two sides match. Harmless when unused.
+grep -q '^CONSOLE_SECRET_KEY=' "$ENVF" || setkv CONSOLE_SECRET_KEY "$(gen)$(gen)"
+grep -q '^CONSOLE_DB_PASS=' "$ENVF" || setkv CONSOLE_DB_PASS "$(gen)"
+grep -q '^CONSOLE_OIDC_SECRET=' "$ENVF" || setkv CONSOLE_OIDC_SECRET "$(gen)$(gen)"
+chmod 600 "$ENVF"
+
 cd "$OPS"
 docker compose pull -q
 docker compose up -d --remove-orphans
 docker compose restart gatus > /dev/null  # pick up a changed gatus.yaml (bind-mounted file is replaced by rsync)
 for i in $(seq 1 30); do curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" > /dev/null 2>&1 && break; sleep 2; done
 curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" > /dev/null && note "status monitor up on $PRIV:8080 ($(curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" | jq length) checks)"
+
+# The Console (ADR 0004) runs only once the owner turns it on with CONSOLE_ENABLE=1 in the ops .env.
+# Until then this block is skipped and nothing above is affected.
+if grep -q '^CONSOLE_ENABLE=1' "$ENVF"; then
+  ufw allow from 10.42.0.0/16 to any port 8001 proto tcp > /dev/null || true
+  docker compose --profile console build console
+  docker compose --profile console up -d console-db console
+  for i in $(seq 1 30); do curl -fsS "http://$PRIV:8001/healthz" > /dev/null 2>&1 && break; sleep 2; done
+  curl -fsS "http://$PRIV:8001/healthz" > /dev/null && note "console up on $PRIV:8001" || { echo "::error title=ops::console did not answer on :8001"; exit 1; }
+  # Scheduled-change worker every minute; nightly drift check.
+  printf '* * * * * root cd %s && docker compose exec -T console python3 manage.py run_scheduled > /dev/null 2>&1\n30 3 * * * root cd %s && docker compose exec -T console python3 manage.py drift_check >> /var/log/lil-console-drift.log 2>&1\n' "$OPS" "$OPS" > /etc/cron.d/lil-console
+  note "console scheduled-change worker (1 min) and drift check (03:30 UTC) installed"
+fi
 
 install -m 700 "$LIL/infra/ops/restore-drill.sh" /usr/local/sbin/lil-restore-drill
 echo '30 4 * * * root /usr/local/sbin/lil-restore-drill >> /var/log/lil-restore-drill.log 2>&1' > /etc/cron.d/lil-restore-drill

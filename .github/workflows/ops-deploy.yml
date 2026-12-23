@@ -4,7 +4,7 @@ name: ops-deploy
 on:
   push:
     branches: [main]
-    paths: ["deploy/ops/**", "infra/ops/**", "infra/hetzner/backup.sh", ".github/workflows/ops-deploy.yml"]
+    paths: ["deploy/ops/**", "infra/ops/**", "infra/hetzner/backup.sh", "console/**", ".github/workflows/ops-deploy.yml"]
 permissions:
   contents: read
 concurrency:
@@ -51,6 +51,15 @@ jobs:
           printf '%s' "$SMTP" | ssh ops 'umask 077; cat > /root/.lil-smtp-key'
       - name: Provision lil-ops
         run: ssh ops 'bash /opt/lil/infra/ops/provision.sh'
+      - name: Share the Console OIDC secret with authentik (only once the Console is enabled)
+        run: |
+          if ssh ops 'grep -q "^CONSOLE_ENABLE=1" /opt/lil/deploy/ops/.env'; then
+            S=$(ssh ops 'grep ^CONSOLE_OIDC_SECRET= /opt/lil/deploy/ops/.env | cut -d= -f2-')
+            ssh lil "umask 077; f=/opt/lil/deploy/.env; touch \$f; if grep -q '^CONSOLE_OIDC_SECRET=' \$f; then sed -i 's|^CONSOLE_OIDC_SECRET=.*|CONSOLE_OIDC_SECRET=$S|' \$f; else echo CONSOLE_OIDC_SECRET=$S >> \$f; fi"
+            echo "::notice title=console::OIDC secret shared with authentik; it is applied on the next learning-server deploy"
+          else
+            echo "::notice title=console::not enabled (set CONSOLE_ENABLE=1 in the ops .env to go live)"
+          fi
       - name: Link the learning server to lil-ops
         run: |
           PRIV=$(ssh ops "grep ^OPS_PRIVATE_IP= /opt/lil/deploy/ops/.env | cut -d= -f2")

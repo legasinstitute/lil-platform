@@ -119,6 +119,7 @@ services:
       PORTAL_DB_HOST: postgres
       PORTAL_DB_PASS: ${PORTAL_DB_PASS:?required}
       PORTAL_OIDC_SECRET: ${PORTAL_OIDC_SECRET:?required}
+      CONSOLE_OIDC_SECRET: ${CONSOLE_OIDC_SECRET:-}
       PORTAL_INTERNAL_KEY: ${PORTAL_INTERNAL_KEY:?required}
       PORTAL_FILE_KEY: ${PORTAL_FILE_KEY:-}
       PORTAL_URL: ${PORTAL_URL:-https://my.legasinstitute.com}
