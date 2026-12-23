@@ -1,7 +1,9 @@
 <?php
-// Production self-test of a Task step: submits a task code as a learner and reports the grade and completion.
-// Usage: php admin/cli/lil_task_selftest.php --email=E --task=IDNUMBER --code=TASK-XXXXX-XXXXX
-// Used only with the throwaway smoke-test learner (infra/hetzner/smoke-user.sh task).
+// Production self-test of a Task step: submits a task code as a learner THROUGH THE REAL SUBMIT PATH
+// (assign::save_submission, which fires assessable_submitted/submission_* → local_lil grades it),
+// then reports the grade and completion. Usage:
+//   php admin/cli/lil_task_selftest.php --email=E --task=IDNUMBER --code=TASK-XXXXX-XXXXX
+// Only runs for the throwaway smoke-test learner (infra/hetzner/smoke-user.sh task).
 define('CLI_SCRIPT', true);
 require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/clilib.php');
@@ -15,14 +17,17 @@ $user = $DB->get_record('user', ['email' => $o['email'], 'deleted' => 0], '*', M
 $cm = $DB->get_record('course_modules', ['idnumber' => $o['task']], '*', MUST_EXIST);
 $cm = get_coursemodule_from_id('assign', $cm->id, 0, false, MUST_EXIST);
 $course = get_course($cm->course);
-\core\session\manager::set_user($user);
+\core\session\manager::set_user($user);               // act as the learner
 $assign = new assign(context_module::instance($cm->id), $cm, $course);
+
 foreach (['TASK-AAAAA-AAAAA', $o['code']] as $code) {
-    $sub = $assign->get_user_submission($user->id, true);
-    $assign->get_submission_plugin_by_type('onlinetext')->save($sub,
-        (object)['onlinetext_editor' => ['text' => $code, 'format' => FORMAT_PLAIN, 'itemid' => 0]]);
+    // Real submit: save_submission() stores the onlinetext AND (submissiondrafts off) submits it,
+    // firing the events local_lil\observer::task_submitted listens for. That observer grades the code.
+    $data = (object)['onlinetext_editor' => ['text' => $code, 'format' => FORMAT_HTML, 'itemid' => file_get_unused_draft_itemid()]];
     $notices = [];
-    $assign->submit_for_grading((object)['userid' => $user->id], $notices);
+    if (!$assign->save_submission($data, $notices)) {
+        cli_writeln('could not submit: ' . implode('; ', $notices));
+    }
     $g = $assign->get_user_grade($user->id, false);
     cli_writeln(($code === $o['code'] ? 'right' : 'wrong') . ' code grade ' . ($g ? (int)$g->grade : 'none'));
 }
