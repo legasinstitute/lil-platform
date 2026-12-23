@@ -20,6 +20,11 @@ $course = get_course($cm->course);
 \core\session\manager::set_user($user);               // act as the learner
 $assign = new assign(context_module::instance($cm->id), $cm, $course);
 
+// Diagnostics: confirm the Moodle container can reach the portal verify endpoint and the key works.
+require_once($CFG->dirroot . '/local/lil/lib.php');
+cli_writeln('diag env-key-len ' . strlen((string) getenv('PORTAL_INTERNAL_KEY')));
+cli_writeln('diag verify-raw ' . json_encode(local_lil_task_verify($o['email'], $o['task'], $o['code'])));
+
 foreach (['TASK-AAAAA-AAAAA', $o['code']] as $code) {
     // Real submit: save_submission() stores the onlinetext AND (submissiondrafts off) submits it,
     // firing the events local_lil\observer::task_submitted listens for. That observer grades the code.
