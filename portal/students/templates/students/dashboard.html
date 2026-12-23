@@ -22,6 +22,13 @@
 {% endif %}
 {% if recommended %}<h2>Suggested paths for you</h2>
 <div class="grid">{% for p, why in recommended %}<article class="card"><span class="tag open">Open</span><h3><a href="{% url 'path_detail' p.id %}">{{ p.title }}</a></h3><p>{{ p.summary }}</p><p class="why">{{ why }}</p><p><a class="btn ghost small" href="{% url 'path_detail' p.id %}">See the path</a></p></article>{% endfor %}</div>{% endif %}
+{% if events %}<h2>Upcoming sessions</h2>
+<ul class="event-list compact">{% for e in events %}<li class="event {% if e.is_live %}event-live{% endif %}">
+<div class="event-when"><span class="event-date">{{ e.starts_at|date:"D j M" }}</span><span class="event-time">{{ e.starts_at|date:"H:i" }}</span></div>
+<div class="event-body"><h3><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a>{% if e.is_live %} <span class="tag live">Live now</span>{% endif %}</h3>
+<p class="meta">{{ e.get_kind_display }}{% if e.host_name %} · with {{ e.host_name }}{% endif %}</p></div></li>{% endfor %}</ul>
+<p><a class="btn ghost small" href="{% url 'events' %}">All sessions</a></p>
+{% endif %}
 <h2>My records</h2>
 <div class="grid">
 <article class="card"><h3>Certificates</h3>{% if certs %}<p>You have earned {{ certs|length }} certificate{{ certs|length|pluralize }}.</p>

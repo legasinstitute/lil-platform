@@ -484,3 +484,77 @@ class CertificateTests(TestCase):
         self.assertContains(r, "revoked")
         self.assertFalse(self.client.get(f"/verify/{cert.code}.json").json()["valid"])
         self.assertTrue(self.client.get(f"/verify/{cert.code}/badge.json").json()["revoked"])
+
+
+@override_settings(FILE_KEY=KEY)
+class EventTests(TestCase):
+    def _event(self, **kw):
+        from django.utils import timezone
+        from datetime import timedelta
+        from students.models import Event
+        d = dict(title="Intro clinic", kind="clinic", scope="all",
+                 starts_at=timezone.now() + timedelta(days=1), duration_minutes=60,
+                 host_name="Roland", join_url="https://meet.jit.si/lil-intro")
+        d.update(kw)
+        return Event.objects.create(**d)
+
+    def test_all_scope_event_is_visible_and_listed(self):
+        u, s = make_user()
+        self._event()
+        self.client.force_login(u)
+        r = self.client.get("/events/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Intro clinic")
+
+    def test_course_scoped_event_only_shows_to_enrolled(self):
+        from students.models import Event
+        ua, sa = make_user("a@example.test")
+        ub, sb = make_user("b@example.test")
+        Enrolment.objects.create(student=sa, course_id="online-safety")
+        self._event(scope="course", scope_id="online-safety", title="Safety office hours")
+        self.client.force_login(ua)
+        self.assertContains(self.client.get("/events/"), "Safety office hours")
+        self.client.force_login(ub)
+        self.assertNotContains(self.client.get("/events/"), "Safety office hours")
+
+    def test_event_detail_hidden_from_out_of_scope_learner(self):
+        ub, sb = make_user("b@example.test")
+        e = self._event(scope="course", scope_id="online-safety")
+        self.client.force_login(ub)
+        self.assertEqual(self.client.get(f"/events/{e.pk}/").status_code, 404)
+
+    def test_recording_shows_after_the_session(self):
+        from django.utils import timezone
+        from datetime import timedelta
+        u, s = make_user()
+        e = self._event(starts_at=timezone.now() - timedelta(days=2),
+                        recording_url="https://youtu.be/xxxx", title="Past class")
+        self.client.force_login(u)
+        self.assertContains(self.client.get("/events/"), "Past class")  # in recordings
+        self.assertContains(self.client.get(f"/events/{e.pk}/"), "Watch the recording")
+
+    def test_calendar_feed_round_trip(self):
+        from students import events as em
+        u, s = make_user()
+        self._event(title="Calendar class")
+        token = em.feed_token(s)
+        r = self.client.get(f"/calendar/{token}.ics")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r["Content-Type"], "text/calendar; charset=utf-8")
+        body = r.content.decode()
+        self.assertIn("BEGIN:VCALENDAR", body)
+        self.assertIn("SUMMARY:Calendar class", body)
+        self.assertIn("meet.jit.si", body)
+
+    def test_calendar_feed_rejects_bad_token(self):
+        self.assertEqual(self.client.get("/calendar/not-a-real-token.ics").status_code, 404)
+
+    def test_cancelled_event_marked_and_not_in_feed(self):
+        from django.utils import timezone
+        from students import events as em
+        u, s = make_user()
+        e = self._event(title="Dropped class")
+        e.cancelled_at = timezone.now(); e.save()
+        self.client.force_login(u)
+        self.assertContains(self.client.get("/events/"), "Cancelled")
+        self.assertNotIn("Dropped class", self.client.get(f"/calendar/{em.feed_token(s)}.ics").content.decode())

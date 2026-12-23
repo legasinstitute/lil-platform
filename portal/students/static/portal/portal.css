@@ -103,3 +103,17 @@ form.ready{margin:1.5rem 0;max-width:52rem}
 .cert-list{margin:.5rem 0;padding-left:1.1rem}
 .cert-list li{margin:.3rem 0}
 .revoked-item{color:var(--ink-soft);text-decoration:line-through}
+.event-list{list-style:none;padding:0;margin:1rem 0;display:flex;flex-direction:column;gap:.75rem}
+.event{display:flex;gap:1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem}
+.event-live{border-color:var(--teal);border-width:2px}
+.event-cancelled{opacity:.6}
+.event-cancelled h3 a{text-decoration:line-through}
+.event-past{background:var(--sand-2)}
+.event-when{flex:0 0 5.5rem;text-align:center;border-right:1px solid var(--line);padding-right:1rem;display:flex;flex-direction:column;justify-content:center}
+.event-date{font-weight:700;color:var(--teal-deep)}
+.event-time{font-size:1.3rem;font-weight:800;color:var(--ink)}
+.event-body{flex:1}
+.event-body h3{margin:.1rem 0 .3rem}
+.event-list.compact .event{padding:.7rem .9rem}
+.tag.live{background:var(--teal);color:#fff}
+.feed-url{font:inherit;width:100%;max-width:42rem;padding:.6rem .7rem;border:1px solid #b9ab92;border-radius:.5rem;background:var(--sand);color:var(--ink);font-family:var(--mono,monospace);font-size:.9rem}

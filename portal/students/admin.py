@@ -3,7 +3,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
-from .models import AuditEvent, Certificate, Document, Enrolment, PathEnrolment, Student
+from .models import AuditEvent, Certificate, Document, Enrolment, Event, PathEnrolment, Student
 
 
 class DocumentInline(admin.TabularInline):
@@ -141,3 +141,34 @@ class CertificateAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False
+
+
+@admin.register(Event)
+class EventAdmin(admin.ModelAdmin):
+    list_display = ["title", "kind", "scope", "scope_id", "starts_at", "host_name", "has_recording", "status"]
+    list_filter = ["kind", "scope", "cancelled_at"]
+    search_fields = ["title", "host_name", "summary", "scope_id"]
+    fields = ["title", "kind", "summary", "scope", "scope_id", "starts_at", "duration_minutes",
+              "host_name", "join_url", "recording_url", "cancelled_at", "created_by", "created_at"]
+    readonly_fields = ["created_at"]
+    actions = ["cancel_selected"]
+
+    @admin.display(boolean=True, description="recording")
+    def has_recording(self, obj):
+        return bool(obj.recording_url)
+
+    @admin.display(description="status")
+    def status(self, obj):
+        if obj.cancelled:
+            return "cancelled"
+        return "live" if obj.is_live else ("past" if obj.is_past else "upcoming")
+
+    def save_model(self, request, obj, form, change):
+        if not obj.created_by:
+            obj.created_by = request.user.email
+        super().save_model(request, obj, form, change)
+
+    @admin.action(description="Cancel selected sessions")
+    def cancel_selected(self, request, queryset):
+        n = queryset.filter(cancelled_at__isnull=True).update(cancelled_at=timezone.now())
+        self.message_user(request, f"Cancelled {n} session(s).")

@@ -213,3 +213,56 @@ class Certificate(models.Model):
     @property
     def verb(self):
         return "participated in" if self.kind == "participation" else "successfully completed"
+
+
+class Event(models.Model):
+    """A scheduled live session (a class, clinic, Q&A, or guest talk). Learners join by link at the
+    time; a recording link is added afterwards so people who missed it can catch up.
+
+    Scope decides who sees it: 'all' everyone; 'path' the learners on that path; 'course' the learners
+    enrolled in that course; 'cohort' the members of that cohort."""
+
+    SCOPES = [("all", "All learners"), ("path", "A path"), ("course", "A course"), ("cohort", "A cohort")]
+    KINDS = [("class", "Class"), ("clinic", "Help clinic"), ("qa", "Q&A"), ("talk", "Guest talk"), ("other", "Session")]
+
+    title = models.CharField(max_length=160)
+    kind = models.CharField(max_length=10, choices=KINDS, default="class")
+    summary = models.CharField(max_length=300, blank=True)
+    scope = models.CharField(max_length=10, choices=SCOPES, default="all")
+    scope_id = models.CharField(max_length=60, blank=True, help_text="Path id, course id or cohort id when scoped")
+    starts_at = models.DateTimeField()
+    duration_minutes = models.PositiveSmallIntegerField(default=60)
+    host_name = models.CharField(max_length=160, blank=True)
+    join_url = models.URLField(blank=True, help_text="Meeting link (e.g. a Jitsi room). Learners join here at the time.")
+    recording_url = models.URLField(blank=True, help_text="Added after the session (e.g. an unlisted video).")
+    cancelled_at = models.DateTimeField(null=True, blank=True)
+    created_by = models.CharField(max_length=150, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["starts_at"]
+        indexes = [models.Index(fields=["starts_at"])]
+
+    def __str__(self):
+        return f"{self.title} @ {self.starts_at:%Y-%m-%d %H:%M}"
+
+    @property
+    def ends_at(self):
+        from datetime import timedelta
+        return self.starts_at + timedelta(minutes=self.duration_minutes or 0)
+
+    @property
+    def cancelled(self):
+        return self.cancelled_at is not None
+
+    @property
+    def is_past(self):
+        return self.ends_at < timezone.now()
+
+    @property
+    def is_live(self):
+        return self.starts_at <= timezone.now() <= self.ends_at and not self.cancelled
+
+    @property
+    def scope_label(self):
+        return "Everyone" if self.scope == "all" else dict(self.SCOPES).get(self.scope, self.scope)
