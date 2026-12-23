@@ -4,7 +4,7 @@ from django.utils import timezone
 from django.utils.html import format_html
 
 from .models import (AuditEvent, Certificate, Document, Enrolment, Event, PathEnrolment,
-                     Student, Tutor, TutorAssignment)
+                     Student, Tutor, TutorAssignment, Cohort, CohortMembership)
 
 
 class DocumentInline(admin.TabularInline):
@@ -190,3 +190,18 @@ class TutorAdmin(admin.ModelAdmin):
     @admin.display(description="covers")
     def assignment_count(self, obj):
         return obj.assignments.count()
+
+
+class CohortMembershipInline(admin.TabularInline):
+    model = CohortMembership
+    extra = 0
+    autocomplete_fields = ["student"]
+    readonly_fields = ["joined_at"]
+
+
+@admin.register(Cohort)
+class CohortAdmin(admin.ModelAdmin):
+    list_display = ["name", "path_id", "starts_on", "active", "member_count"]
+    list_filter = ["active", "path_id"]
+    search_fields = ["name", "summary"]
+    inlines = [CohortMembershipInline]

@@ -1,0 +1,30 @@
+{% extends "students/base.html" %}
+{% block title %}My cohort{% endblock %}
+{% block content %}
+{% if not cohort %}
+<h1>My cohort</h1>
+<p class="lead">You are not in a cohort yet. Many learners study on their own — that is completely fine. If
+you join a cohort, you will study alongside a group that started together, with sessions just for you.</p>
+<p><a class="btn ghost" href="{% url 'dashboard' %}">Back to dashboard</a></p>
+{% else %}
+<h1>{{ cohort.name }}</h1>
+<p class="lead">{% if cohort.summary %}{{ cohort.summary }}{% else %}You are studying alongside {{ cohort.member_count }} other learner{{ cohort.member_count|add:"-1"|pluralize }}.{% endif %}</p>
+<dl class="verify-facts">
+  {% if path %}<dt>Programme</dt><dd><a href="{% url 'path_detail' path.id %}">{{ path.title }}</a></dd>{% endif %}
+  {% if cohort.starts_on %}<dt>Started</dt><dd>{{ cohort.starts_on|date:"j F Y" }}</dd>{% endif %}
+  {% if cohort.ends_on %}<dt>Finishes</dt><dd>{{ cohort.ends_on|date:"j F Y" }}</dd>{% endif %}
+  <dt>Members</dt><dd>{{ cohort.member_count }}</dd>
+</dl>
+
+{% if events %}
+<h2>Your cohort's sessions</h2>
+<ul class="event-list compact">{% for e in events %}<li class="event {% if e.is_live %}event-live{% endif %}">
+<div class="event-when"><span class="event-date">{{ e.starts_at|date:"D j M" }}</span><span class="event-time">{{ e.starts_at|date:"H:i" }}</span></div>
+<div class="event-body"><h3><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a></h3><p class="meta">{{ e.get_kind_display }}</p></div></li>{% endfor %}</ul>
+{% endif %}
+
+<h2>Cohort-mates</h2>
+<p>{{ mates|join:", " }}</p>
+<p class="help">Only first names are shown here. Nobody's contact details are shared.</p>
+{% endif %}
+{% endblock %}

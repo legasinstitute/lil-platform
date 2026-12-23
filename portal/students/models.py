@@ -308,3 +308,39 @@ class TutorAssignment(models.Model):
 
     def __str__(self):
         return f"{self.tutor.name} — {self.scope}:{self.scope_id}"
+
+
+class Cohort(models.Model):
+    """A group of learners moving through the programme together, usually starting on the same date.
+    Belonging to a cohort gives learners cohort-mates and cohort-only live sessions."""
+
+    name = models.CharField(max_length=160, help_text="e.g. 'Freetown — January 2026'")
+    path_id = models.CharField(max_length=60, blank=True, help_text="The path this cohort follows, if any")
+    summary = models.CharField(max_length=300, blank=True)
+    starts_on = models.DateField(null=True, blank=True)
+    ends_on = models.DateField(null=True, blank=True)
+    active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-starts_on", "name"]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def member_count(self):
+        return self.memberships.count()
+
+
+class CohortMembership(models.Model):
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="cohort_memberships")
+    cohort = models.ForeignKey(Cohort, on_delete=models.CASCADE, related_name="memberships")
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = [("student", "cohort")]
+        ordering = ["joined_at"]
+
+    def __str__(self):
+        return f"{self.student.student_number} in {self.cohort.name}"

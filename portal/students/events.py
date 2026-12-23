@@ -23,7 +23,7 @@ def visible_to(student):
 
     joined_paths = set(paths.joined_ids(student)) | {paths.FOUNDATIONS}
     course_ids = set(student.enrolments.values_list("course_id", flat=True))
-    cohort_ids = set(student.cohort_memberships.values_list("cohort_id", flat=True)) \
+    cohort_ids = {str(x) for x in student.cohort_memberships.values_list("cohort_id", flat=True)} \
         if hasattr(student, "cohort_memberships") else set()
 
     qs = Event.objects.all()
