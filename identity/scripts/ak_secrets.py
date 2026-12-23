@@ -39,6 +39,22 @@ if portal and psecret:
     portal.save()
 status.append("portal-sso=" + ("ok" if portal and psecret and portal.client_secret == psecret else "NOT SET"))
 
+console = None
+for _ in range(30):
+    console = OAuth2Provider.objects.filter(name="lil-console").first()
+    if console:
+        break
+    time.sleep(5)
+csecret = os.environ.get("CONSOLE_OIDC_SECRET", "")
+if console and csecret:
+    console.client_secret = csecret
+    console.grant_types = ["authorization_code", "refresh_token"]
+    console.save()
+    status.append("console-sso=ok")
+elif console:
+    status.append("console-sso=NOT SET (no CONSOLE_OIDC_SECRET)")
+# else: the console blueprint hasn't been applied yet; nothing to set.
+
 gid, gsecret = os.environ.get("GOOGLE_CLIENT_ID", ""), os.environ.get("GOOGLE_CLIENT_SECRET", "")
 ident = IdentificationStage.objects.filter(name="default-authentication-identification").first()
 enroll = None
