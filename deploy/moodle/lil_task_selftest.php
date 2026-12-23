@@ -25,6 +25,11 @@ require_once($CFG->dirroot . '/local/lil/lib.php');
 cli_writeln('diag env-key-len ' . strlen((string) getenv('PORTAL_INTERNAL_KEY')));
 cli_writeln('diag verify-raw ' . json_encode(local_lil_task_verify($o['email'], $o['task'], $o['code'])));
 
+$completion = new completion_info($course);
+$is_complete = function () use ($completion, $cm, $user) {
+    $s = (int) $completion->get_data($cm, false, $user->id)->completionstate;
+    return in_array($s, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS], true);
+};
 foreach (['TASK-AAAAA-AAAAA', $o['code']] as $code) {
     // Real submit: save_submission() stores the onlinetext AND (submissiondrafts off) submits it,
     // firing the events local_lil\observer::task_submitted listens for. That observer grades the code.
@@ -34,7 +39,9 @@ foreach (['TASK-AAAAA-AAAAA', $o['code']] as $code) {
         cli_writeln('could not submit: ' . implode('; ', $notices));
     }
     $g = $assign->get_user_grade($user->id, false);
-    cli_writeln(($code === $o['code'] ? 'right' : 'wrong') . ' code grade ' . ($g ? (int)$g->grade : 'none'));
+    // A wrong code is graded 0 and "reopen until pass" immediately opens a fresh (ungraded) attempt,
+    // so the live grade reads as none again — correct retry UX. What matters: the wrong code must NOT
+    // complete the activity; the right code must grade 100 and complete it.
+    $label = ($code === $o['code']) ? 'right' : 'wrong';
+    cli_writeln("$label code grade " . ($g ? (int) $g->grade : 'none') . ' completion ' . ($is_complete() ? 'complete' : 'open'));
 }
-$state = (new completion_info($course))->get_data($cm, false, $user->id)->completionstate;
-cli_writeln('completion ' . (in_array((int)$state, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS]) ? 'complete' : "not complete ($state)"));

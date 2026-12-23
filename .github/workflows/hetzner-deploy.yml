@@ -97,10 +97,11 @@ jobs:
           set +e; python3 tests/e2e/prod_smoke.py "$u" "$pw" | tee /tmp/smoke.txt; rc=${PIPESTATUS[0]}; set -e
           ssh lil "bash /opt/lil/infra/hetzner/smoke-user.sh task $u" > /tmp/task.txt 2>&1 || true
           cat /tmp/task.txt
-          if grep -q "wrong code grade 0" /tmp/task.txt && grep -q "right code grade 100" /tmp/task.txt && grep -q "completion complete" /tmp/task.txt; then
+          # Contract: the wrong code must NOT complete the activity; the right code must grade 100 and complete it.
+          if grep -q "wrong code .*completion open" /tmp/task.txt && grep -q "right code grade 100 completion complete" /tmp/task.txt; then
             echo "PASS Task step: wrong code refused, right code accepted, Task complete" >> /tmp/smoke.txt
           else
-            echo "FAIL Task step: $(grep -E 'grade|completion' /tmp/task.txt | tr '\n' ' ')" >> /tmp/smoke.txt; rc=1
+            echo "FAIL Task step: $(grep -E 'code grade|diag' /tmp/task.txt | tr '\n' ' ')" >> /tmp/smoke.txt; rc=1
           fi
           ssh lil "bash /opt/lil/infra/hetzner/smoke-user.sh delete $u"
           echo "::notice title=smoke::$(grep -c '^PASS' /tmp/smoke.txt) passed, $(grep -c '^FAIL' /tmp/smoke.txt) failed"
