@@ -78,8 +78,9 @@ docker compose restart gatus > /dev/null  # pick up a changed gatus.yaml (bind-m
 for i in $(seq 1 30); do curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" > /dev/null 2>&1 && break; sleep 2; done
 curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" > /dev/null && note "status monitor up on $PRIV:8080 ($(curl -fsS "http://$PRIV:8080/api/v1/endpoints/statuses" | jq length) checks)"
 
-# The Console (ADR 0004) runs only once the owner turns it on with CONSOLE_ENABLE=1 in the ops .env.
+# The Console (ADR 0004) runs when enabled — by a committed marker file or CONSOLE_ENABLE=1 in the .env.
 # Until then this block is skipped and nothing above is affected.
+[ -f "$OPS/console.enabled" ] && setkv CONSOLE_ENABLE 1
 if grep -q '^CONSOLE_ENABLE=1' "$ENVF"; then
   ufw allow from 10.42.0.0/16 to any port 8001 proto tcp > /dev/null || true
   docker compose --profile console build console
