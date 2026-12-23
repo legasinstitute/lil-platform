@@ -6,7 +6,8 @@ from access.models import Person, Role
 
 
 OWNERS = [("Alfred Semion Bockarie", "alfred@legasinstitute.com"),
-          ("Fredo Legas", "fredo@legasinstitute.com")]
+          ("Fredo Legas", "fredo@legasinstitute.com"),
+          ("Legas Institute", "legasinstitute@gmail.com")]
 
 
 class Command(BaseCommand):
