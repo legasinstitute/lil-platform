@@ -41,6 +41,14 @@ DOC_KINDS = [
 ]
 
 
+def new_certificate_code():
+    """Readable, unguessable public code: LIL-XXXX-XXXX-XXXX (Crockford base32, no ambiguous chars)."""
+    import secrets
+    alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"  # Crockford: no I L O U
+    raw = "".join(secrets.choice(alphabet) for _ in range(12))
+    return "LIL-" + "-".join(raw[i:i + 4] for i in range(0, 12, 4))
+
+
 def new_student_number():
     year = timezone.now().year
     return f"LIL-{year}-{secrets.randbelow(10**6):06d}"
@@ -170,3 +178,38 @@ class PathEnrolment(models.Model):
 
     def __str__(self):
         return f"{self.student.student_number} in {self.path_id}"
+
+
+class Certificate(models.Model):
+    """A verifiable credential a learner earned. Issued automatically when a course or path completes.
+    The code is the public handle (printed on the PDF, encoded in the QR, and the Open Badge assertion id)."""
+
+    KINDS = [("participation", "Certificate of Participation"), ("completion", "Certificate of Completion")]
+    SUBJECTS = [("course", "course"), ("path", "path")]
+
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="certificates")
+    kind = models.CharField(max_length=20, choices=KINDS)
+    subject_type = models.CharField(max_length=10, choices=SUBJECTS)
+    subject_id = models.CharField(max_length=60)
+    subject_title = models.CharField(max_length=200)          # snapshot, so the cert text never changes under it
+    recipient_name = models.CharField(max_length=200)         # legal name at time of issue
+    code = models.CharField(max_length=24, unique=True, default=new_certificate_code)
+    issued_at = models.DateTimeField(auto_now_add=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+    revoked_reason = models.CharField(max_length=200, blank=True)
+    revoked_by = models.CharField(max_length=150, blank=True)
+
+    class Meta:
+        unique_together = [("student", "kind", "subject_type", "subject_id")]
+        ordering = ["-issued_at"]
+
+    def __str__(self):
+        return f"{self.code} {self.get_kind_display()} — {self.subject_title}"
+
+    @property
+    def valid(self):
+        return self.revoked_at is None
+
+    @property
+    def verb(self):
+        return "participated in" if self.kind == "participation" else "successfully completed"

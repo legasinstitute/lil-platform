@@ -24,6 +24,9 @@
 <div class="grid">{% for p, why in recommended %}<article class="card"><span class="tag open">Open</span><h3><a href="{% url 'path_detail' p.id %}">{{ p.title }}</a></h3><p>{{ p.summary }}</p><p class="why">{{ why }}</p><p><a class="btn ghost small" href="{% url 'path_detail' p.id %}">See the path</a></p></article>{% endfor %}</div>{% endif %}
 <h2>My records</h2>
 <div class="grid">
+<article class="card"><h3>Certificates</h3>{% if certs %}<p>You have earned {{ certs|length }} certificate{{ certs|length|pluralize }}.</p>
+<ul class="cert-list">{% for c in certs %}<li>{% if c.valid %}<a href="/certificates/{{ c.code }}.pdf">{{ c.subject_title }}</a> <span class="meta">{{ c.get_kind_display }} · {{ c.code }}</span>{% else %}<span class="revoked-item">{{ c.subject_title }} <span class="meta">(revoked)</span></span>{% endif %}</li>{% endfor %}</ul>
+<p><a class="btn ghost small" href="/verify/">Verify a certificate</a></p>{% else %}<p>Finish a course to earn a Certificate of Participation, and a whole path to earn a Certificate of Completion. They appear here to download and share.</p>{% endif %}</article>
 <article class="card"><h3>Documents</h3><p>{% if doc_count %}{{ doc_count }} document{{ doc_count|pluralize }} on file.{% else %}Add your WASSCE results, certificates, diplomas or degrees (optional). They help us suggest the right level.{% endif %}</p><p><a class="btn ghost small" href="{% url 'documents' %}">Manage documents</a></p></article>
 <article class="card"><h3>Profile</h3><p>Keep your name, contact details and goals up to date. Your certificates use your name as written here.</p><p><a class="btn ghost small" href="{% url 'profile' %}">Edit profile</a></p></article>
 </div>

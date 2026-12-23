@@ -1,0 +1,49 @@
+{% extends "students/base.html" %}
+{% block title %}Verify a certificate{% endblock %}
+{% block content %}
+<h1>Verify a certificate</h1>
+
+{% if not looked_up %}
+<p class="lead">Every Legas Institute of Learning certificate carries a unique code. Enter it below, or scan the QR
+code on the certificate, to confirm it is genuine.</p>
+<form method="get" action="{% url 'verify' %}" class="verify-form">
+  <div class="field">
+    <label for="code">Certificate code</label>
+    <input type="text" id="code" name="code" placeholder="LIL-XXXX-XXXX-XXXX" autocapitalize="characters"
+           autocomplete="off" spellcheck="false" required>
+    <p class="help">It looks like <code>LIL-7Q2M-8X4K-ABCD</code> and is printed on the certificate.</p>
+  </div>
+  <button class="btn" type="submit">Verify</button>
+</form>
+
+{% elif cert and cert.valid %}
+<div class="verify-result verify-ok" role="status">
+  <p class="verify-badge">✓ Genuine certificate</p>
+  <p class="lead"><strong>{{ cert.recipient_name }}</strong> {{ cert.verb }} <strong>{{ cert.subject_title }}</strong>.</p>
+  <dl class="verify-facts">
+    <dt>Credential</dt><dd>{{ cert.get_kind_display }}</dd>
+    <dt>{{ cert.subject_type|capfirst }}</dt><dd>{{ cert.subject_title }}</dd>
+    <dt>Issued</dt><dd>{{ cert.issued_at|date:"j F Y" }}</dd>
+    <dt>Code</dt><dd><code>{{ cert.code }}</code></dd>
+    <dt>Issuer</dt><dd>Legas Institute of Learning</dd>
+  </dl>
+  <p><a class="btn ghost" href="/certificates/{{ cert.code }}.pdf">Download the certificate (PDF)</a></p>
+  <p class="help">This records study at Legas Institute of Learning. It is not a government-accredited degree or diploma.</p>
+</div>
+
+{% elif cert and not cert.valid %}
+<div class="verify-result verify-revoked" role="status">
+  <p class="verify-badge">⚠ This certificate has been revoked</p>
+  <p class="lead">Certificate <code>{{ cert.code }}</code> was issued to {{ cert.recipient_name }} for
+    {{ cert.subject_title }}, but it is no longer valid{% if cert.revoked_reason %} ({{ cert.revoked_reason }}){% endif %}.</p>
+  <p>If you believe this is a mistake, contact <a href="mailto:legasinstitute@gmail.com">legasinstitute@gmail.com</a>.</p>
+</div>
+
+{% else %}
+<div class="verify-result verify-none" role="status">
+  <p class="verify-badge">✗ No certificate found</p>
+  <p class="lead">We could not find a certificate with the code <code>{{ code }}</code>. Check the code and try again.</p>
+  <p><a class="btn ghost" href="{% url 'verify' %}">Try another code</a></p>
+</div>
+{% endif %}
+{% endblock %}

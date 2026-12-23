@@ -3,7 +3,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
-from .models import AuditEvent, Document, Enrolment, PathEnrolment, Student
+from .models import AuditEvent, Certificate, Document, Enrolment, PathEnrolment, Student
 
 
 class DocumentInline(admin.TabularInline):
@@ -91,4 +91,53 @@ class AuditAdmin(admin.ModelAdmin):
         return False
 
     def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(Certificate)
+class CertificateAdmin(admin.ModelAdmin):
+    list_display = ["code", "student", "kind", "subject_type", "subject_title", "issued_at", "status"]
+    list_filter = ["kind", "subject_type", "revoked_at"]
+    search_fields = ["code", "student__student_number", "student__last_name", "subject_title", "recipient_name"]
+    readonly_fields = ["student", "kind", "subject_type", "subject_id", "subject_title", "recipient_name",
+                       "code", "issued_at", "revoked_at", "revoked_reason", "revoked_by", "open"]
+    actions = ["revoke_selected", "unrevoke_selected"]
+
+    @admin.display(description="status")
+    def status(self, obj):
+        return "valid" if obj.valid else f"revoked ({obj.revoked_reason})"
+
+    def open(self, obj):
+        if not obj.pk:
+            return ""
+        return format_html('<a href="/certificates/{}.pdf">PDF</a> &middot; <a href="/verify/{}/">Verify</a>',
+                           obj.code, obj.code)
+
+    @admin.action(description="Revoke selected certificates")
+    def revoke_selected(self, request, queryset):
+        n = 0
+        for cert in queryset.filter(revoked_at__isnull=True):
+            cert.revoked_at = timezone.now()
+            cert.revoked_reason = "revoked by admin"
+            cert.revoked_by = request.user.email
+            cert.save(update_fields=["revoked_at", "revoked_reason", "revoked_by"])
+            AuditEvent.objects.create(actor=request.user.email, action="certificate_revoked",
+                                      student=cert.student, detail=f"{cert.kind}:{cert.code}")
+            n += 1
+        self.message_user(request, f"Revoked {n} certificate(s).")
+
+    @admin.action(description="Un-revoke selected certificates")
+    def unrevoke_selected(self, request, queryset):
+        n = 0
+        for cert in queryset.filter(revoked_at__isnull=False):
+            cert.revoked_at = None
+            cert.revoked_reason = ""
+            cert.revoked_by = ""
+            cert.save(update_fields=["revoked_at", "revoked_reason", "revoked_by"])
+            AuditEvent.objects.create(actor=request.user.email, action="certificate_unrevoked",
+                                      student=cert.student, detail=f"{cert.kind}:{cert.code}")
+            n += 1
+        self.message_user(request, f"Un-revoked {n} certificate(s).")
+
+    def has_add_permission(self, request):
         return False
