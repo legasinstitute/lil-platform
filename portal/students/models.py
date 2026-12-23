@@ -266,3 +266,45 @@ class Event(models.Model):
     @property
     def scope_label(self):
         return "Everyone" if self.scope == "all" else dict(self.SCOPES).get(self.scope, self.scope)
+
+
+class Tutor(models.Model):
+    """A staff member who helps learners on specific courses or paths. Shown on the course page so a
+    learner knows who to turn to, and in the tutor directory."""
+
+    user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="tutor_profile")
+    name = models.CharField(max_length=160)
+    headline = models.CharField(max_length=200, blank=True, help_text="e.g. 'Security engineer, Orange SL'")
+    bio = models.TextField(blank=True)
+    contact = models.CharField(max_length=300, blank=True,
+                               help_text="How learners reach them — a session link, the help channel, etc.")
+    active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["name"]
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def initials(self):
+        parts = [p for p in self.name.split() if p]
+        return (parts[0][0] + parts[-1][0]).upper() if len(parts) >= 2 else (parts[0][:2].upper() if parts else "?")
+
+
+class TutorAssignment(models.Model):
+    """Which course or path a tutor covers. A tutor can cover several; a course can have several tutors."""
+
+    SCOPES = [("course", "course"), ("path", "path")]
+
+    tutor = models.ForeignKey(Tutor, on_delete=models.CASCADE, related_name="assignments")
+    scope = models.CharField(max_length=10, choices=SCOPES)
+    scope_id = models.CharField(max_length=60)
+
+    class Meta:
+        unique_together = [("tutor", "scope", "scope_id")]
+        ordering = ["scope", "scope_id"]
+
+    def __str__(self):
+        return f"{self.tutor.name} — {self.scope}:{self.scope_id}"

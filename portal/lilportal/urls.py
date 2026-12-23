@@ -44,6 +44,7 @@ urlpatterns = [
     path("certificates/<str:code>.pdf", views.certificate_pdf, name="certificate_pdf"),
     path("badges/issuer.json", views.badge_issuer, name="badge_issuer"),
     path("badges/<slug:subject_type>/<slug:subject_id>.json", views.badge_class, name="badge_class"),
+    path("tutors/", views.tutors, name="tutors"),
     path("events/", views.events, name="events"),
     path("events/<int:pk>/", views.event_detail, name="event_detail"),
     path("calendar/<str:token>.ics", views.calendar_feed, name="calendar_feed"),

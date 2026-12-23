@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from django.views.decorators.csrf import csrf_exempt
 
-from . import catalogue, certificates, events as events_mod, paths, vault
+from . import catalogue, certificates, events as events_mod, paths, tutors as tutors_mod, vault
 from .forms import DocumentForm, OnboardingForm, ProfileForm
 from .models import AuditEvent, Certificate, Document, Enrolment, PathEnrolment, Student
 
@@ -201,7 +201,13 @@ def course_detail(request, course_id):
     from . import labkeys
     return render(request, "students/course.html", {"c": c, "e": e, "allowed": ok or e is not None, "why": why,
                                                     "lab_key": labkeys.lab_key(request.student),
+                                                    "tutors": tutors_mod.for_course(course_id),
                                                     "in_paths": catalogue.paths_for_course(course_id)})
+
+
+@onboarded_required
+def tutors(request):
+    return render(request, "students/tutors.html", {"directory": tutors_mod.directory()})
 
 
 def learn_link(course_id):

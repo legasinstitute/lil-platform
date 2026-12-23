@@ -558,3 +558,53 @@ class EventTests(TestCase):
         self.client.force_login(u)
         self.assertContains(self.client.get("/events/"), "Cancelled")
         self.assertNotIn("Dropped class", self.client.get(f"/calendar/{em.feed_token(s)}.ics").content.decode())
+
+
+@override_settings(FILE_KEY=KEY)
+class TutorTests(TestCase):
+    def _tutor(self, email="tutor@example.test", name="Roland Koroma", **asg):
+        U = get_user_model()
+        from students.models import Tutor, TutorAssignment
+        u = U.objects.create_user(username="t-" + email, email=email, is_staff=True)
+        t = Tutor.objects.create(user=u, name=name, headline="Security engineer",
+                                 contact="#help channel")
+        for scope, sid in asg.items():
+            TutorAssignment.objects.create(tutor=t, scope=scope, scope_id=sid)
+        return t
+
+    def test_tutor_shows_on_assigned_course_page(self):
+        u, s = make_user()
+        Enrolment.objects.create(student=s, course_id="online-safety")
+        self._tutor(course="online-safety")
+        self.client.force_login(u)
+        r = self.client.get("/courses/online-safety/")
+        self.assertContains(r, "Roland Koroma")
+        self.assertContains(r, "Your tutor for this course")
+
+    def test_path_tutor_covers_its_courses(self):
+        # A tutor assigned to the Foundations path shows on a Foundations course.
+        u, s = make_user()
+        Enrolment.objects.create(student=s, course_id="online-safety")
+        self._tutor(path="foundations")
+        self.client.force_login(u)
+        self.assertContains(self.client.get("/courses/online-safety/"), "Roland Koroma")
+
+    def test_inactive_tutor_hidden(self):
+        u, s = make_user()
+        Enrolment.objects.create(student=s, course_id="online-safety")
+        t = self._tutor(course="online-safety")
+        t.active = False; t.save()
+        self.client.force_login(u)
+        self.assertNotContains(self.client.get("/courses/online-safety/"), "Roland Koroma")
+
+    def test_directory_lists_tutor_and_coverage(self):
+        u, s = make_user()
+        self._tutor(course="online-safety", path="foundations")
+        self.client.force_login(u)
+        r = self.client.get("/tutors/")
+        self.assertContains(r, "Roland Koroma")
+        self.assertContains(r, "Foundations path")
+
+    def test_initials(self):
+        t = self._tutor(name="Ada Lovelace")
+        self.assertEqual(t.initials, "AL")
