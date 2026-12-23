@@ -1,0 +1,49 @@
+{% extends "console/base.html" %}
+{% block title %}{{ target.name }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="{% url 'people' %}">← People</a></p>
+<h1>{{ target.name }} {% if target.is_owner %}<span class="tag owner">Owner</span>{% endif %}
+  {% if not target.active %}<span class="tag bad">Suspended</span>{% endif %}</h1>
+<p class="lead">{{ target.email }}{% if target.title %} · {{ target.title }}{% endif %}{% if target.organisation %} · {{ target.organisation }}{% endif %}</p>
+
+{% if can_grant %}
+<section class="controls">
+  <form method="post" action="{% url 'person_suspend' target.pk %}" class="inline">{% csrf_token %}
+    <button class="btn ghost small">{% if target.active %}Suspend{% else %}Restore{% endif %}</button></form>
+  {% if is_owner %}<form method="post" action="{% url 'owner_toggle' target.pk %}" class="inline">{% csrf_token %}
+    <button class="btn ghost small">{% if target.is_owner %}Remove Owner{% else %}Make Owner{% endif %}</button></form>{% endif %}
+  <form method="post" action="{% url 'role_apply' target.pk %}" class="inline">{% csrf_token %}
+    <select name="role" aria-label="Role">{% for r in roles %}<option value="{{ r.pk }}">{{ r.name }}</option>{% endfor %}</select>
+    <button class="btn ghost small">Apply role</button></form>
+</section>
+{% endif %}
+
+<h2>Permissions {% if target.is_owner %}<span class="meta">(Owner holds every permission)</span>{% endif %}</h2>
+{% if grants %}
+<table class="data"><thead><tr><th>Permission</th><th>Scope</th><th>Expires</th><th>From</th>{% if can_grant %}<th></th>{% endif %}</tr></thead><tbody>
+{% for g in grants %}<tr class="{% if not g.active %}expired{% endif %}">
+  <td><code>{{ g.permission }}</code></td><td>{{ g.scope_label }}</td>
+  <td>{% if g.expires_at %}{{ g.expires_at|date:"j M Y" }}{% else %}—{% endif %}</td>
+  <td>{{ g.from_role|default:"—" }}</td>
+  {% if can_grant %}<td><form method="post" action="{% url 'grant_remove' target.pk g.pk %}">{% csrf_token %}<button class="link">Remove</button></form></td>{% endif %}
+</tr>{% endfor %}
+</tbody></table>
+{% else %}<p class="note">No direct grants.</p>{% endif %}
+
+{% if can_grant and not target.is_owner %}
+<details class="grant-add"><summary>Grant a permission</summary>
+<form method="post" action="{% url 'grant_add' target.pk %}">{% csrf_token %}
+  <div class="field"><label for="permission">Permission</label>
+  <select id="permission" name="permission" required>
+    {% for area, perms in catalogue_by_area.items %}<optgroup label="{{ area }}">
+      {% for p in perms %}<option value="{{ p.key }}">{{ p.key }} — {{ p.label }}</option>{% endfor %}
+    </optgroup>{% endfor %}
+  </select></div>
+  <div class="field"><label for="scope_type">Scope (optional)</label>
+  <select id="scope_type" name="scope_type">{% for v,l in scope_types %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="scope_id">Scope id (e.g. a course or cohort)</label><input id="scope_id" name="scope_id"></div>
+  <div class="field"><label for="expires_at">Expires (optional)</label><input id="expires_at" name="expires_at" type="date"></div>
+  <button class="btn" type="submit">Grant</button>
+</form></details>
+{% endif %}
+{% endblock %}

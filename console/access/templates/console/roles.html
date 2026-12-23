@@ -1,0 +1,11 @@
+{% extends "console/base.html" %}
+{% block title %}Roles{% endblock %}
+{% block content %}
+<h1>Roles</h1>
+<p class="lead">Named bundles of permissions. Applying a role copies its grants, which you can then trim per person.</p>
+<div class="grid">{% for r in roles %}<article class="card">
+<h2>{{ r.name }}{% if r.builtin %} <span class="tag">built-in</span>{% endif %}</h2>
+{% if r.description %}<p class="meta">{{ r.description }}</p>{% endif %}
+<p class="meta">{{ r.permissions|length }} permission(s)</p>
+</article>{% endfor %}</div>
+{% endblock %}

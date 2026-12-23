@@ -1,0 +1,228 @@
+from datetime import timedelta
+
+from django.contrib.auth import get_user_model
+from django.test import TestCase
+from django.utils import timezone
+
+from access import audit, catalogue, changes, perms
+from access.adapters.base import Adapter, AdapterError
+from access.models import AuditEntry, ChangeRecord, Grant, Person, Role
+
+
+def make_person(email="p@legasinstitute.com", name="Pat Person", owner=False, login=True):
+    U = get_user_model()
+    u = U.objects.create_user(username="sub-" + email, email=email)
+    p = Person.objects.create(user=u, email=email, name=name, is_owner=owner)
+    return u, p
+
+
+class CatalogueTests(TestCase):
+    def test_every_key_unique_and_wellformed(self):
+        self.assertEqual(len(catalogue.ALL_KEYS), len(set(catalogue.ALL_KEYS)))
+        for k in catalogue.ALL_KEYS:
+            self.assertIn(".", k)
+            self.assertTrue(catalogue.exists(k))
+
+    def test_role_templates_reference_real_permissions(self):
+        for role, keys in catalogue.ROLE_TEMPLATES.items():
+            for k in keys:
+                self.assertTrue(catalogue.exists(k), f"{role} references unknown {k}")
+
+
+class PermTests(TestCase):
+    def test_owner_holds_everything(self):
+        _, owner = make_person(owner=True)
+        for k in catalogue.ALL_KEYS:
+            self.assertTrue(perms.has_perm(owner, k))
+
+    def test_plain_person_holds_nothing(self):
+        _, p = make_person()
+        self.assertFalse(perms.has_perm(p, "people.view"))
+
+    def test_grant_gives_exactly_one_permission(self):
+        _, p = make_person()
+        Grant.objects.create(person=p, permission="learners.view")
+        self.assertTrue(perms.has_perm(p, "learners.view"))
+        self.assertFalse(perms.has_perm(p, "learners.edit"))
+
+    def test_scoped_grant(self):
+        _, p = make_person()
+        Grant.objects.create(person=p, permission="tutors.manage", scope_type="course", scope_id="online-safety")
+        self.assertTrue(perms.has_perm(p, "tutors.manage", "course", "online-safety"))
+        self.assertFalse(perms.has_perm(p, "tutors.manage", "course", "data-analysis"))
+        # unscoped check passes (they clearly have the area)
+        self.assertTrue(perms.has_perm(p, "tutors.manage"))
+
+    def test_expired_grant_ignored(self):
+        _, p = make_person()
+        Grant.objects.create(person=p, permission="learners.view",
+                             expires_at=timezone.now() - timedelta(days=1))
+        self.assertFalse(perms.has_perm(p, "learners.view"))
+
+    def test_suspended_person_holds_nothing(self):
+        _, owner = make_person(owner=True)
+        owner.suspended_at = timezone.now(); owner.save()
+        self.assertFalse(perms.has_perm(owner, "people.view"))
+
+
+class AuditChainTests(TestCase):
+    def test_chain_links_and_verifies(self):
+        audit.record("a@x.com", "people.view", "list")
+        audit.record("a@x.com", "people.invite", "b@x.com")
+        audit.record("a@x.com", "people.grant", "b@x.com:learners.view")
+        ok, bad = audit.verify_chain()
+        self.assertTrue(ok)
+        self.assertIsNone(bad)
+        entries = list(AuditEntry.objects.order_by("seq"))
+        self.assertEqual(entries[0].prev_hash, "")
+        self.assertEqual(entries[1].prev_hash, entries[0].entry_hash)
+
+    def test_tampering_breaks_the_chain(self):
+        audit.record("a@x.com", "people.view", "list")
+        e2 = audit.record("a@x.com", "people.invite", "b@x.com")
+        # tamper with an entry's content without recomputing the hash
+        AuditEntry.objects.filter(pk=e2.pk).update(target="c@x.com")
+        ok, bad = audit.verify_chain()
+        self.assertFalse(ok)
+        self.assertEqual(bad, e2.seq)
+
+
+class ChangePipelineTests(TestCase):
+    def test_dry_run_apply_succeeds_and_audits(self):
+        cr = changes.apply_change("a@x.com", "people", "invite", "authentik",
+                                  target="new@x.com", after={"email": "new@x.com", "name": "New"})
+        self.assertEqual(cr.status, "applied")
+        self.assertTrue(AuditEntry.objects.filter(action="people.invite").exists())
+
+    def test_failure_retries_once_then_queues(self):
+        # Monkeypatch the adapter to always fail.
+        class Boom(Adapter):
+            system = "authentik"
+            def apply(self, change):
+                raise AdapterError("nope")
+        orig = changes.adapter_for
+        changes.adapter_for = lambda system: Boom()
+        try:
+            cr = changes.apply_change("a@x.com", "people", "invite", "authentik", target="x")
+        finally:
+            changes.adapter_for = orig
+        self.assertEqual(cr.status, "failed")
+        self.assertEqual(cr.attempts, 2)
+        self.assertIn("nope", cr.error)
+        self.assertTrue(cr.unresolved)
+
+    def test_scheduled_change_is_queued_not_applied(self):
+        cr = changes.apply_change("a@x.com", "events", "broadcast", "console",
+                                  scheduled_for=timezone.now() + timedelta(hours=2))
+        self.assertEqual(cr.status, "scheduled")
+        done = changes.run_due_scheduled(now=timezone.now() + timedelta(hours=3))
+        self.assertEqual(len(done), 1)
+        cr.refresh_from_db()
+        self.assertEqual(cr.status, "applied")
+
+
+class ViewAccessTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command("seed_roles")
+
+    def _login(self, u):
+        self.client.force_login(u)
+
+    def test_dashboard_requires_person(self):
+        self.assertEqual(self.client.get("/").status_code, 302)  # -> login
+
+    def test_people_page_hidden_without_permission(self):
+        u, p = make_person()
+        self._login(u)
+        self.assertEqual(self.client.get("/people/").status_code, 404)
+
+    def test_people_page_shown_with_permission(self):
+        u, p = make_person(owner=True)
+        self._login(u)
+        r = self.client.get("/people/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "People")
+
+    def test_high_risk_action_requires_recent_auth(self):
+        u, p = make_person(owner=True)
+        self._login(u)
+        # make the session's auth stale (older than the re-auth window)
+        from django.utils import timezone
+        sess = self.client.session
+        sess["oidc_login_at"] = timezone.now().timestamp() - 10_000
+        sess.save()
+        r = self.client.post("/people/invite/", {"name": "New", "email": "new@x.com"})
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/reauth", r["Location"])
+
+    def test_invite_after_reauth_creates_person_and_change(self):
+        u, p = make_person(owner=True)
+        self._login(u)
+        self.client.post("/reauth/")  # stamp recent auth
+        r = self.client.post("/people/invite/", {"name": "New Person", "email": "new@x.com"}, follow=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertTrue(Person.objects.filter(email="new@x.com").exists())
+        self.assertTrue(ChangeRecord.objects.filter(action="invite", target="new@x.com").exists())
+
+    def test_last_owner_cannot_be_removed(self):
+        u, p = make_person(owner=True)
+        Person.objects.filter(is_owner=True).exclude(pk=p.pk).update(is_owner=False)
+        self._login(u)
+        self.client.post("/reauth/")
+        r = self.client.post(f"/people/{p.pk}/owner/", follow=True)
+        p.refresh_from_db()
+        self.assertTrue(p.is_owner)
+        self.assertContains(r, "last Owner")
+
+    def test_only_owner_can_grant_owner_permission(self):
+        # a non-owner with people.grant cannot add the grant_owner permission
+        uo, owner = make_person("o@x.com", owner=True)
+        ua, admin = make_person("a@x.com")
+        Grant.objects.create(person=admin, permission="people.grant")
+        self._login(ua)
+        self.client.post("/reauth/")
+        self.client.post(f"/people/{owner.pk}/grant/",
+                         {"permission": "people.grant_owner", "scope_type": "", "scope_id": ""})
+        self.assertFalse(Grant.objects.filter(person=owner, permission="people.grant_owner").exists())
+
+    def test_grant_and_remove_roundtrip(self):
+        uo, owner = make_person("o@x.com", owner=True)
+        ut, target = make_person("t@x.com")
+        self._login(uo)
+        self.client.post("/reauth/")
+        self.client.post(f"/people/{target.pk}/grant/",
+                         {"permission": "learners.view", "scope_type": "", "scope_id": ""})
+        g = Grant.objects.get(person=target, permission="learners.view")
+        self.assertTrue(perms.has_perm(target, "learners.view"))
+        self.client.post(f"/people/{target.pk}/grant/{g.pk}/remove/")
+        self.assertFalse(Grant.objects.filter(pk=g.pk).exists())
+
+    def test_apply_role_copies_grants(self):
+        uo, owner = make_person("o@x.com", owner=True)
+        ut, target = make_person("t@x.com")
+        tutor = Role.objects.get(name="Tutor")
+        self._login(uo)
+        self.client.post("/reauth/")
+        self.client.post(f"/people/{target.pk}/role/", {"role": tutor.pk})
+        self.assertTrue(perms.has_perm(target, "learners.view"))
+        self.assertTrue(perms.has_perm(target, "events.view"))
+
+    def test_audit_view_shows_chain_status(self):
+        u, p = make_person(owner=True)
+        self._login(u)
+        r = self.client.get("/audit/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Chain verified")
+
+    def test_healthz(self):
+        self.assertEqual(self.client.get("/healthz").content, b"ok")
+
+
+class SeedTests(TestCase):
+    def test_seed_roles_is_idempotent_and_sets_owners(self):
+        from django.core.management import call_command
+        call_command("seed_roles")
+        call_command("seed_roles")
+        self.assertEqual(Role.objects.filter(name="Tutor").count(), 1)
+        self.assertGreaterEqual(Person.objects.filter(is_owner=True).count(), 2)

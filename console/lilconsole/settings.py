@@ -1,0 +1,134 @@
+"""LIL Console settings. Every secret comes from the environment (deploy/ops/.env on lil-ops)."""
+import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def env(name, default=None, required=False):
+    value = os.environ.get(name, default)
+    if required and not value:
+        raise RuntimeError(f"{name} must be set")
+    return value
+
+
+TESTING = env("CONSOLE_TESTING") == "1"
+BUILD = env("CONSOLE_BUILD") == "1"
+RELAXED = TESTING or BUILD
+DEBUG = env("CONSOLE_DEBUG") == "1"
+SECRET_KEY = env("CONSOLE_SECRET_KEY", "test-only-not-secret" if RELAXED else None, required=True)
+
+CONSOLE_URL = env("CONSOLE_URL", "https://console.legasinstitute.com").rstrip("/")
+IDP_URL = env("IDP_URL", "https://id.legasinstitute.com").rstrip("/")
+ALLOWED_HOSTS = [h for h in env("CONSOLE_HOSTS", "console.legasinstitute.com,localhost,127.0.0.1,console").split(",") if h]
+CSRF_TRUSTED_ORIGINS = [CONSOLE_URL]
+
+INSTALLED_APPS = [
+    "django.contrib.admin",
+    "django.contrib.auth",
+    "django.contrib.contenttypes",
+    "django.contrib.sessions",
+    "django.contrib.messages",
+    "django.contrib.staticfiles",
+    "mozilla_django_oidc",
+    "access",
+]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "access.middleware.CloudflareAccessGate",
+    "access.middleware.AttachPerson",
+    "access.middleware.SecurityHeaders",
+]
+
+ROOT_URLCONF = "lilconsole.urls"
+WSGI_APPLICATION = "lilconsole.wsgi.application"
+TEMPLATES = [{
+    "BACKEND": "django.template.backends.django.DjangoTemplates",
+    "DIRS": [],
+    "APP_DIRS": True,
+    "OPTIONS": {"context_processors": [
+        "django.template.context_processors.request",
+        "django.contrib.auth.context_processors.auth",
+        "django.contrib.messages.context_processors.messages",
+        "access.context.nav",
+    ]},
+}]
+
+if TESTING or env("CONSOLE_DB_HOST") is None:
+    DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": BASE_DIR / "test.sqlite3"}}
+else:
+    DATABASES = {"default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "HOST": env("CONSOLE_DB_HOST"), "NAME": env("CONSOLE_DB_NAME", "console"),
+        "USER": env("CONSOLE_DB_USER", "console"), "PASSWORD": env("CONSOLE_DB_PASS", required=True),
+        "CONN_MAX_AGE": 60,
+    }}
+DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+AUTH_PASSWORD_VALIDATORS = []
+AUTHENTICATION_BACKENDS = ["access.auth.ConsoleOIDCBackend"]
+LOGIN_URL = "/login/"
+LOGIN_REDIRECT_URL = "/"
+LOGOUT_REDIRECT_URL = "/goodbye/"
+
+OIDC_RP_CLIENT_ID = env("CONSOLE_OIDC_CLIENT_ID", "lil-console")
+OIDC_RP_CLIENT_SECRET = env("CONSOLE_OIDC_SECRET", "test" if RELAXED else None, required=True)
+OIDC_RP_SIGN_ALGO = "RS256"
+OIDC_RP_SCOPES = "openid email profile"
+_app = f"{IDP_URL}/application/o"
+OIDC_OP_AUTHORIZATION_ENDPOINT = f"{_app}/authorize/"
+OIDC_OP_TOKEN_ENDPOINT = f"{_app}/token/"
+OIDC_OP_USER_ENDPOINT = f"{_app}/userinfo/"
+OIDC_OP_JWKS_ENDPOINT = f"{_app}/lil-console/jwks/"
+OIDC_OP_LOGOUT_ENDPOINT = f"{_app}/lil-console/end-session/"
+OIDC_USE_PKCE = True
+OIDC_STORE_ID_TOKEN = True
+OIDC_AUTHENTICATION_CALLBACK_URL = "oidc_authentication_callback"
+ALLOW_LOGOUT_GET_METHOD = False
+
+# High-risk actions need re-authentication within this window.
+REAUTH_WINDOW_SECONDS = int(env("CONSOLE_REAUTH_WINDOW", "600"))
+
+# Cloudflare Access gate: on in production, off in tests/local (OIDC is then the only gate).
+REQUIRE_CF_ACCESS = env("CONSOLE_REQUIRE_CF_ACCESS", "0") == "1"
+
+# Adapters: dry-run everywhere except production with ADAPTERS_LIVE=1.
+ADAPTERS_DRY_RUN = env("CONSOLE_ADAPTERS_LIVE", "0") != "1"
+AUTHENTIK_API_URL = env("AUTHENTIK_API_URL", "")
+AUTHENTIK_API_TOKEN = env("AUTHENTIK_API_TOKEN", "")
+
+SESSION_COOKIE_SECURE = not RELAXED
+CSRF_COOKIE_SECURE = not RELAXED
+SESSION_COOKIE_NAME = "lilconsole_sessionid"
+SESSION_COOKIE_HTTPONLY = True
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+X_FRAME_OPTIONS = "DENY"
+SECURE = not RELAXED  # production: HTTPS-only behind the Cloudflare Tunnel
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_REFERRER_POLICY = "same-origin"
+SECURE_HSTS_SECONDS = 31536000 if SECURE else 0
+SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+SECURE_SSL_REDIRECT = SECURE
+SECURE_REDIRECT_EXEMPT = [r"^healthz$"]  # plain HTTP inside Docker only (health probe)
+SILENCED_SYSTEM_CHECKS = ["security.W021"]  # HSTS preload: a decision for the domain owner, not this app
+
+STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+_static_backend = ("django.contrib.staticfiles.storage.StaticFilesStorage" if TESTING
+                   else "whitenoise.storage.CompressedManifestStaticFilesStorage")
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": _static_backend},
+}
+USE_TZ = True
+TIME_ZONE = "UTC"
+LANGUAGE_CODE = "en"

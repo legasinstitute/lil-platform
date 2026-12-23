@@ -1,0 +1,30 @@
+from django.contrib import admin
+from django.urls import include, path
+from mozilla_django_oidc.views import OIDCAuthenticationRequestView
+
+from access import views
+
+urlpatterns = [
+    path("", views.dashboard, name="dashboard"),
+    path("login/", OIDCAuthenticationRequestView.as_view(), name="login"),
+    path("oidc/", include("mozilla_django_oidc.urls")),
+    path("goodbye/", views.goodbye, name="goodbye"),
+    path("healthz", views.healthz),
+    path("reauth/", views.reauth, name="reauth"),
+
+    path("people/", views.people, name="people"),
+    path("people/invite/", views.person_invite, name="person_invite"),
+    path("people/<int:pk>/", views.person_detail, name="person_detail"),
+    path("people/<int:pk>/suspend/", views.person_suspend, name="person_suspend"),
+    path("people/<int:pk>/owner/", views.owner_toggle, name="owner_toggle"),
+    path("people/<int:pk>/grant/", views.grant_add, name="grant_add"),
+    path("people/<int:pk>/grant/<int:gid>/remove/", views.grant_remove, name="grant_remove"),
+    path("people/<int:pk>/role/", views.role_apply, name="role_apply"),
+
+    path("roles/", views.roles, name="roles"),
+    path("audit/", views.audit_log, name="audit"),
+    path("queue/", views.queue, name="queue"),
+    path("queue/<int:pk>/retry/", views.queue_retry, name="queue_retry"),
+
+    path("admin/", admin.site.urls),
+]

@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}LIL Console{% endblock %} · LIL Console</title>
+<link rel="stylesheet" href="{% static 'console/console.css' %}">
+<meta name="robots" content="noindex">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">LIL <span>Console</span></a>
+    {% if person %}
+    <nav aria-label="Main">
+      <a href="/">Dashboard</a>
+      {% for item in nav_items %}<a href="{% url item.url %}">{{ item.label }}</a>{% endfor %}
+      {% if is_owner %}<a href="{% url 'roles' %}">Roles</a><a href="{% url 'queue' %}">Queue</a>{% endif %}
+    </nav>
+    <div class="who">
+      <span class="whoami">{{ person.name }}{% if is_owner %} <span class="tag owner">Owner</span>{% endif %}</span>
+      <form method="post" action="{% url 'oidc_logout' %}">{% csrf_token %}<button class="btn ghost small">Sign out</button></form>
+    </div>
+    {% endif %}
+  </div>
+</header>
+<main class="wrap">
+  {% for m in messages %}<p class="flash {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot"><div class="wrap"><p>LIL Console · all actions are recorded in the audit log</p></div></footer>
+</body>
+</html>
