@@ -89,3 +89,18 @@ class DocumentForm(forms.Form):
     issuer = forms.CharField(max_length=160, required=False, label="Issued by (optional)")
     year = forms.IntegerField(min_value=1950, max_value=date.today().year, required=False, label="Year (optional)")
     file = forms.FileField(label="File (PDF, JPG or PNG, up to 10 MB)")
+
+
+class HelpThreadForm(forms.Form):
+    subject = forms.CharField(max_length=160, label="What do you need help with?")
+    course_id = forms.ChoiceField(required=False, label="Which course? (optional)")
+    body = forms.CharField(widget=forms.Textarea(attrs={"rows": 6}), label="Describe your question",
+                           help_text="Share what you tried and where you got stuck. Don't include passwords.")
+
+    def __init__(self, *args, course_choices=(), **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["course_id"].choices = [("", "General / not course-specific")] + list(course_choices)
+
+
+class HelpReplyForm(forms.Form):
+    body = forms.CharField(widget=forms.Textarea(attrs={"rows": 4}), label="Add a reply")

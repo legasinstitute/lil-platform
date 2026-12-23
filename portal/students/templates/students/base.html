@@ -18,6 +18,7 @@
 <li><a href="{% url 'paths' %}" {% if request.resolver_match.url_name == 'paths' or request.resolver_match.url_name == 'path_detail' %}aria-current="page"{% endif %}>Paths</a></li>
 <li><a href="{% url 'events' %}" {% if request.resolver_match.url_name == 'events' or request.resolver_match.url_name == 'event_detail' %}aria-current="page"{% endif %}>Sessions</a></li>
 <li><a href="{% url 'tutors' %}" {% if request.resolver_match.url_name == 'tutors' %}aria-current="page"{% endif %}>Tutors</a></li>
+<li><a href="{% url 'help' %}" {% if request.resolver_match.url_name == 'help' or request.resolver_match.url_name == 'help_thread' %}aria-current="page"{% endif %}>Help</a></li>
 <li><a href="{% url 'documents' %}" {% if request.resolver_match.url_name == 'documents' %}aria-current="page"{% endif %}>Documents</a></li>
 <li><a href="{% url 'profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>Profile</a></li>
 {% if user.is_staff %}<li><a href="/admin/">Staff</a></li>{% endif %}

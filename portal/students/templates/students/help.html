@@ -1,0 +1,47 @@
+{% extends "students/base.html" %}
+{% block title %}Help{% endblock %}
+{% block content %}
+<h1>Get help</h1>
+<p class="lead">Stuck on something? Ask a tutor here. Your questions are private between you and the LIL
+team — only staff can see them.</p>
+
+{% if staff and queue %}
+<section class="help-queue">
+<h2>Open questions <span class="tag">{{ queue|length }}</span></h2>
+<ul class="help-list">
+  {% for t in queue %}
+  <li class="help-item status-{{ t.status }}">
+    <a href="{% url 'help_thread' t.pk %}"><strong>{{ t.subject }}</strong></a>
+    <span class="meta">{{ t.student.display_name }} · {{ t.get_status_display }} · {{ t.updated_at|date:"j M, H:i" }}</span>
+  </li>
+  {% endfor %}
+</ul>
+</section>
+{% endif %}
+
+<section class="help-ask">
+<h2>Ask a new question</h2>
+<form method="post" novalidate>{% csrf_token %}
+  {% include "students/_field.html" with field=form.subject %}
+  {% include "students/_field.html" with field=form.course_id %}
+  {% include "students/_field.html" with field=form.body %}
+  <button class="btn" type="submit">Send to a tutor</button>
+</form>
+</section>
+
+<section class="help-mine">
+<h2>Your questions</h2>
+{% if mine %}
+<ul class="help-list">
+  {% for t in mine %}
+  <li class="help-item status-{{ t.status }}">
+    <a href="{% url 'help_thread' t.pk %}"><strong>{{ t.subject }}</strong></a>
+    <span class="meta">{{ t.get_status_display }} · {{ t.replies.count }} message{{ t.replies.count|pluralize }} · {{ t.updated_at|date:"j M, H:i" }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="note">You haven't asked anything yet. When you do, your questions and the replies appear here.</p>
+{% endif %}
+</section>
+{% endblock %}

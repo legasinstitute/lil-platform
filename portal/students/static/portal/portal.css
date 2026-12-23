@@ -124,3 +124,18 @@ form.ready{margin:1.5rem 0;max-width:52rem}
 .tutor-head h2,.tutor-head h3{margin:0}
 .avatar{flex:0 0 auto;width:3rem;height:3rem;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
 .tutors-on-course{margin:1.5rem 0}
+.help-queue,.help-ask,.help-mine{margin:1.5rem 0}
+.help-list{list-style:none;padding:0;margin:.75rem 0;display:flex;flex-direction:column;gap:.5rem}
+.help-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:.7rem .9rem;display:flex;flex-direction:column;gap:.15rem}
+.help-item a{text-decoration:none}
+.tag.status-open{background:var(--coral);color:#fff}
+.tag.status-answered{background:var(--teal);color:#fff}
+.tag.status-closed{background:var(--sand-2);color:var(--ink-soft)}
+.thread{list-style:none;padding:0;margin:1.25rem 0;display:flex;flex-direction:column;gap:.75rem}
+.msg{border-radius:var(--radius);padding:.8rem 1rem;max-width:46rem}
+.msg-learner{background:var(--sand-2);border:1px solid var(--line)}
+.msg-staff{background:var(--teal-soft);border:1px solid var(--teal);align-self:flex-start}
+.msg-who{margin:0 0 .3rem;font-weight:700;font-size:.95rem}
+.msg-body p{margin:.3rem 0}
+.badge-staff{background:var(--teal);color:#fff;border-radius:999px;padding:.05rem .5rem;font-size:.8rem;font-weight:700}
+.help-reply{margin-top:1rem}

@@ -344,3 +344,43 @@ class CohortMembership(models.Model):
 
     def __str__(self):
         return f"{self.student.student_number} in {self.cohort.name}"
+
+
+class HelpThread(models.Model):
+    """A learner's question to the tutors. Private between the learner and staff — not a public forum,
+    so there is nothing to moderate and no learner-to-learner contact."""
+
+    STATUS = [("open", "Open"), ("answered", "Answered"), ("closed", "Closed")]
+
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="help_threads")
+    course_id = models.CharField(max_length=60, blank=True, help_text="The course this is about, if any")
+    subject = models.CharField(max_length=160)
+    status = models.CharField(max_length=10, choices=STATUS, default="open")
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+        indexes = [models.Index(fields=["status", "updated_at"])]
+
+    def __str__(self):
+        return f"[{self.status}] {self.subject}"
+
+    @property
+    def open(self):
+        return self.status != "closed"
+
+
+class HelpReply(models.Model):
+    thread = models.ForeignKey(HelpThread, on_delete=models.CASCADE, related_name="replies")
+    author_email = models.CharField(max_length=254)
+    author_name = models.CharField(max_length=160, blank=True)
+    from_staff = models.BooleanField(default=False)
+    body = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"reply by {self.author_email} on {self.thread_id}"
