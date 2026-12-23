@@ -1,0 +1,27 @@
+{% extends "students/base.html" %}
+{% block title %}{{ e.title }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="{% url 'events' %}">← All sessions</a></p>
+<h1>{{ e.title }}
+  {% if e.is_live and not e.cancelled %}<span class="tag live">Live now</span>{% elif e.cancelled %}<span class="tag coral">Cancelled</span>{% endif %}
+</h1>
+<p class="lead">{{ e.get_kind_display }} · {{ e.scope_label }}{% if e.host_name %} · with {{ e.host_name }}{% endif %}</p>
+
+<dl class="verify-facts">
+  <dt>When</dt><dd>{{ e.starts_at|date:"l j F Y, H:i" }} ({{ e.duration_minutes }} min)</dd>
+  {% if e.summary %}<dt>About</dt><dd>{{ e.summary }}</dd>{% endif %}
+</dl>
+
+{% if e.cancelled %}
+<p class="note">This session was cancelled.</p>
+{% elif e.recording_url %}
+<p><a class="btn" href="{{ e.recording_url }}" rel="noopener" target="_blank">Watch the recording</a></p>
+{% elif e.is_live and e.join_url %}
+<p><a class="btn" href="{{ e.join_url }}" rel="noopener" target="_blank">Join now</a></p>
+{% elif not e.is_past and e.join_url %}
+<p>The join link opens here when the session is about to start. Add it to your calendar so you don't miss it.</p>
+<p><a class="btn ghost" href="{% url 'events' %}">Back to sessions</a></p>
+{% elif e.is_past %}
+<p class="note">This session has ended. If it was recorded, the recording will be posted here.</p>
+{% endif %}
+{% endblock %}

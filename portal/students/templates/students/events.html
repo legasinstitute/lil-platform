@@ -1,0 +1,50 @@
+{% extends "students/base.html" %}
+{% block title %}Live sessions{% endblock %}
+{% block content %}
+<h1>Live sessions</h1>
+<p class="lead">Classes, help clinics and Q&amp;A sessions you can join live. Recordings appear here afterwards so you never miss out.</p>
+
+<h2>Coming up</h2>
+{% if upcoming %}
+<ul class="event-list">
+  {% for e in upcoming %}
+  <li class="event {% if e.cancelled %}event-cancelled{% elif e.is_live %}event-live{% endif %}">
+    <div class="event-when">
+      <span class="event-date">{{ e.starts_at|date:"D j M" }}</span>
+      <span class="event-time">{{ e.starts_at|date:"H:i" }}</span>
+    </div>
+    <div class="event-body">
+      <h3><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a>
+        {% if e.is_live %}<span class="tag live">Live now</span>{% elif e.cancelled %}<span class="tag coral">Cancelled</span>{% endif %}
+      </h3>
+      <p class="meta">{{ e.get_kind_display }} · {{ e.scope_label }}{% if e.host_name %} · with {{ e.host_name }}{% endif %} · {{ e.duration_minutes }} min</p>
+      {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
+      {% if e.is_live and e.join_url and not e.cancelled %}<p><a class="btn" href="{{ e.join_url }}" rel="noopener" target="_blank">Join now</a></p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="note">No sessions scheduled yet. When one is planned for you, it will show up here.</p>
+{% endif %}
+
+{% if past %}
+<h2>Recordings</h2>
+<ul class="event-list">
+  {% for e in past %}
+  <li class="event event-past">
+    <div class="event-when"><span class="event-date">{{ e.starts_at|date:"j M Y" }}</span></div>
+    <div class="event-body">
+      <h3><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a></h3>
+      <p class="meta">{{ e.get_kind_display }}{% if e.host_name %} · with {{ e.host_name }}{% endif %}</p>
+      <p><a class="btn ghost small" href="{% url 'event_detail' e.pk %}">Watch the recording</a></p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2>Add to your calendar</h2>
+<p>Subscribe once and new sessions appear in your calendar automatically. Copy this link into Google Calendar, Apple Calendar or Outlook as a subscription:</p>
+<p><input class="feed-url" type="text" value="{{ feed_url }}" readonly aria-label="Calendar subscription link"></p>
+{% endblock %}

@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from django.views.decorators.csrf import csrf_exempt
 
-from . import catalogue, certificates, paths, vault
+from . import catalogue, certificates, events as events_mod, paths, vault
 from .forms import DocumentForm, OnboardingForm, ProfileForm
 from .models import AuditEvent, Certificate, Document, Enrolment, PathEnrolment, Student
 
@@ -136,6 +136,7 @@ def dashboard(request):
         "recommended": catalogue.recommend_paths(s, joined),
         "doc_count": s.documents.count(),
         "certs": list(s.certificates.all()),
+        "events": events_mod.split_upcoming_past(s)[0][:3],
     })
 
 
@@ -505,6 +506,37 @@ def badge_class(request, subject_type, subject_id):
     if not cert:
         raise Http404
     return JsonResponse(certificates.badgeclass_json(cert))
+
+
+# ---- Live sessions (events) --------------------------------------------------
+@onboarded_required
+def events(request):
+    upcoming, past = events_mod.split_upcoming_past(request.student)
+    return render(request, "students/events.html", {
+        "upcoming": upcoming, "past": past,
+        "feed_url": request.build_absolute_uri("/calendar/" + events_mod.feed_token(request.student) + ".ics"),
+    })
+
+
+@onboarded_required
+def event_detail(request, pk):
+    from .models import Event
+    e = get_object_or_404(Event, pk=pk)
+    if e not in events_mod.visible_to(request.student):
+        raise Http404
+    return render(request, "students/event.html", {"e": e})
+
+
+@require_GET
+def calendar_feed(request, token):
+    """Public, tokened iCalendar subscription for one learner's sessions."""
+    s = events_mod.student_from_token(token)
+    if not s:
+        raise Http404
+    ics = events_mod.ical_for(s, settings.SITE_URL)
+    resp = HttpResponse(ics, content_type="text/calendar; charset=utf-8")
+    resp["Content-Disposition"] = 'inline; filename="lil-sessions.ics"'
+    return resp
 
 
 def healthz(request):
