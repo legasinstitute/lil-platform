@@ -608,3 +608,54 @@ class TutorTests(TestCase):
     def test_initials(self):
         t = self._tutor(name="Ada Lovelace")
         self.assertEqual(t.initials, "AL")
+
+
+@override_settings(FILE_KEY=KEY)
+class CohortTests(TestCase):
+    def _cohort(self, student=None, name="Freetown — Jan 2026", **kw):
+        from datetime import date
+        from students.models import Cohort, CohortMembership
+        c = Cohort.objects.create(name=name, path_id=kw.get("path_id", "foundations"),
+                                  starts_on=date(2026, 1, 15), summary="Test cohort")
+        if student:
+            CohortMembership.objects.create(cohort=c, student=student)
+        return c
+
+    def test_dashboard_shows_cohort(self):
+        u, s = make_user()
+        self._cohort(student=s)
+        self.client.force_login(u)
+        r = self.client.get("/dashboard/")
+        self.assertContains(r, "Freetown — Jan 2026")
+
+    def test_cohort_page_lists_matemates_by_display_name_only(self):
+        ua, sa = make_user("a@example.test")
+        ub, sb = make_user("b@example.test")
+        sb.preferred_name = "Bello"; sb.save()
+        c = self._cohort(student=sa)
+        from students.models import CohortMembership
+        CohortMembership.objects.create(cohort=c, student=sb)
+        self.client.force_login(ua)
+        r = self.client.get("/cohort/")
+        self.assertContains(r, "Bello")
+        self.assertNotContains(r, "b@example.test")  # no contact details leak
+
+    def test_no_cohort_shows_friendly_message(self):
+        u, s = make_user()
+        self.client.force_login(u)
+        r = self.client.get("/cohort/")
+        self.assertContains(r, "not in a cohort yet")
+
+    def test_cohort_scoped_event_visible_to_members_only(self):
+        from django.utils import timezone
+        from datetime import timedelta
+        from students.models import Event
+        ua, sa = make_user("a@example.test")
+        ub, sb = make_user("b@example.test")
+        c = self._cohort(student=sa)
+        Event.objects.create(title="Cohort standup", scope="cohort", scope_id=str(c.pk),
+                             starts_at=timezone.now() + timedelta(days=1), join_url="https://meet.jit.si/x")
+        self.client.force_login(ua)
+        self.assertContains(self.client.get("/events/"), "Cohort standup")
+        self.client.force_login(ub)
+        self.assertNotContains(self.client.get("/events/"), "Cohort standup")

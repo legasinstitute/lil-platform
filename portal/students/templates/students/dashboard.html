@@ -4,6 +4,7 @@
 <section class="welcome">
 <h1>Hello, {{ s.display_name }}</h1>
 <p class="meta">Student number <strong class="mono">{{ s.student_number }}</strong> · Enrolled {{ s.onboarded_at|date:"j F Y" }}</p>
+{% if cohort %}<p class="meta">Cohort: <a href="{% url 'cohort' %}">{{ cohort.name }}</a></p>{% endif %}
 </section>
 {% if foundations %}{% with card=foundations %}
 <section class="path">

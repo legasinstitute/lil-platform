@@ -15,7 +15,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from django.views.decorators.csrf import csrf_exempt
 
-from . import catalogue, certificates, events as events_mod, paths, tutors as tutors_mod, vault
+from . import catalogue, certificates, cohorts as cohorts_mod, events as events_mod, paths, tutors as tutors_mod, vault
 from .forms import DocumentForm, OnboardingForm, ProfileForm
 from .models import AuditEvent, Certificate, Document, Enrolment, PathEnrolment, Student
 
@@ -137,6 +137,7 @@ def dashboard(request):
         "doc_count": s.documents.count(),
         "certs": list(s.certificates.all()),
         "events": events_mod.split_upcoming_past(s)[0][:3],
+        "cohort": cohorts_mod.for_student(s),
     })
 
 
@@ -208,6 +209,20 @@ def course_detail(request, course_id):
 @onboarded_required
 def tutors(request):
     return render(request, "students/tutors.html", {"directory": tutors_mod.directory()})
+
+
+@onboarded_required
+def cohort(request):
+    c = cohorts_mod.for_student(request.student)
+    if not c:
+        return render(request, "students/cohort.html", {"cohort": None})
+    path = catalogue.path_by_id(c.path_id) if c.path_id else None
+    return render(request, "students/cohort.html", {
+        "cohort": c, "path": path,
+        "mates": cohorts_mod.members(c),
+        "events": [e for e in events_mod.split_upcoming_past(request.student)[0]
+                   if e.scope == "cohort" and e.scope_id == str(c.pk)],
+    })
 
 
 def learn_link(course_id):
