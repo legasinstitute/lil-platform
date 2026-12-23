@@ -394,3 +394,93 @@ class TaskCodeTests(TestCase):
         self.client.force_login(u)
         self.assertContains(self.client.get("/courses/digital-essentials/"), "lil-check login " + labkeys.lab_key(s))
 
+
+
+@override_settings(FILE_KEY=KEY)
+class CertificateTests(TestCase):
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+
+    def _complete(self, email, course, percent=100):
+        body = json.dumps({"items": [{"email": email, "course": course, "percent": percent}]})
+        return self.client.post("/internal/progress", body, content_type="application/json", **self.H)
+
+    def test_completing_a_course_issues_participation_certificate(self):
+        u, s = make_user()
+        self._complete("ama@example.test", "online-safety")
+        cert = s.certificates.get(subject_id="online-safety")
+        self.assertEqual(cert.kind, "participation")
+        self.assertEqual(cert.subject_type, "course")
+        self.assertTrue(cert.code.startswith("LIL-"))
+        self.assertTrue(cert.valid)
+        self.assertTrue(AuditEvent.objects.filter(action="certificate_issued", student=s).exists())
+
+    def test_issuance_is_idempotent(self):
+        u, s = make_user()
+        self._complete("ama@example.test", "online-safety")
+        self._complete("ama@example.test", "online-safety")  # re-report same completion
+        self.assertEqual(s.certificates.filter(subject_id="online-safety").count(), 1)
+
+    def test_finishing_a_whole_path_issues_completion_certificate(self):
+        u, s = make_user()
+        for c in ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office"]:
+            self._complete("ama@example.test", c)
+        self.assertEqual(s.certificates.filter(kind="participation").count(), 4)
+        comp = s.certificates.get(kind="completion")
+        self.assertEqual(comp.subject_type, "path")
+        self.assertEqual(comp.subject_id, "foundations")
+
+    def test_public_verify_page_confirms_a_genuine_certificate(self):
+        u, s = make_user()
+        self._complete("ama@example.test", "online-safety")
+        cert = s.certificates.get(subject_id="online-safety")
+        r = self.client.get(f"/verify/{cert.code}/")  # no auth
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Genuine certificate")
+        self.assertContains(r, cert.recipient_name)
+
+    def test_verify_unknown_code_reports_not_found(self):
+        r = self.client.get("/verify/LIL-0000-0000-0000/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "No certificate found")
+
+    def test_verify_json_endpoint(self):
+        u, s = make_user()
+        self._complete("ama@example.test", "online-safety")
+        cert = s.certificates.get(subject_id="online-safety")
+        d = self.client.get(f"/verify/{cert.code}.json").json()
+        self.assertTrue(d["valid"])
+        self.assertEqual(d["code"], cert.code)
+        self.assertEqual(self.client.get("/verify/LIL-0000-0000-0000.json").status_code, 404)
+
+    def test_certificate_pdf_renders(self):
+        u, s = make_user()
+        self._complete("ama@example.test", "online-safety")
+        cert = s.certificates.get(subject_id="online-safety")
+        r = self.client.get(f"/certificates/{cert.code}.pdf")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r["Content-Type"], "application/pdf")
+        self.assertTrue(r.content.startswith(b"%PDF"))
+
+    def test_open_badges_assertion_and_issuer(self):
+        u, s = make_user()
+        self._complete("ama@example.test", "online-safety")
+        cert = s.certificates.get(subject_id="online-safety")
+        a = self.client.get(f"/verify/{cert.code}/badge.json").json()
+        self.assertEqual(a["type"], "Assertion")
+        self.assertEqual(a["verification"]["type"], "HostedBadge")
+        self.assertTrue(a["recipient"]["hashed"])
+        self.assertNotIn("ama@example.test", json.dumps(a))  # email is hashed, never in the clear
+        self.assertEqual(self.client.get("/badges/issuer.json").json()["type"], "Issuer")
+
+    def test_revoked_certificate_shows_as_revoked(self):
+        from django.utils import timezone
+        u, s = make_user()
+        self._complete("ama@example.test", "online-safety")
+        cert = s.certificates.get(subject_id="online-safety")
+        cert.revoked_at = timezone.now()
+        cert.revoked_reason = "issued in error"
+        cert.save()
+        r = self.client.get(f"/verify/{cert.code}/")
+        self.assertContains(r, "revoked")
+        self.assertFalse(self.client.get(f"/verify/{cert.code}.json").json()["valid"])
+        self.assertTrue(self.client.get(f"/verify/{cert.code}/badge.json").json()["revoked"])

@@ -15,9 +15,9 @@ from django.views.decorators.http import require_GET, require_POST
 
 from django.views.decorators.csrf import csrf_exempt
 
-from . import catalogue, paths, vault
+from . import catalogue, certificates, paths, vault
 from .forms import DocumentForm, OnboardingForm, ProfileForm
-from .models import AuditEvent, Document, Enrolment, PathEnrolment, Student
+from .models import AuditEvent, Certificate, Document, Enrolment, PathEnrolment, Student
 
 log = logging.getLogger("students")
 
@@ -135,6 +135,7 @@ def dashboard(request):
         "foundations_done": paths.foundations_done(s),
         "recommended": catalogue.recommend_paths(s, joined),
         "doc_count": s.documents.count(),
+        "certs": list(s.certificates.all()),
     })
 
 
@@ -438,11 +439,72 @@ def internal_progress(request):
         pct = max(0, min(100, int(item.get("percent") or 0)))
         e, _ = Enrolment.objects.get_or_create(student=s, course_id=cid)
         e.percent = pct
-        if pct >= 100 and not e.completed_at:
+        just_completed = pct >= 100 and not e.completed_at
+        if just_completed:
             e.completed_at = timezone.now()
         Enrolment.objects.filter(pk=e.pk).update(percent=e.percent, completed_at=e.completed_at)
+        if just_completed:
+            for cert in certificates.issue_for_completions(s):
+                audit(request, "certificate_issued", s, f"{cert.kind}:{cert.subject_id}:{cert.code}")
         updated += 1
     return JsonResponse({"ok": True, "updated": updated})
+
+
+# ---- Certificates: public verification, PDF, Open Badges (no login — a credential is shareable) ----
+def _cert_or_404(code):
+    return get_object_or_404(Certificate, code=(code or "").strip().upper())
+
+
+@require_GET
+def verify(request, code=None):
+    """Public verification. /verify/ is the lookup form; /verify/<code>/ shows the result."""
+    if not code:
+        q = (request.GET.get("code") or "").strip()
+        if q:
+            return redirect("verify_code", code=q.upper())
+        return render(request, "students/verify.html", {})
+    cert = Certificate.objects.filter(code=code.strip().upper()).first()
+    return render(request, "students/verify.html", {"code": code.strip().upper(), "cert": cert,
+                                                     "looked_up": True})
+
+
+@require_GET
+def verify_json(request, code):
+    cert = Certificate.objects.filter(code=code.strip().upper()).first()
+    if not cert:
+        return JsonResponse({"valid": False, "found": False}, status=404)
+    return JsonResponse({"valid": cert.valid, "found": True, "code": cert.code,
+                         "kind": cert.get_kind_display(), "recipient": cert.recipient_name,
+                         "subject": cert.subject_title, "subject_type": cert.subject_type,
+                         "issued_on": cert.issued_at.date().isoformat(),
+                         "revoked": not cert.valid, "reason": cert.revoked_reason or ""})
+
+
+@require_GET
+def certificate_pdf(request, code):
+    cert = _cert_or_404(code)
+    resp = HttpResponse(certificates.pdf(cert), content_type="application/pdf")
+    resp["Content-Disposition"] = f'inline; filename="LIL-certificate-{cert.code}.pdf"'
+    return resp
+
+
+@require_GET
+def badge_assertion(request, code):
+    cert = _cert_or_404(code)
+    return JsonResponse(certificates.assertion_json(cert))
+
+
+@require_GET
+def badge_issuer(request):
+    return JsonResponse(certificates.issuer_json())
+
+
+@require_GET
+def badge_class(request, subject_type, subject_id):
+    cert = Certificate.objects.filter(subject_type=subject_type, subject_id=subject_id).first()
+    if not cert:
+        raise Http404
+    return JsonResponse(certificates.badgeclass_json(cert))
 
 
 def healthz(request):

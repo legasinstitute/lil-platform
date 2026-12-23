@@ -239,8 +239,10 @@ def build(out):
 """
     (out / "about.html").write_text(page("About", about, "about.html"), encoding="utf-8")
 
-    verify = """<h1>Verify a certificate</h1>
-<p class="lead">Every LIL certificate carries a code. Certificate verification opens here when the first certificates are awarded.</p>
+    verify = f"""<h1>Verify a certificate</h1>
+<p class="lead">Every LIL certificate carries a unique code. Enter it on the verification page, or scan the QR code on the certificate, to confirm it is genuine.</p>
+<p><a class="btn" href="{PORTAL}verify/">Verify a certificate</a></p>
+<p>LIL certificates show what you have done at LIL. They are not government-accredited degrees or diplomas.</p>
 """
     (out / "setup.html").write_text(page("Set up your computer", setup_page(cs), "setup.html"), encoding="utf-8")
     (out / "verify.html").write_text(page("Verify a certificate", verify, ""), encoding="utf-8")
