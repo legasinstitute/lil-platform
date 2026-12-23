@@ -1,0 +1,2 @@
+# Presence of this file turns the LIL Console on in lil-ops provisioning (ADR 0004).
+# Delete it to take the Console offline on the next deploy. The status monitor is unaffected either way.
