@@ -146,7 +146,7 @@ if [ -n "${PROFILE:-}" ]; then
   note "Sign-in path: start -> ${a%%\?*} -> $c"
 fi
 docker compose logs --since 15m authentik-server 2>/dev/null | grep -iE 'invalid_request|malformed|"error"|token' | grep -v healthcheck | tail -4 | cut -c1-400 | sed 's/^/::warning title=aklog::/' || true
-o=$(docker compose exec -T authentik-worker ak shell -c "$(cat /opt/lil/identity/scripts/ak_secrets.py)" 2>&1 | grep -E '^identity:|Error' | tail -3 | tr '\n' ' ')
+o=$(docker compose exec -T -e CONSOLE_OIDC_SECRET="$(grep '^CONSOLE_OIDC_SECRET=' .env | cut -d= -f2-)" authentik-worker ak shell -c "$(cat /opt/lil/identity/scripts/ak_secrets.py)" 2>&1 | grep -E '^identity:|Error' | tail -3 | tr '\n' ' ')
 note "$o"
 note "all services: $(docker compose ps --format '{{.Service}}' | tr '\n' ' ')"
 

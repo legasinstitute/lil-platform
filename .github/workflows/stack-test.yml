@@ -39,6 +39,7 @@ jobs:
             echo "PORTAL_SECRET_KEY=$(gen)$(gen)"
             echo "PORTAL_DB_PASS=$(gen)"
             echo "PORTAL_OIDC_SECRET=$(gen)"
+            echo "CONSOLE_OIDC_SECRET=$(gen)"
             echo "PORTAL_INTERNAL_KEY=$(gen)"
             echo "PORTAL_FILE_KEY=$(openssl rand -base64 32 | tr '+/' '-_')"
             echo "PORTAL_INSECURE=1"
@@ -129,7 +130,7 @@ jobs:
             sleep 10
           done
           out=$(docker compose exec -T authentik-worker ak shell -c "$(cat ../identity/scripts/ak_secrets.py)" 2>&1 | grep -E '^identity:|Error|Traceback' || true)
-          echo "$out"; for w in sso-provider=ok portal-sso=ok google=on staff-passkey=on lockout=on signup-code=on; do echo "$out" | grep -q "$w" || { echo "missing $w"; exit 1; }; done
+          echo "$out"; for w in sso-provider=ok portal-sso=ok console-sso=ok google=on staff-passkey=on lockout=on signup-code=on; do echo "$out" | grep -q "$w" || { echo "missing $w"; exit 1; }; done
       - name: End-to-end sign-up, sign-in, lockout, staff MFA and password reset
         working-directory: deploy
         run: |
