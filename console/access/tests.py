@@ -226,3 +226,28 @@ class SeedTests(TestCase):
         call_command("seed_roles")
         self.assertEqual(Role.objects.filter(name="Tutor").count(), 1)
         self.assertGreaterEqual(Person.objects.filter(is_owner=True).count(), 2)
+
+
+from django.test import override_settings as _override
+
+
+class CloudflareGateTests(TestCase):
+    @_override(REQUIRE_CF_ACCESS=True)
+    def test_healthz_is_exempt_from_the_cf_gate(self):
+        # No CF header, no Person — healthz still answers (private-network probe).
+        r = self.client.get("/healthz")
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.content, b"ok")
+
+    @_override(REQUIRE_CF_ACCESS=True)
+    def test_other_paths_blocked_without_cf_header(self):
+        r = self.client.get("/", HTTP_HOST="console.legasinstitute.com")
+        self.assertEqual(r.status_code, 403)
+
+    @_override(REQUIRE_CF_ACCESS=True)
+    def test_cf_header_with_known_person_passes_gate(self):
+        u, p = make_person(email="owner@legasinstitute.com", owner=True)
+        self.client.force_login(u)
+        r = self.client.get("/", HTTP_HOST="console.legasinstitute.com",
+                             HTTP_CF_ACCESS_AUTHENTICATED_USER_EMAIL="owner@legasinstitute.com")
+        self.assertEqual(r.status_code, 200)
