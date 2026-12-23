@@ -29,25 +29,30 @@ The **access core**, fully built and tested:
 
 Run the tests: `cd console && CONSOLE_TESTING=1 python3 manage.py test`.
 
-## Owner-gated rollout (Increment 1 go-live)
+## Rollout status
 
-The code is deploy-ready; these steps need the owner and are **not** done by CI. The Console stays
-unreachable until they are complete, which is intended (defence in depth).
+Done:
+- **authentik application** `lil-console` (OIDC) — blueprint `identity/blueprints/66-lil-console-sso.yaml`,
+  deployed. `ak_secrets.py` sets its client secret from `CONSOLE_OIDC_SECRET`.
+- **Cloudflare Access** — a Zero Trust Access application for `console.legasinstitute.com` with an
+  allow-list policy (one-time email PIN) admitting the Owner/staff emails. Layered in front of the
+  authentik passkey login.
+- **Compose + provisioning** — `console` and `console-db` services (compose profile `console`) in
+  `deploy/ops/compose.yml`; `infra/ops/provision.sh` generates the Console secrets and, when enabled,
+  builds and starts the Console, opens the private-network port, and installs the `run_scheduled`
+  (1-minute) and `drift_check` (nightly) crons; `ops-deploy.yml` shares `CONSOLE_OIDC_SECRET` with
+  authentik. **All of this is gated behind `CONSOLE_ENABLE=1` and the `console` profile, so it is
+  dormant until the flip below** — an ordinary deploy never touches it or the status monitor.
 
-1. **authentik application** `lil-console` (OIDC): redirect `https://console.legasinstitute.com/oidc/callback/`,
-   scopes `openid email profile`, **passkey required** by the bound authentication flow. Note the client
-   secret and create a **service API token** for the Console (used by the authentik adapter).
-2. **Cloudflare Access** (Zero Trust, free): an Access application for `console.legasinstitute.com`, policy =
-   the exact Owner/staff email list. Access forwards `Cf-Access-Authenticated-User-Email`; the app trusts it
-   only behind the tunnel and requires a matching Person.
-3. **Tunnel + DNS**: route `console.legasinstitute.com` → `http://<OPS_PRIVATE_IP>:8001` on the learning
-   server's cloudflared; proxied DNS record.
-4. **Secrets** in `deploy/ops/.env` on lil-ops: `CONSOLE_SECRET_KEY`, `CONSOLE_DB_PASS` (both self-generated
-   by provisioning), `CONSOLE_OIDC_SECRET`, `AUTHENTIK_API_URL`, `AUTHENTIK_API_TOKEN`, and
-   `CONSOLE_REQUIRE_CF_ACCESS=1`, `CONSOLE_ADAPTERS_LIVE=1` for production.
-5. **Compose service** (follow-up infra PR): add `console` (built from `console/Dockerfile`, context = repo
-   root) and `console-db` (postgres 17) to `deploy/ops/compose.yml`, published on `${OPS_PRIVATE_IP}:8001`;
-   add a one-minute `run_scheduled` cron and a nightly `drift_check` cron in `infra/ops/provision.sh`.
-   Kept as a separate PR because it changes the live ops deploy and depends on steps 1–4 above.
+## Go-live flip (owner)
+
+1. On lil-ops, set `CONSOLE_ENABLE=1` in `/opt/lil/deploy/ops/.env` (the Console secrets are already
+   generated there by provisioning). Optionally set `AUTHENTIK_API_URL`/`AUTHENTIK_API_TOKEN` and
+   `CONSOLE_ADAPTERS_LIVE=1` to turn the authentik adapter live (it stays dry-run otherwise).
+2. Re-run **ops-deploy** (it provisions the Console and shares its OIDC secret with authentik) and then
+   **hetzner-deploy** (so `ak_secrets.py` sets the matching secret on the authentik provider).
+3. Add the tunnel route + DNS: `console.legasinstitute.com` → `http://<OPS_PRIVATE_IP>:8001` on the
+   learning server's cloudflared, and a proxied DNS record. (The Cloudflare Access application already
+   guards the hostname.)
 
 The first Owners (`seed_roles`) are Alfred Semion Bockarie and Fredo Legas.

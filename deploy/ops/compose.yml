@@ -16,5 +16,42 @@ services:
     read_only: true
     security_opt: [no-new-privileges:true]
     cap_drop: [ALL]
+
+  # The LIL Console (ADR 0004). Behind the "console" profile so it only runs once the owner has set
+  # CONSOLE_ENABLE=1 and the go-live secrets are in place; a plain `up` never touches it or gatus.
+  console-db:
+    image: docker.io/library/postgres:17.12-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: console
+      POSTGRES_USER: console
+      POSTGRES_PASSWORD: ${CONSOLE_DB_PASS:-}
+    volumes:
+      - console-db:/var/lib/postgresql/data
+    profiles: ["console"]
+    security_opt: [no-new-privileges:true]
+
+  console:
+    build:
+      context: ../..
+      dockerfile: console/Dockerfile
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CONSOLE_DB_HOST: console-db
+      CONSOLE_DB_NAME: console
+      CONSOLE_DB_USER: console
+      CONSOLE_DB_PASS: ${CONSOLE_DB_PASS:-}
+      CONSOLE_URL: https://console.legasinstitute.com
+      CONSOLE_HOSTS: console.legasinstitute.com,console
+      CONSOLE_REQUIRE_CF_ACCESS: "1"
+    depends_on:
+      console-db: {condition: service_started}
+    ports:
+      - "${OPS_PRIVATE_IP:?}:8001:8000"
+    profiles: ["console"]
+    security_opt: [no-new-privileges:true]
+
 volumes:
   gatus-data:
+  console-db:
