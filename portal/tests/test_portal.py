@@ -659,3 +659,64 @@ class CohortTests(TestCase):
         self.assertContains(self.client.get("/events/"), "Cohort standup")
         self.client.force_login(ub)
         self.assertNotContains(self.client.get("/events/"), "Cohort standup")
+
+
+@override_settings(FILE_KEY=KEY)
+class HelpDeskTests(TestCase):
+    def test_learner_opens_a_question_and_sees_it(self):
+        u, s = make_user()
+        Enrolment.objects.create(student=s, course_id="online-safety")
+        self.client.force_login(u)
+        r = self.client.post("/help/", {"subject": "Stuck on setup", "course_id": "online-safety",
+                                        "body": "The check command fails."}, follow=True)
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Stuck on setup")
+        from students.models import HelpThread
+        t = HelpThread.objects.get()
+        self.assertEqual(t.status, "open")
+        self.assertEqual(t.replies.count(), 1)
+
+    def test_thread_is_private_to_author(self):
+        from students.models import HelpThread
+        ua, sa = make_user("a@example.test")
+        ub, sb = make_user("b@example.test")
+        t = HelpThread.objects.create(student=sa, subject="Private q")
+        self.client.force_login(ub)
+        self.assertEqual(self.client.get(f"/help/{t.pk}/").status_code, 404)
+
+    def test_staff_sees_queue_and_can_reply(self):
+        from students.models import HelpThread
+        ul, sl = make_user("learner@example.test")
+        us, ss = make_user("staff@example.test", staff=True)
+        t = HelpThread.objects.create(student=sl, subject="Need help")
+        t.replies.create(author_email="learner@example.test", body="halp", from_staff=False)
+        # staff sees it in the queue
+        self.client.force_login(us)
+        self.assertContains(self.client.get("/help/"), "Need help")
+        # staff replies -> status answered, reply flagged from_staff
+        self.client.post(f"/help/{t.pk}/", {"body": "Try this fix."})
+        t.refresh_from_db()
+        self.assertEqual(t.status, "answered")
+        self.assertTrue(t.replies.filter(from_staff=True).exists())
+        # learner sees the staff reply
+        self.client.force_login(ul)
+        self.assertContains(self.client.get(f"/help/{t.pk}/"), "Try this fix.")
+
+    def test_learner_can_close_their_thread(self):
+        from students.models import HelpThread
+        u, s = make_user()
+        t = HelpThread.objects.create(student=s, subject="Done soon")
+        self.client.force_login(u)
+        self.client.post(f"/help/{t.pk}/", {"close": "1"})
+        t.refresh_from_db()
+        self.assertEqual(t.status, "closed")
+        # closed thread hides the reply form
+        self.assertNotContains(self.client.get(f"/help/{t.pk}/"), "Send reply")
+
+    def test_non_staff_learner_has_no_queue(self):
+        from students.models import HelpThread
+        ul, sl = make_user("a@example.test")
+        uo, so = make_user("b@example.test")
+        HelpThread.objects.create(student=so, subject="Someone elses")
+        self.client.force_login(ul)
+        self.assertNotContains(self.client.get("/help/"), "Someone elses")

@@ -4,7 +4,8 @@ from django.utils import timezone
 from django.utils.html import format_html
 
 from .models import (AuditEvent, Certificate, Document, Enrolment, Event, PathEnrolment,
-                     Student, Tutor, TutorAssignment, Cohort, CohortMembership)
+                     Student, Tutor, TutorAssignment, Cohort, CohortMembership,
+                     HelpThread, HelpReply)
 
 
 class DocumentInline(admin.TabularInline):
@@ -205,3 +206,19 @@ class CohortAdmin(admin.ModelAdmin):
     list_filter = ["active", "path_id"]
     search_fields = ["name", "summary"]
     inlines = [CohortMembershipInline]
+
+
+class HelpReplyInline(admin.TabularInline):
+    model = HelpReply
+    extra = 0
+    readonly_fields = ["author_email", "author_name", "from_staff", "created_at"]
+    fields = ["author_name", "author_email", "from_staff", "body", "created_at"]
+
+
+@admin.register(HelpThread)
+class HelpThreadAdmin(admin.ModelAdmin):
+    list_display = ["subject", "student", "course_id", "status", "updated_at"]
+    list_filter = ["status", "course_id"]
+    search_fields = ["subject", "student__student_number", "student__last_name"]
+    readonly_fields = ["student", "course_id", "created_at", "updated_at"]
+    inlines = [HelpReplyInline]

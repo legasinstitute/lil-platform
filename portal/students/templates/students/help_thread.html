@@ -1,0 +1,30 @@
+{% extends "students/base.html" %}
+{% block title %}{{ t.subject }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="{% url 'help' %}">← All questions</a></p>
+<h1>{{ t.subject }}</h1>
+<p class="lead">
+  {% if course %}About <a href="{% url 'course_detail' course.id %}">{{ course.title }}</a> · {% endif %}
+  <span class="tag status-{{ t.status }}">{{ t.get_status_display }}</span>
+  {% if staff %} · from {{ t.student.display_name }} ({{ t.student.student_number }}){% endif %}
+</p>
+
+<ol class="thread">
+  {% for r in replies %}
+  <li class="msg {% if r.from_staff %}msg-staff{% else %}msg-learner{% endif %}">
+    <p class="msg-who">{% if r.from_staff %}<span class="badge-staff">Tutor</span> {% endif %}{{ r.author_name|default:r.author_email }} <span class="meta">· {{ r.created_at|date:"j M Y, H:i" }}</span></p>
+    <div class="msg-body">{{ r.body|linebreaks }}</div>
+  </li>
+  {% endfor %}
+</ol>
+
+{% if t.status != "closed" %}
+<form method="post" novalidate class="help-reply">{% csrf_token %}
+  {% include "students/_field.html" with field=form.body %}
+  <button class="btn" type="submit">{% if staff %}Reply to learner{% else %}Send reply{% endif %}</button>
+  <button class="btn ghost" type="submit" name="close" value="1">Mark as resolved</button>
+</form>
+{% else %}
+<p class="note">This question is closed. Open a new one from the <a href="{% url 'help' %}">help page</a> if you need more.</p>
+{% endif %}
+{% endblock %}

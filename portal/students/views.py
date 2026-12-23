@@ -16,8 +16,8 @@ from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.csrf import csrf_exempt
 
 from . import catalogue, certificates, cohorts as cohorts_mod, events as events_mod, paths, tutors as tutors_mod, vault
-from .forms import DocumentForm, OnboardingForm, ProfileForm
-from .models import AuditEvent, Certificate, Document, Enrolment, PathEnrolment, Student
+from .forms import DocumentForm, HelpReplyForm, HelpThreadForm, OnboardingForm, ProfileForm
+from .models import AuditEvent, Certificate, Document, Enrolment, HelpThread, PathEnrolment, Student
 
 log = logging.getLogger("students")
 
@@ -223,6 +223,60 @@ def cohort(request):
         "events": [e for e in events_mod.split_upcoming_past(request.student)[0]
                    if e.scope == "cohort" and e.scope_id == str(c.pk)],
     })
+
+
+# ---- Help desk ---------------------------------------------------------------
+def _course_choices(student):
+    out = []
+    for cid in student.enrolments.values_list("course_id", flat=True):
+        c = catalogue.by_id(cid)
+        if c:
+            out.append((cid, c["title"]))
+    return out
+
+
+@onboarded_required
+def help_home(request):
+    s = request.student
+    staff = request.user.is_staff
+    form = HelpThreadForm(request.POST or None, course_choices=_course_choices(s))
+    if request.method == "POST" and form.is_valid():
+        t = HelpThread.objects.create(student=s, subject=form.cleaned_data["subject"],
+                                      course_id=form.cleaned_data["course_id"])
+        t.replies.create(author_email=request.user.email, author_name=s.display_name,
+                         from_staff=False, body=form.cleaned_data["body"])
+        audit(request, "help_thread_opened", s, f"{t.pk}")
+        messages.success(request, "Your question has been sent. A tutor will reply here.")
+        return redirect("help_thread", pk=t.pk)
+    mine = list(s.help_threads.all())
+    queue = list(HelpThread.objects.exclude(status="closed").select_related("student")) if staff else []
+    return render(request, "students/help.html", {"form": form, "mine": mine, "queue": queue, "staff": staff})
+
+
+@onboarded_required
+def help_thread(request, pk):
+    s = request.student
+    staff = request.user.is_staff
+    t = get_object_or_404(HelpThread, pk=pk)
+    if t.student_id != s.id and not staff:
+        raise Http404
+    form = HelpReplyForm(request.POST or None)
+    if request.method == "POST":
+        if "close" in request.POST:
+            t.status = "closed"; t.save(update_fields=["status", "updated_at"])
+            audit(request, "help_thread_closed", t.student, f"{t.pk}")
+            messages.success(request, "Marked as resolved.")
+            return redirect("help_thread", pk=t.pk)
+        if form.is_valid():
+            t.replies.create(author_email=request.user.email, author_name=(s.display_name if not staff else request.user.email),
+                             from_staff=staff, body=form.cleaned_data["body"])
+            t.status = "answered" if staff else "open"
+            t.save(update_fields=["status", "updated_at"])
+            audit(request, "help_reply", t.student, f"{t.pk} {'staff' if staff else 'learner'}")
+            return redirect("help_thread", pk=t.pk)
+    c = catalogue.by_id(t.course_id) if t.course_id else None
+    return render(request, "students/help_thread.html", {"t": t, "form": form, "staff": staff, "course": c,
+                                                         "replies": list(t.replies.all())})
 
 
 def learn_link(course_id):
