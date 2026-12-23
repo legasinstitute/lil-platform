@@ -1,0 +1,20 @@
+{% extends "console/base.html" %}
+{% block title %}{{ p.title }}{% endblock %}
+{% block content %}
+<p class="meta"><a href="{% url 'academics' %}">← Academics</a></p>
+<h1>{{ p.title }} {% if p.status == 'open' %}<span class="tag ok">Open</span>{% else %}<span class="tag">Coming</span>{% endif %}</h1>
+<p class="lead">{{ p.summary }}</p>
+<dl class="verify-facts">
+  <dt>School</dt><dd>{{ p.school }}</dd>
+  <dt>Entry</dt><dd>{{ p.entry|default:"—" }}</dd>
+  {% if p.weeks %}<dt>Length</dt><dd>{{ p.weeks }} weeks</dd>{% endif %}
+</dl>
+{% if p.courses %}
+<h2>Courses</h2>
+<ol class="thread">{% for c in p.courses %}<li class="msg msg-learner"><code>{{ c }}</code></li>{% endfor %}</ol>
+{% elif p.planned %}
+<h2>Planned modules</h2>
+<ol class="thread">{% for m in p.planned %}<li class="msg msg-learner">{{ m }}</li>{% endfor %}</ol>
+{% endif %}
+{% if p.capstone %}<h2>Capstone</h2><p>{{ p.capstone }}</p>{% endif %}
+{% endblock %}

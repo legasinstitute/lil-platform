@@ -4,6 +4,7 @@ from . import catalogue, perms
 # Area -> (url name, nav label). Only areas with a landing view in this increment appear.
 NAV = [
     ("people", "people", "People"),
+    ("academics", "academics", "Academics"),
     ("audit", "audit", "Audit log"),
 ]
 

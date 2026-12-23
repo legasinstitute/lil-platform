@@ -21,6 +21,8 @@ urlpatterns = [
     path("people/<int:pk>/grant/<int:gid>/remove/", views.grant_remove, name="grant_remove"),
     path("people/<int:pk>/role/", views.role_apply, name="role_apply"),
 
+    path("academics/", views.academics_list, name="academics"),
+    path("academics/<slug:pid>/", views.academics_path, name="academics_path"),
     path("roles/", views.roles, name="roles"),
     path("audit/", views.audit_log, name="audit"),
     path("queue/", views.queue, name="queue"),

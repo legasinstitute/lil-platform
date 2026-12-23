@@ -6,6 +6,7 @@ WORKDIR /app
 COPY console/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY console /app
+COPY content/paths.yaml /app/catalogue.yaml
 RUN CONSOLE_BUILD=1 python3 manage.py collectstatic --noinput -v 0 && rm -f /app/test.sqlite3 && chown -R console /app/staticfiles
 USER console
 EXPOSE 8000
