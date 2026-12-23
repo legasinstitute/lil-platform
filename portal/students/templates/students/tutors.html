@@ -1,0 +1,27 @@
+{% extends "students/base.html" %}
+{% block title %}Tutors{% endblock %}
+{% block content %}
+<h1>Your tutors</h1>
+<p class="lead">LIL tutors are working professionals who help you when you get stuck. Each one covers specific
+courses and paths — reach them through the help channel or a live session.</p>
+{% if directory %}
+<div class="tutor-grid">
+  {% for row in directory %}
+  <article class="tutor-card">
+    <div class="tutor-head">
+      <span class="avatar" aria-hidden="true">{{ row.tutor.initials }}</span>
+      <div>
+        <h2>{{ row.tutor.name }}</h2>
+        {% if row.tutor.headline %}<p class="meta">{{ row.tutor.headline }}</p>{% endif %}
+      </div>
+    </div>
+    {% if row.tutor.bio %}<p>{{ row.tutor.bio }}</p>{% endif %}
+    {% if row.covers %}<p class="meta"><strong>Covers:</strong> {{ row.covers|join:", " }}</p>{% endif %}
+    {% if row.tutor.contact %}<p class="meta"><strong>Reach them:</strong> {{ row.tutor.contact }}</p>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="note">Tutors are being assigned. Check back soon — in the meantime, use the help channel for any question.</p>
+{% endif %}
+{% endblock %}

@@ -7,6 +7,18 @@
 <p class="meta">{{ c.weeks }} weeks · {{ c.award }} · part of {% for p in in_paths %}{{ p.title }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
 {% if c.outcomes %}<h2>What you will be able to do</h2><ul>{% for o in c.outcomes %}<li>{{ o }}</li>{% endfor %}</ul>{% endif %}
 
+{% if tutors %}
+<section class="tutors-on-course">
+<h2>{% if tutors|length == 1 %}Your tutor{% else %}Your tutors{% endif %} for this course</h2>
+<div class="tutor-grid">{% for t in tutors %}<article class="tutor-card small">
+<div class="tutor-head"><span class="avatar" aria-hidden="true">{{ t.initials }}</span>
+<div><h3>{{ t.name }}</h3>{% if t.headline %}<p class="meta">{{ t.headline }}</p>{% endif %}</div></div>
+{% if t.contact %}<p class="meta"><strong>Reach them:</strong> {{ t.contact }}</p>{% endif %}
+</article>{% endfor %}</div>
+<p class="meta"><a href="{% url 'tutors' %}">All tutors</a></p>
+</section>
+{% endif %}
+
 {% if e %}
 <progress class="progress big" max="100" value="{{ e.percent }}" aria-label="{{ e.percent }}% complete"></progress>
 <p class="meta">{% if e.completed_at %}Completed on {{ e.completed_at|date:"j F Y" }}{% else %}{{ e.percent }}% complete{% endif %}</p>

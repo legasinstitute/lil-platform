@@ -3,7 +3,8 @@ from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import format_html
 
-from .models import AuditEvent, Certificate, Document, Enrolment, Event, PathEnrolment, Student
+from .models import (AuditEvent, Certificate, Document, Enrolment, Event, PathEnrolment,
+                     Student, Tutor, TutorAssignment)
 
 
 class DocumentInline(admin.TabularInline):
@@ -172,3 +173,20 @@ class EventAdmin(admin.ModelAdmin):
     def cancel_selected(self, request, queryset):
         n = queryset.filter(cancelled_at__isnull=True).update(cancelled_at=timezone.now())
         self.message_user(request, f"Cancelled {n} session(s).")
+
+
+class TutorAssignmentInline(admin.TabularInline):
+    model = TutorAssignment
+    extra = 1
+
+
+@admin.register(Tutor)
+class TutorAdmin(admin.ModelAdmin):
+    list_display = ["name", "headline", "active", "assignment_count"]
+    list_filter = ["active"]
+    search_fields = ["name", "headline", "user__email"]
+    inlines = [TutorAssignmentInline]
+
+    @admin.display(description="covers")
+    def assignment_count(self, obj):
+        return obj.assignments.count()
