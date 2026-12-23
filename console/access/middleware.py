@@ -21,6 +21,9 @@ class CloudflareAccessGate:
         self.get_response = get_response
 
     def __call__(self, request):
+        # The health probe runs inside the private network without Cloudflare in front of it.
+        if request.path == "/healthz":
+            return self.get_response(request)
         if settings.REQUIRE_CF_ACCESS:
             email = request.META.get(self.HEADER, "").lower()
             if not email or not Person.objects.filter(email__iexact=email, suspended_at__isnull=True).exists():
