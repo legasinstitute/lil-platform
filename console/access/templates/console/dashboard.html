@@ -1,0 +1,14 @@
+{% extends "console/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Welcome{% if person %}, {{ person.name }}{% endif %}</h1>
+<p class="lead">This is what you can do in the Console. Every page is filtered to your permissions.</p>
+{% if unresolved %}<p class="flash error"><a href="{% url 'queue' %}">{{ unresolved }} change(s) need attention in the action queue.</a></p>{% endif %}
+<div class="grid">
+  {% for c in cards %}<article class="card"><h2>{{ c.label }}</h2>
+  {% if c.area == 'people' %}<p><a class="btn ghost small" href="{% url 'people' %}">Open people</a></p>
+  {% elif c.area == 'audit' %}<p><a class="btn ghost small" href="{% url 'audit' %}">Open audit log</a></p>
+  {% else %}<p class="meta">Available in a later increment.</p>{% endif %}
+  </article>{% endfor %}
+</div>
+{% endblock %}

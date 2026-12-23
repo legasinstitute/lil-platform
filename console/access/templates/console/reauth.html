@@ -1,0 +1,10 @@
+{% extends "console/base.html" %}
+{% block title %}Confirm it's you{% endblock %}
+{% block content %}
+<h1>Confirm it's you</h1>
+<p class="lead">This is a high-risk action, so we need to confirm your session is recent.</p>
+<form method="post" action="{% url 'reauth' %}">{% csrf_token %}
+<p>By continuing you confirm you are still {{ person.name }}.</p>
+<button class="btn" type="submit">Confirm and continue</button>
+</form>
+{% endblock %}

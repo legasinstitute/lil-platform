@@ -1,0 +1,10 @@
+{% extends "console/base.html" %}
+{% block title %}Audit log{% endblock %}
+{% block content %}
+<h1>Audit log</h1>
+<p class="lead">Append-only and hash-chained. {% if chain_ok %}<span class="tag ok">Chain verified</span>{% else %}<span class="tag bad">Chain broken at #{{ bad_seq }}</span>{% endif %}</p>
+<table class="data"><thead><tr><th>#</th><th>When</th><th>Who</th><th>Action</th><th>Target</th></tr></thead><tbody>
+{% for e in entries %}<tr><td>{{ e.seq }}</td><td>{{ e.at|date:"j M H:i:s" }}</td><td>{{ e.actor_email }}</td>
+<td><code>{{ e.action }}</code></td><td>{{ e.target }}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

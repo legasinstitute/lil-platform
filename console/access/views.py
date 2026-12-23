@@ -1,0 +1,217 @@
+"""Console views (Increment 1 — access core): dashboard, people, grants, roles, audit, action queue."""
+from __future__ import annotations
+
+from django.contrib import messages
+from django.http import Http404, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
+from django.views.decorators.http import require_GET, require_POST
+
+from . import audit, catalogue, changes, perms
+from .models import AuditEntry, ChangeRecord, Grant, Person, Role
+
+
+def _ip(request):
+    xff = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    return xff.split(",")[0].strip() if xff else request.META.get("REMOTE_ADDR")
+
+
+def healthz(request):
+    return HttpResponse("ok", content_type="text/plain")
+
+
+def goodbye(request):
+    return render(request, "console/goodbye.html", {})
+
+
+def login_required_person(view):
+    def wrapped(request, *args, **kwargs):
+        if request.person is None:
+            return redirect("login")
+        return view(request, *args, **kwargs)
+    wrapped.__name__ = view.__name__
+    return wrapped
+
+
+@login_required_person
+def dashboard(request):
+    p = request.person
+    areas = perms.allowed_areas(p)
+    cards = [{"area": a, "label": catalogue.area_label(a)} for a, _ in catalogue.AREAS if a in areas]
+    unresolved = ChangeRecord.objects.filter(status__in=["failed", "pending"]).count() \
+        if perms.has_perm(p, "console.settings.edit") or p.is_owner else 0
+    return render(request, "console/dashboard.html", {"cards": cards, "unresolved": unresolved})
+
+
+# --- re-auth (high-risk gate) ---
+@login_required_person
+def reauth(request):
+    if request.method == "POST":
+        request.session["reauth_at"] = timezone.now().timestamp()
+        audit.record(request.person.email, "console.reauth", "", {}, _ip(request))
+        nxt = request.session.pop("reauth_next", "/")
+        return redirect(nxt)
+    return render(request, "console/reauth.html", {"next": request.session.get("reauth_next", "/")})
+
+
+# --- People ---
+@perms.require("people.view")
+def people(request):
+    audit.record(request.person.email, "people.view", "list", {}, _ip(request))
+    rows = Person.objects.all()
+    return render(request, "console/people.html", {"people": rows})
+
+
+@perms.require("people.view")
+def person_detail(request, pk):
+    target = get_object_or_404(Person, pk=pk)
+    audit.record(request.person.email, "people.view", f"person:{target.email}", {}, _ip(request))
+    grants = list(target.grants.all())
+    can_grant = perms.has_perm(request.person, "people.grant")
+    return render(request, "console/person.html", {
+        "target": target, "grants": grants, "can_grant": can_grant,
+        "roles": Role.objects.all(), "catalogue_by_area": catalogue.by_area(), "scope_types": _scope_types()})
+
+
+def _scope_types():
+    from .models import SCOPE_TYPES
+    return SCOPE_TYPES
+
+
+@perms.require("people.invite")
+@require_POST
+def person_invite(request):
+    email = (request.POST.get("email") or "").strip().lower()
+    name = (request.POST.get("name") or "").strip()
+    if not email or not name:
+        messages.error(request, "Email and name are required.")
+        return redirect("people")
+    if Person.objects.filter(email__iexact=email).exists():
+        messages.error(request, "That person already has access.")
+        return redirect("people")
+    p = Person.objects.create(email=email, name=name, invited_by=request.person.email)
+    changes.apply_change(request.person.email, "people", "invite", "authentik",
+                         target=email, after={"email": email, "name": name}, ip=_ip(request))
+    messages.success(request, f"Invited {name}.")
+    return redirect("person_detail", pk=p.pk)
+
+
+@perms.require("people.suspend")
+@require_POST
+def person_suspend(request, pk):
+    target = get_object_or_404(Person, pk=pk)
+    if target.is_owner:
+        messages.error(request, "Owners cannot be suspended.")
+        return redirect("person_detail", pk=pk)
+    restoring = target.suspended_at is not None
+    target.suspended_at = None if restoring else timezone.now()
+    target.save(update_fields=["suspended_at"])
+    changes.apply_change(request.person.email, "people", "restore" if restoring else "suspend",
+                         "authentik", target=target.email,
+                         after={"authentik_pk": None, "email": target.email}, ip=_ip(request))
+    messages.success(request, f"{'Restored' if restoring else 'Suspended'} {target.name}.")
+    return redirect("person_detail", pk=pk)
+
+
+@perms.require("people.grant")
+@require_POST
+def grant_add(request, pk):
+    target = get_object_or_404(Person, pk=pk)
+    perm = request.POST.get("permission", "")
+    if not catalogue.exists(perm):
+        raise Http404
+    if perm == "people.grant_owner" and not request.person.is_owner:
+        messages.error(request, "Only an Owner can grant Owner.")
+        return redirect("person_detail", pk=pk)
+    scope_type = request.POST.get("scope_type", "")
+    scope_id = (request.POST.get("scope_id") or "").strip()
+    expires = request.POST.get("expires_at") or None
+    g, created = Grant.objects.get_or_create(
+        person=target, permission=perm, scope_type=scope_type, scope_id=scope_id,
+        defaults={"granted_by": request.person.email, "expires_at": expires or None})
+    if not created:
+        messages.info(request, "That grant already exists.")
+    else:
+        audit.record(request.person.email, "people.grant", f"{target.email}:{perm}",
+                     {"scope": f"{scope_type}:{scope_id}", "expires": expires}, _ip(request))
+        messages.success(request, f"Granted {perm}.")
+    return redirect("person_detail", pk=pk)
+
+
+@perms.require("people.grant")
+@require_POST
+def grant_remove(request, pk, gid):
+    target = get_object_or_404(Person, pk=pk)
+    g = get_object_or_404(Grant, pk=gid, person=target)
+    perm = g.permission
+    g.delete()
+    audit.record(request.person.email, "people.grant.remove", f"{target.email}:{perm}", {}, _ip(request))
+    messages.success(request, f"Removed {perm}.")
+    return redirect("person_detail", pk=pk)
+
+
+@perms.require("people.grant")
+@require_POST
+def role_apply(request, pk):
+    target = get_object_or_404(Person, pk=pk)
+    role = get_object_or_404(Role, pk=request.POST.get("role"))
+    added = 0
+    for perm in role.permissions:
+        if perm == "people.grant_owner" and not request.person.is_owner:
+            continue
+        _, created = Grant.objects.get_or_create(
+            person=target, permission=perm, scope_type="", scope_id="",
+            defaults={"granted_by": request.person.email, "from_role": role.name})
+        added += 1 if created else 0
+    audit.record(request.person.email, "people.role.apply", target.email,
+                 {"role": role.name, "added": added}, _ip(request))
+    messages.success(request, f"Applied role {role.name} ({added} new grants).")
+    return redirect("person_detail", pk=pk)
+
+
+@perms.require("people.grant_owner")
+@require_POST
+def owner_toggle(request, pk):
+    target = get_object_or_404(Person, pk=pk)
+    if target.is_owner:
+        if Person.objects.filter(is_owner=True).count() <= 1:
+            messages.error(request, "The last Owner cannot be removed.")
+            return redirect("person_detail", pk=pk)
+        target.is_owner = False
+    else:
+        target.is_owner = True
+    target.save(update_fields=["is_owner"])
+    audit.record(request.person.email, "people.grant_owner",
+                 target.email, {"is_owner": target.is_owner}, _ip(request))
+    messages.success(request, f"{'Made' if target.is_owner else 'Removed'} Owner: {target.name}.")
+    return redirect("person_detail", pk=pk)
+
+
+# --- Roles ---
+@perms.require("console.roles.edit")
+def roles(request):
+    return render(request, "console/roles.html", {"roles": Role.objects.all()})
+
+
+# --- Audit ---
+@perms.require("audit.view")
+def audit_log(request):
+    entries = AuditEntry.objects.all()[:500]
+    ok, bad = audit.verify_chain()
+    return render(request, "console/audit.html", {"entries": entries, "chain_ok": ok, "bad_seq": bad})
+
+
+# --- Action queue ---
+@perms.require("console.settings.edit")
+def queue(request):
+    items = ChangeRecord.objects.filter(status__in=["failed", "pending", "scheduled"])
+    return render(request, "console/queue.html", {"items": items})
+
+
+@perms.require("console.settings.edit")
+@require_POST
+def queue_retry(request, pk):
+    cr = get_object_or_404(ChangeRecord, pk=pk)
+    changes.retry(cr, _ip(request))
+    messages.success(request, "Retried." if cr.status == "applied" else f"Still failing: {cr.error}")
+    return redirect("queue")
