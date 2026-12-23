@@ -251,3 +251,47 @@ class CloudflareGateTests(TestCase):
         r = self.client.get("/", HTTP_HOST="console.legasinstitute.com",
                              HTTP_CF_ACCESS_AUTHENTICATED_USER_EMAIL="owner@legasinstitute.com")
         self.assertEqual(r.status_code, 200)
+
+
+from django.test import override_settings as _ovr2
+_CAT = __import__("os").path.join(__import__("os").path.dirname(__file__), "..", "..", "content", "paths.yaml")
+
+
+@_ovr2(CATALOGUE_PATH=_CAT)
+class AcademicsTests(TestCase):
+    def setUp(self):
+        from access import academics
+        academics._data.cache_clear()
+
+    def test_academics_hidden_without_permission(self):
+        u, p = make_person()
+        self.client.force_login(u)
+        self.assertEqual(self.client.get("/academics/").status_code, 404)
+
+    def test_academics_lists_paths_for_permitted_viewer(self):
+        u, p = make_person()
+        Grant.objects.create(person=p, permission="academics.view")
+        self.client.force_login(u)
+        r = self.client.get("/academics/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Digital Foundations")
+        self.assertContains(r, "Paths &amp; courses")
+
+    def test_path_detail(self):
+        u, p = make_person(owner=True)
+        self.client.force_login(u)
+        r = self.client.get("/academics/foundations/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "digital-essentials")
+
+    def test_unknown_path_404(self):
+        u, p = make_person(owner=True)
+        self.client.force_login(u)
+        self.assertEqual(self.client.get("/academics/nope/").status_code, 404)
+
+    def test_counts(self):
+        from access import academics
+        academics._data.cache_clear()
+        c = academics.counts()
+        self.assertGreaterEqual(c["paths"], 20)
+        self.assertGreaterEqual(c["open"], 1)

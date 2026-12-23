@@ -8,6 +8,7 @@
   {% for c in cards %}<article class="card"><h2>{{ c.label }}</h2>
   {% if c.area == 'people' %}<p><a class="btn ghost small" href="{% url 'people' %}">Open people</a></p>
   {% elif c.area == 'audit' %}<p><a class="btn ghost small" href="{% url 'audit' %}">Open audit log</a></p>
+  {% elif c.area == 'academics' %}<p><a class="btn ghost small" href="{% url 'academics' %}">Open academics</a></p>
   {% else %}<p class="meta">Available in a later increment.</p>{% endif %}
   </article>{% endfor %}
 </div>

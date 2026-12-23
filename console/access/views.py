@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import audit, catalogue, changes, perms
+from . import academics, audit, catalogue, changes, perms
 from .models import AuditEntry, ChangeRecord, Grant, Person, Role
 
 
@@ -202,6 +202,21 @@ def audit_log(request):
 
 
 # --- Action queue ---
+@perms.require("academics.view")
+def academics_list(request):
+    audit.record(request.person.email, "academics.view", "list", {}, _ip(request))
+    return render(request, "console/academics.html", {
+        "schools": academics.schools(), "counts": academics.counts()})
+
+
+@perms.require("academics.view")
+def academics_path(request, pid):
+    p = academics.path_by_id(pid)
+    if not p:
+        raise Http404
+    return render(request, "console/academics_path.html", {"p": p})
+
+
 @perms.require("console.settings.edit")
 def queue(request):
     items = ChangeRecord.objects.filter(status__in=["failed", "pending", "scheduled"])

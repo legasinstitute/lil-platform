@@ -1,0 +1,17 @@
+{% extends "console/base.html" %}
+{% block title %}Academics{% endblock %}
+{% block content %}
+<h1>Paths &amp; courses</h1>
+<p class="lead">The LIL curriculum — {{ counts.open }} open path{{ counts.open|pluralize }} ({{ counts.courses }} courses) and {{ counts.coming }} coming. The catalogue is defined in the repository; this is the live view of it.</p>
+{% for school, paths in schools.items %}
+<h2>{{ school }}</h2>
+<table class="data"><thead><tr><th>Path</th><th>Status</th><th>Entry</th><th>Courses / modules</th></tr></thead><tbody>
+{% for p in paths %}<tr>
+  <td><a href="{% url 'academics_path' p.id %}">{{ p.title }}</a></td>
+  <td>{% if p.status == 'open' %}<span class="tag ok">Open</span>{% else %}<span class="tag">Coming</span>{% endif %}</td>
+  <td>{{ p.entry|default:"—" }}</td>
+  <td class="meta">{% if p.courses %}{{ p.courses|length }} course{{ p.courses|length|pluralize }}{% elif p.planned %}{{ p.planned|length }} planned module{{ p.planned|length|pluralize }}{% endif %}</td>
+</tr>{% endfor %}
+</tbody></table>
+{% endfor %}
+{% endblock %}
