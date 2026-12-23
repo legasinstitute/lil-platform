@@ -1,0 +1,36 @@
+# Single sign-on for the LIL Console (console.legasinstitute.com).
+# The client secret is set on the server from CONSOLE_OIDC_SECRET by identity/scripts/ak_secrets.py, never from this repository.
+# Cloudflare Access is the outer gate; this OIDC application is the inner one. Console People must also
+# satisfy the staff passkey policy (identity/blueprints/45-lil-login-hardening.yaml) before they reach it.
+version: 1
+metadata:
+  name: LIL - Console single sign-on
+entries:
+  - model: authentik_providers_oauth2.oauth2provider
+    id: console-provider
+    identifiers: {name: lil-console}
+    attrs:
+      client_type: confidential
+      client_id: lil-console
+      redirect_uris:
+        - {matching_mode: strict, url: "https://console.legasinstitute.com/oidc/callback/", redirect_uri_type: authorization}
+        - {matching_mode: strict, url: "https://console.legasinstitute.com/goodbye/", redirect_uri_type: logout}
+      authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
+      invalidation_flow: !Find [authentik_flows.flow, [slug, default-invalidation-flow]]
+      signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+      sub_mode: hashed_user_id
+      include_claims_in_id_token: true
+      access_code_validity: minutes=1
+      access_token_validity: minutes=10
+      property_mappings:
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+  - model: authentik_core.application
+    identifiers: {slug: lil-console}
+    attrs:
+      name: LIL Console
+      provider: !KeyOf console-provider
+      meta_launch_url: https://console.legasinstitute.com/
+      meta_description: Staff command centre — people, access, learners and operations
+      policy_engine_mode: any
