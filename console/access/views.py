@@ -301,7 +301,9 @@ def learner_detail(request, number):
     audit.record(request.person.email, "learners.view", number, {}, _ip(request))
     return render(request, "console/learner.html", {
         "L": data, "number": number,
-        "may_exempt": perms.has_perm(request.person, "learners.exempt")})
+        "may_exempt": perms.has_perm(request.person, "learners.exempt"),
+        "may_moodle": perms.has_perm(request.person, "moodle.enrol"),
+        "courses": academics.courses()})
 
 
 @perms.require("learners.exempt")
@@ -344,3 +346,29 @@ def cohorts_list(request):
 @require_GET
 def events_list(request):
     return _roster(request, portal_client.events, "console/events.html", "events", "events")
+
+
+@perms.require("moodle.enrol")
+@require_POST
+def learner_moodle(request, number):
+    """Enrol or unenrol a learner in a Moodle course, applied to Moodle immediately via the pipeline."""
+    action = "unenrol" if request.POST.get("action") == "unenrol" else "enrol"
+    course = (request.POST.get("course") or "").strip()
+    if not course:
+        messages.error(request, "Pick a course.")
+        return redirect("learner_detail", number=number)
+    try:
+        L = portal_client.learner(number)
+    except portal_client.PortalUnavailable:
+        messages.error(request, "The learning-system link is offline; can't resolve the learner right now.")
+        return redirect("learner_detail", number=number)
+    if not L.get("found"):
+        raise Http404
+    cr = changes.apply_change(request.person.email, "moodle", action, "moodle",
+                              target=f"{number}:{course}",
+                              after={"email": L.get("email"), "course": course}, ip=_ip(request))
+    if cr.status == "applied":
+        messages.success(request, f"{'Enrolled in' if action == 'enrol' else 'Unenrolled from'} {course} on Moodle.")
+    else:
+        messages.error(request, f"Moodle {action} did not complete: {cr.error or cr.status}.")
+    return redirect("learner_detail", number=number)

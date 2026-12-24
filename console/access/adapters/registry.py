@@ -6,6 +6,7 @@ from django.conf import settings
 from .authentik import AuthentikAdapter
 from .base import Adapter
 from .cloudflare import CloudflareAccessAdapter
+from .moodle import MoodleAdapter
 from .portal import PortalAdapter
 
 
@@ -30,7 +31,12 @@ def adapter_for(system: str) -> Adapter:
     if system == "portal":
         from django.conf import settings as _s
         return PortalAdapter(dry_run=dry or not _s.PORTAL_INTERNAL_KEY)
-    if system == "console":
+    if system == "moodle":
+        return MoodleAdapter(dry_run=dry or not settings.MOODLE_WS_TOKEN, config={
+            "url": settings.MOODLE_WS_URL, "token": settings.MOODLE_WS_TOKEN})
+    if system in ("console", "zulip", "gatus"):
+        # console: Console-local only. zulip: the community platform isn't deployed yet.
+        # gatus: the status monitor is config-file driven (no runtime write API). All no-ops here;
+        # give them a real adapter when a live backend with a write API exists.
         return NullAdapter(dry_run=dry)
-    # moodle, zulip, gatus adapters arrive in later increments.
     return NullAdapter(dry_run=dry)

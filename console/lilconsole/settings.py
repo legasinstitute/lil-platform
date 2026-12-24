@@ -122,6 +122,10 @@ PORTAL_INTERNAL_URL = (f"http://{LEARN_PRIVATE_IP}:{PORTAL_INTERNAL_PORT}" if LE
 PORTAL_INTERNAL_KEY = env("PORTAL_INTERNAL_KEY", "")
 PORTAL_INTERNAL_TIMEOUT = int(env("PORTAL_INTERNAL_TIMEOUT", "8"))
 
+# Moodle Web Services (enrolment/account sync). Token is owner-created in Moodle; dry-run until set.
+MOODLE_WS_URL = env("MOODLE_WS_URL", "https://learn.legasinstitute.com")
+MOODLE_WS_TOKEN = env("MOODLE_WS_TOKEN", "")
+
 SESSION_COOKIE_SECURE = not RELAXED
 CSRF_COOKIE_SECURE = not RELAXED
 SESSION_COOKIE_NAME = "lilconsole_sessionid"

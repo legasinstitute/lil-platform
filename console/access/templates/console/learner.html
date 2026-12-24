@@ -36,5 +36,17 @@
   <span class="meta">Applies to the learning system immediately.</span>
 </form>
 {% endif %}
+
+{% if may_moodle %}
+<h2>Moodle enrolment</h2>
+<form method="post" action="{% url 'learner_moodle' L.student_number %}" class="row">{% csrf_token %}
+  <select name="course" aria-label="Course">
+    {% for c in courses %}<option value="{{ c }}">{{ c }}</option>{% endfor %}
+  </select>
+  <button class="btn" name="action" value="enrol">Enrol</button>
+  <button class="btn ghost" name="action" value="unenrol">Unenrol</button>
+  <span class="meta">Applies to Moodle immediately.</span>
+</form>
+{% endif %}
 {% endif %}
 {% endblock %}

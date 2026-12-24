@@ -46,6 +46,8 @@ services:
       CONSOLE_HOSTS: console.legasinstitute.com,console,localhost,127.0.0.1,${OPS_PRIVATE_IP:-}
       LEARN_PRIVATE_IP: ${LEARN_PRIVATE_IP:-}
       PORTAL_INTERNAL_KEY: ${PORTAL_INTERNAL_KEY:-}
+      MOODLE_WS_URL: ${MOODLE_WS_URL:-https://learn.legasinstitute.com}
+      MOODLE_WS_TOKEN: ${MOODLE_WS_TOKEN:-}
       CONSOLE_REQUIRE_CF_ACCESS: "1"
     depends_on:
       console-db: {condition: service_started}
