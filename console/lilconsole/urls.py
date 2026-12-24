@@ -26,6 +26,10 @@ urlpatterns = [
 
     path("academics/", views.academics_list, name="academics"),
     path("academics/<slug:pid>/", views.academics_path, name="academics_path"),
+    path("tutors/", views.tutors_list, name="tutors"),
+    path("cohorts/", views.cohorts_list, name="cohorts"),
+    path("events/", views.events_list, name="events"),
+
     path("roles/", views.roles, name="roles"),
     path("audit/", views.audit_log, name="audit"),
     path("queue/", views.queue, name="queue"),

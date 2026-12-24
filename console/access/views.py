@@ -7,7 +7,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import academics, audit, catalogue, changes, perms
+from . import academics, audit, catalogue, changes, perms, portal_client
 from .models import AuditEntry, ChangeRecord, Grant, Person, Role
 
 
@@ -62,7 +62,14 @@ def dashboard(request):
     cards = [{"area": a, "label": catalogue.area_label(a)} for a, _ in catalogue.AREAS if a in areas]
     unresolved = ChangeRecord.objects.filter(status__in=["failed", "pending"]).count() \
         if perms.has_perm(p, "console.settings.edit") or p.is_owner else 0
-    return render(request, "console/dashboard.html", {"cards": cards, "unresolved": unresolved})
+    overview, overview_offline = None, False
+    if perms.has_perm(p, "learners.view"):
+        try:
+            overview = portal_client.overview()
+        except portal_client.PortalUnavailable:
+            overview_offline = True
+    return render(request, "console/dashboard.html", {"cards": cards, "unresolved": unresolved,
+        "overview": overview, "overview_offline": overview_offline})
 
 
 # --- re-auth (high-risk gate) ---
@@ -259,7 +266,6 @@ def queue_retry(request, pk):
 
 
 # --- Learners: live reads from the portal, exemption write through the pipeline (ADR 0004) ---
-from . import portal_client  # noqa: E402
 
 
 @perms.require("learners.view")
@@ -310,3 +316,31 @@ def learner_exempt(request, number):
     else:
         messages.error(request, f"Could not update exemption: {cr.error or cr.status}.")
     return redirect("learner_detail", number=number)
+
+
+# --- Live rosters: tutors, cohorts, events (read-only, live from the portal) ---
+def _roster(request, fetch, template, key, area):
+    audit.record(request.person.email, f"{area}.view", "list", {}, _ip(request))
+    try:
+        data = fetch()
+        return render(request, template, {key: data.get(key, []), "offline": False})
+    except portal_client.PortalUnavailable:
+        return render(request, template, {key: [], "offline": True})
+
+
+@perms.require("tutors.view")
+@require_GET
+def tutors_list(request):
+    return _roster(request, portal_client.tutors, "console/tutors.html", "tutors", "tutors")
+
+
+@perms.require("cohorts.view")
+@require_GET
+def cohorts_list(request):
+    return _roster(request, portal_client.cohorts, "console/cohorts.html", "cohorts", "cohorts")
+
+
+@perms.require("events.view")
+@require_GET
+def events_list(request):
+    return _roster(request, portal_client.events, "console/events.html", "events", "events")

@@ -1,0 +1,17 @@
+{% extends "console/base.html" %}
+{% block title %}Events{% endblock %}
+{% block content %}
+<h1>Events &amp; sessions</h1>
+{% if offline %}<p class="lead">The live link to the learning system is not reachable right now.</p>
+{% else %}
+<p class="lead">{{ events|length }} event{{ events|length|pluralize }} — live.</p>
+<table class="data"><thead><tr><th>Title</th><th>Kind</th><th>Scope</th><th>Starts</th><th>Status</th><th>Recording</th></tr></thead><tbody>
+{% for e in events %}<tr>
+  <td>{{ e.title }}</td><td class="meta">{{ e.kind }}</td><td class="meta">{{ e.scope }}{% if e.scope_id %}:{{ e.scope_id }}{% endif %}</td>
+  <td class="meta">{{ e.starts_at }}</td>
+  <td>{% if e.cancelled %}<span class="tag">Cancelled</span>{% else %}<span class="tag ok">Scheduled</span>{% endif %}</td>
+  <td class="meta">{% if e.has_recording %}Yes{% else %}—{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="6" class="meta">No events.</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endblock %}

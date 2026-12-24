@@ -1,0 +1,16 @@
+{% extends "console/base.html" %}
+{% block title %}Cohorts{% endblock %}
+{% block content %}
+<h1>Cohorts</h1>
+{% if offline %}<p class="lead">The live link to the learning system is not reachable right now.</p>
+{% else %}
+<p class="lead">{{ cohorts|length }} cohort{{ cohorts|length|pluralize }} — live.</p>
+<table class="data"><thead><tr><th>Name</th><th>Path</th><th>Members</th><th>Starts</th><th>Status</th></tr></thead><tbody>
+{% for c in cohorts %}<tr>
+  <td>{{ c.name }}</td><td class="meta">{{ c.path_id|default:"—" }}</td><td class="meta">{{ c.members }}</td>
+  <td class="meta">{{ c.starts_on|default:"—" }}</td>
+  <td>{% if c.active %}<span class="tag ok">Active</span>{% else %}<span class="tag">Inactive</span>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5" class="meta">No cohorts.</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endblock %}

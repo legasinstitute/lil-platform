@@ -494,3 +494,66 @@ class PortalAdapterTests(TestCase):
             out = PortalAdapter(dry_run=False)._set_exempt(cr)
         m.assert_called_once_with("LIL-1", True, "o@legasinstitute.com")
         self.assertTrue(out["ok"])
+
+
+class RosterViewTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command("seed_roles")
+
+    def _login_with(self, *perms_):
+        u, p = make_person()
+        for perm in perms_:
+            Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_each_roster_hidden_without_permission(self):
+        u, p = make_person()
+        self.client.force_login(u)
+        for path in ("/tutors/", "/cohorts/", "/events/"):
+            self.assertEqual(self.client.get(path).status_code, 404, path)
+
+    def test_tutors_live(self):
+        from unittest import mock
+        self._login_with("tutors.view")
+        payload = {"tutors": [{"name": "Mr Bah", "headline": "Networks", "contact": "bah@x.test", "covers": []}]}
+        with mock.patch("access.portal_client.tutors", return_value=payload):
+            r = self.client.get("/tutors/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Mr Bah")
+
+    def test_cohorts_offline(self):
+        from access import portal_client
+        self._login_with("cohorts.view")
+        with self.settings(PORTAL_INTERNAL_URL="", PORTAL_INTERNAL_KEY=""):
+            r = self.client.get("/cohorts/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "not reachable")
+
+    def test_events_live(self):
+        from unittest import mock
+        self._login_with("events.view")
+        payload = {"events": [{"title": "Kickoff", "kind": "live", "scope": "cohort", "scope_id": "1",
+                   "starts_at": "2026-02-01T10:00:00+00:00", "cancelled": False, "has_recording": False}]}
+        with mock.patch("access.portal_client.events", return_value=payload):
+            r = self.client.get("/events/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Kickoff")
+
+    def test_dashboard_shows_live_overview(self):
+        from unittest import mock
+        self._login_with("learners.view")
+        ov = {"learners": 12, "onboarded": 9, "enrolments": 30, "completions": 7,
+              "certificates": 4, "cohorts": 2, "tutors": 3, "events_upcoming": 1, "help_open": 0}
+        with mock.patch("access.portal_client.overview", return_value=ov):
+            r = self.client.get("/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "12")  # learner count
+
+    def test_dashboard_overview_offline_is_graceful(self):
+        self._login_with("learners.view")
+        with self.settings(PORTAL_INTERNAL_URL="", PORTAL_INTERNAL_KEY=""):
+            r = self.client.get("/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "offline")

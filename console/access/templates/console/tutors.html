@@ -1,0 +1,15 @@
+{% extends "console/base.html" %}
+{% block title %}Tutors{% endblock %}
+{% block content %}
+<h1>Tutors</h1>
+{% if offline %}<p class="lead">The live link to the learning system is not reachable right now.</p>
+{% else %}
+<p class="lead">{{ tutors|length }} active tutor{{ tutors|length|pluralize }} — live.</p>
+<table class="data"><thead><tr><th>Name</th><th>Headline</th><th>Contact</th><th>Covers</th></tr></thead><tbody>
+{% for t in tutors %}<tr>
+  <td>{{ t.name }}</td><td class="meta">{{ t.headline|default:"—" }}</td><td class="meta">{{ t.contact|default:"—" }}</td>
+  <td class="meta">{% for c in t.covers %}{{ c.scope }}:{{ c.id }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
+</tr>{% empty %}<tr><td colspan="4" class="meta">No tutors.</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endblock %}
