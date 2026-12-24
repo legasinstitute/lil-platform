@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from django.views.decorators.csrf import csrf_exempt
+from django.db.models import Q
 
 from . import catalogue, certificates, cohorts as cohorts_mod, events as events_mod, paths, tutors as tutors_mod, vault
 from .forms import DocumentForm, HelpReplyForm, HelpThreadForm, OnboardingForm, ProfileForm
@@ -624,3 +625,123 @@ def privacy(request):
 
 def terms(request):
     return render(request, "students/terms.html")
+
+
+# ============================================================================
+# Console internal API — live reads/writes for the LIL Console (ADR 0004).
+# Server-to-server over the private network only (X-LIL-Key, no CF-Connecting-IP).
+# ============================================================================
+def _learner_card(s):
+    done = s.enrolments.filter(completed_at__isnull=False).count()
+    total = s.enrolments.count()
+    cohort = s.cohort_memberships.select_related("cohort").first()
+    return {"student_number": s.student_number, "name": s.display_name, "email": s.user.email if s.user_id else "",
+            "onboarded": s.onboarded, "country": s.country, "city": s.city,
+            "foundations_exempt": s.foundations_exempt, "courses_enrolled": total, "courses_complete": done,
+            "cohort": cohort.cohort.name if cohort else "", "joined": s.onboarded_at.isoformat() if s.onboarded_at else None}
+
+
+@require_GET
+def internal_console_overview(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Cohort, Event, Tutor
+    return JsonResponse({
+        "learners": Student.objects.count(),
+        "onboarded": Student.objects.filter(onboarded_at__isnull=False).count(),
+        "enrolments": Enrolment.objects.count(),
+        "completions": Enrolment.objects.filter(completed_at__isnull=False).count(),
+        "certificates": Certificate.objects.filter(revoked_at__isnull=True).count(),
+        "cohorts": Cohort.objects.filter(active=True).count(),
+        "tutors": Tutor.objects.filter(active=True).count(),
+        "events_upcoming": Event.objects.filter(starts_at__gte=timezone.now(), cancelled_at__isnull=True).count(),
+        "help_open": HelpThread.objects.exclude(status="closed").count(),
+    })
+
+
+@require_GET
+def internal_console_learners(request):
+    if not _internal_ok(request):
+        raise Http404
+    q = (request.GET.get("q") or "").strip()
+    limit = min(int(request.GET.get("limit", 50)), 200)
+    offset = int(request.GET.get("offset", 0))
+    qs = Student.objects.select_related("user").order_by("-onboarded_at", "student_number")
+    if q:
+        qs = qs.filter(Q(student_number__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q)
+                       | Q(user__email__icontains=q))
+    total = qs.count()
+    rows = [_learner_card(s) for s in qs[offset:offset + limit]]
+    return JsonResponse({"total": total, "limit": limit, "offset": offset, "learners": rows})
+
+
+@require_GET
+def internal_console_learner(request):
+    if not _internal_ok(request):
+        raise Http404
+    s = Student.objects.filter(student_number=(request.GET.get("number") or "").strip()).select_related("user").first()
+    if not s:
+        return JsonResponse({"found": False}, status=404)
+    enrolments = [{"course": e.course_id, "title": (catalogue.by_id(e.course_id) or {}).get("title", e.course_id),
+                   "percent": e.percent, "complete": e.completed_at is not None} for e in s.enrolments.all()]
+    certs = [{"code": c.code, "kind": c.get_kind_display(), "subject": c.subject_title, "valid": c.valid}
+             for c in s.certificates.all()]
+    cohort = s.cohort_memberships.select_related("cohort").first()
+    card = _learner_card(s)
+    card.update({"found": True, "full_name": s.full_name, "enrolments": enrolments, "certificates": certs,
+                 "paths_joined": list(s.path_enrolments.values_list("path_id", flat=True)),
+                 "cohort": cohort.cohort.name if cohort else "", "help_threads": s.help_threads.count(),
+                 "foundations_exempt_by": s.foundations_exempt_by})
+    return JsonResponse(card)
+
+
+@csrf_exempt
+@require_POST
+def internal_console_exempt(request):
+    if not _internal_ok(request):
+        raise Http404
+    body = json.loads(request.body or "{}")
+    s = Student.objects.filter(student_number=(body.get("number") or "").strip()).first()
+    if not s:
+        return JsonResponse({"ok": False, "error": "no such learner"}, status=404)
+    on = bool(body.get("exempt", True))
+    s.foundations_exempt = on
+    s.foundations_exempt_by = body.get("by", "console") if on else ""
+    s.save(update_fields=["foundations_exempt", "foundations_exempt_by"])
+    AuditEvent.objects.create(actor=body.get("by", "console"),
+                              action="foundations_exempted" if on else "foundations_exemption_removed", student=s)
+    return JsonResponse({"ok": True, "foundations_exempt": s.foundations_exempt})
+
+
+@require_GET
+def internal_console_tutors(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Tutor
+    rows = []
+    for t in Tutor.objects.filter(active=True).prefetch_related("assignments"):
+        rows.append({"name": t.name, "headline": t.headline, "contact": t.contact,
+                     "covers": [{"scope": a.scope, "id": a.scope_id} for a in t.assignments.all()]})
+    return JsonResponse({"tutors": rows})
+
+
+@require_GET
+def internal_console_cohorts(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Cohort
+    rows = [{"id": c.pk, "name": c.name, "path_id": c.path_id, "members": c.member_count,
+             "starts_on": c.starts_on.isoformat() if c.starts_on else None, "active": c.active}
+            for c in Cohort.objects.all()]
+    return JsonResponse({"cohorts": rows})
+
+
+@require_GET
+def internal_console_events(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Event
+    rows = [{"id": e.pk, "title": e.title, "kind": e.kind, "scope": e.scope, "scope_id": e.scope_id,
+             "starts_at": e.starts_at.isoformat(), "cancelled": e.cancelled, "has_recording": bool(e.recording_url)}
+            for e in Event.objects.all()[:200]]
+    return JsonResponse({"events": rows})

@@ -720,3 +720,62 @@ class HelpDeskTests(TestCase):
         HelpThread.objects.create(student=so, subject="Someone elses")
         self.client.force_login(ul)
         self.assertNotContains(self.client.get("/help/"), "Someone elses")
+
+
+@override_settings(FILE_KEY=KEY)
+class ConsoleInternalAPITests(TestCase):
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+
+    def test_requires_key_and_refuses_via_tunnel(self):
+        self.assertEqual(self.client.get("/internal/console/overview").status_code, 404)  # no key
+        # key present but a CF-Connecting-IP header (i.e. came via the tunnel) is refused
+        self.assertEqual(self.client.get("/internal/console/overview", HTTP_CF_CONNECTING_IP="1.2.3.4",
+                                         **self.H).status_code, 404)
+
+    def test_overview_counts(self):
+        u, s = make_user()
+        Enrolment.objects.create(student=s, course_id="online-safety", completed_at=None)
+        r = self.client.get("/internal/console/overview", **self.H)
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertEqual(d["learners"], 1)
+        self.assertEqual(d["enrolments"], 1)
+
+    def test_learners_list_and_search(self):
+        ua, sa = make_user("ama@example.test")
+        ub, sb = make_user("bob@example.test")
+        r = self.client.get("/internal/console/learners", **self.H).json()
+        self.assertEqual(r["total"], 2)
+        r2 = self.client.get("/internal/console/learners?q=bob", **self.H).json()
+        self.assertEqual(r2["total"], 1)
+        self.assertEqual(r2["learners"][0]["email"], "bob@example.test")
+
+    def test_learner_detail(self):
+        u, s = make_user()
+        Enrolment.objects.create(student=s, course_id="online-safety", percent=50)
+        r = self.client.get(f"/internal/console/learner?number={s.student_number}", **self.H)
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertTrue(d["found"])
+        self.assertEqual(len(d["enrolments"]), 1)
+        self.assertEqual(d["enrolments"][0]["percent"], 50)
+        self.assertEqual(self.client.get("/internal/console/learner?number=NOPE", **self.H).status_code, 404)
+
+    def test_exempt_toggle(self):
+        u, s = make_user()
+        body = json.dumps({"number": s.student_number, "exempt": True, "by": "legasinstitute@gmail.com"})
+        r = self.client.post("/internal/console/exempt", body, content_type="application/json", **self.H)
+        self.assertEqual(r.status_code, 200)
+        s.refresh_from_db()
+        self.assertTrue(s.foundations_exempt)
+        self.assertTrue(AuditEvent.objects.filter(action="foundations_exempted", student=s).exists())
+        # turn off
+        self.client.post("/internal/console/exempt", json.dumps({"number": s.student_number, "exempt": False}),
+                         content_type="application/json", **self.H)
+        s.refresh_from_db()
+        self.assertFalse(s.foundations_exempt)
+
+    def test_tutors_cohorts_events_endpoints(self):
+        self.assertEqual(self.client.get("/internal/console/tutors", **self.H).status_code, 200)
+        self.assertEqual(self.client.get("/internal/console/cohorts", **self.H).status_code, 200)
+        self.assertEqual(self.client.get("/internal/console/events", **self.H).status_code, 200)
