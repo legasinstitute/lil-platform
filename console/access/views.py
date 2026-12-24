@@ -333,7 +333,80 @@ def _roster(request, fetch, template, key, area):
 @perms.require("tutors.view")
 @require_GET
 def tutors_list(request):
-    return _roster(request, portal_client.tutors, "console/tutors.html", "tutors", "tutors")
+    audit.record(request.person.email, "tutors.view", "list", {}, _ip(request))
+    manage = perms.has_perm(request.person, "tutors.manage")
+    try:
+        tutors = portal_client.tutors(include_inactive=manage).get("tutors", [])
+        offline = False
+    except portal_client.PortalUnavailable:
+        tutors, offline = [], True
+    return render(request, "console/tutors.html", {
+        "tutors": tutors, "offline": offline, "may_manage": manage,
+        "guide_kinds": [("", "No guide"), ("live", "Live (Jitsi)"), ("recorded", "Recorded video")],
+        "paths": academics.all_paths(), "courses": academics.courses()})
+
+
+@perms.require("tutors.manage")
+@require_GET
+def tutor_form(request, tutor_id=None):
+    current = {}
+    if tutor_id:
+        try:
+            for t in portal_client.tutors(include_inactive=True).get("tutors", []):
+                if str(t.get("id")) == str(tutor_id):
+                    current = t
+                    break
+        except portal_client.PortalUnavailable:
+            messages.error(request, "The learning-system link is offline.")
+            return redirect("tutors")
+    return render(request, "console/tutor_form.html", {"current": current, "tutor_id": tutor_id})
+
+
+@perms.require("tutors.manage")
+@require_POST
+def tutor_save(request):
+    after = {"name": (request.POST.get("name") or "").strip(), "email": (request.POST.get("email") or "").strip(),
+             "headline": request.POST.get("headline", ""), "bio": request.POST.get("bio", ""),
+             "contact": request.POST.get("contact", ""), "active": request.POST.get("active") != "0",
+             "by": request.person.email}
+    if request.POST.get("id"):
+        after["id"] = request.POST.get("id")
+    if not after["name"] or not after["email"]:
+        messages.error(request, "Name and email are required.")
+        return redirect("tutors")
+    cr = changes.apply_change(request.person.email, "tutors", "tutor_save", "portal",
+                              target=after["name"], after=after, ip=_ip(request))
+    messages.success(request, "Tutor saved.") if cr.status == "applied" else \
+        messages.error(request, f"Not saved: {cr.error or cr.status}.")
+    return redirect("tutors")
+
+
+@perms.require("tutors.manage")
+@require_POST
+def tutor_assign(request):
+    after = {"tutor_id": request.POST.get("tutor_id"), "scope": request.POST.get("scope", "course"),
+             "scope_id": (request.POST.get("scope_id") or "").strip(),
+             "guide_kind": request.POST.get("guide_kind", ""), "guide_url": request.POST.get("guide_url", ""),
+             "by": request.person.email}
+    if not after["scope_id"]:
+        messages.error(request, "Pick a course or path.")
+        return redirect("tutors")
+    cr = changes.apply_change(request.person.email, "tutors", "tutor_assign", "portal",
+                              target=f"{after['tutor_id']}:{after['scope_id']}", after=after, ip=_ip(request))
+    messages.success(request, "Assignment saved.") if cr.status == "applied" else \
+        messages.error(request, f"Not saved: {cr.error or cr.status}.")
+    return redirect("tutors")
+
+
+@perms.require("tutors.manage")
+@require_POST
+def tutor_unassign(request, assignment_id):
+    cr = changes.apply_change(request.person.email, "tutors", "tutor_unassign", "portal",
+                              target=str(assignment_id), after={"assignment_id": assignment_id, "by": request.person.email},
+                              ip=_ip(request))
+    messages.success(request, "Assignment removed.") if cr.status == "applied" else \
+        messages.error(request, f"Not removed: {cr.error or cr.status}.")
+    return redirect("tutors")
 
 
 @perms.require("cohorts.view")

@@ -53,3 +53,21 @@ class PortalAdapter(Adapter):
             return portal_client.announcement_broadcast(change.after.get("id"), change.after.get("by", "console"))
         except portal_client.PortalUnavailable as e:
             raise AdapterError(f"portal unreachable: {e}") from e
+
+    def _tutor_save(self, change):
+        try:
+            return portal_client.tutor_save(change.after)
+        except portal_client.PortalUnavailable as e:
+            raise AdapterError(f"portal unreachable: {e}") from e
+
+    def _tutor_assign(self, change):
+        try:
+            return portal_client.tutor_assign(change.after)
+        except portal_client.PortalUnavailable as e:
+            raise AdapterError(f"portal unreachable: {e}") from e
+
+    def _tutor_unassign(self, change):
+        try:
+            return portal_client.tutor_unassign(change.after.get("assignment_id"))
+        except portal_client.PortalUnavailable as e:
+            raise AdapterError(f"portal unreachable: {e}") from e

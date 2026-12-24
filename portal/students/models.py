@@ -298,9 +298,14 @@ class TutorAssignment(models.Model):
 
     SCOPES = [("course", "course"), ("path", "path")]
 
+    GUIDE_KINDS = [("", "None"), ("live", "Live (Jitsi)"), ("recorded", "Recorded (video)")]
+
     tutor = models.ForeignKey(Tutor, on_delete=models.CASCADE, related_name="assignments")
     scope = models.CharField(max_length=10, choices=SCOPES)
     scope_id = models.CharField(max_length=60)
+    guide_kind = models.CharField(max_length=10, choices=GUIDE_KINDS, blank=True, default="",
+                                  help_text="The tutor/volunteer guide for this course or path: live or recorded.")
+    guide_url = models.URLField(blank=True, help_text="Jitsi room (live) or video link (recorded).")
 
     class Meta:
         unique_together = [("tutor", "scope", "scope_id")]

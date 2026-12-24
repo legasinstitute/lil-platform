@@ -764,3 +764,59 @@ class ConsoleAnnouncementTests(TestCase):
         r = self.client.post("/announcements/3/broadcast/")
         self.assertEqual(r.status_code, 302)
         self.assertTrue(ChangeRecord.objects.filter(action="announcement_broadcast", target="3").exists())
+
+
+@_override(CATALOGUE_PATH=_CAT)
+class ConsoleTutorManageTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        from access import academics
+        academics._data.cache_clear()
+        call_command("seed_roles")
+
+    def _login_with(self, *perms_):
+        u, p = make_person()
+        for perm in perms_:
+            Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_new_needs_manage(self):
+        self._login_with("tutors.view")
+        self.assertEqual(self.client.get("/tutors/new/").status_code, 404)
+
+    def test_new_form_renders(self):
+        self._login_with("tutors.manage")
+        self.assertEqual(self.client.get("/tutors/new/").status_code, 200)
+
+    def test_save_emits_change(self):
+        self._login_with("tutors.manage")
+        r = self.client.post("/tutors/save/", {"name": "Mr Bah", "email": "bah@x.test"})
+        self.assertEqual(r.status_code, 302)
+        cr = ChangeRecord.objects.filter(action="tutor_save", target_system="portal").first()
+        self.assertIsNotNone(cr)
+        self.assertEqual(cr.after["email"], "bah@x.test")
+
+    def test_save_rejects_missing(self):
+        self._login_with("tutors.manage")
+        self.client.post("/tutors/save/", {"name": "", "email": ""})
+        self.assertFalse(ChangeRecord.objects.filter(action="tutor_save").exists())
+
+    def test_assign_emits_change(self):
+        self._login_with("tutors.manage")
+        r = self.client.post("/tutors/assign/", {"tutor_id": "1", "scope": "course",
+                             "scope_id": "online-safety", "guide_kind": "recorded", "guide_url": "https://y"})
+        self.assertEqual(r.status_code, 302)
+        cr = ChangeRecord.objects.filter(action="tutor_assign").first()
+        self.assertEqual(cr.after["scope_id"], "online-safety")
+        self.assertEqual(cr.after["guide_kind"], "recorded")
+
+    def test_assign_needs_scope_id(self):
+        self._login_with("tutors.manage")
+        self.client.post("/tutors/assign/", {"tutor_id": "1", "scope": "course", "scope_id": ""})
+        self.assertFalse(ChangeRecord.objects.filter(action="tutor_assign").exists())
+
+    def test_unassign_emits_change(self):
+        self._login_with("tutors.manage")
+        self.client.post("/tutors/assignment/4/remove/")
+        self.assertTrue(ChangeRecord.objects.filter(action="tutor_unassign", target="4").exists())

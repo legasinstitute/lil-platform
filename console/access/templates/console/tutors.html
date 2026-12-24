@@ -1,15 +1,32 @@
 {% extends "console/base.html" %}
 {% block title %}Tutors{% endblock %}
 {% block content %}
-<h1>Tutors</h1>
+<h1>Tutors &amp; guides</h1>
 {% if offline %}<p class="lead">The live link to the learning system is not reachable right now.</p>
 {% else %}
-<p class="lead">{{ tutors|length }} active tutor{{ tutors|length|pluralize }} — live.</p>
-<table class="data"><thead><tr><th>Name</th><th>Headline</th><th>Contact</th><th>Covers</th></tr></thead><tbody>
-{% for t in tutors %}<tr>
-  <td>{{ t.name }}</td><td class="meta">{{ t.headline|default:"—" }}</td><td class="meta">{{ t.contact|default:"—" }}</td>
-  <td class="meta">{% for c in t.covers %}{{ c.scope }}:{{ c.id }}{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
-</tr>{% empty %}<tr><td colspan="4" class="meta">No tutors.</td></tr>{% endfor %}
-</tbody></table>
+<p class="lead">{{ tutors|length }} tutor{{ tutors|length|pluralize }}.{% if may_manage %} <a class="btn small" href="{% url 'tutor_new' %}">New tutor</a>{% endif %}</p>
+{% for t in tutors %}
+<div class="card">
+  <h2>{{ t.name }}{% if not t.active %} <span class="tag">Inactive</span>{% endif %}</h2>
+  <p class="meta">{{ t.headline }}{% if t.email %} · {{ t.email }}{% endif %}{% if t.contact %} · {{ t.contact }}{% endif %}{% if may_manage %} · <a href="{% url 'tutor_edit' t.id %}">Edit</a>{% endif %}</p>
+  <table class="data"><thead><tr><th>Covers</th><th>Guide</th>{% if may_manage %}<th></th>{% endif %}</tr></thead><tbody>
+  {% for c in t.covers %}<tr>
+    <td>{{ c.scope }}: {{ c.scope_id }}</td>
+    <td class="meta">{% if c.guide_kind %}{{ c.guide_kind }}{% if c.guide_url %} — <a href="{{ c.guide_url }}">link</a>{% endif %}{% else %}—{% endif %}</td>
+    {% if may_manage %}<td><form method="post" action="{% url 'tutor_unassign' c.id %}" onsubmit="return confirm('Remove this assignment?')">{% csrf_token %}<button class="btn ghost small">Remove</button></form></td>{% endif %}
+  </tr>{% empty %}<tr><td colspan="3" class="meta">No courses assigned.</td></tr>{% endfor %}
+  </tbody></table>
+  {% if may_manage %}
+  <form method="post" action="{% url 'tutor_assign' %}" class="row">{% csrf_token %}
+    <input type="hidden" name="tutor_id" value="{{ t.id }}">
+    <select name="scope"><option value="course">course</option><option value="path">path</option></select>
+    <input name="scope_id" placeholder="course or path id" list="tids" required>
+    <select name="guide_kind">{% for k,label in guide_kinds %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+    <input name="guide_url" placeholder="Guide URL (Jitsi or video)">
+    <button class="btn ghost small">Assign</button>
+  </form>{% endif %}
+</div>
+{% empty %}<p class="meta">No tutors yet.</p>{% endfor %}
+<datalist id="tids">{% for p in paths %}<option value="{{ p.id }}">{% endfor %}{% for c in courses %}<option value="{{ c }}">{% endfor %}</datalist>
 {% endif %}
 {% endblock %}

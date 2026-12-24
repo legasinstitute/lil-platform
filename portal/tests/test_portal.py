@@ -883,3 +883,68 @@ class ConsoleAnnouncementTests(TestCase):
         self.assertEqual(self._save(id=aid, title="x").status_code, 409)
         self.assertEqual(self.client.post("/internal/console/announcement/broadcast", json.dumps({"id": aid}),
                          content_type="application/json", **self.H).status_code, 409)
+
+
+@override_settings(FILE_KEY=KEY)
+class ConsoleTutorMgmtTests(TestCase):
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+
+    def _save_tutor(self, **over):
+        body = {"name": "Mr Bah", "email": "bah@example.test", "headline": "Security engineer"}
+        body.update(over)
+        return self.client.post("/internal/console/tutor/save", json.dumps(body),
+                                content_type="application/json", **self.H)
+
+    def test_create_tutor_makes_user_and_profile(self):
+        from students.models import Tutor
+        r = self._save_tutor()
+        self.assertEqual(r.status_code, 200)
+        t = Tutor.objects.get(pk=r.json()["id"])
+        self.assertEqual(t.user.email, "bah@example.test")
+        self.assertEqual(t.name, "Mr Bah")
+
+    def test_create_requires_name_email(self):
+        self.assertEqual(self._save_tutor(name="").status_code, 400)
+
+    def test_update_tutor(self):
+        from students.models import Tutor
+        tid = self._save_tutor().json()["id"]
+        self._save_tutor(id=tid, name="Mr Bah Jr", active=False)
+        t = Tutor.objects.get(pk=tid)
+        self.assertEqual(t.name, "Mr Bah Jr")
+        self.assertFalse(t.active)
+
+    def test_assign_with_guide_then_list_shows_it(self):
+        tid = self._save_tutor().json()["id"]
+        r = self.client.post("/internal/console/tutor/assign", json.dumps({
+            "tutor_id": tid, "scope": "course", "scope_id": "online-safety",
+            "guide_kind": "recorded", "guide_url": "https://youtu.be/x"}),
+            content_type="application/json", **self.H)
+        self.assertEqual(r.status_code, 200)
+        data = self.client.get("/internal/console/tutors", **self.H).json()
+        cover = data["tutors"][0]["covers"][0]
+        self.assertEqual(cover["scope_id"], "online-safety")
+        self.assertEqual(cover["guide_kind"], "recorded")
+
+    def test_assign_validates(self):
+        tid = self._save_tutor().json()["id"]
+        self.assertEqual(self.client.post("/internal/console/tutor/assign", json.dumps(
+            {"tutor_id": tid, "scope": "bad", "scope_id": "x"}),
+            content_type="application/json", **self.H).status_code, 400)
+
+    def test_unassign(self):
+        from students.models import TutorAssignment
+        tid = self._save_tutor().json()["id"]
+        aid = self.client.post("/internal/console/tutor/assign", json.dumps({
+            "tutor_id": tid, "scope": "path", "scope_id": "foundations"}),
+            content_type="application/json", **self.H).json()["id"]
+        r = self.client.post("/internal/console/tutor/unassign", json.dumps({"assignment_id": aid}),
+                             content_type="application/json", **self.H)
+        self.assertTrue(r.json()["ok"])
+        self.assertFalse(TutorAssignment.objects.filter(pk=aid).exists())
+
+    def test_inactive_hidden_unless_all(self):
+        tid = self._save_tutor().json()["id"]
+        self._save_tutor(id=tid, active=False)
+        self.assertEqual(len(self.client.get("/internal/console/tutors", **self.H).json()["tutors"]), 0)
+        self.assertEqual(len(self.client.get("/internal/console/tutors?all=1", **self.H).json()["tutors"]), 1)
