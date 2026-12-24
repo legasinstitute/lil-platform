@@ -114,7 +114,7 @@ class AttachPerson:
 
 class SecurityHeaders:
     CSP = ("default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; "
-           "font-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'")
+           "font-src 'self'; form-action 'self' https://*.cloudflareaccess.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'")
 
     def __init__(self, get_response):
         self.get_response = get_response

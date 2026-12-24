@@ -18,7 +18,7 @@
     </nav>
     <div class="who">
       <span class="whoami">{{ person.name }}{% if is_owner %} <span class="tag owner">Owner</span>{% endif %}</span>
-      <form method="post" action="{% url 'oidc_logout' %}">{% csrf_token %}<button class="btn ghost small">Sign out</button></form>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost small">Sign out</button></form>
     </div>
     {% endif %}
   </div>
