@@ -119,6 +119,11 @@ EMAIL_HOST_PASSWORD = env("SMTP_KEY", "")
 EMAIL_PORT = int(env("SMTP_PORT", "587"))
 EMAIL_USE_TLS = env("SMTP_USE_TLS", "1") == "1"
 DEFAULT_FROM_EMAIL = env("MAIL_FROM", "noreply@legasinstitute.com")
+
+# Moodle auto-enrolment (best-effort). Dry/no-op until the token is set. Off in tests by default.
+MOODLE_WS_URL = env("MOODLE_WS_URL", "https://learn.legasinstitute.com")
+MOODLE_WS_TOKEN = env("MOODLE_WS_TOKEN", "")
+MOODLE_AUTOENROL = env("MOODLE_AUTOENROL", "0" if TESTING else "1") == "1"
 if TESTING:
     EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 elif EMAIL_HOST:

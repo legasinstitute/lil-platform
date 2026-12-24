@@ -948,3 +948,60 @@ class ConsoleTutorMgmtTests(TestCase):
         self._save_tutor(id=tid, active=False)
         self.assertEqual(len(self.client.get("/internal/console/tutors", **self.H).json()["tutors"]), 0)
         self.assertEqual(len(self.client.get("/internal/console/tutors?all=1", **self.H).json()["tutors"]), 1)
+
+
+class MoodleAutoEnrolTests(TestCase):
+    def test_noop_when_disabled(self):
+        from students import moodle
+        with override_settings(MOODLE_WS_TOKEN=""):
+            self.assertFalse(moodle.enabled())
+            self.assertFalse(moodle.enrol("a@x.test", "online-safety"))
+
+    def test_flatten(self):
+        from students.moodle import _flatten
+        out = _flatten({"enrolments": [{"userid": 1, "courseid": 2}]})
+        self.assertEqual(out["enrolments[0][userid]"], 1)
+
+    def test_enrol_resolves_and_posts(self):
+        from unittest import mock
+        from students import moodle
+        calls = []
+
+        def fake_ws(fn, params, timeout=10):
+            calls.append(fn)
+            if fn == "core_user_get_users_by_field":
+                return [{"id": 11}]
+            if fn == "core_course_get_courses_by_field":
+                return {"courses": [{"id": 22}]}
+            return None
+
+        with override_settings(MOODLE_WS_TOKEN="t", MOODLE_WS_URL="https://m"):
+            with mock.patch("students.moodle._ws", side_effect=fake_ws):
+                ok = moodle.enrol("a@x.test", "online-safety")
+        self.assertTrue(ok)
+        self.assertIn("enrol_manual_enrol_users", calls)
+
+    def test_enrol_swallows_errors(self):
+        from unittest import mock
+        from students import moodle
+        with override_settings(MOODLE_WS_TOKEN="t", MOODLE_WS_URL="https://m"):
+            with mock.patch("students.moodle._ws", side_effect=RuntimeError("boom")):
+                self.assertFalse(moodle.enrol("a@x.test", "online-safety"))
+
+    def test_signal_fires_on_enrolment_create(self):
+        from unittest import mock
+        u, s = make_user()
+        with override_settings(MOODLE_AUTOENROL=True, MOODLE_WS_TOKEN="t", MOODLE_WS_URL="https://m"):
+            with mock.patch("students.moodle.enrol", return_value=True) as m:
+                with self.captureOnCommitCallbacks(execute=True):
+                    Enrolment.objects.create(student=s, course_id="online-safety")
+        m.assert_called_once_with(u.email, "online-safety")
+
+    def test_signal_silent_when_disabled(self):
+        from unittest import mock
+        u, s = make_user()
+        with override_settings(MOODLE_AUTOENROL=False):
+            with mock.patch("students.moodle.enrol") as m:
+                with self.captureOnCommitCallbacks(execute=True):
+                    Enrolment.objects.create(student=s, course_id="online-safety")
+        m.assert_not_called()

@@ -98,7 +98,9 @@ grep -q '^PORTAL_OIDC_SECRET=' "$ENVF" || echo "PORTAL_OIDC_SECRET=$(gen)$(gen)"
 grep -q '^PORTAL_INTERNAL_KEY=' "$ENVF" || echo "PORTAL_INTERNAL_KEY=$(gen)$(gen)" >> "$ENVF"
 grep -q '^PORTAL_FILE_KEY=' "$ENVF" || echo "PORTAL_FILE_KEY=$(openssl rand -base64 32 | tr '+/' '-_' | tr -d '\n')" >> "$ENVF"
 setkey() { if [ -s "$2" ]; then v=$(cat "$2"); sed -i "s|^$1=.*|$1=$v|" "$ENVF"; rm -f "$2"; fi; }
+grep -q "^MOODLE_WS_TOKEN=" "$ENVF" || echo "MOODLE_WS_TOKEN=" >> "$ENVF"
 setkey SMTP_KEY /root/.lil-smtp-key
+setkey MOODLE_WS_TOKEN /root/.lil-moodle-token
 setkey CLOUDFLARE_TUNNEL_TOKEN /root/.lil-tunnel-token
 for k in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET; do grep -q "^$k=" "$ENVF" || echo "$k=" >> "$ENVF"; done
 setkey GOOGLE_CLIENT_ID /root/.lil-google-id

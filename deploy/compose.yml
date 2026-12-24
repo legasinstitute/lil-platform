@@ -127,6 +127,8 @@ services:
       SMTP_LOGIN: ${SMTP_LOGIN:-}
       SMTP_KEY: ${SMTP_KEY:-}
       MAIL_FROM: ${MAIL_FROM:-noreply@legasinstitute.com}
+      MOODLE_WS_URL: ${MOODLE_WS_URL:-https://learn.legasinstitute.com}
+      MOODLE_WS_TOKEN: ${MOODLE_WS_TOKEN:-}
       PORTAL_INSECURE: ${PORTAL_INSECURE:-0}
     depends_on:
       postgres: {condition: service_healthy}

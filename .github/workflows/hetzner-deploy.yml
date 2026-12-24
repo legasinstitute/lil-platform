@@ -77,6 +77,7 @@ jobs:
           R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
           GID: ${{ secrets.GOOGLE_CLIENT_ID }}
           GSECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          MWS: ${{ secrets.MOODLE_WS_TOKEN }}
         run: |
           echo "::notice title=secrets::google id $([ -n "$GID" ] && echo set || echo MISSING), google secret $([ -n "$GSECRET" ] && echo set || echo MISSING)"
           [ -z "$GID" ] || printf '%s' "$GID" | ssh lil 'umask 077; cat > /root/.lil-google-id'
@@ -86,6 +87,7 @@ jobs:
           fi
           [ -z "$SMTP" ] || printf '%s' "$SMTP" | ssh lil 'umask 077; cat > /root/.lil-smtp-key'
           [ -z "$TUNNEL" ] || printf '%s' "$TUNNEL" | ssh lil 'umask 077; cat > /root/.lil-tunnel-token'
+          [ -z "$MWS" ] || printf '%s' "$MWS" | ssh lil 'umask 077; cat > /root/.lil-moodle-token'
       - name: Provision and deploy
         run: ssh lil 'bash /opt/lil/infra/hetzner/provision.sh'
       - name: Production smoke test (throwaway learner, removed afterwards)
