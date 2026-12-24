@@ -49,6 +49,19 @@ jobs:
           ssh ops 'mkdir -p /opt/lil'
           rsync -az --delete --exclude .git --exclude deploy/.env --exclude deploy/ops/.env ./ ops:/opt/lil/
           printf '%s' "$SMTP" | ssh ops 'umask 077; cat > /root/.lil-smtp-key'
+      - name: Give the Console the portal's private address and key (ADR 0004)
+        run: |
+          # Learning server is already on the private network (earlier step). Read its address live,
+          # and its stable PORTAL_INTERNAL_KEY, then upsert both into the ops .env before provision so
+          # the Console container starts with the live link. Absent address -> Console stays offline.
+          LPRIV=$(ssh lil "ip -4 -o addr show | awk '\$4 ~ /^10\\.42\\./ {sub(/\\/.*/,\"\",\$4); print \$4; exit}'")
+          PKEY=$(ssh lil "grep ^PORTAL_INTERNAL_KEY= /opt/lil/deploy/.env 2>/dev/null | cut -d= -f2-")
+          ssh ops "umask 077; f=/opt/lil/deploy/ops/.env; touch \$f
+            for kv in \"LEARN_PRIVATE_IP=$LPRIV\" \"PORTAL_INTERNAL_KEY=$PKEY\"; do
+              k=\${kv%%=*}
+              if grep -q \"^\$k=\" \$f; then sed -i \"s|^\$k=.*|\$kv|\" \$f; else echo \"\$kv\" >> \$f; fi
+            done"
+          [ -n "$LPRIV" ] && echo "::notice title=console-link::Console will read the portal at $LPRIV:8000" || echo "::warning title=console-link::learning private address not found; Console link stays offline this deploy"
       - name: Provision lil-ops
         run: ssh ops 'bash /opt/lil/infra/ops/provision.sh'
       - name: Share the Console OIDC secret with authentik (only once the Console is enabled)

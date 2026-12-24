@@ -379,3 +379,118 @@ class LogoutTests(TestCase):
         r = self.client.get("/logout/")
         self.assertEqual(r.status_code, 302)
         self.assertIn("/goodbye", r["Location"])
+
+
+class PortalClientTests(TestCase):
+    def test_unconfigured_raises(self):
+        from access import portal_client
+        with self.settings(PORTAL_INTERNAL_URL="", PORTAL_INTERNAL_KEY=""):
+            self.assertFalse(portal_client.configured())
+            self.assertRaises(portal_client.PortalUnavailable, portal_client.overview)
+
+    def test_call_sends_key_and_parses(self):
+        from unittest import mock
+        from access import portal_client
+
+        class FakeResp:
+            def __init__(self, body): self._b = body
+            def read(self): return self._b
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        captured = {}
+
+        def fake_urlopen(req, timeout=None):
+            captured["url"] = req.full_url
+            captured["key"] = req.headers.get("X-lil-key")
+            return FakeResp(b'{"total": 3, "learners": []}')
+
+        with self.settings(PORTAL_INTERNAL_URL="http://10.42.1.2:8000", PORTAL_INTERNAL_KEY="sekret"):
+            with mock.patch("urllib.request.urlopen", fake_urlopen):
+                out = portal_client.learners(q="ama", limit=50, offset=0)
+        self.assertEqual(out["total"], 3)
+        self.assertEqual(captured["key"], "sekret")
+        self.assertIn("/internal/console/learners", captured["url"])
+        self.assertIn("q=ama", captured["url"])
+
+
+class LearnerViewTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command("seed_roles")
+
+    def _login_with(self, perm):
+        u, p = make_person()
+        Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_learners_hidden_without_permission(self):
+        u, p = make_person()
+        self.client.force_login(u)
+        self.assertEqual(self.client.get("/learners/").status_code, 404)
+
+    def test_learners_offline_when_link_down(self):
+        self._login_with("learners.view")
+        with self.settings(PORTAL_INTERNAL_URL="", PORTAL_INTERNAL_KEY=""):
+            r = self.client.get("/learners/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "not reachable")
+
+    def test_learners_live_list(self):
+        from unittest import mock
+        self._login_with("learners.view")
+        rows = {"total": 1, "learners": [{"student_number": "LIL-1", "name": "Ama K",
+                "email": "ama@x.test", "onboarded": True, "courses_enrolled": 2,
+                "courses_complete": 1, "cohort": "", "foundations_exempt": False}]}
+        with mock.patch("access.portal_client.learners", return_value=rows):
+            r = self.client.get("/learners/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "LIL-1")
+        self.assertContains(r, "Ama K")
+
+    def test_learner_detail_live(self):
+        from unittest import mock
+        self._login_with("learners.view")
+        detail = {"found": True, "student_number": "LIL-1", "name": "Ama K", "full_name": "Ama Kamara",
+                  "email": "ama@x.test", "courses_enrolled": 2, "courses_complete": 1,
+                  "certificates": [], "enrolments": [{"title": "Online Safety", "percent": 50,
+                  "complete": False}], "help_threads": 0, "foundations_exempt": False}
+        with mock.patch("access.portal_client.learner", return_value=detail):
+            r = self.client.get("/learners/LIL-1/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Online Safety")
+
+    def test_learner_detail_404_when_not_found(self):
+        from unittest import mock
+        self._login_with("learners.view")
+        with mock.patch("access.portal_client.learner", return_value={"found": False}):
+            self.assertEqual(self.client.get("/learners/NOPE/").status_code, 404)
+
+    def test_exempt_requires_permission(self):
+        self._login_with("learners.view")  # view only, not exempt
+        self.assertEqual(self.client.post("/learners/LIL-1/exempt/", {"exempt": "1"}).status_code, 404)
+
+    def test_exempt_emits_change_and_applies_dry_run(self):
+        self._login_with("learners.exempt")
+        r = self.client.post("/learners/LIL-1/exempt/", {"exempt": "1"})
+        self.assertEqual(r.status_code, 302)
+        cr = ChangeRecord.objects.filter(action="set_exempt", target="LIL-1").first()
+        self.assertIsNotNone(cr)
+        self.assertEqual(cr.target_system, "portal")
+        self.assertEqual(cr.after["exempt"], True)
+        self.assertEqual(cr.status, "applied")  # dry-run in tests
+
+
+class PortalAdapterTests(TestCase):
+    def test_set_exempt_calls_client_when_live(self):
+        from unittest import mock
+        from access.adapters.portal import PortalAdapter
+
+        cr = ChangeRecord.objects.create(actor_email="o@legasinstitute.com", area="learners",
+            action="set_exempt", target_system="portal", target="LIL-1",
+            after={"number": "LIL-1", "exempt": True, "by": "o@legasinstitute.com"})
+        with mock.patch("access.portal_client.set_exempt", return_value={"ok": True, "foundations_exempt": True}) as m:
+            out = PortalAdapter(dry_run=False)._set_exempt(cr)
+        m.assert_called_once_with("LIL-1", True, "o@legasinstitute.com")
+        self.assertTrue(out["ok"])

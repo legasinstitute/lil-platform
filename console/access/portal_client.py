@@ -1,0 +1,74 @@
+"""Live read/write link to the learning server's portal (ADR 0004).
+
+The Console runs on lil-ops; the portal runs on the learning server. They share the private
+network (10.42.0.0/24). This client calls the portal's internal/console/* API over that private
+IP with the shared X-LIL-Key, so the Console always shows live learning-system state rather than a
+copy. When the link isn't configured (no LEARN_PRIVATE_IP / PORTAL_INTERNAL_KEY — e.g. tests, local,
+or before the first cross-server deploy) every call raises PortalUnavailable and views fall back to
+an "offline" state instead of erroring.
+"""
+from __future__ import annotations
+
+import json
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from django.conf import settings
+
+
+class PortalUnavailable(Exception):
+    """The portal link is unconfigured or unreachable."""
+
+
+def configured() -> bool:
+    return bool(settings.PORTAL_INTERNAL_URL and settings.PORTAL_INTERNAL_KEY)
+
+
+def _call(path: str, params: dict | None = None, *, method: str = "GET", body: dict | None = None):
+    if not configured():
+        raise PortalUnavailable("portal link not configured")
+    url = settings.PORTAL_INTERNAL_URL.rstrip("/") + "/internal/console/" + path
+    if params:
+        url += "?" + urllib.parse.urlencode({k: v for k, v in params.items() if v not in (None, "")})
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(url, data=data, method=method, headers={
+        "X-LIL-Key": settings.PORTAL_INTERNAL_KEY,
+        **({"Content-Type": "application/json"} if data else {})})
+    try:
+        with urllib.request.urlopen(req, timeout=settings.PORTAL_INTERNAL_TIMEOUT) as r:
+            return json.loads(r.read() or b"{}")
+    except urllib.error.HTTPError as e:
+        if e.code == 404 and path == "learner":
+            return {"found": False}
+        raise PortalUnavailable(f"portal returned HTTP {e.code}") from e
+    except (urllib.error.URLError, TimeoutError, OSError) as e:
+        raise PortalUnavailable(str(e)) from e
+
+
+def overview() -> dict:
+    return _call("overview")
+
+
+def learners(q: str = "", limit: int = 50, offset: int = 0) -> dict:
+    return _call("learners", {"q": q, "limit": limit, "offset": offset})
+
+
+def learner(number: str) -> dict:
+    return _call("learner", {"number": number})
+
+
+def tutors() -> dict:
+    return _call("tutors")
+
+
+def cohorts() -> dict:
+    return _call("cohorts")
+
+
+def events() -> dict:
+    return _call("events")
+
+
+def set_exempt(number: str, exempt: bool, by: str) -> dict:
+    return _call("exempt", method="POST", body={"number": number, "exempt": exempt, "by": by})
