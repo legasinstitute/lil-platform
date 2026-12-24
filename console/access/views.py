@@ -345,7 +345,16 @@ def cohorts_list(request):
 @perms.require("events.view")
 @require_GET
 def events_list(request):
-    return _roster(request, portal_client.events, "console/events.html", "events", "events")
+    audit.record(request.person.email, "events.view", "list", {}, _ip(request))
+    try:
+        events = portal_client.events().get("events", [])
+        offline = False
+    except portal_client.PortalUnavailable:
+        events, offline = [], True
+    return render(request, "console/events.html", {
+        "events": events, "offline": offline,
+        "may_manage": perms.has_perm(request.person, "events.manage"),
+        "may_broadcast": perms.has_perm(request.person, "events.broadcast")})
 
 
 @perms.require("moodle.enrol")
@@ -372,3 +381,75 @@ def learner_moodle(request, number):
     else:
         messages.error(request, f"Moodle {action} did not complete: {cr.error or cr.status}.")
     return redirect("learner_detail", number=number)
+
+
+# --- Events: manage (create/edit/cancel) and broadcast from the Console (ADR 0004) ---
+EVENT_KINDS = [("class", "Class"), ("clinic", "Help clinic"), ("qa", "Q&A"), ("talk", "Guest talk"), ("other", "Session")]
+EVENT_SCOPES = [("all", "All learners"), ("path", "A path"), ("course", "A course"), ("cohort", "A cohort")]
+
+
+@perms.require("events.manage")
+@require_GET
+def event_form(request, event_id=None):
+    current = {}
+    if event_id:
+        try:
+            for e in portal_client.events().get("events", []):
+                if str(e.get("id")) == str(event_id):
+                    current = e
+                    break
+        except portal_client.PortalUnavailable:
+            messages.error(request, "The learning-system link is offline; can't load the event.")
+            return redirect("events")
+    return render(request, "console/event_form.html", {
+        "current": current, "event_id": event_id, "kinds": EVENT_KINDS, "scopes": EVENT_SCOPES,
+        "paths": academics.all_paths(), "courses": academics.courses()})
+
+
+@perms.require("events.manage")
+@require_POST
+def event_save(request):
+    after = {
+        "title": (request.POST.get("title") or "").strip(),
+        "kind": request.POST.get("kind", "class"),
+        "summary": request.POST.get("summary", ""),
+        "scope": request.POST.get("scope", "all"),
+        "scope_id": request.POST.get("scope_id", "").strip(),
+        "starts_at": request.POST.get("starts_at", ""),  # HTML datetime-local, naive -> made aware portal-side
+        "duration_minutes": request.POST.get("duration_minutes", "60"),
+        "host_name": request.POST.get("host_name", ""),
+        "join_url": request.POST.get("join_url", ""),
+        "recording_url": request.POST.get("recording_url", ""),
+        "by": request.person.email,
+    }
+    eid = request.POST.get("id")
+    if eid:
+        after["id"] = eid
+    if not after["title"] or not after["starts_at"]:
+        messages.error(request, "Title and start time are required.")
+        return redirect("events")
+    cr = changes.apply_change(request.person.email, "events", "event_save", "portal",
+                              target=after["title"], after=after, ip=_ip(request))
+    messages.success(request, "Event saved.") if cr.status == "applied" else \
+        messages.error(request, f"Event not saved: {cr.error or cr.status}.")
+    return redirect("events")
+
+
+@perms.require("events.manage")
+@require_POST
+def event_cancel(request, event_id):
+    cr = changes.apply_change(request.person.email, "events", "event_cancel", "portal",
+                              target=str(event_id), after={"id": event_id, "by": request.person.email}, ip=_ip(request))
+    messages.success(request, "Event cancelled.") if cr.status == "applied" else \
+        messages.error(request, f"Not cancelled: {cr.error or cr.status}.")
+    return redirect("events")
+
+
+@perms.require("events.broadcast")
+@require_POST
+def event_broadcast(request, event_id):
+    cr = changes.apply_change(request.person.email, "events", "event_broadcast", "portal",
+                              target=str(event_id), after={"id": event_id, "by": request.person.email}, ip=_ip(request))
+    messages.success(request, "Broadcast sent to the event's learners.") if cr.status == "applied" else \
+        messages.error(request, f"Broadcast failed: {cr.error or cr.status}.")
+    return redirect("events")
