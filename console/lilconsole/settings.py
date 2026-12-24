@@ -74,7 +74,7 @@ else:
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_PASSWORD_VALIDATORS = []
-AUTHENTICATION_BACKENDS = ["access.auth.ConsoleOIDCBackend"]
+AUTHENTICATION_BACKENDS = ["django.contrib.auth.backends.ModelBackend", "access.auth.ConsoleOIDCBackend"]
 LOGIN_URL = "/login/"
 LOGIN_REDIRECT_URL = "/"
 LOGOUT_REDIRECT_URL = "/goodbye/"
@@ -99,6 +99,10 @@ REAUTH_WINDOW_SECONDS = int(env("CONSOLE_REAUTH_WINDOW", "600"))
 
 # Cloudflare Access gate: on in production, off in tests/local (OIDC is then the only gate).
 REQUIRE_CF_ACCESS = env("CONSOLE_REQUIRE_CF_ACCESS", "0") == "1"
+# Cloudflare Access is the authenticator. Verify its signed JWT in production.
+CF_ACCESS_TEAM_DOMAIN = env("CF_ACCESS_TEAM_DOMAIN", "broken-waterfall-094e.cloudflareaccess.com")
+CF_ACCESS_AUD = env("CF_ACCESS_AUD", "37ac6628390d21e993f621f7b3405d016eadd534e5306dc8a178491e395a0575")
+CF_ACCESS_VERIFY_JWT = env("CF_ACCESS_VERIFY_JWT", "1" if REQUIRE_CF_ACCESS else "0") == "1" and not TESTING
 
 # Adapters: dry-run everywhere except production with ADAPTERS_LIVE=1.
 ADAPTERS_DRY_RUN = env("CONSOLE_ADAPTERS_LIVE", "0") != "1"

@@ -1,12 +1,10 @@
 from django.contrib import admin
 from django.urls import include, path
-from mozilla_django_oidc.views import OIDCAuthenticationRequestView
-
 from access import views
 
 urlpatterns = [
     path("", views.dashboard, name="dashboard"),
-    path("login/", OIDCAuthenticationRequestView.as_view(), name="login"),
+    path("login/", views.console_login, name="login"),
     path("oidc/", include("mozilla_django_oidc.urls")),
     path("goodbye/", views.goodbye, name="goodbye"),
     path("healthz", views.healthz),

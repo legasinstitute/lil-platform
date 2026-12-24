@@ -5,9 +5,10 @@ from access import catalogue
 from access.models import Person, Role
 
 
-OWNERS = [("Alfred Semion Bockarie", "alfred@legasinstitute.com"),
-          ("Fredo Legas", "fredo@legasinstitute.com"),
-          ("Legas Institute", "legasinstitute@gmail.com")]
+# The one bootstrap Owner. Every other person is added from inside the Console by an Owner.
+OWNERS = [("Legas Institute", "legasinstitute@gmail.com")]
+# Accounts an earlier seed created automatically; removed while still untouched (no login, no grants).
+LEGACY_SEED = ["alfred@legasinstitute.com", "fredo@legasinstitute.com"]
 
 
 class Command(BaseCommand):
@@ -26,4 +27,7 @@ class Command(BaseCommand):
             if not p.is_owner:
                 p.is_owner = True
                 p.save(update_fields=["is_owner"])
+        # Remove the old auto-seeded accounts only while pristine (never logged in, no grants).
+        for email in LEGACY_SEED:
+            Person.objects.filter(email=email, user__isnull=True, grants__isnull=True).delete()
         self.stdout.write(f"owners: {Person.objects.filter(is_owner=True).count()}")
