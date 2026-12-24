@@ -225,39 +225,60 @@ class SeedTests(TestCase):
         call_command("seed_roles")
         call_command("seed_roles")
         self.assertEqual(Role.objects.filter(name="Tutor").count(), 1)
-        self.assertGreaterEqual(Person.objects.filter(is_owner=True).count(), 2)
+        owners = list(Person.objects.filter(is_owner=True))
+        self.assertEqual([p.email for p in owners], ["legasinstitute@gmail.com"])
+
+    def test_seed_removes_pristine_legacy_owners_but_keeps_used_ones(self):
+        from django.core.management import call_command
+        from access.models import Grant
+        # a legacy account that has been used (has a grant) must survive
+        u, p = make_person("alfred@legasinstitute.com", owner=True)
+        Grant.objects.create(person=p, permission="learners.view")
+        # a pristine legacy account is removed
+        Person.objects.create(email="fredo@legasinstitute.com", name="Fredo", is_owner=True)
+        call_command("seed_roles")
+        self.assertTrue(Person.objects.filter(email="alfred@legasinstitute.com").exists())
+        self.assertFalse(Person.objects.filter(email="fredo@legasinstitute.com").exists())
 
 
 from django.test import override_settings as _override
 
 
 class CloudflareGateTests(TestCase):
-    @_override(REQUIRE_CF_ACCESS=True)
+    @_override(REQUIRE_CF_ACCESS=True, CF_ACCESS_VERIFY_JWT=False)
     def test_healthz_is_exempt_from_the_cf_gate(self):
-        # No CF header, no Person — healthz still answers (private-network probe).
         r = self.client.get("/healthz")
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.content, b"ok")
 
-    @_override(REQUIRE_CF_ACCESS=True)
-    def test_other_paths_blocked_without_cf_header(self):
+    @_override(REQUIRE_CF_ACCESS=True, CF_ACCESS_VERIFY_JWT=False)
+    def test_no_cf_identity_is_denied(self):
         r = self.client.get("/", HTTP_HOST="console.legasinstitute.com")
         self.assertEqual(r.status_code, 403)
+        self.assertContains(r, "did not authenticate", status_code=403)
 
-    @_override(REQUIRE_CF_ACCESS=True)
-    def test_cf_header_with_known_person_passes_gate(self):
+    @_override(REQUIRE_CF_ACCESS=True, CF_ACCESS_VERIFY_JWT=False)
+    def test_authenticated_email_without_a_person_is_denied(self):
+        r = self.client.get("/", HTTP_HOST="console.legasinstitute.com",
+                             HTTP_CF_ACCESS_AUTHENTICATED_USER_EMAIL="stranger@example.com")
+        self.assertEqual(r.status_code, 403)
+        self.assertContains(r, "not a Console user", status_code=403)
+
+    @_override(REQUIRE_CF_ACCESS=True, CF_ACCESS_VERIFY_JWT=False)
+    def test_cf_access_logs_the_matching_person_straight_in(self):
+        # No prior Django login: the gate authenticates from the Cloudflare identity alone.
         u, p = make_person(email="owner@legasinstitute.com", owner=True)
-        self.client.force_login(u)
+        p.user = None; p.save()
         r = self.client.get("/", HTTP_HOST="console.legasinstitute.com",
                              HTTP_CF_ACCESS_AUTHENTICATED_USER_EMAIL="owner@legasinstitute.com")
         self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Welcome")
 
 
-from django.test import override_settings as _ovr2
 _CAT = __import__("os").path.join(__import__("os").path.dirname(__file__), "..", "..", "content", "paths.yaml")
 
 
-@_ovr2(CATALOGUE_PATH=_CAT)
+@_override(CATALOGUE_PATH=_CAT)
 class AcademicsTests(TestCase):
     def setUp(self):
         from access import academics

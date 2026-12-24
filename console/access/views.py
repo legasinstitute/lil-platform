@@ -24,6 +24,16 @@ def goodbye(request):
     return render(request, "console/goodbye.html", {})
 
 
+def console_login(request):
+    """With Cloudflare Access on, the gate already authenticated the user — send them to the dashboard.
+    In local/dev (no CF Access), fall back to the authentik OIDC flow."""
+    from django.conf import settings
+    if settings.REQUIRE_CF_ACCESS:
+        return redirect("dashboard")
+    from mozilla_django_oidc.views import OIDCAuthenticationRequestView
+    return OIDCAuthenticationRequestView.as_view()(request)
+
+
 def login_required_person(view):
     def wrapped(request, *args, **kwargs):
         if request.person is None:

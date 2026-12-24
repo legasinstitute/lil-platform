@@ -1,0 +1,7 @@
+{% extends "console/base.html" %}
+{% block title %}Access denied{% endblock %}
+{% block content %}
+<h1>Access denied</h1>
+<p class="lead">{{ reason }}</p>
+{% if email %}<p class="note">{{ email }} passed Cloudflare Access but has no Console account. An Owner can add you from <strong>People → Invite</strong>.</p>{% endif %}
+{% endblock %}
