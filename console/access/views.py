@@ -102,7 +102,9 @@ def person_invite(request):
     p = Person.objects.create(email=email, name=name, invited_by=request.person.email)
     changes.apply_change(request.person.email, "people", "invite", "authentik",
                          target=email, after={"email": email, "name": name}, ip=_ip(request))
-    messages.success(request, f"Invited {name}.")
+    changes.apply_change(request.person.email, "people", "access_add", "cloudflare",
+                         target=email, after={"email": email}, ip=_ip(request))
+    messages.success(request, f"Invited {name}. They can sign in once Cloudflare Access has them (synced now).")
     return redirect("person_detail", pk=p.pk)
 
 
@@ -119,6 +121,8 @@ def person_suspend(request, pk):
     changes.apply_change(request.person.email, "people", "restore" if restoring else "suspend",
                          "authentik", target=target.email,
                          after={"authentik_pk": None, "email": target.email}, ip=_ip(request))
+    changes.apply_change(request.person.email, "people", "access_add" if restoring else "access_remove",
+                         "cloudflare", target=target.email, after={"email": target.email}, ip=_ip(request))
     messages.success(request, f"{'Restored' if restoring else 'Suspended'} {target.name}.")
     return redirect("person_detail", pk=pk)
 
