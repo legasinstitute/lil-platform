@@ -36,6 +36,11 @@ urlpatterns = [
     path("events/<int:event_id>/cancel/", views.event_cancel, name="event_cancel"),
     path("events/<int:event_id>/broadcast/", views.event_broadcast, name="event_broadcast"),
 
+    path("announcements/", views.announcements_list, name="announcements"),
+    path("announcements/new/", views.announcement_form, name="announcement_new"),
+    path("announcements/save/", views.announcement_save, name="announcement_save"),
+    path("announcements/<int:ann_id>/broadcast/", views.announcement_broadcast, name="announcement_broadcast"),
+
     path("roles/", views.roles, name="roles"),
     path("audit/", views.audit_log, name="audit"),
     path("queue/", views.queue, name="queue"),

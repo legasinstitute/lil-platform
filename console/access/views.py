@@ -453,3 +453,57 @@ def event_broadcast(request, event_id):
     messages.success(request, "Broadcast sent to the event's learners.") if cr.status == "applied" else \
         messages.error(request, f"Broadcast failed: {cr.error or cr.status}.")
     return redirect("events")
+
+
+# --- Announcements: draft, list and broadcast from the Console (ADR 0004) ---
+ANN_SCOPES = EVENT_SCOPES  # same scoping as events
+
+
+@perms.require("announcements.view")
+@require_GET
+def announcements_list(request):
+    audit.record(request.person.email, "announcements.view", "list", {}, _ip(request))
+    try:
+        anns = portal_client.announcements().get("announcements", [])
+        offline = False
+    except portal_client.PortalUnavailable:
+        anns, offline = [], True
+    return render(request, "console/announcements.html", {
+        "announcements": anns, "offline": offline,
+        "may_draft": perms.has_perm(request.person, "announcements.draft"),
+        "may_broadcast": perms.has_perm(request.person, "announcements.broadcast")})
+
+
+@perms.require("announcements.draft")
+@require_GET
+def announcement_form(request):
+    return render(request, "console/announcement_form.html", {
+        "scopes": ANN_SCOPES, "paths": academics.all_paths(), "courses": academics.courses()})
+
+
+@perms.require("announcements.draft")
+@require_POST
+def announcement_save(request):
+    after = {"title": (request.POST.get("title") or "").strip(), "body": (request.POST.get("body") or "").strip(),
+             "scope": request.POST.get("scope", "all"), "scope_id": request.POST.get("scope_id", "").strip(),
+             "by": request.person.email}
+    if request.POST.get("id"):
+        after["id"] = request.POST.get("id")
+    if not after["title"] or not after["body"]:
+        messages.error(request, "Title and body are required.")
+        return redirect("announcements")
+    cr = changes.apply_change(request.person.email, "announcements", "announcement_save", "portal",
+                              target=after["title"], after=after, ip=_ip(request))
+    messages.success(request, "Announcement saved as a draft.") if cr.status == "applied" else \
+        messages.error(request, f"Not saved: {cr.error or cr.status}.")
+    return redirect("announcements")
+
+
+@perms.require("announcements.broadcast")
+@require_POST
+def announcement_broadcast(request, ann_id):
+    cr = changes.apply_change(request.person.email, "announcements", "announcement_broadcast", "portal",
+                              target=str(ann_id), after={"id": ann_id, "by": request.person.email}, ip=_ip(request))
+    messages.success(request, "Announcement sent to its learners.") if cr.status == "applied" else \
+        messages.error(request, f"Broadcast failed: {cr.error or cr.status}.")
+    return redirect("announcements")

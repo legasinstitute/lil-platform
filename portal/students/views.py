@@ -750,18 +750,22 @@ def internal_console_events(request):
 
 
 # --- Console event management: create/update, cancel, broadcast (ADR 0004) ---
-def _event_recipients(ev):
-    """Emails of the learners an event is scoped to."""
+def _scope_recipients(scope, scope_id):
+    """Emails of the onboarded learners a given scope targets (all / path / course / cohort)."""
     from .models import CohortMembership
     qs = Student.objects.filter(onboarded_at__isnull=False).select_related("user").exclude(user__email="")
-    if ev.scope == "path":
-        qs = qs.filter(path_enrolments__path_id=ev.scope_id)
-    elif ev.scope == "course":
-        qs = qs.filter(enrolments__course_id=ev.scope_id)
-    elif ev.scope == "cohort":
-        ids = CohortMembership.objects.filter(cohort_id=ev.scope_id).values_list("student_id", flat=True)
+    if scope == "path":
+        qs = qs.filter(path_enrolments__path_id=scope_id)
+    elif scope == "course":
+        qs = qs.filter(enrolments__course_id=scope_id)
+    elif scope == "cohort":
+        ids = CohortMembership.objects.filter(cohort_id=scope_id).values_list("student_id", flat=True)
         qs = qs.filter(pk__in=list(ids))
     return list(qs.values_list("user__email", flat=True).distinct())
+
+
+def _event_recipients(ev):
+    return _scope_recipients(ev.scope, ev.scope_id)
 
 
 @csrf_exempt
@@ -832,3 +836,66 @@ def internal_console_event_broadcast(request):
     messages_ = [(subject, body, settings.DEFAULT_FROM_EMAIL, [e]) for e in recipients if e]
     sent = send_mass_mail(messages_, fail_silently=True) if messages_ else 0
     return JsonResponse({"ok": True, "id": ev.pk, "recipients": len(recipients), "sent": sent})
+
+
+# --- Console announcements: draft/list/broadcast (ADR 0004) ---
+@require_GET
+def internal_console_announcements(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Announcement
+    rows = [{"id": a.pk, "title": a.title, "scope": a.scope, "scope_id": a.scope_id, "status": a.status,
+             "created_by": a.created_by, "created_at": a.created_at.isoformat(),
+             "sent_at": a.sent_at.isoformat() if a.sent_at else None, "recipients": a.recipients}
+            for a in Announcement.objects.all()[:200]]
+    return JsonResponse({"announcements": rows})
+
+
+@csrf_exempt
+@require_POST
+def internal_console_announcement_save(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Announcement
+    b = json.loads(request.body or "{}")
+    title, body = (b.get("title") or "").strip(), (b.get("body") or "").strip()
+    if not title or not body:
+        return JsonResponse({"ok": False, "error": "title and body required"}, status=400)
+    fields = dict(title=title, body=body, scope=b.get("scope", "all"), scope_id=b.get("scope_id", ""))
+    if b.get("id"):
+        a = Announcement.objects.filter(pk=b["id"]).first()
+        if not a:
+            return JsonResponse({"ok": False, "error": "no such announcement"}, status=404)
+        if a.status == "sent":
+            return JsonResponse({"ok": False, "error": "a sent announcement can't be edited"}, status=409)
+        for k, v in fields.items():
+            setattr(a, k, v)
+        a.save()
+    else:
+        a = Announcement.objects.create(created_by=b.get("by", "console"), **fields)
+    return JsonResponse({"ok": True, "id": a.pk})
+
+
+@csrf_exempt
+@require_POST
+def internal_console_announcement_broadcast(request):
+    if not _internal_ok(request):
+        raise Http404
+    from django.core.mail import send_mass_mail
+    from .models import Announcement
+    b = json.loads(request.body or "{}")
+    a = Announcement.objects.filter(pk=b.get("id")).first()
+    if not a:
+        return JsonResponse({"ok": False, "error": "no such announcement"}, status=404)
+    if a.status == "sent":
+        return JsonResponse({"ok": False, "error": "already sent"}, status=409)
+    recipients = _scope_recipients(a.scope, a.scope_id)
+    subject = f"LIL: {a.title}"
+    body = f"{a.body}\n\n— Legas Institute of Learning"
+    msgs = [(subject, body, settings.DEFAULT_FROM_EMAIL, [e]) for e in recipients if e]
+    sent = send_mass_mail(msgs, fail_silently=True) if msgs else 0
+    a.status = "sent"
+    a.sent_at = timezone.now()
+    a.recipients = len(recipients)
+    a.save(update_fields=["status", "sent_at", "recipients"])
+    return JsonResponse({"ok": True, "id": a.pk, "recipients": len(recipients), "sent": sent})

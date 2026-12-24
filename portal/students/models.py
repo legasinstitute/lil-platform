@@ -384,3 +384,27 @@ class HelpReply(models.Model):
 
     def __str__(self):
         return f"reply by {self.author_email} on {self.thread_id}"
+
+
+class Announcement(models.Model):
+    """A message from the institution to learners. Drafted in the Console, then broadcast by email
+    (and shown on the learner dashboard). Scope decides who receives it, like Event."""
+
+    SCOPES = [("all", "All learners"), ("path", "A path"), ("course", "A course"), ("cohort", "A cohort")]
+    STATUS = [("draft", "Draft"), ("sent", "Sent")]
+
+    title = models.CharField(max_length=160)
+    body = models.TextField()
+    scope = models.CharField(max_length=10, choices=SCOPES, default="all")
+    scope_id = models.CharField(max_length=60, blank=True)
+    status = models.CharField(max_length=10, choices=STATUS, default="draft")
+    created_by = models.CharField(max_length=150, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    recipients = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return self.title
