@@ -7,6 +7,7 @@ urlpatterns = [
     path("login/", views.console_login, name="login"),
     path("oidc/", include("mozilla_django_oidc.urls")),
     path("goodbye/", views.goodbye, name="goodbye"),
+    path("logout/", views.console_logout, name="logout"),
     path("healthz", views.healthz),
     path("reauth/", views.reauth, name="reauth"),
 

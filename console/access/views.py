@@ -24,6 +24,18 @@ def goodbye(request):
     return render(request, "console/goodbye.html", {})
 
 
+def console_logout(request):
+    """Fully sign out: clear the Console session AND the Cloudflare Access session, so the next visit
+    starts again at the Cloudflare email login rather than silently re-authenticating."""
+    from django.conf import settings
+    from django.contrib.auth import logout as django_logout
+    django_logout(request)
+    if settings.REQUIRE_CF_ACCESS:
+        team = settings.CF_ACCESS_TEAM_DOMAIN
+        return redirect(f"https://{team}/cdn-cgi/access/logout")
+    return redirect("goodbye")
+
+
 def console_login(request):
     """With Cloudflare Access on, the gate already authenticated the user — send them to the dashboard.
     In local/dev (no CF Access), fall back to the authentik OIDC flow."""

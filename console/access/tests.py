@@ -359,3 +359,23 @@ class CloudflareSyncTests(TestCase):
         put = [c for c in calls if c[0] == "PUT"][-1]
         emails = {i["email"]["email"] for i in put[1]["include"]}
         self.assertEqual(emails, {"legasinstitute@gmail.com", "staff@legasinstitute.com"})
+
+
+class LogoutTests(TestCase):
+    @_override(REQUIRE_CF_ACCESS=True, CF_ACCESS_VERIFY_JWT=False)
+    def test_logout_clears_session_and_goes_to_cloudflare_logout(self):
+        u, p = make_person("legasinstitute@gmail.com", owner=True)
+        r = self.client.get("/logout/", HTTP_HOST="console.legasinstitute.com",
+                            HTTP_CF_ACCESS_AUTHENTICATED_USER_EMAIL="legasinstitute@gmail.com")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("cloudflareaccess.com/cdn-cgi/access/logout", r["Location"])
+        # the Django session is gone
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+    @_override(REQUIRE_CF_ACCESS=False)
+    def test_logout_in_dev_goes_to_goodbye(self):
+        u, p = make_person(owner=True)
+        self.client.force_login(u)
+        r = self.client.get("/logout/")
+        self.assertEqual(r.status_code, 302)
+        self.assertIn("/goodbye", r["Location"])
