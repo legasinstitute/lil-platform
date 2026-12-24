@@ -42,3 +42,13 @@ def counts():
     course_ids = {c for p in open_paths for c in p.get("courses", [])}
     return {"paths": len(paths), "open": len(open_paths), "coming": len(paths) - len(open_paths),
             "courses": len(course_ids)}
+
+
+def courses():
+    """Distinct built course ids across open paths, in first-seen order (used for Moodle enrolment)."""
+    seen = []
+    for p in all_paths():
+        for c in p.get("courses", []):
+            if c not in seen:
+                seen.append(c)
+    return seen

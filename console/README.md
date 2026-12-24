@@ -21,9 +21,17 @@ The **access core**, fully built and tested:
   through the target system's adapter in the same request, retried once on failure, and kept in the action
   queue until resolved. Nothing is reported done unless the adapter confirmed it. Scheduled changes run
   later from `manage.py run_scheduled`.
-- **Adapters** (`access/adapters/`): a base + the authentik adapter (accounts, groups, sessions). Dry-run
-  by default; live only in production with `CONSOLE_ADAPTERS_LIVE=1` and a service token. Moodle, portal,
-  Zulip and Gatus adapters arrive in later increments.
+- **Adapters** (`access/adapters/`): a base + the authentik (accounts, groups, sessions), Cloudflare
+  Access (allow-list), portal (Foundations exemption, over the private network), and Moodle (enrolment
+  and account suspend/restore via Web Services) adapters. Dry-run by default; each goes live in
+  production only once its service credential is present. `zulip` and `gatus` route to a no-op adapter:
+  the community platform isn't deployed and Gatus is config-file driven (no runtime write API), so they
+  gain real adapters when a live backend with a write API exists.
+  - **Moodle Web Services token (owner-created).** In Moodle: Site admin → Server → Web services —
+    enable web services + the REST protocol, create a dedicated `lil-console` service with the
+    enrolment/user functions, and issue a token for a service account. Store it as the repo secret
+    `MOODLE_WS_TOKEN`; ops-deploy writes it into `deploy/ops/.env` and the Moodle adapter goes live.
+    Until then the adapter stays dry-run. `MOODLE_WS_URL` defaults to `https://learn.legasinstitute.com`.
 - **Drift check** (`manage.py drift_check`): nightly comparison of expected vs actual (authentik first).
 - **UI**: dashboard, people list/detail, grant + role management, audit viewer, action queue.
 

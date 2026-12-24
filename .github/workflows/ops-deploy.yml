@@ -49,6 +49,15 @@ jobs:
           ssh ops 'mkdir -p /opt/lil'
           rsync -az --delete --exclude .git --exclude deploy/.env --exclude deploy/ops/.env ./ ops:/opt/lil/
           printf '%s' "$SMTP" | ssh ops 'umask 077; cat > /root/.lil-smtp-key'
+      - name: Give the Console the Moodle Web Services token (owner-provided; dry-run until set)
+        env:
+          MWS: ${{ secrets.MOODLE_WS_TOKEN }}
+        run: |
+          # Owner creates a Web Services token for a dedicated lil-console service account in Moodle,
+          # then stores it as the MOODLE_WS_TOKEN repo secret. Empty -> the Moodle adapter stays dry-run.
+          ssh ops "umask 077; f=/opt/lil/deploy/ops/.env; touch \$f
+            if grep -q '^MOODLE_WS_TOKEN=' \$f; then sed -i \"s|^MOODLE_WS_TOKEN=.*|MOODLE_WS_TOKEN=$MWS|\" \$f; else echo \"MOODLE_WS_TOKEN=$MWS\" >> \$f; fi"
+          [ -n "$MWS" ] && echo "::notice title=moodle::Console Moodle adapter is live" || echo "::notice title=moodle::MOODLE_WS_TOKEN not set; Moodle adapter stays dry-run"
       - name: Give the Console the portal's private address and key (ADR 0004)
         run: |
           # Learning server is already on the private network (earlier step). Read its address live,

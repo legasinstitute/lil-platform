@@ -23,6 +23,7 @@ urlpatterns = [
     path("learners/", views.learners_list, name="learners"),
     path("learners/<str:number>/", views.learner_detail, name="learner_detail"),
     path("learners/<str:number>/exempt/", views.learner_exempt, name="learner_exempt"),
+    path("learners/<str:number>/moodle/", views.learner_moodle, name="learner_moodle"),
 
     path("academics/", views.academics_list, name="academics"),
     path("academics/<slug:pid>/", views.academics_path, name="academics_path"),

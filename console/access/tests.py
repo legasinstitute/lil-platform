@@ -557,3 +557,88 @@ class RosterViewTests(TestCase):
             r = self.client.get("/")
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "offline")
+
+
+class MoodleAdapterTests(TestCase):
+    def _change(self, action, after):
+        return ChangeRecord.objects.create(actor_email="o@legasinstitute.com", area="moodle",
+            action=action, target_system="moodle", target="x", after=after)
+
+    def test_flatten_nested_params(self):
+        from access.adapters.moodle import _flatten
+        out = _flatten({"enrolments": [{"roleid": 5, "userid": 1, "courseid": 2}]})
+        self.assertEqual(out["enrolments[0][roleid]"], 5)
+        self.assertEqual(out["enrolments[0][userid]"], 1)
+        self.assertEqual(out["enrolments[0][courseid]"], 2)
+
+    def test_dry_run_does_not_call(self):
+        from access.adapters.moodle import MoodleAdapter
+        cr = self._change("enrol", {"email": "a@x.test", "course": "online-safety"})
+        out = MoodleAdapter(dry_run=True, config={"url": "https://m", "token": "t"}).apply(cr)
+        self.assertTrue(out["dry_run"])
+
+    def test_enrol_resolves_and_calls(self):
+        from unittest import mock
+        from access.adapters.moodle import MoodleAdapter, STUDENT_ROLE_ID
+        cr = self._change("enrol", {"email": "a@x.test", "course": "online-safety"})
+        ad = MoodleAdapter(dry_run=False, config={"url": "https://m", "token": "t"})
+        calls = []
+
+        def fake_ws(fn, params):
+            calls.append((fn, params))
+            if fn == "core_user_get_users_by_field":
+                return [{"id": 42}]
+            if fn == "core_course_get_courses_by_field":
+                return {"courses": [{"id": 7}]}
+            return None  # enrol returns null on success
+
+        with mock.patch.object(ad, "_ws", side_effect=fake_ws):
+            out = ad._enrol(cr)
+        self.assertEqual(out["userid"], 42)
+        self.assertEqual(out["courseid"], 7)
+        enrol_call = [c for c in calls if c[0] == "enrol_manual_enrol_users"][0]
+        self.assertEqual(enrol_call[1]["enrolments"][0]["roleid"], STUDENT_ROLE_ID)
+
+    def test_ws_raises_on_moodle_exception(self):
+        from unittest import mock
+        from access.adapters.base import AdapterError
+        from access.adapters.moodle import MoodleAdapter
+        ad = MoodleAdapter(dry_run=False, config={"url": "https://m", "token": "t"})
+
+        class R:
+            def read(self): return b'{"exception":"webservice_access_exception","errorcode":"accessexception","message":"no access"}'
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+
+        with mock.patch("urllib.request.urlopen", return_value=R()):
+            self.assertRaises(AdapterError, ad._ws, "enrol_manual_enrol_users", {})
+
+
+class MoodleEnrolViewTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command("seed_roles")
+
+    def _login_with(self, perm):
+        u, p = make_person()
+        Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_requires_moodle_enrol_permission(self):
+        self._login_with("learners.view")
+        self.assertEqual(self.client.post("/learners/LIL-1/moodle/",
+                         {"course": "online-safety", "action": "enrol"}).status_code, 404)
+
+    def test_enrol_emits_change(self):
+        from unittest import mock
+        self._login_with("moodle.enrol")
+        with mock.patch("access.portal_client.learner",
+                        return_value={"found": True, "email": "a@x.test", "student_number": "LIL-1"}):
+            r = self.client.post("/learners/LIL-1/moodle/", {"course": "online-safety", "action": "enrol"})
+        self.assertEqual(r.status_code, 302)
+        cr = ChangeRecord.objects.filter(target_system="moodle", action="enrol").first()
+        self.assertIsNotNone(cr)
+        self.assertEqual(cr.after["email"], "a@x.test")
+        self.assertEqual(cr.after["course"], "online-safety")
+        self.assertEqual(cr.status, "applied")  # dry-run in tests
