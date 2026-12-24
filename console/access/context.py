@@ -6,6 +6,9 @@ NAV = [
     ("people", "people", "People"),
     ("learners", "learners", "Learners"),
     ("academics", "academics", "Academics"),
+    ("tutors", "tutors", "Tutors"),
+    ("cohorts", "cohorts", "Cohorts"),
+    ("events", "events", "Events"),
     ("audit", "audit", "Audit log"),
 ]
 
