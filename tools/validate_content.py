@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 # English is required. Other languages (fr.md, ...) are optional and checked when present.
-MISSION_FILES = ["en.md", "lab.yaml", "check.yaml", "sources.yaml"]
+MISSION_FILES = ["en.md", "lab.yaml", "sources.yaml"]  # an assessment (check.yaml or task.yaml) is required too
 OPTIONAL_LANGS = ("fr",)
 FRONT_FIELDS = ["id", "lang", "title", "minutes", "outcomes", "kit", "signoff"]
 OPEN_LICENCES = {"CC-BY-SA-4.0", "CC-BY-4.0", "CC0-1.0", "MIT", "CC-BY-NC-SA-4.0", "CC-BY-NC-SA-3.0"}
@@ -49,11 +49,49 @@ def check_mission(mdir, release, errors):
             so = fm.get("signoff") or {}
             if not so.get("expert") or so.get("expert") == "pending":
                 errors.append(f"{f}: expert sign-off required for release")
+    # Every mission needs at least one assessment: a quiz (check.yaml) or a hands-on graded task (task.yaml).
+    has_check = (mdir / "check.yaml").is_file()
+    has_task = (mdir / "task.yaml").is_file()
+    if not has_check and not has_task:
+        errors.append(f"{mdir}: missing an assessment (check.yaml or task.yaml)")
+    if has_task:
+        check_task(mdir / "task.yaml", errors)
     src = mdir / "sources.yaml"
     if src.is_file():
         data = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
         if data.get("licence") not in OPEN_LICENCES:
             errors.append(f"{src}: licence must be one of {sorted(OPEN_LICENCES)}")
+
+
+def check_task(path, errors):
+    """A hands-on graded task: a brief, what to submit, questions about the learner's own work, a rubric."""
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as e:
+        errors.append(f"{path}: invalid YAML: {e}")
+        return
+    for field in ("brief", "deliverable"):
+        v = data.get(field)
+        if not (isinstance(v, dict) and v.get("en", "").strip()):
+            errors.append(f"{path}: '{field}' must have English text")
+    questions = data.get("questions")
+    if not isinstance(questions, list) or not questions:
+        errors.append(f"{path}: needs at least one question about the learner's own work")
+    else:
+        seen = set()
+        for q in questions:
+            qid = q.get("id") if isinstance(q, dict) else None
+            if not qid:
+                errors.append(f"{path}: every question needs an id")
+            elif qid in seen:
+                errors.append(f"{path}: duplicate question id '{qid}'")
+            else:
+                seen.add(qid)
+            if not (isinstance(q, dict) and isinstance(q.get("prompt"), dict) and q["prompt"].get("en", "").strip()):
+                errors.append(f"{path}: question '{qid}' needs an English prompt")
+    rubric = data.get("rubric")
+    if not rubric:
+        errors.append(f"{path}: needs a rubric (how a tutor grades it)")
 
 
 def check_paths(root, course_ids):
