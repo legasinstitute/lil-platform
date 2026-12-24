@@ -837,3 +837,49 @@ class ConsoleEventMgmtTests(TestCase):
         r = self.client.post("/internal/console/event/broadcast", json.dumps({"id": eid}),
                              content_type="application/json", **self.H)
         self.assertEqual(r.json()["recipients"], 1)
+
+
+@override_settings(FILE_KEY=KEY)
+class ConsoleAnnouncementTests(TestCase):
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+
+    def _save(self, **over):
+        body = {"title": "Welcome", "body": "Term starts Monday.", "scope": "all"}
+        body.update(over)
+        return self.client.post("/internal/console/announcement/save", json.dumps(body),
+                                content_type="application/json", **self.H)
+
+    def test_key_required(self):
+        self.assertEqual(self.client.get("/internal/console/announcements").status_code, 404)
+
+    def test_create_and_list(self):
+        self.assertEqual(self._save().status_code, 200)
+        r = self.client.get("/internal/console/announcements", **self.H).json()
+        self.assertEqual(len(r["announcements"]), 1)
+        self.assertEqual(r["announcements"][0]["status"], "draft")
+
+    def test_missing_body_rejected(self):
+        self.assertEqual(self._save(body="").status_code, 400)
+
+    def test_broadcast_sends_and_marks_sent(self):
+        from django.core import mail
+        from students.models import Announcement
+        make_user("ama@example.test")
+        aid = self._save().json()["id"]
+        r = self.client.post("/internal/console/announcement/broadcast", json.dumps({"id": aid}),
+                             content_type="application/json", **self.H)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["recipients"], 1)
+        self.assertEqual(len(mail.outbox), 1)
+        a = Announcement.objects.get(pk=aid)
+        self.assertEqual(a.status, "sent")
+        self.assertEqual(a.recipients, 1)
+
+    def test_sent_cannot_be_edited_or_resent(self):
+        make_user("ama@example.test")
+        aid = self._save().json()["id"]
+        self.client.post("/internal/console/announcement/broadcast", json.dumps({"id": aid}),
+                         content_type="application/json", **self.H)
+        self.assertEqual(self._save(id=aid, title="x").status_code, 409)
+        self.assertEqual(self.client.post("/internal/console/announcement/broadcast", json.dumps({"id": aid}),
+                         content_type="application/json", **self.H).status_code, 409)

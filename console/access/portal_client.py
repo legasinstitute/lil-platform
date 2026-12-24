@@ -84,3 +84,15 @@ def event_cancel(event_id, by: str) -> dict:
 
 def event_broadcast(event_id, by: str) -> dict:
     return _call("event/broadcast", method="POST", body={"id": event_id, "by": by})
+
+
+def announcements() -> dict:
+    return _call("announcements")
+
+
+def announcement_save(payload: dict) -> dict:
+    return _call("announcement/save", method="POST", body=payload)
+
+
+def announcement_broadcast(ann_id, by: str) -> dict:
+    return _call("announcement/broadcast", method="POST", body={"id": ann_id, "by": by})

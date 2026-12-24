@@ -1,0 +1,15 @@
+{% extends "console/base.html" %}
+{% block title %}New announcement{% endblock %}
+{% block content %}
+<p><a href="{% url 'announcements' %}">← Announcements</a></p>
+<h1>New announcement</h1>
+<form method="post" action="{% url 'announcement_save' %}" class="stack">{% csrf_token %}
+  <label>Title<input name="title" required></label>
+  <label>Message<textarea name="body" rows="6" required></textarea></label>
+  <label>Who it's for<select name="scope">{% for k,label in scopes %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select></label>
+  <label>Scope id (path/course/cohort id — blank for "all")<input name="scope_id" list="aids"></label>
+  <datalist id="aids">{% for p in paths %}<option value="{{ p.id }}">{% endfor %}{% for c in courses %}<option value="{{ c }}">{% endfor %}</datalist>
+  <button class="btn">Save draft</button>
+</form>
+<p class="meta">Saved as a draft. Send it from the announcements list — sending emails every learner in scope and can't be undone.</p>
+{% endblock %}

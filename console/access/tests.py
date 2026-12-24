@@ -709,3 +709,58 @@ class PortalEventAdapterTests(TestCase):
             out = ad._event_save(cr)
         m.assert_called_once()
         self.assertTrue(out["ok"])
+
+
+@_override(CATALOGUE_PATH=_CAT)
+class ConsoleAnnouncementTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        from access import academics
+        academics._data.cache_clear()
+        call_command("seed_roles")
+
+    def _login_with(self, *perms_):
+        u, p = make_person()
+        for perm in perms_:
+            Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_list_needs_view(self):
+        u, p = make_person()
+        self.client.force_login(u)
+        self.assertEqual(self.client.get("/announcements/").status_code, 404)
+
+    def test_list_offline_graceful(self):
+        self._login_with("announcements.view")
+        with self.settings(PORTAL_INTERNAL_URL="", PORTAL_INTERNAL_KEY=""):
+            r = self.client.get("/announcements/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "not reachable")
+
+    def test_draft_needs_draft_perm(self):
+        self._login_with("announcements.view")
+        self.assertEqual(self.client.get("/announcements/new/").status_code, 404)
+
+    def test_save_emits_change(self):
+        self._login_with("announcements.draft")
+        r = self.client.post("/announcements/save/", {"title": "Welcome", "body": "Hi", "scope": "all"})
+        self.assertEqual(r.status_code, 302)
+        cr = ChangeRecord.objects.filter(action="announcement_save", target_system="portal").first()
+        self.assertIsNotNone(cr)
+        self.assertEqual(cr.after["title"], "Welcome")
+
+    def test_save_rejects_empty(self):
+        self._login_with("announcements.draft")
+        self.client.post("/announcements/save/", {"title": "", "body": ""})
+        self.assertFalse(ChangeRecord.objects.filter(action="announcement_save").exists())
+
+    def test_broadcast_needs_broadcast_perm(self):
+        self._login_with("announcements.draft")
+        self.assertEqual(self.client.post("/announcements/3/broadcast/").status_code, 404)
+
+    def test_broadcast_with_perm(self):
+        self._login_with("announcements.broadcast")
+        r = self.client.post("/announcements/3/broadcast/")
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(ChangeRecord.objects.filter(action="announcement_broadcast", target="3").exists())
