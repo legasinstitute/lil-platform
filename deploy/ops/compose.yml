@@ -44,6 +44,8 @@ services:
       CONSOLE_DB_PASS: ${CONSOLE_DB_PASS:-}
       CONSOLE_URL: https://console.legasinstitute.com
       CONSOLE_HOSTS: console.legasinstitute.com,console,localhost,127.0.0.1,${OPS_PRIVATE_IP:-}
+      LEARN_PRIVATE_IP: ${LEARN_PRIVATE_IP:-}
+      PORTAL_INTERNAL_KEY: ${PORTAL_INTERNAL_KEY:-}
       CONSOLE_REQUIRE_CF_ACCESS: "1"
     depends_on:
       console-db: {condition: service_started}

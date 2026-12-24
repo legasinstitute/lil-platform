@@ -103,6 +103,18 @@ setkey CLOUDFLARE_TUNNEL_TOKEN /root/.lil-tunnel-token
 for k in GOOGLE_CLIENT_ID GOOGLE_CLIENT_SECRET; do grep -q "^$k=" "$ENVF" || echo "$k=" >> "$ENVF"; done
 setkey GOOGLE_CLIENT_ID /root/.lil-google-id
 setkey GOOGLE_CLIENT_SECRET /root/.lil-google-secret
+# Private-network address: the Console on lil-ops reaches the portal here over 10.42.0.0/16.
+# Join the network if a previous ops deploy left the helper, then record the address for compose
+# (portal binds its internal port to it) and open the firewall to the private subnet only.
+[ -x /usr/local/sbin/lil-private-net ] && /usr/local/sbin/lil-private-net || true
+LEARN_PRIV=$(ip -4 -o addr show 2>/dev/null | awk '$4 ~ /^10\.42\./ {sub(/\/.*/,"",$4); print $4; exit}')
+if [ -n "${LEARN_PRIV:-}" ]; then
+  if grep -q '^LEARN_PRIVATE_IP=' "$ENVF"; then sed -i "s|^LEARN_PRIVATE_IP=.*|LEARN_PRIVATE_IP=$LEARN_PRIV|" "$ENVF"; else echo "LEARN_PRIVATE_IP=$LEARN_PRIV" >> "$ENVF"; fi
+  command -v ufw > /dev/null && ufw allow from 10.42.0.0/16 to any port 8000 proto tcp > /dev/null 2>&1 || true
+  note "portal reachable to the Console on $LEARN_PRIV:8000 (private subnet only)"
+else
+  note "no private-network address yet; Console link stays offline until the next deploy"
+fi
 chmod 600 "$ENVF"
 if [ -s /root/.lil-offsite ]; then
   install -m 700 -d /root/.config/rclone

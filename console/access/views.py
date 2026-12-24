@@ -256,3 +256,57 @@ def queue_retry(request, pk):
     changes.retry(cr, _ip(request))
     messages.success(request, "Retried." if cr.status == "applied" else f"Still failing: {cr.error}")
     return redirect("queue")
+
+
+# --- Learners: live reads from the portal, exemption write through the pipeline (ADR 0004) ---
+from . import portal_client  # noqa: E402
+
+
+@perms.require("learners.view")
+@require_GET
+def learners_list(request):
+    audit.record(request.person.email, "learners.view", "list", {}, _ip(request))
+    q = (request.GET.get("q") or "").strip()
+    try:
+        page = int(request.GET.get("page", 1))
+    except ValueError:
+        page = 1
+    limit, offline, data = 50, False, {}
+    try:
+        data = portal_client.learners(q=q, limit=limit, offset=(page - 1) * limit)
+    except portal_client.PortalUnavailable:
+        offline = True
+    total = data.get("total", 0)
+    return render(request, "console/learners.html", {
+        "learners": data.get("learners", []), "q": q, "page": page, "total": total,
+        "has_prev": page > 1, "has_next": page * limit < total, "offline": offline,
+        "may_exempt": perms.has_perm(request.person, "learners.exempt")})
+
+
+@perms.require("learners.view")
+@require_GET
+def learner_detail(request, number):
+    try:
+        data = portal_client.learner(number)
+    except portal_client.PortalUnavailable:
+        return render(request, "console/learner.html", {"offline": True, "number": number})
+    if not data.get("found"):
+        raise Http404
+    audit.record(request.person.email, "learners.view", number, {}, _ip(request))
+    return render(request, "console/learner.html", {
+        "L": data, "number": number,
+        "may_exempt": perms.has_perm(request.person, "learners.exempt")})
+
+
+@perms.require("learners.exempt")
+@require_POST
+def learner_exempt(request, number):
+    on = request.POST.get("exempt") == "1"
+    cr = changes.apply_change(request.person.email, "learners", "set_exempt", "portal",
+                              target=number, after={"number": number, "exempt": on,
+                              "by": request.person.email}, ip=_ip(request))
+    if cr.status == "applied":
+        messages.success(request, f"Foundations exemption {'granted' if on else 'removed'} for {number}.")
+    else:
+        messages.error(request, f"Could not update exemption: {cr.error or cr.status}.")
+    return redirect("learner_detail", number=number)

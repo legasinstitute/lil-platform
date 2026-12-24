@@ -1,0 +1,27 @@
+{% extends "console/base.html" %}
+{% block title %}Learners{% endblock %}
+{% block content %}
+<h1>Learners</h1>
+{% if offline %}
+<p class="lead">The live link to the learning system is not reachable right now, so learner records can't be shown. They'll appear here as soon as the connection is back.</p>
+{% else %}
+<p class="lead">{{ total }} learner{{ total|pluralize }} on the learning system — live.</p>
+<form method="get" class="row"><input type="search" name="q" value="{{ q }}" placeholder="Name, email or student number" aria-label="Search learners"><button class="btn small">Search</button></form>
+<table class="data"><thead><tr><th>Student №</th><th>Name</th><th>Email</th><th>Country</th><th>Courses</th><th>Cohort</th><th>Status</th></tr></thead><tbody>
+{% for s in learners %}<tr>
+  <td><a href="{% url 'learner_detail' s.student_number %}">{{ s.student_number }}</a></td>
+  <td>{{ s.name|default:"—" }}</td>
+  <td class="meta">{{ s.email|default:"—" }}</td>
+  <td>{{ s.country|default:"—" }}</td>
+  <td class="meta">{{ s.courses_complete }}/{{ s.courses_enrolled }}</td>
+  <td class="meta">{{ s.cohort|default:"—" }}</td>
+  <td>{% if s.onboarded %}<span class="tag ok">Onboarded</span>{% else %}<span class="tag">Pending</span>{% endif %}{% if s.foundations_exempt %} <span class="tag">Exempt</span>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="7" class="meta">No learners match.</td></tr>{% endfor %}
+</tbody></table>
+<nav class="pager" aria-label="Pages">
+  {% if has_prev %}<a class="btn ghost small" href="?q={{ q|urlencode }}&page={{ page|add:'-1' }}">← Previous</a>{% endif %}
+  <span class="meta">Page {{ page }}</span>
+  {% if has_next %}<a class="btn ghost small" href="?q={{ q|urlencode }}&page={{ page|add:'1' }}">Next →</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}
