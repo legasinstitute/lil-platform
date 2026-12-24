@@ -5,6 +5,7 @@ from django.conf import settings
 
 from .authentik import AuthentikAdapter
 from .base import Adapter
+from .cloudflare import CloudflareAccessAdapter
 
 
 class NullAdapter(Adapter):
@@ -21,6 +22,10 @@ def adapter_for(system: str) -> Adapter:
     if system == "authentik":
         return AuthentikAdapter(dry_run=dry, config={
             "url": settings.AUTHENTIK_API_URL, "token": settings.AUTHENTIK_API_TOKEN})
+    if system == "cloudflare":
+        return CloudflareAccessAdapter(dry_run=dry or not settings.CF_API_TOKEN, config={
+            "token": settings.CF_API_TOKEN, "account_id": settings.CF_ACCOUNT_ID,
+            "app_id": settings.CF_ACCESS_APP_ID, "policy_id": settings.CF_ACCESS_POLICY_ID})
     if system == "console":
         return NullAdapter(dry_run=dry)
     # moodle, portal, zulip, gatus adapters arrive in later increments.
