@@ -316,3 +316,46 @@ class AcademicsTests(TestCase):
         c = academics.counts()
         self.assertGreaterEqual(c["paths"], 20)
         self.assertGreaterEqual(c["open"], 1)
+
+
+class CloudflareSyncTests(TestCase):
+    def test_invite_syncs_to_cloudflare_access(self):
+        from access.models import ChangeRecord
+        u, p = make_person("boss@legasinstitute.com", owner=True)
+        self.client.force_login(u)
+        self.client.post("/reauth/")
+        self.client.post("/people/invite/", {"name": "New Staff", "email": "staff@legasinstitute.com"})
+        cr = ChangeRecord.objects.filter(target_system="cloudflare", action="access_add",
+                                         target="staff@legasinstitute.com").first()
+        self.assertIsNotNone(cr)
+        self.assertEqual(cr.status, "applied")  # dry-run (no token) still confirms
+
+    def test_suspend_removes_from_cloudflare_access(self):
+        from access.models import ChangeRecord
+        uo, owner = make_person("boss@legasinstitute.com", owner=True)
+        ut, target = make_person("staff@legasinstitute.com")
+        self.client.force_login(uo)
+        self.client.post("/reauth/")
+        self.client.post(f"/people/{target.pk}/suspend/")
+        self.assertTrue(ChangeRecord.objects.filter(target_system="cloudflare", action="access_remove",
+                                                    target="staff@legasinstitute.com").exists())
+
+    def test_adapter_adds_and_removes_emails(self):
+        from access.adapters.cloudflare import CloudflareAccessAdapter
+        from access.models import ChangeRecord
+        # fake the policy state and HTTP
+        state = {"include": [{"email": {"email": "legasinstitute@gmail.com"}}], "name": "x", "precedence": 1}
+        a = CloudflareAccessAdapter(dry_run=False, config={"token": "t", "account_id": "a",
+                                                           "app_id": "ap", "policy_id": "po"})
+        calls = []
+        def fake_req(method, path, body=None):
+            calls.append((method, body))
+            return state
+        a._req = fake_req
+        cr = ChangeRecord(area="people", action="access_add", target_system="cloudflare",
+                          after={"email": "staff@legasinstitute.com"})
+        a._access_add(cr)
+        # the PUT body should include both emails
+        put = [c for c in calls if c[0] == "PUT"][-1]
+        emails = {i["email"]["email"] for i in put[1]["include"]}
+        self.assertEqual(emails, {"legasinstitute@gmail.com", "staff@legasinstitute.com"})
