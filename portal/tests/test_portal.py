@@ -779,3 +779,61 @@ class ConsoleInternalAPITests(TestCase):
         self.assertEqual(self.client.get("/internal/console/tutors", **self.H).status_code, 200)
         self.assertEqual(self.client.get("/internal/console/cohorts", **self.H).status_code, 200)
         self.assertEqual(self.client.get("/internal/console/events", **self.H).status_code, 200)
+
+
+@override_settings(FILE_KEY=KEY)
+class ConsoleEventMgmtTests(TestCase):
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+
+    def _save(self, **over):
+        body = {"title": "Kickoff", "kind": "class", "scope": "all",
+                "starts_at": "2026-03-01T10:00:00+00:00", "duration_minutes": 60}
+        body.update(over)
+        return self.client.post("/internal/console/event/save", json.dumps(body),
+                                content_type="application/json", **self.H)
+
+    def test_create_requires_key(self):
+        self.assertEqual(self.client.post("/internal/console/event/save", "{}",
+                         content_type="application/json").status_code, 404)
+
+    def test_create_then_update_event(self):
+        from students.models import Event
+        r = self._save()
+        self.assertEqual(r.status_code, 200)
+        eid = r.json()["id"]
+        self.assertTrue(r.json()["join_url"].startswith("https://meet.jit.si/LIL-"))
+        r2 = self._save(id=eid, title="Kickoff v2")
+        self.assertEqual(r2.status_code, 200)
+        self.assertEqual(Event.objects.get(pk=eid).title, "Kickoff v2")
+        self.assertEqual(Event.objects.count(), 1)
+
+    def test_missing_fields_rejected(self):
+        self.assertEqual(self._save(title="").status_code, 400)
+
+    def test_cancel_event(self):
+        from students.models import Event
+        eid = self._save().json()["id"]
+        r = self.client.post("/internal/console/event/cancel", json.dumps({"id": eid}),
+                             content_type="application/json", **self.H)
+        self.assertEqual(r.status_code, 200)
+        self.assertIsNotNone(Event.objects.get(pk=eid).cancelled_at)
+
+    def test_broadcast_emails_scoped_learners(self):
+        from django.core import mail
+        u, s = make_user("ama@example.test")
+        eid = self._save(scope="all").json()["id"]
+        r = self.client.post("/internal/console/event/broadcast", json.dumps({"id": eid}),
+                             content_type="application/json", **self.H)
+        self.assertEqual(r.status_code, 200)
+        self.assertEqual(r.json()["recipients"], 1)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("Kickoff", mail.outbox[0].subject)
+
+    def test_broadcast_course_scope_filters(self):
+        ua, sa = make_user("a@example.test")
+        ub, sb = make_user("b@example.test")
+        Enrolment.objects.create(student=sa, course_id="online-safety")
+        eid = self._save(scope="course", scope_id="online-safety").json()["id"]
+        r = self.client.post("/internal/console/event/broadcast", json.dumps({"id": eid}),
+                             content_type="application/json", **self.H)
+        self.assertEqual(r.json()["recipients"], 1)

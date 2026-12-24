@@ -4,14 +4,19 @@
 <h1>Events &amp; sessions</h1>
 {% if offline %}<p class="lead">The live link to the learning system is not reachable right now.</p>
 {% else %}
-<p class="lead">{{ events|length }} event{{ events|length|pluralize }} — live.</p>
-<table class="data"><thead><tr><th>Title</th><th>Kind</th><th>Scope</th><th>Starts</th><th>Status</th><th>Recording</th></tr></thead><tbody>
+<p class="lead">{{ events|length }} event{{ events|length|pluralize }} — live.{% if may_manage %} <a class="btn small" href="{% url 'event_new' %}">New event</a>{% endif %}</p>
+<table class="data"><thead><tr><th>Title</th><th>Kind</th><th>Scope</th><th>Starts</th><th>Status</th><th>Recording</th>{% if may_manage or may_broadcast %}<th>Actions</th>{% endif %}</tr></thead><tbody>
 {% for e in events %}<tr>
   <td>{{ e.title }}</td><td class="meta">{{ e.kind }}</td><td class="meta">{{ e.scope }}{% if e.scope_id %}:{{ e.scope_id }}{% endif %}</td>
   <td class="meta">{{ e.starts_at }}</td>
   <td>{% if e.cancelled %}<span class="tag">Cancelled</span>{% else %}<span class="tag ok">Scheduled</span>{% endif %}</td>
   <td class="meta">{% if e.has_recording %}Yes{% else %}—{% endif %}</td>
-</tr>{% empty %}<tr><td colspan="6" class="meta">No events.</td></tr>{% endfor %}
+  {% if may_manage or may_broadcast %}<td class="row">
+    {% if may_manage %}<a class="btn ghost small" href="{% url 'event_edit' e.id %}">Edit</a>
+      {% if not e.cancelled %}<form method="post" action="{% url 'event_cancel' e.id %}" onsubmit="return confirm('Cancel this event?')">{% csrf_token %}<button class="btn ghost small">Cancel</button></form>{% endif %}{% endif %}
+    {% if may_broadcast and not e.cancelled %}<form method="post" action="{% url 'event_broadcast' e.id %}" onsubmit="return confirm('Email this event to its learners?')">{% csrf_token %}<button class="btn ghost small">Broadcast</button></form>{% endif %}
+  </td>{% endif %}
+</tr>{% empty %}<tr><td colspan="7" class="meta">No events.</td></tr>{% endfor %}
 </tbody></table>
 {% endif %}
 {% endblock %}

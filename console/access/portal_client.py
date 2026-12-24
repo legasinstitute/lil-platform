@@ -72,3 +72,15 @@ def events() -> dict:
 
 def set_exempt(number: str, exempt: bool, by: str) -> dict:
     return _call("exempt", method="POST", body={"number": number, "exempt": exempt, "by": by})
+
+
+def event_save(payload: dict) -> dict:
+    return _call("event/save", method="POST", body=payload)
+
+
+def event_cancel(event_id, by: str) -> dict:
+    return _call("event/cancel", method="POST", body={"id": event_id, "by": by})
+
+
+def event_broadcast(event_id, by: str) -> dict:
+    return _call("event/broadcast", method="POST", body={"id": event_id, "by": by})

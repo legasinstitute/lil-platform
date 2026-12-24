@@ -642,3 +642,70 @@ class MoodleEnrolViewTests(TestCase):
         self.assertEqual(cr.after["email"], "a@x.test")
         self.assertEqual(cr.after["course"], "online-safety")
         self.assertEqual(cr.status, "applied")  # dry-run in tests
+
+
+@_override(CATALOGUE_PATH=_CAT)
+class ConsoleEventManageTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        from access import academics
+        academics._data.cache_clear()
+        call_command("seed_roles")
+
+    def _login_with(self, *perms_):
+        u, p = make_person()
+        for perm in perms_:
+            Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_new_form_needs_events_manage(self):
+        self._login_with("events.view")
+        self.assertEqual(self.client.get("/events/new/").status_code, 404)
+
+    def test_new_form_renders(self):
+        self._login_with("events.manage")
+        r = self.client.get("/events/new/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "New event")
+
+    def test_save_emits_change(self):
+        self._login_with("events.manage")
+        r = self.client.post("/events/save/", {"title": "Kickoff", "kind": "class", "scope": "all",
+                             "starts_at": "2026-03-01T10:00", "duration_minutes": "60"})
+        self.assertEqual(r.status_code, 302)
+        cr = ChangeRecord.objects.filter(action="event_save", target_system="portal").first()
+        self.assertIsNotNone(cr)
+        self.assertEqual(cr.after["title"], "Kickoff")
+        self.assertEqual(cr.status, "applied")  # dry-run
+
+    def test_save_rejects_missing_title(self):
+        self._login_with("events.manage")
+        self.client.post("/events/save/", {"title": "", "starts_at": "2026-03-01T10:00"})
+        self.assertFalse(ChangeRecord.objects.filter(action="event_save").exists())
+
+    def test_cancel_and_broadcast_perms(self):
+        # events.manage can cancel; broadcast needs events.broadcast
+        self._login_with("events.manage")
+        self.assertEqual(self.client.post("/events/5/cancel/").status_code, 302)
+        self.assertTrue(ChangeRecord.objects.filter(action="event_cancel", target="5").exists())
+        self.assertEqual(self.client.post("/events/5/broadcast/").status_code, 404)  # no broadcast perm
+
+    def test_broadcast_with_perm(self):
+        self._login_with("events.broadcast")
+        r = self.client.post("/events/9/broadcast/")
+        self.assertEqual(r.status_code, 302)
+        self.assertTrue(ChangeRecord.objects.filter(action="event_broadcast", target="9").exists())
+
+
+class PortalEventAdapterTests(TestCase):
+    def test_adapter_event_actions_call_client(self):
+        from unittest import mock
+        from access.adapters.portal import PortalAdapter
+        ad = PortalAdapter(dry_run=False)
+        cr = ChangeRecord.objects.create(actor_email="o@legasinstitute.com", area="events",
+            action="event_save", target_system="portal", target="x", after={"title": "T", "by": "o@legasinstitute.com"})
+        with mock.patch("access.portal_client.event_save", return_value={"ok": True, "id": 1}) as m:
+            out = ad._event_save(cr)
+        m.assert_called_once()
+        self.assertTrue(out["ok"])

@@ -30,6 +30,11 @@ urlpatterns = [
     path("tutors/", views.tutors_list, name="tutors"),
     path("cohorts/", views.cohorts_list, name="cohorts"),
     path("events/", views.events_list, name="events"),
+    path("events/new/", views.event_form, name="event_new"),
+    path("events/<int:event_id>/edit/", views.event_form, name="event_edit"),
+    path("events/save/", views.event_save, name="event_save"),
+    path("events/<int:event_id>/cancel/", views.event_cancel, name="event_cancel"),
+    path("events/<int:event_id>/broadcast/", views.event_broadcast, name="event_broadcast"),
 
     path("roles/", views.roles, name="roles"),
     path("audit/", views.audit_log, name="audit"),

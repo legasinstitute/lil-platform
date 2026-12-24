@@ -112,6 +112,20 @@ ADMIN_GROUPS = {"lil-admin", "authentik Admins"}
 # Moodle asks the portal whether a learner finished onboarding (server-to-server, inside Docker only).
 INTERNAL_KEY = env("PORTAL_INTERNAL_KEY", "test-internal" if RELAXED else None, required=True)
 
+# Email (Brevo SMTP) for Console-driven broadcasts. In tests Django uses the in-memory backend.
+EMAIL_HOST = env("SMTP_HOST", "")
+EMAIL_HOST_USER = env("SMTP_LOGIN", "")
+EMAIL_HOST_PASSWORD = env("SMTP_KEY", "")
+EMAIL_PORT = int(env("SMTP_PORT", "587"))
+EMAIL_USE_TLS = env("SMTP_USE_TLS", "1") == "1"
+DEFAULT_FROM_EMAIL = env("MAIL_FROM", "noreply@legasinstitute.com")
+if TESTING:
+    EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+elif EMAIL_HOST:
+    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+else:
+    EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+
 # Uploaded documents: encrypted with this key (Fernet), stored outside the web root.
 FILE_KEY = env("PORTAL_FILE_KEY", "" if not TESTING else None)
 MEDIA_ROOT = Path(env("PORTAL_MEDIA", str(BASE_DIR / "media")))

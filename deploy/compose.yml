@@ -123,6 +123,10 @@ services:
       PORTAL_INTERNAL_KEY: ${PORTAL_INTERNAL_KEY:?required}
       PORTAL_FILE_KEY: ${PORTAL_FILE_KEY:-}
       PORTAL_URL: ${PORTAL_URL:-https://my.legasinstitute.com}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_LOGIN: ${SMTP_LOGIN:-}
+      SMTP_KEY: ${SMTP_KEY:-}
+      MAIL_FROM: ${MAIL_FROM:-noreply@legasinstitute.com}
       PORTAL_INSECURE: ${PORTAL_INSECURE:-0}
     depends_on:
       postgres: {condition: service_healthy}

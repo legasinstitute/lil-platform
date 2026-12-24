@@ -11,6 +11,8 @@ from django.core.exceptions import ValidationError
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
+from django.utils.text import slugify
 from django.views.decorators.http import require_GET, require_POST
 
 from django.views.decorators.csrf import csrf_exempt
@@ -745,3 +747,88 @@ def internal_console_events(request):
              "starts_at": e.starts_at.isoformat(), "cancelled": e.cancelled, "has_recording": bool(e.recording_url)}
             for e in Event.objects.all()[:200]]
     return JsonResponse({"events": rows})
+
+
+# --- Console event management: create/update, cancel, broadcast (ADR 0004) ---
+def _event_recipients(ev):
+    """Emails of the learners an event is scoped to."""
+    from .models import CohortMembership
+    qs = Student.objects.filter(onboarded_at__isnull=False).select_related("user").exclude(user__email="")
+    if ev.scope == "path":
+        qs = qs.filter(path_enrolments__path_id=ev.scope_id)
+    elif ev.scope == "course":
+        qs = qs.filter(enrolments__course_id=ev.scope_id)
+    elif ev.scope == "cohort":
+        ids = CohortMembership.objects.filter(cohort_id=ev.scope_id).values_list("student_id", flat=True)
+        qs = qs.filter(pk__in=list(ids))
+    return list(qs.values_list("user__email", flat=True).distinct())
+
+
+@csrf_exempt
+@require_POST
+def internal_console_event_save(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Event
+    b = json.loads(request.body or "{}")
+    fields = dict(title=b.get("title", "").strip(), kind=b.get("kind", "class"),
+                  summary=b.get("summary", ""), scope=b.get("scope", "all"), scope_id=b.get("scope_id", ""),
+                  duration_minutes=int(b.get("duration_minutes", 60)), host_name=b.get("host_name", ""),
+                  join_url=b.get("join_url", ""), recording_url=b.get("recording_url", ""))
+    starts = parse_datetime(b["starts_at"]) if b.get("starts_at") else None
+    if starts and timezone.is_naive(starts):
+        starts = timezone.make_aware(starts)
+    if not fields["title"] or not starts:
+        return JsonResponse({"ok": False, "error": "title and starts_at required"}, status=400)
+    fields["starts_at"] = starts
+    if b.get("id"):
+        ev = Event.objects.filter(pk=b["id"]).first()
+        if not ev:
+            return JsonResponse({"ok": False, "error": "no such event"}, status=404)
+        for k, v in fields.items():
+            setattr(ev, k, v)
+        ev.save()
+    else:
+        # Default a Jitsi room if none supplied.
+        ev = Event(created_by=b.get("by", "console"), **fields)
+        if not ev.join_url and ev.kind != "other":
+            ev.save()
+            ev.join_url = f"https://meet.jit.si/LIL-{ev.pk}-{slugify(ev.title)[:40]}"
+        ev.save()
+    return JsonResponse({"ok": True, "id": ev.pk, "join_url": ev.join_url})
+
+
+@csrf_exempt
+@require_POST
+def internal_console_event_cancel(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Event
+    b = json.loads(request.body or "{}")
+    ev = Event.objects.filter(pk=b.get("id")).first()
+    if not ev:
+        return JsonResponse({"ok": False, "error": "no such event"}, status=404)
+    ev.cancelled_at = timezone.now()
+    ev.save(update_fields=["cancelled_at"])
+    return JsonResponse({"ok": True, "id": ev.pk})
+
+
+@csrf_exempt
+@require_POST
+def internal_console_event_broadcast(request):
+    if not _internal_ok(request):
+        raise Http404
+    from django.core.mail import send_mass_mail
+    from .models import Event
+    b = json.loads(request.body or "{}")
+    ev = Event.objects.filter(pk=b.get("id")).first()
+    if not ev:
+        return JsonResponse({"ok": False, "error": "no such event"}, status=404)
+    recipients = _event_recipients(ev)
+    when = timezone.localtime(ev.starts_at).strftime("%a %d %b %Y, %H:%M")
+    subject = f"LIL {ev.get_kind_display()}: {ev.title}"
+    body = (f"{ev.title}\n{when} ({ev.duration_minutes} min)\n\n{ev.summary}\n\n"
+            f"{'Join: ' + ev.join_url if ev.join_url else ''}\n\n— Legas Institute of Learning")
+    messages_ = [(subject, body, settings.DEFAULT_FROM_EMAIL, [e]) for e in recipients if e]
+    sent = send_mass_mail(messages_, fail_silently=True) if messages_ else 0
+    return JsonResponse({"ok": True, "id": ev.pk, "recipients": len(recipients), "sent": sent})

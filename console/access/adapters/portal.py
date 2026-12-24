@@ -23,3 +23,21 @@ class PortalAdapter(Adapter):
             return portal_client.set_exempt(number, on, by)
         except portal_client.PortalUnavailable as e:
             raise AdapterError(f"portal unreachable: {e}") from e
+
+    def _event_save(self, change):
+        try:
+            return portal_client.event_save(change.after)
+        except portal_client.PortalUnavailable as e:
+            raise AdapterError(f"portal unreachable: {e}") from e
+
+    def _event_cancel(self, change):
+        try:
+            return portal_client.event_cancel(change.after.get("id"), change.after.get("by", "console"))
+        except portal_client.PortalUnavailable as e:
+            raise AdapterError(f"portal unreachable: {e}") from e
+
+    def _event_broadcast(self, change):
+        try:
+            return portal_client.event_broadcast(change.after.get("id"), change.after.get("by", "console"))
+        except portal_client.PortalUnavailable as e:
+            raise AdapterError(f"portal unreachable: {e}") from e

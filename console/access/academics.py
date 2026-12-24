@@ -16,8 +16,13 @@ from django.conf import settings
 @functools.lru_cache(maxsize=1)
 def _data():
     path = getattr(settings, "CATALOGUE_PATH", "/app/catalogue.yaml")
-    with open(path) as f:
-        return yaml.safe_load(f) or {}
+    try:
+        with open(path) as f:
+            return yaml.safe_load(f) or {}
+    except FileNotFoundError:
+        # Catalogue is baked into the image in production; if it's ever absent, degrade to empty
+        # (views show no paths/courses) rather than erroring.
+        return {}
 
 
 def all_paths():
