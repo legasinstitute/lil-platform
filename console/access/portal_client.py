@@ -58,8 +58,20 @@ def learner(number: str) -> dict:
     return _call("learner", {"number": number})
 
 
-def tutors() -> dict:
-    return _call("tutors")
+def tutors(include_inactive: bool = False) -> dict:
+    return _call("tutors", {"all": "1"} if include_inactive else None)
+
+
+def tutor_save(payload: dict) -> dict:
+    return _call("tutor/save", method="POST", body=payload)
+
+
+def tutor_assign(payload: dict) -> dict:
+    return _call("tutor/assign", method="POST", body=payload)
+
+
+def tutor_unassign(assignment_id) -> dict:
+    return _call("tutor/unassign", method="POST", body={"assignment_id": assignment_id})
 
 
 def cohorts() -> dict:

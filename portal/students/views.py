@@ -720,10 +720,15 @@ def internal_console_tutors(request):
     if not _internal_ok(request):
         raise Http404
     from .models import Tutor
+    include_inactive = request.GET.get("all") == "1"
+    qs = Tutor.objects.all() if include_inactive else Tutor.objects.filter(active=True)
     rows = []
-    for t in Tutor.objects.filter(active=True).prefetch_related("assignments"):
-        rows.append({"name": t.name, "headline": t.headline, "contact": t.contact,
-                     "covers": [{"scope": a.scope, "id": a.scope_id} for a in t.assignments.all()]})
+    for t in qs.select_related("user").prefetch_related("assignments"):
+        rows.append({"id": t.pk, "name": t.name, "headline": t.headline, "contact": t.contact,
+                     "email": t.user.email if t.user_id else "", "active": t.active,
+                     "covers": [{"id": a.pk, "scope": a.scope, "scope_id": a.scope_id,
+                                 "guide_kind": a.guide_kind, "guide_url": a.guide_url}
+                                for a in t.assignments.all()]})
     return JsonResponse({"tutors": rows})
 
 
@@ -899,3 +904,67 @@ def internal_console_announcement_broadcast(request):
     a.recipients = len(recipients)
     a.save(update_fields=["status", "sent_at", "recipients"])
     return JsonResponse({"ok": True, "id": a.pk, "recipients": len(recipients), "sent": sent})
+
+
+# --- Console tutor management: profile, course/path assignment with a guide (ADR 0004) ---
+@csrf_exempt
+@require_POST
+def internal_console_tutor_save(request):
+    if not _internal_ok(request):
+        raise Http404
+    from django.contrib.auth import get_user_model
+    from .models import Tutor
+    b = json.loads(request.body or "{}")
+    name = (b.get("name") or "").strip()
+    email = (b.get("email") or "").strip().lower()
+    if not name or not email:
+        return JsonResponse({"ok": False, "error": "name and email required"}, status=400)
+    fields = dict(name=name, headline=b.get("headline", ""), bio=b.get("bio", ""),
+                  contact=b.get("contact", ""), active=bool(b.get("active", True)))
+    if b.get("id"):
+        t = Tutor.objects.filter(pk=b["id"]).first()
+        if not t:
+            return JsonResponse({"ok": False, "error": "no such tutor"}, status=404)
+        for k, v in fields.items():
+            setattr(t, k, v)
+        t.save()
+    else:
+        U = get_user_model()
+        user, _ = U.objects.get_or_create(username=email, defaults={"email": email})
+        if not user.email:
+            user.email = email
+            user.save(update_fields=["email"])
+        t, created = Tutor.objects.get_or_create(user=user, defaults=fields)
+        if not created:
+            for k, v in fields.items():
+                setattr(t, k, v)
+            t.save()
+    return JsonResponse({"ok": True, "id": t.pk})
+
+
+@csrf_exempt
+@require_POST
+def internal_console_tutor_assign(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import Tutor, TutorAssignment
+    b = json.loads(request.body or "{}")
+    t = Tutor.objects.filter(pk=b.get("tutor_id")).first()
+    scope, scope_id = b.get("scope"), (b.get("scope_id") or "").strip()
+    if not t or scope not in ("course", "path") or not scope_id:
+        return JsonResponse({"ok": False, "error": "tutor_id, scope (course|path) and scope_id required"}, status=400)
+    a, _ = TutorAssignment.objects.update_or_create(
+        tutor=t, scope=scope, scope_id=scope_id,
+        defaults={"guide_kind": b.get("guide_kind", ""), "guide_url": b.get("guide_url", "")})
+    return JsonResponse({"ok": True, "id": a.pk})
+
+
+@csrf_exempt
+@require_POST
+def internal_console_tutor_unassign(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import TutorAssignment
+    b = json.loads(request.body or "{}")
+    n, _ = TutorAssignment.objects.filter(pk=b.get("assignment_id")).delete()
+    return JsonResponse({"ok": bool(n)})

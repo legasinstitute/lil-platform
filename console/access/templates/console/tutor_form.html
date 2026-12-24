@@ -1,0 +1,16 @@
+{% extends "console/base.html" %}
+{% block title %}{% if tutor_id %}Edit tutor{% else %}New tutor{% endif %}{% endblock %}
+{% block content %}
+<p><a href="{% url 'tutors' %}">← Tutors</a></p>
+<h1>{% if tutor_id %}Edit tutor{% else %}New tutor{% endif %}</h1>
+<form method="post" action="{% url 'tutor_save' %}" class="stack">{% csrf_token %}
+  {% if tutor_id %}<input type="hidden" name="id" value="{{ tutor_id }}">{% endif %}
+  <label>Name<input name="name" value="{{ current.name|default:'' }}" required></label>
+  <label>Email<input type="email" name="email" value="{{ current.email|default:'' }}" required></label>
+  <label>Headline<input name="headline" value="{{ current.headline|default:'' }}" placeholder="e.g. Security engineer, Orange SL"></label>
+  <label>Contact<input name="contact" value="{{ current.contact|default:'' }}" placeholder="Help channel, session link…"></label>
+  <label>Active<select name="active"><option value="1" {% if current.active or not tutor_id %}selected{% endif %}>Active</option><option value="0" {% if tutor_id and not current.active %}selected{% endif %}>Inactive</option></select></label>
+  <button class="btn">Save tutor</button>
+</form>
+<p class="meta">Assign them to courses and attach a live or recorded guide from the tutors list.</p>
+{% endblock %}
