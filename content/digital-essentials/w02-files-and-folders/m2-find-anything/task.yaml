@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Using your sorted KFL folder, find three sets of files with SEARCH ONLY (no scrolling): every
+    Sierra Cement invoice, every photo from January 2027, and the most recent price list. Use real
+    search operators — Windows AQS (kind:, datemodified:/modified:.., size:) or the Linux command line
+    (find / locate / grep). Then pack the Sierra Cement invoices and the latest price list into one ZIP
+    named with the convention, and extract it to confirm every file opens.
+deliverable:
+  en: >-
+    A short answers file (how many Sierra Cement invoices, how many January photos, which price list is
+    newest) plus the final ZIP, named `YYYY-MM-DD_customs-pack_kfl.zip`, in Documents/LIL.
+questions:
+  - id: query
+    prompt: {en: "Write the exact search you used to find the Sierra Cement invoices from last week, and explain each part of it."}
+    guidance: {en: "A real query, e.g. `sierra-cement kind:document modified:last week` (Windows) or `find . -iname '*sierra*'` / `grep -ril sierra` (Linux). Shows they used operators, not scrolling."}
+  - id: zip
+    prompt: {en: "Why extract a ZIP before editing the files inside it, and why might email block a ZIP you send?"}
+    guidance: {en: "Editing inside a ZIP often loses changes; mail/security tools block ZIPs containing programs or password-protected archives because malware hides in them. Correct response: share another way, don't ask to disable the filter."}
+  - id: names
+    prompt: {en: "How did good file names (from Mission 1) make this search fast — give one concrete example from your own files?"}
+    guidance: {en: "Connects naming to retrieval: a consistent token like the supplier or depot name makes one search return all matching records. Concrete example from their data."}
+rubric:
+  en:
+    - "All three sets found by search operators, not scrolling (query shown)"
+    - "ZIP correctly named to the convention and verified to extract cleanly"
+    - "Understands ZIP handling and why mail blocks risky archives"
+    - "Links good naming to fast retrieval with a concrete example"
+licence: CC-BY-SA-4.0

@@ -41,6 +41,8 @@ The letters after the last dot are the **extension**. They tell the computer whi
 - No spaces and none of these characters: `\ / : * ? " < > |`. Windows refuses some of them and they break links and scripts.
 - No "final", "new" or "(2)". If you need versions, use `v1`, `v2`.
 
+**This is a professional standard, not a personal preference.** Records-management bodies (national archives, NIST) converge on the same rules: names should be unique, consistently structured, **human- and machine-readable**, and **independent of where the file is stored**, because records get moved and must still make sense. Dates follow **ISO 8601** (`YYYY-MM-DD`) precisely so they sort in chronological order. Keep names reasonably short — about 25–35 characters of description is plenty — for a concrete reason: **Windows enforces a maximum path length of 260 characters** (the whole address, folders included), so a long name buried in deep folders can become un-openable, with File Explorer and Office refusing to save or open it. And in many organisations files are **records** under a legal retention schedule — named badly, they cannot be found when an auditor or a court asks for them.
+
 **Delete is not gone.** Deleted files go to the **Recycle Bin** (Windows) or **Trash** (Ubuntu) until it is emptied. That saves you from mistakes, and it also means "deleted" confidential files can still be read by the next user.
 
 **Visual:** the interactive "Folder tree" shows the same folder as a tree and as a path; click any folder and its path builds up step by step.
@@ -76,6 +78,10 @@ Fatmata in accounts names files like `Jan invoice Sierra Cement FINAL.pdf`. Rewr
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: clean the Downloads folder to the KFL naming rule and folder structure, then write the one-page office naming rule the whole team could follow — the deliverable Mariama asked for.
 
 ## Workplace note
 

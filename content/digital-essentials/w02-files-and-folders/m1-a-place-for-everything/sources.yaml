@@ -1,2 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Outcomes aligned to DigComp 2.2 (CC BY 4.0) area 1.3 managing data.
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "US National Archives (NARA) — Best practices for file naming", url: "https://records-express.blogs.archives.gov/2017/08/22/best-practices-for-file-naming/", note: "Unique, consistent, persistent, location-independent names; replace spaces; length limits."}
+  - {title: "NIST — Electronic file organization tips", url: "https://www.nist.gov/document/electronicfileorganizationtips-2016-03pdf", note: "Avoid special characters; naming for retrieval and retention."}
+  - {title: "Government of Western Australia — Document naming conventions (ISO 8601)", url: "https://www.wa.gov.au/government/publications/document-naming-conventions", note: "Date-first ISO 8601 (YYYY-MM-DD) for chronological sorting in records systems."}
+  - {title: "Microsoft Learn — Maximum file path limitation (MAX_PATH 260)", url: "https://learn.microsoft.com/windows/win32/fileio/maximum-file-path-limitation", note: "260-character path limit; reserved characters and names."}

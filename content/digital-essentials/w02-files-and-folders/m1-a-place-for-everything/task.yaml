@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Take the Downloads-mess folder from your Lab Kit and bring it to order. Build the KFL folder
+    structure, rename every file to `YYYY-MM-DD_what_who.ext` (ISO 8601 date first, lowercase,
+    hyphens/underscores, no spaces or reserved characters), move each file to the right folder, and
+    quarantine the double-extension file to To-check without opening it. Then write the one-page office
+    naming rule the whole team could follow.
+deliverable:
+  en: >-
+    The sorted KFL folder (screenshot of the tree is fine) and the naming-rule file saved as
+    `YYYY-MM-DD_naming-rule_kfl.txt` in Documents/LIL. Note the double-extension file's name separately.
+questions:
+  - id: rule
+    prompt: {en: "Why does your convention put the date first in YYYY-MM-DD form, and why no spaces or characters like / : * ?"}
+    guidance: {en: "ISO 8601 date-first sorts chronologically; spaces break on the web (%20) and in scripts, and / \\ : * ? \" < > | are reserved/illegal in paths. Shows the reasoning, not just the recipe."}
+  - id: path
+    prompt: {en: "One colleague buries deeply-nested files with very long names and hits 'file name too long' errors. What limit are they running into, and how does your rule help?"}
+    guidance: {en: "Windows MAX_PATH = 260 characters for the whole path; short, descriptive names in a sane folder depth stay under it. Shows they connect naming to the real OS limit."}
+  - id: doubleext
+    prompt: {en: "Which file did you move to To-check without opening, and why is a name like invoice.pdf.exe dangerous?"}
+    guidance: {en: "Identifies the double-extension file; the real extension is the last one (.exe = a program), disguised as a document. Correct instinct: don't open, quarantine, report."}
+rubric:
+  en:
+    - "Every file renamed to the convention (ISO date, no spaces/reserved chars) and filed correctly"
+    - "Double-extension file quarantined unopened and named in notes"
+    - "Naming rule is clear, correct and usable by a non-technical colleague"
+    - "Answers show the reasoning (sortable dates, path limit, real vs disguised extension)"
+licence: CC-BY-SA-4.0

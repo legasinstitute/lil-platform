@@ -1,2 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Windows search syntax VERIFY against current Microsoft docs before release.
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "Microsoft Learn — Advanced Query Syntax (AQS)", url: "https://learn.microsoft.com/windows/win32/lwef/-search-2x-wds-aqsreference", note: "kind:, datemodified:/modified:, size:, author:, foldername:, ranges with .., Boolean operators."}
+  - {title: "DigitalOcean — Use find and locate to search for files on Linux", url: "https://www.digitalocean.com/community/tutorials/how-to-use-find-and-locate-to-search-for-files-on-linux", note: "find (by name/metadata) and locate (prebuilt database) for command-line search."}
+  - {title: "phoenixNAP — How to find a file in Linux (grep by content)", url: "https://phoenixnap.com/kb/find-file-linux", note: "grep -r -i to search inside files; combine with find -exec."}

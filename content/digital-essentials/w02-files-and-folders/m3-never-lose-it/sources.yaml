@@ -1,2 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. 3-2-1 rule is common practice (e.g. US-CERT guidance on data backup); no text reused.
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "TechTarget — Use the 3-2-1-1-0 rule for better backups", url: "https://www.techtarget.com/data-technologies/tip/Use-the-3-2-1-1-0-rule-for-better-backups", note: "3-2-1 dates from ~2005; modern 3-2-1-1-0 adds an offline copy and verified integrity."}
+  - {title: "Veeam — What is the 3-2-1 backup rule (and 3-2-1-1-0)", url: "https://www.veeam.com/blog/321-backup-rule.html", note: "Adds one immutable copy and zero recovery errors for ransomware resilience."}
+  - {title: "SentinelOne — The 3-2-1 backup strategy and its variations", url: "https://www.sentinelone.com/cybersecurity-101/cybersecurity/3-2-1-backup-strategy/", note: "Ransomware targets backups first; 3-2-1 is NIST/CISA-endorsed but insufficient alone."}
+  - {title: "Datto — What is the 3-2-1 backup rule (RPO/RTO)", url: "https://www.datto.com/blog/3-2-1-backup-rule", note: "RPO = acceptable data loss (backup frequency); RTO = acceptable downtime to restore."}
