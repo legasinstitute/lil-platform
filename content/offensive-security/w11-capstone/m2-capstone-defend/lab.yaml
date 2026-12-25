@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Presentation and summary cover scope/approach, findings, demonstrated risk, remediation, ethics"
+  - "Pitched for leadership and the security team"
+  - "Robust prepared answers (validity, prioritisation, scope, exploitation, top fix)"
+  - "Reflection on staying ethical and in scope; delivered and committed"
+rubric:
+  - {criterion: "Presentation and summary cover scope/approach, findings, demonstrated risk, remediation, ethics", weight: 25}
+  - {criterion: "Pitched for leadership and the security team", weight: 25}
+  - {criterion: "Robust prepared answers (validity, prioritisation, scope, exploitation, top fix)", weight: 25}
+  - {criterion: "Reflection on staying ethical and in scope; delivered and committed", weight: 25}

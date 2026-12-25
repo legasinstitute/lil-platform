@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a clear account of why explicit written authorization is the absolute foundation of
+    offensive security, explaining scope and rules of engagement (with their key elements) and
+    where the legal line is (unauthorized access is a crime regardless of intent) — and why even
+    'harmless' unauthorized testing is disqualifying.
+deliverable:
+  en: >-
+    A committed account establishing authorization as non-negotiable, explaining scope and rules
+    of engagement, and the legal line. Portfolio piece #1.
+questions:
+  - id: authorization
+    prompt: {en: "Why is authorization the foundation of offensive security?"}
+    guidance: {en: "It's the only thing separating a penetration tester from a criminal — same tools and techniques, but permission and purpose make it legitimate; without it, it's a crime."}
+  - id: roe
+    prompt: {en: "What are scope and rules of engagement?"}
+    guidance: {en: "Scope defines exactly which systems/tests are in and out of bounds; rules of engagement define what's allowed, when, what's forbidden, who to contact, and what to do if something breaks or real data appears."}
+  - id: line
+    prompt: {en: "Where is the legal line?"}
+    guidance: {en: "Any access to a system without explicit authorization is illegal regardless of intent — even just scanning or looking — so testing happens only on systems you own or are explicitly permitted to test."}
+rubric:
+  en:
+    - "Authorization established as the absolute foundation, with reasoning"
+    - "Scope and rules of engagement explained with key elements"
+    - "Legal line stated plainly (unauthorized access is a crime)"
+    - "Why 'harmless' unauthorized testing is disqualifying; write-up committed"
+licence: CC-BY-SA-4.0

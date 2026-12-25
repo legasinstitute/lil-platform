@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write effective remediation for a set of findings: specific, actionable fixes addressing the
+    root cause (not just the instance), prioritised by risk and effort, as a remediation roadmap
+    (now/soon/over time) — explaining why addressing the root cause prevents recurrence.
+deliverable:
+  en: >-
+    A committed set of specific, actionable, root-cause remediations prioritised into a roadmap.
+    Portfolio piece #26.
+questions:
+  - id: actionable
+    prompt: {en: "What makes remediation effective?"}
+    guidance: {en: "Specific and actionable (the concrete fix, e.g. 'use parameterised queries here'), addressing the root cause, and realistic for the client — not vague advice that can't be acted on."}
+  - id: prioritise
+    prompt: {en: "Why prioritise fixes by risk and effort?"}
+    guidance: {en: "So the client knows where to start — dangerous things first, quick high-impact wins early — turning a list of fixes into an actionable roadmap."}
+  - id: rootcause
+    prompt: {en: "Why address the root cause, not just the instance?"}
+    guidance: {en: "Fixing one instance leaves the same flaw elsewhere and lets it recur; addressing the root cause (the pattern/practice) prevents the whole class from coming back."}
+rubric:
+  en:
+    - "Specific, actionable remediation written (root cause, not just instance)"
+    - "Fixes prioritised by risk and effort"
+    - "Remediation roadmap (now/soon/over time)"
+    - "Why root-cause fixing prevents recurrence; remediation committed"
+licence: CC-BY-SA-4.0

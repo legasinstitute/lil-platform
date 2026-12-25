@@ -1,0 +1,5 @@
+id: w06-validation
+title: {en: "W6 Exploitation and validation (weeks 11-12)"}
+missions: [m1-validation-concept, m2-validation-practice, m3-validation-project]
+check: week-check.yaml
+module_proof: true

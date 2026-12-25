@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Nmap — host discovery", url: "https://nmap.org/book/man-host-discovery.html", note: "Discovering targets."}
+  - {title: "PTES — Intelligence Gathering", url: "http://www.pentest-standard.org/", note: "Recon in practice."}
+  - {title: "MITRE ATT&CK — Reconnaissance", url: "https://attack.mitre.org/tactics/TA0043/", note: "Recon techniques."}

@@ -320,18 +320,10 @@ paths:
   title: Offensive Security
   school: Cybersecurity
   entry: core
-  status: coming
+  status: open
   weeks: 24
   summary: Authorised penetration testing in isolated labs, with professional reporting.
-  planned:
-  - Ethics, law and rules of engagement
-  - Reconnaissance
-  - Scanning and enumeration
-  - Web exploitation
-  - Network and service exploitation
-  - Privilege escalation
-  - Active Directory attacks
-  - Post-exploitation and pivoting (lab only)
-  - Reporting and remediation advice
-  - Purple-team collaboration
   capstone: Authorised penetration test of the isolated KFL lab with a professional report.
+  courses:
+  - computing-core
+  - offensive-security

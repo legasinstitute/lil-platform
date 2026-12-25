@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    On your lab targets, practise controlled validation: confirm identified weaknesses are
+    genuinely exploitable using standard tooling, capture clear proof of each (enough to
+    demonstrate, no more), and work safely and strictly within scope — noting a finding you
+    chose not to fully validate due to risk and how you'd handle it.
+deliverable:
+  en: >-
+    A committed set of validated lab findings with clear proof, demonstrating safe, in-scope,
+    documented validation and professional restraint. Portfolio piece #17.
+questions:
+  - id: proof
+    prompt: {en: "Why capture proof of a validated finding?"}
+    guidance: {en: "A clear record (e.g. screenshot of confirmed access) demonstrates the finding is real and its impact for the report — enough to show it, no more — making remediation compelling."}
+  - id: safe
+    prompt: {en: "How do you validate safely?"}
+    guidance: {en: "Confirm the weakness without crashing or damaging the target; if validation risks disruption, note the risk rather than cause harm — safety and staying in scope come first."}
+  - id: restraint
+    prompt: {en: "Why is restraint part of professionalism?"}
+    guidance: {en: "Stopping at proof and not fully validating risky findings protects the client and shows judgement; reckless full exploitation causes needless harm and marks an amateur."}
+rubric:
+  en:
+    - "Identified weaknesses validated on lab targets (confirmed exploitable)"
+    - "Clear proof captured (enough to demonstrate, no more)"
+    - "Worked safely (no damage) and strictly in scope"
+    - "A risk-deferred finding noted with handling; validated findings and proof committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Kali Linux", url: "https://www.kali.org/docs/", note: "The attacker toolkit distribution."}
+  - {title: "Metasploitable / intentionally-vulnerable VMs", url: "https://docs.rapid7.com/metasploit/metasploitable-2/", note: "Learning targets."}
+  - {title: "VirtualBox host-only networking", url: "https://www.virtualbox.org/manual/", note: "Isolated lab networks."}

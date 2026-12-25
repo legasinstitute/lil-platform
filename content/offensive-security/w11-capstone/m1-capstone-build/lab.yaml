@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete authorized pentest of own lab: scope through impact assessment, methodically"
+  - "Methodology and professional/ethical practices followed (in scope, safe, documented)"
+  - "Professional report: executive summary, evidence-backed prioritised findings, remediation"
+  - "Retest plan; full engagement committed"
+rubric:
+  - {criterion: "Complete authorized pentest of own lab: scope through impact assessment, methodically", weight: 25}
+  - {criterion: "Methodology and professional/ethical practices followed (in scope, safe, documented)", weight: 25}
+  - {criterion: "Professional report: executive summary, evidence-backed prioritised findings, remediation", weight: 25}
+  - {criterion: "Retest plan; full engagement committed", weight: 25}

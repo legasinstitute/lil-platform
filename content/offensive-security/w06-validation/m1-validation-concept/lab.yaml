@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Why findings are validated explained"
+  - "Strict proof-vs-damage line explained"
+  - "Identified weakness confirmed genuinely present on an owned lab target, controlled, stopping at proof"
+  - "'Stop at proof' explained; note and validation committed"
+rubric:
+  - {criterion: "Why findings are validated explained", weight: 25}
+  - {criterion: "Strict proof-vs-damage line explained", weight: 25}
+  - {criterion: "Identified weakness confirmed genuinely present on an owned lab target, controlled, stopping at proof", weight: 25}
+  - {criterion: "'Stop at proof' explained; note and validation committed", weight: 25}

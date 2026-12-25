@@ -1,0 +1,5 @@
+id: w09-reporting
+title: {en: "W9 Reporting and remediation (weeks 17-18)"}
+missions: [m1-pentest-report, m2-remediation, m3-report-project]
+check: week-check.yaml
+module_proof: true

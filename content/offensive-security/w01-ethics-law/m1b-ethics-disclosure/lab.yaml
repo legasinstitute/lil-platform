@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Professional ethics written (confidentiality, integrity, do no harm, in scope)"
+  - "Responsible disclosure explained with why it protects everyone"
+  - "Sensitive-finding handling described"
+  - "Why publishing an unpatched exploit causes harm; write-up committed"
+rubric:
+  - {criterion: "Professional ethics written (confidentiality, integrity, do no harm, in scope)", weight: 25}
+  - {criterion: "Responsible disclosure explained with why it protects everyone", weight: 25}
+  - {criterion: "Sensitive-finding handling described", weight: 25}
+  - {criterion: "Why publishing an unpatched exploit causes harm; write-up committed", weight: 25}

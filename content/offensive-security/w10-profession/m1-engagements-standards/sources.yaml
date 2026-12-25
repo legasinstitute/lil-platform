@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "PTES", url: "http://www.pentest-standard.org/", note: "Engagement standard."}
+  - {title: "OSSTMM", url: "https://www.isecom.org/OSSTMM.3.pdf", note: "Testing methodology."}
+  - {title: "SANS — Purple teaming", url: "https://www.sans.org/", note: "Offense/defence collaboration."}

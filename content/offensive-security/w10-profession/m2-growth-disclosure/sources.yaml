@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "FIRST — Coordinated Vulnerability Disclosure", url: "https://www.first.org/global/sigs/vulnerability-coordination/", note: "Responsible disclosure."}
+  - {title: "HackerOne / Bugcrowd (bug bounty)", url: "https://www.hackerone.com/", note: "Authorized testing programs."}
+  - {title: "Hack The Box / TryHackMe (legal practice)", url: "https://www.hackthebox.com/", note: "Safe practice platforms."}

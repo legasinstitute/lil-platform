@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Lab web app tested methodically (functions/inputs/trust boundaries)"
+  - "Common weaknesses found with an intercepting proxy and structured testing"
+  - "Each finding mapped to the OWASP Top 10"
+  - "Attacker/defender view for one finding; findings committed"
+rubric:
+  - {criterion: "Lab web app tested methodically (functions/inputs/trust boundaries)", weight: 25}
+  - {criterion: "Common weaknesses found with an intercepting proxy and structured testing", weight: 25}
+  - {criterion: "Each finding mapped to the OWASP Top 10", weight: 25}
+  - {criterion: "Attacker/defender view for one finding; findings committed", weight: 25}

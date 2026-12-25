@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Authentication tested by hand (bypass/weak controls)"
+  - "Access control tested by hand (others' data/functions — IDOR/privilege)"
+  - "Business-logic flaws tested (workflow abuse)"
+  - "Why these need a human explained; findings committed"
+rubric:
+  - {criterion: "Authentication tested by hand (bypass/weak controls)", weight: 25}
+  - {criterion: "Access control tested by hand (others' data/functions — IDOR/privilege)", weight: 25}
+  - {criterion: "Business-logic flaws tested (workflow abuse)", weight: 25}
+  - {criterion: "Why these need a human explained; findings committed", weight: 25}

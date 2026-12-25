@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete report: exec summary, methodology/scope, findings, overall assessment"
+  - "Validated findings integrated with evidence, risk ratings, prioritised remediation"
+  - "Clear, professional, client-ready for both audiences"
+  - "Remediation roadmap page; complete report committed"
+rubric:
+  - {criterion: "Complete report: exec summary, methodology/scope, findings, overall assessment", weight: 25}
+  - {criterion: "Validated findings integrated with evidence, risk ratings, prioritised remediation", weight: 25}
+  - {criterion: "Clear, professional, client-ready for both audiences", weight: 25}
+  - {criterion: "Remediation roadmap page; complete report committed", weight: 25}

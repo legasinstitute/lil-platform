@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "PTES — Pre-engagement interactions", url: "http://www.pentest-standard.org/index.php/Pre-engagement", note: "Scope and RoE."}
+  - {title: "OSSTMM", url: "https://www.isecom.org/OSSTMM.3.pdf", note: "Engagement rules."}
+  - {title: "SANS — Rules of engagement", url: "https://www.sans.org/", note: "Engagement documentation."}

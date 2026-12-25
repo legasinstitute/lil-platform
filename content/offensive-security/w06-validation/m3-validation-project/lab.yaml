@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Prioritised weaknesses validated on lab targets (safely, in scope)"
+  - "Evidence-backed findings produced (weakness + demonstrated impact + proof + remediation)"
+  - "Each finding compelling and actionable"
+  - "One finding's impact in business terms; findings committed"
+rubric:
+  - {criterion: "Prioritised weaknesses validated on lab targets (safely, in scope)", weight: 25}
+  - {criterion: "Evidence-backed findings produced (weakness + demonstrated impact + proof + remediation)", weight: 25}
+  - {criterion: "Each finding compelling and actionable", weight: 25}
+  - {criterion: "One finding's impact in business terms; findings committed", weight: 25}

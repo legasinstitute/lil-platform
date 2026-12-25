@@ -1,0 +1,52 @@
+id: offensive-security
+title: {en: "Offensive Security"}
+entry: core
+weeks: 24
+owner: "Offensive Security authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group needs to know where its defences would actually fail — before a real attacker finds out. Mustapha Sesay, a professional penetration tester in Freetown, takes you on to learn authorized, ethical offensive security the right way. Week by week you build and work entirely in your own isolated lab — learning authorization and ethics first, then reconnaissance, scanning, vulnerability analysis, controlled validation, web testing, impact assessment and professional reporting — until you can conduct a complete, authorized penetration test and deliver a report that makes an organisation more secure."
+nice_work_roles: [Penetration Testing, Offensive Security, Red Team]
+welcome:
+  en: |-
+    Offensive security — ethical hacking, penetration testing — is the discipline of finding an
+    organisation's weaknesses the way an attacker would, so they can be fixed before a real
+    attacker exploits them. It is powerful, in-demand work, and it rests on one absolute
+    foundation: authorization. A penetration tester does, with explicit permission and to help,
+    exactly what a criminal does without. This course teaches the craft hands-on and entirely
+    ethically — you practise only in your own isolated lab, on targets built to be tested, and
+    you learn authorization, ethics and the law as seriously as any technique.
+
+    Over twenty-four weeks you learn with Mustapha. You start where the profession starts:
+    authorization, ethics, and the law — the rules that make this legitimate rather than
+    criminal — and you build your own isolated practice lab. Then the methodology, phase by
+    phase: reconnaissance, scanning and enumeration, vulnerability analysis, controlled
+    validation (proving findings real without causing harm), web application testing, and post-
+    exploitation and impact assessment (showing what weaknesses really lead to). Then the
+    deliverables that make the work valuable: professional reporting and remediation, and
+    offensive security as a profession — engagements, standards, responsible disclosure and
+    ethical practice. You finish by conducting a complete, authorized penetration test of your
+    lab and delivering a professional report.
+
+    How you learn: gentle at the start, harder each week, always hands-on and always ethical —
+    everything you practise, you practise in your own isolated lab on intentionally-vulnerable
+    targets you own, never on anyone else's systems. You learn to find weaknesses, prove them
+    safely, understand their real impact, and — above all — turn them into clear remediation
+    that makes an organisation more secure. Because the point of offensive security is defence:
+    you break things, ethically and with permission, so they can be fixed.
+
+    Anyone can misuse these techniques. A professional uses them with authorization, within the
+    law, and to help — and that is the only kind of offensive security this course teaches. Done
+    right, it is one of the most valuable things you can do for an organisation's security.
+    Let's begin — ethically.
+outcomes:
+  en:
+    - "Make authorization, ethics and the law the foundation of all offensive work."
+    - "Build and work safely in an isolated practice lab."
+    - "Perform reconnaissance, scanning and enumeration methodically."
+    - "Analyse vulnerabilities and validate findings safely and in scope."
+    - "Test web applications and assess the real impact of weaknesses."
+    - "Write professional penetration test reports with prioritised remediation."
+    - "Operate as an ethical professional: standards, responsible disclosure, continuous learning."
+    - "Conduct a complete, authorized penetration test and deliver its report."
+award: {en: "LIL Certificate: Offensive Security"}

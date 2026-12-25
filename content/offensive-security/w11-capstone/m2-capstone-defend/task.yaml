@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone engagement to leadership and the security team:
+    scope/approach (authorized, in scope), key findings and demonstrated risk (impact chains),
+    prioritised remediation, and ethical conduct — with robust answers to hard questions about
+    finding validity, prioritisation, scope, exploitation and the top fix, plus a reflection on
+    staying ethical and in scope.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a delivered or recorded defence, covering
+    scope, findings, demonstrated risk, remediation and ethics, with prepared answers to hard
+    questions. Capstone deliverable, part 2.
+questions:
+  - id: risk
+    prompt: {en: "How do you present demonstrated risk compellingly?"}
+    guidance: {en: "Through the impact chains — what the weaknesses really lead to — and prioritised findings, so leadership grasps the true risk and what to fix first, not a flat list of issues."}
+  - id: defend
+    prompt: {en: "How do you defend a finding and its priority?"}
+    guidance: {en: "With the evidence (proof it's real and its impact) and the risk reasoning (exposure and consequence) — showing the prioritisation follows from demonstrated risk, not opinion."}
+  - id: ethics
+    prompt: {en: "Why demonstrate ethical conduct in the defence?"}
+    guidance: {en: "Trust is the foundation of the profession; showing you stayed authorized, in scope and safe throughout is what makes an organisation willing to trust you with this powerful work."}
+rubric:
+  en:
+    - "Presentation and summary cover scope/approach, findings, demonstrated risk, remediation, ethics"
+    - "Pitched for leadership and the security team"
+    - "Robust prepared answers (validity, prioritisation, scope, exploitation, top fix)"
+    - "Reflection on staying ethical and in scope; delivered and committed"
+licence: CC-BY-SA-4.0

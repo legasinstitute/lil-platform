@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Information gathered about a lab target (systems/services/tech/versions)"
+  - "Clear organised target profile built"
+  - "Attack surface identified"
+  - "Defensive notes on exposed information; recon and profile committed"
+rubric:
+  - {criterion: "Information gathered about a lab target (systems/services/tech/versions)", weight: 25}
+  - {criterion: "Clear organised target profile built", weight: 25}
+  - {criterion: "Attack surface identified", weight: 25}
+  - {criterion: "Defensive notes on exposed information; recon and profile committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Recon report: information gathered, organised and interpreted"
+  - "Attack surface mapped and prioritised for later phases"
+  - "Defensive observations (exposure to reduce) included"
+  - "Written to feed next phases; report committed"
+rubric:
+  - {criterion: "Recon report: information gathered, organised and interpreted", weight: 25}
+  - {criterion: "Attack surface mapped and prioritised for later phases", weight: 25}
+  - {criterion: "Defensive observations (exposure to reduce) included", weight: 25}
+  - {criterion: "Written to feed next phases; report committed", weight: 25}

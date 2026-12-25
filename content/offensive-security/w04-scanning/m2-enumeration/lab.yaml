@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Services enumerated thoroughly (versions/banners/configs/users/shares)"
+  - "Weakness-revealing details extracted"
+  - "Detailed organised per-service picture built"
+  - "Defensive note on over-revealing service; findings committed"
+rubric:
+  - {criterion: "Services enumerated thoroughly (versions/banners/configs/users/shares)", weight: 25}
+  - {criterion: "Weakness-revealing details extracted", weight: 25}
+  - {criterion: "Detailed organised per-service picture built", weight: 25}
+  - {criterion: "Defensive note on over-revealing service; findings committed", weight: 25}

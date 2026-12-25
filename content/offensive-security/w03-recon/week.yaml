@@ -1,0 +1,5 @@
+id: w03-recon
+title: {en: "W3 Reconnaissance (weeks 5-6)"}
+missions: [m1-recon-concepts, m2-recon-practice, m3-recon-project]
+check: week-check.yaml
+module_proof: true

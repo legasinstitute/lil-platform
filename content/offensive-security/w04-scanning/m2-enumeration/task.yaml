@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Enumerate the services on a lab target thoroughly (versions, banners, configurations,
+    users/shares as applicable), extract the details that could reveal weaknesses, and build a
+    detailed organised per-service picture — noting one thing a service revealed that it
+    shouldn't have and what the defender should change.
+deliverable:
+  en: >-
+    A committed thorough enumeration of a lab target's services with a detailed per-service
+    picture and a defensive note. Portfolio piece #11.
+questions:
+  - id: enum
+    prompt: {en: "How does enumeration go beyond scanning?"}
+    guidance: {en: "Scanning finds services; enumeration digs into each for detail — exact versions, configs, users, shares — the specifics that reveal weaknesses."}
+  - id: weakness
+    prompt: {en: "Why does enumeration detail reveal weaknesses?"}
+    guidance: {en: "A precise version maps to known vulnerabilities, a misconfiguration may be directly exploitable, an exposed user list aids testing — detail is what turns 'a service is there' into a finding."}
+  - id: defense
+    prompt: {en: "What's the defensive lesson from enumeration?"}
+    guidance: {en: "Services often reveal more than they should; defenders learn what their services give away (versions, configs, listings) and lock them down."}
+rubric:
+  en:
+    - "Services enumerated thoroughly (versions/banners/configs/users/shares)"
+    - "Weakness-revealing details extracted"
+    - "Detailed organised per-service picture built"
+    - "Defensive note on over-revealing service; findings committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w02-methodology-lab
+title: {en: "W2 Methodology and building a lab (weeks 3-4)"}
+missions: [m1-methodology, m2-build-lab, m3-lab-project]
+check: week-check.yaml
+module_proof: true

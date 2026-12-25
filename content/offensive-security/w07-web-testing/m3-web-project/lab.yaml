@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Full lab web app pentest: methodical coverage + high-impact manual testing"
+  - "Findings validated with proof (safely); prioritised by real risk"
+  - "Clear remediation for each finding"
+  - "Non-technical executive summary; pentest findings committed"
+rubric:
+  - {criterion: "Full lab web app pentest: methodical coverage + high-impact manual testing", weight: 25}
+  - {criterion: "Findings validated with proof (safely); prioritised by real risk", weight: 25}
+  - {criterion: "Clear remediation for each finding", weight: 25}
+  - {criterion: "Non-technical executive summary; pentest findings committed", weight: 25}

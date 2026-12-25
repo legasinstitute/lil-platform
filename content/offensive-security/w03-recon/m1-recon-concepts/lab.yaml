@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reconnaissance and its value explained"
+  - "Passive vs active recon distinguished"
+  - "Defensive value (exposure revealed) explained"
+  - "Why reducing exposed footprint defends; write-up committed"
+rubric:
+  - {criterion: "Reconnaissance and its value explained", weight: 25}
+  - {criterion: "Passive vs active recon distinguished", weight: 25}
+  - {criterion: "Defensive value (exposure revealed) explained", weight: 25}
+  - {criterion: "Why reducing exposed footprint defends; write-up committed", weight: 25}

@@ -1,0 +1,5 @@
+id: w10-profession
+title: {en: "W10 Offensive security as a profession (weeks 19-20)"}
+missions: [m1-engagements-standards, m2-growth-disclosure, m3-profession-project]
+check: week-check.yaml
+module_proof: true

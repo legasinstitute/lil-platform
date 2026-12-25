@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Scan a lab target with nmap: host discovery, open ports, service and version detection,
+    using appropriate scan types (explaining when each is used) and interpreting the results
+    (ports, services, versions of interest) — noting defensively which exposure should be
+    closed.
+deliverable:
+  en: >-
+    A committed scan of a lab target with interpreted results (ports/services/versions of
+    interest) and defensive notes on unnecessary exposure. Portfolio piece #10.
+questions:
+  - id: scanning
+    prompt: {en: "What does scanning discover?"}
+    guidance: {en: "Which hosts are up, which ports are open (listening services), and what service and version is behind each — a concrete map of the target's reachable services."}
+  - id: interpret
+    prompt: {en: "Why is interpreting scan results the real skill?"}
+    guidance: {en: "Raw open ports mean little; recognising services, versions and unexpected exposure of interest is what turns a scan into a basis for the next phase."}
+  - id: defense
+    prompt: {en: "How does scanning help defenders?"}
+    guidance: {en: "Defenders scan their own systems to find the open ports and services they've exposed — often unintentionally — and close the unnecessary ones, reducing attack surface."}
+rubric:
+  en:
+    - "Lab target scanned with nmap (hosts/ports/services/versions)"
+    - "Appropriate scan types used and explained"
+    - "Results interpreted (ports/services/versions of interest)"
+    - "Defensive notes on unnecessary exposure; results committed"
+licence: CC-BY-SA-4.0

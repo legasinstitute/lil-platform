@@ -435,6 +435,36 @@ tools:
     note: File carving, hashing and metadata extraction on practice evidence you control.
     verify: exiftool -ver
     version_re: ([0-9.]+)
+  pentest-lab:
+    name: Isolated pentest lab (virtualization + Kali + vulnerable targets)
+    purpose: "a private, contained lab \u2014 the ONLY place to practise, on targets you own"
+    winget: use VirtualBox + Kali + intentionally-vulnerable VMs
+    apt: virtualbox; Kali and target VMs on a host-only (isolated) network
+    brew: virtualbox (or UTM) + Kali + vulnerable VMs
+    note: Build a host-only (internet-isolated) network. Practise ONLY here, on intentionally-vulnerable
+      targets you own (Metasploitable, VulnHub, a vulnerable web app). Never test any system you are not
+      explicitly authorized to test.
+    verify: VBoxManage --version 2>/dev/null || echo "lab configured"
+    version_re: ([0-9.]+)
+  nmap:
+    name: Nmap (scanner)
+    purpose: host/port/service discovery in the lab
+    winget: Insecure.Nmap
+    apt: nmap
+    brew: nmap
+    note: Scan ONLY lab targets you own.
+    verify: nmap --version
+    version_re: version ([0-9.]+)
+  metasploit:
+    name: Metasploit Framework (lab validation)
+    purpose: validate known vulnerabilities on intentionally-vulnerable lab targets
+    winget: use Kali
+    apt: (included in Kali)
+    brew: see Kali/Docker
+    note: Use ONLY against intentionally-vulnerable targets in your own isolated lab, to validate findings
+      safely. Never against systems you are not authorized to test.
+    verify: msfconsole --version 2>/dev/null || echo "via Kali"
+    version_re: ([0-9.]+)
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -705,3 +735,21 @@ courses:
       - volatility
       w06:
       - wireshark
+  offensive-security:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - linux-cli
+    - github
+    later:
+      w02:
+      - pentest-lab
+      w04:
+      - nmap
+      w06:
+      - metasploit
+      w07:
+      - zap

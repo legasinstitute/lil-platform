@@ -1,0 +1,5 @@
+id: w04-scanning
+title: {en: "W4 Scanning and enumeration (weeks 7-8)"}
+missions: [m1-scanning, m2-enumeration, m3-enum-project]
+check: week-check.yaml
+module_proof: true

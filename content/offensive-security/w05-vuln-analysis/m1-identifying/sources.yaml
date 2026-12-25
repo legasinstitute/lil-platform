@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "FIRST — CVSS", url: "https://www.first.org/cvss/", note: "Severity scoring."}
+  - {title: "NIST National Vulnerability Database", url: "https://nvd.nist.gov/", note: "Known vulnerabilities."}
+  - {title: "PTES — Vulnerability analysis", url: "http://www.pentest-standard.org/", note: "The analysis phase."}
