@@ -56,11 +56,52 @@ def check_mission(mdir, release, errors):
         errors.append(f"{mdir}: missing an assessment (check.yaml or task.yaml)")
     if has_task:
         check_task(mdir / "task.yaml", errors)
+    if (mdir / "explainer.yaml").is_file():
+        check_explainer(mdir / "explainer.yaml", errors)
     src = mdir / "sources.yaml"
     if src.is_file():
         data = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
         if data.get("licence") not in OPEN_LICENCES:
             errors.append(f"{src}: licence must be one of {sorted(OPEN_LICENCES)}")
+
+
+def check_explainer(path, errors):
+    """A 3D step-through explainer: a titled scene of declared primitives, walked through in steps."""
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as e:
+        errors.append(f"{path}: invalid YAML: {e}")
+        return
+    title = data.get("title")
+    if not (isinstance(title, dict) and title.get("en", "").strip()):
+        errors.append(f"{path}: 'title' must have English text")
+    scene = data.get("scene") or {}
+    objs = scene.get("objects")
+    shapes = {"box", "sphere", "cylinder", "plane", "cone"}
+    ids = set()
+    if not isinstance(objs, list) or not objs:
+        errors.append(f"{path}: scene.objects must list at least one object")
+    else:
+        for o in objs:
+            oid = o.get("id") if isinstance(o, dict) else None
+            if not oid:
+                errors.append(f"{path}: every scene object needs an id")
+            else:
+                ids.add(oid)
+            if isinstance(o, dict) and o.get("shape") not in shapes:
+                errors.append(f"{path}: object '{oid}' shape must be one of {sorted(shapes)}")
+    steps = data.get("steps")
+    if not isinstance(steps, list) or not steps:
+        errors.append(f"{path}: needs at least one step")
+    else:
+        for i, st in enumerate(steps):
+            cap = st.get("caption") if isinstance(st, dict) else None
+            if not (isinstance(cap, dict) and cap.get("en", "").strip()):
+                errors.append(f"{path}: step {i + 1} needs an English caption")
+            for key in ("show", "highlight"):
+                for ref in (st.get(key) or []) if isinstance(st, dict) else []:
+                    if ref not in ids:
+                        errors.append(f"{path}: step {i + 1} {key} references unknown object '{ref}'")
 
 
 def check_task(path, errors):
