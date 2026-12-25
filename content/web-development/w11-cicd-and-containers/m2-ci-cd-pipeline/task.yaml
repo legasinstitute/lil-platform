@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Set up CI/CD for the portal: package.json scripts for typecheck, test and build, and a
+    GitHub Actions workflow that runs them on every push and pull request with versions pinned.
+    Demonstrate the pipeline blocking a merge when a check is red and allowing it when green. If
+    your host allows, add a deploy job gated to main with the deploy token stored in the CI
+    provider's encrypted secrets (never in the repo).
+deliverable:
+  en: >-
+    The committed workflow and scripts: a green CI run on a PR, evidence (your note/screenshot)
+    of a red check blocking a merge then passing after a fix, and — if set up — an automatic
+    deploy from main with secrets kept in CI, not the repo.
+questions:
+  - id: ci
+    prompt: {en: "What runs in your pipeline on every push, and why gate merges on it being green?"}
+    guidance: {en: "checkout+install+typecheck+test+build; gating stops broken code reaching main regardless of who forgets to run checks locally."}
+  - id: pin
+    prompt: {en: "Why pin action and Node versions in the workflow?"}
+    guidance: {en: "Reproducible runs; an unpinned version can change under you and break or, worse, pass unreliably. Matches the repo's pin-versions rule."}
+  - id: secrets
+    prompt: {en: "Where does a deploy token live, and why never in the workflow file or repo?"}
+    guidance: {en: "In the CI provider's encrypted secrets; committing it leaks it to anyone who can read the repo. Core CD hygiene."}
+rubric:
+  en:
+    - "typecheck/test/build scripts; workflow runs them on push and PR"
+    - "Versions pinned; checks required so red blocks merge"
+    - "Red-then-green merge gating demonstrated"
+    - "(If set up) deploy gated to main with secrets in CI; committed"
+licence: CC-BY-SA-4.0

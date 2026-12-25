@@ -1,0 +1,5 @@
+id: w01-html-and-accessibility
+title: {en: "W1 HTML and accessibility (weeks 1-2)"}
+missions: [m1-your-first-web-page, m2-forms-and-tables, m3-accessible-by-default]
+check: week-check.yaml
+module_proof: true

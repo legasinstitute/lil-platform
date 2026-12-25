@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Model customers and parcels as related tables: a customers table, a customer_id foreign key
+    on parcels referencing it, and sample data migrated so each parcel points to a real
+    customer. Write joins (parcel + customer details; all parcels for a phone; parcels per
+    customer), prove the foreign key rejects an orphan parcel, and show that changing one
+    customer's phone updates every joined result. Save as model.sql.
+deliverable:
+  en: >-
+    model.sql committed: related customers/parcels tables with a foreign key, working joins, a
+    demonstrated rejected orphan insert, and evidence that a single phone update flows through
+    all joins (no duplication).
+questions:
+  - id: fk
+    prompt: {en: "What does your foreign key guarantee, and what happened when you inserted a parcel for a non-existent customer?"}
+    guidance: {en: "Every parcel's customer must exist; the orphan insert was rejected. Shows referential integrity."}
+  - id: join
+    prompt: {en: "Write (in words) the join that lists each parcel with its customer's name, and explain what the ON clause matches."}
+    guidance: {en: "Join parcels to customers ON customers.id = parcels.customer_id; ON matches the foreign key to the primary key."}
+  - id: normal
+    prompt: {en: "Why is storing the customer's phone once in customers better than repeating it on every parcel?"}
+    guidance: {en: "One source of truth: update once and all joins see it; repetition causes drift and anomalies. Core normalisation point."}
+rubric:
+  en:
+    - "Separate customers and parcels tables linked by a foreign key"
+    - "Working joins across the tables answering real questions"
+    - "Foreign key rejects an orphan; single update flows through joins"
+    - "No duplicated facts; model.sql committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Add three layers of tests to the portal: an API test (Vitest + supertest) asserting GET
+    /parcels is 200 with items and an invalid POST is 400; a React component test (React Testing
+    Library) that the search shows a status for a known id and not-found for an unknown one; and
+    one Playwright end-to-end test driving a real browser through a critical flow (track a
+    parcel or log in). Wire everything behind npm test.
+deliverable:
+  en: >-
+    API, component and E2E tests committed and runnable via npm test: the endpoint, the
+    component behaviour, and one full browser flow all covered, with Playwright browsers
+    installed and the E2E flow passing.
+questions:
+  - id: layers
+    prompt: {en: "What does each test layer (API, component, E2E) give you that the others don't?"}
+    guidance: {en: "API tests check contracts, component tests check UI behaviour in isolation, E2E checks the real integrated journey. Shows the test pyramid."}
+  - id: behaviour
+    prompt: {en: "Why does React Testing Library encourage asserting what the user sees rather than component internals?"}
+    guidance: {en: "Tests of behaviour survive refactors and reflect real UX; testing internals breaks on harmless changes. Mature testing view."}
+  - id: pyramid
+    prompt: {en: "Why have many unit tests but only a few E2E tests?"}
+    guidance: {en: "Unit tests are fast and pinpoint failures; E2E tests are slow and flaky, so reserve them for critical flows. Shows cost/benefit judgement."}
+rubric:
+  en:
+    - "API test asserts status + body for a good and a bad request"
+    - "Component test asserts user-visible behaviour (found/not-found)"
+    - "One Playwright E2E test drives a real browser through a key flow"
+    - "All behind npm test; committed"
+licence: CC-BY-SA-4.0

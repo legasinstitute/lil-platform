@@ -1,0 +1,5 @@
+id: w02-css-and-responsive
+title: {en: "W2 CSS and responsive layout (weeks 3-4)"}
+missions: [m1-styling-with-css, m2-layout-with-flexbox-and-grid, m3-responsive-landing-page]
+check: week-check.yaml
+module_proof: true

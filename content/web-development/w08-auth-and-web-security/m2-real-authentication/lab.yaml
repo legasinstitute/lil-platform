@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Passwords hashed with bcrypt/argon2; only hashes stored"
+  - "Secure session (HttpOnly/SameSite or JWT) and requireLogin middleware"
+  - "Server-side ownership authorisation; cross-user read returns 403"
+  - "React login/register forms; no secrets committed"
+rubric:
+  - {criterion: "Passwords hashed with bcrypt/argon2; only hashes stored", weight: 25}
+  - {criterion: "Secure session (HttpOnly/SameSite or JWT) and requireLogin middleware", weight: 25}
+  - {criterion: "Server-side ownership authorisation; cross-user read returns 403", weight: 25}
+  - {criterion: "React login/register forms; no secrets committed", weight: 25}

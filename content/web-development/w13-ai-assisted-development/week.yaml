@@ -1,0 +1,5 @@
+id: w13-ai-assisted-development
+title: {en: "W13 AI-assisted development (weeks 31)"}
+missions: [m1-build-faster-with-ai]
+check: week-check.yaml
+module_proof: true

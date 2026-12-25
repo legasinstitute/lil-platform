@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Write fee.js: pure JavaScript functions for KFL's delivery fee — cityFee(city) with a
+    default for unknown cities, weightSurcharge(kg) from a rule you state, and deliveryFee(city,
+    kg) combining them. Use const/let correctly, run it with Node, and verify several results by
+    hand. No UI yet — just correct, testable logic.
+deliverable:
+  en: >-
+    fee.js committed to your repo, with the weight rule written as a comment and a few
+    console.log checks you have verified by hand.
+questions:
+  - id: constlet
+    prompt: {en: "When do you use const vs let, and why avoid var?"}
+    guidance: {en: "const by default (prevents accidental reassignment), let only for values that change; var has confusing scoping. Shows good habits from the start."}
+  - id: pure
+    prompt: {en: "What makes your fee functions 'pure', and why does that make them easy to test?"}
+    guidance: {en: "Same inputs always give the same output with no side effects, so you can check them with simple calls. Core testability idea."}
+  - id: default
+    prompt: {en: "How does your code handle a city that is not in the table, and why not let it return undefined?"}
+    guidance: {en: "?? (or similar) returns a sensible default fee; undefined would break arithmetic later. Shows defensive thinking."}
+rubric:
+  en:
+    - "cityFee, weightSurcharge and deliveryFee implemented as pure functions"
+    - "const/let used correctly; unknown city handled with a default"
+    - "Runs under Node; results checked by hand"
+    - "Weight rule documented; committed to Git"
+licence: CC-BY-SA-4.0

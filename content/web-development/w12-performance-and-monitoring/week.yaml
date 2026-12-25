@@ -1,0 +1,5 @@
+id: w12-performance-and-monitoring
+title: {en: "W12 Performance and monitoring (weeks 29-30)"}
+missions: [m1-make-it-fast, m2-monitoring-and-logging]
+check: week-check.yaml
+module_proof: true

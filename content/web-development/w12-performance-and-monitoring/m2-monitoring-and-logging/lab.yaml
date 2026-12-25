@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Structured request and error logging; no secrets logged"
+  - "Error middleware logs fully but returns a safe generic message"
+  - "/health and DB-checking /ready (503 when down); uptime monitoring in place"
+  - "Simulated outage shown via logs and /ready 503; committed"
+rubric:
+  - {criterion: "Structured request and error logging; no secrets logged", weight: 25}
+  - {criterion: "Error middleware logs fully but returns a safe generic message", weight: 25}
+  - {criterion: "/health and DB-checking /ready (503 when down); uptime monitoring in place", weight: 25}
+  - {criterion: "Simulated outage shown via logs and /ready 503; committed", weight: 25}

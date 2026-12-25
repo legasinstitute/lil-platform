@@ -134,6 +134,25 @@
    "optional": [
     "wazuh-optional"
    ]
+  },
+  "web-development": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "node",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w07": [
+     "postgresql"
+    ],
+    "w11": [
+     "docker"
+    ]
+   }
   }
  },
  "tools": {
@@ -148,6 +167,16 @@
    "phone": "Android: Aegis or 2FAS from Google Play. iPhone: 2FAS from the App Store.",
    "purpose": "two-step verification codes",
    "verify": null
+  },
+  "docker": {
+   "apt": "docker.io docker-compose-v2 (or Podman: podman podman-compose)",
+   "brew": "--cask docker",
+   "name": "Docker Engine or Podman",
+   "note": "On Windows, Docker Desktop needs WSL2; Podman Desktop is a lighter alternative. You only need one.",
+   "purpose": "containers and the CI/CD week",
+   "verify": "docker --version",
+   "version_re": "version ([0-9.]+)",
+   "winget": "Docker.DockerDesktop"
   },
   "duckdb-cli": {
    "apt": "not packaged: use the Python package (pip-soc) and run python3 -m duckdb, or download the CLI from duckdb.org and verify its checksum",
@@ -224,6 +253,16 @@
    "verify": null,
    "web": "Use the hosted Navigator at mitre-attack.github.io/attack-navigator, or open the offline copy shipped in the SOC kit"
   },
+  "node": {
+   "apt": "nodejs npm (for the current LTS, prefer nvm: https://github.com/nvm-sh/nvm then nvm install --lts)",
+   "brew": "node",
+   "min": "20.0",
+   "name": "Node.js (LTS) and npm",
+   "purpose": "run JavaScript outside the browser; build React and Node servers",
+   "verify": "node --version",
+   "version_re": "v([0-9.]+)",
+   "winget": "OpenJS.NodeJS.LTS"
+  },
   "obs": {
    "apt": "obs-studio",
    "brew": "--cask obs",
@@ -255,6 +294,16 @@
    "purpose": "log analysis, notebooks and plots",
    "verify": "python3 -c \"import duckdb, pandas, matplotlib\"",
    "verify_windows": "py -c \"import duckdb, pandas, matplotlib\""
+  },
+  "postgresql": {
+   "apt": "postgresql postgresql-client",
+   "brew": "postgresql@17",
+   "name": "PostgreSQL and psql",
+   "note": "After install, create your login role and a kfl_portal database; the week 7 lab walks you through it. Docker is an alternative: docker run -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:17",
+   "purpose": "the database for weeks 7-8 and the portal",
+   "verify": "psql --version",
+   "version_re": "psql \\(PostgreSQL\\) ([0-9.]+)",
+   "winget": "PostgreSQL.PostgreSQL.17"
   },
   "python": {
    "apt": "python3 python3-venv python3-pip pipx",

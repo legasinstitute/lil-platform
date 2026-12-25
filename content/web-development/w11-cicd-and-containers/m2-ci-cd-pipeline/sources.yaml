@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "GitHub Actions — Docs", url: "https://docs.github.com/en/actions", note: "Workflows, jobs and steps."}
+  - {title: "GitHub — About protected branches", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches", note: "Requiring checks before merge."}
+  - {title: "GitHub — Encrypted secrets", url: "https://docs.github.com/en/actions/security-guides/encrypted-secrets", note: "Storing deploy tokens safely."}

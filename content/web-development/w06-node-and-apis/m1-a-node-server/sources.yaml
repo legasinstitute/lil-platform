@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "Node.js — HTTP module", url: "https://nodejs.org/api/http.html", note: "Creating a server and handling requests."}
+  - {title: "MDN — HTTP overview", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", note: "Methods, status codes, headers."}
+  - {title: "RFC 9110 — HTTP Semantics", url: "https://www.rfc-editor.org/rfc/rfc9110", note: "The authoritative definition of methods and status codes."}

@@ -1,0 +1,5 @@
+id: w05-react
+title: {en: "W5 React (weeks 9-12)"}
+missions: [m1-components-and-jsx, m2-state-props-and-forms, m3-react-portal-project]
+check: week-check.yaml
+module_proof: true

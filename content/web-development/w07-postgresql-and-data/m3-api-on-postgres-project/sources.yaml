@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "node-postgres (pg)", url: "https://node-postgres.com/", note: "Connecting Node to PostgreSQL, pools and parameterised queries."}
+  - {title: "OWASP — SQL Injection Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html", note: "Why parameterised queries are the fix."}
+  - {title: "PostgreSQL — Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", note: "SQL reference."}

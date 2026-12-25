@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Create a kfl_portal PostgreSQL database and a parcels table with a primary key, correct
+    column types, and at least one CHECK and one DEFAULT constraint. Insert sample rows; run
+    SELECT/UPDATE/DELETE queries (filter by city, by weight, most recent); and prove a
+    constraint rejects bad data. Save your work as schema.sql and queries.sql.
+deliverable:
+  en: >-
+    schema.sql and queries.sql committed; a working parcels table in PostgreSQL with enforced
+    constraints, demonstrated by a rejected bad insert and a set of working CRUD queries.
+questions:
+  - id: key
+    prompt: {en: "What is the primary key of your table and why must every table have one?"}
+    guidance: {en: "id; a primary key uniquely identifies each row so it can be fetched/updated/deleted unambiguously and referenced by other tables."}
+  - id: constraints
+    prompt: {en: "Give one constraint you set and show the bad data it rejects. Why enforce it in the database and not only in app code?"}
+    guidance: {en: "e.g. CHECK weight_kg>=0 rejects negatives; the DB is the last line of defence that every code path and tool must respect."}
+  - id: types
+    prompt: {en: "Why choose numeric/timestamptz/boolean instead of storing everything as text?"}
+    guidance: {en: "Correct types enforce validity, enable proper comparisons/sorting/maths, and save space; text-for-everything invites bad data."}
+rubric:
+  en:
+    - "parcels table with primary key, correct types, CHECK and DEFAULT"
+    - "Working INSERT/SELECT/UPDATE/DELETE incl. filters and ordering"
+    - "A bad insert demonstrably rejected by a constraint"
+    - "schema.sql and queries.sql committed"
+licence: CC-BY-SA-4.0

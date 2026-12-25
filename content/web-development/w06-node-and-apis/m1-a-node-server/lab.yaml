@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "GET /health and GET /parcels return correct JSON with 200"
+  - "Unknown routes return 404 JSON"
+  - "Content-Type set on every response"
+  - "Verified with curl -i (status codes noted); committed"
+rubric:
+  - {criterion: "GET /health and GET /parcels return correct JSON with 200", weight: 25}
+  - {criterion: "Unknown routes return 404 JSON", weight: 25}
+  - {criterion: "Content-Type set on every response", weight: 25}
+  - {criterion: "Verified with curl -i (status codes noted); committed", weight: 25}

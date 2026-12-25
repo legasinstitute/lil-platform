@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Scaffold a React project (kfl-web) with Vite and rebuild the portal front-end as components:
+    a ServiceCard component rendered from a services array with .map and keys, plus Header and
+    Footer components composed in App. Bring in your brand CSS. Commit the project with
+    node_modules git-ignored.
+deliverable:
+  en: >-
+    The kfl-web React project committed (node_modules ignored); npm run dev shows the branded
+    services grid rendered from data via components, with a Header and Footer. This is the start
+    of the portal's React front-end.
+questions:
+  - id: jsx
+    prompt: {en: "What is JSX, and name two differences from plain HTML you had to get right."}
+    guidance: {en: "JSX is HTML-like syntax in JS; className not class, {expr} for values, one root element, self-closing tags. Shows they wrote real JSX."}
+  - id: props
+    prompt: {en: "How does ServiceCard receive its title and text, and why are components with props better than copying markup?"}
+    guidance: {en: "Via a props object; props make one component reusable with different data instead of duplicating HTML."}
+  - id: keys
+    prompt: {en: "Why does each item in a .map list need a key, and what makes a good key?"}
+    guidance: {en: "Keys let React track items across renders efficiently; use a stable unique id, not the array index where items can reorder."}
+rubric:
+  en:
+    - "Vite React project runs; brand CSS applied"
+    - "A ServiceCard component rendered from data with .map and stable keys"
+    - "Header and Footer components composed in App"
+    - "node_modules git-ignored; project committed"
+licence: CC-BY-SA-4.0

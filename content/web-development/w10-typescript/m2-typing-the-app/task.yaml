@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Type the portal end to end: define Parcel/City/Status once in a shared types.ts used by both
+    the React app and the Node API, type all component props and the API client's return values,
+    then make a small change to the Parcel type and use the compiler errors to update every
+    affected file. Optionally add Zod runtime validation at the fetch boundary.
+deliverable:
+  en: >-
+    The end-to-end typed portal committed: a single shared Parcel type, typed components and API
+    client, and evidence (your note) that changing the type produced a precise compiler-driven
+    list of updates across front-end and back-end.
+questions:
+  - id: shared
+    prompt: {en: "Why define Parcel once and share it, rather than declaring it in the UI and the API separately?"}
+    guidance: {en: "A single source of truth means both ends agree and a change is enforced everywhere; separate copies drift silently. Core benefit."}
+  - id: boundary
+    prompt: {en: "Why do types alone not fully protect the fetch boundary, and what fixes it?"}
+    guidance: {en: "Types are erased at runtime and trust the server's actual response; runtime validation (e.g. Zod) checks the real data. Shows edge awareness."}
+  - id: change
+    prompt: {en: "When you changed the Parcel type, how did the compiler help you update the app safely?"}
+    guidance: {en: "It flagged every file using the old shape, giving a complete, precise to-do list. The payoff of shared types."}
+rubric:
+  en:
+    - "Parcel/City/Status defined once and shared across front-end and back-end"
+    - "Component props and API client return types fully typed"
+    - "A type change produces compiler errors that guide the fix everywhere"
+    - "(Optional) runtime validation at the boundary; committed"
+licence: CC-BY-SA-4.0

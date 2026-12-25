@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "supertest", url: "https://github.com/ladjs/supertest", note: "HTTP assertions against an Express app."}
+  - {title: "React Testing Library", url: "https://testing-library.com/docs/react-testing-library/intro/", note: "Testing components by behaviour."}
+  - {title: "Playwright", url: "https://playwright.dev/docs/intro", note: "End-to-end browser testing."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "store.js uses pg with parameterised queries for all operations; routes unchanged"
+  - "No string-built SQL anywhere; malicious input handled safely"
+  - "DATABASE_URL from env; .env git-ignored; .env.example committed"
+  - "Data persists across restart; full stack runs; committed with README"
+rubric:
+  - {criterion: "store.js uses pg with parameterised queries for all operations; routes unchanged", weight: 25}
+  - {criterion: "No string-built SQL anywhere; malicious input handled safely", weight: 25}
+  - {criterion: "DATABASE_URL from env; .env git-ignored; .env.example committed", weight: 25}
+  - {criterion: "Data persists across restart; full stack runs; committed with README", weight: 25}

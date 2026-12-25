@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Build a standalone Parcel Status Checker app (its own
+    index.html/styles.css/app.js/parcels.json) using the state → render → events pattern by
+    hand: a single state object, one render() that draws a filtered list from state and toggles
+    an empty-state message, and events (search input, city filter) that update state and re-
+    render. Handle load failure visibly. Make it look branded and publish it on GitHub Pages.
+deliverable:
+  en: >-
+    The status-checker app committed and published; search, city filter, empty-state and load-
+    failure all work, with all DOM updates flowing through one render() from a single state
+    object. Portfolio project #4.
+questions:
+  - id: state
+    prompt: {en: "Where does your app keep its data and current filters, and why keep DOM updates inside one render()?"}
+    guidance: {en: "A single state object; one render keeps the DOM a pure function of state, avoiding inconsistent partial updates. This is the React idea pre-figured."}
+  - id: events
+    prompt: {en: "How does a user action turn into an updated screen in your app?"}
+    guidance: {en: "Event updates state, then calls render(); unidirectional flow. Shows they built the mental model."}
+  - id: empty
+    prompt: {en: "How does your app behave when the filter matches nothing or the data fails to load?"}
+    guidance: {en: "Shows an explicit empty/failure message rather than a blank list. Reinforces sad-path handling."}
+rubric:
+  en:
+    - "Single state object; one render() draws the filtered list from it"
+    - "Search and city filter update state and re-render"
+    - "Empty-state and load-failure messages handled"
+    - "Branded, published on GitHub Pages; committed"
+licence: CC-BY-SA-4.0

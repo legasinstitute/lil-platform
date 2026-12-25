@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Baseline measured on a throttled profile; key metrics recorded"
+  - ">=3 improvements across front-end and database (image, bundle, index/pagination)"
+  - "Slow query improvement verified with EXPLAIN ANALYZE"
+  - "Before/after numbers in PERF.md; committed"
+rubric:
+  - {criterion: "Baseline measured on a throttled profile; key metrics recorded", weight: 25}
+  - {criterion: ">=3 improvements across front-end and database (image, bundle, index/pagination)", weight: 25}
+  - {criterion: "Slow query improvement verified with EXPLAIN ANALYZE", weight: 25}
+  - {criterion: "Before/after numbers in PERF.md; committed", weight: 25}

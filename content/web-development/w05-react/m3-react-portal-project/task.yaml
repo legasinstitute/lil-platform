@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Ship the KFL portal front-end as a multi-page React app: React Router with a NavBar and
+    Home/Track/Prices routes; the Track page reusing your parcel search; the Prices page a
+    controlled FeeForm that runs your week-3 fee logic with a live result; shared parcel list
+    held in App and passed via props; page-local form state kept local; a 404 route. Build for
+    production and deploy to a free static host.
+deliverable:
+  en: >-
+    The deployed kfl-web React app committed, with routing, shared and local state used
+    appropriately, and a public live URL in the README. Major portfolio project.
+questions:
+  - id: routing
+    prompt: {en: "How does client-side routing change pages without a full reload, and what did you put in App vs each page?"}
+    guidance: {en: "Router swaps the matched element in place; shared data (parcels) in App, form state local to each page. Shows architecture judgement."}
+  - id: reuse
+    prompt: {en: "How did you reuse your week-3 fee logic in the React FeeForm, and why keep logic separate from the component?"}
+    guidance: {en: "Imported the pure function and called it from the component; separating logic keeps it testable and reusable across UI."}
+  - id: deploy
+    prompt: {en: "What does npm run build produce and how did you deploy it?"}
+    guidance: {en: "A static dist/ bundle; deployed to GitHub Pages/Netlify/Cloudflare free tier. Shows they can ship."}
+rubric:
+  en:
+    - "Multi-page React app with Router, NavBar and >=3 routes + a 404"
+    - "Shared state in App; page-local form state local; fee logic reused"
+    - "Clean small components; branded and responsive"
+    - "Built for production and deployed; live URL in README; committed"
+licence: CC-BY-SA-4.0

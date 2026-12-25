@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Turn your fee logic into a robust command-line fee calculator split across modules: fees.js
+    (a validated deliveryFee that throws clear errors for non-numbers, negatives and unknown
+    cities), main.js (reads city/weight/urgent from the command line, calls it in try/catch,
+    prints the fee or a friendly error — never a stack trace), and test.js (at least five
+    assertions including error cases) that prints ALL PASS. Add a one-line README.
+deliverable:
+  en: >-
+    fees.js, main.js, test.js and a short README committed; running main.js gives correct fees
+    for good input and clear messages for bad input, and test.js passes. Portfolio project #3.
+questions:
+  - id: validation
+    prompt: {en: "Give two bad inputs your calculator rejects and show the exact message each produces. Why throw rather than return 0 or NaN?"}
+    guidance: {en: "e.g. negative weight, unknown city; a thrown clear error stops wrong money being charged, whereas 0/NaN hides the problem. Shows defensive design."}
+  - id: modules
+    prompt: {en: "Why split fees.js from main.js instead of one file, and what does each export/import?"}
+    guidance: {en: "Separation of pure logic from I/O makes logic testable and reusable; main imports deliveryFee from fees. Shows module reasoning."}
+  - id: tests
+    prompt: {en: "What does your test.js check, and why is an automated check better than running main.js by hand each time?"}
+    guidance: {en: "Known inputs vs expected outputs including error cases; automated checks are fast, repeatable and catch regressions. Leads into week 9."}
+rubric:
+  en:
+    - "Validated deliveryFee throws clear, specific errors for bad input"
+    - "Code split into fees.js (logic) and main.js (I/O) with import/export"
+    - "main.js never crashes on bad input — prints a friendly message"
+    - "test.js has >=5 assertions incl. error cases and passes; README + committed"
+licence: CC-BY-SA-4.0

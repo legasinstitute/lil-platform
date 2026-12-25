@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Validated deliveryFee throws clear, specific errors for bad input"
+  - "Code split into fees.js (logic) and main.js (I/O) with import/export"
+  - "main.js never crashes on bad input — prints a friendly message"
+  - "test.js has >=5 assertions incl. error cases and passes; README + committed"
+rubric:
+  - {criterion: "Validated deliveryFee throws clear, specific errors for bad input", weight: 25}
+  - {criterion: "Code split into fees.js (logic) and main.js (I/O) with import/export", weight: 25}
+  - {criterion: "main.js never crashes on bad input — prints a friendly message", weight: 25}
+  - {criterion: "test.js has >=5 assertions incl. error cases and passes; README + committed", weight: 25}

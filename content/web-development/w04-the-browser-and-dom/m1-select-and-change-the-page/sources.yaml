@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "MDN Web Docs", url: "https://developer.mozilla.org/", note: "The reference for HTML, CSS and JavaScript."}
+  - {title: "MDN — Introduction to the DOM", url: "https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction", note: "The document tree and manipulating it."}
+  - {title: "MDN — querySelector", url: "https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector", note: "Selecting elements."}

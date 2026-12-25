@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "MDN Web Docs", url: "https://developer.mozilla.org/", note: "The reference for HTML, CSS and JavaScript."}
+  - {title: "MDN — HTML: Structuring the web", url: "https://developer.mozilla.org/en-US/docs/Learn/HTML", note: "Elements, document structure and semantics."}
+  - {title: "W3C — HTML5 document structure", url: "https://www.w3.org/WAI/tutorials/page-structure/", note: "Headings and landmarks."}

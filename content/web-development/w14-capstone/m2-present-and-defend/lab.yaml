@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Complete README: live URL, stack, features, run steps, done-status"
+  - "One-page ARCHITECTURE.md covering request flow, auth, validation, secrets"
+  - "A 3-5 minute demo of the real flows, linked"
+  - "Prepared, honest defences of five key decisions; committed"
+rubric:
+  - {criterion: "Complete README: live URL, stack, features, run steps, done-status", weight: 25}
+  - {criterion: "One-page ARCHITECTURE.md covering request flow, auth, validation, secrets", weight: 25}
+  - {criterion: "A 3-5 minute demo of the real flows, linked", weight: 25}
+  - {criterion: "Prepared, honest defences of five key decisions; committed", weight: 25}

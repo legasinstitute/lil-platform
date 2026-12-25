@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Parcel/City/Status defined once and shared across front-end and back-end"
+  - "Component props and API client return types fully typed"
+  - "A type change produces compiler errors that guide the fix everywhere"
+  - "(Optional) runtime validation at the boundary; committed"
+rubric:
+  - {criterion: "Parcel/City/Status defined once and shared across front-end and back-end", weight: 25}
+  - {criterion: "Component props and API client return types fully typed", weight: 25}
+  - {criterion: "A type change produces compiler errors that guide the fix everywhere", weight: 25}
+  - {criterion: "(Optional) runtime validation at the boundary; committed", weight: 25}

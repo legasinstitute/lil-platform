@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Vite React project runs; brand CSS applied"
+  - "A ServiceCard component rendered from data with .map and stable keys"
+  - "Header and Footer components composed in App"
+  - "node_modules git-ignored; project committed"
+rubric:
+  - {criterion: "Vite React project runs; brand CSS applied", weight: 25}
+  - {criterion: "A ServiceCard component rendered from data with .map and stable keys", weight: 25}
+  - {criterion: "Header and Footer components composed in App", weight: 25}
+  - {criterion: "node_modules git-ignored; project committed", weight: 25}

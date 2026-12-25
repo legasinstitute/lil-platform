@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Wire JavaScript to your landing page via a deferred app.js: select the city dropdown and a
+    new result element, hold the per-city delivery times in a JS object, and on load display a
+    city's time by setting textContent (not innerHTML). Build a city list in the DOM with
+    createElement/append from the same data. Keep the console error-free.
+deliverable:
+  en: >-
+    Updated landing page with app.js committed; the page reads form values and updates the DOM
+    from JS data, with no console errors.
+questions:
+  - id: select
+    prompt: {en: "How do you select an element and read a form field's current value in JS?"}
+    guidance: {en: "document.querySelector with a CSS selector; .value for inputs/selects. Core DOM access."}
+  - id: textcontent
+    prompt: {en: "Why prefer textContent over innerHTML when inserting text, especially user text?"}
+    guidance: {en: "textContent inserts plain text safely; innerHTML parses markup and can inject scripts (XSS) — previews week 8."}
+  - id: defer
+    prompt: {en: "Why use defer (or place scripts at the end) when linking app.js?"}
+    guidance: {en: "So the DOM is parsed before the script runs and querySelector finds the elements; otherwise selections are null."}
+rubric:
+  en:
+    - "Script linked with defer; elements selected with querySelector"
+    - "Page content/data held in JS and rendered via textContent"
+    - "A list built in the DOM with createElement/append"
+    - "No console errors; committed"
+licence: CC-BY-SA-4.0

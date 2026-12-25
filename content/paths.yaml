@@ -86,10 +86,9 @@ paths:
     title: Web Development
     school: Computing and Software
     entry: core
-    status: coming
-    weeks: 32
+    status: open
     summary: "Build, test, secure and deploy full web applications."
-    planned: [HTML and accessibility, CSS and responsive layout, JavaScript fundamentals, The browser and DOM, React, Node.js and APIs, PostgreSQL and data modelling, Authentication and web security, Testing, TypeScript, CI/CD and containers, Performance and monitoring, AI-assisted development]
+    courses: [computing-core, web-development]
     capstone: "KFL customer portal, deployed, tested, secured and defended."
   - id: mobile-development
     title: Mobile App Development

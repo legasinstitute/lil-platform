@@ -1,0 +1,5 @@
+id: w09-testing
+title: {en: "W9 Testing (weeks 23-24)"}
+missions: [m1-unit-tests, m2-testing-the-app]
+check: week-check.yaml
+module_proof: true

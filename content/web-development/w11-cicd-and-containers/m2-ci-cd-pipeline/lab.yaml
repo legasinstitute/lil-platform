@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "typecheck/test/build scripts; workflow runs them on push and PR"
+  - "Versions pinned; checks required so red blocks merge"
+  - "Red-then-green merge gating demonstrated"
+  - "(If set up) deploy gated to main with secrets in CI; committed"
+rubric:
+  - {criterion: "typecheck/test/build scripts; workflow runs them on push and PR", weight: 25}
+  - {criterion: "Versions pinned; checks required so red blocks merge", weight: 25}
+  - {criterion: "Red-then-green merge gating demonstrated", weight: 25}
+  - {criterion: "(If set up) deploy gated to main with secrets in CI; committed", weight: 25}

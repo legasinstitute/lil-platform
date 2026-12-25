@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Containerise the portal API: a Dockerfile (small base, npm ci --omit=dev, no secrets baked
+    in) with a .dockerignore, and a compose.yaml that runs the API and a PostgreSQL together
+    from one command, with secrets passed as environment from a git-ignored .env (documented in
+    .env.example as CHANGE_ME). Prove 'docker compose up' brings up the whole stack and the
+    portal works.
+deliverable:
+  en: >-
+    Dockerfile, .dockerignore and compose.yaml committed (no secrets in the image or repo):
+    docker compose up starts the API and database together and the portal runs against them.
+questions:
+  - id: container
+    prompt: {en: "What problem does containerising solve that just installing Node and Postgres does not?"}
+    guidance: {en: "It packages the exact runtime/deps/config so it runs identically on any machine — ending environment drift and 'works on my machine'."}
+  - id: secrets
+    prompt: {en: "Why must secrets be passed as environment at run time and never baked into the image?"}
+    guidance: {en: "Images get shared/pushed; a baked-in secret leaks to everyone who pulls it. Matches the repo's secrets rule."}
+  - id: compose
+    prompt: {en: "What does docker compose up do that docker run does not, for this app?"}
+    guidance: {en: "Starts multiple linked containers (API + DB) on a shared network with one command and declared dependencies. Shows multi-service understanding."}
+rubric:
+  en:
+    - "Clean Dockerfile (small base, npm ci --omit=dev) + .dockerignore; no secrets baked in"
+    - "Image builds and the API runs from it"
+    - "compose.yaml runs API + Postgres together; secrets via env from ignored .env"
+    - "docker compose up runs the portal end to end; committed"
+licence: CC-BY-SA-4.0

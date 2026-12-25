@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Build the 'About KFL Deliveries' page as a single valid HTML5 file (index.html) inside a new
+    kfl-portal/ folder under Git. It must use a correct document skeleton and semantic tags: one
+    h1, a header, a main with at least three sections (each with a heading and paragraphs), at
+    least one list, one image with meaningful alt text, and a footer with a contact link. This
+    file is the first page of the portal you build all course.
+deliverable:
+  en: >-
+    Your kfl-portal/ Git repository with index.html committed, plus a one-line commit history
+    showing your work. Push it to GitHub if your setup is ready.
+questions:
+  - id: semantic
+    prompt: {en: "Why use <section>, <header> and <h1> instead of just <div> and big bold text?"}
+    guidance: {en: "Semantic tags give the page meaning and structure that browsers, screen readers and search engines use; divs carry no meaning. Shows they grasp the point of HTML."}
+  - id: alt
+    prompt: {en: "What did you write in your image's alt text, and what rule did you follow?"}
+    guidance: {en: "alt should describe the image's content/purpose for someone who cannot see it; decorative images get empty alt. Checks they understand alt is not a caption."}
+  - id: viewsource
+    prompt: {en: "What does Ctrl+U (view source) show, and why is it useful?"}
+    guidance: {en: "It shows the HTML the browser received; useful for checking your markup and learning from other sites. Shows they connect their file to what the browser renders."}
+rubric:
+  en:
+    - "Valid HTML5 skeleton (doctype, lang, charset, viewport, title)"
+    - "Correct semantic structure: one h1, header/main/footer, sections with headings"
+    - "A list and an image with meaningful alt text"
+    - "Committed to Git with a clear message"
+licence: CC-BY-SA-4.0

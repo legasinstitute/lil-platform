@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Build a responsive, mobile-first KFL landing page (hero with headline, tagline and a call-
+    to-action button; services grid; delivery table; footer). Write the base CSS for a 360px
+    phone first and make it genuinely good there, then enhance with one or two min-width media
+    queries for larger screens. Images responsive, tap targets large enough, reduced-motion
+    respected. Publish it on GitHub Pages.
+deliverable:
+  en: >-
+    The committed landing page and stylesheet, verified at 360px and 1280px in the device
+    toolbar, plus its public GitHub Pages URL. This is portfolio project #2.
+questions:
+  - id: mobilefirst
+    prompt: {en: "Why write the base styles for mobile and use min-width queries, rather than desktop styles with max-width queries?"}
+    guidance: {en: "Phones are the hardest constraint; starting there keeps the base simple and enhancements additive. Shows they understand the strategy, not just the syntax."}
+  - id: prove
+    prompt: {en: "How did you actually check it works on a small screen without a phone?"}
+    guidance: {en: "DevTools device toolbar at 360px (and real device if available). Shows they verify rather than assume."}
+  - id: images
+    prompt: {en: "What makes an image responsive, and why does max-width:100% matter on phones?"}
+    guidance: {en: "max-width:100%; height:auto lets images shrink to the container so they never overflow a narrow screen."}
+rubric:
+  en:
+    - "Mobile-first: base CSS good at 360px before any media query"
+    - "One or two min-width queries enhance for larger screens"
+    - "Responsive images and adequate tap targets; reduced-motion respected"
+    - "Published on GitHub Pages; before/after widths recorded"
+licence: CC-BY-SA-4.0

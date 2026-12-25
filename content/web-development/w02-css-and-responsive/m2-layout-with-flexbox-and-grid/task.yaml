@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Add an 'Our services' section of four cards to the portal and lay it out with modern CSS: a
+    responsive CSS Grid (auto-fit + minmax) that reflows from several columns to one as the
+    screen narrows, and a Flexbox navigation row. Style the cards to match the brand. No floats
+    or layout tables.
+deliverable:
+  en: >-
+    Updated index.html + styles.css committed; the services grid reflows smoothly from laptop to
+    phone width and the nav is a flex row.
+questions:
+  - id: flexvsgrid
+    prompt: {en: "You need (a) a label beside a toggle and (b) a photo gallery. Which layout system for each, and why?"}
+    guidance: {en: "Flexbox for the one-dimensional label+toggle row; Grid for the two-dimensional gallery. Shows they can choose."}
+  - id: autofit
+    prompt: {en: "Explain what repeat(auto-fit, minmax(220px,1fr)) does and why it is responsive without a media query."}
+    guidance: {en: "Fits as many >=220px columns as fit, each flexing to share space; reflows automatically as width changes."}
+  - id: gap
+    prompt: {en: "Why use gap instead of margins between grid/flex items?"}
+    guidance: {en: "gap spaces children consistently without edge-margin double-ups; simpler and less error-prone."}
+rubric:
+  en:
+    - "A responsive card grid using Grid auto-fit/minmax that reflows to one column"
+    - "A Flexbox nav row with gap and alignment"
+    - "Branded, bordered cards; no floats/layout tables"
+    - "Verified by resizing; committed"
+licence: CC-BY-SA-4.0

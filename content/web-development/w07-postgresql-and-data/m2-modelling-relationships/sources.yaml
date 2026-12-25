@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "PostgreSQL — Foreign keys", url: "https://www.postgresql.org/docs/current/tutorial-fk.html", note: "Referential integrity."}
+  - {title: "PostgreSQL — Joins", url: "https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN", note: "Joining tables."}
+  - {title: "Database normalization (overview)", url: "https://en.wikipedia.org/wiki/Database_normalization", note: "Why to store each fact once."}

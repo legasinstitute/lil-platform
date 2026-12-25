@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Add a styles.css to your kfl-portal, linked from index.html, that brands the whole info
+    site: a :root block of CSS variables (at least teal, coral, paper, ink), a styled body
+    (brand colours, readable sans-serif, line-height, a centred max-width column), and styled
+    headings, links and the delivery-times table. Keep a visible :focus outline and keep
+    selectors simple (prefer classes).
+deliverable:
+  en: >-
+    index.html + styles.css committed; the site visibly branded and still fully readable and
+    keyboard-focusable.
+questions:
+  - id: cascade
+    prompt: {en: "Two rules set the same property on one element. How does the browser decide which wins?"}
+    guidance: {en: "More specific selector wins; equal specificity, the later rule wins. Core mental model for debugging CSS."}
+  - id: variables
+    prompt: {en: "Why put brand colours in :root variables instead of repeating hex codes everywhere?"}
+    guidance: {en: "One place to change; consistency; the basis of design systems. Shows maintainable thinking."}
+  - id: boxmodel
+    prompt: {en: "A box looks too cramped. Which box-model properties do you reach for, and what is the difference between padding and margin?"}
+    guidance: {en: "padding is space inside the border, margin outside it; adjust padding for internal breathing room, margin for gaps between elements."}
+rubric:
+  en:
+    - "Stylesheet linked; :root brand variables used throughout"
+    - "Readable body: brand colours, sans-serif, line-height, centred column"
+    - "Headings, links and table styled; visible focus kept"
+    - "Low specificity (classes), committed to Git"
+licence: CC-BY-SA-4.0

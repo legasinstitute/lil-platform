@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Make the track form interactive: on submit (preventDefault), read the tracking number and
+    asynchronously fetch parcels.json, then show the parcel's status, a clear 'not found'
+    message for an unknown number, or a friendly failure message if the network is offline. Use
+    addEventListener, async/await, res.ok checking and try/catch. Test all three paths including
+    DevTools offline.
+deliverable:
+  en: >-
+    Updated app.js + parcels.json committed; submitting the form looks up and displays status
+    live, and both the not-found and network-failure paths show clear messages (demonstrated
+    with DevTools offline).
+questions:
+  - id: preventdefault
+    prompt: {en: "Why call e.preventDefault() on the form submit?"}
+    guidance: {en: "To stop the browser's default full-page reload/navigation so JS can handle it and update in place."}
+  - id: async
+    prompt: {en: "What does await do in your lookup, and what happens if you forget to check res.ok?"}
+    guidance: {en: "await pauses for the promise to resolve; without res.ok you treat error responses (404/500) as data and parse garbage. Shows robust fetch handling."}
+  - id: sadpaths
+    prompt: {en: "Which failure cases did you handle and how did you simulate the network one?"}
+    guidance: {en: "not-found and offline/error via try/catch; simulated with DevTools Network Offline. Reinforces handling sad paths."}
+rubric:
+  en:
+    - "Form submit handled with preventDefault and an event listener"
+    - "Data fetched with async/await and res.ok checked"
+    - "Found, not-found and network-failure paths all handled clearly"
+    - "All three tested (incl. offline); committed"
+licence: CC-BY-SA-4.0

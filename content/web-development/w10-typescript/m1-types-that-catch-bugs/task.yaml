@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Add TypeScript (strict mode) and port your fee logic: a City union, a Parcel interface, and
+    fully typed fee functions. Run tsc --noEmit and fix every reported error — finding at least
+    one that was a real bug (a wrong type or a typo'd field). Behaviour must stay the same; the
+    value is the bugs the types surface.
+deliverable:
+  en: >-
+    The TypeScript fee module (and tsconfig with strict:true) committed, compiling cleanly, with
+    a note on at least one real bug the compiler caught during the port.
+questions:
+  - id: why
+    prompt: {en: "What class of bugs does TypeScript catch that your unit tests might miss, and when does it catch them?"}
+    guidance: {en: "Type mismatches/typos/missing fields, caught at compile time before running — complementary to tests. Shows the value proposition."}
+  - id: union
+    prompt: {en: "Why model city and status as unions of string literals rather than plain string?"}
+    guidance: {en: "It restricts values to the allowed set so an invalid city/status is a compile error. Shows modelling with types."}
+  - id: realbug
+    prompt: {en: "Describe a real bug the compiler found when you ported the code."}
+    guidance: {en: "A concrete type/field mismatch it flagged. Proves they did the port and read the errors."}
+rubric:
+  en:
+    - "TypeScript added with strict:true; fee logic fully typed"
+    - "City union and Parcel interface model the data"
+    - "tsc --noEmit passes; at least one real bug found and fixed"
+    - "Behaviour unchanged; committed"
+licence: CC-BY-SA-4.0

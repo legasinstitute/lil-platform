@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "API split into app/routes/store with all storage behind the store"
+  - "CORS configured; React front-end calls the API, not the static file"
+  - "Both servers run together; live data flows end to end"
+  - "README explains how to run both; committed"
+rubric:
+  - {criterion: "API split into app/routes/store with all storage behind the store", weight: 25}
+  - {criterion: "CORS configured; React front-end calls the API, not the static file", weight: 25}
+  - {criterion: "Both servers run together; live data flows end to end", weight: 25}
+  - {criterion: "README explains how to run both; committed", weight: 25}

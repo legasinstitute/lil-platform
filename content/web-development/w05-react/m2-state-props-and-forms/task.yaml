@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Make the React portal interactive with hooks: a Search component with a controlled input and
+    result state that fetches parcels.json on submit and shows status or not-found; and App
+    loading the full parcel list once with useEffect, holding it in state, and passing it to a
+    ParcelList child via props, with loading and error states. All UI updates must flow through
+    state, not manual DOM access.
+deliverable:
+  en: >-
+    Updated kfl-web committed; the React app searches parcels and lists them from fetched state,
+    with controlled inputs, useEffect data loading, and visible loading/error states.
+questions:
+  - id: usestate
+    prompt: {en: "What does const [q,setQ]=useState('') give you, and what happens when you call setQ?"}
+    guidance: {en: "A state value and its setter; calling the setter schedules a re-render with the new value. Core hook understanding."}
+  - id: controlled
+    prompt: {en: "What makes an input 'controlled', and why is it the React way rather than reading the DOM?"}
+    guidance: {en: "value bound to state + onChange updating it; React owns the value so the UI and data never drift. Contrast with querySelector."}
+  - id: effect
+    prompt: {en: "Why load data in useEffect with an empty dependency array, and what are the loading/error states for?"}
+    guidance: {en: "Empty deps = run once on mount; loading/error states tell the user what's happening instead of a blank screen."}
+rubric:
+  en:
+    - "useState for query/result/list; setters drive re-renders"
+    - "Controlled form input; submit fetches and shows status/not-found"
+    - "useEffect loads list once; loading and error states shown"
+    - "State lifted to App and passed via props; committed"
+licence: CC-BY-SA-4.0

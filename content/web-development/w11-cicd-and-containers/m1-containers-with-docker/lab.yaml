@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Clean Dockerfile (small base, npm ci --omit=dev) + .dockerignore; no secrets baked in"
+  - "Image builds and the API runs from it"
+  - "compose.yaml runs API + Postgres together; secrets via env from ignored .env"
+  - "docker compose up runs the portal end to end; committed"
+rubric:
+  - {criterion: "Clean Dockerfile (small base, npm ci --omit=dev) + .dockerignore; no secrets baked in", weight: 25}
+  - {criterion: "Image builds and the API runs from it", weight: 25}
+  - {criterion: "compose.yaml runs API + Postgres together; secrets via env from ignored .env", weight: 25}
+  - {criterion: "docker compose up runs the portal end to end; committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Mobile-first: base CSS good at 360px before any media query"
+  - "One or two min-width queries enhance for larger screens"
+  - "Responsive images and adequate tap targets; reduced-motion respected"
+  - "Published on GitHub Pages; before/after widths recorded"
+rubric:
+  - {criterion: "Mobile-first: base CSS good at 360px before any media query", weight: 25}
+  - {criterion: "One or two min-width queries enhance for larger screens", weight: 25}
+  - {criterion: "Responsive images and adequate tap targets; reduced-motion respected", weight: 25}
+  - {criterion: "Published on GitHub Pages; before/after widths recorded", weight: 25}

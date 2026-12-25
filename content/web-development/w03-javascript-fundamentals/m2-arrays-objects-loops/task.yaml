@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Write report.js that processes an array of at least six parcel objects (id, city, kg,
+    urgent) using your deliveryFee function: compute the day's total fees with reduce, a per-
+    city count, the list of urgent parcels with filter, and the heaviest parcel. Log each with a
+    label, run under Node, and verify every figure by hand against the data.
+deliverable:
+  en: >-
+    report.js committed, producing correct day totals, per-city counts, urgent list and heaviest
+    parcel, all checked by hand.
+questions:
+  - id: methods
+    prompt: {en: "Which of map/filter/reduce did you use for the day total and for the urgent list, and why each?"}
+    guidance: {en: "reduce folds to one number (total); filter keeps a subset (urgent). Shows they match the tool to the job."}
+  - id: object
+    prompt: {en: "How did you count parcels per city, and why is an object a good structure for that tally?"}
+    guidance: {en: "Accumulated counts keyed by city name in an object; objects give fast keyed lookup/update for a tally."}
+  - id: verify
+    prompt: {en: "How did you confirm your totals are right?"}
+    guidance: {en: "Hand-counted the small dataset and matched. Reinforces the check-your-numbers habit from the data course."}
+rubric:
+  en:
+    - "Array of parcel objects processed with map/filter/reduce appropriately"
+    - "Correct day total, per-city counts, urgent list and heaviest parcel"
+    - "Each result labelled and verified by hand"
+    - "Committed to Git"
+licence: CC-BY-SA-4.0

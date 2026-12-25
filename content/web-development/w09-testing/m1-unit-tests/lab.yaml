@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Real framework used; tests cover normal, urgent, boundaries, default, errors"
+  - "arrange-act-assert structure; behaviour-named tests"
+  - "Error paths tested with toThrow; test script in package.json"
+  - "Red-then-green cycle demonstrated; committed"
+rubric:
+  - {criterion: "Real framework used; tests cover normal, urgent, boundaries, default, errors", weight: 25}
+  - {criterion: "arrange-act-assert structure; behaviour-named tests", weight: 25}
+  - {criterion: "Error paths tested with toThrow; test script in package.json", weight: 25}
+  - {criterion: "Red-then-green cycle demonstrated; committed", weight: 25}

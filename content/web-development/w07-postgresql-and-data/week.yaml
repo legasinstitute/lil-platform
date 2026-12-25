@@ -1,0 +1,5 @@
+id: w07-postgresql-and-data
+title: {en: "W7 PostgreSQL and data modelling (weeks 17-19)"}
+missions: [m1-tables-keys-and-sql, m2-modelling-relationships, m3-api-on-postgres-project]
+check: week-check.yaml
+module_proof: true

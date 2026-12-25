@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "MDN Web Docs", url: "https://developer.mozilla.org/", note: "The reference for HTML, CSS and JavaScript."}
+  - {title: "MDN — Arrays", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections", note: "Arrays and array methods."}
+  - {title: "MDN — Working with objects", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects", note: "Objects and properties."}

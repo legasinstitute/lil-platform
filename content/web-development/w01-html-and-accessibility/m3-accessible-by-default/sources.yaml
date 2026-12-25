@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "W3C WAI — WCAG & tutorials", url: "https://www.w3.org/WAI/", note: "Accessibility standards and how-to tutorials."}
+  - {title: "WebAIM", url: "https://webaim.org/", note: "Practical accessibility techniques and checks."}
+  - {title: "Google — Lighthouse accessibility", url: "https://developer.chrome.com/docs/lighthouse/accessibility/", note: "Running and reading the accessibility audit."}

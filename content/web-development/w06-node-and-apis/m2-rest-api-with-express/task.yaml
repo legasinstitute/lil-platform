@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Build a REST API for parcels with Express: GET /parcels (list), GET /parcels/:id (one or
+    404), POST /parcels (validate body, 201 or 400), PATCH /parcels/:id (update status, 200 or
+    404), DELETE /parcels/:id (204 or 404), over an in-memory array. Parse JSON bodies, validate
+    every write, and return correct status codes. Document the requests in the README and test
+    every path including error cases.
+deliverable:
+  en: >-
+    The Express API committed with all five routes, input validation and correct status codes,
+    plus README request examples; every route and error case tested with curl or a REST client.
+questions:
+  - id: rest
+    prompt: {en: "Map your five endpoints to their HTTP methods and explain why POST returns 201 but GET returns 200."}
+    guidance: {en: "GET/POST/PATCH/DELETE on /parcels[/:id]; 201 signals a new resource was created, 200 a successful read/update. Shows REST fluency."}
+  - id: validation
+    prompt: {en: "What happens when a POST body is missing a required field, and which status code do you return?"}
+    guidance: {en: "Return 400 with an error message; never create a malformed record. Reinforces validate-every-write."}
+  - id: params
+    prompt: {en: "What is the difference between a route param (:id) and a query parameter (?city=), and when do you use each?"}
+    guidance: {en: "Params identify a specific resource; query params filter/modify a collection request. Shows API design sense."}
+rubric:
+  en:
+    - "Five RESTful routes over the resource with correct methods"
+    - "JSON bodies parsed; writes validated; 400/404/201/204 used correctly"
+    - "Every route and error case tested"
+    - "README documents the requests; committed"
+licence: CC-BY-SA-4.0
