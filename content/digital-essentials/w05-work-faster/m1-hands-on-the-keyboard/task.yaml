@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Do a short piece of real work using the keyboard, not the mouse, wherever a shortcut exists:
+    open the file manager, create and rename a folder, copy a file, switch between two windows and two
+    browser tabs, reopen a closed tab, and find a word in a document — all by shortcut. Then capture one
+    clear, annotated screenshot of a 'problem' (an app window with a visible message): crop to the
+    window, mark the issue with an arrow or box, hide anything private, and add the one line an IT
+    ticket needs (what you did, expected, happened).
+deliverable:
+  en: >-
+    The annotated screenshot saved in Documents/LIL/W05, plus a short list of which shortcut you used for
+    each step above.
+questions:
+  - id: shortcuts
+    prompt: {en: "List the shortcuts you used for: switch window, new/close/reopen tab, screenshot an area, and move by word. Which two saved you the most time?"}
+    guidance: {en: "Correct keys (Alt+Tab; Ctrl+T/W/Shift+T; Win+Shift+S or PrintScreen; Ctrl+Arrow). Shows real recall, not a lookup."}
+  - id: screenshot
+    prompt: {en: "What did you include in your screenshot and what did you crop or hide, and why does a good screenshot speed up an IT ticket?"}
+    guidance: {en: "Includes the window + message (+ time if relevant), marks the problem, hides passwords/customer data; a precise screenshot removes the back-and-forth of 'can you show me?'."}
+  - id: habit
+    prompt: {en: "Which three shortcuts (or touch-typing) will you drill next, and roughly how much time does moving hand-to-mouse cost over a working year?"}
+    guidance: {en: "Names a concrete plan; grasps the 1-2 seconds-per-trip math compounding to days per year — the case for building the habit."}
+rubric:
+  en:
+    - "The listed steps were done by keyboard shortcut (correct keys named)"
+    - "Screenshot is cropped, annotated, private data hidden, with the one-line context"
+    - "Shows understanding of why keyboard-first and touch-typing compound into real time saved"
+licence: CC-BY-SA-4.0

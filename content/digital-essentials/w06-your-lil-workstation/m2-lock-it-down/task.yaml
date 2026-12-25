@@ -1,0 +1,32 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Harden your LIL Workstation to the baseline and record it. Set up a password manager with a
+    passphrase master password, create unique strong passwords, and turn on a passkey or second factor
+    on at least one account. Turn on the firewall, automatic updates, and disk encryption where the
+    device supports it (save the recovery key somewhere OFF the laptop). Confirm Defender/antivirus and
+    a 5-minute screen lock. Harden the browser (updated, unused extensions removed, HTTPS-only). Make
+    sure daily work runs in a STANDARD (non-administrator) account. Record each control and its state —
+    no passwords or keys in the record.
+deliverable:
+  en: >-
+    The security-baseline section of your build record: each control (MFA, firewall, encryption,
+    updates, antivirus, screen lock, browser, account type) with its state and any exception, in
+    Documents/LIL/W06. Screenshots of settings are good evidence; redact secrets.
+questions:
+  - id: leastpriv
+    prompt: {en: "You do daily work in a standard account. Explain, using least privilege, why that limits the damage if you run a malicious file by mistake."}
+    guidance: {en: "Malware runs with the user's rights; a standard account can't change system files, install services, or disable protections, so the blast radius is small. This is least privilege / why no standing local admin."}
+  - id: depth
+    prompt: {en: "A thief steals the locked laptop. Walk through which of your controls stop them — and why disk encryption matters even though you set a login password."}
+    guidance: {en: "Defense in depth: screen lock stops casual access, but without encryption the drive can be removed and read directly; encryption is the layer that protects the data at rest. Shows layered thinking."}
+  - id: recovery
+    prompt: {en: "Where did you store the disk-encryption recovery key, and why not on the laptop itself?"}
+    guidance: {en: "Kept off the device (password manager / secure note / IT vault); a key on the encrypted laptop defeats the purpose and can lock you out if the only copy is inside."}
+rubric:
+  en:
+    - "Password manager + unique passwords + MFA/passkey in place"
+    - "Firewall, auto-updates, disk encryption (key stored safely), antivirus, 5-min lock confirmed"
+    - "Browser hardened; daily work in a standard account"
+    - "Baseline recorded with states and exceptions, no secrets; answers show least-privilege + defense-in-depth"
+licence: CC-BY-SA-4.0

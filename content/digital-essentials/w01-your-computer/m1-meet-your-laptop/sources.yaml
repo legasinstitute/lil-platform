@@ -1,2 +1,10 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing. Outcomes aligned to DigComp (CC BY 4.0) areas 1 and 5.
+references:
+  - {title: "ISO/IEC 19770-1:2017 — IT asset management systems (requirements)", url: "https://www.iso.org/standard/68531.html", note: "The ITAM standard: PDCA cycle and the asset lifecycle stages."}
+  - {title: "ISO/IEC JTC 1/SC 7 — ISO/IEC 19770-1 overview", url: "https://committee.iso.org/sites/jtc1sc7/home/projects/flagship-standards/isoiec-19770-12017.html", note: "ITAM definition and the 15 process areas."}
+  - {title: "Microsoft — Windows 11 minimum system requirements", url: "https://support.microsoft.com/windows/windows-11-system-requirements-86c11283-ea52-4782-9efd-7674389a7ba3", note: "CPU/RAM/storage/TPM floor used as the judging baseline."}
+  - {title: "Microsoft Learn — Get-ComputerInfo", url: "https://learn.microsoft.com/powershell/module/microsoft.powershell.management/get-computerinfo", note: "PowerShell hardware/OS inventory cmdlet."}
+  - {title: "Kingston — Intel processor names explained", url: "https://www.kingston.com/en/blog/pc-performance/intel-processor-chipset-names-explained", note: "Decoding the five parts of an Intel CPU name."}
+  - {title: "Red Hat — Linux system info commands", url: "https://www.redhat.com/sysadmin/linux-system-info-commands", note: "lscpu, lshw, dmidecode and friends for hardware inventory."}
+  - {title: "Linuxize — Linux system information cheatsheet", url: "https://linuxize.com/cheatsheet/system-info/", note: "Current (Ubuntu 26.04-tested) commands for CPU, memory and disks."}

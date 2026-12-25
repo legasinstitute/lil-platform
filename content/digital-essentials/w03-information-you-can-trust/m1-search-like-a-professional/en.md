@@ -75,6 +75,10 @@ A colleague searched `tyre supplier freetown` and clicked the first result, mark
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: run supplier due diligence on a real company you could buy from — official site, proof of registration, and a search for complaints — and deliver Mariama a sourced recommendation with a research log she could hand an auditor.
+
 ## Workplace note
 
-Procurement, compliance and finance teams call this "due diligence", and in many companies it is mandatory before a new supplier is paid. The log you built is the evidence an auditor asks for. Never put confidential company details (contract values, customer names) into a search box or an AI chat: what you type may be stored by the provider.
+Procurement, compliance and finance teams call this **due diligence** (or "know your supplier"), and in many companies it is mandatory before a new supplier is paid. It comes down to three questions you must be able to answer with evidence: **does the company exist as it claims, is it safe to work with, and can it deliver?** Document every check — the log you built is exactly the evidence an auditor asks for. One fraud this prevents is **bank-detail switching**: a criminal poses as a known supplier and asks you to update their bank details, so your next real payment goes to them — which is why payment details are verified through a channel you already trust, never from the email that requested the change. Never put confidential company details (contract values, customer names) into a search box or a public AI chat: what you type may be stored by the provider.

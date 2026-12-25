@@ -23,6 +23,8 @@ Sierra Cement owes us for three deliveries from January. Their accounts officer,
 
 A busy person reads the **subject line** and the **first two lines**, then decides whether to act now, later, or never. Write for that reader.
 
+**Lead with the bottom line (BLUF).** Professionals — the technique comes from military correspondence, where it is called **Bottom Line Up Front (BLUF)** — put the key point and the request in the *first* sentence, then the supporting detail, which is the reverse of the "build up to it" style many of us learned in school. The reader should know what you want and by when before they read anything else, and the first line should signal the response required ("Action needed by Friday" vs "For your information"). The one exception is a sensitive or emotional message, where a line of context and care should come first.
+
 **Structure of a working email**
 
 1. **Subject:** what it is about and what is needed. `Payment due: invoices 0091, 0094, 0101 (total Le 48,500)` beats `Hello` or `Urgent!!!`.
@@ -94,6 +96,10 @@ Write a two-paragraph email to a new client, Freetown Builders Ltd, introducing 
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: diagnose why Ibrahim's email failed, then write the BLUF, correctly-addressed replacement (plus the statement reply and the fraud note) — the email KFL actually sends today.
 
 ## Workplace note
 

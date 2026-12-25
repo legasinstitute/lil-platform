@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Jitsi Meet features (lobby, video quality, raise hand) per jitsi.org docs.
-verify:
-  - "Jitsi Meet menu names for video quality and lobby on the version LIL deploys."
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "UC Berkeley BPM — Meetings with agendas and action items", url: "https://bpmoportal.berkeley.edu/node/83", note: "Send agendas early; capture action items with an owner and a deadline; share outcomes."}
+  - {title: "Zoom — How to run a business meeting that gets things done", url: "https://www.zoom.com/en/blog/business-meeting/", note: "Atlassian research: most meetings end by scheduling another; an action item needs a named owner."}
+  - {title: "Ohio University — Meeting agendas that track action items", url: "https://www.ohio.edu/engineering/engineering-tech/academics/project-management/resources/how-set-meeting-agendas", note: "Advance agendas raise attendance/preparation; action items need owners and deadlines."}

@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml for the quick knowledge check.
+brief:
+  en: >-
+    Produce a repeatable KFL settings record that another person could follow to reproduce the set-up
+    exactly. Configure the machine you use as two profiles: Fatmata (English menus, French added for
+    typing, larger scale and text, bigger pointer, battery-saving power) and Jean-Paul (French layout
+    / AZERTY, normal scale). For every change, record where it is, the old value and the new value.
+    Make text bigger with display SCALE, not by lowering resolution.
+deliverable:
+  en: >-
+    The completed `kfl-settings-record` with both profiles (and Kwame as a third from the variation),
+    saved in Documents/LIL. A screenshot of your Display settings showing the recommended resolution
+    kept and the scale raised is good supporting evidence.
+questions:
+  - id: scale
+    prompt: {en: "To make Fatmata's text bigger, did you change scale or resolution? Explain why that choice keeps the screen sharp."}
+    guidance: {en: "Scale: the screen stays at native resolution and text (a vector) is drawn larger, so it stays crisp; lowering resolution forces interpolation/stretching and blurs everything."}
+  - id: langlayout
+    prompt: {en: "Fatmata keeps English menus but types in French. Explain the difference between display language and keyboard layout that makes this possible."}
+    guidance: {en: "Display language = the language of menus/messages; keyboard layout = which character each key produces. They are set independently, so English menus + French AZERTY is normal."}
+  - id: access
+    prompt: {en: "Which accessibility feature did you turn on and off, how, and why is being able to do this a workplace expectation and not just a nicety?"}
+    guidance: {en: "Names a real feature + toggle (Narrator Win+Ctrl+Enter / Orca, Magnifier, high contrast, larger text). Accessibility is a standard (WCAG/EN 301 549/Section 508), expected of ICT setups, not optional."}
+rubric:
+  en:
+    - "Record is repeatable: each change names location, old value and new value"
+    - "Text enlarged via scale with recommended resolution kept (not lowered)"
+    - "Both language profiles correct (display language vs keyboard layout understood)"
+    - "An accessibility feature was toggled and recorded; the standards framing is understood"
+licence: CC-BY-SA-4.0

@@ -1,2 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. OBS Studio is GPL-2.0 software.
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "Atlassian — How to write an IT runbook", url: "https://www.atlassian.com/incident-management/knowledge-management/runbooks", note: "Documenting a system so others can operate, repeat and audit the work."}
+  - {title: "NIST SP 800-128 — Security-focused configuration management", url: "https://csrc.nist.gov/pubs/sp/800/128/upd1/final", note: "Recording and controlling a system's configuration (baseline, changes, sign-off)."}
+  - {title: "CIS Controls v8 — Inventory and documented configuration", url: "https://www.cisecurity.org/controls", note: "Asset inventory and documented secure configuration as foundational controls."}

@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "Windows 11 shortcuts (Windows + V, Windows + Shift + S) and Ubuntu 24.04 screenshot behaviour against current vendor help."
+references:
+  - {title: "Microsoft — Keyboard shortcuts in Windows", url: "https://support.microsoft.com/windows/keyboard-shortcuts-in-windows-dcc61a57-8ff0-cffe-9796-cb9706c75eec", note: "Authoritative list of Windows shortcuts used in the core 20."}
+  - {title: "GNOME — Keyboard shortcuts (Ubuntu desktop)", url: "https://help.gnome.org/users/gnome-help/stable/shell-keyboard-shortcuts.html.en", note: "Super-key shortcuts for the Ubuntu/GNOME equivalents."}
+  - {title: "TypingClub — free touch-typing tutor", url: "https://www.typingclub.com/", note: "Free tool to build touch-typing (home-row, no looking)."}

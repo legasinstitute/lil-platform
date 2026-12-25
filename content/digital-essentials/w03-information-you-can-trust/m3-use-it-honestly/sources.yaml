@@ -1,5 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Licence summaries follow creativecommons.org/licenses (CC BY 4.0 site content); no text copied.
-verify:
-  - "Licence table against creativecommons.org/licenses before release."
-  - "Google Images 'Usage rights' filter name and location."
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "WIPO — Copyright FAQ (automatic protection under the Berne Convention)", url: "https://www.wipo.int/en/web/copyright/faq-copyright", note: "Copyright is automatic without registration or formalities in Berne member states."}
+  - {title: "Copyright.com — Automatic protection / fixation", url: "https://www.copyright.com/learn/about-copyright/", note: "Protection exists from the moment a work is fixed in a tangible medium."}
+  - {title: "Creative Commons — About CC licenses", url: "https://creativecommons.org/share-your-work/cclicenses/", note: "CC0, BY, BY-SA, BY-NC, BY-ND and the conditions each imposes."}
+  - {title: "Openverse — Openly licensed media search", url: "https://openverse.org/", note: "Find CC-licensed and public-domain images with their required attribution."}

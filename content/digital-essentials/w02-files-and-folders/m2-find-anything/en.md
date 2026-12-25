@@ -29,6 +29,16 @@ The customs agent at the port needs last week's Sierra Cement invoice, the photo
 
 Good names (Mission 1) make search work: `kissy` finds every Kissy depot file because the name says so.
 
+**Search like a power user.** Windows File Explorer understands a real query language, **Advanced Query Syntax (AQS)** — the same syntax IT and power users rely on. You combine a property, a colon and a value, with `AND`/`OR`/`NOT` and ranges:
+
+- `kind:picture` or `kind:document` — by type
+- `datemodified:last week` or `modified:2027-01-01..2027-01-31` — a date range (`..` means "between")
+- `size:>1mb` or `size:1mb..10mb` — by size
+- `author:aminata`, `foldername:invoices`, `*.pdf` — by author, folder or extension
+- combine them: `sierra-cement kind:document modified:last week`
+
+(AQS relies on the search **index**; if results look incomplete, the index may still be building.) On **Linux the command line** does the same job and scales to thousands of files: `find Documents -name "*.pdf"` (by name/metadata), `locate kissy` (fast, from a prebuilt database), and `grep -r -i "sierra" .` (search *inside* files by content). These are exactly what you would use to find one record among thousands on a server.
+
 **Common file types**
 
 | Extension | What it is | Opens with |
@@ -75,6 +85,10 @@ A colleague sends you `report.zip`. When you open it, it contains `report.docm` 
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: find the three customs documents using search operators only (no scrolling), and deliver them as one correctly-named ZIP — the attachment Mariama needs for the port.
 
 ## Workplace note
 

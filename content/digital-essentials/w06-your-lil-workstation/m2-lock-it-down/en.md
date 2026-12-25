@@ -21,6 +21,8 @@ That laptop will travel on the Bo highway twice a week. If it is stolen, I want 
 
 ## Concept
 
+What you are doing here has a professional name: **hardening** — configuring a machine to a secure baseline so there is less for an attacker to reach. Organisations do not invent these settings; they follow published baselines like the **CIS Benchmarks** (which also underpin standards such as ISO 27001, PCI DSS and HIPAA). Two ideas run through all of it. **Defense in depth**: never rely on one protection — layer them, so if one fails the others still hold (a thief gets past the screen lock, but disk encryption still stops them reading the files). **Least privilege**: give every account only the access it needs, so a mistake or a piece of malware can do as little as possible — which is exactly why you do daily work in a standard account, not an administrator one.
+
 **Accounts**
 
 - **A password manager** stores a different strong password for every account behind one master password. Use a passphrase of four or more random words for the master password. KeePassXC (offline) and Bitwarden (synced) are free.
@@ -74,6 +76,10 @@ Mariama wants all drivers to share one email password "so anyone can check the b
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: harden the workstation to the LIL baseline — password manager + unique passwords + MFA/passkey, firewall on, disk encryption, automatic updates, hardened browser, and daily work in a standard account — and record each control and its state (no secrets).
 
 ## Workplace note
 

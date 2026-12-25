@@ -36,6 +36,8 @@ Safe sources, in order:
 
 A **digital signature** goes further: it proves who published the file. Windows shows the verified publisher when you install; the LIL Lab Kit installer checks LIL's signature for you and refuses an unsigned or altered kit.
 
+**Integrity vs authenticity.** A checksum proves **integrity** — the file is exactly the bytes the publisher released, not altered or corrupted in transit. A signature proves **authenticity** — *who* published it. You want both. This is the front line of **software supply-chain security**: a modern computer runs mostly other people's code, and one of the most effective attacks is not breaking in but getting you to *install* tampered software from a channel you trusted. The OS store or package manager is safest because it checks the publisher's signature for you, every time, automatically.
+
 **Least software.** Every program is something to update and something an attacker can use. Install what the job needs, remove what it does not, and never install with administrator rights "just to make it work" unless you know why.
 
 **Visual:** the step-through "Same name, different file" shows a real download and a tampered one side by side; they look identical until the hashes are compared.
@@ -67,6 +69,10 @@ A driver wants to install a "free" copy of a paid accounting program from a USB 
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: install the tools the LIL Workstation needs from trusted sources only, verify one download with its SHA-256 checksum, and record each program with its version and source.
 
 ## Workplace note
 

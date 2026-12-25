@@ -31,6 +31,8 @@ A **backup** is a second copy kept somewhere else. If a file exists in only one 
 
 A backup you have never restored from is a hope, not a backup. **Test a restore** every month.
 
+**Why the pros now say 3-2-1-1-0.** The 3-2-1 rule dates from about 2005, before ransomware. Modern attackers **hunt the backups first** — they delete shadow copies and encrypt any backup they can reach over the network — so a backup that is always connected is not safe. The enterprise standard has grown to **3-2-1-1-0**: the extra **1** is one copy that is **offline, air-gapped or immutable** (unreachable and unchangeable, so ransomware cannot touch it), and the **0** means **zero recovery errors** — you have actually test-restored and confirmed it works. Two numbers worth knowing that go with this: **RPO** (recovery point objective) is how much data you can afford to lose, set by how often you back up; **RTO** (recovery time objective) is how long you can afford to be down while you restore. A daily backup means an RPO of up to one day of lost work — which is exactly the gap that cost KFL four months of records.
+
 **Sync is not backup.** A synced cloud folder copies every change, including deletions and files scrambled by ransomware. Use cloud services with **version history**, which lets you go back to an older version, and still keep one copy that is not synced.
 
 **Sharing in the cloud** gives other people access without sending copies. Choose two things every time:
@@ -69,6 +71,10 @@ The Bo depot manager asks for "edit access to the whole KFL drive so it's easier
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: build and prove a 3-2-1 backup routine for the front-desk laptop (restore-tested), and share the delivery records with the Bo depot at the least privilege that does the job — what Mariama asked for after the theft.
 
 ## Workplace note
 

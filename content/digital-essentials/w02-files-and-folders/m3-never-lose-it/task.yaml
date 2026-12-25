@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Protect the front-desk laptop so the bus-theft never costs records again. Write a 3-2-1 plan for
+    its files (which copy lives where, how often), make a dated backup of the KFL folder to a second
+    device (or the Lab Kit's pretend-usb), then DELETE a file and restore it from the backup to prove
+    the restore works. Start a backup log (date, what, where, restore-tested). Finally, share the
+    delivery records with the Bo depot at Viewer access — named person, not "anyone with the link".
+deliverable:
+  en: >-
+    The 3-2-1 plan, the backup log (CSV) showing a tested restore, and a screenshot of the cloud
+    sharing settings (Viewer, specific person), all in Documents/LIL.
+questions:
+  - id: restore
+    prompt: {en: "Describe the restore you actually performed. Why is an untested backup described as 'a hope, not a backup'?"}
+    guidance: {en: "Concrete: deleted file X, restored from backup Y, opened it. A backup only counts once verified; this is the '0 errors' idea — many backups silently fail and are only discovered useless during a real incident."}
+  - id: ransomware
+    prompt: {en: "Your cloud folder syncs automatically. Why is that NOT a backup against ransomware, and what does the extra '1' in 3-2-1-1-0 add?"}
+    guidance: {en: "Sync propagates deletions/encryption to every copy; ransomware targets reachable backups. The extra 1 is an offline/air-gapped/immutable copy ransomware can't reach. Version history helps but isn't a substitute."}
+  - id: least
+    prompt: {en: "The Bo manager asked for edit access to the whole drive. What did you grant instead, and why is least privilege the right call?"}
+    guidance: {en: "Granted Viewer on just the delivery-records folder to a named person. Least privilege limits blast radius and meets data-protection expectations (GDPR: share personal data only with those who need it); 'anyone with the link' on customer data can be a reportable breach."}
+rubric:
+  en:
+    - "3-2-1 plan is concrete (copies, media, offsite, frequency) and an RPO is implied by the schedule"
+    - "A real backup was made AND a restore was tested and logged"
+    - "Sharing uses least privilege: named person, Viewer, the specific folder — not link/whole-drive"
+    - "Answers show why sync isn't backup and why the offline/immutable copy matters"
+licence: CC-BY-SA-4.0

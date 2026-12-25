@@ -31,6 +31,8 @@ The drivers' group has 300 messages a day: jokes, voice notes, customer phone nu
 | Meeting | Decisions that need several people, with an agenda |
 | Ticket or form | Requests a team tracks (IT help, leave, purchases) |
 
+**Synchronous vs asynchronous — the idea behind the table.** A message is *synchronous* when it needs people together at the same moment (a call, a meeting) and *asynchronous* when each person can deal with it on their own schedule (chat, email, a ticket). The modern, distributed way of working — companies like GitLab run entirely this way across 60+ countries — is to **default to asynchronous**: write it down clearly enough that someone in another place or shift can act without you in the room. It respects focus and removes the time-zone problem. Keep synchronous time for what genuinely needs it — a decision with real back-and-forth, or anything sensitive. A useful rule from remote teams: **when a thread has gone back and forth about three times without resolving, stop typing and jump on a short call.**
+
 **Threads and topics.** Good chat tools group messages by topic. In Zulip every message has a **stream** (the channel, such as `#bo-route`) and a **topic** (the subject, such as `truck 4 tyre`). Reply in the same topic so the conversation stays together.
 
 **A message someone can act on** has the context, the ask and the deadline in one message, not five:
@@ -75,6 +77,10 @@ The CEO posts a long voice note in `#drivers` about a new safety rule. Two drive
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: audit the 40-message channel (right channel for each, flag the personal data), write the five channel rules, and rewrite three weak messages into strong, actionable ones.
 
 ## Workplace note
 

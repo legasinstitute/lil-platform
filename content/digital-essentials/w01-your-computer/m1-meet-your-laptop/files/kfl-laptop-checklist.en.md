@@ -1,14 +1,24 @@
-# KFL laptop checklist
+# KFL hardware asset record
 
-| Field | Value (with unit) |
+One row per device. Fill every field **with its unit**. Blank fields fail the audit.
+
+| Field | Value |
 | --- | --- |
+| Asset ID (format `KFL-HW-000NNN`, never reused) | |
 | Device make and model | |
-| Processor and number of cores | |
-| Installed memory (RAM) | |
-| Storage type (SSD / HDD / eMMC) and size | |
-| Free storage | |
+| Serial number | |
+| Assigned to (person) | |
+| Department / location | |
+| Processor — full name | |
+| Processor — decoded (tier, generation, suffix) | |
+| Cores / threads | |
+| Installed memory (RAM), in GB | |
+| Storage type (HDD / eMMC / SATA SSD / NVMe SSD) and size (GB) | |
+| Free storage (GB) | |
 | Operating system and version | |
-| Ports | |
+| Ports visible | |
 | Battery: percentage and charging? | |
-| Can it run the LIL Workstation (4 GB RAM, 20 GB free)? Yes / No, and why | |
+| **Fitness** — runs the LIL Workstation (8 GB RAM, 20 GB free)? Yes / No | |
+| If No: first upgrade or replacement, and why | |
+| Command-line proof attached? (file name in Documents/LIL) | |
 | Checked by, date | |

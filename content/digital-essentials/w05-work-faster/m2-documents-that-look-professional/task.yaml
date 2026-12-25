@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Build a short professional document (a 3-4 page KFL procedure or report of your choice) the correct
+    way: use Heading styles in order (no skipped levels), insert an automatic table of contents, add
+    page numbers as a footer field, a header/footer with title and version, at least one real table
+    (header row) and one image with a short description. Run the Accessibility Checker and fix what it
+    flags. Export to PDF, and decide which version (PDF or editable) you would send and why.
+deliverable:
+  en: >-
+    The editable file (.odt/.docx) and the exported PDF, named with the course rule, in
+    Documents/LIL/W05. A screenshot of a clean Accessibility Checker result is good evidence.
+questions:
+  - id: styles
+    prompt: {en: "You used Heading styles rather than making text big and bold by hand. Name two things that only work because of that choice."}
+    guidance: {en: "Any two of: automatic/updatable table of contents, navigation pane, consistent one-change formatting, PDF bookmarks, screen-reader navigation by heading. Shows the point of styles over direct formatting."}
+  - id: access
+    prompt: {en: "What did the Accessibility Checker flag, and why is heading structure an accessibility issue, not just a tidiness one?"}
+    guidance: {en: "A real flag (missing alt text, missing headings, contrast); screen readers navigate by heading structure, so direct-formatted 'headings' are invisible to them — a WCAG-level requirement."}
+  - id: format
+    prompt: {en: "Would you send this as PDF or as the editable file, and why? When is the other choice correct?"}
+    guidance: {en: "PDF to read/print unchanged (looks the same everywhere, carries the heading bookmarks); editable file when someone must change it. Correct reasoning either way."}
+rubric:
+  en:
+    - "Heading styles applied in order; automatic ToC present and correct"
+    - "Page numbers, header/footer with version, a real table and a described image"
+    - "Accessibility Checker run and issues resolved"
+    - "PDF exported; the PDF-vs-editable choice is justified"
+licence: CC-BY-SA-4.0

@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. LibreOffice menu paths per help.libreoffice.org (MPL-2.0 software).
-verify:
-  - "LibreOffice 24.x menu paths (Table of Contents, Export as PDF, Ctrl+1/Ctrl+2) and Word tab names."
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "WebAIM — Microsoft Word accessibility (headings and styles)", url: "https://webaim.org/techniques/word/", note: "Heading structure is the most important accessibility feature; use styles, not direct formatting."}
+  - {title: "US Section 508 — Document headings", url: "https://www.section508.gov/blog/accessibility-bytes/document-headings/", note: "Structured headings for navigation; standardise templates to meet accessibility."}
+  - {title: "Microsoft — Improve accessibility with the Accessibility Checker", url: "https://support.microsoft.com/office/improve-accessibility-with-the-accessibility-checker-a16f6de0-2f39-4a2b-8bd8-5ad801426c7f", note: "Review > Check Accessibility to find and fix issues before sending."}

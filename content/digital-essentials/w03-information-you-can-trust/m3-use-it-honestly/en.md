@@ -21,7 +21,7 @@ I want a one-page safety leaflet for drivers on loading and tyre checks. Use wha
 
 ## Concept
 
-**Online does not mean free to use.** Almost everything you find is protected by **copyright** automatically, from the moment it is created, even without a © sign. You may read it and link to it. To copy it into your own work you need permission or a licence.
+**Online does not mean free to use.** Almost everything you find is protected by **copyright automatically, from the moment it is created** — no © sign, registration or application required. This is not a quirk of one country: under the **Berne Convention**, the international treaty nearly every country has signed, protection is automatic as soon as a work is "fixed" (written, saved, photographed), and countries are actually *forbidden* from requiring registration first. So the safe default is: everything is copyrighted. You may read it and link to it; to copy it into your own work you need permission or a licence.
 
 **Open licences** give permission in advance. The most common are Creative Commons (CC):
 
@@ -70,6 +70,10 @@ A colleague copies a paragraph from a competitor's website into KFL's brochure b
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: build the driver safety leaflet using only material you are licensed to use, fact-check the AI-drafted rules against real sources, and ship it as a PDF with correct image credits and a sources section.
 
 ## Workplace note
 

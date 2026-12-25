@@ -1,4 +1,8 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Function syntax per LibreOffice Calc help and Microsoft Excel support.
-verify:
-  - "LibreOffice menu paths (Data > AutoFilter, View > Freeze Cells > Freeze First Row) and Excel equivalents on current versions."
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "EuSpRIG — Spreadsheet risk 'horror stories'", url: "https://eusprig.org/research-info/horror-stories/", note: "Catalogue of costly real-world spreadsheet errors across industries."}
+  - {title: "ICAEW — COVID data loss and spreadsheet knowledge sharing (PHE 16,000 cases)", url: "https://www.icaew.com/technical/technology/excel-community/excel-community-articles/2020/responsible-for-career-and-life-threatening-errors-but-still-we-use-it-how-does-excel-survive", note: "Public Health England lost ~16,000 COVID cases via an Excel format limit."}
+  - {title: "Fortune — Reinhart-Rogoff Excel error", url: "https://fortune.com/2013/04/17/damn-excel-how-the-most-important-software-application-of-all-time-is-ruining-the-world/", note: "A spreadsheet error in an influential austerity paper; corrected results differed."}
+  - {title: "DataCamp — XLOOKUP vs VLOOKUP", url: "https://www.datacamp.com/tutorial/xlookup-vs-vlookup", note: "VLOOKUP looks right only and breaks on inserted columns; XLOOKUP looks either way and is more robust."}
+  - {title: "LibreOffice Calc — Validity (data validation)", url: "https://help.libreoffice.org/latest/en-US/text/scalc/01/12120100.html", note: "Restrict cell input to a list, range or type to keep data clean."}

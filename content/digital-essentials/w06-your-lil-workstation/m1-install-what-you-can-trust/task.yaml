@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Install the software your LIL Workstation needs — from trusted sources only (OS store/package
+    manager first, official site second, nothing cracked). Verify at least one download with its
+    SHA-256 checksum against the value the publisher published (Windows: Get-FileHash -Algorithm SHA256;
+    Linux: sha256sum). Install the LIL Lab Kit and let it verify its signature. Record every program:
+    name, version, and where it came from. Remove anything you installed that the job does not need.
+deliverable:
+  en: >-
+    The software section of your build record (program, version, source) and a note of the checksum you
+    verified (file, published hash, computed hash, match yes/no), in Documents/LIL/W06.
+questions:
+  - id: checksum
+    prompt: {en: "Which file did you checksum, what were the published and computed hashes, and what would you do if one character differed?"}
+    guidance: {en: "A real file with matching hashes; a mismatch means tampered or corrupted — do not install. Shows the integrity check in practice."}
+  - id: intauth
+    prompt: {en: "Explain the difference between what a checksum proves and what a digital signature proves, using your own install as the example."}
+    guidance: {en: "Checksum = integrity (exact bytes, not altered/corrupted); signature = authenticity (who published it). The store/package manager checks the signature automatically."}
+  - id: source
+    prompt: {en: "You needed a tool that was not in the store. How did you get it safely, and why is a 'free cracked' copy never acceptable even if it seems to work?"}
+    guidance: {en: "Publisher's official site reached by typing the address (not an ad); cracked software is illegal, unsupported, and a common malware delivery channel (supply-chain risk)."}
+rubric:
+  en:
+    - "All software installed from trusted sources; nothing cracked"
+    - "At least one SHA-256 checksum verified and recorded (published vs computed)"
+    - "LIL Lab Kit installed and signature-verified"
+    - "Software record is complete (name, version, source); least-software applied"
+licence: CC-BY-SA-4.0

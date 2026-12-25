@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Zulip streams/topics per zulip.com documentation (Apache 2.0 software).
-verify:
-  - "Zulip UI terms ('stream' vs newer 'channel' naming) against the Zulip version LIL deploys."
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "GitLab Handbook — Embracing asynchronous communication", url: "https://handbook.gitlab.com/handbook/company/culture/all-remote/asynchronous/", note: "Default to async/documentation; reserve synchronous time for complex, low-latency collaboration."}
+  - {title: "GitLab Handbook — Sync vs. Async culture", url: "https://handbook.gitlab.com/handbook/communication/sync-vs-async-culture/", note: "Async and sync are tools with different jobs; after ~3 back-and-forths, jump on a call."}
+  - {title: "ICO — Personal data and data protection basics", url: "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/", note: "Why sharing identifiers/customer data in group chats raises data-protection obligations."}

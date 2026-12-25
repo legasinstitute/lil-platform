@@ -28,6 +28,8 @@ The driver handbook is a 14-page Word file where every heading was made bold by 
 - the **navigator** (LibreOffice) or **navigation pane** (Word) lets you jump to any section;
 - screen readers can move by heading, so the document is accessible.
 
+**Why hand-formatting fails.** Making a line *look* like a heading by selecting it and making it big and bold — "direct formatting" — produces none of this: no automatic table of contents, no navigation, no PDF bookmarks, and nothing for a screen reader, which sees only large text, not a heading. This is the most common document mistake in offices, and it is also an **accessibility** failure: public-sector and corporate guidance worldwide (and the WCAG standard from Week 3) require real heading structure. Word and LibreOffice both include an **Accessibility Checker** (in Word: **Review → Check Accessibility**) that flags missing headings, missing image descriptions and low contrast — run it before you send anything important. Use styles for spacing too (the paragraph style's spacing), not rows of blank lines, which a screen reader announces as empty.
+
 **The parts of a professional document**
 
 - **Title page**, then an automatic **table of contents**.
@@ -76,6 +78,10 @@ A colleague sends a contract for a customer to sign as an editable .docx. Write 
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: build a professional, accessible multi-page document with styles, an automatic table of contents, page numbers and image descriptions — passing the Accessibility Checker — and export it correctly to PDF.
 
 ## Workplace note
 
