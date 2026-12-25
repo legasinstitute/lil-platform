@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone delivery system to a mixed technical-and-leadership
+    audience: a walkthrough (a change reaching production), the architecture, reliability
+    (SLOs/error budget), security and cost posture, the operations story, honest limits and a
+    roadmap — with robust answers to hard questions about your decisions.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a delivered or recorded defence, covering
+    the walkthrough, architecture, reliability, security, cost, operations, limits and roadmap,
+    with prepared answers to hard design/operations questions. Capstone deliverable, part 2.
+questions:
+  - id: audience
+    prompt: {en: "How do you present a delivery system to engineers and leaders together?"}
+    guidance: {en: "Lead with what it does and its reliability/security/cost outcomes in plain terms for leaders; keep the architecture and evidence ready at depth for engineers."}
+  - id: defend
+    prompt: {en: "How do you defend a decision like your orchestration or reliability target?"}
+    guidance: {en: "With the reasoning and evidence — scale, cost, SLO, trade-offs — not fashion; and by showing you considered the alternatives."}
+  - id: outage
+    prompt: {en: "Why be ready to walk through handling a specific outage?"}
+    guidance: {en: "It proves the system is genuinely operable — that your monitoring and runbooks would actually carry the team through a real incident."}
+rubric:
+  en:
+    - "Presentation and summary cover walkthrough, architecture, reliability, security, cost, operations, limits, roadmap"
+    - "Pitched for a mixed technical-and-leadership audience"
+    - "Robust prepared answers (orchestration choice, a specific outage, biggest risk/cost)"
+    - "Honest limits and self-critique included; delivered and committed"
+licence: CC-BY-SA-4.0

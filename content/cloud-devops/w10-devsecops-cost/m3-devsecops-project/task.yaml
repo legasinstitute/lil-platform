@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Conduct a combined security-and-cost review of your KFL pipeline and stack, rating findings
+    by severity, fixing the important ones, and writing a report that balances security, cost
+    and reliability with prioritised recommendations and a top-line 'biggest risk and biggest
+    waste'.
+deliverable:
+  en: >-
+    A committed holistic review of the delivery system — security and cost findings rated and
+    the important ones fixed, with a report balancing security, cost and reliability. Portfolio
+    piece #30.
+questions:
+  - id: together
+    prompt: {en: "Why review security, cost and reliability together rather than separately?"}
+    guidance: {en: "They trade off (e.g. cheaper can be less reliable or less secure); a senior engineer manages the balance, which siloed reviews miss."}
+  - id: severity
+    prompt: {en: "Why rate findings by severity and fix the important ones first?"}
+    guidance: {en: "Resources are finite; prioritising by severity fixes the biggest risks/waste first instead of spreading effort thinly."}
+  - id: actionable
+    prompt: {en: "What makes the review report useful to a lead?"}
+    guidance: {en: "Prioritised, actionable recommendations and a clear top-line of the biggest risk and waste — not an undifferentiated list of issues."}
+rubric:
+  en:
+    - "Pipeline and stack reviewed for security and cost"
+    - "Findings rated by severity; important ones fixed"
+    - "Report balances security, cost and reliability with prioritised recommendations"
+    - "Top-line biggest-risk/biggest-waste summary; review and fixes committed"
+licence: CC-BY-SA-4.0

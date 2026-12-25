@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Terraform — Get started", url: "https://developer.hashicorp.com/terraform/tutorials", note: "Learning Terraform."}
+  - {title: "Terraform — State", url: "https://developer.hashicorp.com/terraform/language/state", note: "How state works."}
+  - {title: "Terraform Docker provider", url: "https://registry.terraform.io/providers/kreuzwerker/docker/latest/docs", note: "A free, local provider."}

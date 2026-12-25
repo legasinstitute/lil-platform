@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE Book — Being on-call", url: "https://sre.google/sre-book/being-on-call/", note: "On-call practice."}
+  - {title: "Atlassian — Runbooks", url: "https://www.atlassian.com/incident-management/incident-response/runbooks", note: "Writing runbooks."}
+  - {title: "Google SRE Workbook", url: "https://sre.google/workbook/", note: "Operational docs."}

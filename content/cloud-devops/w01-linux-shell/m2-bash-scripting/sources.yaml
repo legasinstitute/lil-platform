@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google Shell Style Guide", url: "https://google.github.io/styleguide/shellguide.html", note: "Writing maintainable scripts."}
+  - {title: "ShellCheck", url: "https://www.shellcheck.net/", note: "Linting shell scripts."}
+  - {title: "Bash manual", url: "https://www.gnu.org/software/bash/manual/", note: "The language reference."}

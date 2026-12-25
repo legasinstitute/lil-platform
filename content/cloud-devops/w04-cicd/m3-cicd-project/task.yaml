@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Assemble a complete CI/CD pipeline for a KFL service — lint, test and security scan on PR;
+    build, publish and deploy-to-staging on merge; promote the same image to production with
+    approval — reliable, fast, and fully documented with a rollback and failure runbook.
+deliverable:
+  en: >-
+    A committed end-to-end CI/CD pipeline with quality and security gates, staging-to-production
+    promotion of one built image, and complete documentation. Portfolio piece #12.
+questions:
+  - id: promote
+    prompt: {en: "Why promote the same image to production instead of rebuilding?"}
+    guidance: {en: "Rebuilding can produce a different artifact; promoting the exact tested image guarantees what you validated is what ships."}
+  - id: gates
+    prompt: {en: "What gates belong in a production-shaped pipeline and why?"}
+    guidance: {en: "Lint, test and security scan before merge; staging deploy then gated production promotion — each catches a different class of problem before customers do."}
+  - id: runbook
+    prompt: {en: "Why document a failure runbook for the pipeline itself?"}
+    guidance: {en: "Pipelines break; a runbook lets anyone diagnose and recover quickly instead of the pipeline becoming one person's fragile knowledge."}
+rubric:
+  en:
+    - "Full pipeline: PR gates (lint/test/scan) + merge (build/publish/deploy staging) + gated production promotion"
+    - "Same image promoted, not rebuilt"
+    - "Reliable and reasonably fast (caching/parallelism)"
+    - "Every stage, rollback and failure runbook documented; committed"
+licence: CC-BY-SA-4.0

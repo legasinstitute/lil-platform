@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run your full multi-service KFL app on a local Kubernetes cluster with declarative manifests
+    for every component, proper config/secrets, demonstrated self-healing and scaling, resource
+    limits, and an operations note covering the daily tasks — kept appropriately simple.
+deliverable:
+  en: >-
+    A committed set of manifests running the whole KFL stack on Kubernetes with self-healing,
+    scaling, resource limits and an operations note. Portfolio piece #21.
+questions:
+  - id: declarative
+    prompt: {en: "Why manage the whole app declaratively via manifests?"}
+    guidance: {en: "So the cluster state is version-controlled, reviewable and reproducible, and K8s continuously reconciles reality to it — the opposite of fragile manual operation."}
+  - id: limits
+    prompt: {en: "Why set resource requests and limits on pods?"}
+    guidance: {en: "To stop one pod starving others on a shared cluster and to let the scheduler place workloads sensibly — unbounded pods cause cluster-wide incidents."}
+  - id: simple
+    prompt: {en: "Why keep the Kubernetes setup only as complex as needed?"}
+    guidance: {en: "Unnecessary complexity is a maintenance and reliability burden; good engineering uses the simplest setup that meets the real requirements."}
+rubric:
+  en:
+    - "Full multi-service app deployed to K8s via declarative manifests"
+    - "Config/secrets managed; self-healing and scaling demonstrated"
+    - "Resource requests/limits set"
+    - "Operations note written; setup kept appropriately simple; committed"
+licence: CC-BY-SA-4.0

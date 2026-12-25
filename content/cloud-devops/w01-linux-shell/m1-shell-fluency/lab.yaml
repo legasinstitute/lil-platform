@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Pipelines answer real system questions"
+  - "Covers logs, files, processes and ports"
+  - "Each command tested on a real machine/VM"
+  - "Cheat-sheet committed"
+rubric:
+  - {criterion: "Pipelines answer real system questions", weight: 25}
+  - {criterion: "Covers logs, files, processes and ports", weight: 25}
+  - {criterion: "Each command tested on a real machine/VM", weight: 25}
+  - {criterion: "Cheat-sheet committed", weight: 25}

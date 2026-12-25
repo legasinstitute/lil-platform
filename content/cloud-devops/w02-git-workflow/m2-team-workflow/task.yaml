@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up a safe team Git workflow for a KFL repo: a documented branching model, protected main
+    (no direct push, required review and status checks), and a demonstrated feature-branch -> PR
+    -> review -> merge flow with a CONTRIBUTING guide and PR template.
+deliverable:
+  en: >-
+    A committed repo with branch protection configured, a demonstrated PR flow, a CONTRIBUTING
+    guide and a PR template. Portfolio piece #5.
+questions:
+  - id: protect
+    prompt: {en: "Why protect main and forbid direct pushes?"}
+    guidance: {en: "So main stays always-deployable: every change is reviewed and tested via PR before it can land, preventing broken or unreviewed code."}
+  - id: shortlived
+    prompt: {en: "Why keep feature branches short-lived?"}
+    guidance: {en: "Long branches drift and cause painful conflicts; small, frequent, reviewed merges keep integration cheap and main current."}
+  - id: checks
+    prompt: {en: "Why require passing status checks before merge?"}
+    guidance: {en: "To guarantee tests/linters pass on every change, catching regressions before they reach main."}
+rubric:
+  en:
+    - "Branching model chosen and documented"
+    - "Main protected: no direct push, required review and checks"
+    - "Full PR flow demonstrated end to end"
+    - "CONTRIBUTING guide and PR template committed"
+licence: CC-BY-SA-4.0

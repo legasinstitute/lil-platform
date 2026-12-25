@@ -31,6 +31,28 @@
    "kit": "labkit-essentials",
    "later": {}
   },
+  "cloud-devops": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "linux-cli",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w03": [
+     "docker"
+    ],
+    "w05": [
+     "terraform"
+    ],
+    "w07": [
+     "k3d"
+    ]
+   }
+  },
   "computing-core": {
    "before_week_1": [
     "labkit-essentials",
@@ -298,6 +320,16 @@
    "verify": null,
    "web": "Create a free account at github.com, turn on two-factor authentication, then: gh auth login (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key"
   },
+  "k3d": {
+   "apt": "see https://k3d.io/#installation and kubectl install docs",
+   "brew": "k3d kubectl",
+   "name": "k3d (local Kubernetes) + kubectl",
+   "note": "k3d runs k3s in Docker \u2014 a full local cluster at no cost. Needs Docker.",
+   "purpose": "a free local Kubernetes cluster for the orchestration weeks",
+   "verify": "k3d version",
+   "version_re": "k3d version v([0-9.]+)",
+   "winget": "k3d (see https://k3d.io) ; Kubernetes.kubectl"
+  },
   "keepassxc": {
    "apt": "keepassxc",
    "brew": "--cask keepassxc",
@@ -461,6 +493,16 @@
    "verify": "sqlite3 --version",
    "version_re": "^([0-9.]+)",
    "winget": "DBBrowserForSQLite.DBBrowserForSQLite"
+  },
+  "terraform": {
+   "apt": "see https://developer.hashicorp.com/terraform/install",
+   "brew": "terraform",
+   "name": "Terraform",
+   "note": "Use the Docker provider or a free tier so labs run at no cost.",
+   "purpose": "infrastructure as code",
+   "verify": "terraform version",
+   "version_re": "Terraform v([0-9.]+)",
+   "winget": "HashiCorp.Terraform"
   },
   "thunderbird": {
    "apt": "thunderbird",

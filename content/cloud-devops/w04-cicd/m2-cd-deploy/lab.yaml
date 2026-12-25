@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Pipeline builds and publishes the image on merge (tagged)"
+  - "Auto-deploys to staging; production gated by approval"
+  - "All credentials via CI secrets, none in the repo"
+  - "Rollback documented; workflow committed"
+rubric:
+  - {criterion: "Pipeline builds and publishes the image on merge (tagged)", weight: 25}
+  - {criterion: "Auto-deploys to staging; production gated by approval", weight: 25}
+  - {criterion: "All credentials via CI secrets, none in the repo", weight: 25}
+  - {criterion: "Rollback documented; workflow committed", weight: 25}

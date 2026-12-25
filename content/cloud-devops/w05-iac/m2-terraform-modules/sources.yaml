@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Terraform — Modules", url: "https://developer.hashicorp.com/terraform/language/modules", note: "Reusable infrastructure."}
+  - {title: "Terraform — Testing and CI", url: "https://developer.hashicorp.com/terraform/tutorials/automation", note: "Plan in CI."}
+  - {title: "Gruntwork — Terraform best practices", url: "https://www.terraform-best-practices.com/", note: "Structuring at scale."}

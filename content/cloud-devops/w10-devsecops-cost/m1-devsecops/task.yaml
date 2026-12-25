@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build security into your KFL pipeline and stack: add dependency, image and IaC scanning to
+    CI (failing on serious findings), apply least privilege across the stack, and do a hardening
+    pass — proven by a scan catching and blocking a deliberately vulnerable dependency.
+deliverable:
+  en: >-
+    A committed DevSecOps setup: continuous scanning in CI that blocks serious findings, least-
+    privilege across the stack, a hardening pass, and proof the gate catches a planted
+    vulnerability. Portfolio piece #28.
+questions:
+  - id: shiftleft
+    prompt: {en: "What does 'shift security left' mean and why do it?"}
+    guidance: {en: "Move security checks early into development/CI so vulnerabilities are caught cheaply before release, not expensively in production."}
+  - id: leastpriv
+    prompt: {en: "Why enforce least privilege across the whole stack?"}
+    guidance: {en: "So a compromise of one component can't cascade; minimal access limits the blast radius of any breach."}
+  - id: scan
+    prompt: {en: "Why scan dependencies, images and IaC on every change?"}
+    guidance: {en: "Vulnerabilities and misconfigurations enter through all three; continuous automatic scanning catches them as they're introduced rather than in an occasional audit."}
+rubric:
+  en:
+    - "Dependency, image and IaC scanning in CI; serious findings fail the build"
+    - "Least privilege applied across the stack"
+    - "Hardening pass done (non-root, minimal, no secrets, locked config)"
+    - "Planted vulnerability caught and blocked (proof); posture documented and committed"
+licence: CC-BY-SA-4.0

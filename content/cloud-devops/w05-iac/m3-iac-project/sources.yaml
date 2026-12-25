@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Terraform — Automation", url: "https://developer.hashicorp.com/terraform/tutorials/automation", note: "IaC in a team pipeline."}
+  - {title: "Terraform — Remote state", url: "https://developer.hashicorp.com/terraform/language/state/remote", note: "Safe shared state."}
+  - {title: "Google SRE — Managing infrastructure", url: "https://sre.google/", note: "Reliable infrastructure."}

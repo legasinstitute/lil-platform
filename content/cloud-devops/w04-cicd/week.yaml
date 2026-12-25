@@ -1,0 +1,5 @@
+id: w04-cicd
+title: {en: "W4 CI/CD with GitHub Actions (weeks 7-8)"}
+missions: [m1-ci-basics, m2-cd-deploy, m3-cicd-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Branching model chosen and documented"
+  - "Main protected: no direct push, required review and checks"
+  - "Full PR flow demonstrated end to end"
+  - "CONTRIBUTING guide and PR template committed"
+rubric:
+  - {criterion: "Branching model chosen and documented", weight: 25}
+  - {criterion: "Main protected: no direct push, required review and checks", weight: 25}
+  - {criterion: "Full PR flow demonstrated end to end", weight: 25}
+  - {criterion: "CONTRIBUTING guide and PR template committed", weight: 25}

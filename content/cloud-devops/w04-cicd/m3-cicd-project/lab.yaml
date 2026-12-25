@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Full pipeline: PR gates (lint/test/scan) + merge (build/publish/deploy staging) + gated production promotion"
+  - "Same image promoted, not rebuilt"
+  - "Reliable and reasonably fast (caching/parallelism)"
+  - "Every stage, rollback and failure runbook documented; committed"
+rubric:
+  - {criterion: "Full pipeline: PR gates (lint/test/scan) + merge (build/publish/deploy staging) + gated production promotion", weight: 25}
+  - {criterion: "Same image promoted, not rebuilt", weight: 25}
+  - {criterion: "Reliable and reasonably fast (caching/parallelism)", weight: 25}
+  - {criterion: "Every stage, rollback and failure runbook documented; committed", weight: 25}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a clear explainer of Kubernetes core concepts (pods, deployments, services) and
+    desired-state reconciliation with a diagram, plus an honest assessment of when KFL should
+    and should not use Kubernetes versus simpler options.
+deliverable:
+  en: >-
+    A committed explainer with a diagram covering pods/deployments/services and reconciliation,
+    and a reasoned 'when to use K8s vs simpler' judgement for KFL. Portfolio piece #19.
+questions:
+  - id: reconcile
+    prompt: {en: "What is desired-state reconciliation and what does it give you?"}
+    guidance: {en: "You declare the wanted state and K8s continuously makes reality match — giving self-healing (restart crashed pods) and easy scaling (change a number)."}
+  - id: objects
+    prompt: {en: "What do a deployment and a service each do?"}
+    guidance: {en: "A deployment maintains N replicas of a pod; a service gives a stable endpoint that load-balances across them."}
+  - id: whennot
+    prompt: {en: "When is Kubernetes the wrong choice for a team?"}
+    guidance: {en: "When its complexity outweighs the need — small-scale apps are often better on Compose or a managed platform until scale/resilience demands justify K8s."}
+rubric:
+  en:
+    - "Pods, deployments, services explained with a diagram"
+    - "Desired-state reconciliation and self-healing/scaling explained"
+    - "Honest when-to-use-vs-simpler judgement for KFL"
+    - "Compose-vs-K8s comparison included; explainer committed"
+licence: CC-BY-SA-4.0

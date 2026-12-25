@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build and integrate the complete KFL delivery system — containerised app, full CI/CD
+    pipeline with quality and security gates, infrastructure as code, orchestrated deployment,
+    observability with SLOs and alerts, and an operations handbook — meeting the course's
+    delivery, reliability, security and cost standards, and deploy a change end to end safely
+    and observably.
+deliverable:
+  en: >-
+    A committed, deployed, end-to-end KFL delivery system meeting
+    delivery/reliability/security/cost standards, operable by another engineer from the docs,
+    with a change shown flowing commit-to-production. Capstone deliverable, part 1.
+questions:
+  - id: standard
+    prompt: {en: "What does building this 'to standard' mean across the course's concerns?"}
+    guidance: {en: "Safe automated delivery, measured reliability (SLOs), built-in security, managed cost, full observability and an operations handbook — not just tools that work once."}
+  - id: endtoend
+    prompt: {en: "Why demonstrate a change flowing commit-to-production?"}
+    guidance: {en: "It proves the whole pipeline actually works together — gates, build, deploy, promote, observe — not just each piece in isolation."}
+  - id: operable
+    prompt: {en: "Why must another engineer be able to operate it from your docs?"}
+    guidance: {en: "Real delivery systems are run by teams; the handbook and IaC make it reproducible and operable rather than one person's fragile setup."}
+rubric:
+  en:
+    - "Containerised app, CI/CD (with security gates), IaC, orchestrated deploy, observability and handbook integrated"
+    - "Meets delivery, reliability, security and cost standards"
+    - "A change deployed end to end (commit->production) safely and observably"
+    - "Operable by another engineer from the docs; one self-chosen improvement added; deployed and committed"
+licence: CC-BY-SA-4.0

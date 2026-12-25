@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — DevSecOps Guideline", url: "https://owasp.org/www-project-devsecops-guideline/", note: "Security in delivery."}
+  - {title: "Trivy", url: "https://trivy.dev/", note: "Scanning deps, images and IaC."}
+  - {title: "NIST — Secure Software Development Framework", url: "https://csrc.nist.gov/projects/ssdf", note: "Secure SDLC."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Runbooks for common tasks and failures, keyed to alerts"
+  - "On-call guide, SLOs, alerts and incident procedure gathered"
+  - "Validated by a simulated incident run from the handbook alone"
+  - "Gaps fixed; new-on-call checklist added; handbook committed"
+rubric:
+  - {criterion: "Runbooks for common tasks and failures, keyed to alerts", weight: 25}
+  - {criterion: "On-call guide, SLOs, alerts and incident procedure gathered", weight: 25}
+  - {criterion: "Validated by a simulated incident run from the handbook alone", weight: 25}
+  - {criterion: "Gaps fixed; new-on-call checklist added; handbook committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Secrets Management Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", note: "Handling secrets."}
+  - {title: "HashiCorp Vault", url: "https://developer.hashicorp.com/vault", note: "A secrets store."}
+  - {title: "GitHub — Encrypted secrets", url: "https://docs.github.com/en/actions/security-guides/encrypted-secrets", note: "CI secrets."}

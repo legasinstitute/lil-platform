@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate confident Git use on a practice repo — branching, merging, conflict resolution,
+    history investigation (log/blame/diff) and recovery (revert, reset, reflog) — and write up
+    when to revert vs reset.
+deliverable:
+  en: >-
+    A committed practice repo and notes demonstrating branching, conflict resolution, history
+    investigation and safe recovery, with a clear revert-vs-reset explanation. Portfolio piece
+    #4.
+questions:
+  - id: revertreset
+    prompt: {en: "When do you revert and when do you reset, and why does it matter on a shared branch?"}
+    guidance: {en: "Revert (a new undo commit) on shared history so you don't rewrite others' work; reset only on local/unshared history."}
+  - id: reflog
+    prompt: {en: "How does reflog save you, and what does it show?"}
+    guidance: {en: "It records where HEAD has been, so you can recover 'lost' commits after a bad reset/rebase."}
+  - id: conflict
+    prompt: {en: "What is a merge conflict and how do you resolve it deliberately?"}
+    guidance: {en: "Two changes to the same lines; you choose the correct combined result rather than blindly accepting one side."}
+rubric:
+  en:
+    - "Branching, merging and real conflict resolution shown"
+    - "History investigated with log/blame/diff"
+    - "Recovery demonstrated (revert and reflog)"
+    - "Revert-vs-reset explained; repo and notes committed"
+licence: CC-BY-SA-4.0

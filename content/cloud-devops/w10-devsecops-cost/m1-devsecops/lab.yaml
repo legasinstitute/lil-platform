@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Dependency, image and IaC scanning in CI; serious findings fail the build"
+  - "Least privilege applied across the stack"
+  - "Hardening pass done (non-root, minimal, no secrets, locked config)"
+  - "Planted vulnerability caught and blocked (proof); posture documented and committed"
+rubric:
+  - {criterion: "Dependency, image and IaC scanning in CI; serious findings fail the build", weight: 25}
+  - {criterion: "Least privilege applied across the stack", weight: 25}
+  - {criterion: "Hardening pass done (non-root, minimal, no secrets, locked config)", weight: 25}
+  - {criterion: "Planted vulnerability caught and blocked (proof); posture documented and committed", weight: 25}

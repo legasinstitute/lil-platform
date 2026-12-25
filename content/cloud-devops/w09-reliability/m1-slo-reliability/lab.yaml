@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "SLIs, SLO and error budget defined for a service"
+  - "Error-budget trade-off (features vs stability) explained"
+  - "Toil identified with a proposed or built automation"
+  - "Reliability definitions tied to real metrics; committed"
+rubric:
+  - {criterion: "SLIs, SLO and error budget defined for a service", weight: 25}
+  - {criterion: "Error-budget trade-off (features vs stability) explained", weight: 25}
+  - {criterion: "Toil identified with a proposed or built automation", weight: 25}
+  - {criterion: "Reliability definitions tied to real metrics; committed", weight: 25}

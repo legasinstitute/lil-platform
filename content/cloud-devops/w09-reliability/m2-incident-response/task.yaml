@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Define a structured incident-response procedure for KFL (roles, communication, mitigate-
+    first), run a simulated incident on your stack, and write a blameless postmortem with
+    timeline, impact, root cause and systemic fixes.
+deliverable:
+  en: >-
+    A committed incident-response procedure and a blameless postmortem of a simulated incident
+    that turns the failure into concrete systemic improvements. Portfolio piece #26.
+questions:
+  - id: mitigate
+    prompt: {en: "Why mitigate before finding root cause?"}
+    guidance: {en: "Stopping user impact (roll back/failover) is the priority; root-cause analysis can wait until the bleeding has stopped."}
+  - id: blameless
+    prompt: {en: "Why must postmortems be blameless?"}
+    guidance: {en: "Blame makes people hide information; blamelessness surfaces the real systemic causes so the same failure can be prevented, not repeated."}
+  - id: commander
+    prompt: {en: "Why have an incident commander role?"}
+    guidance: {en: "To coordinate response and communication so people don't work at cross-purposes or all dig into the same thing while impact continues."}
+rubric:
+  en:
+    - "Incident-response procedure defined (roles, comms, mitigate-first)"
+    - "Simulated incident run through detect/mitigate/resolve"
+    - "Blameless postmortem with timeline, impact, root cause, systemic fixes"
+    - "Detection reflection included; procedure and postmortem committed"
+licence: CC-BY-SA-4.0

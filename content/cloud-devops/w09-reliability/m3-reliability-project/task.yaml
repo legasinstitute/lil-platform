@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce an operations handbook for the KFL stack (runbooks for common tasks and failures
+    keyed to alerts, an on-call guide, SLOs, alerts, incident procedure), and prove it works by
+    running a simulated incident using only the handbook, then fixing the gaps found.
+deliverable:
+  en: >-
+    A committed operations handbook that lets someone operate the stack from the docs alone,
+    validated by a handbook-only incident run with gaps fixed. Portfolio piece #27.
+questions:
+  - id: handbook
+    prompt: {en: "Why must a service be operable from a handbook, not someone's memory?"}
+    guidance: {en: "Reliability must be a team property; if only the author can run or fix it, the service is at risk whenever they're unavailable."}
+  - id: runbook
+    prompt: {en: "What makes a good runbook?"}
+    guidance: {en: "Clear step-by-step procedures for specific operations/failures, keyed to the alerts that trigger them, usable under pressure without insider knowledge."}
+  - id: test
+    prompt: {en: "Why test the handbook with a handbook-only incident run?"}
+    guidance: {en: "It's the only way to prove the docs are actually sufficient; untested runbooks are full of gaps you only discover during a real outage."}
+rubric:
+  en:
+    - "Runbooks for common tasks and failures, keyed to alerts"
+    - "On-call guide, SLOs, alerts and incident procedure gathered"
+    - "Validated by a simulated incident run from the handbook alone"
+    - "Gaps fixed; new-on-call checklist added; handbook committed"
+licence: CC-BY-SA-4.0

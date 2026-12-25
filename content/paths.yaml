@@ -276,20 +276,13 @@ paths:
   title: Cloud and DevOps
   school: Infrastructure and Cloud
   entry: core
-  status: coming
+  status: open
   weeks: 24
   summary: Containers, pipelines, infrastructure as code and reliable operations.
-  planned:
-  - Cloud concepts and cost
-  - Containers with Docker
-  - CI/CD with GitLab CE
-  - Infrastructure as code (OpenTofu)
-  - Kubernetes basics (k3s)
-  - Observability
-  - Secrets and cloud security
-  - Reliability, SLOs and incidents
-  - Free-tier cloud practice with spending guards
   capstone: Deploy KFL's portal with pipelines, monitoring and a rollback drill.
+  courses:
+  - computing-core
+  - cloud-devops
 - id: embedded-iot
   title: Embedded Systems and IoT
   school: Infrastructure and Cloud

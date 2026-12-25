@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a personal ops cheat-sheet of shell pipelines that answer real questions about a Linux
+    system (top log errors, biggest files, busiest processes, open ports), each tested on a real
+    machine/VM.
+deliverable:
+  en: >-
+    A committed, tested cheat-sheet of useful shell pipelines for inspecting a running system,
+    each with the question it answers. Portfolio piece #1.
+questions:
+  - id: pipe
+    prompt: {en: "Why are pipes the multiplier in shell work?"}
+    guidance: {en: "They combine small single-purpose tools into answers; chaining grep/sort/uniq/awk turns many steps into one composable command."}
+  - id: logs
+    prompt: {en: "How do you find the most common error in a log quickly?"}
+    guidance: {en: "Pipe the log through grep for errors, then sort | uniq -c | sort -rn to count and rank them."}
+  - id: process
+    prompt: {en: "How do you find and inspect what's consuming a machine's resources?"}
+    guidance: {en: "top/ps to find the process, then inspect its files/ports — so you can act on a struggling live system."}
+rubric:
+  en:
+    - "Pipelines answer real system questions"
+    - "Covers logs, files, processes and ports"
+    - "Each command tested on a real machine/VM"
+    - "Cheat-sheet committed"
+licence: CC-BY-SA-4.0

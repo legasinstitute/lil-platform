@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deploy your containerised KFL service to a local Kubernetes cluster (k3d/kind) with real
+    manifests (deployment, service, config/secrets, probes), then scale it, perform a no-
+    downtime rolling update, and roll back a bad release.
+deliverable:
+  en: >-
+    A committed set of Kubernetes manifests and a demonstrated deploy-scale-update-rollback loop
+    on a local cluster with no downtime. Portfolio piece #20.
+questions:
+  - id: manifest
+    prompt: {en: "What does a Kubernetes manifest declare and why is it better than imperative commands?"}
+    guidance: {en: "The desired state (deployments, services, config); declarative manifests are version-controlled, reviewable and reproducible, unlike one-off commands."}
+  - id: rolling
+    prompt: {en: "How does a rolling update keep the service up?"}
+    guidance: {en: "K8s replaces pods gradually, keeping healthy ones serving until new ones are ready — so there's no downtime during the release."}
+  - id: rollback
+    prompt: {en: "Why must you be able to roll back a deployment?"}
+    guidance: {en: "Releases sometimes break; rolling back to the previous known-good version quickly limits the impact of a bad deploy."}
+rubric:
+  en:
+    - "Local cluster created; manifests applied; service reachable"
+    - "Scaling, rolling update and rollback demonstrated"
+    - "No downtime during the update (probes in place)"
+    - "Manifests committed"
+licence: CC-BY-SA-4.0

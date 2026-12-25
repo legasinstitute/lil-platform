@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Add automated quality enforcement to a KFL repo: shared pre-commit hooks (lint, format,
+    secret-scan), a commit-message convention, and proof that bad commits (lint error, hard-
+    coded secret, large file) are blocked locally, with setup docs.
+deliverable:
+  en: >-
+    A committed repo with shared pre-commit hooks and a commit convention that demonstrably
+    block bad commits, plus adoption docs. Portfolio piece #6.
+questions:
+  - id: earliest
+    prompt: {en: "Why catch problems with pre-commit hooks rather than only in CI?"}
+    guidance: {en: "The earliest catch is cheapest; blocking lint errors and secrets before they're even committed saves CI time and prevents secrets entering history."}
+  - id: shared
+    prompt: {en: "Why use a shared, versioned hook config rather than each dev's own?"}
+    guidance: {en: "So the whole team runs the same checks consistently; standards encoded in the repo don't depend on individual setup or memory."}
+  - id: secret
+    prompt: {en: "Why is a secret-scan hook especially valuable?"}
+    guidance: {en: "A committed secret is exposed in history even after removal; blocking it before commit prevents a serious, hard-to-undo leak."}
+rubric:
+  en:
+    - "Shared pre-commit hooks added (lint, format, secret-scan)"
+    - "Commit-message convention enforced"
+    - "Bad commits demonstrably blocked locally"
+    - "Setup documented; committed"
+licence: CC-BY-SA-4.0

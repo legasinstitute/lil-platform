@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reusable module factored and instantiated for two environments"
+  - "Environments consistent, parameterised by variables"
+  - "CI posts terraform plan on PRs for review"
+  - "validate/format checks added; structure documented and committed"
+rubric:
+  - {criterion: "Reusable module factored and instantiated for two environments", weight: 25}
+  - {criterion: "Environments consistent, parameterised by variables", weight: 25}
+  - {criterion: "CI posts terraform plan on PRs for review", weight: 25}
+  - {criterion: "validate/format checks added; structure documented and committed", weight: 25}

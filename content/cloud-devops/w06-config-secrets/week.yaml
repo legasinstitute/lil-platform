@@ -1,0 +1,5 @@
+id: w06-config-secrets
+title: {en: "W6 Configuration and secrets management (weeks 11-12)"}
+missions: [m1-config, m2-secrets, m3-config-project]
+check: week-check.yaml
+module_proof: true

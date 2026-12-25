@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Kubernetes — Configure a pod", url: "https://kubernetes.io/docs/tasks/configure-pod-container/", note: "ConfigMaps, Secrets, resources."}
+  - {title: "Kubernetes — Resource management", url: "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/", note: "Requests and limits."}
+  - {title: "Google SRE — Managing load", url: "https://sre.google/", note: "Operating services."}

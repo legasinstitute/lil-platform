@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "All credentials out of code, images and logs"
+  - "Secrets injected at run time from a store/CI secrets; real location documented"
+  - "Least-privilege applied; rotation and leak-response plan written"
+  - "Secret-scanning added; no secret present in image/logs (proven); committed"
+rubric:
+  - {criterion: "All credentials out of code, images and logs", weight: 25}
+  - {criterion: "Secrets injected at run time from a store/CI secrets; real location documented", weight: 25}
+  - {criterion: "Least-privilege applied; rotation and leak-response plan written", weight: 25}
+  - {criterion: "Secret-scanning added; no secret present in image/logs (proven); committed", weight: 25}

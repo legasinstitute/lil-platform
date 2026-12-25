@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Pro Git (Chacon & Straub)", url: "https://git-scm.com/book/en/v2", note: "The definitive Git book."}
+  - {title: "Git reflog docs", url: "https://git-scm.com/docs/git-reflog", note: "Recovery."}
+  - {title: "Atlassian — Git tutorials", url: "https://www.atlassian.com/git/tutorials", note: "Workflows and recovery."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Script uses set -euo pipefail and validates arguments"
+  - "Logs actions and returns correct exit codes"
+  - "Idempotent/safe to re-run; dry-run mode"
+  - "Success and failure paths tested; committed"
+rubric:
+  - {criterion: "Script uses set -euo pipefail and validates arguments", weight: 25}
+  - {criterion: "Logs actions and returns correct exit codes", weight: 25}
+  - {criterion: "Idempotent/safe to re-run; dry-run mode", weight: 25}
+  - {criterion: "Success and failure paths tested; committed", weight: 25}

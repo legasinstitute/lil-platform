@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "GitHub Actions", url: "https://docs.github.com/en/actions", note: "CI/CD on GitHub."}
+  - {title: "GitHub Actions — Caching dependencies", url: "https://docs.github.com/en/actions/using-workflows/caching-dependencies-to-speed-up-workflows", note: "Faster pipelines."}
+  - {title: "Fowler — Continuous Integration", url: "https://martinfowler.com/articles/continuousIntegration.html", note: "The practice."}

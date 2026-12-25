@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "GitHub Actions", url: "https://docs.github.com/en/actions", note: "Assembling pipelines."}
+  - {title: "OWASP — CI/CD Security", url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/", note: "Securing pipelines."}
+  - {title: "Google — DORA / Accelerate metrics", url: "https://dora.dev/", note: "What good delivery looks like."}

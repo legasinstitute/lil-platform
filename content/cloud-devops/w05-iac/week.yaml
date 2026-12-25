@@ -1,0 +1,5 @@
+id: w05-iac
+title: {en: "W5 Infrastructure as Code with Terraform (weeks 9-10)"}
+missions: [m1-terraform-basics, m2-terraform-modules, m3-iac-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clean config and safe secrets combined on the containerised service"
+  - "One image proven to deploy correctly to staging and production"
+  - "Config/secrets inventory documented"
+  - "Pre-deploy completeness check added; deployable service committed"
+rubric:
+  - {criterion: "Clean config and safe secrets combined on the containerised service", weight: 25}
+  - {criterion: "One image proven to deploy correctly to staging and production", weight: 25}
+  - {criterion: "Config/secrets inventory documented", weight: 25}
+  - {criterion: "Pre-deploy completeness check added; deployable service committed", weight: 25}

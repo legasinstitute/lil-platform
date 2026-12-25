@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Twelve-Factor App", url: "https://12factor.net/", note: "Config and backing services."}
+  - {title: "OWASP — Secrets Management Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", note: "Secrets in deployment."}
+  - {title: "Docker — Compose secrets", url: "https://docs.docker.com/compose/how-tos/use-secrets/", note: "Injecting secrets."}

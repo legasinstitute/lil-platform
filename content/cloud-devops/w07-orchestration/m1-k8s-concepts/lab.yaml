@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Pods, deployments, services explained with a diagram"
+  - "Desired-state reconciliation and self-healing/scaling explained"
+  - "Honest when-to-use-vs-simpler judgement for KFL"
+  - "Compose-vs-K8s comparison included; explainer committed"
+rubric:
+  - {criterion: "Pods, deployments, services explained with a diagram", weight: 25}
+  - {criterion: "Desired-state reconciliation and self-healing/scaling explained", weight: 25}
+  - {criterion: "Honest when-to-use-vs-simpler judgement for KFL", weight: 25}
+  - {criterion: "Compose-vs-K8s comparison included; explainer committed", weight: 25}

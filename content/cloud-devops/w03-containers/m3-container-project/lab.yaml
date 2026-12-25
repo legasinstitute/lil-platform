@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Images small, pinned, non-root, no embedded secrets"
+  - "Compose stack with health checks on each service"
+  - "Image-size and vulnerability scan recorded"
+  - "README covers build/run/config; deployable stack committed"
+rubric:
+  - {criterion: "Images small, pinned, non-root, no embedded secrets", weight: 25}
+  - {criterion: "Compose stack with health checks on each service", weight: 25}
+  - {criterion: "Image-size and vulnerability scan recorded", weight: 25}
+  - {criterion: "README covers build/run/config; deployable stack committed", weight: 25}

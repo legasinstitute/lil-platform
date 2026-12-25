@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "GitHub — About protected branches", url: "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches", note: "Branch protection."}
+  - {title: "GitHub flow", url: "https://docs.github.com/en/get-started/using-github/github-flow", note: "A simple team workflow."}
+  - {title: "Trunk-based development", url: "https://trunkbaseddevelopment.com/", note: "Trunk-based practices."}

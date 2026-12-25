@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Extend your pipeline to continuous delivery: on merge to main, build and publish the
+    container image (tagged by commit), deploy to a staging environment using GitHub Actions
+    secrets, with a protected production environment and a documented rollback.
+deliverable:
+  en: >-
+    A committed CD pipeline that builds, publishes and deploys on merge using secrets, with
+    staging/production environments and a rollback procedure. Portfolio piece #11.
+questions:
+  - id: secrets
+    prompt: {en: "Why store credentials as CI secrets rather than in the repo?"}
+    guidance: {en: "Repo credentials leak to everyone with access and into history; CI secrets are injected at run time and never committed."}
+  - id: environments
+    prompt: {en: "Why separate staging and production with approval on production?"}
+    guidance: {en: "So changes are validated in staging first and production deploys are gated by a human — preventing untested changes reaching customers."}
+  - id: rollback
+    prompt: {en: "Why is a fast rollback as important as deploying?"}
+    guidance: {en: "Deploys sometimes break things; being able to revert to a known-good image quickly limits the damage of a bad release."}
+rubric:
+  en:
+    - "Pipeline builds and publishes the image on merge (tagged)"
+    - "Auto-deploys to staging; production gated by approval"
+    - "All credentials via CI secrets, none in the repo"
+    - "Rollback documented; workflow committed"
+licence: CC-BY-SA-4.0

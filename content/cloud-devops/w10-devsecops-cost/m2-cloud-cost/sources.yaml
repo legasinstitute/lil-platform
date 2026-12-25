@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "AWS — Cost optimization pillar (Well-Architected)", url: "https://docs.aws.amazon.com/wellarchitected/latest/cost-optimization-pillar/welcome.html", note: "Cost optimisation principles."}
+  - {title: "FinOps Foundation", url: "https://www.finops.org/introduction/what-is-finops/", note: "Cost as an engineering discipline."}
+  - {title: "Google SRE — Capacity planning", url: "https://sre.google/", note: "Right-sizing and efficiency."}

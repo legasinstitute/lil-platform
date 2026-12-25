@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Correct Dockerfile with pinned base image"
+  - "Image builds; container runs with proper ports"
+  - "Debugged via logs and exec; deliberate problem fixed"
+  - "Dockerfile and note committed"
+rubric:
+  - {criterion: "Correct Dockerfile with pinned base image", weight: 25}
+  - {criterion: "Image builds; container runs with proper ports", weight: 25}
+  - {criterion: "Debugged via logs and exec; deliberate problem fixed", weight: 25}
+  - {criterion: "Dockerfile and note committed", weight: 25}

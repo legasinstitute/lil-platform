@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Apply twelve-factor configuration to a KFL app: move all settings out of code into per-
+    environment config kept out of the image, document every setting, validate required values
+    on startup, and prove one build runs in two environments by config alone.
+deliverable:
+  en: >-
+    A committed app configured the twelve-factor way — config from the environment, documented,
+    validated, with one build running across environments. Portfolio piece #16.
+questions:
+  - id: separate
+    prompt: {en: "Why separate config from code?"}
+    guidance: {en: "So one build runs in any environment by changing config, environments stay consistent, and settings aren't baked into the artifact."}
+  - id: drift
+    prompt: {en: "What is configuration drift and how does env-based config prevent it?"}
+    guidance: {en: "Undocumented live edits making environments diverge; declaring all config explicitly and never editing live keeps them reproducible."}
+  - id: failfast
+    prompt: {en: "Why validate required config on startup?"}
+    guidance: {en: "Failing fast on missing config is far safer than silently running misconfigured and causing subtle production errors."}
+rubric:
+  en:
+    - "All settings moved from code to environment config"
+    - "Per-environment config kept out of image/repo where sensitive"
+    - "Every setting documented; required values validated on startup"
+    - "One build proven across two environments; committed"
+licence: CC-BY-SA-4.0

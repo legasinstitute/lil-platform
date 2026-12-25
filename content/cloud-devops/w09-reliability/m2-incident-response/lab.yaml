@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Incident-response procedure defined (roles, comms, mitigate-first)"
+  - "Simulated incident run through detect/mitigate/resolve"
+  - "Blameless postmortem with timeline, impact, root cause, systemic fixes"
+  - "Detection reflection included; procedure and postmortem committed"
+rubric:
+  - {criterion: "Incident-response procedure defined (roles, comms, mitigate-first)", weight: 25}
+  - {criterion: "Simulated incident run through detect/mitigate/resolve", weight: 25}
+  - {criterion: "Blameless postmortem with timeline, impact, root cause, systemic fixes", weight: 25}
+  - {criterion: "Detection reflection included; procedure and postmortem committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE Book — Managing incidents", url: "https://sre.google/sre-book/managing-incidents/", note: "Incident response."}
+  - {title: "Google SRE Book — Postmortem culture", url: "https://sre.google/sre-book/postmortem-culture/", note: "Blameless postmortems."}
+  - {title: "PagerDuty — Incident response", url: "https://response.pagerduty.com/", note: "A practical IR guide."}

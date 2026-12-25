@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Define reliability measurably for a KFL service — SLIs, an SLO and an error budget — explain
+    how the budget governs the feature-vs-stability trade-off, and identify and propose/build an
+    automation to remove a piece of toil.
+deliverable:
+  en: >-
+    A committed reliability definition (SLIs, SLO, error budget) tied to real metrics, plus a
+    toil analysis with a proposed or built automation. Portfolio piece #25.
+questions:
+  - id: budget
+    prompt: {en: "What is an error budget and why isn't 100% reliability the goal?"}
+    guidance: {en: "The allowed amount of unreliability; 100% is impossibly costly and halts all change — the budget lets you spend unreliability deliberately to keep shipping."}
+  - id: govern
+    prompt: {en: "How does the error budget govern shipping vs stabilising?"}
+    guidance: {en: "Budget healthy → ship features; budget exhausted → freeze features and fix reliability — a data-driven rule instead of an argument."}
+  - id: toil
+    prompt: {en: "What is toil and why reduce it?"}
+    guidance: {en: "Repetitive manual ops work that scales with growth; automating it frees engineers for real engineering and reduces human error."}
+rubric:
+  en:
+    - "SLIs, SLO and error budget defined for a service"
+    - "Error-budget trade-off (features vs stability) explained"
+    - "Toil identified with a proposed or built automation"
+    - "Reliability definitions tied to real metrics; committed"
+licence: CC-BY-SA-4.0
