@@ -7,6 +7,15 @@ review_date: 2027-12-01
 story:
   en: "You have just joined the Freetown office of Kestrel Freight & Logistics (KFL) as a trainee administrator. Your manager, Mariama Kamara, will guide you."
   fr: "Vous venez de rejoindre le bureau de Freetown de Kestrel Freight & Logistics (KFL) comme administrateur stagiaire. Votre responsable, Mariama Kamara, vous accompagne."
+welcome:
+  en: |-
+    Welcome — this is where it all begins. Digital Essentials turns a computer from something you poke at into a tool you command. You do not need any background: if you can read this, you can do this course.
+
+    Over six weeks you step into a real job — trainee administrator at a Freetown logistics company — and learn by doing the work that job actually involves. You will set up and secure a laptop; organise, name and back up files so nothing is ever lost; find and check information you can trust; write email and run meetings that get results; and work faster with shortcuts, documents and spreadsheets. You finish by building and documenting your own LIL Workstation — the machine you will use in every course after this.
+
+    How you learn: every lesson opens with a real ticket from your manager, shows you the skill done well, then hands it to you in a lab and a graded task where you do the real thing and keep the proof. By the end you will not just know these tools — you will have done the job, and have the evidence to show an employer.
+
+    Take it one mission at a time. Everyone starts here.
 outcomes:
   en:
     - "Operate Windows and Linux desktops confidently: files, settings, updates, accounts."

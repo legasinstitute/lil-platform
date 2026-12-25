@@ -40,6 +40,11 @@ def _en(x):
     return x.get("en", "") if isinstance(x, dict) else (x or "")
 
 
+def paras(text):
+    """Render a multi-paragraph welcome/orientation string (paragraphs separated by blank lines)."""
+    return "".join(f"<p>{E(par.strip())}</p>" for par in (text or "").split("\n\n") if par.strip())
+
+
 def courses():
     out = []
     for cid in ORDER:
@@ -51,7 +56,7 @@ def courses():
             ms = [mission_title(w / m / "en.md", m) for m in wy.get("missions", [])]
             weeks.append((_en(wy.get("title")), ms))
         weeks_n = int(str(c.get("weeks", 0)).split()[0])
-        out.append({"id": cid, "title": _en(c.get("title")), "story": _en(c.get("story")), "outcomes": (c.get("outcomes") or {}).get("en", []),
+        out.append({"id": cid, "title": _en(c.get("title")), "story": _en(c.get("story")), "welcome": _en(c.get("welcome")), "outcomes": (c.get("outcomes") or {}).get("en", []),
                     "award": _en(c.get("award")) or "Certificate of Participation", "entry": ENTRY.get(str(c.get("entry")), str(c.get("entry"))), "requires": REQUIRES.get(str(c.get("entry"))),
                     "weeks": weeks_n, "level": LEVEL.get(cid, ""), "plan": weeks})
     return out
@@ -113,7 +118,7 @@ def paths(cs=None):
         built = [i for i in ids if i in by]
         weeks = sum(by[i]["weeks"] for i in built) + (int(p.get("weeks", 0)) if p["status"] == "coming" else 0)
         out.append({"id": p["id"], "title": p["title"], "school": p["school"], "entry": p["entry"],
-                    "entry_label": PATH_ENTRY[p["entry"]], "status": p["status"], "summary": p.get("summary", ""),
+                    "entry_label": PATH_ENTRY[p["entry"]], "status": p["status"], "summary": p.get("summary", ""), "welcome": p.get("welcome", ""),
                     "courses": built, "planned": p.get("planned") or [], "capstone": p.get("capstone", ""), "weeks": weeks})
     return out
 
@@ -195,6 +200,7 @@ def build(out):
 <p class="lead">{E(p['summary'])}</p>
 <p class="meta">{p['weeks']} weeks · {E(p['entry_label'])}</p>
 {join}
+{('<h2>Before you begin</h2>' + paras(p['welcome'])) if p['welcome'] else ''}
 <h2>Courses, in order</h2><ol class="weeks">{steps}</ol>
 <h2>Final project</h2><p>{E(p['capstone'])}</p>
 """
@@ -210,6 +216,7 @@ def build(out):
 <p class="lead">{E(c['story'])}</p>
 <p class="meta">{c['weeks']} weeks · {E(c['award'])} · part of {part}</p>
 <p><a class="btn" href="{PORTAL}go/{c['id']}/">Start this course</a> <a class="btn ghost" href="{SIGNUP}">New here? Create a free account</a></p>
+{('<h2>Before you begin</h2>' + paras(c['welcome'])) if c['welcome'] else ''}
 <h2>What you will be able to do</h2><ul>{outc}</ul>
 <h2>Week by week</h2><ol class="weeks">{plan}</ol>
 """
