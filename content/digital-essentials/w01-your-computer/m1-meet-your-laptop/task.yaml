@@ -1,0 +1,32 @@
+# Hands-on graded task. The learner inventories a real machine and produces the record IT actually keeps.
+# Additive: the module keeps its quiz (check.yaml) for the quick knowledge check.
+brief:
+  en: >-
+    Inventory the computer you are using and produce one complete KFL hardware asset-record row for it.
+    Pull the specs from the command line, not only the About screen — Windows: `systeminfo` (or
+    `Get-ComputerInfo`); Linux: `lscpu`, `free -h`, `lsblk`, `cat /etc/os-release`. Decode the
+    processor name into tier, generation and suffix. Fill every field with its unit, then make the
+    fitness call: can this machine run the LIL Workstation (8 GB RAM, 20 GB free)? If not, name the one
+    change that fixes it. Save the raw command output in `Documents/LIL` as your proof.
+deliverable:
+  en: >-
+    The completed `kfl-laptop-checklist` record (a filled table) plus the saved command-line output
+    file it is based on. A screenshot of the record is fine; attach or name the proof file.
+questions:
+  - id: decode
+    prompt: {en: "Write your processor's full name, then its tier, generation and suffix. What does the suffix tell you about whether it is a full-power or low-power part?"}
+    guidance: {en: "Shows they can split an Intel/AMD name correctly (tier i3/i5/…, generation = first digits after the tier, suffix). For laptops, H/P = fuller power, U/N = low-power/entry. Celeron/Pentium/N have no generation number."}
+  - id: storage
+    prompt: {en: "What storage type does your machine have, and roughly how fast is that type? Why would the same 128 GB feel different as eMMC versus NVMe SSD?"}
+    guidance: {en: "Names the type (HDD / eMMC / SATA SSD / NVMe) and a sensible speed band; explains that type, not size, drives boot and app-launch speed, and that eMMC slows when near full."}
+  - id: fitness
+    prompt: {en: "State your fitness decision and the number behind it. If the machine fails, which single upgrade or replacement did you choose, and why that one first?"}
+    guidance: {en: "Decision is tied to the real RAM/free-space figures against the 8 GB / 20 GB minimum; the chosen fix is the binding constraint (e.g. RAM on a 4 GB machine, or replacement where eMMC/soldered RAM can't be upgraded)."}
+rubric:
+  en:
+    - "Record is complete: every field filled, every value carries its unit"
+    - "Specs were pulled from the command line and the proof output is saved/attached"
+    - "Processor name decoded correctly (tier, generation, suffix)"
+    - "Storage type identified and its speed/role understood (not confused with size)"
+    - "Fitness decision follows from the real numbers; the chosen upgrade is the binding constraint"
+licence: CC-BY-SA-4.0
