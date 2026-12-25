@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Run a low-end readiness pass on the driver app against a 2 GB Android target (real phone or
+    RAM-constrained emulator): work a checklist — smooth scrolling, fast cold start, small
+    split-release size, memory stability under pressure, offline/flaky-network resilience, and
+    no crashes on unhappy paths (denied permission, empty data, failed sync) — fix at least the
+    worst three issues, re-measure, and write a LOW-END-REPORT.md recording each item's status,
+    finding and fix.
+deliverable:
+  en: >-
+    The committed low-end-hardened app and LOW-END-REPORT.md: measured and fixed on a 2 GB
+    target across smoothness, start-up, size, memory, network resilience and robustness.
+    Portfolio project #7.
+questions:
+  - id: target
+    prompt: {en: "Why test against a real 2 GB phone / constrained emulator rather than your dev machine?"}
+    guidance: {en: "It reflects the actual hardware most KFL drivers use; a fast dev machine hides the problems they hit."}
+  - id: found
+    prompt: {en: "Name two concrete issues the pass found and how you fixed them."}
+    guidance: {en: "e.g. slow cold start from synchronous DB open (deferred it), memory spike from full-size images (sized them). Real work, measured."}
+  - id: robust
+    prompt: {en: "Which unhappy paths did you confirm do not crash, and why do those matter in the field?"}
+    guidance: {en: "Denied permission, empty data, failed sync — exactly what happens to drivers; crashing there loses their trust and work."}
+rubric:
+  en:
+    - "Validated on a 2 GB target; checklist worked (smoothness, start, size, memory, network, robustness)"
+    - "At least the worst three issues fixed and re-measured"
+    - "No crashes on unhappy paths; offline/flaky-network resilient"
+    - "LOW-END-REPORT.md written; committed"
+licence: CC-BY-SA-4.0

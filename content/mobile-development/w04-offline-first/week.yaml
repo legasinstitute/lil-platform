@@ -1,0 +1,5 @@
+id: w04-offline-first
+title: {en: "W4 Local storage and offline-first (weeks 9-11)"}
+missions: [m1-store-data-on-device, m2-offline-first-design, m3-offline-notes-project]
+check: week-check.yaml
+module_proof: true

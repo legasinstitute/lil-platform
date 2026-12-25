@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Bring the driver app to a tested release-candidate standard: solid unit tests (rules, store,
+    sync queue), widget tests (list, deliver action, form validation), and integration tests
+    (deliver end to end, offline→sync), all green via flutter test and flutter test
+    integration_test; add a CI workflow running flutter analyze + flutter test on every push (or
+    describe it); and write a TEST-REPORT.md stating coverage, gaps and the guarded critical
+    journeys.
+deliverable:
+  en: >-
+    The committed release-candidate app: a layered, green test suite across
+    unit/widget/integration, CI running analyze+test on push, and an honest TEST-REPORT.md.
+    Portfolio project #6.
+questions:
+  - id: layers
+    prompt: {en: "What does each test layer cover in your app, and roughly how many of each (and why that balance)?"}
+    guidance: {en: "Unit=rules/store/queue (many, fast), widget=screens/forms (some), integration=deliver/sync (few, critical). The pyramid balances speed and realism."}
+  - id: ci
+    prompt: {en: "What runs in your CI on every push, and why gate merges on it?"}
+    guidance: {en: "flutter analyze + flutter test; gating stops regressions reaching main regardless of who ran tests locally."}
+  - id: report
+    prompt: {en: "What gaps does your test report honestly admit, and why does stating them matter?"}
+    guidance: {en: "e.g. real-device camera/GPS not automated; honesty lets the team judge risk rather than assume full coverage."}
+rubric:
+  en:
+    - "Layered suite: unit (rules/store/queue), widget (screens/forms), integration (deliver/sync)"
+    - "flutter test and integration tests green"
+    - "CI runs analyze+test on push (or clearly described)"
+    - "Honest TEST-REPORT.md; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Push sends idempotent ops; only server-confirmed ops leave the queue"
+  - "Pull merges server data without clobbering un-synced local changes"
+  - "Partial failure leaves remaining ops to finish; safe to re-run"
+  - "Triggered on reconnect + manual; tested offline→online and mid-failure; committed"
+rubric:
+  - {criterion: "Push sends idempotent ops; only server-confirmed ops leave the queue", weight: 25}
+  - {criterion: "Pull merges server data without clobbering un-synced local changes", weight: 25}
+  - {criterion: "Partial failure leaves remaining ops to finish; safe to re-run", weight: 25}
+  - {criterion: "Triggered on reconnect + manual; tested offline→online and mid-failure; committed", weight: 25}

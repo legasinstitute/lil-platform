@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Add two field features responsibly: on 'mark delivered', request location permission and
+    capture the position once with geolocator (store lat/long on the delivery and show it) —
+    making location optional so declining it does not block marking delivered; and add a local
+    notification reminding the driver of the next stop, handling the notification permission. Be
+    sparing with battery/data; no continuous tracking.
+deliverable:
+  en: >-
+    The committed app that records a one-off delivery location (optional, permission-handled)
+    and shows a next-stop local notification, both respecting permissions and not blocking core
+    work when refused.
+questions:
+  - id: responsible
+    prompt: {en: "Why read location once at delivery rather than track continuously, and why keep it optional?"}
+    guidance: {en: "One-off read tied to a clear purpose respects battery and privacy; continuous tracking is intrusive and drains cheap phones; declining must not block the job."}
+  - id: permission
+    prompt: {en: "How did you handle the case where the driver denies location or notification permission?"}
+    guidance: {en: "Explain and continue without that feature; marking delivered still works. No permission should break core function."}
+  - id: notifications
+    prompt: {en: "Why keep notifications few and local rather than many/server-driven?"}
+    guidance: {en: "Too many annoy and drain; local notifications need no server and suit simple reminders. Respectful use."}
+rubric:
+  en:
+    - "Location captured once on delivery with permission; stored and shown; optional"
+    - "Local next-stop notification with its permission handled"
+    - "Declining either permission never blocks marking delivered"
+    - "Sparing with battery/data; tested incl. denied; committed"
+licence: CC-BY-SA-4.0

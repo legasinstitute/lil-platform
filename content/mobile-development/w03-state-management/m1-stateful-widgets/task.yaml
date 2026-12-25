@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Let the driver change a delivery's status: convert the deliveries page to a StatefulWidget
+    holding the list in state, add a per-tile action that advances status via your tested week-1
+    advance rule inside setState (rebuilding with a new list using copyWith), and catch an
+    illegal transition to show a SnackBar instead of crashing. The list must update immediately
+    on screen.
+deliverable:
+  en: >-
+    The committed app where tapping an action updates a delivery's status and the list redraws
+    instantly, reusing the tested rule and handling illegal moves gracefully.
+questions:
+  - id: setstate
+    prompt: {en: "What does setState do, and what goes wrong if you mutate the list without it?"}
+    guidance: {en: "It marks the widget dirty so build re-runs with the new data; mutating without setState changes data but the UI never redraws."}
+  - id: immutable
+    prompt: {en: "Why rebuild a new list with copyWith instead of mutating the existing objects in place?"}
+    guidance: {en: "New-object updates make changes explicit and comparable, avoiding stale-UI and shared-mutable bugs; ties to the immutable model."}
+  - id: reuse
+    prompt: {en: "Why call your week-1 advance rule here rather than re-implementing the status logic in the widget?"}
+    guidance: {en: "Single source of truth for the rule, already tested; the UI just triggers it. Keeps logic out of the UI."}
+rubric:
+  en:
+    - "Deliveries page is stateful; status changes update the UI via setState"
+    - "Reuses the tested advance rule; list rebuilt immutably"
+    - "Illegal transitions handled with a SnackBar, not a crash"
+    - "Runs and updates live; committed"
+licence: CC-BY-SA-4.0

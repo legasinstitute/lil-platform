@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Add integration tests (integration_test) that drive the real app on a device/emulator
+    through the critical journeys: delivering a parcel end to end (open → deliver → shows
+    delivered) and an offline case (fake failing API or offline mode) where a delivery is queued
+    and the UI stays usable. Add the Keys they need and run them with flutter test
+    integration_test. Reserve integration tests for critical journeys only.
+deliverable:
+  en: >-
+    Committed integration tests for the deliver and offline journeys, passing on a
+    device/emulator — the few end-to-end tests guarding the paths that matter most.
+questions:
+  - id: integration
+    prompt: {en: "What does an integration test cover that widget tests do not, and why have only a few?"}
+    guidance: {en: "It runs the whole real app on a device end to end; it is slow and closer to reality, so reserve it for critical journeys (test pyramid)."}
+  - id: offline
+    prompt: {en: "How did you test the offline path, and what did you assert?"}
+    guidance: {en: "Drove the flow with a failing/fake API or offline mode and asserted the change is queued and the UI stays usable — the app's most important behaviour."}
+  - id: keys
+    prompt: {en: "Why add stable Keys to widgets for these tests?"}
+    guidance: {en: "So the test can reliably find and tap the right widget regardless of text/layout changes."}
+rubric:
+  en:
+    - "Integration test for the deliver journey passes on a device/emulator"
+    - "An offline-path integration test asserts queuing and a usable UI"
+    - "Keys added; run via flutter test integration_test"
+    - "Critical journeys only; committed"
+licence: CC-BY-SA-4.0

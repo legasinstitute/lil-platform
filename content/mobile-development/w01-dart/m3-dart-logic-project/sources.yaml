@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Dart language documentation", url: "https://dart.dev/language", note: "The Dart language reference."}
+  - {title: "Dart — Testing", url: "https://dart.dev/guides/testing", note: "The test package and writing tests."}
+  - {title: "Dart — Packages", url: "https://dart.dev/guides/packages", note: "Creating and structuring a package."}

@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Build a standalone offline-first field notebook app: notes (id, stop id, text, time) stored
+    in sqflite as the source of truth, managed by a Provider store, created/edited through
+    validated forms that persist and queue a sync op, with the UI showing online/offline,
+    pending count and last-sync time, and a 'Sync now' that clears the queue when online. It
+    must work identically offline and across restarts.
+deliverable:
+  en: >-
+    The committed, demoable field_notebook app: fully usable offline, data persisting across
+    restarts, a working sync queue and honest status, assembled from the storage/state/offline
+    pieces. Portfolio project #4.
+questions:
+  - id: endtoend
+    prompt: {en: "Trace what happens when a driver adds a note offline and later taps Sync when online."}
+    guidance: {en: "Note saved to local DB + queued; UI updates instantly; on Sync (online) the queue is sent/cleared and last-sync stamped. End-to-end offline-first."}
+  - id: sourceoftruth
+    prompt: {en: "Where is the source of truth in this app and why does that make it work offline?"}
+    guidance: {en: "The local database; the UI reads/writes it directly so nothing depends on the network being up."}
+  - id: scope
+    prompt: {en: "What did you deliberately keep out to ship a genuinely-done small app in the time?"}
+    guidance: {en: "A sensible cut (e.g. real server, auth) with local sync stubbed; shows scoping to a finished product over a half-built big one."}
+rubric:
+  en:
+    - "Local DB source of truth; Provider store; validated note forms"
+    - "Every change persists and queues; Sync clears the queue when online"
+    - "UI shows online/offline, pending count, last-sync; works offline + across restarts"
+    - "Demoable (device/APK); committed"
+licence: CC-BY-SA-4.0

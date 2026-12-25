@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "API client fetches and maps JSON to models, with timeout + status check"
+  - "Store exposes loading/error/data; UI shows spinner/data/error-with-retry"
+  - "Tested against success, slow and no network"
+  - "No secrets in source; committed"
+rubric:
+  - {criterion: "API client fetches and maps JSON to models, with timeout + status check", weight: 25}
+  - {criterion: "Store exposes loading/error/data; UI shows spinner/data/error-with-retry", weight: 25}
+  - {criterion: "Tested against success, slow and no network", weight: 25}
+  - {criterion: "No secrets in source; committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Create a Flutter app (kfl_driver) and build the driver's home screen as a StatelessWidget: a
+    Scaffold with an AppBar and a body Card showing the driver's name and today's delivery
+    count, laid out with Column/Padding/Text and Material components. Run it on an emulator or a
+    real phone and use hot reload to change the content.
+deliverable:
+  en: >-
+    The kfl_driver Flutter project committed (build output ignored) with a working HomeScreen
+    that runs on a device/emulator; this project becomes the driver app you build all course.
+questions:
+  - id: widget
+    prompt: {en: "What is a widget, and what does a StatelessWidget's build method return?"}
+    guidance: {en: "A widget is a description of part of the UI; build returns a widget tree describing what to show. Core Flutter mental model."}
+  - id: scaffold
+    prompt: {en: "What does Scaffold give you, and which widgets did you use to lay out the card?"}
+    guidance: {en: "Page structure (app bar, body, FAB); Column/Padding/Card/Text for the content. Shows layout basics."}
+  - id: hotreload
+    prompt: {en: "What is hot reload and why does it change how you build UIs?"}
+    guidance: {en: "It updates the running app in ~1s keeping state, so you iterate visually in seconds instead of rebuilding. The Flutter productivity win."}
+rubric:
+  en:
+    - "Flutter app runs on an emulator or real phone"
+    - "HomeScreen built from Scaffold/AppBar/Card/Column/Text"
+    - "Hot reload used to change content"
+    - "Build output git-ignored; committed"
+licence: CC-BY-SA-4.0

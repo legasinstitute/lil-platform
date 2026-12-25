@@ -1,0 +1,5 @@
+id: w05-apis-and-sync
+title: {en: "W5 APIs and sync (weeks 12-14)"}
+missions: [m1-call-an-api, m2-sync-engine, m3-connected-app-project]
+check: week-check.yaml
+module_proof: true

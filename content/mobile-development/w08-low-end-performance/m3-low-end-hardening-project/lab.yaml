@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Validated on a 2 GB target; checklist worked (smoothness, start, size, memory, network, robustness)"
+  - "At least the worst three issues fixed and re-measured"
+  - "No crashes on unhappy paths; offline/flaky-network resilient"
+  - "LOW-END-REPORT.md written; committed"
+rubric:
+  - {criterion: "Validated on a 2 GB target; checklist worked (smoothness, start, size, memory, network, robustness)", weight: 25}
+  - {criterion: "At least the worst three issues fixed and re-measured", weight: 25}
+  - {criterion: "No crashes on unhappy paths; offline/flaky-network resilient", weight: 25}
+  - {criterion: "LOW-END-REPORT.md written; committed", weight: 25}

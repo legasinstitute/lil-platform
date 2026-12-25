@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Scaffold a Dart package (delivery_logic) and put the Delivery model, a forward-only
+    advance(delivery,to) that throws on illegal/backward status moves, and a daySummary in lib/.
+    Write at least eight dart tests covering valid transitions, an illegal backward move
+    (throwsArgumentError), an unknown status and the summary numbers; make dart test pass and
+    show a red-then-green cycle by breaking and fixing a rule.
+deliverable:
+  en: >-
+    The committed delivery_logic package: lib/ with the validated model and rules, test/ with
+    >=8 passing tests covering edges and errors, and your note on the red-then-green cycle.
+    Portfolio project #1.
+questions:
+  - id: rules
+    prompt: {en: "How does advance stop a parcel going backwards, and why enforce that in the library rather than the UI?"}
+    guidance: {en: "Compares status order and throws; enforcing in the tested library means every screen and future code path respects it, not just one button."}
+  - id: test
+    prompt: {en: "Which error cases did you test and with what matcher?"}
+    guidance: {en: "Illegal/backward move and unknown status with throwsArgumentError; error paths are where bugs hide."}
+  - id: package
+    prompt: {en: "Why keep the logic in its own package separate from the app?"}
+    guidance: {en: "It can be tested and reused independently and lets the UI change without touching the rules. Shows architecture sense."}
+rubric:
+  en:
+    - "delivery_logic package with model, forward-only advance and daySummary"
+    - "advance throws on illegal/backward moves"
+    - "dart test: >=8 tests covering transitions, errors and summary; green"
+    - "Red-then-green cycle shown; committed"
+licence: CC-BY-SA-4.0

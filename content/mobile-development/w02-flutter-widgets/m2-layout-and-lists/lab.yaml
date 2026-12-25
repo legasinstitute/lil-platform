@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Deliveries rendered with ListView.builder from the model"
+  - "Reusable DeliveryTile widget; no overflow on a narrow screen"
+  - "List scrolls smoothly with many items"
+  - "Committed"
+rubric:
+  - {criterion: "Deliveries rendered with ListView.builder from the model", weight: 25}
+  - {criterion: "Reusable DeliveryTile widget; no overflow on a narrow screen", weight: 25}
+  - {criterion: "List scrolls smoothly with many items", weight: 25}
+  - {criterion: "Committed", weight: 25}

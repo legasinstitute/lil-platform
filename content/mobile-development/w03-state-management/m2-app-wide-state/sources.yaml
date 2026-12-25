@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Flutter documentation", url: "https://docs.flutter.dev/", note: "The official Flutter framework docs."}
+  - {title: "Flutter — Simple app state (Provider)", url: "https://docs.flutter.dev/data-and-backend/state-mgmt/simple", note: "Shared state with ChangeNotifier/Provider."}
+  - {title: "Riverpod", url: "https://riverpod.dev/", note: "An alternative state-management solution."}

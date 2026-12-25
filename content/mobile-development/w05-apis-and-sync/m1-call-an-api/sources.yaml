@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Flutter documentation", url: "https://docs.flutter.dev/", note: "The official Flutter framework docs."}
+  - {title: "Flutter — Fetch data from the internet", url: "https://docs.flutter.dev/cookbook/networking/fetch-data", note: "HTTP requests and JSON parsing."}
+  - {title: "Flutter — Handle errors / networking", url: "https://docs.flutter.dev/cookbook/networking", note: "Loading and error handling."}

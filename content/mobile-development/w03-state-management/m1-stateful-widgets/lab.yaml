@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Deliveries page is stateful; status changes update the UI via setState"
+  - "Reuses the tested advance rule; list rebuilt immutably"
+  - "Illegal transitions handled with a SnackBar, not a crash"
+  - "Runs and updates live; committed"
+rubric:
+  - {criterion: "Deliveries page is stateful; status changes update the UI via setState", weight: 25}
+  - {criterion: "Reuses the tested advance rule; list rebuilt immutably", weight: 25}
+  - {criterion: "Illegal transitions handled with a SnackBar, not a crash", weight: 25}
+  - {criterion: "Runs and updates live; committed", weight: 25}

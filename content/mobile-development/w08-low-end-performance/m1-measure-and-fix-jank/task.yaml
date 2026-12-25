@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Fix the list's jank on a low-end device: run the app in profile mode on a real cheap phone
+    or a constrained emulator, use DevTools Performance to find dropped frames and their cause,
+    then make at least three fixes (add const constructors, scope rebuilds so only small widgets
+    rebuild, decode images at display size, and/or move heavy work off build), and re-measure to
+    prove the improvement with before/after numbers in a PERF.md. Never judge performance in
+    debug mode.
+deliverable:
+  en: >-
+    The committed performance improvements and PERF.md: before/after frame metrics measured in
+    profile mode on a low-end profile, and the concrete changes (const/rebuild scope/image
+    decode/off-thread work) that removed the jank.
+questions:
+  - id: measure
+    prompt: {en: "Why measure in profile mode on a low-end device rather than debug mode on your laptop/fast emulator?"}
+    guidance: {en: "Debug mode is far slower and misleading; your users are on cheap phones, so profile mode on a constrained device reflects reality."}
+  - id: cause
+    prompt: {en: "What was actually causing the dropped frames, and which fix helped most?"}
+    guidance: {en: "A named cause (e.g. over-rebuilding tiles or full-size image decode) and the fix that moved the metric most. Measure-then-fix."}
+  - id: const
+    prompt: {en: "How do const constructors and scoped rebuilds reduce frame work?"}
+    guidance: {en: "const widgets are reused not rebuilt; scoping state means only the small affected widget rebuilds, cutting per-frame work."}
+rubric:
+  en:
+    - "Profiled in profile mode on a low-end device; jank cause identified"
+    - "≥3 fixes (const, scoped rebuilds, image decode size, off-thread work)"
+    - "Before/after frame metrics recorded in PERF.md"
+    - "Committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "A shared store (Provider/Riverpod) holds deliveries as one source of truth"
+  - "All screens read the store; changes propagate everywhere"
+  - "Only dependent widgets rebuild; UI separated from logic"
+  - "Committed"
+rubric:
+  - {criterion: "A shared store (Provider/Riverpod) holds deliveries as one source of truth", weight: 25}
+  - {criterion: "All screens read the store; changes propagate everywhere", weight: 25}
+  - {criterion: "Only dependent widgets rebuild; UI separated from logic", weight: 25}
+  - {criterion: "Committed", weight: 25}

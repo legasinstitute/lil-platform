@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Flutter documentation", url: "https://docs.flutter.dev/", note: "The official Flutter framework docs."}
+  - {title: "Flutter — Navigation", url: "https://docs.flutter.dev/ui/navigation", note: "Pushing/popping routes and passing data."}
+  - {title: "Flutter — Navigate to a new screen and back", url: "https://docs.flutter.dev/cookbook/navigation/navigation-basics", note: "The push/pop basics."}

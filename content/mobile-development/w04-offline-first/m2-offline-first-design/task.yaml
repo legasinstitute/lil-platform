@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Build the offline-first local flow: add a sync_queue table so every change writes the local
+    record AND appends a pending operation, add connectivity detection (connectivity_plus) and
+    show online/offline plus the pending-change count in the UI, and confirm every action works
+    instantly with the network off while the queue grows. State your conflict rule (e.g. last-
+    write-wins). Core features must never be gated on connectivity.
+deliverable:
+  en: >-
+    The committed offline-first app: instant local writes, a growing sync queue of pending
+    operations, visible online/offline and pending state, and a documented conflict rule — ready
+    for the real sync engine next week.
+questions:
+  - id: offlinefirst
+    prompt: {en: "What does offline-first mean for where a write goes first, and why must core features not depend on connectivity?"}
+    guidance: {en: "Writes hit the local DB first (instant, works offline); gating features on the network would make the app useless for drivers who are offline for hours."}
+  - id: queue
+    prompt: {en: "What is the sync queue for, and what do you store in each queued operation?"}
+    guidance: {en: "A local record of changes the server still needs; each op stores what changed (type, id, new value, time) so it can be replayed when online."}
+  - id: conflict
+    prompt: {en: "What is your conflict rule and when would it matter?"}
+    guidance: {en: "e.g. last-write-wins; matters when the same record changes on device and server between syncs. Shows they thought about sync hazards."}
+rubric:
+  en:
+    - "Every change writes locally and appends to a sync_queue"
+    - "Connectivity detected; online/offline and pending count shown"
+    - "All actions work instantly offline; queue grows correctly"
+    - "Conflict rule documented; committed"
+licence: CC-BY-SA-4.0

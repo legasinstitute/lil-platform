@@ -1,0 +1,5 @@
+id: w09-publishing
+title: {en: "W9 Publishing and updates (weeks 21-22)"}
+missions: [m1-build-a-release, m2-publishing-and-updates, m3-ship-it-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Render today's deliveries as a scrolling list: a ListView.builder over your List<Delivery>
+    with a reusable DeliveryTile StatelessWidget showing id, city and a status Chip, laid out
+    with Row/Expanded so nothing overflows on a narrow screen. Put in enough items to scroll and
+    confirm it is smooth.
+deliverable:
+  en: >-
+    The updated kfl_driver app committed with a smooth, data-driven deliveries list and a
+    reusable DeliveryTile widget.
+questions:
+  - id: builder
+    prompt: {en: "Why use ListView.builder rather than a Column of all the tiles, especially on a cheap phone?"}
+    guidance: {en: "builder renders rows lazily as they scroll, so a long list stays fast and memory-light; a Column builds everything at once. First performance rule."}
+  - id: constraints
+    prompt: {en: "In one sentence, how does Flutter decide a widget's size?"}
+    guidance: {en: "Constraints go down (parent limits), sizes come up (child chooses within them), parent positions it. The key to debugging layout."}
+  - id: reuse
+    prompt: {en: "Why extract DeliveryTile into its own widget?"}
+    guidance: {en: "Reusability and testability, and it keeps the list code readable; you test the tile once and trust it everywhere."}
+rubric:
+  en:
+    - "Deliveries rendered with ListView.builder from the model"
+    - "Reusable DeliveryTile widget; no overflow on a narrow screen"
+    - "List scrolls smoothly with many items"
+    - "Committed"
+licence: CC-BY-SA-4.0

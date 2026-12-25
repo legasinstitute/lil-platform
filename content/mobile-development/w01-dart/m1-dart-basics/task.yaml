@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Write logic.dart: the driver app's core logic in plain Dart — a statusLabel(code) using a
+    switch, a List of at least six delivery Maps, functions for per-city counts and total fees,
+    and one nullable field handled safely. Use final/typed variables and null safety, run it
+    with dart run, and verify the numbers by hand. No UI yet.
+deliverable:
+  en: >-
+    logic.dart committed and running under dart run, producing correct labels, counts and
+    totals, with a nullable field handled without a null-safety error.
+questions:
+  - id: nullsafety
+    prompt: {en: "What does String? mean versus String, and how does null safety prevent a common mobile crash?"}
+    guidance: {en: "? allows null; a non-nullable type must have a value, so the compiler forces you to handle nulls before use, preventing null-dereference crashes."}
+  - id: final
+    prompt: {en: "Why prefer final over var, and when do you actually need a mutable variable?"}
+    guidance: {en: "final documents and enforces set-once values, avoiding accidental reassignment; use a mutable var only when the value genuinely changes."}
+  - id: collections
+    prompt: {en: "Which collection did you use for per-city counts and why a Map there rather than a List?"}
+    guidance: {en: "A Map keyed by city gives direct keyed lookup/update for a tally; a List would need scanning. Shows data-structure sense."}
+rubric:
+  en:
+    - "statusLabel, per-city counts and total fees implemented in Dart"
+    - "final/typed variables and null safety used correctly"
+    - "A nullable field handled safely; no analyzer errors"
+    - "Runs under dart run, verified by hand; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Assemble the full release pack for the driver app: a signed release APK and/or app bundle
+    (version recorded, keystore kept out), install instructions, the store listing + Data Safety
+    declaration + permissions justification, a short honest privacy note (data collected, why,
+    where, how to delete), the update story, and a README tying it together with screenshots.
+    Verify by installing from your own artifact on a device and confirming the README matches
+    reality.
+deliverable:
+  en: >-
+    The committed release pack (no secrets): an installable signed build, clear install and
+    honest privacy/data documentation, an update plan, and a README with screenshots — a product
+    you could hand to a user or employer. Portfolio project #8.
+questions:
+  - id: installable
+    prompt: {en: "What exactly is in your release pack, and could someone install and understand the app from it alone?"}
+    guidance: {en: "Signed build + install steps + listing/Data Safety/permissions + privacy note + update story + README; yes, it is self-contained and honest."}
+  - id: privacy
+    prompt: {en: "Summarise your app's data/privacy story as a user would read it."}
+    guidance: {en: "What is collected (location, photos), why (delivery proof), where it lives (device, synced to KFL), how to delete it. Honest and plain."}
+  - id: secrets
+    prompt: {en: "How did you make sure no secret (the keystore) ended up in the release pack or repo?"}
+    guidance: {en: "Kept the keystore outside the repo/artifact, git-ignored signing config, committed only placeholders. Final secrets check."}
+rubric:
+  en:
+    - "Signed installable build with version recorded; keystore excluded"
+    - "Install instructions + honest privacy/data note"
+    - "Listing, Data Safety, permissions and update story included"
+    - "README with screenshots; install verified; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w06-device-features
+title: {en: "W6 Device features (weeks 15-16)"}
+missions: [m1-camera-and-files, m2-location-and-notifications, m3-field-features-project]
+check: week-check.yaml
+module_proof: true

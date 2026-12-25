@@ -94,10 +94,9 @@ paths:
     title: Mobile App Development
     school: Computing and Software
     entry: core
-    status: coming
-    weeks: 24
+    status: open
     summary: "Offline-first Flutter apps that run well on low-cost Android phones."
-    planned: [Dart, Flutter widgets and layout, State management, Local storage and offline-first, APIs and sync, Device features, Testing, Low-end Android performance, Publishing and updates]
+    courses: [computing-core, mobile-development]
     capstone: "Offline-first KFL driver app on a 2 GB Android phone."
   - id: software-testing
     title: Software Testing and QA

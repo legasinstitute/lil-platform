@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Flutter documentation", url: "https://docs.flutter.dev/", note: "The official Flutter framework docs."}
+  - {title: "Flutter — Build and release an Android app", url: "https://docs.flutter.dev/deployment/android", note: "App id, signing, keystore and release builds."}
+  - {title: "Flutter — Add a launcher icon", url: "https://docs.flutter.dev/deployment/android#add-a-launcher-icon", note: "Setting the app icon."}

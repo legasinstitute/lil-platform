@@ -1,0 +1,5 @@
+id: w10-capstone
+title: {en: "W10 Capstone: ship the KFL driver app (weeks 23-24)"}
+missions: [m1-build-and-ship, m2-present-and-defend]
+check: week-check.yaml
+module_proof: true

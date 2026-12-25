@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Location captured once on delivery with permission; stored and shown; optional"
+  - "Local next-stop notification with its permission handled"
+  - "Declining either permission never blocks marking delivered"
+  - "Sparing with battery/data; tested incl. denied; committed"
+rubric:
+  - {criterion: "Location captured once on delivery with permission; stored and shown; optional", weight: 25}
+  - {criterion: "Local next-stop notification with its permission handled", weight: 25}
+  - {criterion: "Declining either permission never blocks marking delivered", weight: 25}
+  - {criterion: "Sparing with battery/data; tested incl. denied; committed", weight: 25}

@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Integrate the API client, local database, store and sync engine into one connected offline-
+    first driver app: local-first reads, refresh from the API when online, queue every change,
+    and sync on reconnect — with correct online/offline, pending and last-sync status
+    throughout. Then script and run the full offline→online journey on a device/emulator proving
+    nothing is lost and the app never blocks.
+deliverable:
+  en: >-
+    The committed connected driver app and a recorded/scripted offline→online journey: usable
+    and trustworthy through losing and regaining signal, with honest status and no data loss.
+    Portfolio centrepiece-in-progress.
+questions:
+  - id: journey
+    prompt: {en: "Describe what the app does as a driver goes online → offline (makes updates) → online again."}
+    guidance: {en: "Loads/refreshes online; works locally and queues offline with honest status; auto-syncs on reconnect, queue empties, nothing lost. The whole offline-first experience."}
+  - id: localfirst
+    prompt: {en: "Why does the app read local-first and only refresh from the API, rather than always fetching?"}
+    guidance: {en: "Local-first is instant and works offline; the network is an enhancement, not a dependency. Core design."}
+  - id: trust
+    prompt: {en: "What does the status UI show and why does it matter to the driver?"}
+    guidance: {en: "Online/offline, pending count, last sync — visibility builds trust that their work is safe and will sync."}
+rubric:
+  en:
+    - "API + local DB + store + sync integrated; local-first with online refresh"
+    - "Every change queues and syncs on reconnect; status always correct"
+    - "Full offline→online journey runs with no loss and no blocking"
+    - "Journey demoed/recorded; committed"
+licence: CC-BY-SA-4.0

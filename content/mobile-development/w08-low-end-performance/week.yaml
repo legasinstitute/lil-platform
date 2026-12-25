@@ -1,0 +1,5 @@
+id: w08-low-end-performance
+title: {en: "W8 Low-end Android performance (weeks 19-20)"}
+missions: [m1-measure-and-fix-jank, m2-size-battery-data, m3-low-end-hardening-project]
+check: week-check.yaml
+module_proof: true

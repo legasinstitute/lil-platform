@@ -1,0 +1,5 @@
+id: w07-testing
+title: {en: "W7 Testing (weeks 17-18)"}
+missions: [m1-unit-and-widget-tests, m2-integration-tests, m3-tested-app-project]
+check: week-check.yaml
+module_proof: true

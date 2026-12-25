@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Layered suite: unit (rules/store/queue), widget (screens/forms), integration (deliver/sync)"
+  - "flutter test and integration tests green"
+  - "CI runs analyze+test on push (or clearly described)"
+  - "Honest TEST-REPORT.md; committed"
+rubric:
+  - {criterion: "Layered suite: unit (rules/store/queue), widget (screens/forms), integration (deliver/sync)", weight: 25}
+  - {criterion: "flutter test and integration tests green", weight: 25}
+  - {criterion: "CI runs analyze+test on push (or clearly described)", weight: 25}
+  - {criterion: "Honest TEST-REPORT.md; committed", weight: 25}

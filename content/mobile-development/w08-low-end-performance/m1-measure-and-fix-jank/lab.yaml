@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Profiled in profile mode on a low-end device; jank cause identified"
+  - "≥3 fixes (const, scoped rebuilds, image decode size, off-thread work)"
+  - "Before/after frame metrics recorded in PERF.md"
+  - "Committed"
+rubric:
+  - {criterion: "Profiled in profile mode on a low-end device; jank cause identified", weight: 25}
+  - {criterion: "≥3 fixes (const, scoped rebuilds, image decode size, off-thread work)", weight: 25}
+  - {criterion: "Before/after frame metrics recorded in PERF.md", weight: 25}
+  - {criterion: "Committed", weight: 25}

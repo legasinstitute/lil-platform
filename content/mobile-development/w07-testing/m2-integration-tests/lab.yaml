@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Integration test for the deliver journey passes on a device/emulator"
+  - "An offline-path integration test asserts queuing and a usable UI"
+  - "Keys added; run via flutter test integration_test"
+  - "Critical journeys only; committed"
+rubric:
+  - {criterion: "Integration test for the deliver journey passes on a device/emulator", weight: 25}
+  - {criterion: "An offline-path integration test asserts queuing and a usable UI", weight: 25}
+  - {criterion: "Keys added; run via flutter test integration_test", weight: 25}
+  - {criterion: "Critical journeys only; committed", weight: 25}

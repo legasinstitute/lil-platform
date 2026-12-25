@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Flutter documentation", url: "https://docs.flutter.dev/", note: "The official Flutter framework docs."}
+  - {title: "Flutter — Build a form with validation", url: "https://docs.flutter.dev/cookbook/forms/validation", note: "Form, TextFormField and validators."}
+  - {title: "Flutter — Text input", url: "https://docs.flutter.dev/cookbook/forms", note: "Handling and retrieving input."}
