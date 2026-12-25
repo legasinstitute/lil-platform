@@ -1005,3 +1005,29 @@ class MoodleAutoEnrolTests(TestCase):
                 with self.captureOnCommitCallbacks(execute=True):
                     Enrolment.objects.create(student=s, course_id="online-safety")
         m.assert_not_called()
+
+
+@override_settings(FILE_KEY=KEY)
+class ConsoleAnalyticsTests(TestCase):
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+
+    def test_key_required(self):
+        self.assertEqual(self.client.get("/internal/console/analytics").status_code, 404)
+
+    def test_aggregates(self):
+        from django.utils import timezone
+        ua, sa = make_user("a@example.test")
+        ub, sb = make_user("b@example.test")
+        Enrolment.objects.create(student=sa, course_id="online-safety", completed_at=timezone.now())
+        Enrolment.objects.create(student=sb, course_id="online-safety")
+        Enrolment.objects.create(student=sa, course_id="ai-for-everyone")
+        r = self.client.get("/internal/console/analytics", **self.H)
+        self.assertEqual(r.status_code, 200)
+        d = r.json()
+        self.assertEqual(d["totals"]["learners"], 2)
+        self.assertEqual(d["totals"]["enrolments"], 3)
+        self.assertEqual(d["totals"]["completions"], 1)
+        os_row = next(c for c in d["by_course"] if c["course"] == "online-safety")
+        self.assertEqual(os_row["enrolled"], 2)
+        self.assertEqual(os_row["complete"], 1)
+        self.assertTrue(any(s["n"] >= 1 for s in d["signups"]))

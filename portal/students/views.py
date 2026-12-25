@@ -968,3 +968,43 @@ def internal_console_tutor_unassign(request):
     b = json.loads(request.body or "{}")
     n, _ = TutorAssignment.objects.filter(pk=b.get("assignment_id")).delete()
     return JsonResponse({"ok": bool(n)})
+
+
+# --- Console analytics: aggregate learning-system figures (ADR 0004) ---
+@require_GET
+def internal_console_analytics(request):
+    if not _internal_ok(request):
+        raise Http404
+    from django.db.models import Count
+    from django.db.models.functions import TruncMonth
+    from .models import Certificate, Cohort, CohortMembership, Enrolment, PathEnrolment
+
+    by_course = {}
+    for row in Enrolment.objects.values("course_id").annotate(
+            enrolled=Count("id"), done=Count("completed_at")):
+        by_course[row["course_id"]] = {"course": row["course_id"], "enrolled": row["enrolled"],
+                                       "complete": row["done"]}
+    courses = sorted(by_course.values(), key=lambda r: -r["enrolled"])
+
+    paths = [{"path": r["path_id"], "learners": r["n"]}
+             for r in PathEnrolment.objects.values("path_id").annotate(n=Count("id")).order_by("-n")]
+
+    cohorts = []
+    for c in Cohort.objects.all():
+        members = CohortMembership.objects.filter(cohort=c).count()
+        cohorts.append({"name": c.name, "members": members, "active": c.active})
+
+    signups = [{"month": r["m"].strftime("%Y-%m"), "n": r["n"]}
+               for r in Student.objects.filter(onboarded_at__isnull=False)
+               .annotate(m=TruncMonth("onboarded_at")).values("m").annotate(n=Count("id")).order_by("m")]
+
+    return JsonResponse({
+        "totals": {
+            "learners": Student.objects.count(),
+            "onboarded": Student.objects.filter(onboarded_at__isnull=False).count(),
+            "enrolments": Enrolment.objects.count(),
+            "completions": Enrolment.objects.filter(completed_at__isnull=False).count(),
+            "certificates": Certificate.objects.filter(revoked_at__isnull=True).count(),
+        },
+        "by_course": courses, "by_path": paths, "cohorts": cohorts, "signups": signups,
+    })

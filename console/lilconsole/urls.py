@@ -47,6 +47,7 @@ urlpatterns = [
     path("announcements/<int:ann_id>/broadcast/", views.announcement_broadcast, name="announcement_broadcast"),
 
     path("roles/", views.roles, name="roles"),
+    path("analytics/", views.analytics_view, name="analytics"),
     path("audit/", views.audit_log, name="audit"),
     path("queue/", views.queue, name="queue"),
     path("queue/<int:pk>/retry/", views.queue_retry, name="queue_retry"),

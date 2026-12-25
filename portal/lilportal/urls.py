@@ -38,6 +38,7 @@ urlpatterns = [
     path("internal/may-start", views.internal_may_start, name="internal_may_start"),
     path("internal/progress", views.internal_progress, name="internal_progress"),
     path("internal/console/overview", views.internal_console_overview, name="internal_console_overview"),
+    path("internal/console/analytics", views.internal_console_analytics, name="internal_console_analytics"),
     path("internal/console/learners", views.internal_console_learners, name="internal_console_learners"),
     path("internal/console/learner", views.internal_console_learner, name="internal_console_learner"),
     path("internal/console/exempt", views.internal_console_exempt, name="internal_console_exempt"),

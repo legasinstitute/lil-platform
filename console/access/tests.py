@@ -820,3 +820,43 @@ class ConsoleTutorManageTests(TestCase):
         self._login_with("tutors.manage")
         self.client.post("/tutors/assignment/4/remove/")
         self.assertTrue(ChangeRecord.objects.filter(action="tutor_unassign", target="4").exists())
+
+
+class ConsoleAnalyticsViewTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command("seed_roles")
+
+    def _login_with(self, perm):
+        u, p = make_person()
+        Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_needs_analytics_view(self):
+        u, p = make_person()
+        self.client.force_login(u)
+        self.assertEqual(self.client.get("/analytics/").status_code, 404)
+
+    def test_offline_graceful(self):
+        self._login_with("analytics.view")
+        with self.settings(PORTAL_INTERNAL_URL="", PORTAL_INTERNAL_KEY=""):
+            r = self.client.get("/analytics/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "not reachable")
+
+    def test_renders_live_aggregates(self):
+        from unittest import mock
+        self._login_with("analytics.view")
+        payload = {"totals": {"learners": 12, "onboarded": 9, "enrolments": 30, "completions": 7,
+                   "certificates": 4},
+                   "by_course": [{"course": "online-safety", "enrolled": 10, "complete": 4}],
+                   "by_path": [{"path": "foundations", "learners": 9}],
+                   "cohorts": [{"name": "Freetown Jan", "members": 5, "active": True}],
+                   "signups": [{"month": "2026-11", "n": 6}]}
+        with mock.patch("access.portal_client.analytics", return_value=payload):
+            r = self.client.get("/analytics/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "online-safety")
+        self.assertContains(r, "Freetown Jan")
+        self.assertContains(r, "2026-11")

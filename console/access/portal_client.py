@@ -50,6 +50,10 @@ def overview() -> dict:
     return _call("overview")
 
 
+def analytics() -> dict:
+    return _call("analytics")
+
+
 def learners(q: str = "", limit: int = 50, offset: int = 0) -> dict:
     return _call("learners", {"q": q, "limit": limit, "offset": offset})
 
