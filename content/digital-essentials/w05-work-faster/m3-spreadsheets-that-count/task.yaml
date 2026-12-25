@@ -1,0 +1,31 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Turn a month of raw KFL delivery data into a report a manager can trust. Clean it into a proper
+    table (one header row, one record per row, real dates/numbers). Build: a grand total (SUM), a
+    per-route breakdown (SUMIF/COUNTIF), a flag column for payments over 30 days (IF), one lookup
+    (VLOOKUP or XLOOKUP) that pulls a value from a second table, and an absolute reference used
+    correctly (e.g. a fuel price in one cell). Add a value-list data validation on the depot column.
+    Make ONE chart titled with its answer. Then reconcile: the per-route totals must add to the grand
+    total, and you must spot-check three rows by hand.
+deliverable:
+  en: >-
+    The spreadsheet (raw data on one sheet, calculations/chart on another) plus a one-line note of your
+    reconciliation check, in Documents/LIL/W05.
+questions:
+  - id: reference
+    prompt: {en: "Show one formula you copied down. Which reference is relative and which absolute, and what would break if you forgot the $ signs?"}
+    guidance: {en: "Correctly identifies the relative cell (moves with the row) and the absolute one ($K$1, stays put); without $, the copied formula would point at the wrong/blank cell and give wrong or zero results."}
+  - id: lookup
+    prompt: {en: "What did your lookup pull, and why did you choose VLOOKUP or XLOOKUP here? What error would you watch for?"}
+    guidance: {en: "A real lookup (code -> price, depot -> manager); XLOOKUP if available (looks any direction, survives inserted columns, exact by default); watch for #N/A / wrong column on VLOOKUP."}
+  - id: reconcile
+    prompt: {en: "How did you check your numbers, and why — given cases like the 16,000 lost COVID records or the London Whale — is 'it looks right' not good enough?"}
+    guidance: {en: "Per-route totals reconcile to the grand total + hand spot-check + lookup sanity; real spreadsheet errors have cost billions and lives because users were overconfident and didn't test."}
+rubric:
+  en:
+    - "Data is a clean table; SUM/SUMIF/COUNTIF/IF used correctly"
+    - "A working lookup and a correct absolute reference; data validation on the depot column"
+    - "One chart titled with its answer; raw data separated from calculations"
+    - "Numbers reconcile (per-route = grand total) and a hand spot-check is shown"
+licence: CC-BY-SA-4.0

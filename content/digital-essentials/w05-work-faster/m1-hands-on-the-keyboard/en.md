@@ -48,7 +48,7 @@ Every trip from keyboard to mouse costs about a second or two. A hundred trips a
 | Zoom in, out | Ctrl + +, Ctrl + - |
 | Snap window left or right | Windows + left/right arrow (Ubuntu: Super + left/right arrow) |
 
-**Learn three a day.** Put a sticky note on the screen, use only the shortcut for those actions, and add three more the next day.
+**Learn three a day.** Put a sticky note on the screen, use only the shortcut for those actions, and add three more the next day. The same principle applies to typing itself: learning to **touch-type** (type without looking, fingers on the home row) is the single biggest speed gain at a desk — free tutors like TypingClub or Keybr build it in a few weeks, and it pays back every day for the rest of your career.
 
 **A useful screenshot** shows the whole window including the error message and the time, marks the problem with an arrow or box, and hides anything private (passwords, customer data). Paste it into the IT ticket or email with one line: what you were doing, what you expected, what happened.
 
@@ -76,6 +76,10 @@ Ibrahim sends IT a blurry phone photo of his screen with the message "computer n
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: work a short real job using shortcuts only (no mouse where a shortcut exists), and produce the kind of clear, annotated screenshot an IT ticket needs.
 
 ## Workplace note
 
