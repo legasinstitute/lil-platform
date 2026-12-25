@@ -1,2 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "Pro Git (free book)", url: "https://git-scm.com/book/en/v2", note: "The canonical Git reference."}
+  - {title: "Make a README (CommonMark)", url: "https://www.makeareadme.com/", note: "What a good README contains; Markdown basics."}

@@ -6,6 +6,15 @@ owner: "Computing Core author (to be appointed)"
 review_date: 2027-12-01
 story:
   en: "You join KFL's IT team as a junior. Your lead is Kwame Mensah, who runs IT for KFL's West Africa offices from Accra. Each week you fix or automate something real, and by the end you own a toolkit of scripts and notes you will use in every later LIL path."
+welcome:
+  en: |-
+    This is the course that turns a confident computer user into someone who can work inside the machine — the shared foundation under every technical path at LIL, from web and mobile development to security, data and IT support. Whatever you build later, you will build it on what you learn here.
+
+    Over ten weeks you join KFL's IT team as a junior and fix or automate something real each week. You will learn how a program actually runs (CPU, memory, processes), administer Windows and Linux from the command line, understand and troubleshoot the network (IP, DNS, HTTP, TLS), version your work with Git, write Python that automates real tasks, handle CSV, JSON and log data, query databases with SQL, and apply the security principles that hold all of it together. You finish with a toolkit of scripts and notes you will reuse in every later path.
+
+    How you learn: every lesson starts with a real IT ticket, shows you exactly how it is done on both Linux and Windows, then has you do it and keep the proof. This is demanding, hands-on work — and it is the difference between knowing about computers and being able to run them.
+
+    The machine stops being a black box here. Let's open it up.
 outcomes:
   en:
     - "Explain how a program runs: CPU, memory, storage, processes."

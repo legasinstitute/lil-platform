@@ -1,2 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "The Linux Command Line (W. Shotts, free)", url: "https://linuxcommand.org/tlcl.php", note: "Command line, pipes, filters and shell scripting."}
+  - {title: "GNU Grep manual", url: "https://www.gnu.org/software/grep/manual/", note: "Searching text with regular expressions."}

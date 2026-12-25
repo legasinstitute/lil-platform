@@ -1,2 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "Pro Git (free book)", url: "https://git-scm.com/book/en/v2", note: "The canonical Git reference."}
+  - {title: "Pro Git — Getting Started (Git basics)", url: "https://git-scm.com/book/en/v2/Getting-Started-About-Version-Control", note: "What version control is and why it matters."}

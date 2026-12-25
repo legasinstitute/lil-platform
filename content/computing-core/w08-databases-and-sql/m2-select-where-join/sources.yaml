@@ -1,2 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "SQLite — SELECT", url: "https://www.sqlite.org/lang_select.html", note: "SELECT, WHERE and JOIN syntax."}
+  - {title: "PostgreSQL — Queries (tutorial)", url: "https://www.postgresql.org/docs/current/queries.html", note: "Joining tables and filtering rows."}

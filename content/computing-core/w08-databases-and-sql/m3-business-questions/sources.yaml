@@ -1,2 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "SQLite — Aggregate functions", url: "https://www.sqlite.org/lang_aggfunc.html", note: "GROUP BY and aggregates to answer business questions."}
+  - {title: "PostgreSQL — Aggregate functions", url: "https://www.postgresql.org/docs/current/functions-aggregate.html", note: "Summarising data with SQL."}
