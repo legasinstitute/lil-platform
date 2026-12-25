@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a complete product end to end integrating the whole course — research/brief,
+    IA/flows, wireframes, interaction/states, high-fidelity UI built from a design system,
+    interactive prototype, usability-tested and iterated to demonstrated improvement, and made
+    accessible and inclusive — documented as a case (problem, process, design,
+    testing/improvement, accessibility), showing one user need carried from research through to
+    a tested, accessible design decision.
+deliverable:
+  en: >-
+    A committed complete, end-to-end, properly-done product design documented as a portfolio
+    case. Capstone deliverable, part 1.
+questions:
+  - id: endtoend
+    prompt: {en: "What does the complete product design integrate?"}
+    guidance: {en: "Research and brief, IA and flows, wireframes, interaction and states, high-fidelity UI from a design system, an interactive prototype, usability testing and iteration, and accessibility/inclusion — the whole discipline in one product."}
+  - id: properly
+    prompt: {en: "What makes it 'properly done'?"}
+    guidance: {en: "The whole user-centered process is evidenced — not just pretty screens, but research grounding it, testing improving it, and accessibility making it work for everyone — documented as a case."}
+  - id: hires
+    prompt: {en: "Why is this what the field hires on?"}
+    guidance: {en: "It proves you can design products that work for real people through the whole process; a complete, evidenced case is the centrepiece of a design portfolio and what employers look for."}
+rubric:
+  en:
+    - "Complete product designed end to end (research to prototype, via IA/flows/wireframes/interaction/UI/system)"
+    - "Usability-tested and iterated to demonstrated improvement; made accessible and inclusive"
+    - "Documented as a case (problem, process, design, testing/improvement, accessibility)"
+    - "One user need traced research-to-tested-accessible decision; complete design committed"
+licence: CC-BY-SA-4.0

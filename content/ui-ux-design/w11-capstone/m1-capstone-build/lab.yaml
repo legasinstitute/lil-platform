@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete product designed end to end (research to prototype, via IA/flows/wireframes/interaction/UI/system)"
+  - "Usability-tested and iterated to demonstrated improvement; made accessible and inclusive"
+  - "Documented as a case (problem, process, design, testing/improvement, accessibility)"
+  - "One user need traced research-to-tested-accessible decision; complete design committed"
+rubric:
+  - {criterion: "Complete product designed end to end (research to prototype, via IA/flows/wireframes/interaction/UI/system)", weight: 25}
+  - {criterion: "Usability-tested and iterated to demonstrated improvement; made accessible and inclusive", weight: 25}
+  - {criterion: "Documented as a case (problem, process, design, testing/improvement, accessibility)", weight: 25}
+  - {criterion: "One user need traced research-to-tested-accessible decision; complete design committed", weight: 25}

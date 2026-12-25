@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Realistic content and data used (not placeholder)"
+  - "Paths testing needs covered (flows to test + alternates/errors)"
+  - "Robust enough to test (key taps work, no unintended dead-ends)"
+  - "How placeholders/missing paths mislead explained; test-ready prototype committed"
+rubric:
+  - {criterion: "Realistic content and data used (not placeholder)", weight: 25}
+  - {criterion: "Paths testing needs covered (flows to test + alternates/errors)", weight: 25}
+  - {criterion: "Robust enough to test (key taps work, no unintended dead-ends)", weight: 25}
+  - {criterion: "How placeholders/missing paths mislead explained; test-ready prototype committed", weight: 25}

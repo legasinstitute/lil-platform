@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver your product's complete design system: well-built components (with variants) and
+    tokens covering the product, the whole product rebuilt consistently from it, and
+    professional-standard documentation (components, tokens, usage guidelines) — showing how
+    your system would make adding a new screen fast and consistent.
+deliverable:
+  en: >-
+    A committed complete, applied, documented design system — a professional-grade deliverable
+    making the product coherent, maintainable and extensible. Portfolio piece #21.
+questions:
+  - id: complete
+    prompt: {en: "What does a complete design system deliverable include?"}
+    guidance: {en: "Well-built components (with variants) and tokens covering the product, the whole product rebuilt consistently from it, and professional documentation — built, applied and usable by others."}
+  - id: professional
+    prompt: {en: "Why are design systems a sought-after skill?"}
+    guidance: {en: "They're central to how modern product teams work; building and documenting one (not just drawing screens) is what makes a designer the person a team relies on to keep products coherent and fast to extend."}
+  - id: value
+    prompt: {en: "How does the system prove its value?"}
+    guidance: {en: "A new screen can be assembled quickly and consistently from existing components and tokens — demonstrating the consistency and speed a design system delivers."}
+rubric:
+  en:
+    - "Complete design system delivered (components with variants + tokens covering product)"
+    - "Whole product rebuilt consistently from it"
+    - "Documented to a professional standard (components, tokens, usage guidelines)"
+    - "Fast, consistent new-screen assembly shown; complete system committed"
+licence: CC-BY-SA-4.0

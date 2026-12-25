@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Design systems 101", url: "https://www.nngroup.com/articles/design-systems-101/", note: "Design systems."}
+  - {title: "Figma — components and variants", url: "https://help.figma.com/hc/en-us/articles/360056440594-Create-and-use-variants", note: "Components."}
+  - {title: "Design tokens", url: "https://www.designtokens.org/", note: "Tokens."}

@@ -66,21 +66,13 @@ paths:
   title: UI and UX Design
   school: Digital Business and Creative
   entry: foundations
-  status: coming
-  weeks: 20
+  status: open
+  weeks: 24
   summary: Research users, design and test interfaces, and hand them over to developers.
-  planned:
-  - User research
-  - Personas and journeys
-  - Information architecture
-  - Wireframes
-  - Visual UI in Penpot
-  - Design systems
-  - Prototyping and usability testing
-  - Accessibility (WCAG 2.2)
-  - Design handoff to developers
-  - AI in design
   capstone: Redesign of the KFL shipment-tracking app with test evidence.
+  courses:
+  - computing-core
+  - ui-ux-design
 - id: video-audio
   title: Video and Audio Production
   school: Digital Business and Creative

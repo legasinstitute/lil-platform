@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design the behaviour of your product's key interactions: give clear feedback for actions
+    (visible responses) and design all the states (loading, empty, error, success, default), not
+    just the ideal one — taking one screen and showing its loading, empty and error states and
+    explaining why each matters to real users.
+deliverable:
+  en: >-
+    A committed set of interaction and state designs (feedback + all states) for the product's
+    key screens. Portfolio piece #13.
+questions:
+  - id: interaction
+    prompt: {en: "What is interaction design?"}
+    guidance: {en: "Designing how an interface behaves — what happens when users act and the states the interface moves through — not just how it looks."}
+  - id: states
+    prompt: {en: "Why design all states, not just the ideal?"}
+    guidance: {en: "Every element has loading, empty, error, success and default states; designing only the happy path produces interfaces that feel broken the moment reality intrudes (slow network, no data, an error)."}
+  - id: feedback
+    prompt: {en: "Why does feedback matter?"}
+    guidance: {en: "Every action needs a visible response so users know what happened (the tap registered, the save worked); without feedback, an interface feels unresponsive or broken."}
+rubric:
+  en:
+    - "Behaviour of key interactions designed (what happens on action)"
+    - "Clear feedback for actions (visible responses)"
+    - "All states designed (loading, empty, error, success, default)"
+    - "One screen's loading/empty/error states shown and justified; designs committed"
+licence: CC-BY-SA-4.0

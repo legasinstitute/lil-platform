@@ -1,0 +1,5 @@
+id: w06-visual
+title: {en: "W6 Visual design and UI (weeks 11-12)"}
+missions: [m1-visual-fundamentals, m2-high-fidelity, m3-visual-project]
+check: week-check.yaml
+module_proof: true

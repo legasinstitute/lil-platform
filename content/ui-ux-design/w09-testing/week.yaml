@@ -1,0 +1,5 @@
+id: w09-testing
+title: {en: "W9 Usability testing (weeks 17-18)"}
+missions: [m1-usability-testing, m2-synthesise-iterate, m3-testing-project]
+check: week-check.yaml
+module_proof: true

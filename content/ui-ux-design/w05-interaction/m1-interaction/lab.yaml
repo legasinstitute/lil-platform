@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Behaviour of key interactions designed (what happens on action)"
+  - "Clear feedback for actions (visible responses)"
+  - "All states designed (loading, empty, error, success, default)"
+  - "One screen's loading/empty/error states shown and justified; designs committed"
+rubric:
+  - {criterion: "Behaviour of key interactions designed (what happens on action)", weight: 25}
+  - {criterion: "Clear feedback for actions (visible responses)", weight: 25}
+  - {criterion: "All states designed (loading, empty, error, success, default)", weight: 25}
+  - {criterion: "One screen's loading/empty/error states shown and justified; designs committed", weight: 25}

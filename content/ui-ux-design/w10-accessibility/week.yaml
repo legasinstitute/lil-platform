@@ -1,0 +1,5 @@
+id: w10-accessibility
+title: {en: "W10 Accessibility and inclusive design (weeks 19-20)"}
+missions: [m1-accessibility, m2-inclusive-design, m3-accessibility-project]
+check: week-check.yaml
+module_proof: true

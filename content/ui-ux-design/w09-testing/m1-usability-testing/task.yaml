@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Plan and run a usability test of your prototype: representative users, realistic tasks, and
+    clear learning goals; run it with discipline (give tasks, then watch quietly — don't lead,
+    explain or help); and identify the real usability problems (where users hesitate, err, get
+    confused, fail) — explaining why you must stay quiet and what helping would hide.
+deliverable:
+  en: >-
+    A committed usability test plan and the real problems found by watching users attempt
+    realistic tasks. Portfolio piece #25.
+questions:
+  - id: testing
+    prompt: {en: "What is usability testing?"}
+    guidance: {en: "Giving real users realistic tasks on your prototype and watching them try — the most powerful way to find usability problems, because it shows what people actually do, not what they say or you assumed."}
+  - id: quiet
+    prompt: {en: "Why stay quiet and not help?"}
+    guidance: {en: "The moment you lead, explain or help, you hide the very problem the test exists to reveal; letting users struggle and noting where is what surfaces the real issues."}
+  - id: fiveusers
+    prompt: {en: "Why can a few users reveal so much?"}
+    guidance: {en: "Testing with ~5 representative users reveals most major usability problems; you don't need many to find the big issues, so testing is cheap and powerful."}
+rubric:
+  en:
+    - "Usability test planned (representative users, realistic tasks, learning goals)"
+    - "Run with discipline (tasks given, then watched quietly — no leading/helping)"
+    - "Real usability problems identified (hesitation, errors, confusion, failure)"
+    - "Why staying quiet matters (what helping hides) explained; plan and problems committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w02-research
+title: {en: "W2 User research (weeks 3-4)"}
+missions: [m1-user-research, m2-personas-needs, m3-research-project]
+check: week-check.yaml
+module_proof: true

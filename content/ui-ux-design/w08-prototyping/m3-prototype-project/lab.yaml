@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Full interactive prototype delivered (all key flows clickable end to end)"
+  - "Realistic content; states/interactions rendered; built from hi-fi systemised screens"
+  - "Polished and robust (feels real, journeys work, no derailing dead-ends)"
+  - "One thing a person's use attempt revealed noted; full prototype committed"
+rubric:
+  - {criterion: "Full interactive prototype delivered (all key flows clickable end to end)", weight: 25}
+  - {criterion: "Realistic content; states/interactions rendered; built from hi-fi systemised screens", weight: 25}
+  - {criterion: "Polished and robust (feels real, journeys work, no derailing dead-ends)", weight: 25}
+  - {criterion: "One thing a person's use attempt revealed noted; full prototype committed", weight: 25}

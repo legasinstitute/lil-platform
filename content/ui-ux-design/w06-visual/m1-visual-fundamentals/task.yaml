@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Apply visual design fundamentals to your UI: typography (scale, contrast, readability),
+    colour (purposeful, accessible: primary/accent, neutrals, semantic), and spacing/layout, to
+    create strong visual hierarchy that guides the eye to what matters most — explaining how
+    type, colour and spacing create one screen's hierarchy toward its primary action.
+deliverable:
+  en: >-
+    A committed set of visual UI designs applying type, colour, spacing and hierarchy well.
+    Portfolio piece #16.
+questions:
+  - id: fundamentals
+    prompt: {en: "What are the UI visual fundamentals?"}
+    guidance: {en: "Typography (scale, contrast, readability), colour (purposeful, accessible palette), spacing (whitespace, consistency), and layout/alignment — combined to serve both clarity and appeal."}
+  - id: hierarchy
+    prompt: {en: "What is visual hierarchy?"}
+    guidance: {en: "Using size, weight, colour and space to guide the eye to what matters most first (the primary action, key information) — making the screen instantly scannable and clear."}
+  - id: clarity
+    prompt: {en: "Why is good visual design attractive because it's clear?"}
+    guidance: {en: "It's attractive through purpose and clarity (readable type, restrained colour, generous space, clear hierarchy), not decoration — clarity and beauty come from the same disciplined choices."}
+rubric:
+  en:
+    - "Typography applied well (scale, contrast, readability)"
+    - "Colour used purposefully and accessibly; spacing/layout handled well"
+    - "Strong visual hierarchy created (eye guided to what matters)"
+    - "One screen's hierarchy via type/colour/space explained; visual designs committed"
+licence: CC-BY-SA-4.0

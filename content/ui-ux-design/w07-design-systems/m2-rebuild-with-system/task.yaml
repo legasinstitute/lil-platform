@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Make your design system real: rebuild your product's screens using your components and
+    tokens (replace one-offs) so the product is truly consistent (built from the system as
+    source of truth), and document the system (components, tokens, usage rules/guidelines) for
+    others and future you — explaining one guideline and why documenting it prevents misuse.
+deliverable:
+  en: >-
+    A committed product rebuilt from its design system plus system documentation, making
+    consistency real and the system usable by others. Portfolio piece #20.
+questions:
+  - id: rebuild
+    prompt: {en: "Why rebuild the product from the system?"}
+    guidance: {en: "It replaces one-off elements with shared components/tokens so every screen comes from one source of truth — making consistency real and the product coherent and maintainable."}
+  - id: document
+    prompt: {en: "Why document the design system?"}
+    guidance: {en: "So others (teammates, developers) and future you can use it correctly and consistently; an undocumented system gets misused and drifts away from consistency."}
+  - id: deliverable
+    prompt: {en: "Why is a documented, applied system a professional deliverable?"}
+    guidance: {en: "It's the maintainable foundation teams build on and often the handoff to developers — what professional design teams actually deliver, not just pretty screens."}
+rubric:
+  en:
+    - "Product's screens rebuilt from components and tokens (one-offs replaced)"
+    - "Product now truly consistent (built from the system as source of truth)"
+    - "System documented (components, tokens, usage rules) for others/future"
+    - "One guideline explained (prevents misuse); rebuilt product and docs committed"
+licence: CC-BY-SA-4.0

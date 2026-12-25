@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete validated IA and user flows (all key tasks, alternates/errors) produced"
+  - "Coherent end to end (structure supports flows; flows cover brief's tasks)"
+  - "Structure validated against users' mental models"
+  - "One brief task traced through IA and flow end to end; package committed"
+rubric:
+  - {criterion: "Complete validated IA and user flows (all key tasks, alternates/errors) produced", weight: 25}
+  - {criterion: "Coherent end to end (structure supports flows; flows cover brief's tasks)", weight: 25}
+  - {criterion: "Structure validated against users' mental models", weight: 25}
+  - {criterion: "One brief task traced through IA and flow end to end; package committed", weight: 25}

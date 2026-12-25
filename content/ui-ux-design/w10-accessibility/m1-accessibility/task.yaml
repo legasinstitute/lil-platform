@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Learn and apply accessibility fundamentals and key WCAG guidelines (contrast, target size,
+    labels, structure, clear language) to your product: explain designing for diverse abilities
+    (vision, motor, cognitive) and why accessible design is both a responsibility and better for
+    everyone — checking one screen's colour contrast against the WCAG standard and explaining
+    why contrast matters and for whom.
+deliverable:
+  en: >-
+    A committed account of accessibility fundamentals and key WCAG guidelines, applied to your
+    product with a contrast check. Portfolio piece #28.
+questions:
+  - id: accessibility
+    prompt: {en: "What is accessibility in design?"}
+    guidance: {en: "Designing so people with disabilities (vision, hearing, motor, cognitive) can use your product, following standards like WCAG — contrast, target size, clear labels, structure and language."}
+  - id: wcag
+    prompt: {en: "What are key design-relevant WCAG essentials?"}
+    guidance: {en: "Sufficient colour contrast (never colour alone for meaning), adequate text and touch-target size, clear labels and structure for screen readers, and simple clear language and layout."}
+  - id: both
+    prompt: {en: "Why is accessibility a responsibility AND better design?"}
+    guidance: {en: "It's often legally required and simply right (excluding people is a design failure); and accessible choices (high contrast, clear labels, big targets) help all users, especially in real-world conditions."}
+rubric:
+  en:
+    - "Accessibility fundamentals and key WCAG guidelines learned (contrast, targets, labels, structure, language)"
+    - "Designing for diverse abilities (vision, motor, cognitive) explained"
+    - "Why accessibility is a responsibility and better for everyone explained"
+    - "One screen's contrast checked against WCAG; write-up with examples committed"
+licence: CC-BY-SA-4.0

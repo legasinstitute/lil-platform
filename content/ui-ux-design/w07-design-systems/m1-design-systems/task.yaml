@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create a small design system in Figma: reusable components (e.g. button, card, input) with
+    variants for states/types, and design tokens/styles (colours, type, spacing, radii)
+    referenced across the design, so the product is consistent and fast to build — changing one
+    token (e.g. primary colour) and showing how it updates everywhere, explaining why that's
+    powerful.
+deliverable:
+  en: >-
+    A committed small design system (components with variants + tokens/styles) making the
+    product consistent and scalable. Portfolio piece #19.
+questions:
+  - id: designsystem
+    prompt: {en: "What is a design system?"}
+    guidance: {en: "A set of reusable components and shared styles/tokens a product is built from, so everything stays consistent and new screens are fast to assemble."}
+  - id: components
+    prompt: {en: "What are components and tokens?"}
+    guidance: {en: "Components are reusable UI elements (button, card, input) defined once and reused (with variants for states/types); tokens are shared values (colours, type, spacing) referenced everywhere."}
+  - id: power
+    prompt: {en: "Why is a design system powerful?"}
+    guidance: {en: "Consistency becomes structural (it can't drift — change a token and the whole product updates) and new screens are assembled from components, not redrawn — keeping products coherent as they scale."}
+rubric:
+  en:
+    - "Reusable components created with variants (button, card, input)"
+    - "Design tokens/styles defined (colours, type, spacing, radii) and referenced"
+    - "Small design system assembled (consistent, fast to build)"
+    - "A token change shown propagating everywhere and justified; system committed"
+licence: CC-BY-SA-4.0

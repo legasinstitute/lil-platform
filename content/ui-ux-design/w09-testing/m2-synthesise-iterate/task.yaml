@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Synthesise your usability test findings (patterns across users, prioritised by severity and
+    frequency), decide what to fix and how (addressing the cause of each priority problem), and
+    iterate your design to solve them, showing the before/after improvement — taking the top
+    problem and showing your before/after fix and how it addresses the cause.
+deliverable:
+  en: >-
+    A committed synthesis, iterated design and before/after improvement driven by real usability
+    findings. Portfolio piece #26.
+questions:
+  - id: synthesise
+    prompt: {en: "How do you synthesise test findings?"}
+    guidance: {en: "Gather observations across users, find patterns (problems multiple users hit matter most), and prioritise by severity and frequency — so you fix what most hurts users first."}
+  - id: cause
+    prompt: {en: "Why fix the cause, not the symptom?"}
+    guidance: {en: "A change that addresses why users struggled (e.g. tracking was buried) solves the problem, whereas a surface tweak may leave the real issue; iterating on causes is what improves the design."}
+  - id: loop
+    prompt: {en: "Why is the test-learn-iterate loop central?"}
+    guidance: {en: "Testing finds problems but only iterating fixes them; acting on real behaviour round by round (ideally re-testing) is how products genuinely and measurably get better."}
+rubric:
+  en:
+    - "Test findings synthesised (patterns; prioritised by severity/frequency)"
+    - "What to fix and how decided (addressing causes of priority problems)"
+    - "Design iterated to solve priority problems; before/after improvement shown"
+    - "Top problem's before/after fix (addresses cause) shown; synthesis and iteration committed"
+licence: CC-BY-SA-4.0

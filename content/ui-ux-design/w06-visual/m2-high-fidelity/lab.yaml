@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Polished high-fidelity screens produced (real type, colour, spacing, components, content)"
+  - "Craft applied (precise alignment, consistent spacing, detail)"
+  - "Strict visual consistency across all screens"
+  - "Two screens' consistency demonstrated; high-fidelity screens committed"
+rubric:
+  - {criterion: "Polished high-fidelity screens produced (real type, colour, spacing, components, content)", weight: 25}
+  - {criterion: "Craft applied (precise alignment, consistent spacing, detail)", weight: 25}
+  - {criterion: "Strict visual consistency across all screens", weight: 25}
+  - {criterion: "Two screens' consistency demonstrated; high-fidelity screens committed", weight: 25}

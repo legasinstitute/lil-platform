@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Research synthesised (patterns found)"
+  - "Useful personas created (realistic types: goals, context, frustrations)"
+  - "Needs/goals and a sharp, research-grounded problem defined"
+  - "Problem as a 'how might we' grounded in research; synthesis committed"
+rubric:
+  - {criterion: "Research synthesised (patterns found)", weight: 25}
+  - {criterion: "Useful personas created (realistic types: goals, context, frustrations)", weight: 25}
+  - {criterion: "Needs/goals and a sharp, research-grounded problem defined", weight: 25}
+  - {criterion: "Problem as a 'how might we' grounded in research; synthesis committed", weight: 25}

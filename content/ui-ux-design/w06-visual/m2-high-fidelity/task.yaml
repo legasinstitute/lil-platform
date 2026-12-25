@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce polished high-fidelity screens for your product (real type, colour, spacing,
+    components, content) with craft (precise alignment, consistent spacing, pixel-level detail)
+    and strict visual consistency across all screens (same components/colours/patterns used the
+    same way) — showing two screens side by side and demonstrating their consistency.
+deliverable:
+  en: >-
+    A committed set of polished, consistent, production-quality high-fidelity screens. Portfolio
+    piece #17.
+questions:
+  - id: hifi
+    prompt: {en: "What is high-fidelity UI?"}
+    guidance: {en: "The fully-visual, polished version of a screen — real type, colour, spacing, components, icons and content — looking as it would when shipped."}
+  - id: craft
+    prompt: {en: "What does craft mean in hi-fi design?"}
+    guidance: {en: "Attention to detail: precise alignment, consistent spacing, correct type sizes, pixel-level care — the polish that makes a screen look production-ready."}
+  - id: consistency
+    prompt: {en: "Why is consistency across screens so important?"}
+    guidance: {en: "Using the same components, colours, spacing and patterns the same way everywhere makes the product feel like one coherent thing; inconsistency is the clearest tell of amateur work."}
+rubric:
+  en:
+    - "Polished high-fidelity screens produced (real type, colour, spacing, components, content)"
+    - "Craft applied (precise alignment, consistent spacing, detail)"
+    - "Strict visual consistency across all screens"
+    - "Two screens' consistency demonstrated; high-fidelity screens committed"
+licence: CC-BY-SA-4.0

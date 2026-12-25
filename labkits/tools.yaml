@@ -491,6 +491,11 @@ tools:
     note: "A lightweight MQTT broker for local IoT development. Devices publish telemetry and subscribe to commands through it."
     verify: mosquitto -h
     version_re: "version ([0-9.]+)"
+  figma:
+    name: Figma account
+    purpose: design and prototype user interfaces (industry-standard UI/UX tool, free for individuals)
+    web: 'Create a free account at figma.com (free Starter plan, works in the browser). No install needed; optionally install the desktop app.'
+    verify: null
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -807,3 +812,12 @@ courses:
     later:
       w07:
       - mosquitto
+  ui-ux-design:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - figma
+    - git
+    - github
+    later: {}

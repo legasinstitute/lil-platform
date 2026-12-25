@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Real useful product chosen; real research done"
+  - "Synthesised into personas, needs and a sharp problem"
+  - "Design brief written (users, problem, goals, constraints) grounded in evidence"
+  - "Research behind one goal shown; complete brief package committed"
+rubric:
+  - {criterion: "Real useful product chosen; real research done", weight: 25}
+  - {criterion: "Synthesised into personas, needs and a sharp problem", weight: 25}
+  - {criterion: "Design brief written (users, problem, goals, constraints) grounded in evidence", weight: 25}
+  - {criterion: "Research behind one goal shown; complete brief package committed", weight: 25}

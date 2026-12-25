@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Apply inclusive design to your product: use inclusive design principles (design for the full
+    range of human diversity), recognise who your design might exclude and why (connection,
+    language, age, literacy, device, situation, culture), and design to include them, explaining
+    how it helps the broader user base — identifying one group your product might
+    unintentionally exclude and showing a design change that includes them.
+deliverable:
+  en: >-
+    A committed inclusive design analysis and changes identifying and removing exclusion in your
+    product. Portfolio piece #29.
+questions:
+  - id: inclusive
+    prompt: {en: "How is inclusive design broader than accessibility?"}
+    guidance: {en: "It designs for the full range of human diversity — not just disability, but language, literacy, age, tech familiarity, device, connection, culture and situation — actively removing exclusion."}
+  - id: exclusion
+    prompt: {en: "Why 'recognise exclusion'?"}
+    guidance: {en: "Every design decision can include or exclude people, often unintentionally (assuming fast internet, English, cultural context); asking who you might exclude and why is how you find and fix it."}
+  - id: better
+    prompt: {en: "Why does inclusive design help everyone?"}
+    guidance: {en: "Like accessibility, designing to include more people (clearer language, lighter pages, flexible flows) usually makes the product better for all users and reaches a wider audience."}
+rubric:
+  en:
+    - "Inclusive design principles applied (full range of human diversity)"
+    - "Who the design might exclude recognised and why (connection, language, age, device, situation, culture)"
+    - "Designed to include them; benefit to broader user base explained"
+    - "One excluded group identified with an including change; analysis committed"
+licence: CC-BY-SA-4.0

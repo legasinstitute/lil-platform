@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Test findings synthesised (patterns; prioritised by severity/frequency)"
+  - "What to fix and how decided (addressing causes of priority problems)"
+  - "Design iterated to solve priority problems; before/after improvement shown"
+  - "Top problem's before/after fix (addresses cause) shown; synthesis and iteration committed"
+rubric:
+  - {criterion: "Test findings synthesised (patterns; prioritised by severity/frequency)", weight: 25}
+  - {criterion: "What to fix and how decided (addressing causes of priority problems)", weight: 25}
+  - {criterion: "Design iterated to solve priority problems; before/after improvement shown", weight: 25}
+  - {criterion: "Top problem's before/after fix (addresses cause) shown; synthesis and iteration committed", weight: 25}

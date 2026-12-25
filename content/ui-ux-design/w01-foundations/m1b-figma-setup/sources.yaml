@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Figma — getting started", url: "https://help.figma.com/hc/en-us/categories/360002051613-Get-started", note: "Figma basics."}
+  - {title: "Figma — frames", url: "https://help.figma.com/hc/en-us/articles/360041539473-Frames-in-Figma", note: "Frames/artboards."}
+  - {title: "Figma free plan", url: "https://www.figma.com/pricing/", note: "Free account."}

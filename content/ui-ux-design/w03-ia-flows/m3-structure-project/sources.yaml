@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NN/g — IA + flows", url: "https://www.nngroup.com/topic/information-architecture/", note: "Structure and flows."}
+  - {title: "User flow + IA together", url: "https://www.interaction-design.org/literature/topics/information-architecture", note: "Coherent structure."}
+  - {title: "Mental models", url: "https://www.nngroup.com/articles/mental-models/", note: "Matching users."}

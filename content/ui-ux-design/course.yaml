@@ -1,0 +1,48 @@
+id: ui-ux-design
+title: {en: "UI/UX Design"}
+entry: open
+weeks: 24
+owner: "Design authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group needs products people can actually use — a delivery-tracking app for small traders, internal tools, a customer portal. Mariama Sowe, a product designer in Freetown, takes you on to learn to design them properly. Week by week you design a real product end to end — in Figma, the free industry-standard tool — from user research through structure, wireframes, high-fidelity UI, a design system, an interactive prototype, usability testing, and accessibility, to a complete, tested, portfolio-defining product design."
+nice_work_roles: [UX Design, UI Design, Product Design]
+welcome:
+  en: |-
+    UI/UX design is making products that work for the people who use them — not decorating
+    screens, but solving real problems through interfaces, grounded in research and proven by
+    testing. It's one of the most in-demand, portfolio-driven skills in tech, and it's learnable
+    entirely with a free tool and real practice.
+
+    Over twenty-four weeks you join KFL's design team under Mariama, and you design a real
+    product end to end. You start with foundations — what UX and UI are, and the industry-
+    standard tool, Figma — then user research (understanding real users), information
+    architecture and user flows (structuring the product), wireframing (designing layout fast),
+    interaction design (how it behaves), visual design and UI (making it look as good as it
+    works), design systems (building design that scales), prototyping (making it clickable and
+    real), usability testing (watching real users and improving), and accessibility and
+    inclusive design (making it work for everyone). You finish with a complete capstone product
+    design, presented and defended as a professional case study.
+
+    How you learn: gentle at the start, harder each week, always by designing — real research,
+    real screens, a real design system, a real interactive prototype, real usability tests — all
+    in Figma, which is free for individual use. You'll carry a product from a vague idea to a
+    researched, structured, beautifully designed, tested, accessible, prototyped reality, and
+    build a portfolio of thirty real design artifacts along the way. The core discipline runs
+    through everything: design for users and their goals, grounded in evidence, proven by
+    testing — not personal taste.
+
+    Anyone can push pixels. Few can design a product that genuinely works for real people, prove
+    it with testing, make it accessible to everyone, and defend their decisions with evidence.
+    This course makes you one of them — and gives you the portfolio to show it. Let's design.
+outcomes:
+  en:
+    - "Apply the user-centered design process and mindset."
+    - "Conduct user research and synthesise it into personas, needs and problems."
+    - "Design information architecture and user flows for a product."
+    - "Wireframe and iterate; design interactions and all states."
+    - "Produce polished, consistent high-fidelity UI and a design system."
+    - "Build realistic interactive prototypes in Figma."
+    - "Run usability tests and iterate to demonstrated improvement."
+    - "Design accessible, inclusive products and present a defended case study."
+award: {en: "LIL Certificate: UI/UX Design"}

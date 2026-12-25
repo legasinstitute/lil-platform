@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reusable components created with variants (button, card, input)"
+  - "Design tokens/styles defined (colours, type, spacing, radii) and referenced"
+  - "Small design system assembled (consistent, fast to build)"
+  - "A token change shown propagating everywhere and justified; system committed"
+rubric:
+  - {criterion: "Reusable components created with variants (button, card, input)", weight: 25}
+  - {criterion: "Design tokens/styles defined (colours, type, spacing, radii) and referenced", weight: 25}
+  - {criterion: "Small design system assembled (consistent, fast to build)", weight: 25}
+  - {criterion: "A token change shown propagating everywhere and justified; system committed", weight: 25}

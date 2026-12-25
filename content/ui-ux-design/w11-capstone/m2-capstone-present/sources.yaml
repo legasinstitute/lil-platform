@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "UX portfolios / case studies", url: "https://www.nngroup.com/articles/ux-portfolios/", note: "Case studies."}
+  - {title: "Design critique", url: "https://www.nngroup.com/articles/design-critiques/", note: "Defending design."}
+  - {title: "Presenting design work", url: "https://www.nngroup.com/articles/presenting-ux-work/", note: "Presentation."}

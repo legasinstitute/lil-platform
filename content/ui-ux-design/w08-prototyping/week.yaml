@@ -1,0 +1,5 @@
+id: w08-prototyping
+title: {en: "W8 Prototyping (weeks 15-16)"}
+missions: [m1-prototyping, m2-prototype-polish, m3-prototype-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design your whole product to high fidelity: all key screens fully and consistently, applying
+    the visual fundamentals, keeping strict consistency, using real content, and rendering your
+    states and interactions visually, so it's attractive and usable and looks shippable —
+    presenting your product's key screen as the design's 'hero' and explaining what makes it
+    both attractive and usable.
+deliverable:
+  en: >-
+    A committed complete high-fidelity visual design of the whole product — consistent,
+    attractive, usable, production-quality. Portfolio piece #18.
+questions:
+  - id: complete
+    prompt: {en: "What does designing the whole product to high fidelity mean?"}
+    guidance: {en: "Bringing all key screens to full, polished, consistent visual design with real content and all states/interactions rendered — the complete visual expression of the product."}
+  - id: real
+    prompt: {en: "Why is this where the product becomes real?"}
+    guidance: {en: "Everything from research, structure, flows and interaction is now expressed as one polished, consistent interface that looks like it could ship — the visible, usable product."}
+  - id: portfolio
+    prompt: {en: "Why does this fill a portfolio?"}
+    guidance: {en: "It's the visible proof of design ability — a complete, attractive, usable, consistent product design — built on the sound research-to-interaction foundation beneath it."}
+rubric:
+  en:
+    - "Whole product designed to high fidelity (all key screens, consistent)"
+    - "Visual fundamentals applied; strict consistency; real content"
+    - "States and interactions rendered visually; attractive and usable"
+    - "Hero screen presented (attractive and usable) explained; complete visual design committed"
+licence: CC-BY-SA-4.0

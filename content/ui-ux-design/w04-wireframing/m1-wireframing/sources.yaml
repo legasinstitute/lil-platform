@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NN/g — wireframing", url: "https://www.nngroup.com/articles/wireframes/", note: "Wireframes."}
+  - {title: "Low-fidelity prototyping", url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/", note: "Fidelity levels."}
+  - {title: "Visual hierarchy", url: "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/", note: "Hierarchy in layout."}

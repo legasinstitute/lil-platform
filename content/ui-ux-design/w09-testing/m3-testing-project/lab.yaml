@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Proper usability test run (representative users, realistic tasks)"
+  - "Findings synthesised and prioritised; design iterated to fix priority problems (causes)"
+  - "Improvement demonstrated (re-test or before/after showing fixes solve real problems)"
+  - "Whole cycle summarised (problems, changes, improvement evidence); cycle committed"
+rubric:
+  - {criterion: "Proper usability test run (representative users, realistic tasks)", weight: 25}
+  - {criterion: "Findings synthesised and prioritised; design iterated to fix priority problems (causes)", weight: 25}
+  - {criterion: "Improvement demonstrated (re-test or before/after showing fixes solve real problems)", weight: 25}
+  - {criterion: "Whole cycle summarised (problems, changes, improvement evidence); cycle committed", weight: 25}

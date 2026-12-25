@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Get set up and fluent in Figma: create a free account, navigate it (canvas, frames, layers,
+    properties), create frames and basic shapes/text, and produce a first simple screen (e.g. a
+    basic login or profile screen) — with layers named and grouped tidily.
+deliverable:
+  en: >-
+    A committed first Figma screen (exported or linked) with a setup note, layers organised.
+    Portfolio piece #2.
+questions:
+  - id: figma
+    prompt: {en: "Why learn Figma?"}
+    guidance: {en: "It's the dominant professional UI/UX tool — browser-based, free for individuals, used by most design teams — so fluency in it is both the practical foundation for this course and a directly in-demand skill."}
+  - id: frames
+    prompt: {en: "What is a frame in Figma?"}
+    guidance: {en: "A frame is a screen/artboard — the container for a screen's design; you create frames (e.g. phone-sized) and place elements within them."}
+  - id: layers
+    prompt: {en: "Why organise layers?"}
+    guidance: {en: "The layers panel is your design's structure; naming and grouping layers keeps the file understandable and maintainable — essential as designs grow and when others work on them."}
+rubric:
+  en:
+    - "Figma set up and navigated (canvas, frames, layers, properties)"
+    - "Frames and basic shapes/text created"
+    - "A first simple screen produced"
+    - "Layers named and grouped tidily; file and note committed"
+licence: CC-BY-SA-4.0

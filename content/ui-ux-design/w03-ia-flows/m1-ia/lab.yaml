@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "IA designed (structure, grouping, labels)"
+  - "Grounded in how users think (research), not internal org structure"
+  - "Navigation designed; structure validated with users (card sorting)"
+  - "A user-driven labelling/grouping change explained; IA and findings committed"
+rubric:
+  - {criterion: "IA designed (structure, grouping, labels)", weight: 25}
+  - {criterion: "Grounded in how users think (research), not internal org structure", weight: 25}
+  - {criterion: "Navigation designed; structure validated with users (card sorting)", weight: 25}
+  - {criterion: "A user-driven labelling/grouping change explained; IA and findings committed", weight: 25}

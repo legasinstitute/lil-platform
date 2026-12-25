@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Established UI patterns used appropriately (right pattern for content/task)"
+  - "Layouts serve the task (prominence, clear primary action, prioritised content)"
+  - "Convention followed for standard interactions; innovation only where it helps"
+  - "A followed pattern and a deviation explained; designs committed"
+rubric:
+  - {criterion: "Established UI patterns used appropriately (right pattern for content/task)", weight: 25}
+  - {criterion: "Layouts serve the task (prominence, clear primary action, prioritised content)", weight: 25}
+  - {criterion: "Convention followed for standard interactions; innovation only where it helps", weight: 25}
+  - {criterion: "A followed pattern and a deviation explained; designs committed", weight: 25}

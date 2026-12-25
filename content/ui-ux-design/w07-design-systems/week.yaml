@@ -1,0 +1,5 @@
+id: w07-design-systems
+title: {en: "W7 Design systems (weeks 13-14)"}
+missions: [m1-design-systems, m2-rebuild-with-system, m3-system-project]
+check: week-check.yaml
+module_proof: true

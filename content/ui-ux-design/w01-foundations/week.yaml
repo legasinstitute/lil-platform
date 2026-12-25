@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 Design foundations (weeks 1-2)"}
+missions: [m1-what-is-uxui, m1b-figma-setup, m3-heuristic-eval]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Key screens wireframed at low fidelity (from flows)"
+  - "Focused on layout, content and hierarchy (no colour/fonts/polish)"
+  - "Iterated quickly (alternatives tried, refined)"
+  - "Two alternatives for one screen compared and justified; wireframes committed"
+rubric:
+  - {criterion: "Key screens wireframed at low fidelity (from flows)", weight: 25}
+  - {criterion: "Focused on layout, content and hierarchy (no colour/fonts/polish)", weight: 25}
+  - {criterion: "Iterated quickly (alternatives tried, refined)", weight: 25}
+  - {criterion: "Two alternatives for one screen compared and justified; wireframes committed", weight: 25}

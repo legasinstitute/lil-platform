@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Design systems in practice", url: "https://www.nngroup.com/articles/design-systems-101/", note: "Professional systems."}
+  - {title: "Figma design systems", url: "https://www.figma.com/best-practices/components-styles-and-shared-libraries/", note: "Building in Figma."}
+  - {title: "System documentation", url: "https://www.designsystems.com/", note: "Documenting systems."}

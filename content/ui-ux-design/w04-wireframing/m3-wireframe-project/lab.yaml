@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Whole product's key journeys wireframed end to end"
+  - "Screens work together as coherent journeys with sound patterns/hierarchy"
+  - "Early feedback gathered; iterated to fix flow/layout problems"
+  - "A feedback-driven fix (pre-visual) described; end-to-end wireframes committed"
+rubric:
+  - {criterion: "Whole product's key journeys wireframed end to end", weight: 25}
+  - {criterion: "Screens work together as coherent journeys with sound patterns/hierarchy", weight: 25}
+  - {criterion: "Early feedback gathered; iterated to fix flow/layout problems", weight: 25}
+  - {criterion: "A feedback-driven fix (pre-visual) described; end-to-end wireframes committed", weight: 25}

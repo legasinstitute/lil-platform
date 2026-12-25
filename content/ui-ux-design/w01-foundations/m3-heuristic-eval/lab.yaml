@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Real product evaluated against usability heuristics"
+  - "Problems identified (heuristic, location, severity, user impact)"
+  - "Findings communicated clearly and constructively (problem, impact, fix)"
+  - "Most severe problem analysed in depth; report committed"
+rubric:
+  - {criterion: "Real product evaluated against usability heuristics", weight: 25}
+  - {criterion: "Problems identified (heuristic, location, severity, user impact)", weight: 25}
+  - {criterion: "Findings communicated clearly and constructively (problem, impact, fix)", weight: 25}
+  - {criterion: "Most severe problem analysed in depth; report committed", weight: 25}

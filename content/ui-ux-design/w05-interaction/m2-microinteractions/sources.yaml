@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Microinteractions", url: "https://www.nngroup.com/articles/microinteractions/", note: "Microinteractions."}
+  - {title: "Animation / motion in UX", url: "https://www.nngroup.com/articles/animation-purpose-ux/", note: "Purposeful motion."}
+  - {title: "Functional animation", url: "https://www.nngroup.com/articles/animation-duration/", note: "Subtle, fast."}

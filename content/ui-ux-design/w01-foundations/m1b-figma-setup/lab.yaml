@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Figma set up and navigated (canvas, frames, layers, properties)"
+  - "Frames and basic shapes/text created"
+  - "A first simple screen produced"
+  - "Layers named and grouped tidily; file and note committed"
+rubric:
+  - {criterion: "Figma set up and navigated (canvas, frames, layers, properties)", weight: 25}
+  - {criterion: "Frames and basic shapes/text created", weight: 25}
+  - {criterion: "A first simple screen produced", weight: 25}
+  - {criterion: "Layers named and grouped tidily; file and note committed", weight: 25}

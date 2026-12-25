@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Plan and conduct a small piece of user research (e.g. interviews) with clear goals, using
+    good technique (open non-leading questions, listening, understanding context and goals) and
+    avoiding bias (leading questions, confirmation bias, skewed samples) — writing three good
+    open research questions and explaining why each avoids leading.
+deliverable:
+  en: >-
+    A committed research plan, notes and findings about users' genuine needs, with well-crafted
+    open questions. Portfolio piece #4.
+questions:
+  - id: why
+    prompt: {en: "Why start with user research?"}
+    guidance: {en: "To learn what people actually need, do and struggle with — the evidence design rests on — rather than guessing from assumptions or personal taste."}
+  - id: technique
+    prompt: {en: "What makes research well-conducted?"}
+    guidance: {en: "Open non-leading questions, listening more than talking, understanding context and goals (not just feature requests), and observing real behaviour — revealing genuine needs."}
+  - id: bias
+    prompt: {en: "How do you avoid bias in research?"}
+    guidance: {en: "Avoid leading questions and confirmation bias (hearing what you want), use samples that aren't skewed, and watch what people do, not only what they say."}
+rubric:
+  en:
+    - "User research planned with clear goals"
+    - "Conducted with good technique (open questions, listening, context/goals)"
+    - "Bias avoided (leading, confirmation, skewed samples)"
+    - "Three good open questions explained; plan, notes and needs committed"
+licence: CC-BY-SA-4.0

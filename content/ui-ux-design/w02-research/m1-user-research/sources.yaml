@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NN/g — user interviews", url: "https://www.nngroup.com/articles/user-interviews/", note: "Interview technique."}
+  - {title: "NN/g — research methods", url: "https://www.nngroup.com/articles/which-ux-research-methods/", note: "Choosing methods."}
+  - {title: "Avoiding leading questions", url: "https://www.nngroup.com/articles/leading-questions/", note: "Non-leading questions."}
