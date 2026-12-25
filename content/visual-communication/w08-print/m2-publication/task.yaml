@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a multi-page publication (e.g. brochure, booklet, short report) on a master grid,
+    with consistency across pages (consistent styles for headings/body/captions and consistent
+    page treatments) and clear reader flow and pacing — showing two spreads and explaining how
+    the master grid and consistent styles make them feel like one publication.
+deliverable:
+  en: >-
+    A committed multi-page publication with a master grid, consistent styles and good flow.
+    Portfolio piece #23.
+questions:
+  - id: mastergrid
+    prompt: {en: "What is a master grid and why use one?"}
+    guidance: {en: "The same grid used across all pages so everything aligns consistently — a grid at document scale, giving a multi-page publication underlying order and coherence."}
+  - id: consistency
+    prompt: {en: "How do you keep a publication consistent?"}
+    guidance: {en: "Consistent styles for headings, body and captions throughout (like a design system for the document) and consistent treatments for page types (covers, section openers, content)."}
+  - id: flow
+    prompt: {en: "What does flow mean across pages?"}
+    guidance: {en: "Guiding the reader through the document with clear hierarchy, running order, navigation and pacing — so they move through easily and it feels like one publication, not unrelated pages."}
+rubric:
+  en:
+    - "Multi-page publication designed on a master grid"
+    - "Consistency across pages (consistent styles; consistent page treatments)"
+    - "Reader guided through with clear hierarchy, flow and pacing"
+    - "Two spreads shown as one publication (grid/styles) explained; publication and note committed"
+licence: CC-BY-SA-4.0

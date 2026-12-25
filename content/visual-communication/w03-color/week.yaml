@@ -1,0 +1,5 @@
+id: w03-color
+title: {en: "W3 Colour (weeks 5-6)"}
+missions: [m1-color-theory, m2-color-systems, m3-color-project]
+check: week-check.yaml
+module_proof: true

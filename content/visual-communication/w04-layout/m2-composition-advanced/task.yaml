@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Compose a piece with a clear focal point (one element grabs attention first), deliberate
+    white space (for focus, elegance, grouping — not crowding), and visual flow (leading the eye
+    from the focal point through the design) for impact and clarity — pointing out your focal
+    point and the eye's path and explaining the role of the white space.
+deliverable:
+  en: >-
+    A committed composition with a clear focal point, deliberate white space and guided visual
+    flow. Portfolio piece #11.
+questions:
+  - id: focal
+    prompt: {en: "What is a focal point and why have one?"}
+    guidance: {en: "The element that grabs attention first (via size, contrast, position or isolation); without one a design is flat and unmemorable — it's the entry point that draws the eye in."}
+  - id: whitespace
+    prompt: {en: "Why is white space deliberate, not wasted?"}
+    guidance: {en: "Empty space creates focus, elegance and breathing room and groups/separates content; crowding everything in is an amateur mistake, while generous whitespace marks confident design."}
+  - id: flow
+    prompt: {en: "How does composition guide the eye?"}
+    guidance: {en: "After the focal point grabs attention, the composition leads the eye through the design in a deliberate path (via hierarchy, position, space) — grabbing then guiding, which makes a design striking rather than merely tidy."}
+rubric:
+  en:
+    - "Clear focal point created (grabs attention first)"
+    - "White space used deliberately (focus, elegance, grouping — not crowding)"
+    - "Visual flow composed (eye led from focal point through the design)"
+    - "Focal point, eye-path and white space role explained; composition and note committed"
+licence: CC-BY-SA-4.0

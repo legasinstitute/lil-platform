@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set a piece of type (headline + body paragraph) for excellent readability: control size,
+    leading, measure, tracking and alignment appropriately, and attend to typographic detail
+    (real quotes/apostrophes, proper dashes, consistent spacing) — showing a before (poorly set)
+    and after (well set) of the same text and explaining what you changed and why.
+deliverable:
+  en: >-
+    A committed well-set piece of type with a before/after and rationale for readability and
+    detail. Portfolio piece #5.
+questions:
+  - id: setting
+    prompt: {en: "What does setting type well involve?"}
+    guidance: {en: "Controlling size, leading (line spacing), measure (line length ~45-75 chars), tracking and alignment so the type reads effortlessly — the craft beyond just choosing a typeface."}
+  - id: leading
+    prompt: {en: "Why do leading and measure matter?"}
+    guidance: {en: "Leading too tight is cramped and too loose disconnects lines; a measure too long tires the eye and too short fragments — getting both right makes text comfortable to read."}
+  - id: detail
+    prompt: {en: "Which typographic details mark professional work?"}
+    guidance: {en: "Real quotation marks and apostrophes (not straight quotes), proper dashes, no double spaces, consistent spacing and good hyphenation — small things that separate professional from amateur."}
+rubric:
+  en:
+    - "Type set for excellent readability (headline + body)"
+    - "Size, leading, measure, tracking, alignment controlled appropriately"
+    - "Typographic detail attended to (real quotes, dashes, consistent spacing)"
+    - "Before/after shown and changes explained; set type and note committed"
+licence: CC-BY-SA-4.0

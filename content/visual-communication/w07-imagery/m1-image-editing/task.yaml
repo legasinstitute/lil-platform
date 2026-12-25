@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Prepare an image in GIMP (adjustments, crop, clean up, export correctly), compose and crop
+    it for impact (focal point, rule of thirds, cropping to emphasise), and integrate it into a
+    design so it strengthens the message (right image, well placed) — showing a before/after of
+    your edit and crop and explaining how the crop improves the composition.
+deliverable:
+  en: >-
+    A committed edited image and its integration into a design, with a before/after and
+    rationale. Portfolio piece #19.
+questions:
+  - id: prepare
+    prompt: {en: "What does preparing an image involve?"}
+    guidance: {en: "Basic adjustments (exposure, contrast, colour), cropping, cleaning up distractions, and exporting correctly (right format, resolution) — making it look good and fit the design."}
+  - id: crop
+    prompt: {en: "Why is cropping a compositional decision?"}
+    guidance: {en: "Cropping chooses what to include and how the image is composed (focal point, rule of thirds, emphasis) — it shapes impact, not just trims edges."}
+  - id: integrate
+    prompt: {en: "How should images be integrated?"}
+    guidance: {en: "The right image, well placed, supporting the message — strengthening the design; random or purely decorative images clutter and weaken it."}
+rubric:
+  en:
+    - "Image prepared in GIMP (adjustments, crop, clean-up, correct export)"
+    - "Composed and cropped for impact (focal point, rule of thirds, emphasis)"
+    - "Integrated into a design so it strengthens the message"
+    - "Before/after shown and crop's compositional improvement explained; image and use committed"
+licence: CC-BY-SA-4.0

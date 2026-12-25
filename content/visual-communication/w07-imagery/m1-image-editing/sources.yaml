@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "GIMP photo editing", url: "https://www.gimp.org/tutorials/", note: "Editing in GIMP."}
+  - {title: "Cropping for composition", url: "https://www.canva.com/learn/photo-composition/", note: "Crop and compose."}
+  - {title: "Using images in design", url: "https://www.canva.com/learn/image-use-in-design/", note: "Integrating images."}

@@ -410,6 +410,18 @@
    "kit": "labkit-essentials",
    "later": {}
   },
+  "visual-communication": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "inkscape",
+    "gimp",
+    "git",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "web-development": {
    "before_week_1": [
     "labkit-essentials",
@@ -536,6 +548,16 @@
    "version_re": "([0-9.]+)",
    "winget": "use WSL2 (Ubuntu)"
   },
+  "gimp": {
+   "apt": "gimp",
+   "brew": "--cask gimp",
+   "name": "GIMP (raster image editor)",
+   "note": "Free, open-source, professional raster/photo editor. Raster is pixels \u2014 the right tool for photos and photo-based work.",
+   "purpose": "edit photos and raster images, prepare and compose imagery (professional, free, open-source)",
+   "verify": "gimp --version",
+   "version_re": "GIMP version ([0-9.]+)",
+   "winget": "GIMP.GIMP"
+  },
   "git": {
    "apt": "git",
    "brew": "git",
@@ -571,6 +593,16 @@
    "verify": "godot --version",
    "version_re": "([0-9][0-9.]+)",
    "winget": "GodotEngine.GodotEngine"
+  },
+  "inkscape": {
+   "apt": "inkscape",
+   "brew": "--cask inkscape",
+   "name": "Inkscape (vector graphics editor)",
+   "note": "Free, open-source, professional vector editor. Vector graphics scale to any size without quality loss \u2014 the right tool for logos, icons, type and layout.",
+   "purpose": "design logos, icons, illustration and vector layout (professional, free, open-source)",
+   "verify": "inkscape --version",
+   "version_re": "Inkscape ([0-9.]+)",
+   "winget": "Inkscape.Inkscape"
   },
   "k3d": {
    "apt": "see https://k3d.io/#installation and kubectl install docs",

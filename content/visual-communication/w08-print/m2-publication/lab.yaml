@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multi-page publication designed on a master grid"
+  - "Consistency across pages (consistent styles; consistent page treatments)"
+  - "Reader guided through with clear hierarchy, flow and pacing"
+  - "Two spreads shown as one publication (grid/styles) explained; publication and note committed"
+rubric:
+  - {criterion: "Multi-page publication designed on a master grid", weight: 25}
+  - {criterion: "Consistency across pages (consistent styles; consistent page treatments)", weight: 25}
+  - {criterion: "Reader guided through with clear hierarchy, flow and pacing", weight: 25}
+  - {criterion: "Two spreads shown as one publication (grid/styles) explained; publication and note committed", weight: 25}

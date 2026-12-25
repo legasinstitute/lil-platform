@@ -49,19 +49,13 @@ paths:
   title: Visual Communication and AI-Assisted Design
   school: Digital Business and Creative
   entry: foundations
-  status: coming
-  weeks: 16
+  status: open
+  weeks: 24
   summary: Design judgement, brand systems and responsible AI image workflows.
-  planned:
-  - Design principles
-  - Colour, type and layout
-  - Raster editing (GIMP and Krita)
-  - Vector and logos (Inkscape)
-  - Brand systems
-  - AI image workflows and ethics
-  - Print and social formats
-  - Client briefs and critique
   capstone: 'KFL rebrand kit: logo, guidelines and templates.'
+  courses:
+  - computing-core
+  - visual-communication
 - id: ui-ux-design
   title: UI and UX Design
   school: Digital Business and Creative

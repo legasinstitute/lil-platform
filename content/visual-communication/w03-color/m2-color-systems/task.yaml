@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a colour system from your palette (roles: primary, secondary, accent, neutrals,
+    semantic), apply it in sensible proportion (e.g. ~60/30/10, mostly neutral with colour for
+    impact), and apply it consistently across a small design (same colours, same way) — showing
+    the system applied and explaining the proportion (why most is neutral, where the accent
+    goes).
+deliverable:
+  en: >-
+    A committed colour system (roles + proportions) applied consistently across a design.
+    Portfolio piece #8.
+questions:
+  - id: system
+    prompt: {en: "What makes a palette a colour system?"}
+    guidance: {en: "Colours with defined roles (primary, secondary, accent, neutrals, semantic) applied consistently — so colour is a controlled, reusable tool, not loose decoration."}
+  - id: proportion
+    prompt: {en: "Why does proportion matter (60/30/10)?"}
+    guidance: {en: "Most of a good design is neutral/dominant with colour used sparingly for impact; using every colour brightly at once is the amateur tell — proportion gives colour its power."}
+  - id: consistency
+    prompt: {en: "Why apply colour consistently?"}
+    guidance: {en: "The same colours used the same way throughout make a design feel unified and professional, and in a real brand the system is reusable across pieces — like design tokens."}
+rubric:
+  en:
+    - "Colour system built (roles: primary, secondary, accent, neutrals, semantic)"
+    - "Applied in sensible proportion (~60/30/10; mostly neutral, colour for impact)"
+    - "Applied consistently across a small design"
+    - "Proportion explained (neutral-dominant, accent placement); system and application committed"
+licence: CC-BY-SA-4.0

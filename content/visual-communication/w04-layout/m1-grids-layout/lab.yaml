@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Layout built on a grid (columns, margins; elements aligned)"
+  - "Elements aligned and balanced (clean alignment, distributed weight)"
+  - "Clear flow created (eye guided through content in order)"
+  - "Layout shown with grid; alignment and flow explained; layout and note committed"
+rubric:
+  - {criterion: "Layout built on a grid (columns, margins; elements aligned)", weight: 25}
+  - {criterion: "Elements aligned and balanced (clean alignment, distributed weight)", weight: 25}
+  - {criterion: "Clear flow created (eye guided through content in order)", weight: 25}
+  - {criterion: "Layout shown with grid; alignment and flow explained; layout and note committed", weight: 25}

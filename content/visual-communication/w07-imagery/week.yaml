@@ -1,0 +1,5 @@
+id: w07-imagery
+title: {en: "W7 Imagery and iconography (weeks 13-14)"}
+missions: [m1-image-editing, m2-icons-illustration, m3-imagery-project]
+check: week-check.yaml
+module_proof: true

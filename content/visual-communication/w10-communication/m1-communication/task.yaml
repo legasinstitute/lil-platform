@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a piece for a specific communication goal and audience (what they should
+    understand/feel/do; who they are), making the message clear (unmistakable main point),
+    compelling (right tone/imagery/type) and appropriate (fits the audience), and judge the
+    design by whether it communicates (ideally test with someone in the audience) — stating the
+    one key message and showing how the design makes it unmistakable.
+deliverable:
+  en: >-
+    A committed piece designed for a specific communication goal and audience, with an
+    evaluation of whether it communicates. Portfolio piece #28.
+questions:
+  - id: communicate
+    prompt: {en: "What is the purpose of graphic design?"}
+    guidance: {en: "Communication — a design succeeds if its intended message reaches and moves its intended audience; that, not mere appearance, is what design is for."}
+  - id: clear
+    prompt: {en: "What makes a message land?"}
+    guidance: {en: "Being clear (the main point unmistakable, not buried), compelling (right tone, imagery, type, colour for the message and audience), and appropriate (fitting the audience's context and culture)."}
+  - id: judge
+    prompt: {en: "How should a design be judged?"}
+    guidance: {en: "By whether it communicates its message to its audience — not whether it looks nice; a beautiful design that confuses has failed, a plainer one that lands has succeeded (best tested with the audience)."}
+rubric:
+  en:
+    - "Piece designed for a specific communication goal and audience"
+    - "Message clear (unmistakable), compelling (right tone/imagery/type) and appropriate (fits audience)"
+    - "Design judged by whether it communicates (ideally audience-tested)"
+    - "Key message stated and shown made unmistakable; piece and evaluation committed"
+licence: CC-BY-SA-4.0

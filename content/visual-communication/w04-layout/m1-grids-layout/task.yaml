@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a layout on a grid (columns, margins) with elements aligned to it, aligned and
+    balanced (clean alignment, distributed visual weight) and with clear flow (guiding the eye
+    through the content in order) — showing the layout with the grid visible and explaining how
+    alignment and flow guide the reader.
+deliverable:
+  en: >-
+    A committed grid-based layout with alignment, balance and flow, shown with its grid.
+    Portfolio piece #10.
+questions:
+  - id: grid
+    prompt: {en: "Why use a grid?"}
+    guidance: {en: "It's an underlying structure (columns, margins) that elements align to, giving a layout invisible order and consistency — most professional layouts sit on a grid."}
+  - id: alignment
+    prompt: {en: "Why does alignment matter so much?"}
+    guidance: {en: "Elements lined up to the grid and each other create cleanliness and connection; misalignment is one of the most common amateur tells."}
+  - id: flow
+    prompt: {en: "What is flow in a layout?"}
+    guidance: {en: "Guiding the reader's eye through the content in the intended order — via hierarchy, position and whitespace — so the design leads rather than confuses."}
+rubric:
+  en:
+    - "Layout built on a grid (columns, margins; elements aligned)"
+    - "Elements aligned and balanced (clean alignment, distributed weight)"
+    - "Clear flow created (eye guided through content in order)"
+    - "Layout shown with grid; alignment and flow explained; layout and note committed"
+licence: CC-BY-SA-4.0

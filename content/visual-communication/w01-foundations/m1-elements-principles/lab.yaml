@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Elements and principles learned (named correctly)"
+  - "A real design analysed using them (present and missing)"
+  - "How principles create/fail hierarchy and order explained"
+  - "A weak design explained via the principles; analysis committed"
+rubric:
+  - {criterion: "Elements and principles learned (named correctly)", weight: 25}
+  - {criterion: "A real design analysed using them (present and missing)", weight: 25}
+  - {criterion: "How principles create/fail hierarchy and order explained", weight: 25}
+  - {criterion: "A weak design explained via the principles; analysis committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Simple composition created in the tools"
+  - "Principles deliberately used (hierarchy, contrast, alignment, whitespace)"
+  - "Critiqued against the principles and improved (first vs better shown)"
+  - "Three deliberate choices and their principles explained; composition and critique committed"
+rubric:
+  - {criterion: "Simple composition created in the tools", weight: 25}
+  - {criterion: "Principles deliberately used (hierarchy, contrast, alignment, whitespace)", weight: 25}
+  - {criterion: "Critiqued against the principles and improved (first vs better shown)", weight: 25}
+  - {criterion: "Three deliberate choices and their principles explained; composition and critique committed", weight: 25}

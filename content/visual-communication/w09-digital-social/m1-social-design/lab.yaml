@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Graphics designed to correct platform formats/sizes"
+  - "Designed for the feed (grabs attention fast, reads at a glance; bold, high-contrast, focal point)"
+  - "Legible at small size and on-brand"
+  - "Thumbnail-size test shown working and scroll-stopping/legibility explained; graphics and note committed"
+rubric:
+  - {criterion: "Graphics designed to correct platform formats/sizes", weight: 25}
+  - {criterion: "Designed for the feed (grabs attention fast, reads at a glance; bold, high-contrast, focal point)", weight: 25}
+  - {criterion: "Legible at small size and on-brand", weight: 25}
+  - {criterion: "Thumbnail-size test shown working and scroll-stopping/legibility explained; graphics and note committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Learn typography fundamentals (type anatomy; classification — serif, sans, display, script,
+    monospace — and what each connotes), choose a typeface for a specific purpose/message and
+    justify it, and pair typefaces well (contrast but harmony; headline + body) — picking a
+    wrong typeface for a given message, explaining why it's wrong, and choosing a better one.
+deliverable:
+  en: >-
+    A committed set of type choices and a pairing with rationale, suited to a purpose. Portfolio
+    piece #4.
+questions:
+  - id: classification
+    prompt: {en: "What are the main type classifications and their feel?"}
+    guidance: {en: "Serif (traditional/formal/editorial), sans-serif (clean/modern), display (decorative, headlines only), script, monospace — each connoting a different personality that must fit the message."}
+  - id: choose
+    prompt: {en: "How do you choose a typeface?"}
+    guidance: {en: "By purpose and message — the typeface carries personality and must fit the context (a playful display face is wrong for a legal document) while remaining legible."}
+  - id: pair
+    prompt: {en: "What makes a good type pairing?"}
+    guidance: {en: "Typefaces that have enough contrast to be distinct (often one for headlines, one for body) yet harmony to belong together — not clashing, not too similar."}
+rubric:
+  en:
+    - "Type anatomy and classification learned (what each connotes)"
+    - "A typeface chosen for a specific purpose/message and justified"
+    - "Typefaces paired well (contrast but harmony; headline + body)"
+    - "A wrong typeface diagnosed and a better one chosen; choices and rationale committed"
+licence: CC-BY-SA-4.0

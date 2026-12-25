@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Small campaign designed around a real, worthwhile message (coordinated pieces)"
+  - "Communicates clearly, persuades honestly (ethical), fits the audience"
+  - "Designed for real impact; cohesive (one campaign); applies all craft"
+  - "Aimed real-world change stated and honest persuasion shown; campaign and note committed"
+rubric:
+  - {criterion: "Small campaign designed around a real, worthwhile message (coordinated pieces)", weight: 25}
+  - {criterion: "Communicates clearly, persuades honestly (ethical), fits the audience", weight: 25}
+  - {criterion: "Designed for real impact; cohesive (one campaign); applies all craft", weight: 25}
+  - {criterion: "Aimed real-world change stated and honest persuasion shown; campaign and note committed", weight: 25}

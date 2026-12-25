@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Design ethics examined (honesty, dark patterns, fair representation, truthful info design, impact)"
+  - "Deception/manipulation identified and an honest alternative designed"
+  - "The responsibility of design's persuasive power explained"
+  - "A deceptive design redesigned honestly and its unethical aspects explained; analysis committed"
+rubric:
+  - {criterion: "Design ethics examined (honesty, dark patterns, fair representation, truthful info design, impact)", weight: 25}
+  - {criterion: "Deception/manipulation identified and an honest alternative designed", weight: 25}
+  - {criterion: "The responsibility of design's persuasive power explained", weight: 25}
+  - {criterion: "A deceptive design redesigned honestly and its unethical aspects explained; analysis committed", weight: 25}

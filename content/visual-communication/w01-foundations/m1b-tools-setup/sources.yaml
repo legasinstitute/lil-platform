@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Inkscape — getting started", url: "https://inkscape.org/learn/", note: "Vector tool."}
+  - {title: "GIMP — getting started", url: "https://www.gimp.org/tutorials/", note: "Raster tool."}
+  - {title: "Vector vs raster", url: "https://vector-conversions.com/vectorizing/raster_vs_vector.html", note: "The distinction."}

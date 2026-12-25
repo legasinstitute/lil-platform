@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone professionally: the brand's story and strategy, the
+    identity and campaign (shown well across media), the thinking behind key decisions (grounded
+    in the brand's meaning and communication goal, not taste), and the craft; defend your
+    choices under questioning (why, how they serve the brand/audience, hardest problem, what
+    you'd refine) with reasoning — presenting the reasoning you'd defend your single most
+    important decision with to a client.
+deliverable:
+  en: >-
+    A committed professional presentation/case of the capstone plus a delivered or recorded
+    defence, grounding decisions in meaning and communication. Capstone deliverable, part 2.
+questions:
+  - id: present
+    prompt: {en: "How do you present a design body of work?"}
+    guidance: {en: "As a professional case: the brand's story and strategy, the identity and campaign shown well across media, the thinking behind key decisions, and the craft — telling the whole story, not just showing images."}
+  - id: reasoning
+    prompt: {en: "Why ground decisions in meaning, not taste?"}
+    guidance: {en: "Decisions explained by the brand's meaning and the communication goal are defensible and professional; 'because I liked it' is not — clients, critiques and interviews demand reasoning."}
+  - id: career
+    prompt: {en: "Why is presenting and defending so important?"}
+    guidance: {en: "A designer's work is only as strong as their ability to present and defend it; this communication skill is what clients, interviews and critiques demand, and what turns design skill into a career."}
+rubric:
+  en:
+    - "Capstone presented professionally (brand story/strategy, identity and campaign, decisions, craft)"
+    - "Key decisions' thinking explained (grounded in brand meaning and communication goal, not taste)"
+    - "Choices defended under questioning (why, how it serves brand/audience, hardest problem, refinements)"
+    - "Most important decision's reasoning presented as to a client; presentation delivered and committed"
+licence: CC-BY-SA-4.0

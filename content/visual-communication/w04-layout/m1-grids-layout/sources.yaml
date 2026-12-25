@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Grids in design", url: "https://www.interaction-design.org/literature/topics/grids", note: "Grid systems."}
+  - {title: "Alignment", url: "https://www.canva.com/learn/the-golden-ratio/", note: "Alignment and balance."}
+  - {title: "Layout and flow", url: "https://www.smashingmagazine.com/2017/12/building-better-ui-designs-layout-grids/", note: "Layout."}

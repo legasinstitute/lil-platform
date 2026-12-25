@@ -1,0 +1,5 @@
+id: w08-print
+title: {en: "W8 Print and publication design (weeks 15-16)"}
+missions: [m1-print-fundamentals, m2-publication, m3-print-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a complete print publication (brochure, booklet, report) for a real KFL purpose, on-
+    brand, beautifully designed (layout, type, colour, composition, imagery across all pages)
+    and fully production-ready (bleed, margins, CMYK, 300 DPI), exported as a true print-ready
+    PDF — confirming the file is production-ready and explaining why both beauty and technical
+    correctness are required.
+deliverable:
+  en: >-
+    A committed complete print publication, beautifully designed and production-ready, with a
+    true print-ready file. Portfolio piece #24.
+questions:
+  - id: both
+    prompt: {en: "Why must print work be beautiful AND production-ready?"}
+    guidance: {en: "A gorgeous design with no bleed is unprintable; a technically perfect but ugly one is pointless — real print design must be both well-designed and technically correct to be usable."}
+  - id: productionready
+    prompt: {en: "What makes a file production-ready?"}
+    guidance: {en: "Correct bleed and margins, CMYK colour, 300 DPI images, and export as a proper print-ready PDF (fonts embedded/outlined, correct size) — so a printer can actually produce it."}
+  - id: deliverable
+    prompt: {en: "Why is a printable publication a professional deliverable?"}
+    guidance: {en: "It demonstrates you can deliver finished print work a printer could actually run — beautiful and technically correct — which is what real print design produces."}
+rubric:
+  en:
+    - "Complete print publication designed for a real purpose, on-brand"
+    - "Beautifully designed (layout, type, colour, composition, imagery across pages)"
+    - "Fully production-ready (bleed, margins, CMYK, 300 DPI); true print-ready PDF exported"
+    - "File confirmed production-ready; why beauty + correctness required explained; publication and file committed"
+licence: CC-BY-SA-4.0

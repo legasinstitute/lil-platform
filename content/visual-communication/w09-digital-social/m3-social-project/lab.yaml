@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete campaign kit designed (graphics across key formats) for a promotion"
+  - "Consistent and on-brand (one cohesive campaign look, clearly the brand)"
+  - "Reusable template included (scalable/extensible)"
+  - "Kit shown across formats and cohesion/extensibility explained; campaign kit committed"
+rubric:
+  - {criterion: "Complete campaign kit designed (graphics across key formats) for a promotion", weight: 25}
+  - {criterion: "Consistent and on-brand (one cohesive campaign look, clearly the brand)", weight: 25}
+  - {criterion: "Reusable template included (scalable/extensible)", weight: 25}
+  - {criterion: "Kit shown across formats and cohesion/extensibility explained; campaign kit committed", weight: 25}

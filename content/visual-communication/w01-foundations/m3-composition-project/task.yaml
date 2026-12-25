@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create a simple composition (quote graphic, simple poster, title card) in your tools that
+    deliberately uses the principles (clear hierarchy, intentional contrast, alignment,
+    whitespace), then critique it against the principles and improve it (show first vs better) —
+    explaining three deliberate design choices you made and which principle each serves.
+deliverable:
+  en: >-
+    A committed first composition made deliberately with the principles, plus a self-critique
+    and improvement. Portfolio piece #3.
+questions:
+  - id: deliberate
+    prompt: {en: "What makes a composition designed rather than arranged?"}
+    guidance: {en: "Every choice (what dominates, what contrasts, what aligns, where the space goes) is made deliberately for a reason via the principles — not by accident or luck."}
+  - id: hierarchy
+    prompt: {en: "Why does hierarchy matter in a composition?"}
+    guidance: {en: "It guides the eye to what matters most first (one thing dominates), making the piece clear and purposeful rather than a flat, confusing field of equal elements."}
+  - id: critique
+    prompt: {en: "Why critique and improve your own work?"}
+    guidance: {en: "The make-critique-improve habit — judging your work against the principles and refining it — is how designers raise quality; the first attempt is rarely the best."}
+rubric:
+  en:
+    - "Simple composition created in the tools"
+    - "Principles deliberately used (hierarchy, contrast, alignment, whitespace)"
+    - "Critiqued against the principles and improved (first vs better shown)"
+    - "Three deliberate choices and their principles explained; composition and critique committed"
+licence: CC-BY-SA-4.0

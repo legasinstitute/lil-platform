@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build complete brand guidelines: the logo (variations, clear space, minimum size, don'ts),
+    colours (exact values HEX/RGB/CMYK and roles/proportions), typography (typefaces and usage),
+    imagery/graphic style, usage do's and don'ts, and example applications so it's clearly
+    usable — writing one clear logo 'don't' and explaining what misuse it prevents and why that
+    matters.
+deliverable:
+  en: >-
+    A committed complete, usable brand guidelines document making the identity reproducible by
+    anyone. Portfolio piece #17.
+questions:
+  - id: guidelines
+    prompt: {en: "What do brand guidelines do?"}
+    guidance: {en: "They specify exactly how to apply a brand (logo rules, colours, type, imagery, do's and don'ts) so anyone can reproduce it correctly and consistently — turning assets into a reproducible system."}
+  - id: logorules
+    prompt: {en: "What logo rules do guidelines include?"}
+    guidance: {en: "The variations, how to use it, clear space (keep-out zone), minimum size, and don'ts (don't stretch, recolour, crowd or alter it) — protecting the mark's integrity."}
+  - id: why
+    prompt: {en: "Why are guidelines essential?"}
+    guidance: {en: "Consistency can't depend on one designer's memory; guidelines keep a brand coherent across everyone who touches it and over time — every real brand has them, making this a core deliverable."}
+rubric:
+  en:
+    - "Complete brand guidelines built (logo rules, colours with values/roles, typography, imagery/style)"
+    - "How to apply the brand consistently specified (do's and don'ts)"
+    - "Example applications included (clearly usable)"
+    - "One logo 'don't' written and its prevented misuse explained; guidelines committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Apply colour theory: build a harmonious palette using a colour harmony (complementary,
+    analogous, triadic, monochromatic), use colour meaning/emotion purposefully (noting cultural
+    variation), and ensure contrast and accessibility (legible text; not colour-alone for
+    meaning) — committing a palette (primary/secondary/neutral) with rationale and contrast
+    checks, explaining the harmony and one colour's meaning, and showing a contrast check.
+deliverable:
+  en: >-
+    A committed harmonious, meaningful, accessible palette with rationale and contrast checks.
+    Portfolio piece #7.
+questions:
+  - id: harmony
+    prompt: {en: "What are colour harmonies?"}
+    guidance: {en: "Principled ways to pick colours that work together — complementary (opposite, high contrast), analogous (adjacent, harmonious), triadic, monochromatic — giving palettes that feel intentional, not random."}
+  - id: meaning
+    prompt: {en: "How does colour carry meaning?"}
+    guidance: {en: "Colours have emotional and cultural associations (red: energy/warning, blue: trust/calm); using them purposefully strengthens the message, but meanings vary by culture so they must be chosen mindfully."}
+  - id: contrast
+    prompt: {en: "Why do contrast and accessibility matter in colour?"}
+    guidance: {en: "Text needs enough contrast against its background to be legible (a measurable concern), and meaning must never rely on colour alone (for colour-blind users) — accessibility is part of good colour use."}
+rubric:
+  en:
+    - "Harmonious palette built using a colour harmony"
+    - "Colour meaning/emotion used purposefully (cultural variation noted)"
+    - "Contrast and accessibility ensured (legible text; not colour-alone)"
+    - "Harmony, a meaning choice, and a contrast check shown; palette and rationale committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a real logo through a proper process (understand the brand, sketch many concepts,
+    refine the strongest): make it simple, memorable, appropriate, versatile (works small/large,
+    one-colour, light/dark) and timeless, delivered as a clean vector mark (Inkscape) with
+    versatility shown — and show it working at a tiny size and in one colour, explaining why
+    simplicity made that possible.
+deliverable:
+  en: >-
+    A committed logo (concepts + refined vector mark) that is simple, memorable, versatile, with
+    versatility demonstrated. Portfolio piece #13.
+questions:
+  - id: principles
+    prompt: {en: "What makes a logo effective?"}
+    guidance: {en: "Simple (recognisable, reproducible at any size), memorable, appropriate (fits the brand), versatile (works small/large, one-colour, light/dark) and timeless — not trend-chasing."}
+  - id: process
+    prompt: {en: "What's the professional logo process?"}
+    guidance: {en: "Understand the brand, sketch many concepts (quantity first — don't marry the first idea), then develop and refine the strongest into a clean vector mark that scales."}
+  - id: vector
+    prompt: {en: "Why deliver a logo as vector?"}
+    guidance: {en: "Vector scales to any size without quality loss, so the logo stays crisp from a tiny favicon to a billboard — essential for a mark that must work everywhere."}
+rubric:
+  en:
+    - "Logo designed through a proper process (many concepts, refined)"
+    - "Simple, memorable, appropriate, versatile and timeless"
+    - "Delivered as a clean vector mark with versatility shown (small, one-colour, light/dark)"
+    - "Tiny-size/one-colour use shown and simplicity explained; logo and note committed"
+licence: CC-BY-SA-4.0

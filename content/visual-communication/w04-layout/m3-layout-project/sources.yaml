@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Poster design", url: "https://www.canva.com/learn/poster-design/", note: "Posters/flyers."}
+  - {title: "Integrating fundamentals", url: "https://www.interaction-design.org/literature/topics/graphic-design", note: "Graphic design."}
+  - {title: "Layout + composition", url: "https://www.smashingmagazine.com/2017/12/building-better-ui-designs-layout-grids/", note: "Integration."}

@@ -1,0 +1,5 @@
+id: w04-layout
+title: {en: "W4 Layout and composition (weeks 7-8)"}
+missions: [m1-grids-layout, m2-composition-advanced, m3-layout-project]
+check: week-check.yaml
+module_proof: true

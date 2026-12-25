@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up Inkscape (vector) and GIMP (raster), learn to navigate each (canvas, tools, layers),
+    explain the vector-vs-raster distinction and when to use each, and produce a first simple
+    graphic (e.g. a shape-based composition in Inkscape) — showing what happens when you scale a
+    vector vs a raster graphic up and why it matters for logos.
+deliverable:
+  en: >-
+    A committed first simple graphic in Inkscape (exported) with a note on the tools and vector
+    vs raster. Portfolio piece #2.
+questions:
+  - id: tools
+    prompt: {en: "What are Inkscape and GIMP?"}
+    guidance: {en: "Free, professional, open-source design tools: Inkscape is a vector editor (scalable shapes/paths — logos, illustration, layout); GIMP is a raster editor (pixels — photos, textures)."}
+  - id: vectorraster
+    prompt: {en: "What's the vector-vs-raster distinction?"}
+    guidance: {en: "Vector graphics are scalable shapes/paths that stay crisp at any size (logos, type, icons); raster graphics are pixels for photographic content; using the wrong one (e.g. a raster logo) causes blurring when scaled."}
+  - id: free
+    prompt: {en: "Why do free tools matter?"}
+    guidance: {en: "Inkscape and GIMP are professional-grade and free, so you can build and do real graphic design work at no cost — accessible, capable, and enough for everything this course teaches."}
+rubric:
+  en:
+    - "Inkscape and GIMP set up and navigated (canvas, tools, layers)"
+    - "Vector-vs-raster distinction and when to use each explained"
+    - "First simple graphic produced (e.g. in Inkscape)"
+    - "Vector vs raster scaling shown and why it matters for logos; file and note committed"
+licence: CC-BY-SA-4.0

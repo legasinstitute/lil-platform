@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design for print correctly: set up bleed, margins/safe area and document size, use CMYK
+    colour and 300 DPI resolution, and prepare a print-ready file (PDF with bleed, CMYK, fonts
+    embedded/outlined) — explaining what bleed is and what goes wrong without it, and why CMYK
+    matters versus RGB.
+deliverable:
+  en: >-
+    A committed print-ready file with correct bleed/margins/CMYK/resolution and a note on print
+    production. Portfolio piece #22.
+questions:
+  - id: bleed
+    prompt: {en: "What is bleed and why is it needed?"}
+    guidance: {en: "Extending edge-reaching colour/images ~3mm beyond the trim line, because cutting isn't perfectly precise; without bleed you get white slivers at the edges."}
+  - id: cmyk
+    prompt: {en: "Why design in CMYK for print?"}
+    guidance: {en: "Print uses CMYK inks, not screen's RGB; designing/exporting in CMYK means colours print as expected, since many bright RGB colours can't be reproduced in CMYK and will shift."}
+  - id: resolution
+    prompt: {en: "Why does resolution matter for print?"}
+    guidance: {en: "Print needs 300 DPI images; screen-resolution 72 DPI images look pixelated in print — so images must be high enough resolution for the printed size."}
+rubric:
+  en:
+    - "Print setup correct (bleed, margins/safe area, document size)"
+    - "CMYK colour and 300 DPI resolution used appropriately"
+    - "Print-ready file prepared (PDF with bleed, CMYK, fonts embedded/outlined)"
+    - "Bleed explained (and failure without it) and CMYK vs RGB explained; print-ready file committed"
+licence: CC-BY-SA-4.0

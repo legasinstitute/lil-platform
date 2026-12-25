@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete poster/flyer designed for a real purpose"
+  - "Type, colour system, grid layout and composition integrated"
+  - "Both striking (grabs attention) and clear (message/action lands)"
+  - "How each fundamental contributes explained; finished piece and note committed"
+rubric:
+  - {criterion: "Complete poster/flyer designed for a real purpose", weight: 25}
+  - {criterion: "Type, colour system, grid layout and composition integrated", weight: 25}
+  - {criterion: "Both striking (grabs attention) and clear (message/action lands)", weight: 25}
+  - {criterion: "How each fundamental contributes explained; finished piece and note committed", weight: 25}
