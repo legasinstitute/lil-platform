@@ -24,6 +24,8 @@ urlpatterns = [
     path("learners/<str:number>/", views.learner_detail, name="learner_detail"),
     path("learners/<str:number>/exempt/", views.learner_exempt, name="learner_exempt"),
     path("learners/<str:number>/moodle/", views.learner_moodle, name="learner_moodle"),
+    path("grading/", views.grading_queue, name="grading"),
+    path("grading/<int:sub_id>/", views.grade_submission, name="grade_submission"),
 
     path("academics/", views.academics_list, name="academics"),
     path("academics/<slug:pid>/", views.academics_path, name="academics_path"),

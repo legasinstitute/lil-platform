@@ -5,6 +5,7 @@ from . import catalogue, perms
 NAV = [
     ("people", "people", "People"),
     ("learners", "learners", "Learners"),
+    ("learners", "grading", "Grading"),
     ("academics", "academics", "Academics"),
     ("tutors", "tutors", "Tutors"),
     ("cohorts", "cohorts", "Cohorts"),

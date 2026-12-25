@@ -1008,3 +1008,61 @@ def internal_console_analytics(request):
         },
         "by_course": courses, "by_path": paths, "cohorts": cohorts, "signups": signups,
     })
+
+
+# --- Hands-on task submissions: learner submits, tutor grades via the Console (ADR 0004) ---
+@onboarded_required
+def submit_task(request, course_id, module_id):
+    if not catalogue.by_id(course_id):
+        raise Http404
+    existing = request.student.submissions.filter(course_id=course_id, module_id=module_id).first()
+    if request.method == "POST":
+        from .models import TaskSubmission
+        answers = {k[2:]: v for k, v in request.POST.items() if k.startswith("a_")}
+        TaskSubmission.objects.create(
+            student=request.student, course_id=course_id, module_id=module_id,
+            deliverable_url=request.POST.get("deliverable_url", "").strip(),
+            notes=request.POST.get("notes", "").strip(), answers=answers)
+        messages.success(request, "Submitted for review. Your tutor will grade it.")
+        return redirect("course_detail", course_id=course_id)
+    return render(request, "students/submit_task.html",
+                  {"course_id": course_id, "module_id": module_id, "existing": existing})
+
+
+@require_GET
+def internal_console_submissions(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import TaskSubmission
+    qs = TaskSubmission.objects.select_related("student", "student__user")
+    status = request.GET.get("status")
+    if status:
+        qs = qs.filter(status=status)
+    rows = [{"id": s.pk, "student": s.student.display_name, "student_number": s.student.student_number,
+             "course": s.course_id, "module": s.module_id, "deliverable_url": s.deliverable_url,
+             "notes": s.notes, "answers": s.answers, "status": s.status, "grade_notes": s.grade_notes,
+             "graded_by": s.graded_by, "submitted_at": s.submitted_at.isoformat()}
+            for s in qs[:200]]
+    return JsonResponse({"submissions": rows})
+
+
+@csrf_exempt
+@require_POST
+def internal_console_submission_grade(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import TaskSubmission
+    b = json.loads(request.body or "{}")
+    s = TaskSubmission.objects.filter(pk=b.get("id")).first()
+    if not s:
+        return JsonResponse({"ok": False, "error": "no such submission"}, status=404)
+    result = b.get("result")
+    if result not in ("passed", "revise"):
+        return JsonResponse({"ok": False, "error": "result must be passed or revise"}, status=400)
+    s.status = result
+    s.grade_notes = b.get("notes", "")
+    s.graded_by = b.get("by", "console")
+    s.graded_at = timezone.now()
+    s.save(update_fields=["status", "grade_notes", "graded_by", "graded_at"])
+    AuditEvent.objects.create(actor=s.graded_by, action=f"task_{result}", student=s.student)
+    return JsonResponse({"ok": True, "id": s.pk, "status": s.status})

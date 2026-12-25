@@ -71,3 +71,11 @@ class PortalAdapter(Adapter):
             return portal_client.tutor_unassign(change.after.get("assignment_id"))
         except portal_client.PortalUnavailable as e:
             raise AdapterError(f"portal unreachable: {e}") from e
+
+    def _submission_grade(self, change):
+        a = change.after
+        try:
+            return portal_client.submission_grade(a.get("id"), a.get("result"), a.get("notes", ""),
+                                                  a.get("by", "console"))
+        except portal_client.PortalUnavailable as e:
+            raise AdapterError(f"portal unreachable: {e}") from e

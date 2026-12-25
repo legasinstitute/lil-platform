@@ -413,3 +413,29 @@ class Announcement(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class TaskSubmission(models.Model):
+    """A learner's submission for a hands-on graded task (see content task.yaml). A tutor grades it
+    pass or revise; a pass is what completes the module's assessment."""
+
+    STATUS = [("submitted", "Submitted"), ("passed", "Passed"), ("revise", "Needs revision")]
+
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="submissions")
+    course_id = models.CharField(max_length=60)
+    module_id = models.CharField(max_length=80)
+    deliverable_url = models.URLField(blank=True)
+    notes = models.TextField(blank=True, help_text="The learner's notes about their work.")
+    answers = models.JSONField(default=dict, blank=True, help_text="Answers to the task's questions.")
+    status = models.CharField(max_length=10, choices=STATUS, default="submitted")
+    grade_notes = models.TextField(blank=True)
+    graded_by = models.CharField(max_length=254, blank=True)
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    graded_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-submitted_at"]
+        indexes = [models.Index(fields=["status"]), models.Index(fields=["course_id", "module_id"])]
+
+    def __str__(self):
+        return f"{self.student.student_number} {self.course_id}/{self.module_id} [{self.status}]"

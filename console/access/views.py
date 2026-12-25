@@ -639,3 +639,35 @@ def setting_delete(request, key):
         audit.record(request.person.email, "console.settings.delete", key, {}, _ip(request))
         messages.success(request, f"Setting '{key}' removed.")
     return redirect("settings")
+
+
+# --- Grading queue: tutors grade hands-on task submissions (ADR 0004) ---
+@perms.require("learners.view")
+@require_GET
+def grading_queue(request):
+    audit.record(request.person.email, "learners.view", "grading", {}, _ip(request))
+    status = request.GET.get("status", "submitted")
+    try:
+        subs = portal_client.submissions(status=status).get("submissions", [])
+        offline = False
+    except portal_client.PortalUnavailable:
+        subs, offline = [], True
+    return render(request, "console/grading.html", {
+        "subs": subs, "status": status, "offline": offline,
+        "may_grade": perms.has_perm(request.person, "learners.edit")})
+
+
+@perms.require("learners.edit")
+@require_POST
+def grade_submission(request, sub_id):
+    result = request.POST.get("result")
+    if result not in ("passed", "revise"):
+        messages.error(request, "Pick pass or revise.")
+        return redirect("grading")
+    cr = changes.apply_change(request.person.email, "learners", "submission_grade", "portal",
+                              target=str(sub_id),
+                              after={"id": sub_id, "result": result, "notes": request.POST.get("notes", ""),
+                                     "by": request.person.email}, ip=_ip(request))
+    messages.success(request, f"Marked {result}.") if cr.status == "applied" else \
+        messages.error(request, f"Grading failed: {cr.error or cr.status}.")
+    return redirect("grading")
