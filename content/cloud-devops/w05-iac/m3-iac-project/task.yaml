@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Provision a complete KFL service environment entirely as modular Terraform (service,
+    network, dependencies), reviewed via plan-in-CI, with safe remote state, proven reproducible
+    from a clean clone, and fully documented with apply/destroy procedures.
+deliverable:
+  en: >-
+    A committed IaC definition of a complete, reproducible, reviewed KFL environment with
+    documented architecture and recovery procedure. Portfolio piece #15.
+questions:
+  - id: nohand
+    prompt: {en: "Why define the whole environment as code with nothing created by hand?"}
+    guidance: {en: "Hand-created 'snowflake' infra is undocumented and unrepeatable; all-as-code makes it reviewable, reproducible and recoverable."}
+  - id: backend
+    prompt: {en: "Why store Terraform state in a remote backend for a team?"}
+    guidance: {en: "So state is shared, locked against concurrent edits, and not lost or committed — essential for safe team collaboration."}
+  - id: recovery
+    prompt: {en: "How does reproducible IaC help disaster recovery?"}
+    guidance: {en: "You can rebuild an identical environment from the repo quickly, turning catastrophic loss into a timed, routine rebuild."}
+rubric:
+  en:
+    - "Complete environment provisioned entirely in modular Terraform"
+    - "Changes reviewed via plan-in-CI; state stored safely"
+    - "Reproducible from a clean clone (destroy/recreate tested)"
+    - "Architecture and apply/destroy documented; committed without state/secrets"
+licence: CC-BY-SA-4.0

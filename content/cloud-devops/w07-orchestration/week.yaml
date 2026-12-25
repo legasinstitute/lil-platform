@@ -1,0 +1,5 @@
+id: w07-orchestration
+title: {en: "W7 Orchestration with Kubernetes (weeks 13-14)"}
+missions: [m1-k8s-concepts, m2-k8s-deploy, m3-k8s-project]
+check: week-check.yaml
+module_proof: true

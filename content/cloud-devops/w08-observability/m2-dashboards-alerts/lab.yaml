@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Prometheus scraping and Grafana dashboard of golden signals"
+  - "SLO defined"
+  - "One symptom-based alert set and demonstrated firing"
+  - "Alert response note written; configs and dashboard committed"
+rubric:
+  - {criterion: "Prometheus scraping and Grafana dashboard of golden signals", weight: 25}
+  - {criterion: "SLO defined", weight: 25}
+  - {criterion: "One symptom-based alert set and demonstrated firing", weight: 25}
+  - {criterion: "Alert response note written; configs and dashboard committed", weight: 25}

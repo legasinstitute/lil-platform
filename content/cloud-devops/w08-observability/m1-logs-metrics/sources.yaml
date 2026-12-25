@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE Book — Monitoring distributed systems", url: "https://sre.google/sre-book/monitoring-distributed-systems/", note: "The golden signals."}
+  - {title: "OpenTelemetry", url: "https://opentelemetry.io/docs/", note: "Instrumentation standard."}
+  - {title: "Twelve-Factor App — Logs", url: "https://12factor.net/logs", note: "Logs as event streams."}

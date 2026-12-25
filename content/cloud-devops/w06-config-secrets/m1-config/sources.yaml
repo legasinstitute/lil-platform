@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Twelve-Factor App — Config", url: "https://12factor.net/config", note: "Config from the environment."}
+  - {title: "Twelve-Factor App — Build/release/run", url: "https://12factor.net/build-release-run", note: "One build, many releases."}
+  - {title: "OWASP — Configuration", url: "https://owasp.org/www-project-proactive-controls/", note: "Secure configuration."}

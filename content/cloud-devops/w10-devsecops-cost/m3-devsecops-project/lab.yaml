@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Pipeline and stack reviewed for security and cost"
+  - "Findings rated by severity; important ones fixed"
+  - "Report balances security, cost and reliability with prioritised recommendations"
+  - "Top-line biggest-risk/biggest-waste summary; review and fixes committed"
+rubric:
+  - {criterion: "Pipeline and stack reviewed for security and cost", weight: 25}
+  - {criterion: "Findings rated by severity; important ones fixed", weight: 25}
+  - {criterion: "Report balances security, cost and reliability with prioritised recommendations", weight: 25}
+  - {criterion: "Top-line biggest-risk/biggest-waste summary; review and fixes committed", weight: 25}

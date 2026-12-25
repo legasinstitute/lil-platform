@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Docker — Get started", url: "https://docs.docker.com/get-started/", note: "Containers and images."}
+  - {title: "Docker — Dockerfile best practices", url: "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/", note: "Writing good Dockerfiles."}
+  - {title: "Open Container Initiative", url: "https://opencontainers.org/", note: "Container standards."}

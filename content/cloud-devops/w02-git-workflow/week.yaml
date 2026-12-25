@@ -1,0 +1,5 @@
+id: w02-git-workflow
+title: {en: "W2 Git and collaboration workflows (weeks 3-4)"}
+missions: [m1-git-deep, m2-team-workflow, m3-git-automation]
+check: week-check.yaml
+module_proof: true

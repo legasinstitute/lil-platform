@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE Book", url: "https://sre.google/sre-book/table-of-contents/", note: "Operating and explaining systems."}
+  - {title: "DORA / Accelerate", url: "https://dora.dev/", note: "Communicating delivery performance."}
+  - {title: "Heilmeier Catechism", url: "https://www.darpa.mil/about-us/heilmeier-catechism", note: "Defending a technical project."}

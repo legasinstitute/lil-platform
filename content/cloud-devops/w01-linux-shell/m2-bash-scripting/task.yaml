@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a robust bash script that automates a real KFL ops chore (e.g. log backup/rotation or
+    service health-check) with set -euo pipefail, argument validation, logging, correct exit
+    codes and idempotency, tested on success and failure paths.
+deliverable:
+  en: >-
+    A committed, tested ops script that fails loudly, validates input, logs its actions and is
+    safe to re-run, with a usage note and a dry-run mode. Portfolio piece #2.
+questions:
+  - id: strict
+    prompt: {en: "What does set -euo pipefail do and why use it?"}
+    guidance: {en: "Exits on errors, unset variables and failed pipeline stages — so the script fails loudly instead of continuing in a broken state."}
+  - id: idempotent
+    prompt: {en: "Why make an ops script idempotent?"}
+    guidance: {en: "So running it twice is safe; ops scripts get re-run after failures and by schedulers, and non-idempotent ones corrupt state."}
+  - id: exit
+    prompt: {en: "Why do exit codes matter for an ops script?"}
+    guidance: {en: "Schedulers and pipelines detect failure by exit code; a script that returns success on failure hides outages."}
+rubric:
+  en:
+    - "Script uses set -euo pipefail and validates arguments"
+    - "Logs actions and returns correct exit codes"
+    - "Idempotent/safe to re-run; dry-run mode"
+    - "Success and failure paths tested; committed"
+licence: CC-BY-SA-4.0

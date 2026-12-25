@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Full multi-service app deployed to K8s via declarative manifests"
+  - "Config/secrets managed; self-healing and scaling demonstrated"
+  - "Resource requests/limits set"
+  - "Operations note written; setup kept appropriately simple; committed"
+rubric:
+  - {criterion: "Full multi-service app deployed to K8s via declarative manifests", weight: 25}
+  - {criterion: "Config/secrets managed; self-healing and scaling demonstrated", weight: 25}
+  - {criterion: "Resource requests/limits set", weight: 25}
+  - {criterion: "Operations note written; setup kept appropriately simple; committed", weight: 25}

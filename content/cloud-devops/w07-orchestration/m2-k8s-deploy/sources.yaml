@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "k3d", url: "https://k3d.io/", note: "A local Kubernetes cluster."}
+  - {title: "Kubernetes — Rolling updates", url: "https://kubernetes.io/docs/tutorials/kubernetes-basics/update/update-intro/", note: "Zero-downtime updates."}
+  - {title: "Kubernetes — Liveness/readiness probes", url: "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/", note: "Health management."}

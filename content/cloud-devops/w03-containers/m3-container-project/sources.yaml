@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Docker — Build best practices", url: "https://docs.docker.com/build/building/best-practices/", note: "Small, secure images."}
+  - {title: "Trivy", url: "https://trivy.dev/", note: "Container vulnerability scanning."}
+  - {title: "Docker — Compose healthcheck", url: "https://docs.docker.com/reference/compose-file/services/#healthcheck", note: "Service health checks."}

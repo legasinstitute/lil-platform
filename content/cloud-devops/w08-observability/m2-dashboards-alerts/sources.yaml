@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Prometheus", url: "https://prometheus.io/docs/introduction/overview/", note: "Metrics collection."}
+  - {title: "Grafana", url: "https://grafana.com/docs/grafana/latest/", note: "Dashboards."}
+  - {title: "Google SRE Workbook — Alerting on SLOs", url: "https://sre.google/workbook/alerting-on-slos/", note: "Symptom-based alerting."}

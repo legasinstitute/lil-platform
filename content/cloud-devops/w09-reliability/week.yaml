@@ -1,0 +1,5 @@
+id: w09-reliability
+title: {en: "W9 Reliability and incident response (weeks 17-18)"}
+missions: [m1-slo-reliability, m2-incident-response, m3-reliability-project]
+check: week-check.yaml
+module_proof: true

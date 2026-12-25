@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Assemble your scripts into a documented, scheduled Linux ops toolkit (health-check, backup,
+    system report), verify each actually works (backup restores, health-check detects real
+    failure), and write a README a teammate can follow.
+deliverable:
+  en: >-
+    A committed ops toolkit with cron scheduling, logging, verified function and a clear README.
+    Portfolio piece #3.
+questions:
+  - id: verify
+    prompt: {en: "Why verify a backup actually restores rather than just that it ran?"}
+    guidance: {en: "A backup that can't restore is worthless; verification is the only proof the automation does its real job."}
+  - id: schedule
+    prompt: {en: "Why schedule with cron and log the runs?"}
+    guidance: {en: "Recurring chores must run unattended and reliably; logging proves they ran and surfaces silent failures."}
+  - id: readme
+    prompt: {en: "Why does a toolkit need a README to be useful to a team?"}
+    guidance: {en: "Others must run and trust it without guessing; undocumented automation becomes one person's fragile secret."}
+rubric:
+  en:
+    - "Scripts assembled into a documented toolkit"
+    - "Recurring tasks scheduled with cron and logged"
+    - "Each tool verified to actually work"
+    - "README written; toolkit committed"
+licence: CC-BY-SA-4.0

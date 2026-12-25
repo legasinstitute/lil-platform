@@ -1,0 +1,5 @@
+id: w03-containers
+title: {en: "W3 Containers with Docker (weeks 5-6)"}
+missions: [m1-docker-basics, m2-compose-multiservice, m3-container-project]
+check: week-check.yaml
+module_proof: true

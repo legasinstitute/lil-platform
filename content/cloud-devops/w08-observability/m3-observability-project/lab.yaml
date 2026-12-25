@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Whole stack instrumented with logs and golden-signal metrics"
+  - "Dashboards, SLOs and symptom-based alerts across services"
+  - "Injected failure diagnosed from telemetry alone, written up"
+  - "Remaining blind spots noted; everything committed"
+rubric:
+  - {criterion: "Whole stack instrumented with logs and golden-signal metrics", weight: 25}
+  - {criterion: "Dashboards, SLOs and symptom-based alerts across services", weight: 25}
+  - {criterion: "Injected failure diagnosed from telemetry alone, written up", weight: 25}
+  - {criterion: "Remaining blind spots noted; everything committed", weight: 25}

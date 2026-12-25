@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Kubernetes — Concepts", url: "https://kubernetes.io/docs/concepts/", note: "Core objects."}
+  - {title: "Kubernetes — Deployments", url: "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/", note: "Declarative workloads."}
+  - {title: "Burns et al. — Borg, Omega, and Kubernetes", url: "https://research.google/pubs/pub44843/", note: "Why orchestration exists."}

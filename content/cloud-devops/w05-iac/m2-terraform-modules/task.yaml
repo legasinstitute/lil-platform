@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Structure your Terraform for real use: factor a reusable module, instantiate it for staging
+    and production via variables, and add a CI job that posts terraform plan on PRs so infra
+    changes are reviewed like code — with validate/format checks.
+deliverable:
+  en: >-
+    A committed modular Terraform setup with staging/production environments and plan-in-CI
+    review, plus validate/format gates. Portfolio piece #14.
+questions:
+  - id: module
+    prompt: {en: "Why factor infrastructure into modules?"}
+    guidance: {en: "To reuse consistent infra (DRY) across services/environments and change it in one place — copy-pasted config drifts and rots."}
+  - id: planpr
+    prompt: {en: "Why run terraform plan in CI on a PR?"}
+    guidance: {en: "So reviewers see exactly what an infra change will do before apply; infra changes are as risky as code and deserve the same review gate."}
+  - id: envparity
+    prompt: {en: "Why keep staging and production as the same modules parameterised by variables?"}
+    guidance: {en: "So staging genuinely mirrors production and tests are meaningful; divergent environments hide bugs until production."}
+rubric:
+  en:
+    - "Reusable module factored and instantiated for two environments"
+    - "Environments consistent, parameterised by variables"
+    - "CI posts terraform plan on PRs for review"
+    - "validate/format checks added; structure documented and committed"
+licence: CC-BY-SA-4.0

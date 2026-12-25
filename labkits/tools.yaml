@@ -296,6 +296,24 @@ tools:
       \ the week can be done by evaluating a prompted baseline."
     verify: python3 -c "import transformers, peft, datasets"
     verify_windows: py -c "import transformers, peft, datasets"
+  terraform:
+    name: Terraform
+    purpose: infrastructure as code
+    winget: HashiCorp.Terraform
+    apt: see https://developer.hashicorp.com/terraform/install
+    brew: terraform
+    note: Use the Docker provider or a free tier so labs run at no cost.
+    verify: terraform version
+    version_re: Terraform v([0-9.]+)
+  k3d:
+    name: k3d (local Kubernetes) + kubectl
+    purpose: a free local Kubernetes cluster for the orchestration weeks
+    winget: k3d (see https://k3d.io) ; Kubernetes.kubectl
+    apt: see https://k3d.io/#installation and kubectl install docs
+    brew: k3d kubectl
+    note: "k3d runs k3s in Docker \u2014 a full local cluster at no cost. Needs Docker."
+    verify: k3d version
+    version_re: k3d version v([0-9.]+)
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -466,3 +484,19 @@ courses:
       - docker
       w09:
       - pip-ai-train
+  cloud-devops:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - linux-cli
+    - github
+    later:
+      w03:
+      - docker
+      w05:
+      - terraform
+      w07:
+      - k3d

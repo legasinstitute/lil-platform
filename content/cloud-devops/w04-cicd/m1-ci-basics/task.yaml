@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a GitHub Actions CI pipeline for a KFL repo that runs on push and PR, installs cached
+    dependencies, lints and runs tests, and blocks merge on failure — proven with a red (broken)
+    then green (fixed) run.
+deliverable:
+  en: >-
+    A committed CI workflow that lints and tests every change, blocks merge on failure, caches
+    dependencies, and shows a red-then-green proof. Portfolio piece #10.
+questions:
+  - id: ci
+    prompt: {en: "What does continuous integration give a team?"}
+    guidance: {en: "Every change is automatically built and tested the same way, catching bugs in minutes and keeping main always-working."}
+  - id: block
+    prompt: {en: "Why tie CI to branch protection?"}
+    guidance: {en: "So failing checks actually prevent a bad merge, rather than being an ignorable signal; the gate is what makes CI effective."}
+  - id: fast
+    prompt: {en: "Why does pipeline speed matter, and how do you improve it?"}
+    guidance: {en: "Slow pipelines get bypassed; caching deps and parallel jobs keep feedback fast enough that developers rely on it."}
+rubric:
+  en:
+    - "Workflow runs on push and PR; lints and tests"
+    - "Dependencies cached; pipeline reasonably fast"
+    - "Failing checks block merge (tied to protection)"
+    - "Red-then-green proof shown; workflow committed"
+licence: CC-BY-SA-4.0

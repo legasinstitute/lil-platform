@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Branching, merging and real conflict resolution shown"
+  - "History investigated with log/blame/diff"
+  - "Recovery demonstrated (revert and reflog)"
+  - "Revert-vs-reset explained; repo and notes committed"
+rubric:
+  - {criterion: "Branching, merging and real conflict resolution shown", weight: 25}
+  - {criterion: "History investigated with log/blame/diff", weight: 25}
+  - {criterion: "Recovery demonstrated (revert and reflog)", weight: 25}
+  - {criterion: "Revert-vs-reset explained; repo and notes committed", weight: 25}

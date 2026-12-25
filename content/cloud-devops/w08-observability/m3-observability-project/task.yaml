@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Give the whole KFL stack production-grade observability (structured logs, golden-signal
+    metrics, dashboards, SLOs, symptom-based alerts), then inject a realistic failure and
+    diagnose it from your telemetry alone, writing up the diagnosis as proof.
+deliverable:
+  en: >-
+    A committed, fully observable KFL stack plus a written diagnosis of an injected failure
+    found from telemetry alone, with a note on remaining blind spots. Portfolio piece #24.
+questions:
+  - id: prove
+    prompt: {en: "Why is 'diagnose an injected failure from telemetry alone' the real test of observability?"}
+    guidance: {en: "Dashboards only matter if they let you find and explain real failures without guessing; the injected-fault diagnosis proves the telemetry is actually sufficient."}
+  - id: fullstack
+    prompt: {en: "Why instrument every service, not just one?"}
+    guidance: {en: "Failures cross service boundaries; partial observability leaves blind spots where the actual cause hides."}
+  - id: gaps
+    prompt: {en: "Why document observability gaps?"}
+    guidance: {en: "Knowing what you still can't see tells you where the next outage could hide unexplained, and what to instrument next."}
+rubric:
+  en:
+    - "Whole stack instrumented with logs and golden-signal metrics"
+    - "Dashboards, SLOs and symptom-based alerts across services"
+    - "Injected failure diagnosed from telemetry alone, written up"
+    - "Remaining blind spots noted; everything committed"
+licence: CC-BY-SA-4.0

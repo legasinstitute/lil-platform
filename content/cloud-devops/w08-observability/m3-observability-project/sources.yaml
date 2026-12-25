@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE Workbook — Monitoring", url: "https://sre.google/workbook/monitoring/", note: "Operable monitoring."}
+  - {title: "Prometheus + Grafana", url: "https://prometheus.io/docs/visualization/grafana/", note: "Full stack."}
+  - {title: "OpenTelemetry", url: "https://opentelemetry.io/docs/", note: "Logs, metrics, traces."}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Analyse and reduce the cost of a KFL-like stack: identify cost drivers, describe
+    measuring/attributing spend via tagging, propose or implement concrete reductions (right-
+    sizing, autoscaling, cleanup, out-of-hours shutdown), and show they don't breach the SLO.
+deliverable:
+  en: >-
+    A committed cost analysis with attributable spend and concrete, reliability-safe reductions,
+    plus a budget-alert guardrail idea. Portfolio piece #29.
+questions:
+  - id: drivers
+    prompt: {en: "What are the main cost drivers in a cloud stack?"}
+    guidance: {en: "Compute (running instances/containers), storage and data transfer (egress especially), and waste (forgotten/over-provisioned resources)."}
+  - id: attribute
+    prompt: {en: "Why tag resources to attribute cost?"}
+    guidance: {en: "So you know what each service/environment costs and can target reductions — unattributed spend can't be managed."}
+  - id: tradeoff
+    prompt: {en: "How do you cut cost without hurting reliability?"}
+    guidance: {en: "Choose the cheapest option that still meets the SLO (right-size, autoscale, clean up waste) rather than cutting blindly below the reliability target."}
+rubric:
+  en:
+    - "Cost drivers analysed for the stack"
+    - "Measurement/attribution via tagging described"
+    - "Concrete reductions proposed or implemented (right-size, autoscale, cleanup, out-of-hours)"
+    - "Shown not to breach the SLO; budget-alert guardrail noted; committed"
+licence: CC-BY-SA-4.0

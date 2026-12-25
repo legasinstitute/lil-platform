@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Combine clean per-environment config and safe secrets on your containerised service so one
+    image deploys correctly and securely to staging and production, with a documented
+    config/secrets inventory and a pre-deploy completeness check.
+deliverable:
+  en: >-
+    A committed, deployable service: one image, per-environment config and secrets injected
+    safely, documented inventory, pre-deploy validation. Portfolio piece #18.
+questions:
+  - id: oneimage
+    prompt: {en: "Why should one image deploy to every environment?"}
+    guidance: {en: "It guarantees you run the exact artifact you tested; per-environment behaviour comes from config/secrets, not different builds."}
+  - id: inventory
+    prompt: {en: "Why document a config and secrets inventory?"}
+    guidance: {en: "So anyone can deploy the service correctly and know where real secret values live — without it, deployment is guesswork and secrets get mishandled."}
+  - id: predeploy
+    prompt: {en: "Why check config/secret completeness before deploying?"}
+    guidance: {en: "To catch missing values before they cause a failed or insecure deployment, rather than discovering them as a production incident."}
+rubric:
+  en:
+    - "Clean config and safe secrets combined on the containerised service"
+    - "One image proven to deploy correctly to staging and production"
+    - "Config/secrets inventory documented"
+    - "Pre-deploy completeness check added; deployable service committed"
+licence: CC-BY-SA-4.0

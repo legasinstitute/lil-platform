@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "All settings moved from code to environment config"
+  - "Per-environment config kept out of image/repo where sensitive"
+  - "Every setting documented; required values validated on startup"
+  - "One build proven across two environments; committed"
+rubric:
+  - {criterion: "All settings moved from code to environment config", weight: 25}
+  - {criterion: "Per-environment config kept out of image/repo where sensitive", weight: 25}
+  - {criterion: "Every setting documented; required values validated on startup", weight: 25}
+  - {criterion: "One build proven across two environments; committed", weight: 25}

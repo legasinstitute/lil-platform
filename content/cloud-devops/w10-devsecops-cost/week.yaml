@@ -1,0 +1,5 @@
+id: w10-devsecops-cost
+title: {en: "W10 Security and cost in operations (weeks 19-20)"}
+missions: [m1-devsecops, m2-cloud-cost, m3-devsecops-project]
+check: week-check.yaml
+module_proof: true

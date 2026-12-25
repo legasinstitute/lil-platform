@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Containerise a small app: write a correct Dockerfile (pinned base image, deps, code, start
+    command), build the image, run it with proper port mapping, and debug it (logs, exec in, fix
+    a deliberate problem).
+deliverable:
+  en: >-
+    A committed Dockerfile and a working containerised app you can build, run and debug, with a
+    note on containers vs VMs and why the base image is pinned. Portfolio piece #7.
+questions:
+  - id: container
+    prompt: {en: "How does a container differ from a VM, and why does that matter?"}
+    guidance: {en: "A container shares the host kernel and packages just the app+deps — far lighter and faster to start than a VM bundling a whole OS — so it's practical as the unit of deployment."}
+  - id: reproducible
+    prompt: {en: "Why is a built image reproducible, and why pin the base image?"}
+    guidance: {en: "An image is an immutable artifact; pinning the base version stops it changing under you, so the same image behaves identically everywhere and over time."}
+  - id: debug
+    prompt: {en: "How do you debug a running container?"}
+    guidance: {en: "Read its logs and exec a shell inside it to inspect state — containers are opaque until you look in."}
+rubric:
+  en:
+    - "Correct Dockerfile with pinned base image"
+    - "Image builds; container runs with proper ports"
+    - "Debugged via logs and exec; deliberate problem fixed"
+    - "Dockerfile and note committed"
+licence: CC-BY-SA-4.0

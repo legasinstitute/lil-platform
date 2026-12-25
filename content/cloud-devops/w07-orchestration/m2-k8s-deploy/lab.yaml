@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Local cluster created; manifests applied; service reachable"
+  - "Scaling, rolling update and rollback demonstrated"
+  - "No downtime during the update (probes in place)"
+  - "Manifests committed"
+rubric:
+  - {criterion: "Local cluster created; manifests applied; service reachable", weight: 25}
+  - {criterion: "Scaling, rolling update and rollback demonstrated", weight: 25}
+  - {criterion: "No downtime during the update (probes in place)", weight: 25}
+  - {criterion: "Manifests committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Cost drivers analysed for the stack"
+  - "Measurement/attribution via tagging described"
+  - "Concrete reductions proposed or implemented (right-size, autoscale, cleanup, out-of-hours)"
+  - "Shown not to breach the SLO; budget-alert guardrail noted; committed"
+rubric:
+  - {criterion: "Cost drivers analysed for the stack", weight: 25}
+  - {criterion: "Measurement/attribution via tagging described", weight: 25}
+  - {criterion: "Concrete reductions proposed or implemented (right-size, autoscale, cleanup, out-of-hours)", weight: 25}
+  - {criterion: "Shown not to breach the SLO; budget-alert guardrail noted; committed", weight: 25}

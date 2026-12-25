@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Docker Compose", url: "https://docs.docker.com/compose/", note: "Defining multi-service apps."}
+  - {title: "Docker — Multi-stage builds", url: "https://docs.docker.com/build/building/multi-stage/", note: "Smaller images."}
+  - {title: "Twelve-Factor App — Config", url: "https://12factor.net/config", note: "Config via environment."}

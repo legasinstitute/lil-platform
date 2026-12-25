@@ -1,0 +1,5 @@
+id: w01-linux-shell
+title: {en: "W1 Linux and the shell for operations (weeks 1-2)"}
+missions: [m1-shell-fluency, m2-bash-scripting, m3-ops-toolkit]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Containerised app, CI/CD (with security gates), IaC, orchestrated deploy, observability and handbook integrated"
+  - "Meets delivery, reliability, security and cost standards"
+  - "A change deployed end to end (commit->production) safely and observably"
+  - "Operable by another engineer from the docs; one self-chosen improvement added; deployed and committed"
+rubric:
+  - {criterion: "Containerised app, CI/CD (with security gates), IaC, orchestrated deploy, observability and handbook integrated", weight: 25}
+  - {criterion: "Meets delivery, reliability, security and cost standards", weight: 25}
+  - {criterion: "A change deployed end to end (commit->production) safely and observably", weight: 25}
+  - {criterion: "Operable by another engineer from the docs; one self-chosen improvement added; deployed and committed", weight: 25}

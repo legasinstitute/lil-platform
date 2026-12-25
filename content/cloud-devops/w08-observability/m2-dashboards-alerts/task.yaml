@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Stand up Prometheus and Grafana for a KFL service, build a golden-signals dashboard, define
+    an SLO, and set one alert that fires on a real user-facing symptom (not noise) —
+    demonstrated by breaking the service, with a response note for the alert.
+deliverable:
+  en: >-
+    A committed monitoring stack (Prometheus + Grafana) with a golden-signals dashboard, an SLO,
+    and a demonstrated symptom-based alert with a response note. Portfolio piece #23.
+questions:
+  - id: symptom
+    prompt: {en: "Why alert on user-facing symptoms rather than causes or every spike?"}
+    guidance: {en: "Symptom alerts fire when users are actually affected; alerting on noise/causes trains the team to ignore alerts, so real outages get missed."}
+  - id: slo
+    prompt: {en: "What is an SLO and why tie alerts to it?"}
+    guidance: {en: "A measurable reliability target; alerting when it's at risk ties paging to what actually matters to users rather than arbitrary thresholds."}
+  - id: response
+    prompt: {en: "Why attach a response to each alert?"}
+    guidance: {en: "An alert with no known response just creates panic; a response note makes paging actionable and recovery fast."}
+rubric:
+  en:
+    - "Prometheus scraping and Grafana dashboard of golden signals"
+    - "SLO defined"
+    - "One symptom-based alert set and demonstrated firing"
+    - "Alert response note written; configs and dashboard committed"
+licence: CC-BY-SA-4.0

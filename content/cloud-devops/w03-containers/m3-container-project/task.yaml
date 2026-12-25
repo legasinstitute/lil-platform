@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Containerise a complete multi-service KFL app to a deployable standard: small multi-stage
+    non-root images with pinned versions and no embedded secrets, a Compose stack with health
+    checks, an image/vulnerability scan, and a build/run README.
+deliverable:
+  en: >-
+    A committed, deployable container stack (small, secure, reproducible, health-checked,
+    documented) that CI/CD and orchestration can consume. Portfolio piece #9.
+questions:
+  - id: small
+    prompt: {en: "Why do small images matter in production?"}
+    guidance: {en: "They build, push and start faster, cost less to store/transfer, and have a smaller attack surface — multi-stage builds and slim bases achieve it."}
+  - id: nonroot
+    prompt: {en: "Why run containers as a non-root user?"}
+    guidance: {en: "To limit damage if the container is compromised; running as root inside a container is an unnecessary, avoidable risk."}
+  - id: health
+    prompt: {en: "Why add health checks?"}
+    guidance: {en: "So orchestration and monitoring know when a service is actually ready/alive and can restart or route around unhealthy ones."}
+rubric:
+  en:
+    - "Images small, pinned, non-root, no embedded secrets"
+    - "Compose stack with health checks on each service"
+    - "Image-size and vulnerability scan recorded"
+    - "README covers build/run/config; deployable stack committed"
+licence: CC-BY-SA-4.0

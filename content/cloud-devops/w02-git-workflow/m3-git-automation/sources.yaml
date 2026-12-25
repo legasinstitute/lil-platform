@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "pre-commit framework", url: "https://pre-commit.com/", note: "Managing Git hooks."}
+  - {title: "Conventional Commits", url: "https://www.conventionalcommits.org/", note: "Commit message convention."}
+  - {title: "gitleaks", url: "https://github.com/gitleaks/gitleaks", note: "Scanning for secrets."}

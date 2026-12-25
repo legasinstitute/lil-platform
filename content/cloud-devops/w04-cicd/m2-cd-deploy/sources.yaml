@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "GitHub Actions — Deployment environments", url: "https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment", note: "Staging/production gates."}
+  - {title: "GitHub Actions — Encrypted secrets", url: "https://docs.github.com/en/actions/security-guides/encrypted-secrets", note: "Handling credentials."}
+  - {title: "Humble & Farley — Continuous Delivery", url: "https://continuousdelivery.com/", note: "The CD discipline."}

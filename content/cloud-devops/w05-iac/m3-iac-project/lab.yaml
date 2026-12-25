@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete environment provisioned entirely in modular Terraform"
+  - "Changes reviewed via plan-in-CI; state stored safely"
+  - "Reproducible from a clean clone (destroy/recreate tested)"
+  - "Architecture and apply/destroy documented; committed without state/secrets"
+rubric:
+  - {criterion: "Complete environment provisioned entirely in modular Terraform", weight: 25}
+  - {criterion: "Changes reviewed via plan-in-CI; state stored safely", weight: 25}
+  - {criterion: "Reproducible from a clean clone (destroy/recreate tested)", weight: 25}
+  - {criterion: "Architecture and apply/destroy documented; committed without state/secrets", weight: 25}

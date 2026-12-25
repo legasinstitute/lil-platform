@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Structured logging added; no secrets/PII logged"
+  - "Metrics cover the four golden signals"
+  - "Request-correlation IDs present"
+  - "Measurement choices justified; instrumented service committed"
+rubric:
+  - {criterion: "Structured logging added; no secrets/PII logged", weight: 25}
+  - {criterion: "Metrics cover the four golden signals", weight: 25}
+  - {criterion: "Request-correlation IDs present", weight: 25}
+  - {criterion: "Measurement choices justified; instrumented service committed", weight: 25}

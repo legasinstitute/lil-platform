@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build safe secrets handling for a KFL app and pipeline: all credentials out of
+    code/images/logs, injected at run time from a secrets store or CI secrets, least-privilege,
+    with a rotation plan, secret-scanning, and proof no secret appears in the image or logs.
+deliverable:
+  en: >-
+    A committed app and pipeline with no secrets in code/images/logs, run-time injection from a
+    secrets store/CI secrets, least-privilege and a documented rotation and leak-response plan.
+    Portfolio piece #17.
+questions:
+  - id: history
+    prompt: {en: "Why is a secret committed to Git dangerous even after you delete it?"}
+    guidance: {en: "It remains in history and may be cloned/cached; the only safe response is to rotate it — removal doesn't un-expose it."}
+  - id: runtime
+    prompt: {en: "Why inject secrets at run time from a store rather than bake them in?"}
+    guidance: {en: "So they're never in the shared artifact or repo, can be rotated without rebuilding, and access can be controlled and audited centrally."}
+  - id: leastpriv
+    prompt: {en: "Why least-privilege and rotation for secrets?"}
+    guidance: {en: "To limit the blast radius and lifetime of any leak — a scoped, short-lived secret causes far less damage if exposed."}
+rubric:
+  en:
+    - "All credentials out of code, images and logs"
+    - "Secrets injected at run time from a store/CI secrets; real location documented"
+    - "Least-privilege applied; rotation and leak-response plan written"
+    - "Secret-scanning added; no secret present in image/logs (proven); committed"
+licence: CC-BY-SA-4.0

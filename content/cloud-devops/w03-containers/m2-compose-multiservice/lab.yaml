@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multi-service stack defined in Compose and runs with one command"
+  - "Services networked; database persisted with a named volume"
+  - "Config/secrets via environment, not in images"
+  - "Data survives restart; compose file committed"
+rubric:
+  - {criterion: "Multi-service stack defined in Compose and runs with one command", weight: 25}
+  - {criterion: "Services networked; database persisted with a named volume", weight: 25}
+  - {criterion: "Config/secrets via environment, not in images", weight: 25}
+  - {criterion: "Data survives restart; compose file committed", weight: 25}

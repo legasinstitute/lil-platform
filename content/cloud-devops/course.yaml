@@ -1,0 +1,48 @@
+id: cloud-devops
+title: {en: "Cloud and DevOps"}
+entry: core
+weeks: 24
+owner: "Cloud and DevOps authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group's software keeps breaking in ways that hurt: manual deploys that fail, servers nobody can reproduce, outages nobody saw coming, and a cloud bill nobody understands. Mohamed Kamara, KFL's DevOps lead in Freetown, wants delivery that is automated, reliable, secure and affordable. He takes you onto the platform team. Week by week you build it for real: the shell and scripting, Git workflows, containers, CI/CD, infrastructure as code, configuration and secrets, orchestration, observability, reliability and incident response, and security and cost — until you build and operate a complete delivery system and defend it."
+nice_work_roles: [DevOps, Site Reliability Engineering, Platform Engineering]
+welcome:
+  en: |-
+    DevOps is not a job title you bolt onto a CV; it is the engineering discipline of delivering
+    software reliably, repeatably and safely — and operating it once it's live. It replaces
+    'works on my machine' and 'we deploy on Fridays and pray' with automation, measurement and
+    clear operations. This course teaches that discipline the only way it sticks: by building
+    and operating one real delivery system, end to end, on a current, free-to-run stack.
+
+    Over twenty-four weeks you join KFL's platform team. You start with genuine Linux and shell
+    fluency and scripting, then Git workflows that let a team ship safely, containers with
+    Docker, and CI/CD pipelines that test and deploy every change automatically. Then the deeper
+    operations craft: infrastructure as code with Terraform, configuration and secrets done
+    safely, orchestration with Kubernetes (and the judgement of when not to use it),
+    observability with real dashboards and alerts, reliability engineering with SLOs and
+    blameless incident response, and security and cost built into delivery. You finish by
+    building and operating a complete delivery system and defending it.
+
+    How you learn: gentle at the start, harder each week, always by building — on tools you can
+    run for free (Linux, Git, Docker, GitHub Actions, Terraform, k3d, Prometheus, Grafana)
+    exactly as companies use them, with everything committed to Git and reviewed through pull
+    requests. You will automate real chores, containerise real apps, build real pipelines,
+    provision real infrastructure as code, and operate real services with monitoring and
+    runbooks. By the end you will have a portfolio of working systems and the operational
+    judgement to run software other people depend on.
+
+    Anyone can deploy once by hand. Few can build a delivery system a company can trust to ship
+    fast, stay up, stay secure and not waste money. This course makes you one of the few. Let's
+    build.
+outcomes:
+  en:
+    - "Work fluently in Linux and automate operations with robust scripts."
+    - "Use Git workflows and containers to build and ship software safely."
+    - "Build full CI/CD pipelines with quality and security gates."
+    - "Provision infrastructure as code and manage configuration and secrets safely."
+    - "Orchestrate services and judge when orchestration is warranted."
+    - "Make systems observable and engineer reliability with SLOs and incident response."
+    - "Build security and cost awareness into operations."
+    - "Build, operate and defend a complete, reproducible delivery system."
+award: {en: "LIL Certificate: Cloud and DevOps"}

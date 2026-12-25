@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE Book — Service Level Objectives", url: "https://sre.google/sre-book/service-level-objectives/", note: "SLIs, SLOs, error budgets."}
+  - {title: "Google SRE Book — Eliminating toil", url: "https://sre.google/sre-book/eliminating-toil/", note: "Toil."}
+  - {title: "Google SRE Workbook — Implementing SLOs", url: "https://sre.google/workbook/implementing-slos/", note: "SLOs in practice."}

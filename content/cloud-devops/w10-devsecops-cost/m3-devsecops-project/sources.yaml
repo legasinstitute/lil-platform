@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "AWS Well-Architected Framework", url: "https://aws.amazon.com/architecture/well-architected/", note: "Security, cost, reliability pillars."}
+  - {title: "OWASP — CI/CD Security Top 10", url: "https://owasp.org/www-project-top-10-ci-cd-security-risks/", note: "Pipeline security review."}
+  - {title: "FinOps Foundation", url: "https://www.finops.org/", note: "Cost management."}

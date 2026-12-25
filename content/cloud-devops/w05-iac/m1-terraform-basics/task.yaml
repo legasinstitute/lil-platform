@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Provision real infrastructure with Terraform using a runnable provider: declare it in
+    config, use plan to preview, apply, make a change and apply the diff, and destroy/recreate
+    to prove reproducibility — committing config but never state or secrets.
+deliverable:
+  en: >-
+    A committed Terraform configuration you can plan, apply, change and recreate reproducibly,
+    with a note on remote state and why state/secrets stay out of the repo. Portfolio piece #13.
+questions:
+  - id: plan
+    prompt: {en: "Why is terraform plan before apply so important?"}
+    guidance: {en: "It shows exactly what will change before anything happens, so you never modify live infrastructure blind — preventing a major class of outages."}
+  - id: state
+    prompt: {en: "What is Terraform state and why must it be handled carefully?"}
+    guidance: {en: "It's Terraform's record of managed resources; it can contain secrets and must never be hand-edited or committed — corrupt/lost state breaks management."}
+  - id: reproducible
+    prompt: {en: "How does IaC make infrastructure reproducible and reviewable?"}
+    guidance: {en: "The infra is version-controlled code: you can review it in a PR and destroy/recreate it identically, with the code as documentation."}
+rubric:
+  en:
+    - "Terraform set up with a runnable provider"
+    - "plan previewed, apply run, diff applied on change"
+    - "Destroy/recreate proves reproducibility"
+    - "Config committed; state/secrets excluded; remote-state note written"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Make a KFL service observable: add structured (secret-free) logging, expose metrics covering
+    the four golden signals (latency, traffic, errors, saturation), add request-correlation IDs,
+    and justify what you chose to measure.
+deliverable:
+  en: >-
+    A committed, instrumented service emitting structured logs and golden-signal metrics with
+    correlation IDs, and a note justifying the measurements. Portfolio piece #22.
+questions:
+  - id: golden
+    prompt: {en: "What are the four golden signals and why focus on them?"}
+    guidance: {en: "Latency, traffic, errors, saturation — together they summarise a service's health and surface most problems without drowning you in metrics."}
+  - id: structured
+    prompt: {en: "Why structured logs, and what must never go in them?"}
+    guidance: {en: "Structured (JSON) logs are searchable and aggregatable; secrets and PII must never be logged as logs are widely accessible and retained."}
+  - id: correlate
+    prompt: {en: "Why add a request-correlation ID?"}
+    guidance: {en: "To follow one request across log lines and services when debugging — without it, concurrent requests' logs are impossible to untangle."}
+rubric:
+  en:
+    - "Structured logging added; no secrets/PII logged"
+    - "Metrics cover the four golden signals"
+    - "Request-correlation IDs present"
+    - "Measurement choices justified; instrumented service committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Terraform set up with a runnable provider"
+  - "plan previewed, apply run, diff applied on change"
+  - "Destroy/recreate proves reproducibility"
+  - "Config committed; state/secrets excluded; remote-state note written"
+rubric:
+  - {criterion: "Terraform set up with a runnable provider", weight: 25}
+  - {criterion: "plan previewed, apply run, diff applied on change", weight: 25}
+  - {criterion: "Destroy/recreate proves reproducibility", weight: 25}
+  - {criterion: "Config committed; state/secrets excluded; remote-state note written", weight: 25}
