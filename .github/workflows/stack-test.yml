@@ -85,11 +85,11 @@ jobs:
             done
           done
           q() { docker compose exec -T postgres psql -U postgres -d moodle -tAc "$1"; }
-          test "$(q "SELECT COUNT(*) FROM mdl_course WHERE idnumber IN ('ai-for-everyone','computing-core','data-analysis','digital-essentials','grc-privacy','it-support','online-safety','productivity-office','security-operations')")" = 9
-          test "$(q "SELECT COUNT(*) FROM mdl_page")" = 233
-          test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 301
+          test "$(q "SELECT COUNT(*) FROM mdl_course WHERE idnumber IN ('ai-for-everyone','computing-core','data-analysis','digital-essentials','grc-privacy','it-support','online-safety','productivity-office','security-operations','web-development')")" = 10
+          test "$(q "SELECT COUNT(*) FROM mdl_page")" = 269
+          test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 302
           test "$(q "SELECT COUNT(*) FROM mdl_quiz WHERE sumgrades = 0")" = 0
-          echo "9 courses, 233 pages, 301 quizzes, all quizzes have questions"
+          echo "10 courses, 269 pages, 302 quizzes, all quizzes have questions"
       - name: Learner entry points (site home, self enrolment, sign-up redirect)
         working-directory: deploy
         run: |
