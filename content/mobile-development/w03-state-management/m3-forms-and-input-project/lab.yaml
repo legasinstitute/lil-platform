@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Validated add-delivery form (required fields, positive numeric weight, number keyboard)"
+  - "Note-edit form updates the delivery through the store"
+  - "Invalid input blocked with clear messages; list updates on success"
+  - "Committed"
+rubric:
+  - {criterion: "Validated add-delivery form (required fields, positive numeric weight, number keyboard)", weight: 25}
+  - {criterion: "Note-edit form updates the delivery through the store", weight: 25}
+  - {criterion: "Invalid input blocked with clear messages; list updates on success", weight: 25}
+  - {criterion: "Committed", weight: 25}

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Move deliveries into app-wide state: add Provider (or Riverpod), create a DeliveryStore
+    (ChangeNotifier) holding the deliveries and exposing advanceDelivery (via your tested rule)
+    and a filter, provide it above the screens, and have the list, details and profile count all
+    read from it — so changing a delivery on one screen updates every screen that shows it, with
+    no drifting copies.
+deliverable:
+  en: >-
+    The committed app using a single shared DeliveryStore: all screens read one source of truth,
+    changes propagate everywhere, and UI is separated from the state logic.
+questions:
+  - id: why
+    prompt: {en: "What problem did app-wide state solve that per-screen setState could not?"}
+    guidance: {en: "Multiple screens needed the same data; separate copies drift. One shared store keeps them consistent and updates them together."}
+  - id: notify
+    prompt: {en: "How does a widget know to rebuild when the store changes, and why do only some widgets rebuild?"}
+    guidance: {en: "The store notifies listeners; only widgets that watch/consume it rebuild, which keeps updates cheap."}
+  - id: separation
+    prompt: {en: "Why keep the status rule in the logic library and only call it from the store?"}
+    guidance: {en: "Separation of concerns and testability; the store coordinates state, the library owns the rules."}
+rubric:
+  en:
+    - "A shared store (Provider/Riverpod) holds deliveries as one source of truth"
+    - "All screens read the store; changes propagate everywhere"
+    - "Only dependent widgets rebuild; UI separated from logic"
+    - "Committed"
+licence: CC-BY-SA-4.0

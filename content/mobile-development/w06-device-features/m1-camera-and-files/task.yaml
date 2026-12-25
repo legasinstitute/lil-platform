@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Add proof-of-delivery photos: request camera permission with a rationale (handling refusal
+    with a clear message and an open-settings option), capture or pick a photo with
+    image_picker, save the file via path_provider and store its path on the delivery, and show
+    it on the details screen. Declare the permissions in the Android manifest (and iOS usage
+    strings). Photos must work offline (files on device).
+deliverable:
+  en: >-
+    The committed app capturing, storing and displaying a proof-of-delivery photo per delivery,
+    working offline, with permissions declared and denial handled gracefully.
+questions:
+  - id: permissions
+    prompt: {en: "How and when do you ask for the camera permission, and what does your app do if the driver refuses?"}
+    guidance: {en: "Ask in context with a short rationale; on refusal, explain and offer to open settings rather than crash or silently fail. Store + trust requirement."}
+  - id: storage
+    prompt: {en: "Why store the photo's file path in the database rather than the image bytes in a row, and where does the file live?"}
+    guidance: {en: "Files belong on disk (documents dir via path_provider); the DB row keeps a path. Keeps rows small and lets it sync as a file later."}
+  - id: offline
+    prompt: {en: "Why does proof-of-delivery still work with no signal?"}
+    guidance: {en: "The photo is a local file saved immediately; it uploads during sync later. Consistent with offline-first."}
+rubric:
+  en:
+    - "Camera permission requested in context with a rationale; refusal handled"
+    - "Photo captured/picked, saved to the documents dir, path stored on the delivery"
+    - "Photo displayed; permissions declared in the manifest; works offline"
+    - "Committed"
+licence: CC-BY-SA-4.0

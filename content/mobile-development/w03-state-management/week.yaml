@@ -1,0 +1,5 @@
+id: w03-state-management
+title: {en: "W3 State management (weeks 6-8)"}
+missions: [m1-stateful-widgets, m2-app-wide-state, m3-forms-and-input-project]
+check: week-check.yaml
+module_proof: true

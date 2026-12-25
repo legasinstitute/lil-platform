@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Complete Deliver flow: photo + optional location + timestamp + tested status"
+  - "Saved locally and queued (photo included); clear confirmation; list shows proof"
+  - "Works fully offline and survives interruption; few taps"
+  - "Tested offline then synced; demoed; committed"
+rubric:
+  - {criterion: "Complete Deliver flow: photo + optional location + timestamp + tested status", weight: 25}
+  - {criterion: "Saved locally and queued (photo included); clear confirmation; list shows proof", weight: 25}
+  - {criterion: "Works fully offline and survives interruption; few taps", weight: 25}
+  - {criterion: "Tested offline then synced; demoed; committed", weight: 25}

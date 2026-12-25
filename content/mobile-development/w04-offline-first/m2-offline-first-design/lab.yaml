@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Every change writes locally and appends to a sync_queue"
+  - "Connectivity detected; online/offline and pending count shown"
+  - "All actions work instantly offline; queue grows correctly"
+  - "Conflict rule documented; committed"
+rubric:
+  - {criterion: "Every change writes locally and appends to a sync_queue", weight: 25}
+  - {criterion: "Connectivity detected; online/offline and pending count shown", weight: 25}
+  - {criterion: "All actions work instantly offline; queue grows correctly", weight: 25}
+  - {criterion: "Conflict rule documented; committed", weight: 25}

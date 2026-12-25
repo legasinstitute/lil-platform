@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Make the driver app persist data on the device: add sqflite, create a deliveries table and a
+    small data layer (open, upsert, query, update), and make the DeliveryStore load from the
+    database on start and write on every change (add, advance, edit note). Also save one setting
+    (e.g. driver name) in shared_preferences. Prove it works by closing/reopening the app and by
+    running with the network off.
+deliverable:
+  en: >-
+    The committed app where deliveries persist across restarts and work fully offline, backed by
+    a local SQLite database as the source of truth, plus one setting in shared_preferences.
+questions:
+  - id: choice
+    prompt: {en: "Why store deliveries in a database but the driver's name in shared_preferences?"}
+    guidance: {en: "Preferences suit tiny key-value settings; a list of structured records needs a database for querying and scale. Right-tool reasoning."}
+  - id: sourceoftruth
+    prompt: {en: "Why make the local database the source of truth rather than memory?"}
+    guidance: {en: "It survives restarts and works offline; memory is lost on close and useless with no signal. The core offline-first idea."}
+  - id: proof
+    prompt: {en: "How did you prove persistence and offline behaviour actually work?"}
+    guidance: {en: "Closed/reopened the app and ran with the network off, confirming data and function remain. Verification, not assumption."}
+rubric:
+  en:
+    - "sqflite database with a deliveries table and a clean data layer"
+    - "Store loads from the DB on start and writes on every change"
+    - "One setting saved in shared_preferences"
+    - "Persistence and offline both verified; committed"
+licence: CC-BY-SA-4.0

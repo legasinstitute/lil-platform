@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Tappable tiles push a details screen that receives the Delivery"
+  - "Details screen shows full info with a working back button"
+  - "Bottom NavigationBar switches between >=2 destinations"
+  - "Runs on a device; committed"
+rubric:
+  - {criterion: "Tappable tiles push a details screen that receives the Delivery", weight: 25}
+  - {criterion: "Details screen shows full info with a working back button", weight: 25}
+  - {criterion: "Bottom NavigationBar switches between >=2 destinations", weight: 25}
+  - {criterion: "Runs on a device; committed", weight: 25}

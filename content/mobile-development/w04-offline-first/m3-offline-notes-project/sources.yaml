@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Flutter documentation", url: "https://docs.flutter.dev/", note: "The official Flutter framework docs."}
+  - {title: "Flutter — Offline-first support", url: "https://docs.flutter.dev/app-architecture/design-patterns/offline-first", note: "The offline-first pattern end to end."}
+  - {title: "Flutter — Persist data with SQLite", url: "https://docs.flutter.dev/cookbook/persistence/sqlite", note: "Local storage."}

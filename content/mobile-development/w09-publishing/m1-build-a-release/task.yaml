@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Produce a signed release of the driver app: set a real applicationId, app name, launcher
+    icon and version; generate a keystore stored outside the repo; wire release signing via a
+    git-ignored key.properties and build.gradle (commit a key.properties.example of CHANGE_ME);
+    and build a signed --release APK and/or app bundle, installing and running it on a device.
+    The keystore and key.properties must never be committed.
+deliverable:
+  en: >-
+    The committed release configuration (no secrets) and a built, signed, installable release of
+    the app verified on a device, with the keystore and key.properties kept out of the repo and
+    documented via placeholders.
+questions:
+  - id: signing
+    prompt: {en: "What is the keystore for, and what are the two consequences of losing it or leaking it?"}
+    guidance: {en: "It signs release builds; losing it means you can never update the app under the same listing, leaking it lets others ship fake updates. Why it must be guarded."}
+  - id: secrets
+    prompt: {en: "How did you keep the keystore and key.properties out of the repo, and what did you commit instead?"}
+    guidance: {en: "git-ignored them; committed a key.properties.example of CHANGE_ME and documented the secure location. Matches the project's secrets rule."}
+  - id: version
+    prompt: {en: "What does version 1.0.0+1 mean, and why does the build number matter for updates?"}
+    guidance: {en: "Version name + build number; stores require an increasing build number for each update. Release hygiene."}
+rubric:
+  en:
+    - "Real app id, name, icon and version set"
+    - "Signed release built and installed/run on a device"
+    - "Keystore and key.properties git-ignored; example placeholders committed"
+    - "No secrets in the repo; committed"
+licence: CC-BY-SA-4.0

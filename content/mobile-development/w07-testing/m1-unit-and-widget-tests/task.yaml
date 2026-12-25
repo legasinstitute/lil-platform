@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Add tests to the driver app: unit tests for the store (advance updates one item, filter
+    works, illegal move handled) and a widget test that the list renders deliveries and tapping
+    'Deliver' updates the shown status (add stable Keys where needed). Put everything behind
+    flutter test, make it green, and show a red-then-green cycle by breaking and fixing a rule.
+deliverable:
+  en: >-
+    Committed unit and widget tests runnable via flutter test: logic and UI behaviour covered,
+    all green, with your note on the red-then-green cycle.
+questions:
+  - id: widget
+    prompt: {en: "What does a widget test check that a unit test cannot, and what do pumpWidget/find/tap do?"}
+    guidance: {en: "It checks UI behaviour the user experiences; pumpWidget builds the UI, find locates widgets, tap interacts, pump rebuilds."}
+  - id: behaviour
+    prompt: {en: "Why assert what the user sees (a 'Delivered' chip) rather than internal variables?"}
+    guidance: {en: "Behaviour tests survive refactors and reflect real UX; testing internals breaks on harmless changes."}
+  - id: redgreen
+    prompt: {en: "What happened when you broke the advance rule, and why is that valuable?"}
+    guidance: {en: "Specific unit and widget tests failed with clear messages, proving the suite actually catches regressions."}
+rubric:
+  en:
+    - "Unit tests for the store cover advance, filter and illegal move"
+    - "A widget test renders the list and verifies a Deliver tap updates status"
+    - "All behind flutter test and green; stable Keys used"
+    - "Red-then-green cycle shown; committed"
+licence: CC-BY-SA-4.0

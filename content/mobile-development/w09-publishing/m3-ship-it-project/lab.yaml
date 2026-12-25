@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Signed installable build with version recorded; keystore excluded"
+  - "Install instructions + honest privacy/data note"
+  - "Listing, Data Safety, permissions and update story included"
+  - "README with screenshots; install verified; committed"
+rubric:
+  - {criterion: "Signed installable build with version recorded; keystore excluded", weight: 25}
+  - {criterion: "Install instructions + honest privacy/data note", weight: 25}
+  - {criterion: "Listing, Data Safety, permissions and update story included", weight: 25}
+  - {criterion: "README with screenshots; install verified; committed", weight: 25}

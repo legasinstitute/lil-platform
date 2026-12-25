@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "statusLabel, per-city counts and total fees implemented in Dart"
+  - "final/typed variables and null safety used correctly"
+  - "A nullable field handled safely; no analyzer errors"
+  - "Runs under dart run, verified by hand; committed"
+rubric:
+  - {criterion: "statusLabel, per-city counts and total fees implemented in Dart", weight: 25}
+  - {criterion: "final/typed variables and null safety used correctly", weight: 25}
+  - {criterion: "A nullable field handled safely; no analyzer errors", weight: 25}
+  - {criterion: "Runs under dart run, verified by hand; committed", weight: 25}

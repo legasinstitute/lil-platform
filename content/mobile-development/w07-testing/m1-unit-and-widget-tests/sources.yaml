@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Flutter documentation", url: "https://docs.flutter.dev/", note: "The official Flutter framework docs."}
+  - {title: "Flutter — Testing", url: "https://docs.flutter.dev/testing/overview", note: "Unit, widget and integration tests."}
+  - {title: "Flutter — Widget tests", url: "https://docs.flutter.dev/cookbook/testing/widget/introduction", note: "Rendering and interacting in tests."}

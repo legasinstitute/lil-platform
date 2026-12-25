@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Prepare the driver app for publishing and updates (materials and plan, not a live publish):
+    a store listing (title, descriptions, screenshots list, category), a privacy policy outline,
+    an honest Data Safety declaration and per-permission justification matching what the app
+    does, and an update plan (version bump, a tested upgrade path where local data survives —
+    with a DB migration if the schema changed — and staged rollout), plus crash reporting added
+    or described. Capture it in RELEASE-READINESS.md.
+deliverable:
+  en: >-
+    The committed RELEASE-READINESS.md and supporting config: a complete, honest store-readiness
+    pack, a safe update/upgrade plan with local data preserved, and crash reporting — ready for
+    the owner to publish.
+questions:
+  - id: datasafety
+    prompt: {en: "What does your Data Safety declaration say the app collects and why, and why must it match the app exactly?"}
+    guidance: {en: "Location and photos for delivery proof, stored/synced to KFL; stores reject and penalise declarations that don't match actual behaviour."}
+  - id: upgrade
+    prompt: {en: "How did you ensure a user updating from the old version keeps their local deliveries?"}
+    guidance: {en: "Tested the upgrade path with a DB migration for any schema change so existing data is preserved, not wiped. Real update safety."}
+  - id: permissions
+    prompt: {en: "How did you justify each permission, and what would you do with one you could not justify?"}
+    guidance: {en: "Camera=proof, location=delivery confirmation; an unjustifiable permission should be removed — stores reject unexplained ones."}
+rubric:
+  en:
+    - "Store listing, privacy outline, and an honest matching Data Safety declaration"
+    - "Each permission justified; unused ones removed"
+    - "Update plan: version bump, tested data-preserving upgrade path, staged rollout; crash reporting"
+    - "RELEASE-READINESS.md written; committed"
+licence: CC-BY-SA-4.0

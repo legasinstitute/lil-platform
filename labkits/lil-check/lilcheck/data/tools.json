@@ -88,6 +88,18 @@
     ]
    }
   },
+  "mobile-development": {
+   "before_week_1": [
+    "labkit-essentials",
+    "vscodium",
+    "git",
+    "flutter",
+    "android-studio",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "online-safety": {
    "before_week_1": [
     "labkit-essentials",
@@ -162,6 +174,15 @@
    "verify": null,
    "web": "Use your organisation's approved assistant if you have one; otherwise a free plan of a major assistant whose terms allow your age (some require 18+). Never paste personal or confidential data. No paid plan is needed."
   },
+  "android-studio": {
+   "apt": "snap install android-studio --classic",
+   "brew": "--cask android-studio",
+   "name": "Android Studio (SDK + emulator)",
+   "note": "In Setup > SDK Manager install an SDK platform and create a Virtual Device; a real low-end Android phone with USB debugging also works and is better for the performance week. Accept licences: flutter doctor --android-licenses.",
+   "purpose": "Android SDK, an emulator, and device tools for Flutter",
+   "verify": null,
+   "winget": "Google.AndroidStudio"
+  },
   "authenticator": {
    "name": "Authenticator app (phone)",
    "phone": "Android: Aegis or 2FAS from Google Play. iPhone: 2FAS from the App Store.",
@@ -194,6 +215,17 @@
    "purpose": "web browser for labs and LIL",
    "verify": null,
    "winget": "Mozilla.Firefox"
+  },
+  "flutter": {
+   "apt": "snap install flutter --classic (or download the tarball from docs.flutter.dev)",
+   "brew": "--cask flutter",
+   "min": "3.24",
+   "name": "Flutter SDK (includes Dart)",
+   "note": "After install run 'flutter doctor' and fix every item it flags before week 1.",
+   "purpose": "build the mobile apps (Dart language + Flutter framework)",
+   "verify": "flutter --version",
+   "version_re": "Flutter ([0-9.]+)",
+   "winget": "not packaged: download the Flutter SDK zip from docs.flutter.dev, unzip it and add flutter/bin to PATH"
   },
   "git": {
    "apt": "git",

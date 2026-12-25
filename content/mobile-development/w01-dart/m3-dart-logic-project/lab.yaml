@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "delivery_logic package with model, forward-only advance and daySummary"
+  - "advance throws on illegal/backward moves"
+  - "dart test: >=8 tests covering transitions, errors and summary; green"
+  - "Red-then-green cycle shown; committed"
+rubric:
+  - {criterion: "delivery_logic package with model, forward-only advance and daySummary", weight: 25}
+  - {criterion: "advance throws on illegal/backward moves", weight: 25}
+  - {criterion: "dart test: >=8 tests covering transitions, errors and summary; green", weight: 25}
+  - {criterion: "Red-then-green cycle shown; committed", weight: 25}

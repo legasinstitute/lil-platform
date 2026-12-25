@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Core flows work end to end as a signed, installable release"
+  - "Fully offline-first with sync and honest status; nothing lost"
+  - "Device features responsible; unit/widget/integration tests green"
+  - "Runs well on a 2 GB phone; no secrets committed; README with install + done-status; committed"
+rubric:
+  - {criterion: "Core flows work end to end as a signed, installable release", weight: 25}
+  - {criterion: "Fully offline-first with sync and honest status; nothing lost", weight: 25}
+  - {criterion: "Device features responsible; unit/widget/integration tests green", weight: 25}
+  - {criterion: "Runs well on a 2 GB phone; no secrets committed; README with install + done-status; committed", weight: 25}

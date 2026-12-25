@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Immutable Delivery class with const constructor and copyWith"
+  - "Correct fromJson/toJson round-trip via dart:convert"
+  - "Async function returning a Future, awaited with try/catch"
+  - "Runs under dart run; committed"
+rubric:
+  - {criterion: "Immutable Delivery class with const constructor and copyWith", weight: 25}
+  - {criterion: "Correct fromJson/toJson round-trip via dart:convert", weight: 25}
+  - {criterion: "Async function returning a Future, awaited with try/catch", weight: 25}
+  - {criterion: "Runs under dart run; committed", weight: 25}

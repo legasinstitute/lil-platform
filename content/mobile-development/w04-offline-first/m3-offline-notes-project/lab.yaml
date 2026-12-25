@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Local DB source of truth; Provider store; validated note forms"
+  - "Every change persists and queues; Sync clears the queue when online"
+  - "UI shows online/offline, pending count, last-sync; works offline + across restarts"
+  - "Demoable (device/APK); committed"
+rubric:
+  - {criterion: "Local DB source of truth; Provider store; validated note forms", weight: 25}
+  - {criterion: "Every change persists and queues; Sync clears the queue when online", weight: 25}
+  - {criterion: "UI shows online/offline, pending count, last-sync; works offline + across restarts", weight: 25}
+  - {criterion: "Demoable (device/APK); committed", weight: 25}

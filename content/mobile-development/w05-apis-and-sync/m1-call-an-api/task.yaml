@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Fetch deliveries from the KFL API: add http, write an API client with a timeout and status-
+    code check that maps JSON to your Delivery models, give the store loading/error/data states,
+    and drive the list screen from them (spinner, data, or a clear error with a working Retry).
+    Keep the base URL/key out of the code. Test success, a slow network and no network.
+deliverable:
+  en: >-
+    The committed app fetching deliveries from the API with all three UI states handled
+    (loading, success, error+retry), a timeout set and status checked — verified against slow
+    and dead networks.
+questions:
+  - id: states
+    prompt: {en: "What are the three states of a network call, and what does your UI show for each?"}
+    guidance: {en: "Loading (spinner), success (data), error (clear message + retry). Shows they handle more than the happy path."}
+  - id: robust
+    prompt: {en: "Why set a timeout and check the status code rather than trusting the request?"}
+    guidance: {en: "A dead network would hang forever without a timeout; non-200 responses are not valid data and must be treated as errors."}
+  - id: secrets
+    prompt: {en: "Where do the base URL and any API key live, and why not in the source?"}
+    guidance: {en: "In config/environment, not committed; secrets in source leak to anyone with the repo. Matches the project's rule."}
+rubric:
+  en:
+    - "API client fetches and maps JSON to models, with timeout + status check"
+    - "Store exposes loading/error/data; UI shows spinner/data/error-with-retry"
+    - "Tested against success, slow and no network"
+    - "No secrets in source; committed"
+licence: CC-BY-SA-4.0

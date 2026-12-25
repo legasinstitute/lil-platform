@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "sqflite database with a deliveries table and a clean data layer"
+  - "Store loads from the DB on start and writes on every change"
+  - "One setting saved in shared_preferences"
+  - "Persistence and offline both verified; committed"
+rubric:
+  - {criterion: "sqflite database with a deliveries table and a clean data layer", weight: 25}
+  - {criterion: "Store loads from the DB on start and writes on every change", weight: 25}
+  - {criterion: "One setting saved in shared_preferences", weight: 25}
+  - {criterion: "Persistence and offline both verified; committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Dart language documentation", url: "https://dart.dev/language", note: "The Dart language reference."}
+  - {title: "Dart — Classes", url: "https://dart.dev/language/classes", note: "Classes, constructors and immutability."}
+  - {title: "Dart — Asynchronous programming", url: "https://dart.dev/libraries/async/async-await", note: "Futures and async/await."}

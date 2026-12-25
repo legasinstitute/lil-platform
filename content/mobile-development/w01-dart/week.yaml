@@ -1,0 +1,5 @@
+id: w01-dart
+title: {en: "W1 Dart, the language (weeks 1-2)"}
+missions: [m1-dart-basics, m2-classes-and-async, m3-dart-logic-project]
+check: week-check.yaml
+module_proof: true

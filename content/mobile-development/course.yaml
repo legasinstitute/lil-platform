@@ -1,0 +1,28 @@
+id: mobile-development
+title: {en: "Mobile App Development"}
+entry: core
+weeks: 24
+owner: "Mobile Development authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL's drivers work all day on cheap Android phones, often with no signal. They need an app that shows their deliveries, lets them update a parcel's status and capture proof of delivery, and keeps working offline \u2014 syncing when the signal comes back. Zainab Turay, who leads mobile at KFL from Freetown, takes you on to build it. Week by week you build real screens and features; by the end you ship the whole driver app and run it on a 2 GB phone."
+nice_work_roles: [Mobile Development, Software Development]
+welcome:
+  en: |-
+    This is the course that lets you build the kind of app most people in the world actually use: an Android app that runs well on a cheap phone with a bad connection. You will not spend weeks on theory. You build from the first week, and every week ends with something that runs on a real phone or emulator \u2014 a screen, a feature, a small app \u2014 so you finish with a portfolio of working apps and one complete, offline-first application you took from nothing to an installable release.
+
+    Over twenty-four weeks you join KFL's mobile team and build the **driver app**: the tool KFL's delivery drivers use all day. You start with the Dart language, then Flutter's widgets and layout, then managing state, then the hard and important part \u2014 storing data on the device and working **offline-first** so the app is useful with no signal and syncs when the signal returns. Then device features (camera for proof of delivery, GPS, notifications), testing, making it fast on a 2 GB phone, and publishing. You finish by shipping and defending the whole app.
+
+    How you learn: gentle at the start, harder each week, always by building and running it. Every lesson is a real task from Zainab, shown done, then done by you, with the working code committed to Git. You will test on a slow device on purpose, because that is who your users are.
+
+    Most of your users are on a cheap phone on a weak network. Build for them, and you can build for anyone. Let's start.
+outcomes:
+  en:
+    - "Program in Dart: types, functions, classes, async and null safety."
+    - "Build app screens and layouts with Flutter widgets."
+    - "Manage state so the UI stays correct as data changes."
+    - "Store data on the device and build offline-first apps that sync."
+    - "Call APIs, handle failure, and use device features like camera and GPS."
+    - "Test, profile and optimise an app for low-end Android phones."
+    - "Build a release and prepare an app for publishing and updates."
+award: {en: "LIL Certificate: Mobile App Development"}

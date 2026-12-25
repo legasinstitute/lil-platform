@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Make your capstone legible and defensible: finish the README (install instructions, stack,
+    features, definition-of-done status), write a one-page ARCHITECTURE.md (UI → state/store →
+    local database → sync → API; where permissions and secrets sit), record a 3-5 minute demo on
+    a device that includes the offline→online sync journey, and prepare clear answers to five
+    likely questions (offline-first/sync and conflict rule, low-end performance, data/privacy,
+    testing, trade-offs).
+deliverable:
+  en: >-
+    The README, ARCHITECTURE.md, a linked 3-5 minute demo (including the offline journey) and
+    your prepared decision defences — the presentation package that turns the shipped driver app
+    into a portfolio centrepiece and interview material.
+questions:
+  - id: architecture
+    prompt: {en: "Describe your app's layers and trace a 'mark delivered' from tap to the server."}
+    guidance: {en: "UI → store → local DB (saved + queued) → sync → API on reconnect; shows they understand the whole offline-first architecture."}
+  - id: defend
+    prompt: {en: "Answer now: what happens to a delivery marked while offline, and how is proof data protected?"}
+    guidance: {en: "Saved locally and queued, synced on reconnect (last-write-wins); proof stays on device and syncs to KFL, declared in Data Safety. The core stories."}
+  - id: next
+    prompt: {en: "Top improvements with more time, and why those?"}
+    guidance: {en: "Honest, prioritised (e.g. background sync, more integration tests, real auth); shows maturity and self-awareness."}
+rubric:
+  en:
+    - "Complete README: install, stack, features, done-status"
+    - "One-page ARCHITECTURE.md covering layers, data flow, permissions, secrets"
+    - "3-5 minute device demo including the offline→online sync journey"
+    - "Prepared, honest defences of five key decisions; committed"
+licence: CC-BY-SA-4.0

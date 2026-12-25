@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Make the driver app navigable: tapping a DeliveryTile pushes a DeliveryDetails screen that
+    receives the Delivery and shows its full information with a working back button, and a
+    bottom NavigationBar switches between at least two destinations (Today list, Profile). Run
+    it on a device and navigate in, out and between tabs.
+deliverable:
+  en: >-
+    The committed multi-screen kfl_driver app: a navigable shell with list → details → back and
+    bottom-tab navigation, data passed between screens. Portfolio project #2.
+questions:
+  - id: navigation
+    prompt: {en: "How do you open the details screen and get back, and how is the delivery's data passed to it?"}
+    guidance: {en: "Navigator.push a MaterialPageRoute building DeliveryDetails(delivery: d); back via the app bar/Navigator.pop; data passed via the constructor."}
+  - id: structure
+    prompt: {en: "How did you structure the app into screens, and why is passing data by constructor better than a global?"}
+    guidance: {en: "Separate screen widgets receiving what they need via constructors; explicit data flow is easier to reason about and test than globals."}
+  - id: tabs
+    prompt: {en: "How does the bottom navigation decide which body to show?"}
+    guidance: {en: "A selected index (local state) chooses the body; tapping a destination updates it. Leads into proper state management next week."}
+rubric:
+  en:
+    - "Tappable tiles push a details screen that receives the Delivery"
+    - "Details screen shows full info with a working back button"
+    - "Bottom NavigationBar switches between >=2 destinations"
+    - "Runs on a device; committed"
+licence: CC-BY-SA-4.0

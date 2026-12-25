@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Store listing, privacy outline, and an honest matching Data Safety declaration"
+  - "Each permission justified; unused ones removed"
+  - "Update plan: version bump, tested data-preserving upgrade path, staged rollout; crash reporting"
+  - "RELEASE-READINESS.md written; committed"
+rubric:
+  - {criterion: "Store listing, privacy outline, and an honest matching Data Safety declaration", weight: 25}
+  - {criterion: "Each permission justified; unused ones removed", weight: 25}
+  - {criterion: "Update plan: version bump, tested data-preserving upgrade path, staged rollout; crash reporting", weight: 25}
+  - {criterion: "RELEASE-READINESS.md written; committed", weight: 25}

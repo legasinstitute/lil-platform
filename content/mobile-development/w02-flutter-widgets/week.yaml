@@ -1,0 +1,5 @@
+id: w02-flutter-widgets
+title: {en: "W2 Flutter widgets and layout (weeks 3-5)"}
+missions: [m1-first-flutter-screen, m2-layout-and-lists, m3-navigation-project]
+check: week-check.yaml
+module_proof: true

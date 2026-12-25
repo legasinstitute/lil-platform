@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Flutter app runs on an emulator or real phone"
+  - "HomeScreen built from Scaffold/AppBar/Card/Column/Text"
+  - "Hot reload used to change content"
+  - "Build output git-ignored; committed"
+rubric:
+  - {criterion: "Flutter app runs on an emulator or real phone", weight: 25}
+  - {criterion: "HomeScreen built from Scaffold/AppBar/Card/Column/Text", weight: 25}
+  - {criterion: "Hot reload used to change content", weight: 25}
+  - {criterion: "Build output git-ignored; committed", weight: 25}

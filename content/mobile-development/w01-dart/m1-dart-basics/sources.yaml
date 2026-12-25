@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL driver app); facts checked against the references below.
+references:
+  - {title: "Dart language documentation", url: "https://dart.dev/language", note: "The Dart language reference."}
+  - {title: "Dart — Sound null safety", url: "https://dart.dev/null-safety", note: "Why and how Dart prevents null errors."}
+  - {title: "Dart — Collections", url: "https://dart.dev/language/collections", note: "Lists, maps and sets."}

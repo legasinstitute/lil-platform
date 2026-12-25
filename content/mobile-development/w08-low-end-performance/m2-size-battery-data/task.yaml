@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Reduce the driver app's footprint: build a release with --split-per-abi (and/or an app
+    bundle), run --analyze-size and record the biggest contributors, then make at least three
+    reductions (compress images, remove unused packages/assets/fonts, ensure no continuous
+    location/polling, compress proof-photo uploads) and rebuild to record the new size and the
+    battery/data wins in a SIZE.md. Respect cheap phones and costly data.
+deliverable:
+  en: >-
+    The committed size/efficiency improvements and SIZE.md: a split release build, before/after
+    size figures, and the concrete cuts that reduced download, data and battery use.
+questions:
+  - id: size
+    prompt: {en: "How does --split-per-abi reduce what a user downloads, and what was your biggest size contributor?"}
+    guidance: {en: "Each device downloads only its ABI's native code instead of all; names the biggest asset/package found via --analyze-size."}
+  - id: data
+    prompt: {en: "Which change most reduced data/battery use, and why does that matter for KFL's drivers?"}
+    guidance: {en: "e.g. compressing uploads / syncing only on reconnect; drivers are on costly data and small batteries, so lightness keeps them using it."}
+  - id: awareness
+    prompt: {en: "How did you give users control over costly data use?"}
+    guidance: {en: "e.g. a Wi-Fi-only sync option / showing sizes; respects pay-as-you-go realities."}
+rubric:
+  en:
+    - "Split release build produced; size analysed and biggest contributors recorded"
+    - "≥3 reductions (images, unused deps/assets, no polling, compressed uploads)"
+    - "Before/after size and battery/data wins in SIZE.md"
+    - "Committed"
+licence: CC-BY-SA-4.0

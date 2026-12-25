@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Build forms for the driver app: an 'Add delivery' Form with validation (id required, city
+    required, weight a required positive number using the number keyboard) that adds to the
+    shared store on valid submit and returns to the list, and a note-edit form on the details
+    screen that updates the delivery's note through the store. Bad input must be blocked with
+    clear inline messages.
+deliverable:
+  en: >-
+    The committed app with validated add and edit forms that change the shared data safely:
+    invalid input is rejected with messages, valid submits update the list, and the right
+    keyboards are used. Portfolio project #3.
+questions:
+  - id: validate
+    prompt: {en: "How does your form stop bad data entering, and where do the error messages come from?"}
+    guidance: {en: "A Form with field validators that return error strings; validate() runs them and shows messages inline before save. Core forms skill."}
+  - id: keyboard
+    prompt: {en: "Why set keyboardType for the weight field, and how do you ensure it is a positive number?"}
+    guidance: {en: "The number keyboard suits the data and eases entry; the validator parses and checks > 0 so text/negatives are rejected."}
+  - id: store
+    prompt: {en: "How does the new delivery appear in the list without you refreshing it?"}
+    guidance: {en: "The form adds to the shared store which notifies listeners; the list watches the store and rebuilds. Ties state to UI."}
+rubric:
+  en:
+    - "Validated add-delivery form (required fields, positive numeric weight, number keyboard)"
+    - "Note-edit form updates the delivery through the store"
+    - "Invalid input blocked with clear messages; list updates on success"
+    - "Committed"
+licence: CC-BY-SA-4.0

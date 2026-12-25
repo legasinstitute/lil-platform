@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Write a Delivery class with final typed fields, a const constructor, fromJson/toJson (using
+    dart:convert) and copyWith, then parse a JSON array into List<Delivery> and serialise one
+    back, and write an async function returning Future<List<Delivery>> that you await in main
+    with try/catch. Prefer immutability.
+deliverable:
+  en: >-
+    A committed Dart file with an immutable Delivery model that round-trips through JSON and an
+    async load function awaited with error handling, all running under dart run.
+questions:
+  - id: immutable
+    prompt: {en: "Why make Delivery immutable with copyWith instead of mutable fields?"}
+    guidance: {en: "Immutable data makes state changes explicit and predictable (you get a new object), which avoids a whole class of UI-state bugs — key for the state-management weeks."}
+  - id: async
+    prompt: {en: "What is a Future, and what does await do? Why is almost everything on a phone async?"}
+    guidance: {en: "A Future is a value that arrives later; await suspends until it resolves. Disk and network are slow, so they must not block the UI thread — hence async."}
+  - id: json
+    prompt: {en: "How does your model convert to and from JSON, and why not just pass Maps around?"}
+    guidance: {en: "fromJson/toJson with dart:convert; typed models catch field/type mistakes the compiler can see, unlike loose Maps."}
+rubric:
+  en:
+    - "Immutable Delivery class with const constructor and copyWith"
+    - "Correct fromJson/toJson round-trip via dart:convert"
+    - "Async function returning a Future, awaited with try/catch"
+    - "Runs under dart run; committed"
+licence: CC-BY-SA-4.0

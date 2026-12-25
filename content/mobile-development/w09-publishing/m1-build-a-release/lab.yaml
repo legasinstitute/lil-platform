@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Real app id, name, icon and version set"
+  - "Signed release built and installed/run on a device"
+  - "Keystore and key.properties git-ignored; example placeholders committed"
+  - "No secrets in the repo; committed"
+rubric:
+  - {criterion: "Real app id, name, icon and version set", weight: 25}
+  - {criterion: "Signed release built and installed/run on a device", weight: 25}
+  - {criterion: "Keystore and key.properties git-ignored; example placeholders committed", weight: 25}
+  - {criterion: "No secrets in the repo; committed", weight: 25}

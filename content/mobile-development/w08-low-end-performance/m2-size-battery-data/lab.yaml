@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Split release build produced; size analysed and biggest contributors recorded"
+  - "≥3 reductions (images, unused deps/assets, no polling, compressed uploads)"
+  - "Before/after size and battery/data wins in SIZE.md"
+  - "Committed"
+rubric:
+  - {criterion: "Split release build produced; size analysed and biggest contributors recorded", weight: 25}
+  - {criterion: "≥3 reductions (images, unused deps/assets, no polling, compressed uploads)", weight: 25}
+  - {criterion: "Before/after size and battery/data wins in SIZE.md", weight: 25}
+  - {criterion: "Committed", weight: 25}

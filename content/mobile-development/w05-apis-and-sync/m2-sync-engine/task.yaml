@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Build the sync engine: syncNow() pushes each queued offline operation to the API using
+    idempotent operations (removing only server-confirmed ones), then pulls deliveries and
+    merges them with your conflict rule while preserving un-synced local changes. Trigger it on
+    reconnect and on a manual button, show progress/errors, and make it safe under partial
+    failure and re-runs (no lost or duplicated updates).
+deliverable:
+  en: >-
+    The committed sync engine: queued offline changes push to the server and clear only on
+    confirmation, server data merges without clobbering pending local edits, and a simulated
+    mid-sync failure leaves remaining ops to finish next time — nothing lost or doubled.
+questions:
+  - id: idempotent
+    prompt: {en: "Why make sync operations idempotent, and give an example of a non-idempotent op that would be dangerous on retry?"}
+    guidance: {en: "So a retry after a flaky failure can't double-apply; 'set status=delivered' is safe, 'increment count' would double on resend."}
+  - id: partial
+    prompt: {en: "What happens if the 3rd of 5 queued ops fails? Why must the queue not be cleared wholesale?"}
+    guidance: {en: "Ops 3-5 stay queued and sync resumes later; clearing wholesale would lose unconfirmed changes. Resumability."}
+  - id: merge
+    prompt: {en: "How do you pull server data without discarding changes still in the queue?"}
+    guidance: {en: "Merge by the conflict rule and keep un-synced local edits (still queued) applied on top; only confirmed ops are dropped."}
+rubric:
+  en:
+    - "Push sends idempotent ops; only server-confirmed ops leave the queue"
+    - "Pull merges server data without clobbering un-synced local changes"
+    - "Partial failure leaves remaining ops to finish; safe to re-run"
+    - "Triggered on reconnect + manual; tested offline→online and mid-failure; committed"
+licence: CC-BY-SA-4.0

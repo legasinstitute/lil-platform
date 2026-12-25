@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it on a device/emulator and committing to Git as you go."}
+  - {en: "Test it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "API + local DB + store + sync integrated; local-first with online refresh"
+  - "Every change queues and syncs on reconnect; status always correct"
+  - "Full offline→online journey runs with no loss and no blocking"
+  - "Journey demoed/recorded; committed"
+rubric:
+  - {criterion: "API + local DB + store + sync integrated; local-first with online refresh", weight: 25}
+  - {criterion: "Every change queues and syncs on reconnect; status always correct", weight: 25}
+  - {criterion: "Full offline→online journey runs with no loss and no blocking", weight: 25}
+  - {criterion: "Journey demoed/recorded; committed", weight: 25}

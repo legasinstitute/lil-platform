@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Build the complete proof-of-delivery flow on your offline-first base: tap Deliver → capture
+    a proof photo (permission-handled) → optional location → set status delivered (tested rule)
+    + timestamp, all saved locally and queued for sync (photo included) → clear confirmation and
+    the list shows delivered with proof. It must work fully offline, be resilient to a mid-flow
+    signal drop, and take only a few taps.
+deliverable:
+  en: >-
+    The committed proof-of-delivery flow: a few-tap Deliver action capturing photo, location and
+    time, saved locally and queued, confirmed clearly, working offline and resilient to
+    interruption. Portfolio project #5.
+questions:
+  - id: flow
+    prompt: {en: "Walk through the deliver flow from tap to the list showing proof."}
+    guidance: {en: "Deliver → photo → (location) → status+time saved locally + queued → confirm → list shows delivered with proof. Integrated device features on offline-first base."}
+  - id: offline
+    prompt: {en: "How does the whole flow survive no signal and a mid-flow interruption?"}
+    guidance: {en: "Everything saves locally and queues; nothing depends on the network; partial progress is persisted so an interruption loses nothing."}
+  - id: ux
+    prompt: {en: "What did you do to make it usable for a hurried driver on a cheap phone?"}
+    guidance: {en: "Few taps, clear confirmation, forgiving of interruption; fast local saves. Builds for real conditions."}
+rubric:
+  en:
+    - "Complete Deliver flow: photo + optional location + timestamp + tested status"
+    - "Saved locally and queued (photo included); clear confirmation; list shows proof"
+    - "Works fully offline and survives interruption; few taps"
+    - "Tested offline then synced; demoed; committed"
+licence: CC-BY-SA-4.0

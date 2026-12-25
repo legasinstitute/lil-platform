@@ -1,0 +1,33 @@
+# Hands-on graded project. Project-based: the learner builds and runs something real.
+brief:
+  en: >-
+    Integrate the whole course into one shipped KFL driver app against a definition of done:
+    working core flows (driver profile/login, list, details, mark delivered with proof photo +
+    location + time, add delivery, edit notes); fully offline-first with a sync queue and honest
+    status that loses nothing; responsible device features with permissions handled; green
+    unit/widget/integration tests; smooth and small on a 2 GB phone with no crashes on unhappy
+    paths; and a signed, installable release with no secrets committed and store-readiness
+    materials.
+deliverable:
+  en: >-
+    The complete, installable KFL driver app: a signed release that runs offline-first on a
+    cheap phone, with green tests and store-readiness materials, plus a README with install
+    instructions, screenshots and the definition-of-done status. The centrepiece of your
+    portfolio.
+questions:
+  - id: done
+    prompt: {en: "Which definition-of-done items are fully met, and what scope did you cut to get a finished app in two weeks?"}
+    guidance: {en: "Honest per-item status and sensible cuts; a genuinely finished smaller app beats a half-working big one."}
+  - id: offline
+    prompt: {en: "Demonstrate the offline-first story: a driver works for hours with no signal, then reconnects. What happens?"}
+    guidance: {en: "Everything works locally and queues; on reconnect it syncs with no loss and honest status throughout. The app's core value."}
+  - id: lowend
+    prompt: {en: "What is the evidence your app runs well on a 2 GB phone?"}
+    guidance: {en: "Profiled smoothness, small split release, no unhappy-path crashes — ideally tested on a real cheap phone, with numbers."}
+rubric:
+  en:
+    - "Core flows work end to end as a signed, installable release"
+    - "Fully offline-first with sync and honest status; nothing lost"
+    - "Device features responsible; unit/widget/integration tests green"
+    - "Runs well on a 2 GB phone; no secrets committed; README with install + done-status; committed"
+licence: CC-BY-SA-4.0
