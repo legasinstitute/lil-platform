@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a usable semantic-search tool for support agents that returns ranked sourced passages,
+    says 'no good match' below a similarity threshold, and whose retrieval quality you measure
+    with recall@k on a labelled test set.
+deliverable:
+  en: >-
+    A committed search tool (CLI or small web UI) with an honest no-match behaviour and a
+    reported recall@k on a 20-query labelled set, with misses listed. Portfolio piece #9.
+questions:
+  - id: recall
+    prompt: {en: "What does recall@k tell you and why build a labelled set to measure it?"}
+    guidance: {en: "Whether the right passage is retrieved in the top k; a labelled set turns 'feels okay' into a number you can improve and later attribute failures to."}
+  - id: threshold
+    prompt: {en: "Why return 'no good match' below a similarity threshold?"}
+    guidance: {en: "Returning irrelevant passages misleads the agent and, later, the model; honest no-match is safer and more useful."}
+  - id: diagnose
+    prompt: {en: "How will this retrieval metric help you debug RAG later?"}
+    guidance: {en: "If answers are wrong, recall@k tells you whether retrieval found the right context or the model misused good context."}
+rubric:
+  en:
+    - "Clean search interface returns ranked, sourced passages"
+    - "Similarity threshold yields honest 'no good match'"
+    - "recall@k measured on a labelled test set; misses listed"
+    - "Tool and eval committed"
+licence: CC-BY-SA-4.0

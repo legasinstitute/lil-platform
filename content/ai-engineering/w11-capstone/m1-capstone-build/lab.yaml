@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "RAG grounding, tools, guardrails, serving, evaluation, card and responsibility design integrated"
+  - "Meets quality bar, passes security tests, observable in production"
+  - "README and runbook let another engineer run and operate it"
+  - "One self-chosen improvement added and evaluated; deployed and committed"
+rubric:
+  - {criterion: "RAG grounding, tools, guardrails, serving, evaluation, card and responsibility design integrated", weight: 25}
+  - {criterion: "Meets quality bar, passes security tests, observable in production", weight: 25}
+  - {criterion: "README and runbook let another engineer run and operate it", weight: 25}
+  - {criterion: "One self-chosen improvement added and evaluated; deployed and committed", weight: 25}

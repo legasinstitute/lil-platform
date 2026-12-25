@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Instrument your service for latency and cost, add caching and model routing (smallest
+    adequate model per question, boundary set by your eval), and add rate limits and a cost
+    budget — proving the savings hold quality on your golden set.
+deliverable:
+  en: >-
+    A committed service with latency/cost instrumentation, caching, eval-driven model routing,
+    rate limits and a cost budget, with before/after numbers at held quality. Portfolio piece
+    #23.
+questions:
+  - id: route
+    prompt: {en: "How do you decide which model handles a request?"}
+    guidance: {en: "Route easy questions to the smallest model that passes your eval and escalate only hard ones — measured, not guessed."}
+  - id: cache
+    prompt: {en: "Why is caching so effective for a support assistant?"}
+    guidance: {en: "Support traffic repeats; identical/similar questions can return instantly at zero model cost, cutting both latency and spend."}
+  - id: budget
+    prompt: {en: "Why set rate limits and a cost budget?"}
+    guidance: {en: "To protect availability and prevent runaway or abusive cost; a budget makes the feature's economics predictable."}
+rubric:
+  en:
+    - "Per-request latency and cost instrumented"
+    - "Caching added for repeated/similar questions"
+    - "Eval-driven model routing to smallest adequate model"
+    - "Rate limits and cost budget set; savings proven at held quality; committed"
+licence: CC-BY-SA-4.0

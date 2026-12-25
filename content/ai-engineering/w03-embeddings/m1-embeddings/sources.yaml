@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "sentence-transformers", url: "https://www.sbert.net/", note: "Generating text embeddings."}
+  - {title: "Ollama embeddings", url: "https://github.com/ollama/ollama/blob/main/docs/api.md#generate-embeddings", note: "Local embedding models."}
+  - {title: "Reimers & Gurevych — Sentence-BERT", url: "https://arxiv.org/abs/1908.10084", note: "Sentence embeddings."}

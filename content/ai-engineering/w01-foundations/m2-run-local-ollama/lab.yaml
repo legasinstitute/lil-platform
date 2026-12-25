@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Ollama installed; open-weight model runs locally (tag pinned)"
+  - "Python script sends system + user prompt and prints reply"
+  - "Small vs larger model compared on real questions"
+  - "Script and note committed"
+rubric:
+  - {criterion: "Ollama installed; open-weight model runs locally (tag pinned)", weight: 25}
+  - {criterion: "Python script sends system + user prompt and prints reply", weight: 25}
+  - {criterion: "Small vs larger model compared on real questions", weight: 25}
+  - {criterion: "Script and note committed", weight: 25}

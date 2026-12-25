@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Install Ollama, run an open-weight model locally, and build a small Python script that sends
+    a system prompt plus a KFL support question and prints the model's reply — then compare a
+    small and a larger model on the same three questions.
+deliverable:
+  en: >-
+    A committed, working local chatbot script (pinned model tag) and a short note comparing a
+    small vs larger model on speed and quality for KFL support questions. Portfolio piece #2.
+questions:
+  - id: local
+    prompt: {en: "Why run an open-weight model locally instead of only a paid API?"}
+    guidance: {en: "No per-call cost, no data leaving the machine, offline, and it demystifies the model as just a program you call."}
+  - id: size
+    prompt: {en: "How should you choose model size for a task?"}
+    guidance: {en: "Smallest that passes the eval for that task — measure quality against speed/cost, don't default to the biggest."}
+  - id: system
+    prompt: {en: "What is the system prompt doing in your script?"}
+    guidance: {en: "Setting role, rules and tone for every turn; it shapes behaviour before the user's message is seen."}
+rubric:
+  en:
+    - "Ollama installed; open-weight model runs locally (tag pinned)"
+    - "Python script sends system + user prompt and prints reply"
+    - "Small vs larger model compared on real questions"
+    - "Script and note committed"
+licence: CC-BY-SA-4.0

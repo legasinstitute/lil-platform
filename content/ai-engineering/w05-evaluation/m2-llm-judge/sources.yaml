@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Zheng et al. — Judging LLM-as-a-Judge", url: "https://arxiv.org/abs/2306.05685", note: "LLM-as-judge method and caveats."}
+  - {title: "Anthropic — Empirical evaluations", url: "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests", note: "Automating grading."}
+  - {title: "Hugging Face — LLM judge cookbook", url: "https://huggingface.co/learn/cookbook/en/llm_judge", note: "Building a judge."}

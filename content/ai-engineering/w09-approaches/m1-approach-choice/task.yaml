@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    For several real KFL AI needs, choose and justify the right approach (prompting, RAG, or
+    fine-tuning), explain what fine-tuning can and cannot do, and build a one-page decision
+    guide with cost/maintenance considerations.
+deliverable:
+  en: >-
+    A committed decision guide (flowchart or checklist) with 4-5 worked KFL examples matching
+    each need to the right approach, correctly stating fine-tuning's scope and the cost of each.
+    Portfolio piece #25.
+questions:
+  - id: finetune
+    prompt: {en: "What does fine-tuning reliably do, and what does it not do?"}
+    guidance: {en: "It shapes consistent style/format/narrow skill; it does NOT reliably teach new or changing facts — that's RAG's job."}
+  - id: order
+    prompt: {en: "Why try prompting, then RAG, before fine-tuning?"}
+    guidance: {en: "They're faster, cheaper and easier to maintain; fine-tuning should be reserved for proven gaps the cheaper options can't meet."}
+  - id: facts
+    prompt: {en: "If the model needs KFL's current policies, which approach and why?"}
+    guidance: {en: "RAG — facts live in documents, change over time, and must be grounded and citable; fine-tuning would bake in stale, unverifiable facts."}
+rubric:
+  en:
+    - "Each need matched to the right approach with justification"
+    - "Fine-tuning's real scope (style/skill, not facts) stated correctly"
+    - "Decision guide produced with cost/maintenance considered"
+    - "Worked examples committed"
+licence: CC-BY-SA-4.0

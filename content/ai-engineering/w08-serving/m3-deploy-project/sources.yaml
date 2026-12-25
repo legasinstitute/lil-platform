@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Docker", url: "https://docs.docker.com/", note: "Containerising the service."}
+  - {title: "Google SRE Workbook — SLOs", url: "https://sre.google/workbook/implementing-slos/", note: "Defining SLOs and alerts."}
+  - {title: "OpenTelemetry", url: "https://opentelemetry.io/docs/", note: "Observability instrumentation."}

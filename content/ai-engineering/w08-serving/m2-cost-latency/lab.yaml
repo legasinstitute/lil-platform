@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Per-request latency and cost instrumented"
+  - "Caching added for repeated/similar questions"
+  - "Eval-driven model routing to smallest adequate model"
+  - "Rate limits and cost budget set; savings proven at held quality; committed"
+rubric:
+  - {criterion: "Per-request latency and cost instrumented", weight: 25}
+  - {criterion: "Caching added for repeated/similar questions", weight: 25}
+  - {criterion: "Eval-driven model routing to smallest adequate model", weight: 25}
+  - {criterion: "Rate limits and cost budget set; savings proven at held quality; committed", weight: 25}

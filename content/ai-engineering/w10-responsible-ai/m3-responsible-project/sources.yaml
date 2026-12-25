@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NIST AI RMF", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "Readiness and risk."}
+  - {title: "OWASP — LLM Governance Checklist", url: "https://genai.owasp.org/resource/llm-applications-cybersecurity-and-governance-checklist/", note: "Pre-launch review."}
+  - {title: "Google — Responsible AI practices", url: "https://ai.google/responsibility/responsible-ai-practices/", note: "Deployment responsibility."}

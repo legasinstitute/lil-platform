@@ -1,0 +1,5 @@
+id: w02-prompting
+title: {en: "W2 Prompt and context engineering (weeks 3-4)"}
+missions: [m1-prompt-patterns, m2-structured-output, m3-context-budget]
+check: week-check.yaml
+module_proof: true

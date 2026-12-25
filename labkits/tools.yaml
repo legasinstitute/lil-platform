@@ -1,52 +1,468 @@
-# Single source of truth for what learners install before each course.
-# Generates each course's "w00-setup" mission (tools/build_setup_missions.py) and feeds 'lil-check setup-check <course>'.
-# Versions: winget/apt/brew install the current release from official repositories; Python packages are pinned.
-# verify: command whose exit code 0 means installed; version_re extracts the version from its output.
 tools:
-  labkit-essentials: {name: "LIL Lab Kit (Essentials)", purpose: "practice files and automatic checks", windows: "Download https://legasinstitute.com/downloads/lil-labkit-windows-x64.zip, check its SHA-256 against legasinstitute.com/setup.html (PowerShell: Get-FileHash), unzip it, double-click install.cmd", ubuntu: "Download https://legasinstitute.com/downloads/lil-labkit-ubuntu.tar.gz, check it with sha256sum against legasinstitute.com/setup.html, then: tar xzf lil-labkit-ubuntu.tar.gz and bash lil-labkit-*/install.sh", macos: "Use the same Linux kit (lil-labkit-ubuntu.tar.gz): tar xzf, then bash lil-labkit-*/install.sh (needs python3: brew install python)", verify: "lil-check --version", version_re: "lil-check ([0-9.]+)"}
-  firefox: {name: "Firefox", purpose: "web browser for labs and LIL", winget: "Mozilla.Firefox", apt: "snap install firefox (preinstalled on Ubuntu)", brew: "--cask firefox", verify: null}
-  libreoffice: {name: "LibreOffice", purpose: "documents and spreadsheets", winget: "TheDocumentFoundation.LibreOffice", apt: "libreoffice", brew: "--cask libreoffice", verify: "soffice --version", version_re: "LibreOffice ([0-9.]+)"}
-  keepassxc: {name: "KeePassXC", purpose: "password manager", winget: "KeePassXCTeam.KeePassXC", apt: "keepassxc", brew: "--cask keepassxc", verify: "keepassxc-cli --version", version_re: "([0-9]+\\.[0-9]+\\.[0-9]+)"}
-  thunderbird: {name: "Thunderbird", purpose: "email client to open and save .eml practice emails", winget: "Mozilla.Thunderbird", apt: "thunderbird", brew: "--cask thunderbird", verify: null}
-  vlc: {name: "VLC", purpose: "plays course videos offline", winget: "VideoLAN.VLC", apt: "vlc", brew: "--cask vlc", verify: null}
-  obs: {name: "OBS Studio", purpose: "screen recording for project demos", winget: "OBSProject.OBSStudio", apt: "obs-studio", brew: "--cask obs", verify: null}
-  authenticator: {name: "Authenticator app (phone)", purpose: "two-step verification codes", phone: "Android: Aegis or 2FAS from Google Play. iPhone: 2FAS from the App Store.", verify: null}
-  git: {name: "Git", purpose: "version control", winget: "Git.Git", apt: "git", brew: "git", verify: "git --version", version_re: "git version ([0-9.]+)", min: "2.40"}
-  python: {name: "Python 3.12 or newer", purpose: "scripts and data work", winget: "Python.Python.3.13", apt: "python3 python3-venv python3-pip pipx", brew: "python@3.13 pipx", verify: "python3 --version", verify_windows: "py --version", version_re: "Python ([0-9.]+)", min: "3.12"}
-  vscodium: {name: "VSCodium", purpose: "code editor (open-source build of VS Code)", winget: "VSCodium.VSCodium", apt: "snap install codium --classic", brew: "--cask vscodium", verify: "codium --version", version_re: "^([0-9.]+)"}
-  wsl: {name: "Ubuntu on WSL (Windows only)", purpose: "Linux lab", windows: "Administrator PowerShell: wsl --install -d Ubuntu-24.04, restart, create a Linux user", ubuntu: "not needed", macos: "use a VirtualBox or UTM Ubuntu VM", verify: null}
-  linux-cli: {name: "Linux command-line tools", purpose: "Computing Core weeks 1-4 and 9", apt: "curl openssl age dnsutils sysstat tree htop shellcheck sqlite3 acl", brew: "curl openssl age bind htop shellcheck sqlite tree", note: "Install inside Ubuntu (WSL, VM or desktop)", verify: "shellcheck --version", version_re: "version: ([0-9.]+)"}
-  sqlite: {name: "SQLite and DB Browser for SQLite", purpose: "databases (week 8)", winget: "DBBrowserForSQLite.DBBrowserForSQLite", apt: "sqlite3 sqlitebrowser", brew: "sqlite --cask db-browser-for-sqlite", verify: "sqlite3 --version", version_re: "^([0-9.]+)"}
-  wireshark: {name: "Wireshark and tshark", purpose: "packet analysis", winget: "WiresharkFoundation.Wireshark", apt: "wireshark tshark (answer No to non-root capture unless you need live capture)", brew: "--cask wireshark", verify: "tshark --version", version_re: "TShark \\(Wireshark\\) ([0-9.]+)"}
-  github: {name: "GitHub account", purpose: "pushing repositories and pull requests", web: "Create a free account at github.com, turn on two-factor authentication, then: gh auth login (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key", verify: null}
-  pip-cc: {name: "Python packages for Computing Core", purpose: "tests and HTTP", pip: "pytest==9.2.0 requests==2.34.2", note: "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate)", verify: "python3 -c \"import pytest, requests\"", verify_windows: "py -c \"import pytest, requests\""}
-  pip-soc: {name: "Python packages for Security Operations", purpose: "log analysis, notebooks and plots", pip: "duckdb==2.0.1 pandas==3.1.2 matplotlib==3.11.2 jupyterlab==4.7.0 pytest==9.2.0", note: "Inside the same virtual environment as Computing Core, or a new one", verify: "python3 -c \"import duckdb, pandas, matplotlib\"", verify_windows: "py -c \"import duckdb, pandas, matplotlib\""}
-  pip-data: {name: "Python packages for Data Analysis", purpose: "data analysis, notebooks and charts", pip: "pandas==3.1.2 matplotlib==3.11.2 jupyterlab==4.7.0", note: "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate)", verify: "python3 -c \"import pandas, matplotlib\"", verify_windows: "py -c \"import pandas, matplotlib\""}
-  duckdb-cli: {name: "DuckDB command-line tool", purpose: "SQL over log files", winget: "DuckDB.cli", apt: "not packaged: use the Python package (pip-soc) and run python3 -m duckdb, or download the CLI from duckdb.org and verify its checksum", brew: "duckdb", verify: "duckdb --version", version_re: "v([0-9.]+)"}
-  sigma-cli: {name: "sigma-cli", purpose: "validate and convert Sigma detection rules", pipx: "sigma-cli==4.2.0", note: "pipx install sigma-cli==4.2.0, then: sigma plugin install splunk (or elasticsearch, kusto) for conversion", verify: "sigma version", version_re: "([0-9]+\\.[0-9]+\\.[0-9]+)"}
-  zeek-optional: {name: "Zeek (optional)", purpose: "turn your own captures into Zeek logs; LIL provides ready Zeek logs so this is optional", note: "Easiest: Docker or Podman with the official zeek/zeek image: docker run --rm -v $PWD:/pcap zeek/zeek zeek -r /pcap/file.pcap. Packages for Ubuntu are published on the openSUSE Build Service (security:zeek).", verify: null}
-  navigator: {name: "MITRE ATT&CK Navigator", purpose: "coverage layers (S3)", web: "Use the hosted Navigator at mitre-attack.github.io/attack-navigator, or open the offline copy shipped in the SOC kit", verify: null}
-  wazuh-optional: {name: "Wazuh (optional stretch, 8 GB RAM)", purpose: "run a full SIEM locally against the same datasets", note: "Import the official Wazuh OVA into VirtualBox; never required by the course", verify: null}
-  ai-assistant: {name: "An AI assistant you are allowed to use", purpose: "practising prompts (optional: every lab also works with the practice outputs in the Lab Kit)", web: "Use your organisation's approved assistant if you have one; otherwise a free plan of a major assistant whose terms allow your age (some require 18+). Never paste personal or confidential data. No paid plan is needed.", verify: null}
-  node: {name: "Node.js (LTS) and npm", purpose: "run JavaScript outside the browser; build React and Node servers", winget: "OpenJS.NodeJS.LTS", apt: "nodejs npm (for the current LTS, prefer nvm: https://github.com/nvm-sh/nvm then nvm install --lts)", brew: "node", verify: "node --version", version_re: "v([0-9.]+)", min: "20.0"}
-  postgresql: {name: "PostgreSQL and psql", purpose: "the database for weeks 7-8 and the portal", winget: "PostgreSQL.PostgreSQL.17", apt: "postgresql postgresql-client", brew: "postgresql@17", note: "After install, create your login role and a kfl_portal database; the week 7 lab walks you through it. Docker is an alternative: docker run -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:17", verify: "psql --version", version_re: "psql \\(PostgreSQL\\) ([0-9.]+)"}
-  docker: {name: "Docker Engine or Podman", purpose: "containers and the CI/CD week", winget: "Docker.DockerDesktop", apt: "docker.io docker-compose-v2 (or Podman: podman podman-compose)", brew: "--cask docker", note: "On Windows, Docker Desktop needs WSL2; Podman Desktop is a lighter alternative. You only need one.", verify: "docker --version", version_re: "version ([0-9.]+)"}
-  flutter: {name: "Flutter SDK (includes Dart)", purpose: "build the mobile apps (Dart language + Flutter framework)", winget: "not packaged: download the Flutter SDK zip from docs.flutter.dev, unzip it and add flutter/bin to PATH", apt: "snap install flutter --classic (or download the tarball from docs.flutter.dev)", brew: "--cask flutter", note: "After install run 'flutter doctor' and fix every item it flags before week 1.", verify: "flutter --version", version_re: "Flutter ([0-9.]+)", min: "3.24"}
-  android-studio: {name: "Android Studio (SDK + emulator)", purpose: "Android SDK, an emulator, and device tools for Flutter", winget: "Google.AndroidStudio", apt: "snap install android-studio --classic", brew: "--cask android-studio", note: "In Setup > SDK Manager install an SDK platform and create a Virtual Device; a real low-end Android phone with USB debugging also works and is better for the performance week. Accept licences: flutter doctor --android-licenses.", verify: null}
-  pip-testing: {name: "Python testing packages", purpose: "unit, API, UI and load testing", pip: "pytest==9.2.0 requests==2.34.2 playwright==1.57.0 locust==2.42.1", note: "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate). After installing, run 'playwright install' to download the test browsers.", verify: "python3 -c \"import pytest, requests, playwright, locust\"", verify_windows: "py -c \"import pytest, requests, playwright, locust\""}
-  zap: {name: "OWASP ZAP (security testing)", purpose: "basic dynamic security testing of a web app", winget: "ZAP.ZAP", apt: "snap install zaproxy (or download from zaproxy.org and verify the checksum)", brew: "--cask zap", note: "Used only against the practice KFL portal in your own test environment, never a site you do not own.", verify: null}
-  pip-ml: {name: "Python machine-learning packages", purpose: "data science and ML: arrays, data, models, notebooks, serving", pip: "numpy==2.3.2 pandas==3.1.2 scikit-learn==1.7.1 matplotlib==3.11.2 jupyterlab==4.7.0 fastapi==0.122.0 uvicorn==0.40.0", note: "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate). Deep-learning frameworks (PyTorch) are optional and only suggested for the neural-network week; scikit-learn covers the course.", verify: "python3 -c \"import numpy, pandas, sklearn, matplotlib, fastapi\"", verify_windows: "py -c \"import numpy, pandas, sklearn, matplotlib, fastapi\""}
+  labkit-essentials:
+    name: LIL Lab Kit (Essentials)
+    purpose: practice files and automatic checks
+    windows: 'Download https://legasinstitute.com/downloads/lil-labkit-windows-x64.zip, check its SHA-256
+      against legasinstitute.com/setup.html (PowerShell: Get-FileHash), unzip it, double-click install.cmd'
+    ubuntu: 'Download https://legasinstitute.com/downloads/lil-labkit-ubuntu.tar.gz, check it with sha256sum
+      against legasinstitute.com/setup.html, then: tar xzf lil-labkit-ubuntu.tar.gz and bash lil-labkit-*/install.sh'
+    macos: 'Use the same Linux kit (lil-labkit-ubuntu.tar.gz): tar xzf, then bash lil-labkit-*/install.sh
+      (needs python3: brew install python)'
+    verify: lil-check --version
+    version_re: lil-check ([0-9.]+)
+  firefox:
+    name: Firefox
+    purpose: web browser for labs and LIL
+    winget: Mozilla.Firefox
+    apt: snap install firefox (preinstalled on Ubuntu)
+    brew: --cask firefox
+    verify: null
+  libreoffice:
+    name: LibreOffice
+    purpose: documents and spreadsheets
+    winget: TheDocumentFoundation.LibreOffice
+    apt: libreoffice
+    brew: --cask libreoffice
+    verify: soffice --version
+    version_re: LibreOffice ([0-9.]+)
+  keepassxc:
+    name: KeePassXC
+    purpose: password manager
+    winget: KeePassXCTeam.KeePassXC
+    apt: keepassxc
+    brew: --cask keepassxc
+    verify: keepassxc-cli --version
+    version_re: ([0-9]+\.[0-9]+\.[0-9]+)
+  thunderbird:
+    name: Thunderbird
+    purpose: email client to open and save .eml practice emails
+    winget: Mozilla.Thunderbird
+    apt: thunderbird
+    brew: --cask thunderbird
+    verify: null
+  vlc:
+    name: VLC
+    purpose: plays course videos offline
+    winget: VideoLAN.VLC
+    apt: vlc
+    brew: --cask vlc
+    verify: null
+  obs:
+    name: OBS Studio
+    purpose: screen recording for project demos
+    winget: OBSProject.OBSStudio
+    apt: obs-studio
+    brew: --cask obs
+    verify: null
+  authenticator:
+    name: Authenticator app (phone)
+    purpose: two-step verification codes
+    phone: 'Android: Aegis or 2FAS from Google Play. iPhone: 2FAS from the App Store.'
+    verify: null
+  git:
+    name: Git
+    purpose: version control
+    winget: Git.Git
+    apt: git
+    brew: git
+    verify: git --version
+    version_re: git version ([0-9.]+)
+    min: '2.40'
+  python:
+    name: Python 3.12 or newer
+    purpose: scripts and data work
+    winget: Python.Python.3.13
+    apt: python3 python3-venv python3-pip pipx
+    brew: python@3.13 pipx
+    verify: python3 --version
+    verify_windows: py --version
+    version_re: Python ([0-9.]+)
+    min: '3.12'
+  vscodium:
+    name: VSCodium
+    purpose: code editor (open-source build of VS Code)
+    winget: VSCodium.VSCodium
+    apt: snap install codium --classic
+    brew: --cask vscodium
+    verify: codium --version
+    version_re: ^([0-9.]+)
+  wsl:
+    name: Ubuntu on WSL (Windows only)
+    purpose: Linux lab
+    windows: 'Administrator PowerShell: wsl --install -d Ubuntu-24.04, restart, create a Linux user'
+    ubuntu: not needed
+    macos: use a VirtualBox or UTM Ubuntu VM
+    verify: null
+  linux-cli:
+    name: Linux command-line tools
+    purpose: Computing Core weeks 1-4 and 9
+    apt: curl openssl age dnsutils sysstat tree htop shellcheck sqlite3 acl
+    brew: curl openssl age bind htop shellcheck sqlite tree
+    note: Install inside Ubuntu (WSL, VM or desktop)
+    verify: shellcheck --version
+    version_re: 'version: ([0-9.]+)'
+  sqlite:
+    name: SQLite and DB Browser for SQLite
+    purpose: databases (week 8)
+    winget: DBBrowserForSQLite.DBBrowserForSQLite
+    apt: sqlite3 sqlitebrowser
+    brew: sqlite --cask db-browser-for-sqlite
+    verify: sqlite3 --version
+    version_re: ^([0-9.]+)
+  wireshark:
+    name: Wireshark and tshark
+    purpose: packet analysis
+    winget: WiresharkFoundation.Wireshark
+    apt: wireshark tshark (answer No to non-root capture unless you need live capture)
+    brew: --cask wireshark
+    verify: tshark --version
+    version_re: TShark \(Wireshark\) ([0-9.]+)
+  github:
+    name: GitHub account
+    purpose: pushing repositories and pull requests
+    web: 'Create a free account at github.com, turn on two-factor authentication, then: gh auth login
+      (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key'
+    verify: null
+  pip-cc:
+    name: Python packages for Computing Core
+    purpose: tests and HTTP
+    pip: pytest==9.2.0 requests==2.34.2
+    note: 'Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1;
+      Linux/macOS: source ~/lil-venv/bin/activate)'
+    verify: python3 -c "import pytest, requests"
+    verify_windows: py -c "import pytest, requests"
+  pip-soc:
+    name: Python packages for Security Operations
+    purpose: log analysis, notebooks and plots
+    pip: duckdb==2.0.1 pandas==3.1.2 matplotlib==3.11.2 jupyterlab==4.7.0 pytest==9.2.0
+    note: Inside the same virtual environment as Computing Core, or a new one
+    verify: python3 -c "import duckdb, pandas, matplotlib"
+    verify_windows: py -c "import duckdb, pandas, matplotlib"
+  pip-data:
+    name: Python packages for Data Analysis
+    purpose: data analysis, notebooks and charts
+    pip: pandas==3.1.2 matplotlib==3.11.2 jupyterlab==4.7.0
+    note: 'Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1;
+      Linux/macOS: source ~/lil-venv/bin/activate)'
+    verify: python3 -c "import pandas, matplotlib"
+    verify_windows: py -c "import pandas, matplotlib"
+  duckdb-cli:
+    name: DuckDB command-line tool
+    purpose: SQL over log files
+    winget: DuckDB.cli
+    apt: 'not packaged: use the Python package (pip-soc) and run python3 -m duckdb, or download the CLI
+      from duckdb.org and verify its checksum'
+    brew: duckdb
+    verify: duckdb --version
+    version_re: v([0-9.]+)
+  sigma-cli:
+    name: sigma-cli
+    purpose: validate and convert Sigma detection rules
+    pipx: sigma-cli==4.2.0
+    note: 'pipx install sigma-cli==4.2.0, then: sigma plugin install splunk (or elasticsearch, kusto)
+      for conversion'
+    verify: sigma version
+    version_re: ([0-9]+\.[0-9]+\.[0-9]+)
+  zeek-optional:
+    name: Zeek (optional)
+    purpose: turn your own captures into Zeek logs; LIL provides ready Zeek logs so this is optional
+    note: 'Easiest: Docker or Podman with the official zeek/zeek image: docker run --rm -v $PWD:/pcap
+      zeek/zeek zeek -r /pcap/file.pcap. Packages for Ubuntu are published on the openSUSE Build Service
+      (security:zeek).'
+    verify: null
+  navigator:
+    name: MITRE ATT&CK Navigator
+    purpose: coverage layers (S3)
+    web: Use the hosted Navigator at mitre-attack.github.io/attack-navigator, or open the offline copy
+      shipped in the SOC kit
+    verify: null
+  wazuh-optional:
+    name: Wazuh (optional stretch, 8 GB RAM)
+    purpose: run a full SIEM locally against the same datasets
+    note: Import the official Wazuh OVA into VirtualBox; never required by the course
+    verify: null
+  ai-assistant:
+    name: An AI assistant you are allowed to use
+    purpose: 'practising prompts (optional: every lab also works with the practice outputs in the Lab
+      Kit)'
+    web: Use your organisation's approved assistant if you have one; otherwise a free plan of a major
+      assistant whose terms allow your age (some require 18+). Never paste personal or confidential data.
+      No paid plan is needed.
+    verify: null
+  node:
+    name: Node.js (LTS) and npm
+    purpose: run JavaScript outside the browser; build React and Node servers
+    winget: OpenJS.NodeJS.LTS
+    apt: 'nodejs npm (for the current LTS, prefer nvm: https://github.com/nvm-sh/nvm then nvm install
+      --lts)'
+    brew: node
+    verify: node --version
+    version_re: v([0-9.]+)
+    min: '20.0'
+  postgresql:
+    name: PostgreSQL and psql
+    purpose: the database for weeks 7-8 and the portal
+    winget: PostgreSQL.PostgreSQL.17
+    apt: postgresql postgresql-client
+    brew: postgresql@17
+    note: 'After install, create your login role and a kfl_portal database; the week 7 lab walks you through
+      it. Docker is an alternative: docker run -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:17'
+    verify: psql --version
+    version_re: psql \(PostgreSQL\) ([0-9.]+)
+  docker:
+    name: Docker Engine or Podman
+    purpose: containers and the CI/CD week
+    winget: Docker.DockerDesktop
+    apt: 'docker.io docker-compose-v2 (or Podman: podman podman-compose)'
+    brew: --cask docker
+    note: On Windows, Docker Desktop needs WSL2; Podman Desktop is a lighter alternative. You only need
+      one.
+    verify: docker --version
+    version_re: version ([0-9.]+)
+  flutter:
+    name: Flutter SDK (includes Dart)
+    purpose: build the mobile apps (Dart language + Flutter framework)
+    winget: 'not packaged: download the Flutter SDK zip from docs.flutter.dev, unzip it and add flutter/bin
+      to PATH'
+    apt: snap install flutter --classic (or download the tarball from docs.flutter.dev)
+    brew: --cask flutter
+    note: After install run 'flutter doctor' and fix every item it flags before week 1.
+    verify: flutter --version
+    version_re: Flutter ([0-9.]+)
+    min: '3.24'
+  android-studio:
+    name: Android Studio (SDK + emulator)
+    purpose: Android SDK, an emulator, and device tools for Flutter
+    winget: Google.AndroidStudio
+    apt: snap install android-studio --classic
+    brew: --cask android-studio
+    note: 'In Setup > SDK Manager install an SDK platform and create a Virtual Device; a real low-end
+      Android phone with USB debugging also works and is better for the performance week. Accept licences:
+      flutter doctor --android-licenses.'
+    verify: null
+  pip-testing:
+    name: Python testing packages
+    purpose: unit, API, UI and load testing
+    pip: pytest==9.2.0 requests==2.34.2 playwright==1.57.0 locust==2.42.1
+    note: 'Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1;
+      Linux/macOS: source ~/lil-venv/bin/activate). After installing, run ''playwright install'' to download
+      the test browsers.'
+    verify: python3 -c "import pytest, requests, playwright, locust"
+    verify_windows: py -c "import pytest, requests, playwright, locust"
+  zap:
+    name: OWASP ZAP (security testing)
+    purpose: basic dynamic security testing of a web app
+    winget: ZAP.ZAP
+    apt: snap install zaproxy (or download from zaproxy.org and verify the checksum)
+    brew: --cask zap
+    note: Used only against the practice KFL portal in your own test environment, never a site you do
+      not own.
+    verify: null
+  pip-ml:
+    name: Python machine-learning packages
+    purpose: 'data science and ML: arrays, data, models, notebooks, serving'
+    pip: numpy==2.3.2 pandas==3.1.2 scikit-learn==1.7.1 matplotlib==3.11.2 jupyterlab==4.7.0 fastapi==0.122.0
+      uvicorn==0.40.0
+    note: 'Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1;
+      Linux/macOS: source ~/lil-venv/bin/activate). Deep-learning frameworks (PyTorch) are optional and
+      only suggested for the neural-network week; scikit-learn covers the course.'
+    verify: python3 -c "import numpy, pandas, sklearn, matplotlib, fastapi"
+    verify_windows: py -c "import numpy, pandas, sklearn, matplotlib, fastapi"
+  ollama:
+    name: Ollama (local open-weight model runtime)
+    purpose: run open-weight language models locally for AI engineering
+    winget: Ollama.Ollama
+    apt: see https://ollama.com/download (curl install script)
+    brew: --cask ollama
+    note: After install, pull a small pinned model, e.g. "ollama pull llama3.2:3b". Runs locally; no API
+      key or internet needed once pulled.
+    verify: ollama --version
+    version_re: version ([0-9.]+)
+  pip-ai:
+    name: Python AI-engineering packages
+    purpose: 'building AI apps: local/model clients, embeddings, vector store, RAG, serving, tests'
+    pip: ollama==0.4.7 chromadb==0.6.3 sentence-transformers==3.4.1 fastapi==0.122.0 uvicorn==0.40.0 pydantic==2.11.7
+      httpx==0.28.1 tiktoken==0.9.0 pytest==8.4.2
+    note: 'Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1;
+      Linux/macOS: source ~/lil-venv/bin/activate).'
+    verify: python3 -c "import ollama, chromadb, sentence_transformers, fastapi, pydantic, httpx, tiktoken"
+    verify_windows: py -c "import ollama, chromadb, sentence_transformers, fastapi, pydantic, httpx, tiktoken"
+  pip-ai-train:
+    name: Python fine-tuning packages (optional, LoRA week)
+    purpose: small parameter-efficient fine-tuning in the approaches week
+    pip: transformers==4.57.1 peft==0.17.1 datasets==3.6.0 accelerate==1.10.1
+    note: "Optional and only for the fine-tuning week. PyTorch (torch) is installed per your platform\
+      \ from pytorch.org; CPU builds work for the small LoRA demo. Skip if hardware is limited \u2014\
+      \ the week can be done by evaluating a prompted baseline."
+    verify: python3 -c "import transformers, peft, datasets"
+    verify_windows: py -c "import transformers, peft, datasets"
 courses:
-  digital-essentials: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice, thunderbird, vlc], later: {w06: [keepassxc, obs]}}
-  online-safety: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, keepassxc, authenticator], later: {}}
-  computing-core: {kit: labkit-essentials, before_week_1: [labkit-essentials, git, python, vscodium, wsl, linux-cli, pip-cc], later: {w04: [wireshark], w05: [github], w08: [sqlite]}}
-  ai-for-everyone: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice, ai-assistant], later: {}}
-  it-support: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, vscodium], later: {u4: [wsl, linux-cli]}}
-  data-analysis: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice, python, vscodium, pip-data], later: {d3: [sqlite]}}
-  grc-privacy: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice], later: {}}
-  productivity-office: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, libreoffice], later: {}}
-  security-operations: {kit: labkit-essentials, before_week_1: [labkit-essentials, git, python, vscodium, wsl, linux-cli, pip-cc, pip-soc, duckdb-cli, wireshark, sigma-cli, github], later: {s2: [zeek-optional], s3: [navigator]}, optional: [wazuh-optional]}
-  web-development: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, vscodium, git, node, github], later: {w07: [postgresql], w11: [docker]}}
-  mobile-development: {kit: labkit-essentials, before_week_1: [labkit-essentials, vscodium, git, flutter, android-studio, github], later: {}}
-  software-testing: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, vscodium, git, python, pip-testing, github], later: {w07: [zap]}}
-  data-science-ml: {kit: labkit-essentials, before_week_1: [labkit-essentials, firefox, vscodium, git, python, pip-ml, github], later: {w12: [docker]}}
+  digital-essentials:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - libreoffice
+    - thunderbird
+    - vlc
+    later:
+      w06:
+      - keepassxc
+      - obs
+  online-safety:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - keepassxc
+    - authenticator
+    later: {}
+  computing-core:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - git
+    - python
+    - vscodium
+    - wsl
+    - linux-cli
+    - pip-cc
+    later:
+      w04:
+      - wireshark
+      w05:
+      - github
+      w08:
+      - sqlite
+  ai-for-everyone:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - libreoffice
+    - ai-assistant
+    later: {}
+  it-support:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    later:
+      u4:
+      - wsl
+      - linux-cli
+  data-analysis:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - libreoffice
+    - python
+    - vscodium
+    - pip-data
+    later:
+      d3:
+      - sqlite
+  grc-privacy:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - libreoffice
+    later: {}
+  productivity-office:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - libreoffice
+    later: {}
+  security-operations:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - git
+    - python
+    - vscodium
+    - wsl
+    - linux-cli
+    - pip-cc
+    - pip-soc
+    - duckdb-cli
+    - wireshark
+    - sigma-cli
+    - github
+    later:
+      s2:
+      - zeek-optional
+      s3:
+      - navigator
+    optional:
+    - wazuh-optional
+  web-development:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - node
+    - github
+    later:
+      w07:
+      - postgresql
+      w11:
+      - docker
+  mobile-development:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - vscodium
+    - git
+    - flutter
+    - android-studio
+    - github
+    later: {}
+  software-testing:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - python
+    - pip-testing
+    - github
+    later:
+      w07:
+      - zap
+  data-science-ml:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - python
+    - pip-ml
+    - github
+    later:
+      w12:
+      - docker
+  ai-engineering:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - python
+    - pip-ai
+    - ollama
+    - github
+    later:
+      w08:
+      - docker
+      w09:
+      - pip-ai-train

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Diagnose and fix at least 10 RAG failures on your pipeline by inspecting retrieved context,
+    classifying each (retrieval miss / grounding miss / incompleteness / conflict) and applying
+    the right fix, then prove the improvement.
+deliverable:
+  en: >-
+    A committed failure log classifying 10+ RAG failures with the fix applied to each, plus
+    before/after evidence of improved faithfulness, including conflict-handling. Portfolio piece
+    #11.
+questions:
+  - id: classify
+    prompt: {en: "How do you tell a retrieval miss from a grounding miss?"}
+    guidance: {en: "Inspect the retrieved context: if the answer passage isn't there it's retrieval; if it's there but ignored it's grounding."}
+  - id: conflict
+    prompt: {en: "What should RAG do when two sources disagree?"}
+    guidance: {en: "Surface both and flag the conflict rather than silently picking one, so a human can resolve it."}
+  - id: fixright
+    prompt: {en: "Why does classifying the failure matter before fixing?"}
+    guidance: {en: "Each class has a different fix; fixing the wrong layer (re-prompting a retrieval miss) wastes effort and doesn't work."}
+rubric:
+  en:
+    - "10+ failures collected and classified by inspecting retrieved context"
+    - "Correct fix applied per failure class"
+    - "Conflicting-source handling added"
+    - "Before/after improvement shown; failure log committed"
+licence: CC-BY-SA-4.0

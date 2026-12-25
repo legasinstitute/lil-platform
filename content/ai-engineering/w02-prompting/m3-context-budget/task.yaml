@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Instrument your support bot to measure tokens and cost per request, then reduce context use
+    (tighter system prompt, summarised history) while keeping answer quality — and prove the
+    saving with before/after numbers.
+deliverable:
+  en: >-
+    A committed bot with per-request token/cost logging and a short note showing measurably
+    lower context use at equal answer quality. Portfolio piece #6.
+questions:
+  - id: budget
+    prompt: {en: "Why treat the context window as a budget?"}
+    guidance: {en: "Tokens cost money and latency and crowd out the answer; deliberate spending keeps the system fast, cheap and correct."}
+  - id: summarise
+    prompt: {en: "When should you summarise history instead of sending it whole?"}
+    guidance: {en: "When old turns still matter but are long; a summary preserves the gist at a fraction of the tokens."}
+  - id: measure
+    prompt: {en: "Why measure tokens per request rather than estimate?"}
+    guidance: {en: "Real measurement reveals waste and lets you prove savings; estimates hide the biggest costs."}
+rubric:
+  en:
+    - "Per-request token and cost logging added"
+    - "Context reduced via tighter prompt and history handling"
+    - "Before/after shows lower cost at equal quality"
+    - "Note and code committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w05-evaluation
+title: {en: "W5 Evaluation and testing of AI systems (weeks 9-10)"}
+missions: [m1-golden-set, m2-llm-judge, m3-eval-project]
+check: week-check.yaml
+module_proof: true

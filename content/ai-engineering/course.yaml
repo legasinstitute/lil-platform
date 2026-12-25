@@ -1,0 +1,47 @@
+id: ai-engineering
+title: {en: "AI Engineering"}
+entry: core
+weeks: 24
+owner: "AI Engineering authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group's support team drowns in repetitive questions, and customers wait too long for answers that are already in the help centre. Fatima Sesay, KFL's AI lead in Freetown, wants an AI assistant that answers from KFL's own documents, looks up live order status, and drafts replies — grounded, safe, and honest about what it doesn't know. She takes you onto the AI engineering team. Week by week you build it for real: running models, prompting, embeddings and retrieval, RAG, evaluation, tools and agents, AI security, serving in production, and responsible governance — until you ship and defend a complete, deployed support assistant."
+nice_work_roles: [AI Engineering, Machine Learning, Software Engineering]
+welcome:
+  en: |-
+    AI engineering is not prompt-whispering and it is not research. It is the craft of building
+    reliable products on top of language models: grounding them in real data so they tell the
+    truth, measuring them honestly, securing them against attack, serving them affordably, and
+    governing them responsibly. This course teaches that craft the only way it sticks — by
+    building one real system, end to end, and improving it every week.
+
+    Over twenty-four weeks you join KFL's AI team to build a customer-support assistant. You
+    start by understanding what a model actually is and running one locally, then prompting and
+    structured output, embeddings and semantic search, and retrieval-augmented generation so the
+    assistant answers only from KFL's documents, with citations. Then the hard, senior parts
+    most courses skip: evaluating AI systems with golden sets and automated judges, tool use and
+    bounded agents, AI security and prompt-injection defence, serving the assistant as a
+    monitored API with sane cost and latency, choosing between prompting, RAG and fine-tuning on
+    evidence, and the responsibility and governance that let a real organisation deploy AI. You
+    finish by shipping and defending the whole assistant.
+
+    How you learn: gentle at the start, harder each week, always by building — on a current,
+    production-shaped stack (open-weight models via Ollama, embeddings, a vector store, RAG,
+    FastAPI, evaluation harnesses, guardrails), with everything committed to Git. You will build
+    something that works, then learn to distrust it until the evidence holds, secure it until it
+    survives attack, and operate it until it's reliable. That discipline — capable, but honest
+    and safe — is what makes an AI engineer worth hiring.
+
+    Anyone can make a model say something. Few can build an AI system a company can actually
+    trust with its customers. This course makes you one of the few. Let's build.
+outcomes:
+  en:
+    - "Explain how language models work and run open-weight models locally and via API."
+    - "Engineer prompts and context, and get reliable structured output."
+    - "Build retrieval-augmented generation that answers from real documents with citations."
+    - "Evaluate AI systems honestly with golden sets and automated judges."
+    - "Add safe tool use and bounded agents, and defend against prompt injection."
+    - "Serve an AI assistant as a monitored, cost-aware API in production."
+    - "Choose between prompting, RAG and fine-tuning on evidence, and apply responsible-AI governance."
+    - "Ship and defend a complete, deployed AI support assistant."
+award: {en: "LIL Certificate: AI Engineering"}

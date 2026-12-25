@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a deployment readiness review of your assistant across quality (eval), security (red-
+    team), responsibility (design) and governance (card/logs/regulation), citing your own
+    artefacts and ending in a clear go / go-with-conditions / no-go recommendation.
+deliverable:
+  en: >-
+    A committed deployment readiness review drawing on your eval, red-team, responsibility
+    design and governance artefacts, with an honest status per area and a clear, conditioned
+    launch recommendation. Portfolio piece #30.
+questions:
+  - id: holistic
+    prompt: {en: "Why must readiness cover quality, security, responsibility AND governance together?"}
+    guidance: {en: "A system can pass one and fail another; only all four together make it genuinely safe and ready to deploy."}
+  - id: conditions
+    prompt: {en: "Why a 'go-with-conditions' option rather than just yes/no?"}
+    guidance: {en: "It lets launch proceed while naming the specific must-fixes, which is how real deployments are gated responsibly."}
+  - id: evidence
+    prompt: {en: "Why cite your own artefacts in the review?"}
+    guidance: {en: "A readiness call must rest on evidence (eval scores, red-team results, governance docs), not assertion, to be trustworthy and auditable."}
+rubric:
+  en:
+    - "Readiness assessed across quality, security, responsibility and governance"
+    - "Complete vs outstanding items listed with severity"
+    - "Clear go / go-with-conditions / no-go recommendation"
+    - "Written for decision-makers, citing own artefacts; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a bounded agent loop for a multi-step KFL support task with a max-step limit, cost
+    ceiling, allowed-tools list and clear stop condition, and write a note on when an agent is
+    justified versus a fixed pipeline.
+deliverable:
+  en: >-
+    A committed bounded agent that completes a multi-step task within its limits, logs its
+    plan/steps for audit, plus a note on agent-vs-pipeline judgement. Portfolio piece #17.
+questions:
+  - id: bound
+    prompt: {en: "Why must an agent be bounded, and how did you bound yours?"}
+    guidance: {en: "Unbounded agents loop, overspend and take wrong actions; bounded via max steps, cost ceiling, allowed tools and a stop condition."}
+  - id: whennot
+    prompt: {en: "When is a fixed pipeline better than an agent?"}
+    guidance: {en: "When the steps are known and fixed; a pipeline is cheaper, faster and more predictable than letting a model plan each time."}
+  - id: audit
+    prompt: {en: "Why log the agent's plan and steps?"}
+    guidance: {en: "So its actions are auditable and debuggable — you must be able to see why it did what it did."}
+rubric:
+  en:
+    - "Bounded agent completes a multi-step task"
+    - "Max steps, cost ceiling, allowed-tools and stop condition enforced"
+    - "Plan and steps logged for audit"
+    - "Agent-vs-pipeline judgement note written; committed"
+licence: CC-BY-SA-4.0

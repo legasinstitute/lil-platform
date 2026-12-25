@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Building effective agents", url: "https://www.anthropic.com/research/building-effective-agents", note: "Combining RAG and tools."}
+  - {title: "Model Context Protocol", url: "https://modelcontextprotocol.io/", note: "Standardised tool connections."}
+  - {title: "Anthropic — Tool use", url: "https://docs.claude.com/en/docs/build-with-claude/tool-use/overview", note: "Safe tool execution."}

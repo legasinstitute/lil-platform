@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Tool use", url: "https://docs.claude.com/en/docs/build-with-claude/tool-use/overview", note: "Function calling with a model."}
+  - {title: "OpenAI — Function calling", url: "https://platform.openai.com/docs/guides/function-calling", note: "Tool-call mechanics."}
+  - {title: "Model Context Protocol", url: "https://modelcontextprotocol.io/", note: "A standard for connecting models to tools."}

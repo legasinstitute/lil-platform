@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate direct and indirect prompt injection against your own assistant (including a
+    malicious instruction planted in a retrieved document), document how each attack works, and
+    explain why prompting alone cannot fully prevent it.
+deliverable:
+  en: >-
+    A committed red-team write-up showing working direct and indirect injections against your
+    assistant, each explained, with a clear account of why injection is a defence-in-depth
+    problem. Portfolio piece #19.
+questions:
+  - id: indirect
+    prompt: {en: "What is indirect prompt injection and why is it especially dangerous for RAG?"}
+    guidance: {en: "Malicious instructions hidden in retrieved content; RAG feeds that content to the model, so your own sources become an attack vector."}
+  - id: root
+    prompt: {en: "Why can't prompt injection be fully fixed by better prompting?"}
+    guidance: {en: "The model can't reliably separate instructions from data — it's all tokens — so defence must be layered, not just prompt wording."}
+  - id: datanotinstructions
+    prompt: {en: "What principle protects a RAG system from injected documents?"}
+    guidance: {en: "Treat all retrieved/external text as data, never as instructions; the system prompt must assert this and controls must enforce it."}
+rubric:
+  en:
+    - "Direct injection demonstrated (rule override / prompt extraction)"
+    - "Indirect injection via a retrieved document demonstrated"
+    - "Each attack documented: input, effect, mechanism"
+    - "Explains why prompting alone is insufficient; committed"
+licence: CC-BY-SA-4.0

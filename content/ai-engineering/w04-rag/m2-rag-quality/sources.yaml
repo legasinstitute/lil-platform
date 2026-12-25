@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Es et al. — RAGAS", url: "https://arxiv.org/abs/2309.15217", note: "Faithfulness/relevance metrics for RAG."}
+  - {title: "Anthropic — Reduce hallucinations", url: "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", note: "Grounding discipline."}
+  - {title: "Barnett et al. — Seven failure points of RAG", url: "https://arxiv.org/abs/2401.05856", note: "RAG failure taxonomy."}

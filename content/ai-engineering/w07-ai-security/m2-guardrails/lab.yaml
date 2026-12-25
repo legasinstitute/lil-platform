@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Retrieved content separated and labelled as data"
+  - "Input and output filtering added (injection patterns, leaks, PII)"
+  - "Least-privilege, read-only tools enforced by your code"
+  - "Prior attacks shown mitigated; automated security test suite committed"
+rubric:
+  - {criterion: "Retrieved content separated and labelled as data", weight: 25}
+  - {criterion: "Input and output filtering added (injection patterns, leaks, PII)", weight: 25}
+  - {criterion: "Least-privilege, read-only tools enforced by your code", weight: 25}
+  - {criterion: "Prior attacks shown mitigated; automated security test suite committed", weight: 25}

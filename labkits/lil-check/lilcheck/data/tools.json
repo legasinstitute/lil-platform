@@ -1,5 +1,26 @@
 {
  "courses": {
+  "ai-engineering": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "python",
+    "pip-ai",
+    "ollama",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w08": [
+     "docker"
+    ],
+    "w09": [
+     "pip-ai-train"
+    ]
+   }
+  },
   "ai-for-everyone": {
    "before_week_1": [
     "labkit-essentials",
@@ -336,6 +357,32 @@
    "purpose": "screen recording for project demos",
    "verify": null,
    "winget": "OBSProject.OBSStudio"
+  },
+  "ollama": {
+   "apt": "see https://ollama.com/download (curl install script)",
+   "brew": "--cask ollama",
+   "name": "Ollama (local open-weight model runtime)",
+   "note": "After install, pull a small pinned model, e.g. \"ollama pull llama3.2:3b\". Runs locally; no API key or internet needed once pulled.",
+   "purpose": "run open-weight language models locally for AI engineering",
+   "verify": "ollama --version",
+   "version_re": "version ([0-9.]+)",
+   "winget": "Ollama.Ollama"
+  },
+  "pip-ai": {
+   "name": "Python AI-engineering packages",
+   "note": "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate).",
+   "pip": "ollama==0.4.7 chromadb==0.6.3 sentence-transformers==3.4.1 fastapi==0.122.0 uvicorn==0.40.0 pydantic==2.11.7 httpx==0.28.1 tiktoken==0.9.0 pytest==8.4.2",
+   "purpose": "building AI apps: local/model clients, embeddings, vector store, RAG, serving, tests",
+   "verify": "python3 -c \"import ollama, chromadb, sentence_transformers, fastapi, pydantic, httpx, tiktoken\"",
+   "verify_windows": "py -c \"import ollama, chromadb, sentence_transformers, fastapi, pydantic, httpx, tiktoken\""
+  },
+  "pip-ai-train": {
+   "name": "Python fine-tuning packages (optional, LoRA week)",
+   "note": "Optional and only for the fine-tuning week. PyTorch (torch) is installed per your platform from pytorch.org; CPU builds work for the small LoRA demo. Skip if hardware is limited \u2014 the week can be done by evaluating a prompted baseline.",
+   "pip": "transformers==4.57.1 peft==0.17.1 datasets==3.6.0 accelerate==1.10.1",
+   "purpose": "small parameter-efficient fine-tuning in the approaches week",
+   "verify": "python3 -c \"import transformers, peft, datasets\"",
+   "verify_windows": "py -c \"import transformers, peft, datasets\""
   },
   "pip-cc": {
    "name": "Python packages for Computing Core",

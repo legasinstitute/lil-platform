@@ -1,0 +1,5 @@
+id: w07-ai-security
+title: {en: "W7 AI security: prompt injection and data safety (weeks 13-14)"}
+missions: [m1-prompt-injection, m2-guardrails, m3-security-project]
+check: week-check.yaml
+module_proof: true

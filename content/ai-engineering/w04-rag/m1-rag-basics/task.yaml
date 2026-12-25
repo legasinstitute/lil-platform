@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a RAG pipeline over KFL help-centre documents that retrieves relevant passages,
+    answers questions using only those passages with citations, and says 'not covered' when the
+    answer isn't in the docs.
+deliverable:
+  en: >-
+    A committed RAG pipeline that gives grounded, cited answers for in-scope questions and
+    honestly declines out-of-scope ones, with a debug mode to inspect retrieved context.
+    Portfolio piece #10 — the core of your capstone.
+questions:
+  - id: ground
+    prompt: {en: "How does RAG reduce hallucination?"}
+    guidance: {en: "It supplies the facts at answer time and instructs the model to use only them, so answers are tied to real sources rather than invented."}
+  - id: cite
+    prompt: {en: "Why require citations in a support answer?"}
+    guidance: {en: "So the answer is traceable and checkable; an agent or customer can verify it against the named source."}
+  - id: notcovered
+    prompt: {en: "Why must the model say 'not covered' rather than answer from general knowledge?"}
+    guidance: {en: "Because general knowledge may be wrong for KFL's specifics; only the company's own docs are authoritative here."}
+rubric:
+  en:
+    - "RAG pipeline retrieves then answers from passages only"
+    - "Answers are cited and traceable to sources"
+    - "Out-of-scope questions get an honest 'not covered'"
+    - "Debug mode shows retrieved context; committed"
+licence: CC-BY-SA-4.0

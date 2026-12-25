@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a small, documented prompt library for three KFL support tasks, each prompt using
+    role, explicit instructions, few-shot examples and a requested output format, tested and
+    refined for consistency.
+deliverable:
+  en: >-
+    A committed prompt library (one documented file per prompt) for three support tasks, with
+    evidence of testing and at least one before/after refinement. Portfolio piece #4.
+questions:
+  - id: fewshot
+    prompt: {en: "When do few-shot examples help, and when are they wasteful?"}
+    guidance: {en: "When the task shape is hard to describe but easy to demonstrate; wasteful when they just burn context on an obvious task."}
+  - id: format
+    prompt: {en: "Why request an explicit output format?"}
+    guidance: {en: "So you can parse and test the output reliably; free-form text is hard to use programmatically."}
+  - id: testable
+    prompt: {en: "What makes a prompt 'testable'?"}
+    guidance: {en: "It specifies the task clearly enough that you can judge an output right or wrong against a known input."}
+rubric:
+  en:
+    - "Prompts use role, instructions, examples and format deliberately"
+    - "Tested on several inputs and refined for consistency"
+    - "Documented, one file per prompt"
+    - "At least one before/after improvement shown; committed"
+licence: CC-BY-SA-4.0

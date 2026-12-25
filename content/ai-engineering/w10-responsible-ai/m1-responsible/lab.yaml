@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Uncertainty handling defined (defer/escalate, not guess)"
+  - "User disclosures decided and placed"
+  - "Human-approval map for consequential actions with reasons"
+  - "Responsibility design committed"
+rubric:
+  - {criterion: "Uncertainty handling defined (defer/escalate, not guess)", weight: 25}
+  - {criterion: "User disclosures decided and placed", weight: 25}
+  - {criterion: "Human-approval map for consequential actions with reasons", weight: 25}
+  - {criterion: "Responsibility design committed", weight: 25}

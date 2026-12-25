@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Chroma", url: "https://docs.trychroma.com/", note: "Open-source vector database."}
+  - {title: "LangChain — Text splitters", url: "https://python.langchain.com/docs/concepts/text_splitters/", note: "Chunking strategies."}
+  - {title: "Pinecone — Chunking strategies", url: "https://www.pinecone.io/learn/chunking-strategies/", note: "Practical chunking guidance."}

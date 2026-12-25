@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build, integrate and deploy the complete KFL support assistant — RAG-grounded with
+    citations, safe tool use, injection-hardened with passing security tests, served as a
+    monitored API with caching/routing, meeting its golden-set quality bar, with a model card
+    and responsibility design — as a clean, documented, operable repo.
+deliverable:
+  en: >-
+    A committed, deployed, end-to-end KFL support assistant meeting quality, security and
+    responsibility bars, with a README and runbook another engineer could operate from. Capstone
+    deliverable, part 1.
+questions:
+  - id: standard
+    prompt: {en: "What does it mean to build this 'to standard' rather than as a demo?"}
+    guidance: {en: "Grounded and cited, secured and tested, deployed and observable, evaluated against a bar, governed, and documented so others can run it — not just working once in your hands."}
+  - id: integrate
+    prompt: {en: "What was hardest about integrating all the pieces, and how did you keep quality?"}
+    guidance: {en: "Managing context, grounding, tools, guardrails and cost together without losing faithfulness — held by re-running the golden-set eval after each integration."}
+  - id: operable
+    prompt: {en: "Why must another engineer be able to run and operate it from your docs?"}
+    guidance: {en: "Real systems outlive their author; a README and runbook make it maintainable, deployable and on-callable by the team."}
+rubric:
+  en:
+    - "RAG grounding, tools, guardrails, serving, evaluation, card and responsibility design integrated"
+    - "Meets quality bar, passes security tests, observable in production"
+    - "README and runbook let another engineer run and operate it"
+    - "One self-chosen improvement added and evaluated; deployed and committed"
+licence: CC-BY-SA-4.0

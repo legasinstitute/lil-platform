@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "EU AI Act", url: "https://artificialintelligenceact.eu/", note: "Risk-based AI regulation."}
+  - {title: "Mitchell et al. — Model Cards", url: "https://arxiv.org/abs/1810.03993", note: "Documenting models."}
+  - {title: "NIST AI RMF", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "Governance framework."}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Containerise and deploy your assistant service with observability (safe structured logs,
+    metrics for latency/cost/errors/quality, error tracking), an SLO and alert, a load test, and
+    a one-page runbook.
+deliverable:
+  en: >-
+    A committed, containerised, deployed assistant service with observability, an SLO and alert,
+    load-test results and a runbook — operated to production standard. Portfolio piece #24.
+questions:
+  - id: observe
+    prompt: {en: "What must you be able to see about the service in production, and why?"}
+    guidance: {en: "Latency, cost, error rate, cache-hit and a quality signal — so you catch regressions and incidents before users (and the bill) do."}
+  - id: slo
+    prompt: {en: "What is an SLO and why define one with an alert?"}
+    guidance: {en: "A measurable reliability target; the alert tells you when you've breached it so you can act, making reliability explicit and operable."}
+  - id: runbook
+    prompt: {en: "Why write a runbook?"}
+    guidance: {en: "So anyone on call can deploy, understand alerts and respond correctly — operation can't depend on one person's memory."}
+rubric:
+  en:
+    - "Service containerised with pinned versions and deployed"
+    - "Safe structured logging, metrics and error tracking in place"
+    - "SLO defined with a breach alert; load test run"
+    - "Runbook written; everything committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Narrow task and clean fine-tuning dataset prepared"
+  - "Small model fine-tuned with LoRA/PEFT"
+  - "Evaluated head-to-head against a prompted baseline on the eval set"
+  - "Verdict and justifying conditions reported; dataset, code, results committed"
+rubric:
+  - {criterion: "Narrow task and clean fine-tuning dataset prepared", weight: 25}
+  - {criterion: "Small model fine-tuned with LoRA/PEFT", weight: 25}
+  - {criterion: "Evaluated head-to-head against a prompted baseline on the eval set", weight: 25}
+  - {criterion: "Verdict and justifying conditions reported; dataset, code, results committed", weight: 25}

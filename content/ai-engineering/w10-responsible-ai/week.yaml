@@ -1,0 +1,5 @@
+id: w10-responsible-ai
+title: {en: "W10 Responsible AI and governance (weeks 19-20)"}
+missions: [m1-responsible, m2-governance, m3-responsible-project]
+check: week-check.yaml
+module_proof: true

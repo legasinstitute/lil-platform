@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Realistic approaches evaluated on quality/cost/latency/maintenance"
+  - "Clear evidence-based recommendation with a results table"
+  - "Revisit trigger and risk note included"
+  - "Evaluation and memo committed"
+rubric:
+  - {criterion: "Realistic approaches evaluated on quality/cost/latency/maintenance", weight: 25}
+  - {criterion: "Clear evidence-based recommendation with a results table", weight: 25}
+  - {criterion: "Revisit trigger and risk note included", weight: 25}
+  - {criterion: "Evaluation and memo committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "At least two models and two variants compared on quality/cost/latency"
+  - "Results tabulated clearly"
+  - "Evidence-based recommendation with trade-offs and a revisit condition"
+  - "Report and raw outputs committed"
+rubric:
+  - {criterion: "At least two models and two variants compared on quality/cost/latency", weight: 25}
+  - {criterion: "Results tabulated clearly", weight: 25}
+  - {criterion: "Evidence-based recommendation with trade-offs and a revisit condition", weight: 25}
+  - {criterion: "Report and raw outputs committed", weight: 25}

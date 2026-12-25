@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — LLM01 Prompt Injection", url: "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", note: "The top LLM risk."}
+  - {title: "Greshake et al. — Indirect prompt injection", url: "https://arxiv.org/abs/2302.12173", note: "Attacking via retrieved content."}
+  - {title: "Anthropic — Mitigate jailbreaks and injections", url: "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks", note: "Defences overview."}

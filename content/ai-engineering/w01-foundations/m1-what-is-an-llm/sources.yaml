@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Introduction to prompting", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview", note: "How models consume prompts."}
+  - {title: "tiktoken", url: "https://github.com/openai/tiktoken", note: "Tokenization in practice."}
+  - {title: "Jurafsky & Martin — Speech and Language Processing (3rd ed draft)", url: "https://web.stanford.edu/~jurafsky/slp3/", note: "Language-model fundamentals."}

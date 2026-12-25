@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Explainer is correct about tokens, context, prediction, sampling and hallucination"
+  - "Written clearly for a non-technical reader"
+  - "Backed by the learner's own experiments with concrete examples"
+  - "Notebook and explainer committed"
+rubric:
+  - {criterion: "Explainer is correct about tokens, context, prediction, sampling and hallucination", weight: 25}
+  - {criterion: "Written clearly for a non-technical reader", weight: 25}
+  - {criterion: "Backed by the learner's own experiments with concrete examples", weight: 25}
+  - {criterion: "Notebook and explainer committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Ollama", url: "https://github.com/ollama/ollama", note: "Run open-weight models locally."}
+  - {title: "Ollama Python library", url: "https://github.com/ollama/ollama-python", note: "Calling a local model from Python."}
+  - {title: "Hugging Face — Open LLM Leaderboard", url: "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard", note: "Comparing open models."}

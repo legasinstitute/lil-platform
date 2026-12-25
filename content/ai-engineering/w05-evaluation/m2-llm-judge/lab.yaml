@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "LLM-as-judge scores answers as structured JSON with reasons"
+  - "Judge validated against human grades; agreement reported"
+  - "Rubric refined to acceptable agreement"
+  - "Wired into a regression script reporting quality/cost/latency; committed"
+rubric:
+  - {criterion: "LLM-as-judge scores answers as structured JSON with reasons", weight: 25}
+  - {criterion: "Judge validated against human grades; agreement reported", weight: 25}
+  - {criterion: "Rubric refined to acceptable agreement", weight: 25}
+  - {criterion: "Wired into a regression script reporting quality/cost/latency; committed", weight: 25}

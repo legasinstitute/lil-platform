@@ -1,0 +1,5 @@
+id: w06-tools-agents
+title: {en: "W6 Tools and agents (weeks 11-12)"}
+missions: [m1-tool-use, m2-agents, m3-agent-project]
+check: week-check.yaml
+module_proof: true

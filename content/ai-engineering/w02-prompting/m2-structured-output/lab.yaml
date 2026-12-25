@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Pydantic schema defined; model prompted for matching JSON"
+  - "Output validated; retry-then-clean-error on failure"
+  - "Safe on messy/incomplete input — no crash, no invented required fields"
+  - "Batch mode works; committed"
+rubric:
+  - {criterion: "Pydantic schema defined; model prompted for matching JSON", weight: 25}
+  - {criterion: "Output validated; retry-then-clean-error on failure", weight: 25}
+  - {criterion: "Safe on messy/incomplete input — no crash, no invented required fields", weight: 25}
+  - {criterion: "Batch mode works; committed", weight: 25}

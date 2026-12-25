@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Prompt engineering vs fine-tuning", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview", note: "When prompting suffices."}
+  - {title: "OpenAI — Fine-tuning guide", url: "https://platform.openai.com/docs/guides/fine-tuning", note: "What fine-tuning is for."}
+  - {title: "Hugging Face — PEFT / LoRA", url: "https://huggingface.co/docs/peft/index", note: "Efficient fine-tuning methods."}

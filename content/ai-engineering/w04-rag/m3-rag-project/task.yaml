@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Assemble a complete multi-turn, RAG-grounded KFL help assistant (citations, out-of-scope
+    refusal), measure its faithfulness on a question set, and document its capabilities and
+    limits.
+deliverable:
+  en: >-
+    A committed, integrated help assistant with cited grounded answers, honest refusals, a
+    faithfulness measurement, and a one-page capabilities-and-limits document. Portfolio piece
+    #12 — the backbone of your capstone.
+questions:
+  - id: integrate
+    prompt: {en: "What did integrating chat, retrieval and grounding require you to get right?"}
+    guidance: {en: "Managing context budget across history and retrieved passages, keeping answers grounded and cited, and handling out-of-scope cleanly."}
+  - id: limits
+    prompt: {en: "Why document what the assistant can't do before deploying?"}
+    guidance: {en: "Stating limits sets correct expectations, routes edge cases to humans, and is a mark of a safe, honest system."}
+  - id: faithful
+    prompt: {en: "How did you measure faithfulness and what did it tell you?"}
+    guidance: {en: "Checked answers are supported by cited sources on a question set; it reveals where grounding or retrieval still fails."}
+rubric:
+  en:
+    - "Multi-turn RAG assistant with citations and out-of-scope refusal"
+    - "Faithfulness measured on a question set"
+    - "Capabilities-and-limits document written"
+    - "Assistant, eval set and document committed"
+licence: CC-BY-SA-4.0

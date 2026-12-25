@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Readiness assessed across quality, security, responsibility and governance"
+  - "Complete vs outstanding items listed with severity"
+  - "Clear go / go-with-conditions / no-go recommendation"
+  - "Written for decision-makers, citing own artefacts; committed"
+rubric:
+  - {criterion: "Readiness assessed across quality, security, responsibility and governance", weight: 25}
+  - {criterion: "Complete vs outstanding items listed with severity", weight: 25}
+  - {criterion: "Clear go / go-with-conditions / no-go recommendation", weight: 25}
+  - {criterion: "Written for decision-makers, citing own artefacts; committed", weight: 25}

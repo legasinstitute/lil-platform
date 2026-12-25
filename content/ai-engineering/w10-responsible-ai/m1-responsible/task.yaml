@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a responsibility design for the assistant covering how it handles uncertainty, what it
+    discloses to users (AI identity, fallibility, human route), and which actions require human
+    approval — with reasons.
+deliverable:
+  en: >-
+    A committed responsibility design specifying uncertainty handling, user disclosures and a
+    human-in-the-loop map for consequential actions. Portfolio piece #28.
+questions:
+  - id: disclose
+    prompt: {en: "What should an AI support assistant disclose to users, and why?"}
+    guidance: {en: "That it's an AI, that answers may be wrong, and how to reach a human — so users can calibrate trust and escalate."}
+  - id: hitl
+    prompt: {en: "Which actions need a human in the loop and why?"}
+    guidance: {en: "Consequential ones (refunds, complaints, anything affecting money/rights) — the AI drafts, a human approves, so no irreversible harm is automated."}
+  - id: uncertainty
+    prompt: {en: "Why design for deferral on low confidence?"}
+    guidance: {en: "Guessing on uncertain cases causes confident errors; deferring to a human is safer and more trustworthy."}
+rubric:
+  en:
+    - "Uncertainty handling defined (defer/escalate, not guess)"
+    - "User disclosures decided and placed"
+    - "Human-approval map for consequential actions with reasons"
+    - "Responsibility design committed"
+licence: CC-BY-SA-4.0

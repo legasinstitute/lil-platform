@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fine-tune a small open model with LoRA for a narrow consistency-sensitive task, evaluate it
+    against a well-prompted baseline on your eval set, and report which won and the trade-offs
+    with the conditions that would justify fine-tuning.
+deliverable:
+  en: >-
+    A committed small fine-tune (dataset + LoRA training code + results) evaluated head-to-head
+    against a prompted baseline, with an honest verdict and the conditions that justify fine-
+    tuning. Portfolio piece #26.
+questions:
+  - id: dataset
+    prompt: {en: "Why is the dataset the hard part of fine-tuning?"}
+    guidance: {en: "Model quality follows example quality; clean, consistent input→ideal-output pairs for the narrow task are what actually teach the behaviour."}
+  - id: lora
+    prompt: {en: "Why use LoRA/PEFT rather than full fine-tuning?"}
+    guidance: {en: "It trains a small set of extra weights — cheap enough for modest hardware — while capturing most of the benefit for a narrow task."}
+  - id: baseline
+    prompt: {en: "Why evaluate the fine-tune against a prompted baseline?"}
+    guidance: {en: "To know whether fine-tuning actually beat the cheaper option on your bar, rather than assuming the advanced method is better."}
+rubric:
+  en:
+    - "Narrow task and clean fine-tuning dataset prepared"
+    - "Small model fine-tuned with LoRA/PEFT"
+    - "Evaluated head-to-head against a prompted baseline on the eval set"
+    - "Verdict and justifying conditions reported; dataset, code, results committed"
+licence: CC-BY-SA-4.0

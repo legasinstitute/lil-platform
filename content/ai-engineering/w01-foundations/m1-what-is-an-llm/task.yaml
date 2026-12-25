@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a clear, correct one-page explainer of how an LLM works (tokens, context window, next-
+    token prediction, temperature/top-p, hallucination) for a non-technical KFL manager, backed
+    by your own token-counting and temperature experiments in a committed notebook.
+deliverable:
+  en: >-
+    A committed one-page explainer plus a short notebook with your own tokenizer and temperature
+    experiments. Portfolio piece #1: proof you understand the foundation.
+questions:
+  - id: hallucinate
+    prompt: {en: "Why does a model produce confident wrong answers, and what does that mean for how you build?"}
+    guidance: {en: "No ground truth — it predicts plausible tokens; so systems must ground answers in real data and check them, never trust fluency."}
+  - id: context
+    prompt: {en: "Why does everything have to fit in the context window, and why does that matter?"}
+    guidance: {en: "System prompt, history and retrieved docs all compete for finite space; you must budget tokens and retrieve only what's relevant."}
+  - id: temperature
+    prompt: {en: "What does temperature 0 vs 1 change, and when would you use each?"}
+    guidance: {en: "Low = deterministic/consistent (extraction, tests); high = varied/creative; choose by task — most production tasks want low."}
+rubric:
+  en:
+    - "Explainer is correct about tokens, context, prediction, sampling and hallucination"
+    - "Written clearly for a non-technical reader"
+    - "Backed by the learner's own experiments with concrete examples"
+    - "Notebook and explainer committed"
+licence: CC-BY-SA-4.0

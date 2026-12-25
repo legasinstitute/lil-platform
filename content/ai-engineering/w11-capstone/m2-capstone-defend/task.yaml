@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone assistant to a mixed technical-and-leadership audience: a
+    demo, the architecture, evaluation results, security and responsibility posture, honest
+    limits and a roadmap — and prepare robust answers to hard questions about your design,
+    evaluation and risk decisions.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a recorded or delivered defence, covering
+    demo, architecture, evaluation, security/responsibility, limits and roadmap, with prepared
+    answers to hard questions. Capstone deliverable, part 2.
+questions:
+  - id: audience
+    prompt: {en: "How do you present an AI system to both engineers and leaders at once?"}
+    guidance: {en: "Lead with what it does and how good/safe it is in plain terms for leaders; have the architecture and evidence ready at depth for engineers."}
+  - id: defend
+    prompt: {en: "How do you defend a design decision like model choice or RAG-vs-fine-tune?"}
+    guidance: {en: "With the evidence behind it — eval numbers, cost/latency trade-offs, and the reasoning — not assertion or fashion."}
+  - id: limits
+    prompt: {en: "Why present honest limits and a 'what I'd do differently'?"}
+    guidance: {en: "Owning limits and self-critique signals engineering maturity and builds trust far more than claiming the system is flawless."}
+rubric:
+  en:
+    - "Presentation and written summary cover demo, architecture, evaluation, security/responsibility, limits, roadmap"
+    - "Pitched correctly for a mixed technical-and-leadership audience"
+    - "Robust prepared answers to hard design/evaluation/risk questions"
+    - "Honest limits and self-critique included; delivered and committed"
+licence: CC-BY-SA-4.0

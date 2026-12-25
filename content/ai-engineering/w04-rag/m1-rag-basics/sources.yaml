@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Lewis et al. — Retrieval-Augmented Generation", url: "https://arxiv.org/abs/2005.11401", note: "The RAG method."}
+  - {title: "Anthropic — Reduce hallucinations", url: "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", note: "Grounding techniques."}
+  - {title: "LangChain — RAG", url: "https://python.langchain.com/docs/tutorials/rag/", note: "A RAG reference implementation."}

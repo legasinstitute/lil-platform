@@ -1,244 +1,381 @@
-# LIL learning paths. Every course belongs to a path; nothing is offered on its own.
-# Source: Curriculum Blueprint v1.0 (29 paths). The five Digital Foundations paths of the blueprint are the
-# courses of the one Foundations path (owner decision, 2026-12-21); Computing Core is the shared first course
-# of every path with "core" entry.
-#
-# status: open (all its courses are built and signed off) | coming (planned; modules listed, not yet built)
-# entry: none (the first path) | foundations (after the Foundations path) | core (Foundations, then Computing Core inside the path)
-# courses: built course ids, in the order a learner takes them. A course may be shared by several paths;
-#          completing it once counts in every path.
-# planned: module titles of the path's main course while it is still being written.
-
 paths:
-  - id: foundations
-    title: Digital Foundations
-    school: Digital Foundations
-    entry: none
-    status: open
-    summary: "Everyone starts here. Use a computer with confidence, stay safe online, use AI wisely and produce professional office work."
-    courses: [digital-essentials, online-safety, ai-for-everyone, productivity-office]
-    capstone: "Each course ends with a KFL task: set up a new hire's laptop, a family safety plan, a checked AI proposal and a monthly operations report."
-    welcome: |-
-      Digital Foundations is the ground floor of everything at LIL — and for many learners, the real start of a career in technology. You begin with no assumptions and finish able to use a computer with confidence, keep yourself and others safe online, work with AI wisely, and produce the professional office work any employer expects.
+- id: foundations
+  title: Digital Foundations
+  school: Digital Foundations
+  entry: none
+  status: open
+  summary: Everyone starts here. Use a computer with confidence, stay safe online, use AI wisely and produce
+    professional office work.
+  courses:
+  - digital-essentials
+  - online-safety
+  - ai-for-everyone
+  - productivity-office
+  capstone: 'Each course ends with a KFL task: set up a new hire''s laptop, a family safety plan, a checked
+    AI proposal and a monthly operations report.'
+  welcome: 'Digital Foundations is the ground floor of everything at LIL — and for many learners, the
+    real start of a career in technology. You begin with no assumptions and finish able to use a computer
+    with confidence, keep yourself and others safe online, work with AI wisely, and produce the professional
+    office work any employer expects.
 
-      Four courses, taken in order, all set in the same Freetown workplace: Digital Essentials (operate and secure a computer, handle files, communicate, work faster), Online Safety (protect accounts, spot scams, help others stay safe), AI for Everyone (use AI tools well and check their work), and Productivity & Office (produce real business documents, spreadsheets and reports). Each course ends with a real deliverable you can show.
 
-      You do not need a tech background, an expensive computer, or fast internet to start — just a few hours a week and the willingness to do the work. This path is where that begins.
+    Four courses, taken in order, all set in the same Freetown workplace: Digital Essentials (operate
+    and secure a computer, handle files, communicate, work faster), Online Safety (protect accounts, spot
+    scams, help others stay safe), AI for Everyone (use AI tools well and check their work), and Productivity
+    & Office (produce real business documents, spreadsheets and reports). Each course ends with a real
+    deliverable you can show.
 
-  # Digital Business and Creative
-  - id: digital-marketing
-    title: Digital Marketing and Content
-    school: Digital Business and Creative
-    entry: foundations
-    status: coming
-    weeks: 16
-    summary: "Plan, write, publish and measure marketing for a real service."
-    planned: [Marketing fundamentals and audiences, Writing for the web, Websites with WordPress, SEO, Social media strategy, Email marketing (Mautic), Analytics and measurement, AI in marketing]
-    capstone: "Full launch campaign for a KFL service with a results report."
-  - id: visual-communication
-    title: Visual Communication and AI-Assisted Design
-    school: Digital Business and Creative
-    entry: foundations
-    status: coming
-    weeks: 16
-    summary: "Design judgement, brand systems and responsible AI image workflows."
-    planned: [Design principles, "Colour, type and layout", Raster editing (GIMP and Krita), Vector and logos (Inkscape), Brand systems, AI image workflows and ethics, Print and social formats, Client briefs and critique]
-    capstone: "KFL rebrand kit: logo, guidelines and templates."
-  - id: ui-ux-design
-    title: UI and UX Design
-    school: Digital Business and Creative
-    entry: foundations
-    status: coming
-    weeks: 20
-    summary: "Research users, design and test interfaces, and hand them over to developers."
-    planned: [User research, Personas and journeys, Information architecture, Wireframes, Visual UI in Penpot, Design systems, Prototyping and usability testing, Accessibility (WCAG 2.2), Design handoff to developers, AI in design]
-    capstone: "Redesign of the KFL shipment-tracking app with test evidence."
-  - id: video-audio
-    title: Video and Audio Production
-    school: Digital Business and Creative
-    entry: foundations
-    status: coming
-    weeks: 12
-    summary: "Script, film, edit, caption and stream with a phone and free tools."
-    planned: [Storytelling and scripting, Filming with a phone, Editing (Kdenlive), Audio recording and cleanup (Audacity), Screen recording and live streaming (OBS), "Captions, translation and accessibility"]
-    capstone: "KFL training video with captions."
-  - id: technical-writing
-    title: Technical Writing and Documentation
-    school: Digital Business and Creative
-    entry: foundations
-    status: coming
-    weeks: 12
-    summary: "Write guides, tutorials and API documentation people can follow."
-    planned: [Writing for users, Docs as code with Markdown and Git, How-to guides and tutorials, API documentation, Diagrams, "Style guides, review and translation"]
-    capstone: "Full documentation site for a KFL internal tool."
-  - id: it-project-product
-    title: IT Project and Product Management
-    school: Digital Business and Creative
-    entry: foundations
-    status: coming
-    weeks: 16
-    summary: "Plan and deliver technology projects and products with a team."
-    planned: ["Projects, products and the lifecycle", Requirements and user stories, Agile and Scrum, Kanban and flow, "Planning, estimating and risk", Budgets and vendors, Stakeholders and communication, Product metrics and AI in delivery]
-    capstone: "Run a 4-week simulated KFL delivery project with a team."
 
-  # Computing and Software
-  - id: web-development
-    title: Web Development
-    school: Computing and Software
-    entry: core
-    status: open
-    summary: "Build, test, secure and deploy full web applications."
-    courses: [computing-core, web-development]
-    capstone: "KFL customer portal, deployed, tested, secured and defended."
-  - id: mobile-development
-    title: Mobile App Development
-    school: Computing and Software
-    entry: core
-    status: open
-    summary: "Offline-first Flutter apps that run well on low-cost Android phones."
-    courses: [computing-core, mobile-development]
-    capstone: "Offline-first KFL driver app on a 2 GB Android phone."
-  - id: software-testing
-    title: Software Testing and QA
-    school: Computing and Software
-    entry: core
-    status: open
-    summary: "Design tests, automate them and report on quality."
-    courses: [computing-core, software-testing]
-    capstone: "Full test suite and quality report for the KFL portal."
-  - id: game-development
-    title: Game Development
-    school: Computing and Software
-    entry: core
-    status: coming
-    weeks: 20
-    summary: "Design, build and publish 2D and 3D games with Godot."
-    planned: [Game design, Godot basics and GDScript, 2D games, Physics and input, "Art pipeline (Krita, Blender basics)", Audio, UI and menus, 3D basics, Publishing to web and Android, Playtesting]
-    capstone: "Complete small game published on itch.io."
-  - id: fintech-payments
-    title: FinTech and Digital Payments Engineering
-    school: Computing and Software
-    entry: core
-    status: coming
-    weeks: 24
-    summary: "Build payment and mobile-money systems that are correct, secure and reconciled."
-    planned: ["How money moves: banks, cards, mobile money", Ledgers and double-entry in code, Payment APIs and webhooks, "Idempotency, reconciliation and failure handling", "Security, fraud and PCI DSS concepts", "KYC, AML and regulation", USSD and SMS channels, Data and reporting, Testing financial systems]
-    capstone: "KFL invoicing and mobile-money payment service with reconciliation."
-
-  # Data and AI
-  - id: data-analysis
-    title: Data Analysis
-    school: Data and AI
-    entry: foundations
-    status: open
-    summary: "Turn business data into decisions with spreadsheets, SQL, Python and dashboards."
-    courses: [data-analysis]
-    capstone: "KFL delivery performance analysis and dashboard, presented to managers."
-  - id: data-science-ml
-    title: Data Science and Machine Learning
-    school: Data and AI
-    entry: core
-    status: open
-    summary: "Build, evaluate, deploy and monitor machine learning models."
-    courses: [computing-core, data-science-ml]
-    capstone: "Shipment-delay prediction service, deployed with monitoring."
-  - id: ai-engineering
-    title: AI Engineering
-    school: Data and AI
-    entry: core
-    status: coming
-    weeks: 20
-    summary: "Ship safe, evaluated AI features with open models, retrieval and agents."
-    planned: [How large language models work, Running open-weight models locally (Ollama), Prompt and context design, Retrieval-augmented generation, Tools and agents, Evaluation and testing of AI systems, "AI security: prompt injection, data leakage", "Cost, latency and small-model choices", Responsible AI and policy, Shipping an AI feature]
-    capstone: "KFL customer-support assistant with evaluation report and security review."
-
-  # Infrastructure and Cloud
-  - id: it-support
-    title: IT Support
-    school: Infrastructure and Cloud
-    entry: foundations
-    status: open
-    summary: "Run a service desk and keep people, devices and accounts working."
-    courses: [it-support]
-    capstone: "Run the KFL Accra office service desk for a simulated week."
-  - id: networking
-    title: Networking
-    school: Infrastructure and Cloud
-    entry: core
-    status: coming
-    weeks: 20
-    summary: "Design, build, secure and automate networks."
-    planned: [Network models and Ethernet, IP addressing and subnetting, Switching and VLANs, "Routing (static, OSPF)", Wireless, "DNS, DHCP and NAT", Firewalls and VPNs, Monitoring and troubleshooting, Network automation with Python, Network security]
-    capstone: "Design and build the KFL Nairobi branch network in a simulator."
-  - id: linux-administration
-    title: Linux Systems Administration
-    school: Infrastructure and Cloud
-    entry: core
-    status: coming
-    weeks: 20
-    summary: "Run, automate, back up and harden Linux servers."
-    planned: ["Users, permissions and files", Processes and services (systemd), Storage and filesystems, Networking on Linux, Web and database servers, Shell scripting, Automation with Ansible, Logging and monitoring, Backups and recovery, Hardening]
-    capstone: "Rebuild and harden KFL's web server fleet from code."
-  - id: cloud-devops
-    title: Cloud and DevOps
-    school: Infrastructure and Cloud
-    entry: core
-    status: coming
-    weeks: 24
-    summary: "Containers, pipelines, infrastructure as code and reliable operations."
-    planned: [Cloud concepts and cost, Containers with Docker, CI/CD with GitLab CE, Infrastructure as code (OpenTofu), Kubernetes basics (k3s), Observability, Secrets and cloud security, "Reliability, SLOs and incidents", Free-tier cloud practice with spending guards]
-    capstone: "Deploy KFL's portal with pipelines, monitoring and a rollback drill."
-  - id: embedded-iot
-    title: Embedded Systems and IoT
-    school: Infrastructure and Cloud
-    entry: core
-    status: coming
-    weeks: 16
-    summary: "Program microcontrollers and connect sensors to dashboards, securely."
-    planned: [Electronics basics, Microcontrollers in a simulator (SimulIDE), MicroPython, Sensors and actuators, Communication protocols (MQTT), IoT security, Data to dashboards]
-    capstone: "Cold-chain temperature monitor for KFL trucks, simulated end to end."
-
-  # Cybersecurity
-  - id: security-operations
-    title: Security Operations
-    school: Cybersecurity
-    entry: core
-    status: open
-    summary: "Detect, investigate and respond to attacks as a SOC analyst."
-    courses: [computing-core, security-operations]
-    capstone: "Full KFL incident across a multi-source dataset, report and live defence."
-  - id: grc-privacy
-    title: GRC and Privacy
-    school: Cybersecurity
-    entry: foundations
-    status: open
-    summary: "Govern risk, write policies, audit controls and protect personal data."
-    courses: [grc-privacy]
-    capstone: "KFL risk register, policy set and audit report."
-  - id: digital-forensics
-    title: Digital Forensics and Incident Response
-    school: Cybersecurity
-    entry: core
-    status: coming
-    weeks: 20
-    summary: "Collect and analyse evidence from disks, memory and the cloud, and report it."
-    planned: [Forensic principles and chain of custody, Disk forensics (Autopsy), Memory forensics (Volatility 3), Windows artefacts, Linux and cloud artefacts, Live response (Velociraptor), Malware triage (static only), Reporting and testimony]
-    capstone: "Investigate a KFL insider-theft case and present findings."
-  - id: application-security
-    title: Application Security
-    school: Cybersecurity
-    entry: core
-    status: coming
-    weeks: 20
-    summary: "Find and fix security flaws in web applications and their supply chain."
-    planned: [Web basics for security, OWASP Top 10 hands-on (Juice Shop), Secure code review, SAST (Semgrep CE), DAST (ZAP), Dependency and supply-chain security, Threat modelling, Secure SDLC and ASVS, Securing AI features]
-    capstone: "Security assessment and fixes for the KFL portal."
-  - id: offensive-security
-    title: Offensive Security
-    school: Cybersecurity
-    entry: core
-    status: coming
-    weeks: 24
-    summary: "Authorised penetration testing in isolated labs, with professional reporting."
-    planned: ["Ethics, law and rules of engagement", Reconnaissance, Scanning and enumeration, Web exploitation, Network and service exploitation, Privilege escalation, Active Directory attacks, Post-exploitation and pivoting (lab only), Reporting and remediation advice, Purple-team collaboration]
-    capstone: "Authorised penetration test of the isolated KFL lab with a professional report."
+    You do not need a tech background, an expensive computer, or fast internet to start — just a few hours
+    a week and the willingness to do the work. This path is where that begins.'
+- id: digital-marketing
+  title: Digital Marketing and Content
+  school: Digital Business and Creative
+  entry: foundations
+  status: coming
+  weeks: 16
+  summary: Plan, write, publish and measure marketing for a real service.
+  planned:
+  - Marketing fundamentals and audiences
+  - Writing for the web
+  - Websites with WordPress
+  - SEO
+  - Social media strategy
+  - Email marketing (Mautic)
+  - Analytics and measurement
+  - AI in marketing
+  capstone: Full launch campaign for a KFL service with a results report.
+- id: visual-communication
+  title: Visual Communication and AI-Assisted Design
+  school: Digital Business and Creative
+  entry: foundations
+  status: coming
+  weeks: 16
+  summary: Design judgement, brand systems and responsible AI image workflows.
+  planned:
+  - Design principles
+  - Colour, type and layout
+  - Raster editing (GIMP and Krita)
+  - Vector and logos (Inkscape)
+  - Brand systems
+  - AI image workflows and ethics
+  - Print and social formats
+  - Client briefs and critique
+  capstone: 'KFL rebrand kit: logo, guidelines and templates.'
+- id: ui-ux-design
+  title: UI and UX Design
+  school: Digital Business and Creative
+  entry: foundations
+  status: coming
+  weeks: 20
+  summary: Research users, design and test interfaces, and hand them over to developers.
+  planned:
+  - User research
+  - Personas and journeys
+  - Information architecture
+  - Wireframes
+  - Visual UI in Penpot
+  - Design systems
+  - Prototyping and usability testing
+  - Accessibility (WCAG 2.2)
+  - Design handoff to developers
+  - AI in design
+  capstone: Redesign of the KFL shipment-tracking app with test evidence.
+- id: video-audio
+  title: Video and Audio Production
+  school: Digital Business and Creative
+  entry: foundations
+  status: coming
+  weeks: 12
+  summary: Script, film, edit, caption and stream with a phone and free tools.
+  planned:
+  - Storytelling and scripting
+  - Filming with a phone
+  - Editing (Kdenlive)
+  - Audio recording and cleanup (Audacity)
+  - Screen recording and live streaming (OBS)
+  - Captions, translation and accessibility
+  capstone: KFL training video with captions.
+- id: technical-writing
+  title: Technical Writing and Documentation
+  school: Digital Business and Creative
+  entry: foundations
+  status: coming
+  weeks: 12
+  summary: Write guides, tutorials and API documentation people can follow.
+  planned:
+  - Writing for users
+  - Docs as code with Markdown and Git
+  - How-to guides and tutorials
+  - API documentation
+  - Diagrams
+  - Style guides, review and translation
+  capstone: Full documentation site for a KFL internal tool.
+- id: it-project-product
+  title: IT Project and Product Management
+  school: Digital Business and Creative
+  entry: foundations
+  status: coming
+  weeks: 16
+  summary: Plan and deliver technology projects and products with a team.
+  planned:
+  - Projects, products and the lifecycle
+  - Requirements and user stories
+  - Agile and Scrum
+  - Kanban and flow
+  - Planning, estimating and risk
+  - Budgets and vendors
+  - Stakeholders and communication
+  - Product metrics and AI in delivery
+  capstone: Run a 4-week simulated KFL delivery project with a team.
+- id: web-development
+  title: Web Development
+  school: Computing and Software
+  entry: core
+  status: open
+  summary: Build, test, secure and deploy full web applications.
+  courses:
+  - computing-core
+  - web-development
+  capstone: KFL customer portal, deployed, tested, secured and defended.
+- id: mobile-development
+  title: Mobile App Development
+  school: Computing and Software
+  entry: core
+  status: open
+  summary: Offline-first Flutter apps that run well on low-cost Android phones.
+  courses:
+  - computing-core
+  - mobile-development
+  capstone: Offline-first KFL driver app on a 2 GB Android phone.
+- id: software-testing
+  title: Software Testing and QA
+  school: Computing and Software
+  entry: core
+  status: open
+  summary: Design tests, automate them and report on quality.
+  courses:
+  - computing-core
+  - software-testing
+  capstone: Full test suite and quality report for the KFL portal.
+- id: game-development
+  title: Game Development
+  school: Computing and Software
+  entry: core
+  status: coming
+  weeks: 20
+  summary: Design, build and publish 2D and 3D games with Godot.
+  planned:
+  - Game design
+  - Godot basics and GDScript
+  - 2D games
+  - Physics and input
+  - Art pipeline (Krita, Blender basics)
+  - Audio
+  - UI and menus
+  - 3D basics
+  - Publishing to web and Android
+  - Playtesting
+  capstone: Complete small game published on itch.io.
+- id: fintech-payments
+  title: FinTech and Digital Payments Engineering
+  school: Computing and Software
+  entry: core
+  status: coming
+  weeks: 24
+  summary: Build payment and mobile-money systems that are correct, secure and reconciled.
+  planned:
+  - 'How money moves: banks, cards, mobile money'
+  - Ledgers and double-entry in code
+  - Payment APIs and webhooks
+  - Idempotency, reconciliation and failure handling
+  - Security, fraud and PCI DSS concepts
+  - KYC, AML and regulation
+  - USSD and SMS channels
+  - Data and reporting
+  - Testing financial systems
+  capstone: KFL invoicing and mobile-money payment service with reconciliation.
+- id: data-analysis
+  title: Data Analysis
+  school: Data and AI
+  entry: foundations
+  status: open
+  summary: Turn business data into decisions with spreadsheets, SQL, Python and dashboards.
+  courses:
+  - data-analysis
+  capstone: KFL delivery performance analysis and dashboard, presented to managers.
+- id: data-science-ml
+  title: Data Science and Machine Learning
+  school: Data and AI
+  entry: core
+  status: open
+  summary: Build, evaluate, deploy and monitor machine learning models.
+  courses:
+  - computing-core
+  - data-science-ml
+  capstone: Shipment-delay prediction service, deployed with monitoring.
+- id: ai-engineering
+  title: AI Engineering
+  school: Data and AI
+  entry: core
+  status: open
+  weeks: 20
+  summary: Ship safe, evaluated AI features with open models, retrieval and agents.
+  capstone: KFL customer-support assistant with evaluation report and security review.
+  courses:
+  - computing-core
+  - ai-engineering
+- id: it-support
+  title: IT Support
+  school: Infrastructure and Cloud
+  entry: foundations
+  status: open
+  summary: Run a service desk and keep people, devices and accounts working.
+  courses:
+  - it-support
+  capstone: Run the KFL Accra office service desk for a simulated week.
+- id: networking
+  title: Networking
+  school: Infrastructure and Cloud
+  entry: core
+  status: coming
+  weeks: 20
+  summary: Design, build, secure and automate networks.
+  planned:
+  - Network models and Ethernet
+  - IP addressing and subnetting
+  - Switching and VLANs
+  - Routing (static, OSPF)
+  - Wireless
+  - DNS, DHCP and NAT
+  - Firewalls and VPNs
+  - Monitoring and troubleshooting
+  - Network automation with Python
+  - Network security
+  capstone: Design and build the KFL Nairobi branch network in a simulator.
+- id: linux-administration
+  title: Linux Systems Administration
+  school: Infrastructure and Cloud
+  entry: core
+  status: coming
+  weeks: 20
+  summary: Run, automate, back up and harden Linux servers.
+  planned:
+  - Users, permissions and files
+  - Processes and services (systemd)
+  - Storage and filesystems
+  - Networking on Linux
+  - Web and database servers
+  - Shell scripting
+  - Automation with Ansible
+  - Logging and monitoring
+  - Backups and recovery
+  - Hardening
+  capstone: Rebuild and harden KFL's web server fleet from code.
+- id: cloud-devops
+  title: Cloud and DevOps
+  school: Infrastructure and Cloud
+  entry: core
+  status: coming
+  weeks: 24
+  summary: Containers, pipelines, infrastructure as code and reliable operations.
+  planned:
+  - Cloud concepts and cost
+  - Containers with Docker
+  - CI/CD with GitLab CE
+  - Infrastructure as code (OpenTofu)
+  - Kubernetes basics (k3s)
+  - Observability
+  - Secrets and cloud security
+  - Reliability, SLOs and incidents
+  - Free-tier cloud practice with spending guards
+  capstone: Deploy KFL's portal with pipelines, monitoring and a rollback drill.
+- id: embedded-iot
+  title: Embedded Systems and IoT
+  school: Infrastructure and Cloud
+  entry: core
+  status: coming
+  weeks: 16
+  summary: Program microcontrollers and connect sensors to dashboards, securely.
+  planned:
+  - Electronics basics
+  - Microcontrollers in a simulator (SimulIDE)
+  - MicroPython
+  - Sensors and actuators
+  - Communication protocols (MQTT)
+  - IoT security
+  - Data to dashboards
+  capstone: Cold-chain temperature monitor for KFL trucks, simulated end to end.
+- id: security-operations
+  title: Security Operations
+  school: Cybersecurity
+  entry: core
+  status: open
+  summary: Detect, investigate and respond to attacks as a SOC analyst.
+  courses:
+  - computing-core
+  - security-operations
+  capstone: Full KFL incident across a multi-source dataset, report and live defence.
+- id: grc-privacy
+  title: GRC and Privacy
+  school: Cybersecurity
+  entry: foundations
+  status: open
+  summary: Govern risk, write policies, audit controls and protect personal data.
+  courses:
+  - grc-privacy
+  capstone: KFL risk register, policy set and audit report.
+- id: digital-forensics
+  title: Digital Forensics and Incident Response
+  school: Cybersecurity
+  entry: core
+  status: coming
+  weeks: 20
+  summary: Collect and analyse evidence from disks, memory and the cloud, and report it.
+  planned:
+  - Forensic principles and chain of custody
+  - Disk forensics (Autopsy)
+  - Memory forensics (Volatility 3)
+  - Windows artefacts
+  - Linux and cloud artefacts
+  - Live response (Velociraptor)
+  - Malware triage (static only)
+  - Reporting and testimony
+  capstone: Investigate a KFL insider-theft case and present findings.
+- id: application-security
+  title: Application Security
+  school: Cybersecurity
+  entry: core
+  status: coming
+  weeks: 20
+  summary: Find and fix security flaws in web applications and their supply chain.
+  planned:
+  - Web basics for security
+  - OWASP Top 10 hands-on (Juice Shop)
+  - Secure code review
+  - SAST (Semgrep CE)
+  - DAST (ZAP)
+  - Dependency and supply-chain security
+  - Threat modelling
+  - Secure SDLC and ASVS
+  - Securing AI features
+  capstone: Security assessment and fixes for the KFL portal.
+- id: offensive-security
+  title: Offensive Security
+  school: Cybersecurity
+  entry: core
+  status: coming
+  weeks: 24
+  summary: Authorised penetration testing in isolated labs, with professional reporting.
+  planned:
+  - Ethics, law and rules of engagement
+  - Reconnaissance
+  - Scanning and enumeration
+  - Web exploitation
+  - Network and service exploitation
+  - Privilege escalation
+  - Active Directory attacks
+  - Post-exploitation and pivoting (lab only)
+  - Reporting and remediation advice
+  - Purple-team collaboration
+  capstone: Authorised penetration test of the isolated KFL lab with a professional report.

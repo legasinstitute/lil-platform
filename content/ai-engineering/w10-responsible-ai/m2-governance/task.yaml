@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce governance artefacts for the assistant: a model/system card (purpose, data, limits,
+    risks, evaluation), an audit-logging design that respects privacy, and a note on the
+    relevant regulatory context (data protection, EU AI Act).
+deliverable:
+  en: >-
+    A committed system card, audit-logging design and regulatory-context note for the assistant,
+    with a data-retention policy. Portfolio piece #29.
+questions:
+  - id: card
+    prompt: {en: "What does a model/system card document and who is it for?"}
+    guidance: {en: "Purpose, data, limits, risks and evaluation — for anyone adopting or auditing the system to understand it and its boundaries."}
+  - id: audit
+    prompt: {en: "Why design audit logging, and how do you respect privacy in it?"}
+    guidance: {en: "To review behaviour after incidents/accountability; respect privacy by avoiding raw PII in the clear and setting retention limits."}
+  - id: regulation
+    prompt: {en: "What regulatory context applies to a customer-facing support AI?"}
+    guidance: {en: "Data-protection law for the personal data involved, and risk-based AI rules like the EU AI Act depending on the use."}
+rubric:
+  en:
+    - "System card covers purpose, data, limits, risks and evaluation"
+    - "Audit-logging design records decisions while respecting privacy"
+    - "Regulatory-context note (data protection, EU AI Act) written"
+    - "Data-retention policy included; all committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Prompts use role, instructions, examples and format deliberately"
+  - "Tested on several inputs and refined for consistency"
+  - "Documented, one file per prompt"
+  - "At least one before/after improvement shown; committed"
+rubric:
+  - {criterion: "Prompts use role, instructions, examples and format deliberately", weight: 25}
+  - {criterion: "Tested on several inputs and refined for consistency", weight: 25}
+  - {criterion: "Documented, one file per prompt", weight: 25}
+  - {criterion: "At least one before/after improvement shown; committed", weight: 25}

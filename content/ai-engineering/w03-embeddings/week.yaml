@@ -1,0 +1,5 @@
+id: w03-embeddings
+title: {en: "W3 Embeddings and semantic search (weeks 5-6)"}
+missions: [m1-embeddings, m2-vector-store, m3-search-project]
+check: week-check.yaml
+module_proof: true

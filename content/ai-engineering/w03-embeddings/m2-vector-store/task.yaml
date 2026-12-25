@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build semantic search over KFL help-centre documents: chunk them sensibly, embed and store
+    in a vector database with source metadata, and return ranked relevant passages for meaning-
+    based queries — comparing two chunk sizes.
+deliverable:
+  en: >-
+    A committed indexer + query tool over a vector store that returns relevant, sourced
+    passages, with a short note on how chunk size affected relevance. Portfolio piece #8.
+questions:
+  - id: chunk
+    prompt: {en: "How does chunk size affect retrieval, and how did you choose?"}
+    guidance: {en: "Too big = noisy/wasteful, too small = lost meaning; chose a few hundred tokens with overlap and checked relevance on real queries."}
+  - id: metadata
+    prompt: {en: "Why store source metadata with each chunk?"}
+    guidance: {en: "So retrieved passages can be cited and traced back — essential for grounded, verifiable answers."}
+  - id: topk
+    prompt: {en: "What does top-k retrieval return and how do you pick k?"}
+    guidance: {en: "The k nearest chunks by embedding similarity; pick k big enough to cover the answer but small enough to keep context lean."}
+rubric:
+  en:
+    - "Documents chunked sensibly with overlap"
+    - "Embeddings stored in a vector DB with source metadata"
+    - "Meaning-based queries return ranked relevant passages"
+    - "Two chunk sizes compared; indexer and query tool committed"
+licence: CC-BY-SA-4.0

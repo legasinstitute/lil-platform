@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Wrap your assistant in a FastAPI service with a validated, streaming endpoint, clean
+    error/timeout handling (no stack traces to clients), a health check and safe request
+    logging.
+deliverable:
+  en: >-
+    A committed, runnable FastAPI service exposing your assistant with streaming, validation,
+    clean errors, health check and safe logging. Portfolio piece #22.
+questions:
+  - id: stream
+    prompt: {en: "Why stream the response?"}
+    guidance: {en: "So the user sees output immediately instead of waiting for the full reply, which greatly improves perceived responsiveness."}
+  - id: errors
+    prompt: {en: "Why return clean HTTP errors rather than stack traces?"}
+    guidance: {en: "Stack traces leak internals and confuse clients; clean status codes are safe and let callers handle failures properly."}
+  - id: contract
+    prompt: {en: "Why is the API a contract that must be stable?"}
+    guidance: {en: "Other systems depend on its shape and behaviour; breaking it breaks them, so it must be validated and reliable."}
+rubric:
+  en:
+    - "FastAPI service exposes the assistant via a validated endpoint"
+    - "Responses stream progressively"
+    - "Timeouts and errors return clean HTTP responses (no stack traces)"
+    - "Health check and safe logging present; service committed"
+licence: CC-BY-SA-4.0

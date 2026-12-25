@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build an LLM-as-judge that scores your assistant's answers against criteria as structured
+    JSON, validate it against your own human grades on the golden set, and wire it into a
+    repeatable regression-test script.
+deliverable:
+  en: >-
+    A committed, validated LLM-as-judge (with reported agreement vs human grades) wired into a
+    regression-test script that reports quality, cost and latency. Portfolio piece #14.
+questions:
+  - id: validate
+    prompt: {en: "Why must you validate an LLM judge against human labels before trusting it?"}
+    guidance: {en: "A judge can be biased or wrong; without checking agreement you'd optimise against a bad measuring stick."}
+  - id: regression
+    prompt: {en: "How does automated evaluation change how you develop the assistant?"}
+    guidance: {en: "You can change prompts/models/retrieval and immediately see the effect on quality, catching regressions like CI catches bugs."}
+  - id: three
+    prompt: {en: "Why report cost and latency alongside quality?"}
+    guidance: {en: "Production choices trade all three; a higher-quality change that doubles cost or latency may not be worth shipping."}
+rubric:
+  en:
+    - "LLM-as-judge scores answers as structured JSON with reasons"
+    - "Judge validated against human grades; agreement reported"
+    - "Rubric refined to acceptable agreement"
+    - "Wired into a regression script reporting quality/cost/latency; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 How language models work, run one locally (weeks 1-2)"}
+missions: [m1-what-is-an-llm, m2-run-local-ollama, m3-chat-loop-project]
+check: week-check.yaml
+module_proof: true

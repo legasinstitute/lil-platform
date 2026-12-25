@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Service containerised with pinned versions and deployed"
+  - "Safe structured logging, metrics and error tracking in place"
+  - "SLO defined with a breach alert; load test run"
+  - "Runbook written; everything committed"
+rubric:
+  - {criterion: "Service containerised with pinned versions and deployed", weight: 25}
+  - {criterion: "Safe structured logging, metrics and error tracking in place", weight: 25}
+  - {criterion: "SLO defined with a breach alert; load test run", weight: 25}
+  - {criterion: "Runbook written; everything committed", weight: 25}

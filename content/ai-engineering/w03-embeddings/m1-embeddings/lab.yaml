@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Embeddings generated for real questions"
+  - "Cosine similarity computed and interpreted"
+  - "One success and one failure case shown and explained"
+  - "Notebook and write-up committed"
+rubric:
+  - {criterion: "Embeddings generated for real questions", weight: 25}
+  - {criterion: "Cosine similarity computed and interpreted", weight: 25}
+  - {criterion: "One success and one failure case shown and explained", weight: 25}
+  - {criterion: "Notebook and write-up committed", weight: 25}

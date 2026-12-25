@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "RAG and tool use integrated in one assistant"
+  - "Grounded answers for docs; safe, validated tool calls for live data"
+  - "All tool calls bounded and logged"
+  - "Evaluated on golden set; faithfulness held; committed"
+rubric:
+  - {criterion: "RAG and tool use integrated in one assistant", weight: 25}
+  - {criterion: "Grounded answers for docs; safe, validated tool calls for live data", weight: 25}
+  - {criterion: "All tool calls bounded and logged", weight: 25}
+  - {criterion: "Evaluated on golden set; faithfulness held; committed", weight: 25}

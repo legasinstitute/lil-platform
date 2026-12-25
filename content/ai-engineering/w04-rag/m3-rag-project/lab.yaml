@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multi-turn RAG assistant with citations and out-of-scope refusal"
+  - "Faithfulness measured on a question set"
+  - "Capabilities-and-limits document written"
+  - "Assistant, eval set and document committed"
+rubric:
+  - {criterion: "Multi-turn RAG assistant with citations and out-of-scope refusal", weight: 25}
+  - {criterion: "Faithfulness measured on a question set", weight: 25}
+  - {criterion: "Capabilities-and-limits document written", weight: 25}
+  - {criterion: "Assistant, eval set and document committed", weight: 25}

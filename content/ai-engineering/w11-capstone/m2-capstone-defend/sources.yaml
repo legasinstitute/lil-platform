@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Build with Claude overview", url: "https://docs.claude.com/en/docs/build-with-claude/overview", note: "Explaining the architecture."}
+  - {title: "Google — People + AI Guidebook", url: "https://pair.withgoogle.com/guidebook/", note: "Communicating AI systems."}
+  - {title: "Heilmeier Catechism", url: "https://www.darpa.mil/about-us/heilmeier-catechism", note: "Defending a technical project."}

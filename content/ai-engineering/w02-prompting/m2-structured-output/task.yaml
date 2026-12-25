@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a support-email extractor that returns schema-valid JSON (category, order_id,
+    sentiment, urgency), validates with Pydantic, retries once on bad output, and degrades
+    safely (clear error, no invented fields) on messy input.
+deliverable:
+  en: >-
+    A committed, tested extractor that always returns validated JSON or a clean error — never a
+    crash or an invented required field — with a batch mode over sample emails. Portfolio piece
+    #5.
+questions:
+  - id: validate
+    prompt: {en: "Why validate the model's JSON even in JSON mode?"}
+    guidance: {en: "JSON mode guarantees syntax, not that fields are present, correct types, or sensible — you must check the actual schema."}
+  - id: repair
+    prompt: {en: "How does your extractor handle bad output without breaking the pipeline?"}
+    guidance: {en: "Retry once, then return a clean typed error; it never passes garbage downstream or crashes."}
+  - id: nullfield
+    prompt: {en: "Why return null for a missing order number instead of a guess?"}
+    guidance: {en: "Inventing an identifier is worse than admitting absence — downstream systems would act on a false value."}
+rubric:
+  en:
+    - "Pydantic schema defined; model prompted for matching JSON"
+    - "Output validated; retry-then-clean-error on failure"
+    - "Safe on messy/incomplete input — no crash, no invented required fields"
+    - "Batch mode works; committed"
+licence: CC-BY-SA-4.0

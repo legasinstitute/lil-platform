@@ -1,0 +1,5 @@
+id: w04-rag
+title: {en: "W4 Retrieval-augmented generation (weeks 7-8)"}
+missions: [m1-rag-basics, m2-rag-quality, m3-rag-project]
+check: week-check.yaml
+module_proof: true

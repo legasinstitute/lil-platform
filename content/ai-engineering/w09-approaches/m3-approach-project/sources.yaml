@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Empirical evaluations", url: "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests", note: "Comparing approaches."}
+  - {title: "OpenAI — Fine-tuning guide", url: "https://platform.openai.com/docs/guides/fine-tuning", note: "Approach trade-offs."}
+  - {title: "Google — People + AI Guidebook", url: "https://pair.withgoogle.com/guidebook/", note: "Communicating AI decisions."}
