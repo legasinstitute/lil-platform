@@ -56,13 +56,37 @@ def check_mission(mdir, release, errors):
         errors.append(f"{mdir}: missing an assessment (check.yaml or task.yaml)")
     if has_task:
         check_task(mdir / "task.yaml", errors)
-    if (mdir / "explainer.yaml").is_file():
+    if (mdir / "explainer.html").is_file():
+        check_explainer_html(mdir / "explainer.html", errors)
+    if (mdir / "explainer.yaml").is_file():  # legacy 3D explainers (optional; interactive HTML preferred)
         check_explainer(mdir / "explainer.yaml", errors)
     src = mdir / "sources.yaml"
     if src.is_file():
         data = yaml.safe_load(src.read_text(encoding="utf-8")) or {}
         if data.get("licence") not in OPEN_LICENCES:
             errors.append(f"{src}: licence must be one of {sorted(OPEN_LICENCES)}")
+
+
+def check_explainer_html(path, errors):
+    """The premium interactive explainer: one self-contained, accessible HTML document."""
+    try:
+        html = path.read_text(encoding="utf-8")
+    except OSError as e:
+        errors.append(f"{path}: cannot read: {e}")
+        return
+    low = html.lower()
+    if not low.lstrip().startswith("<!doctype html"):
+        errors.append(f"{path}: must be a complete HTML document (start with <!DOCTYPE html>)")
+    if "</html>" not in low:
+        errors.append(f"{path}: HTML document is not closed (</html> missing)")
+    if 'lang="' not in low:
+        errors.append(f"{path}: <html> needs a lang attribute (accessibility)")
+    if "prefers-reduced-motion" not in low:
+        errors.append(f"{path}: honour prefers-reduced-motion (accessibility) — add a reduced-motion rule")
+    if "claude:search" not in low:
+        errors.append(f"{path}: add a <meta name=\"claude:search\"> description")
+    if len(html) > 500_000:
+        errors.append(f"{path}: explainer is {len(html)//1000}KB — keep it self-contained but lean (<500KB)")
 
 
 def check_explainer(path, errors):
