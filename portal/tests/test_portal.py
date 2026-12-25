@@ -1031,3 +1031,56 @@ class ConsoleAnalyticsTests(TestCase):
         self.assertEqual(os_row["enrolled"], 2)
         self.assertEqual(os_row["complete"], 1)
         self.assertTrue(any(s["n"] >= 1 for s in d["signups"]))
+
+
+@override_settings(FILE_KEY=KEY)
+class TaskSubmissionTests(TestCase):
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+
+    def test_learner_submits(self):
+        from students.models import TaskSubmission
+        u, s = make_user()
+        self.client.force_login(u)
+        r = self.client.post("/courses/online-safety/m1-intro/submit/",
+                             {"deliverable_url": "https://github.com/me/work", "notes": "did it"})
+        self.assertEqual(r.status_code, 302)
+        sub = TaskSubmission.objects.get(student=s, course_id="online-safety")
+        self.assertEqual(sub.module_id, "m1-intro")
+        self.assertEqual(sub.status, "submitted")
+
+    def test_submit_requires_login(self):
+        self.assertEqual(self.client.post("/courses/online-safety/m1/submit/",
+                         {"deliverable_url": "https://x"}).status_code, 302)  # -> login
+
+    def test_console_key_required(self):
+        self.assertEqual(self.client.get("/internal/console/submissions").status_code, 404)
+
+    def test_console_list_filter(self):
+        from students.models import TaskSubmission
+        u, s = make_user()
+        TaskSubmission.objects.create(student=s, course_id="c", module_id="m", status="submitted")
+        TaskSubmission.objects.create(student=s, course_id="c", module_id="m2", status="passed")
+        all_ = self.client.get("/internal/console/submissions", **self.H).json()["submissions"]
+        self.assertEqual(len(all_), 2)
+        subm = self.client.get("/internal/console/submissions?status=submitted", **self.H).json()["submissions"]
+        self.assertEqual(len(subm), 1)
+
+    def test_grade_pass(self):
+        from students.models import TaskSubmission
+        u, s = make_user()
+        sub = TaskSubmission.objects.create(student=s, course_id="c", module_id="m", status="submitted")
+        r = self.client.post("/internal/console/submission/grade",
+                             json.dumps({"id": sub.pk, "result": "passed", "by": "tutor@x", "notes": "good"}),
+                             content_type="application/json", **self.H)
+        self.assertEqual(r.status_code, 200)
+        sub.refresh_from_db()
+        self.assertEqual(sub.status, "passed")
+        self.assertEqual(sub.graded_by, "tutor@x")
+
+    def test_grade_validates_result(self):
+        from students.models import TaskSubmission
+        u, s = make_user()
+        sub = TaskSubmission.objects.create(student=s, course_id="c", module_id="m")
+        self.assertEqual(self.client.post("/internal/console/submission/grade",
+                         json.dumps({"id": sub.pk, "result": "bogus"}),
+                         content_type="application/json", **self.H).status_code, 400)

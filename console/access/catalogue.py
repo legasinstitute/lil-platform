@@ -177,7 +177,7 @@ ROLE_TEMPLATES = {
     "Academic lead": ["learners.view", "academics.view", "academics.edit", "academics.publish",
                       "tutors.view", "tutors.manage", "cohorts.view", "cohorts.manage",
                       "events.view", "events.manage", "moodle.view", "moodle.enrol", "analytics.view"],
-    "Tutor": ["learners.view", "academics.view", "tutors.view", "cohorts.view",
+    "Tutor": ["learners.view", "learners.edit", "academics.view", "tutors.view", "cohorts.view",
               "events.view", "community.view"],
     "Volunteer guide": ["academics.view", "cohorts.view", "events.view", "community.view"],
     "Content author": ["academics.view", "academics.edit"],

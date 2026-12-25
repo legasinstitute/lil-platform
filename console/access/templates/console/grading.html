@@ -1,0 +1,28 @@
+{% extends "console/base.html" %}
+{% block title %}Grading{% endblock %}
+{% block content %}
+<h1>Grading queue</h1>
+{% if offline %}<p class="lead">The live link to the learning system is not reachable right now.</p>
+{% else %}
+<p class="lead">
+  <a class="btn ghost small" href="?status=submitted">To grade</a>
+  <a class="btn ghost small" href="?status=revise">Revising</a>
+  <a class="btn ghost small" href="?status=passed">Passed</a>
+</p>
+<table class="data"><thead><tr><th>Learner</th><th>Course / module</th><th>Work</th><th>Notes</th>{% if may_grade %}<th>Grade</th>{% endif %}</tr></thead><tbody>
+{% for s in subs %}<tr>
+  <td>{{ s.student }} <span class="meta">{{ s.student_number }}</span></td>
+  <td class="meta">{{ s.course }} / {{ s.module }}</td>
+  <td>{% if s.deliverable_url %}<a href="{{ s.deliverable_url }}">link</a>{% else %}—{% endif %}</td>
+  <td class="meta">{{ s.notes|truncatechars:80 }}</td>
+  {% if may_grade %}<td>
+    <form method="post" action="{% url 'grade_submission' s.id %}" class="row">{% csrf_token %}
+      <input name="notes" placeholder="feedback">
+      <button class="btn ghost small" name="result" value="passed">Pass</button>
+      <button class="btn ghost small" name="result" value="revise">Revise</button>
+    </form>
+  </td>{% endif %}
+</tr>{% empty %}<tr><td colspan="5" class="meta">Nothing here.</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+{% endblock %}

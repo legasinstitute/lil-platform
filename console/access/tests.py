@@ -905,3 +905,60 @@ class ConsoleSettingsUITests(TestCase):
         ConsoleSetting.objects.create(key="flag", value="1")
         self.client.post("/settings/flag/delete/")
         self.assertFalse(ConsoleSetting.objects.filter(key="flag").exists())
+
+
+class ConsoleGradingTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command("seed_roles")
+
+    def _login_with(self, *perms_):
+        u, p = make_person()
+        for perm in perms_:
+            Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_queue_needs_learners_view(self):
+        u, p = make_person()
+        self.client.force_login(u)
+        self.assertEqual(self.client.get("/grading/").status_code, 404)
+
+    def test_queue_offline_graceful(self):
+        self._login_with("learners.view")
+        with self.settings(PORTAL_INTERNAL_URL="", PORTAL_INTERNAL_KEY=""):
+            r = self.client.get("/grading/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "not reachable")
+
+    def test_queue_lists_submissions(self):
+        from unittest import mock
+        self._login_with("learners.view")
+        subs = {"submissions": [{"id": 1, "student": "Ama K", "student_number": "LIL-1",
+                "course": "online-safety", "module": "m1", "deliverable_url": "https://x",
+                "notes": "did it", "status": "submitted"}]}
+        with mock.patch("access.portal_client.submissions", return_value=subs):
+            r = self.client.get("/grading/")
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, "Ama K")
+
+    def test_grading_needs_learners_edit(self):
+        self._login_with("learners.view")  # view only
+        self.assertEqual(self.client.post("/grading/5/", {"result": "passed"}).status_code, 404)
+
+    def test_grade_emits_change(self):
+        self._login_with("learners.edit")
+        r = self.client.post("/grading/5/", {"result": "passed", "notes": "good"})
+        self.assertEqual(r.status_code, 302)
+        cr = ChangeRecord.objects.filter(action="submission_grade", target="5").first()
+        self.assertIsNotNone(cr)
+        self.assertEqual(cr.after["result"], "passed")
+
+    def test_grade_validates_result(self):
+        self._login_with("learners.edit")
+        self.client.post("/grading/5/", {"result": "bogus"})
+        self.assertFalse(ChangeRecord.objects.filter(action="submission_grade").exists())
+
+    def test_tutor_role_includes_learners_edit(self):
+        from access.models import Role
+        self.assertIn("learners.edit", Role.objects.get(name="Tutor").permissions)

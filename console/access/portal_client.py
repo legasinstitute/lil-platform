@@ -54,6 +54,15 @@ def analytics() -> dict:
     return _call("analytics")
 
 
+def submissions(status: str = "") -> dict:
+    return _call("submissions", {"status": status} if status else None)
+
+
+def submission_grade(sub_id, result: str, notes: str, by: str) -> dict:
+    return _call("submission/grade", method="POST",
+                 body={"id": sub_id, "result": result, "notes": notes, "by": by})
+
+
 def learners(q: str = "", limit: int = 50, offset: int = 0) -> dict:
     return _call("learners", {"q": q, "limit": limit, "offset": offset})
 

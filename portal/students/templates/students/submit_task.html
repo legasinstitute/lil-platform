@@ -1,0 +1,11 @@
+{% extends "students/base.html" %}
+{% block content %}
+<h1>Submit your task</h1>
+<p>Course: {{ course_id }} · Module: {{ module_id }}</p>
+{% if existing %}<p class="note">Your last submission is <strong>{{ existing.get_status_display }}</strong>.{% if existing.grade_notes %} Tutor notes: {{ existing.grade_notes }}{% endif %} You can submit again below.</p>{% endif %}
+<form method="post">{% csrf_token %}
+  <label>Link to your work (repo, doc, screenshot)<input type="url" name="deliverable_url" required></label>
+  <label>Notes about what you did<textarea name="notes" rows="5"></textarea></label>
+  <button type="submit">Submit for review</button>
+</form>
+{% endblock %}
