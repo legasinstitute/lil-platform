@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Cloudflare — What is a subnet?", url: "https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/", note: "Subnetting basics."}
+  - {title: "RFC 4632 — CIDR", url: "https://www.rfc-editor.org/rfc/rfc4632", note: "CIDR notation."}
+  - {title: "ipcalc", url: "https://gitlab.com/ipcalc/ipcalc", note: "Checking subnet maths."}

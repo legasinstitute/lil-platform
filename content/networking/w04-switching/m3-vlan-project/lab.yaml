@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multiple isolated department segments built"
+  - "Isolation proven (cross-segment blocked by default)"
+  - "One controlled permitted path opened and proven"
+  - "Design, rationale and tests documented; build script committed"
+rubric:
+  - {criterion: "Multiple isolated department segments built", weight: 25}
+  - {criterion: "Isolation proven (cross-segment blocked by default)", weight: 25}
+  - {criterion: "One controlled permitted path opened and proven", weight: 25}
+  - {criterion: "Design, rationale and tests documented; build script committed", weight: 25}

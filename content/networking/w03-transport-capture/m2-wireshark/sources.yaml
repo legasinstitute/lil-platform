@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Wireshark — User's Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", note: "Capturing and filtering."}
+  - {title: "Wireshark — Display filters", url: "https://www.wireshark.org/docs/dfref/", note: "Finding packets."}
+  - {title: "Kurose & Ross — Wireshark labs", url: "https://gaia.cs.umass.edu/kurose_ross/wireshark.php", note: "Guided packet analysis."}

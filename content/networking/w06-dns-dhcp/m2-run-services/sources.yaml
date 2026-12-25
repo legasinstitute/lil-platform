@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "dnsmasq", url: "https://thekelleys.org.uk/dnsmasq/doc.html", note: "Lightweight DNS+DHCP."}
+  - {title: "ISC — DHCP / Kea", url: "https://www.isc.org/dhcp/", note: "DHCP server."}
+  - {title: "BIND 9", url: "https://bind9.readthedocs.io/", note: "Authoritative DNS."}

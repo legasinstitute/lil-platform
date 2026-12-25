@@ -176,6 +176,32 @@
    "kit": "labkit-essentials",
    "later": {}
   },
+  "networking": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "linux-cli",
+    "net-lab",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w03": [
+     "wireshark"
+    ],
+    "w06": [
+     "dnsmasq"
+    ],
+    "w07": [
+     "nftables"
+    ],
+    "w08": [
+     "wireguard"
+    ]
+   }
+  },
   "online-safety": {
    "before_week_1": [
     "labkit-essentials",
@@ -281,6 +307,16 @@
    "phone": "Android: Aegis or 2FAS from Google Play. iPhone: 2FAS from the App Store.",
    "purpose": "two-step verification codes",
    "verify": null
+  },
+  "dnsmasq": {
+   "apt": "dnsmasq",
+   "brew": "dnsmasq",
+   "name": "dnsmasq (DNS + DHCP server)",
+   "note": "Lightweight combined DNS and DHCP server, ideal for the services week.",
+   "purpose": "run your own DNS and DHCP on the lab network",
+   "verify": "dnsmasq --version",
+   "version_re": "version ([0-9.]+)",
+   "winget": "use WSL2 (Ubuntu)"
   },
   "docker": {
    "apt": "docker.io docker-compose-v2 (or Podman: podman podman-compose)",
@@ -397,6 +433,26 @@
    "purpose": "coverage layers (S3)",
    "verify": null,
    "web": "Use the hosted Navigator at mitre-attack.github.io/attack-navigator, or open the offline copy shipped in the SOC kit"
+  },
+  "net-lab": {
+   "apt": "iproute2 bridge-utils iputils-ping traceroute (mostly preinstalled on Linux)",
+   "brew": "use a Linux VM \u2014 these are Linux-native",
+   "name": "Linux networking lab tools (iproute2, namespaces, bridge)",
+   "note": "Network namespaces, veth and bridges are built into Linux (iproute2). On Windows use WSL2; on macOS use a Linux VM. No install needed on most Linux.",
+   "purpose": "build virtual networks on one machine (namespaces, veth, bridges)",
+   "verify": "ip -V",
+   "version_re": "iproute2-([0-9.]+)",
+   "winget": "use WSL2 (Ubuntu) \u2014 these are Linux tools"
+  },
+  "nftables": {
+   "apt": "nftables",
+   "brew": "use a Linux VM",
+   "name": "nftables (Linux firewall)",
+   "note": "Modern Linux firewall. Lab exercises run inside network namespaces.",
+   "purpose": "firewall rules, NAT and segmentation",
+   "verify": "nft --version",
+   "version_re": "nftables v([0-9.]+)",
+   "winget": "use WSL2 (Ubuntu)"
   },
   "node": {
    "apt": "nodejs npm (for the current LTS, prefer nvm: https://github.com/nvm-sh/nvm then nvm install --lts)",
@@ -560,6 +616,16 @@
    "note": "Import the official Wazuh OVA into VirtualBox; never required by the course",
    "purpose": "run a full SIEM locally against the same datasets",
    "verify": null
+  },
+  "wireguard": {
+   "apt": "wireguard-tools",
+   "brew": "wireguard-tools",
+   "name": "WireGuard (VPN)",
+   "note": "Modern, simple VPN. Lab uses wg/wg-quick inside namespaces.",
+   "purpose": "build encrypted VPN tunnels",
+   "verify": "wg --version",
+   "version_re": "wireguard-tools v([0-9.]+)",
+   "winget": "WireGuard.WireGuard"
   },
   "wireshark": {
    "apt": "wireshark tshark (answer No to non-root capture unless you need live capture)",

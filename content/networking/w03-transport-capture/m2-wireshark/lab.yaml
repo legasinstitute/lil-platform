@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Live traffic captured with Wireshark"
+  - "TCP handshake, DNS and HTTP found via filters"
+  - "Each packet's layers read and tied to the model"
+  - "Annotated report committed"
+rubric:
+  - {criterion: "Live traffic captured with Wireshark", weight: 25}
+  - {criterion: "TCP handshake, DNS and HTTP found via filters", weight: 25}
+  - {criterion: "Each packet's layers read and tied to the model", weight: 25}
+  - {criterion: "Annotated report committed", weight: 25}

@@ -24,7 +24,7 @@ LEARN = "https://learn.legasinstitute.com/"
 PORTAL = "https://my.legasinstitute.com/"
 START = PORTAL + "login/"
 SIGNUP = PORTAL + "signup/"
-ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "grc-privacy", "data-analysis", "computing-core", "security-operations", "web-development", "mobile-development", "software-testing", "data-science-ml", "ai-engineering", "cloud-devops", "game-development"]
+ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "grc-privacy", "data-analysis", "computing-core", "security-operations", "web-development", "mobile-development", "software-testing", "data-science-ml", "ai-engineering", "cloud-devops", "game-development", "networking"]
 ENTRY = {"open": "Open to everyone", "essentials": "After Digital Essentials (or a placement check)",
          "digital-essentials": "After Digital Essentials", "computing-core": "After Computing Core"}
 REQUIRES = {"open": None, "essentials": "digital-essentials", "digital-essentials": "digital-essentials", "computing-core": "computing-core"}

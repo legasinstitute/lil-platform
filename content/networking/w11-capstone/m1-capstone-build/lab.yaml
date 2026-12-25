@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete network built: addressing, routing, segmentation, firewalls, DNS/DHCP, VPN, monitoring"
+  - "Verified: reachability, isolation, services, security, alerting all work"
+  - "Diagrammed and documented for another engineer to operate"
+  - "One resilience element added; full build, diagram and docs committed"
+rubric:
+  - {criterion: "Complete network built: addressing, routing, segmentation, firewalls, DNS/DHCP, VPN, monitoring", weight: 25}
+  - {criterion: "Verified: reachability, isolation, services, security, alerting all work", weight: 25}
+  - {criterion: "Diagrammed and documented for another engineer to operate", weight: 25}
+  - {criterion: "One resilience element added; full build, diagram and docs committed", weight: 25}

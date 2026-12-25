@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write out a structured troubleshooting method (define, localise, hypothesise, test, verify)
+    and apply it to a network fault, showing your reasoning at each step and localising the
+    fault to a layer before fixing it.
+deliverable:
+  en: >-
+    A committed troubleshooting method and a worked diagnosis applying it step by step, with the
+    fault localised to a layer before the fix. Portfolio piece #25.
+questions:
+  - id: method
+    prompt: {en: "Why troubleshoot with a method rather than trying fixes?"}
+    guidance: {en: "A method localises the fault by reasoning and tests one change at a time, so you fix fast and don't create new problems by random changes."}
+  - id: localise
+    prompt: {en: "How does the layered model help localise a fault?"}
+    guidance: {en: "Symptoms map to layers (ping-by-IP works but by-name fails = DNS, not routing), so you narrow the search instead of checking everything."}
+  - id: whatchanged
+    prompt: {en: "Why is 'what changed?' such a powerful question?"}
+    guidance: {en: "Most faults follow a change; finding the recent change often points straight at the cause, far faster than exploring from scratch."}
+rubric:
+  en:
+    - "Structured method written (define/localise/hypothesise/test/verify)"
+    - "Applied to a fault with reasoning at each step"
+    - "Fault localised to a layer before fixing"
+    - "Method and worked diagnosis committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "DHCP server configured with pool and options"
+  - "Internal DNS server configured"
+  - "Client with no static config gets address + resolves internal names (proven)"
+  - "DHCP reservation set; configs and verification committed"
+rubric:
+  - {criterion: "DHCP server configured with pool and options", weight: 25}
+  - {criterion: "Internal DNS server configured", weight: 25}
+  - {criterion: "Client with no static config gets address + resolves internal names (proven)", weight: 25}
+  - {criterion: "DHCP reservation set; configs and verification committed", weight: 25}

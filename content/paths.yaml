@@ -230,21 +230,13 @@ paths:
   title: Networking
   school: Infrastructure and Cloud
   entry: core
-  status: coming
+  status: open
   weeks: 20
   summary: Design, build, secure and automate networks.
-  planned:
-  - Network models and Ethernet
-  - IP addressing and subnetting
-  - Switching and VLANs
-  - Routing (static, OSPF)
-  - Wireless
-  - DNS, DHCP and NAT
-  - Firewalls and VPNs
-  - Monitoring and troubleshooting
-  - Network automation with Python
-  - Network security
   capstone: Design and build the KFL Nairobi branch network in a simulator.
+  courses:
+  - computing-core
+  - networking
 - id: linux-administration
   title: Linux Systems Administration
   school: Infrastructure and Cloud

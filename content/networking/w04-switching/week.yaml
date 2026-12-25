@@ -1,0 +1,5 @@
+id: w04-switching
+title: {en: "W4 Switching, VLANs and virtual networks (weeks 7-8)"}
+missions: [m1-l2-switching, m2-virtual-networks, m3-vlan-project]
+check: week-check.yaml
+module_proof: true

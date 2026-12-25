@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Linux ip command", url: "https://man7.org/linux/man-pages/man8/ip.8.html", note: "Local network inspection."}
+  - {title: "Cloudflare — traceroute", url: "https://www.cloudflare.com/learning/network-layer/what-is-traceroute/", note: "Path analysis."}
+  - {title: "Kurose & Ross — Computer Networking", url: "https://gaia.cs.umass.edu/kurose_ross/", note: "How the internet routes."}

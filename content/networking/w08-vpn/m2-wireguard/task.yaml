@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a working WireGuard VPN: generate key pairs, configure two peers (keys, endpoint,
+    allowed IPs), bring up an encrypted tunnel across your virtual network, prove the peers
+    reach each other over it, and confirm with a capture that the underlying traffic is
+    encrypted — then add a remote-access peer.
+deliverable:
+  en: >-
+    A committed, working WireGuard VPN with verified connectivity over the tunnel, a capture
+    proving encryption, and a realistic remote-access peer. Portfolio piece #23.
+questions:
+  - id: keys
+    prompt: {en: "How does WireGuard authenticate peers?"}
+    guidance: {en: "Each peer has a key pair and is configured with the other's public key, so only the intended peers can establish the tunnel."}
+  - id: allowedips
+    prompt: {en: "What do 'allowed IPs' control in WireGuard?"}
+    guidance: {en: "Which addresses the tunnel carries/routes for a peer — defining what traffic goes through the VPN to that peer."}
+  - id: byhand
+    prompt: {en: "Why does building a VPN correctly by hand matter?"}
+    guidance: {en: "Misconfigured VPNs are security holes; WireGuard is simple enough to configure correctly, and doing so means you actually understand and can secure it."}
+rubric:
+  en:
+    - "WireGuard key pairs generated; peers configured"
+    - "Encrypted tunnel brought up across the virtual network"
+    - "Peer-to-peer reachability over the tunnel proven"
+    - "Capture confirms encryption; remote-access peer added; committed"
+licence: CC-BY-SA-4.0

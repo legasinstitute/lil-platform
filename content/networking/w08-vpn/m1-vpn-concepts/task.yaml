@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain what a VPN does — tunnelling, encryption, authentication — and its remote-access and
+    site-to-site use cases, stating clearly what a VPN does and does not protect, with a split-
+    tunnel vs full-tunnel note.
+deliverable:
+  en: >-
+    A committed explainer of VPNs (tunnelling, encryption, use cases, and real scope of
+    protection) with a split/full-tunnel comparison. Portfolio piece #22.
+questions:
+  - id: tunnel
+    prompt: {en: "What does a VPN tunnel do?"}
+    guidance: {en: "Wraps your traffic in encrypted packets across an untrusted network so it's confidential and the ends behave as if on the same private network."}
+  - id: usecases
+    prompt: {en: "What are the main VPN use cases?"}
+    guidance: {en: "Remote access (a worker reaching the office network securely) and site-to-site (linking offices over the internet)."}
+  - id: scope
+    prompt: {en: "What does a VPN NOT protect?"}
+    guidance: {en: "It provides confidentiality and private reach, not anonymity or protection of endpoints; understanding its real scope avoids false security."}
+rubric:
+  en:
+    - "Tunnelling, encryption and authentication explained"
+    - "Remote-access and site-to-site use cases described"
+    - "What a VPN does and doesn't protect stated clearly"
+    - "Split/full-tunnel note; explainer committed"
+licence: CC-BY-SA-4.0

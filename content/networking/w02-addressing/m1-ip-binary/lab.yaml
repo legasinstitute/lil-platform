@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Decimal/binary conversion done by hand"
+  - "Network and host portions identified from CIDR"
+  - "Network, broadcast and host count derived"
+  - "Verified with ipcalc; worked examples committed"
+rubric:
+  - {criterion: "Decimal/binary conversion done by hand", weight: 25}
+  - {criterion: "Network and host portions identified from CIDR", weight: 25}
+  - {criterion: "Network, broadcast and host count derived", weight: 25}
+  - {criterion: "Verified with ipcalc; worked examples committed", weight: 25}

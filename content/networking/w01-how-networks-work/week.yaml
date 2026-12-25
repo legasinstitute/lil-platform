@@ -1,0 +1,5 @@
+id: w01-how-networks-work
+title: {en: "W1 How networks work (weeks 1-2)"}
+missions: [m1-models-encapsulation, m1b-first-tools, m3-path-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design KFL's network for security: define trust/sensitivity zones, write an explicit
+    default-deny inter-zone policy with least-privilege allows, map it to enforceable firewall
+    rules, and document the design with threat rationale and a per-zone blast-radius analysis.
+deliverable:
+  en: >-
+    A committed secure network design with zones, a least-privilege inter-zone policy mapped to
+    firewall rules, and a documented blast-radius analysis. Portfolio piece #20.
+questions:
+  - id: zones
+    prompt: {en: "Why design network security zones?"}
+    guidance: {en: "To separate by trust/sensitivity so a compromise in one zone is contained and can't freely reach more sensitive ones — defense in depth."}
+  - id: interzone
+    prompt: {en: "What is a least-privilege inter-zone policy?"}
+    guidance: {en: "Default-deny between zones, allowing only the specific flows the business needs — so crossing a boundary requires an explicit, minimal exception."}
+  - id: blastradius
+    prompt: {en: "Why analyse blast radius per zone?"}
+    guidance: {en: "It makes the containment explicit — showing exactly what a breach in each zone could and couldn't reach — which both validates and communicates the design."}
+rubric:
+  en:
+    - "Security zones defined by trust/sensitivity"
+    - "Explicit default-deny inter-zone policy with least-privilege allows"
+    - "Policy mapped to enforceable firewall rules"
+    - "Design, threat rationale and blast-radius analysis documented; committed"
+licence: CC-BY-SA-4.0

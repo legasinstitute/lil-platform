@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Cloudflare — What is a VPN?", url: "https://www.cloudflare.com/learning/access-management/what-is-a-vpn/", note: "VPN concepts."}
+  - {title: "WireGuard — Conceptual overview", url: "https://www.wireguard.com/", note: "Modern VPN design."}
+  - {title: "NIST SP 800-77 — Guide to IPsec VPNs", url: "https://csrc.nist.gov/pubs/sp/800/77/r1/final", note: "VPN guidance."}

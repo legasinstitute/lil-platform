@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "nftables wiki", url: "https://wiki.nftables.org/", note: "Linux firewalling."}
+  - {title: "Cloudflare — What is a firewall?", url: "https://www.cloudflare.com/learning/security/what-is-a-firewall/", note: "Firewall concepts."}
+  - {title: "RFC 2663 — NAT terminology", url: "https://www.rfc-editor.org/rfc/rfc2663", note: "NAT."}

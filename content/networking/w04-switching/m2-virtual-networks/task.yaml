@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a working multi-host network in software using Linux network namespaces, veth pairs
+    and a bridge: create virtual hosts, wire and address them in a subnet, and prove
+    connectivity (ping + capture) — delivered as a reproducible build script with a note on how
+    it maps to real switching.
+deliverable:
+  en: >-
+    A committed script that builds a virtual multi-host network with namespaces/veth/bridge,
+    proven connectivity and capture, and a note tying it to real switching. Portfolio piece #11.
+questions:
+  - id: namespace
+    prompt: {en: "What does a Linux network namespace give you?"}
+    guidance: {en: "A separate network stack — effectively a virtual host — so you can build real multi-host networks on one machine without hardware."}
+  - id: bridge
+    prompt: {en: "What role does the software bridge play?"}
+    guidance: {en: "It acts as a virtual switch, forwarding frames between the connected veth interfaces — L2 switching in software."}
+  - id: real
+    prompt: {en: "Why is this not just a toy?"}
+    guidance: {en: "It's the actual mechanism behind container networking, so building with namespaces teaches the real thing, not a simplified model."}
+rubric:
+  en:
+    - "Multiple network namespaces (virtual hosts) created"
+    - "Connected via veth pairs and a bridge; addressed in a subnet"
+    - "Connectivity proven (ping) and traffic captured"
+    - "Reproducible build script and switching-mapping note committed"
+licence: CC-BY-SA-4.0

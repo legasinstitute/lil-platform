@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain how routing works: read a real routing table (local routes, default, next hops),
+    explain next-hop forwarding and longest-prefix match, and trace a packet's journey across
+    several networks hop by hop.
+deliverable:
+  en: >-
+    A committed explainer with a real routing table and a traced cross-network example,
+    correctly covering next-hop forwarding and longest-prefix match. Portfolio piece #13.
+questions:
+  - id: table
+    prompt: {en: "What is a routing table and what's in it?"}
+    guidance: {en: "A list of destination networks and the next hop/interface to reach each, plus a default route for everything else."}
+  - id: nexthop
+    prompt: {en: "What is next-hop forwarding?"}
+    guidance: {en: "Each router forwards a packet only to the next hop toward its destination; no device knows the whole path — it emerges hop by hop."}
+  - id: lpm
+    prompt: {en: "What is longest-prefix match?"}
+    guidance: {en: "When several routes match a destination, the most specific (longest prefix) wins, so specific routes override general ones."}
+rubric:
+  en:
+    - "Routing table read and explained (local/default/next-hop)"
+    - "Next-hop forwarding and longest-prefix match explained"
+    - "Packet traced across several networks hop by hop"
+    - "Explainer committed"
+licence: CC-BY-SA-4.0

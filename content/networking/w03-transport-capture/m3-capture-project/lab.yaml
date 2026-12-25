@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Problem reproduced/injected and captured"
+  - "Packet evidence read correctly (retransmissions/RSTs/lookups)"
+  - "Cause identified from packets and fix determined"
+  - "Diagnosis reported with proving evidence and 'how I knew'; committed"
+rubric:
+  - {criterion: "Problem reproduced/injected and captured", weight: 25}
+  - {criterion: "Packet evidence read correctly (retransmissions/RSTs/lookups)", weight: 25}
+  - {criterion: "Cause identified from packets and fix determined", weight: 25}
+  - {criterion: "Diagnosis reported with proving evidence and 'how I knew'; committed", weight: 25}

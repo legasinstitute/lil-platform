@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multi-subnet topology with router namespaces (forwarding on)"
+  - "Routes configured including return routes"
+  - "End-to-end reachability proven (ping + traceroute)"
+  - "Build script/config committed with a fixed-bug note"
+rubric:
+  - {criterion: "Multi-subnet topology with router namespaces (forwarding on)", weight: 25}
+  - {criterion: "Routes configured including return routes", weight: 25}
+  - {criterion: "End-to-end reachability proven (ping + traceroute)", weight: 25}
+  - {criterion: "Build script/config committed with a fixed-bug note", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "WireGuard key pairs generated; peers configured"
+  - "Encrypted tunnel brought up across the virtual network"
+  - "Peer-to-peer reachability over the tunnel proven"
+  - "Capture confirms encryption; remote-access peer added; committed"
+rubric:
+  - {criterion: "WireGuard key pairs generated; peers configured", weight: 25}
+  - {criterion: "Encrypted tunnel brought up across the virtual network", weight: 25}
+  - {criterion: "Peer-to-peer reachability over the tunnel proven", weight: 25}
+  - {criterion: "Capture confirms encryption; remote-access peer added; committed", weight: 25}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a complete, documented IP addressing scheme for KFL — private space divided per site
+    and per department with VLSM, aggregatable and with room to grow — with every subnet
+    documented (purpose, network, range, gateway, broadcast), verified and justified.
+deliverable:
+  en: >-
+    A committed, complete addressing scheme (scalable, aggregatable, fully documented and
+    verified) that a real network could be built from. Portfolio piece #6.
+questions:
+  - id: aggregate
+    prompt: {en: "Why design subnets so they can be aggregated?"}
+    guidance: {en: "Aggregation (summarisation) keeps routing tables small and tidy; contiguous, well-planned blocks summarise cleanly, scattered ones don't."}
+  - id: grow
+    prompt: {en: "Why leave room to grow in an addressing scheme?"}
+    guidance: {en: "Networks expand; headroom avoids painful re-addressing later, which is one of the most disruptive network changes."}
+  - id: private
+    prompt: {en: "Why use private (RFC 1918) addressing internally?"}
+    guidance: {en: "Private ranges are free, non-routable on the internet, and reused everywhere; hosts reach the internet via NAT, conserving public addresses."}
+rubric:
+  en:
+    - "Complete scheme: private space, per-site and per-department VLSM"
+    - "Aggregatable and with room to grow"
+    - "Every subnet documented (purpose/network/range/gateway/broadcast)"
+    - "Correctness verified; structure justified; committed"
+licence: CC-BY-SA-4.0

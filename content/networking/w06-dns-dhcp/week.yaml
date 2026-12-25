@@ -1,0 +1,5 @@
+id: w06-dns-dhcp
+title: {en: "W6 DNS and DHCP (weeks 11-12)"}
+missions: [m1-dns, m2-run-services, m3-services-project]
+check: week-check.yaml
+module_proof: true

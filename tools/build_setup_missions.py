@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = yaml.safe_load((ROOT / "labkits/tools.yaml").read_text())
 TOOLS = MANIFEST["tools"]
 TITLES = {"digital-essentials": "Digital Essentials", "online-safety": "Online Safety for Everyone", "ai-for-everyone": "AI for Everyone", "productivity-office": "Productivity and Office Skills", "it-support": "IT Support", "grc-privacy": "GRC and Privacy", "data-analysis": "Data Analysis",
-          "computing-core": "Computing Core", "security-operations": "Security Operations", "web-development": "Web Development", "mobile-development": "Mobile App Development", "software-testing": "Software Testing and QA", "data-science-ml": "Data Science and Machine Learning", "ai-engineering": "AI Engineering", "cloud-devops": "Cloud and DevOps", "game-development": "Game Development"}
+          "computing-core": "Computing Core", "security-operations": "Security Operations", "web-development": "Web Development", "mobile-development": "Mobile App Development", "software-testing": "Software Testing and QA", "data-science-ml": "Data Science and Machine Learning", "ai-engineering": "AI Engineering", "cloud-devops": "Cloud and DevOps", "game-development": "Game Development", "networking": "Networking"}
 # Owner sign-off recorded on the owner's instruction (18 December 2026). New courses stay pending until signed.
 SIGNED = '{expert: "Alfred Semion Bockarie", date: 2026-12-18}'
 SIGNOFF = {c: SIGNED for c in ("digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "computing-core", "security-operations")}
@@ -23,7 +23,7 @@ FOLDER = {"security-operations": "s0-setup", "it-support": "u0-setup", "grc-priv
 GUIDE = {"digital-essentials": "Mariama Kamara", "online-safety": "Ibrahim Sesay",
          "computing-core": "Kwame Mensah", "security-operations": "Wanjiru Kamau",
          "ai-for-everyone": "Fatmata Bangura", "productivity-office": "Mohamed Sesay", "it-support": "Ama Owusu", "grc-privacy": "Ngozi Eze", "data-analysis": "Achieng Otieno",
-         "web-development": "Kojo Addai", "mobile-development": "Zainab Turay", "software-testing": "Patrick Koroma", "data-science-ml": "Achieng Otieno", "ai-engineering": "Fatima Sesay", "cloud-devops": "Mohamed Kamara", "game-development": "Ibrahim Conteh"}
+         "web-development": "Kojo Addai", "mobile-development": "Zainab Turay", "software-testing": "Patrick Koroma", "data-science-ml": "Achieng Otieno", "ai-engineering": "Fatima Sesay", "cloud-devops": "Mohamed Kamara", "game-development": "Ibrahim Conteh", "networking": "Aminata Bangura"}
 
 
 def tool_lines(ids):

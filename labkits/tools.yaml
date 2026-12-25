@@ -324,6 +324,43 @@ tools:
       \ Exports HTML5 so games are playable in a browser. Runs on modest hardware."
     verify: godot --version
     version_re: ([0-9][0-9.]+)
+  net-lab:
+    name: Linux networking lab tools (iproute2, namespaces, bridge)
+    purpose: build virtual networks on one machine (namespaces, veth, bridges)
+    apt: iproute2 bridge-utils iputils-ping traceroute (mostly preinstalled on Linux)
+    winget: "use WSL2 (Ubuntu) \u2014 these are Linux tools"
+    brew: "use a Linux VM \u2014 these are Linux-native"
+    note: Network namespaces, veth and bridges are built into Linux (iproute2). On Windows use WSL2; on
+      macOS use a Linux VM. No install needed on most Linux.
+    verify: ip -V
+    version_re: iproute2-([0-9.]+)
+  dnsmasq:
+    name: dnsmasq (DNS + DHCP server)
+    purpose: run your own DNS and DHCP on the lab network
+    apt: dnsmasq
+    winget: use WSL2 (Ubuntu)
+    brew: dnsmasq
+    note: Lightweight combined DNS and DHCP server, ideal for the services week.
+    verify: dnsmasq --version
+    version_re: version ([0-9.]+)
+  nftables:
+    name: nftables (Linux firewall)
+    purpose: firewall rules, NAT and segmentation
+    apt: nftables
+    winget: use WSL2 (Ubuntu)
+    brew: use a Linux VM
+    note: Modern Linux firewall. Lab exercises run inside network namespaces.
+    verify: nft --version
+    version_re: nftables v([0-9.]+)
+  wireguard:
+    name: WireGuard (VPN)
+    purpose: build encrypted VPN tunnels
+    apt: wireguard-tools
+    winget: WireGuard.WireGuard
+    brew: wireguard-tools
+    note: Modern, simple VPN. Lab uses wg/wg-quick inside namespaces.
+    verify: wg --version
+    version_re: wireguard-tools v([0-9.]+)
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -522,3 +559,22 @@ courses:
     later:
       w03:
       - godot
+  networking:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - linux-cli
+    - net-lab
+    - github
+    later:
+      w03:
+      - wireshark
+      w06:
+      - dnsmasq
+      w07:
+      - nftables
+      w08:
+      - wireguard

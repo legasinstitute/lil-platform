@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Cloud building blocks explained (VPC/subnets/routes/gateways/security groups)"
+  - "Each mapped to its on-prem equivalent"
+  - "Basic cloud network designed (public/private, routing, default-deny)"
+  - "Ease/risk note; design committed"
+rubric:
+  - {criterion: "Cloud building blocks explained (VPC/subnets/routes/gateways/security groups)", weight: 25}
+  - {criterion: "Each mapped to its on-prem equivalent", weight: 25}
+  - {criterion: "Basic cloud network designed (public/private, routing, default-deny)", weight: 25}
+  - {criterion: "Ease/risk note; design committed", weight: 25}

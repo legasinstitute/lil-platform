@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "AWS — VPC documentation", url: "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html", note: "Cloud networking building blocks."}
+  - {title: "Cloudflare — What is a VPC?", url: "https://www.cloudflare.com/learning/cloud/what-is-a-virtual-private-cloud/", note: "VPC concepts."}
+  - {title: "Google Cloud — VPC overview", url: "https://cloud.google.com/vpc/docs/overview", note: "Cloud networks."}

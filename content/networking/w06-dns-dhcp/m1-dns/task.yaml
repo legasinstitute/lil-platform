@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain DNS resolution (resolver, hierarchy, caching/TTL) and record types, use dig/nslookup
+    to read A/CNAME/MX/NS/TXT records for a real domain, and diagnose a name-resolution problem
+    (wrong/missing record or stale cache).
+deliverable:
+  en: >-
+    A committed explainer and dig-based investigation covering DNS resolution, record types, and
+    a diagnosed name-resolution problem. Portfolio piece #16.
+questions:
+  - id: resolution
+    prompt: {en: "How does DNS resolve a name?"}
+    guidance: {en: "A resolver walks the hierarchy (root → TLD → authoritative), caching results with TTLs, until it gets the record for the name."}
+  - id: records
+    prompt: {en: "What do A, CNAME, MX and NS records do?"}
+    guidance: {en: "A/AAAA map a name to an IP, CNAME is an alias, MX directs mail, NS names the authoritative servers — different record types for different purposes."}
+  - id: why
+    prompt: {en: "Why are so many outages actually DNS?"}
+    guidance: {en: "Everything starts with a lookup; a wrong, missing or stale record breaks access even when the server is fine — so DNS is a prime, high-leverage suspect."}
+rubric:
+  en:
+    - "DNS resolution and caching/TTL explained"
+    - "A/CNAME/MX/NS/TXT records read with dig/nslookup"
+    - "A name-resolution problem diagnosed"
+    - "Explainer and investigations committed"
+licence: CC-BY-SA-4.0
