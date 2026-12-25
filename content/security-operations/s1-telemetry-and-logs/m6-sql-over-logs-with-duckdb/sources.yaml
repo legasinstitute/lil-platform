@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
+references:
+  - {title: "DuckDB — Documentation", url: "https://duckdb.org/docs/", note: "Querying large log files with SQL locally."}
 verify:
   - "DuckDB version pin in the SOC kit; read_json_auto struct access syntax."

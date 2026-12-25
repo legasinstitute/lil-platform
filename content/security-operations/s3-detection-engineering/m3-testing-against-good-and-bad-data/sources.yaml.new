@@ -1,0 +1,5 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
+references:
+  - {title: "SigmaHQ — Sigma rule specification", url: "https://sigmahq.io/docs/", note: "The vendor-neutral detection rule format."}
+  - {title: "Atomic Red Team", url: "https://github.com/redcanaryco/atomic-red-team", note: "Small, safe tests that generate known-bad telemetry for detections."}

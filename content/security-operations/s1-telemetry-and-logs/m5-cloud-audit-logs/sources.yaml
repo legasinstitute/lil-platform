@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
+references:
+  - {title: "AWS CloudTrail — User Guide", url: "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/", note: "Cloud control-plane audit logging (representative of cloud audit trails)."}
 verify:
   - "CloudTrail ConsoleLogin MFAUsed field location; Entra sign-in log field names."

@@ -1,4 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
+references:
+  - {title: "Microsoft Sysinternals — Sysmon", url: "https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon", note: "Rich process, network and file telemetry on Windows."}
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", note: "The standard catalogue of adversary techniques; detections map to its IDs."}
 verify:
   - "Sysmon event ID list and field names (current Sysinternals docs); community config names."

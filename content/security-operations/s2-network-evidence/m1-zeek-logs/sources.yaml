@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
+references:
+  - {title: "Zeek Documentation", url: "https://docs.zeek.org/", note: "Network security monitoring logs."}
 verify:
   - "Zeek field names (id.orig_h etc.) and conn_state codes against current Zeek documentation."

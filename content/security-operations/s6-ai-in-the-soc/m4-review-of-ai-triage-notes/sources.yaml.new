@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
+references:
+  - {title: "OWASP Top 10 for LLM Applications 2025 — LLM09 Misinformation", url: "https://genai.owasp.org/llm-top-10/", note: "Reviewing AI output for fabricated findings before acting."}

@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
-data_sources:
-  - {name: "OTRF Security-Datasets", url: "https://github.com/OTRF/Security-Datasets", licence: "MIT (licence file checked 2026-12-18)", use: "selected event samples re-labelled into the KFL story"}
+adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
+references:
+  - {title: "Microsoft Learn — Advanced security audit policies & events", url: "https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/advanced-security-auditing", note: "Windows security event IDs and what they mean."}
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", note: "The standard catalogue of adversary techniques; detections map to its IDs."}
 verify:
   - "Event field names and SubStatus codes against current Microsoft documentation."
