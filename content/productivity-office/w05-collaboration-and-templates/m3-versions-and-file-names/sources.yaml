@@ -2,4 +2,4 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "LibreOffice Help (MPL 2.0)", url: "https://help.libreoffice.org/", use: "menu paths and function names"}
-  - {title: "The Document Foundation, LibreOffice Getting Started Guide (CC-BY 4.0 / GPL)", url: "https://documentation.libreoffice.org/en/english-documentation/", use: "concepts only"}
+  - {title: "UK Data Service — Organising and naming files", url: "https://ukdataservice.ac.uk/learning-hub/research-data-management/format-your-data/organising/", note: "Consistent, sortable file names and version discipline so the right file is always found."}

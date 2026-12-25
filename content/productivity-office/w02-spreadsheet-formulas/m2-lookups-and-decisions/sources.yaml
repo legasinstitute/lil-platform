@@ -2,4 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "LibreOffice Help (MPL 2.0)", url: "https://help.libreoffice.org/", use: "menu paths and function names"}
-  - {title: "The Document Foundation, LibreOffice Getting Started Guide (CC-BY 4.0 / GPL)", url: "https://documentation.libreoffice.org/en/english-documentation/", use: "concepts only"}
+  - {title: "Microsoft Support — XLOOKUP / VLOOKUP", url: "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929", note: "Lookup functions for matching data across tables."}
+  - {title: "EuSpRIG — Spreadsheet risk and horror stories", url: "https://eusprig.org/research-info/horror-stories/", note: "Why lookups and decisions need checking: small logic errors scale badly."}

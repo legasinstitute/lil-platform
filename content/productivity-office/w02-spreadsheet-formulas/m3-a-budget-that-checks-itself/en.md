@@ -28,7 +28,7 @@ Finance wants to know where we are over budget for the first quarter. `budget-q1
 
 **Conditional formatting** colours cells automatically: **Format > Conditional > Condition**, "cell value is less than 0", style "Bad" (red). When next month's numbers arrive, the colours update themselves.
 
-**Self-checks**: add a check cell, for example `=IF(ROUND(SUM(H2:H9);4)=1;"OK";"CHECK")` to confirm shares add to 100%.
+**Self-checks**: add a check cell, for example `=IF(ROUND(SUM(H2:H9);4)=1;"OK";"CHECK")` to confirm shares add to 100%. This is not busywork. In 2020 England under-reported almost 16,000 COVID cases because a spreadsheet silently hit a row limit and no check caught it; a famous 2013 economics paper reached the wrong conclusion because a formula left out several rows. A sheet that checks itself turns a silent, invisible error into a loud "CHECK".
 
 **Visual:** the before-after "Fill down with and without $" shows the wrong and right copies of the share formula.
 
