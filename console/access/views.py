@@ -580,3 +580,27 @@ def announcement_broadcast(request, ann_id):
     messages.success(request, "Announcement sent to its learners.") if cr.status == "applied" else \
         messages.error(request, f"Broadcast failed: {cr.error or cr.status}.")
     return redirect("announcements")
+
+
+# --- Analytics: live aggregates from the learning system (ADR 0004, item 7) ---
+@perms.require("analytics.view")
+@require_GET
+def analytics_view(request):
+    audit.record(request.person.email, "analytics.view", "dashboard", {}, _ip(request))
+    try:
+        data = portal_client.analytics()
+        offline = False
+    except portal_client.PortalUnavailable:
+        data, offline = {}, True
+    courses = data.get("by_course", [])
+    max_enrolled = max((c["enrolled"] for c in courses), default=0) or 1
+    for c in courses:
+        c["pct"] = round(100 * c["enrolled"] / max_enrolled)
+        c["done_pct"] = round(100 * c["complete"] / c["enrolled"]) if c["enrolled"] else 0
+    signups = data.get("signups", [])
+    max_signups = max((s["n"] for s in signups), default=0) or 1
+    for s in signups:
+        s["pct"] = round(100 * s["n"] / max_signups)
+    return render(request, "console/analytics.html", {
+        "offline": offline, "totals": data.get("totals", {}), "courses": courses,
+        "paths": data.get("by_path", []), "cohorts": data.get("cohorts", []), "signups": signups})
