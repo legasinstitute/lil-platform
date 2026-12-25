@@ -2,4 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "LibreOffice Help (MPL 2.0)", url: "https://help.libreoffice.org/", use: "menu paths and function names"}
-  - {title: "The Document Foundation, LibreOffice Getting Started Guide (CC-BY 4.0 / GPL)", url: "https://documentation.libreoffice.org/en/english-documentation/", use: "concepts only"}
+  - {title: "England lost ~15,800 COVID cases to an Excel row limit (BBC, Oct 2020)", url: "https://www.bbc.com/news/technology-54423988", note: "A spreadsheet with no self-checks silently dropped data, with real consequences."}
+  - {title: "Reinhart-Rogoff Excel error — Growth in a Time of Debt", url: "https://en.wikipedia.org/wiki/Growth_in_a_Time_of_Debt", note: "A formula that omitted rows changed a famous economics result; self-checks catch this."}

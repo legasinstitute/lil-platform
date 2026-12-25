@@ -2,4 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "LibreOffice Help (MPL 2.0)", url: "https://help.libreoffice.org/", use: "menu paths and function names"}
-  - {title: "The Document Foundation, LibreOffice Getting Started Guide (CC-BY 4.0 / GPL)", url: "https://documentation.libreoffice.org/en/english-documentation/", use: "concepts only"}
+  - {title: "EuSpRIG — Spreadsheet risk and horror stories", url: "https://eusprig.org/research-info/horror-stories/", note: "A recurring report must check its own figures before it goes out."}
+  - {title: "plainlanguage.gov — Federal plain language guidelines", url: "https://www.plainlanguage.gov/guidelines/", note: "Clear findings a manager can act on."}

@@ -2,4 +2,4 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "LibreOffice Help (MPL 2.0)", url: "https://help.libreoffice.org/", use: "menu paths and function names"}
-  - {title: "The Document Foundation, LibreOffice Getting Started Guide (CC-BY 4.0 / GPL)", url: "https://documentation.libreoffice.org/en/english-documentation/", use: "concepts only"}
+  - {title: "W3C WAI — Images and text alternatives", url: "https://www.w3.org/WAI/tutorials/images/", note: "Visuals that carry meaning need clear labels and alt text."}

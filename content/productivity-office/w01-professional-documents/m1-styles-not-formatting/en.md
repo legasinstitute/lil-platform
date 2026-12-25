@@ -24,7 +24,7 @@ Someone typed the fuel memo with bold here, size 16 there, and underlines everyw
 
 **Styles** are named sets of formatting. You mark each piece of text by **what it is** (Title, Heading 1, Heading 2, Body Text, List) and the style decides **how it looks**. Change the style once and every heading in the document changes.
 
-Styles also give the document **structure**. Headings appear in the Navigator (F5), make tables of contents possible, become bookmarks in PDFs, and let screen-reader users jump between sections. That is why employers and governments ask for styled documents.
+Styles also give the document **structure**. Headings appear in the Navigator (F5), make tables of contents possible, become bookmarks in PDFs, and let screen-reader users jump between sections. That is why employers and governments ask for styled documents: accessibility standards such as WCAG, and the WebAIM guidance that builds on them, treat real heading structure (not just big bold text) as the thing that makes a document usable by everyone, including people using assistive technology.
 
 Rules that work everywhere:
 - One **Title** per document.

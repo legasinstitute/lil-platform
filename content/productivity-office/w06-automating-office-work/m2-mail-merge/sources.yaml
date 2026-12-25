@@ -2,4 +2,4 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "LibreOffice Help (MPL 2.0)", url: "https://help.libreoffice.org/", use: "menu paths and function names"}
-  - {title: "The Document Foundation, LibreOffice Getting Started Guide (CC-BY 4.0 / GPL)", url: "https://documentation.libreoffice.org/en/english-documentation/", use: "concepts only"}
+  - {title: "Microsoft Support — Mail merge", url: "https://support.microsoft.com/en-us/office/use-mail-merge-for-bulk-email-letters-labels-and-envelopes-f488ed5b-b849-4c11-9cff-932c49474705", note: "Produce many personalised letters or emails from one template and a data source."}

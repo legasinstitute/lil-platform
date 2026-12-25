@@ -6,6 +6,15 @@ owner: "Productivity and Office Skills author (to be appointed)"
 review_date: 2027-12-01
 story:
   en: "KFL's operations team in Freetown runs on documents, spreadsheets and slides. Mohamed Sesay, the Operations Manager, needs an office assistant who can produce work that looks professional, gets the numbers right and saves the team hours every week. Each week he sends you real tasks; by the end you produce KFL's monthly operations report on your own."
+welcome:
+  en: |-
+    Almost everyone lists "Microsoft Office" on their CV. Far fewer can actually produce a report that looks professional, a spreadsheet whose numbers are right and will stay right, and a presentation a manager can act on. That gap is where this course puts you. These are the skills offices use every single day — and the ones that quietly decide who gets trusted with the important work.
+
+    Over six weeks you are KFL's office assistant, and each week brings real tasks. You build documents with proper styles and contents pages; spreadsheets with correct formulas, lookups and self-checking budgets; analysis with pivot tables and honest charts; clear presentations; and collaborative work with tracked changes, templates and sensible file names. In the final week you automate repetitive work and produce KFL's complete monthly operations report on your own.
+
+    How you learn: every lesson starts with a real task, shows you exactly how it is done — in LibreOffice, with the same steps noted for Microsoft Office — then has you do it and keep the file as proof. You will see why a single wrong formula or a misleading chart can cost an organisation dearly, and how to be the person whose work never does.
+
+    Good office work is invisible when it is right and expensive when it is wrong. Let's make yours the kind people rely on.
 outcomes:
   en:
     - "Produce professional documents with styles, page layout, tables and contents pages, and export them as PDF and Word files."
