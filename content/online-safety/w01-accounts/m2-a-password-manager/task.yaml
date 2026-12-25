@@ -1,0 +1,31 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Stand up a password manager you will actually use. Install KeePassXC or Bitwarden, create a vault
+    protected by a strong master passphrase (five or more random words), and move at least three real
+    accounts into it with newly GENERATED unique passwords (not your old ones). Back the vault up to a
+    second place. Write your plan for the one risk that matters: what happens if you forget the master
+    passphrase (where the sealed paper copy lives) and, for a shared KFL account, how access is granted
+    and removed.
+deliverable:
+  en: >-
+    Evidence the manager is set up and in use (a screenshot of the vault with three entries — titles
+    only, no passwords visible), your backup location, and your forgot-the-master and shared-account
+    plan. Save the write-up in Documents/LIL.
+questions:
+  - id: master
+    prompt: {en: "How did you choose your master passphrase, and why is 'if you forget it, nobody can open the vault' a feature, not a bug?"}
+    guidance: {en: "Five+ random words, unique, not stored with the device; the zero-knowledge design means even the vendor can't recover it — which is why a sealed offline copy is essential."}
+  - id: generated
+    prompt: {en: "Why generate brand-new random passwords instead of storing your existing ones, and how does the manager also protect you from look-alike phishing sites?"}
+    guidance: {en: "Old passwords may be reused/leaked; generated ones are unique and strong. The manager only autofills on the exact matching domain, so it won't fill on a fake look-alike."}
+  - id: shared
+    prompt: {en: "For a shared company account, what did you decide about who holds it and how access ends when someone leaves?"}
+    guidance: {en: "Shared vault/collection with per-person access that is revoked on exit (or, better, individual logins) — not a notebook or group chat."}
+rubric:
+  en:
+    - "Manager installed; vault protected by a strong master passphrase"
+    - "At least three accounts moved to unique GENERATED passwords"
+    - "Vault backed up; forgot-the-master plan is concrete (sealed offline copy)"
+    - "Shared-account handling follows least-access (per-person, revoked on exit)"
+licence: CC-BY-SA-4.0

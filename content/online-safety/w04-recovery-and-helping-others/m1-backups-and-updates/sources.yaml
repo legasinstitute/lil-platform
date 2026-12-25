@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-adapted_concepts: ["CISA #StopRansomware guidance (public domain)"]
-verify:
-  - "WhatsApp end-to-end encrypted backup menu path."
+references:
+  - {title: "CISA / #StopRansomware guidance", url: "https://www.cisa.gov/stopransomware", note: "Offline, tested backups and prompt patching as the core ransomware defences; don't pay."}
+  - {title: "WhatsApp — About end-to-end encrypted backup", url: "https://faq.whatsapp.com/490592613091019", note: "Encrypted chat backup so your messages survive a lost phone."}
+  - {title: "NCSC (UK) — Home routers: staying secure", url: "https://www.ncsc.gov.uk/guidance/home-working-preparing-your-organisation-and-staff", note: "Update router firmware and change default admin credentials."}

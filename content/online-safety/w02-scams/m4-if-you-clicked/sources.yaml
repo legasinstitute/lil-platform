@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-adapted_concepts: ["CISA incident guidance for individuals (public domain)"]
-verify:
-  - "GDPR Article 33 72-hour notification wording."
+references:
+  - {title: "US FTC — What to do if you were scammed / clicked a phishing link", url: "https://consumer.ftc.gov/articles/what-do-if-you-were-scammed", note: "Immediate steps after giving away a password, money or access."}
+  - {title: "CISA — Recognize and report phishing", url: "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing", note: "Report promptly; preserve evidence; don't forward the live link."}
+  - {title: "NCSC (UK) — Phishing: respond to a suspicious email / what to do if you clicked", url: "https://www.ncsc.gov.uk/guidance/suspicious-email-actions", note: "First actions: change passwords, check account recovery and rules, report."}

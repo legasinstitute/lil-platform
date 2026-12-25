@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "WhatsApp menu paths for Two-step verification and Privacy > Groups on current Android/iOS versions."
+references:
+  - {title: "WhatsApp — About two-step verification", url: "https://faq.whatsapp.com/1920866721452534", note: "Enable a PIN so your number can't be registered elsewhere without it (stops takeover)."}
+  - {title: "US FTC — How to recognize and report spam text messages (smishing)", url: "https://consumer.ftc.gov/articles/how-recognize-and-report-spam-text-messages", note: "Common smishing patterns and safe handling (don't tap links; report/block)."}
+  - {title: "GSMA — Scam advice (mobile abuse): never share a verification code", url: "https://www.gsma.com/solutions-and-impact/technologies/security/scams/", note: "Code-sharing and impersonation scams across SMS/messaging apps."}

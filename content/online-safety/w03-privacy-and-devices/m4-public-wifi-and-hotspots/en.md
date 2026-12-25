@@ -65,6 +65,10 @@ A café's Wi-Fi login page asks for your email address and email password "to ve
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: set up your phone hotspot securely, decide for a list of tasks whether public Wi-Fi is acceptable or you'd switch to mobile data, and explain what HTTPS does and does not protect.
+
 ## Workplace note
 
 Many companies require staff to use a company VPN or a zero-trust access service on any network outside the office, and block access to internal systems otherwise. Report suspicious networks near the office (for example a network copying the office Wi-Fi name): it may be an attempt to catch staff passwords.

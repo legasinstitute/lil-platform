@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Prepare for the bad day before it happens. Write your lost-phone plan (the actions in order) and a
+    personal recovery sheet that stores NO secrets: your phone's IMEI (dial *#06#), the official
+    numbers for your operator, mobile money, bank and IT, and confirmation that each important account
+    has an up-to-date recovery email/phone and MFA. Then walk through recovering a hacked email account
+    using only the service's official recovery route, and write what you'd do to warn contacts and
+    re-secure the account afterwards.
+deliverable:
+  en: >-
+    Your lost-phone plan, the recovery sheet (no passwords/PINs on it), and your account-recovery
+    walk-through and after-steps. Save in Documents/LIL.
+questions:
+  - id: order
+    prompt: {en: "Your phone is stolen. What is the first thing you do and why that order (money, SIM, locate, passwords)?"}
+    guidance: {en: "Block mobile money/bank first (fastest loss), then block the SIM, then locate/lock/erase, then change email password (resets everything) and sign out sessions."}
+  - id: recovery
+    prompt: {en: "You can't sign in to your email. What's the ONLY safe way to recover it, and why never pay a 'recovery expert'?"}
+    guidance: {en: "The service's official 'forgot password' / hacked-account page; social-media 'recovery experts' are scammers. Warn contacts from another channel."}
+  - id: sheet
+    prompt: {en: "Why does your recovery sheet contain the IMEI and official numbers but NO passwords, and where do the actual secrets live?"}
+    guidance: {en: "The sheet is a quick-action aid you might share with police/operator; secrets live in the password manager and sealed offline recovery codes — never on the sheet."}
+rubric:
+  en:
+    - "Lost-phone plan is correct and correctly ordered"
+    - "Recovery sheet has IMEI + official numbers + recovery/MFA status, no secrets"
+    - "Account recovery uses only official routes; 'recovery experts' rejected"
+    - "After-steps re-secure the account (new password, MFA, rules/apps checked)"
+licence: CC-BY-SA-4.0

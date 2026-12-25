@@ -26,7 +26,7 @@ When the KFL Facebook page was taken over, the attacker had the password, but if
 - something you **have** (your phone with an authenticator app, a security key);
 - something you **are** (fingerprint, face) to unlock a device or passkey.
 
-A stolen password alone is then not enough. MFA blocks the large majority of automated account takeover attempts.
+A stolen password alone is then not enough. This is the single highest-value thing you can do: Microsoft, which sees hundreds of millions of identity attacks a day, has reported that **over 99.9% of the accounts that get compromised did not have MFA on**, and that turning it on blocks the vast majority of automated attacks. The strongest form — **passkeys** — goes further. A passkey (built on the FIDO2 / WebAuthn standard behind Apple, Google and Microsoft sign-in) is a cryptographic key pair: the secret half never leaves your device and is never typed, so there is nothing to phish, reuse or leak. Passwords are blamed for the majority of breaches; passkeys remove the password entirely. Where a service offers a passkey, that is the one to use.
 
 **Options, from weakest to strongest**
 
@@ -66,6 +66,10 @@ A driver says he gets "loads of sign-in approval requests" on his phone at night
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: turn on app-based MFA (or a passkey) on at least two important accounts, store the recovery codes safely, and set a SIM PIN — then prove a stolen password alone can no longer get in.
 
 ## Workplace note
 

@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Set a browser up for safety and prove you can spot the traps. Turn on automatic updates, HTTPS-only
+    / always-use-secure-connections, tracking protection, Safe Browsing / dangerous-content blocking,
+    and block site notifications; prune extensions to only ones you use from the official store. Then
+    work a set of browser warnings (real vs scareware) and, for a fake one, show the correct way to
+    close it without calling any number or installing anything.
+deliverable:
+  en: >-
+    A note of the settings you changed, your real-vs-scareware judgements (with the giveaway for each),
+    and the safe-close steps. Save in Documents/LIL.
+questions:
+  - id: scareware
+    prompt: {en: "How do you tell a real security warning from scareware, and what do you NOT do when you see 'call this number'?"}
+    guidance: {en: "Real OS/AV warnings never give a phone number; close the tab/browser (Ctrl+W / Alt+F4 / Task Manager). Never call the number or install what it offers."}
+  - id: extensions
+    prompt: {en: "Why are browser extensions a privacy risk, and what's your rule for keeping one?"}
+    guidance: {en: "Extensions can read everything on every page; keep only ones you actively use, from the official store/known publisher, and remove the rest."}
+  - id: private
+    prompt: {en: "What does private/incognito browsing actually hide, and from whom does it NOT hide you?"}
+    guidance: {en: "It stops local history/cookies on your device; it does not hide you from the website, your employer or your ISP. Useful on shared computers."}
+rubric:
+  en:
+    - "Browser hardened: updates, HTTPS-only, tracking protection, Safe Browsing, notifications, extensions pruned"
+    - "Real vs scareware judged correctly with the giveaway named"
+    - "Safe-close demonstrated (no number called, nothing installed)"
+    - "Understands the limits of private browsing"
+licence: CC-BY-SA-4.0

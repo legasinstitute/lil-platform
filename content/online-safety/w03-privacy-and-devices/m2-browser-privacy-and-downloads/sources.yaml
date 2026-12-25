@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "Firefox and Chrome setting names (HTTPS-Only Mode, Enhanced Tracking Protection, Safe Browsing, notification permissions) on current versions."
+references:
+  - {title: "Mozilla — Enhanced Tracking Protection in Firefox", url: "https://support.mozilla.org/kb/enhanced-tracking-protection-firefox-desktop", note: "Tracking protection levels and what they block."}
+  - {title: "Google — Safe Browsing protection in Chrome", url: "https://support.google.com/chrome/answer/9890866", note: "Warnings about dangerous sites and downloads."}
+  - {title: "US FTC — Tech support scams (scareware)", url: "https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams", note: "Fake warnings and 'call this number' pop-ups; how to respond."}

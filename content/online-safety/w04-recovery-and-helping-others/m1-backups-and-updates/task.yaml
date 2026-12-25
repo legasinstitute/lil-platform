@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Make yourself ransomware- and loss-proof. Set up a real backup: phone photos/contacts and WhatsApp
+    chat backup (encrypted if available), and laptop files to an external drive you UNPLUG after the
+    backup plus a cloud copy with version history. Turn on automatic updates on phone, laptop and
+    (importantly) the router — update router firmware, change its default admin password. Then test a
+    restore of one file, and write one line on why an offline backup plus updates beats ransomware.
+deliverable:
+  en: >-
+    A short record: what you back up and where (including the one offline copy), update status for
+    phone/laptop/router, and your tested restore. Save in Documents/LIL.
+questions:
+  - id: ransomware
+    prompt: {en: "Why does an OFFLINE backup defeat ransomware when a synced cloud folder might not, and why not pay the ransom?"}
+    guidance: {en: "Ransomware encrypts everything it can reach, including connected/synced copies; an unplugged backup is out of reach. Paying funds crime and doesn't guarantee recovery."}
+  - id: router
+    prompt: {en: "Why is the router an easy thing to forget, and what two things did you change on it?"}
+    guidance: {en: "It runs for years untouched; update its firmware and change the default admin password. End-of-life routers should be replaced."}
+  - id: restore
+    prompt: {en: "What restore did you test, and why is an untested backup not really a backup?"}
+    guidance: {en: "A concrete file restored and opened; many backups silently fail and are only discovered useless during a real incident."}
+rubric:
+  en:
+    - "Phone and laptop backups set up, with at least one offline copy"
+    - "Auto-updates on across phone/laptop/router; router admin password changed"
+    - "A restore was actually tested"
+    - "Explains why offline backup + updates defeats ransomware"
+licence: CC-BY-SA-4.0

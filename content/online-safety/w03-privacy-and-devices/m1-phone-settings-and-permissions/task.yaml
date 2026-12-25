@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Secure the device you carry everywhere. Set a strong screen lock (6+ digit PIN or longer) with
+    auto-lock, a SIM PIN, updates on (over Wi-Fi if data is tight), and find-my-device enabled. Then go
+    through the permission manager and, for every app, revoke anything it doesn't need — pay special
+    attention to SMS, Accessibility, Device admin, Install-unknown-apps, and location (set to 'only
+    while using' / approximate). Remove apps that are unused, unknown, or clearly over-privileged.
+deliverable:
+  en: >-
+    A short before/after note: lock + SIM PIN + updates + find-my-device confirmed; at least five
+    permissions you revoked (app -> permission -> why); and any apps you removed. Save in Documents/LIL.
+questions:
+  - id: dangerous
+    prompt: {en: "Which permissions did you treat as most dangerous and why — what can an app with SMS or Accessibility access actually do?"}
+    guidance: {en: "SMS can read your one-time codes; Accessibility can read and control the whole screen (favoured by banking malware). Revoke unless genuinely needed."}
+  - id: need
+    prompt: {en: "Give one app whose request you denied. How did you decide it didn't need that access?"}
+    guidance: {en: "Applies 'does it need this to do its job?' — e.g. a torch doesn't need contacts, a game doesn't need SMS. Shows least-privilege reasoning."}
+  - id: source
+    prompt: {en: "Why install only from the official store, and why are APK files shared over WhatsApp a particular risk on Android?"}
+    guidance: {en: "Stores vet publishers and allow permission review; sideloaded APKs bypass that and are a main Android malware route."}
+rubric:
+  en:
+    - "Phone locked to standard: screen lock + auto-lock, SIM PIN, updates, find-my-device"
+    - "At least five unnecessary permissions revoked (with reasons), dangerous ones prioritised"
+    - "Over-privileged/unknown apps removed"
+    - "Answers show least-privilege and official-store reasoning"
+licence: CC-BY-SA-4.0

@@ -1,2 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
+references:
+  - {title: "CISA — Secure Our World (public awareness: 4 simple steps)", url: "https://www.cisa.gov/secure-our-world", note: "Plain-language safety messages for non-technical people (MFA, strong passwords, update, recognise phishing)."}
+  - {title: "NCSC (UK) — Cyber Aware: top tips for staying secure online", url: "https://www.ncsc.gov.uk/cyberaware/home", note: "Prioritised, memorable actions suitable for teaching families and small businesses."}
+  - {title: "GCF Global — free, plain-language digital skills lessons", url: "https://edu.gcfglobal.org/en/topics/internetsafety/", note: "Teaching model: short, concrete, learner-paced online-safety lessons."}

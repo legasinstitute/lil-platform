@@ -65,6 +65,10 @@ Musa says a Facebook page called "Account Recovery Experts" offered to get his a
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: write your lost-phone plan and a personal recovery sheet (no secrets in it), record your IMEI and official numbers, and walk through recovering a hacked email account using only official routes.
+
 ## Workplace note
 
 Companies with work data on phones need to know about losses immediately to wipe work apps and revoke access. Incident response plans list who to call and in what order, exactly like your recovery sheet.

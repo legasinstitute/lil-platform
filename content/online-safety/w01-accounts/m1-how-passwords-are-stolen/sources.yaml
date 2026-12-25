@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "NIST SP 800-63B current revision wording on password rules."
-  - "Have I Been Pwned service name and URL."
+references:
+  - {title: "NIST SP 800-63B — Digital Identity Guidelines (authentication)", url: "https://pages.nist.gov/800-63-4/sp800-63b.html", note: "Length over complexity, no forced rotation, screen against breached-password lists, MFA encouraged."}
+  - {title: "Have I Been Pwned", url: "https://haveibeenpwned.com/", note: "Free check for whether an email appears in a known data breach."}
+  - {title: "Microsoft — One simple action blocks 99.9% of account attacks (password reuse data)", url: "https://www.microsoft.com/security/blog/2019/08/20/one-simple-action-you-can-take-to-prevent-99-9-percent-of-account-attacks/", note: "73% of passwords are duplicates; credential theft drives most breaches."}

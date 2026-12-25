@@ -1,0 +1,31 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Audit your own account security the way the safety drive will teach the team. Check your main email
+    address on Have I Been Pwned and note how many breaches it appears in. Identify one account where
+    you used a weak or reused password and replace it with a long, unique passphrase (four or more
+    random words). Write a one-page "how we judge a password" note for the KFL team — length and
+    uniqueness over symbols, no personal info, change only when breached — that a non-technical driver
+    can follow.
+deliverable:
+  en: >-
+    A short write-up: your breach-check result (count, not the passwords), the account you fixed and
+    the before/after approach (describe, do not paste real passwords), and the team note. Save in
+    Documents/LIL.
+questions:
+  - id: routes
+    prompt: {en: "Which of the four routes (guessing, cracking, reuse, phishing) most likely threatens your accounts today, and what single change reduces it most?"}
+    guidance: {en: "Usually reuse (credential stuffing) given leaked data; the fix is unique passwords per site (a password manager). Shows they can reason from the threat to the control."}
+  - id: strength
+    prompt: {en: "Why is a four-word passphrase stronger than `Kfl2026!`, and why do forced symbol rules and monthly resets make security worse in practice?"}
+    guidance: {en: "Length multiplies guesses; `Kfl2026!` is short and predictable. Composition rules produce predictable swaps and resets produce weak incremental passwords — matches current NIST guidance (length/uniqueness, change on breach)."}
+  - id: breach
+    prompt: {en: "Your email showed up in a breach. What exactly did you change, and why does it matter where else that password was used?"}
+    guidance: {en: "Change the breached account first, then everywhere the same password was reused, because attackers try the leaked pair across services (credential stuffing)."}
+rubric:
+  en:
+    - "Breach check done and interpreted (count, next action), no real passwords exposed"
+    - "A weak/reused password replaced with a long unique passphrase"
+    - "Team note is correct and usable: length+uniqueness, no personal info, change-on-breach"
+    - "Answers map threat routes to the right control"
+licence: CC-BY-SA-4.0

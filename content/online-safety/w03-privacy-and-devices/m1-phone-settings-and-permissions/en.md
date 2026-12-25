@@ -69,6 +69,10 @@ A driver says: "I don't need a screen lock, nobody touches my phone." Write two 
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: lock your phone to the standard, review every app's permissions and revoke what an app does not need (especially SMS, Accessibility, location), and remove over-privileged or unknown apps.
+
 ## Workplace note
 
 Companies that let staff use personal phones for work email often require a screen lock, encryption and up-to-date software through mobile device management (MDM), and can wipe only the work data if the phone is lost. The checklist you used is a simple version of those rules.

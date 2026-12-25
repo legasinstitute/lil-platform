@@ -31,7 +31,7 @@ This morning eight people got an email saying "Your KFL mailbox is full, click h
 5. **Unexpected attachments**, especially `.zip`, `.html`, `.iso`, macro documents (`.docm`, `.xlsm`), or "invoice" files from someone you do not deal with.
 6. **Generic greeting and small mistakes.** "Dear user", odd spelling, a logo slightly wrong. Modern phishing can be perfectly written, so this sign is the least reliable.
 
-**One sign is enough to stop and check.** Verify through a channel you already trust: type the website address yourself, or call the person on a number you already have.
+**One sign is enough to stop and check.** Verify through a channel you already trust: type the website address yourself, or call the person on a number you already have. (Crucially, do **not** reply to the message or call the number *it* gives — attackers put their own number there. This is why security agencies name "verify independently" as the core defence, and why phishing and other social engineering remain the **number-one way attackers first get in**.)
 
 **Report, do not forward.** Use the **Report phishing** button if your email has one, or send it as an attachment to IT if that is your organisation's process. Forwarding it to colleagues "as a warning" spreads the dangerous link.
 
@@ -62,6 +62,10 @@ An email appears to come from the CEO's real address: "I'm in a meeting, I need 
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: find all the warning signs in a set of real-looking emails, read each link's true destination, and build the team's 'spot it in seconds' card — reporting, not forwarding.
 
 ## Workplace note
 

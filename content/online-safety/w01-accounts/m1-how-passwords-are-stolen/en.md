@@ -33,6 +33,8 @@ Attackers rarely "hack" a password in the film sense. Almost every stolen accoun
 - **Unique for every account.** Uniqueness defeats reuse attacks completely.
 - **Not personal.** Nothing an attacker can find on your social media: names, birthdays, football clubs, phone numbers.
 
+This is not just LIL's opinion — it is the modern standard. The US NIST guidelines (SP 800-63B), which underpin frameworks like ISO 27001 and PCI DSS, now say the same thing the hard way round: make passwords **long**, drop the old "must have a symbol and a capital" composition rules (people just make predictable swaps like `a`→`@`), **stop forcing routine password changes** (change a password when it is breached, not on a calendar), and **screen new passwords against lists of known-breached ones**. Length and uniqueness, checked against breaches — that is the whole game.
+
 Nobody can remember dozens of unique passphrases. That is what a password manager is for (Mission 2).
 
 **Breach checks.** The free service Have I Been Pwned (haveibeenpwned.com) shows whether an email address appears in a known breach. If yours does, change the password on that site and anywhere you reused it.
@@ -64,6 +66,10 @@ A colleague says: "My password has a capital, a number and a symbol, so it's str
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: check your own accounts for breaches, replace a reused or weak password with a unique passphrase, and show you can judge password strength by length and uniqueness.
 
 ## Workplace note
 

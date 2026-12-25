@@ -65,6 +65,10 @@ The office manager says: "If everything is in one vault and someone gets the mas
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: set up a password manager with a strong master passphrase, move at least three real accounts to unique generated passwords, back up the vault, and plan for a forgotten master passphrase.
+
 ## Workplace note
 
 Many companies provide an approved password manager and forbid storing work passwords in browsers or personal apps. When someone leaves, the access to shared vault items is removed and the shared passwords they knew are changed. That leaver process is impossible with a notebook.

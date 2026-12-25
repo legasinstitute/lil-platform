@@ -6,6 +6,15 @@ owner: "Online Safety author (to be appointed)"
 review_date: 2027-12-01
 story:
   en: "KFL's drivers and office staff keep falling for scams. Ibrahim Sesay, KFL's new safety champion, asks you to help him run a four-week safety drive: first your own accounts and devices, then the whole team, then families at home."
+welcome:
+  en: |-
+    Almost everyone who gets scammed online knew to "be careful" — and it happened anyway. This course is not about being clever or technical. It is about a handful of habits and settings that stop the attacks that actually happen to ordinary people: a stolen password, a fake message, a tapped link, a lost phone.
+
+    Over four weeks you run a real safety drive for a Freetown workplace. First you secure your own accounts and devices — strong unique passwords in a password manager, multi-factor authentication, a locked and encrypted phone. Then you learn to spot and report phishing, SMS and WhatsApp scams, and mobile-money fraud the way they really arrive. Then you protect your privacy and your devices. Finally you learn to recover when something goes wrong, and to teach these skills to your team and your family — because safety only works when the people around you are safe too.
+
+    How you learn: every lesson starts with a real incident, shows you exactly what to do, then has you do it and keep the proof. You will finish able to protect yourself, protect others, and stay calm when something looks wrong.
+
+    You are the most important security control there is. Let's make you a hard target.
 outcomes:
   en:
     - "Secure accounts with strong unique passwords, a password manager and multi-factor authentication."

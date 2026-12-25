@@ -69,6 +69,10 @@ A colleague uses a free VPN extension "so nobody can see what I do". Write two s
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: harden a browser (updates, HTTPS-only, tracking protection, extensions, notifications), then correctly judge a set of warnings as real or scareware and show the safe way to close a fake one.
+
 ## Workplace note
 
 Companies usually manage browser settings and allowed extensions centrally. Report any scareware page or unexpected extension to IT rather than calling any number shown. Tech-support scams that persuade people to install remote-access tools are a common way criminals take control of business computers.

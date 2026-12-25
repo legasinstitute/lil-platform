@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "*#06# IMEI shortcut; Find My Device and Find My URLs; platform hacked-account help page names."
+references:
+  - {title: "Google — Find, lock, or erase a lost Android device", url: "https://support.google.com/accounts/answer/6160491", note: "Locate/lock/erase a lost phone; recover a Google account."}
+  - {title: "Apple — If your iPhone is lost or stolen (Find My)", url: "https://support.apple.com/en-us/104978", note: "Mark as lost, locate or erase; protect the Apple Account."}
+  - {title: "US FTC — Hacked email or social media account", url: "https://consumer.ftc.gov/articles/how-recover-your-hacked-email-or-social-media-account", note: "Official recovery routes; re-secure and warn contacts; avoid 'recovery' scammers."}

@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "Authenticator app names on current Android and iOS app stores; provider menu names for 2-Step Verification and passkeys."
+references:
+  - {title: "Microsoft — How effective is MFA at deterring cyberattacks? (research)", url: "https://www.microsoft.com/en-us/research/publication/how-effective-is-multifactor-authentication-at-deterring-cyberattacks/", note: ">99% of MFA-enabled accounts stayed secure; MFA cuts compromise risk sharply; apps beat SMS."}
+  - {title: "FIDO Alliance — Passkeys", url: "https://fidoalliance.org/passkeys/", note: "Passkeys (FIDO2/WebAuthn): cryptographic key pairs, no shared secret, phishing-resistant by design."}
+  - {title: "CISA — Implementing phishing-resistant MFA", url: "https://www.cisa.gov/resources-tools/resources/implementing-phishing-resistant-mfa", note: "Why phishing-resistant MFA (FIDO/passkeys) beats SMS and push; guard against MFA fatigue."}
