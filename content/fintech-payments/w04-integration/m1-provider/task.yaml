@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Integrate a payment provider's API in test/sandbox mode: create a charge end to end with
+    test keys and the provider's published test card numbers (authorize/capture), keeping
+    sensitive calls server-side and ensuring no real card data touches your server (secrets via
+    placeholders/env, never committed) — explaining why card data goes through the provider's
+    client-side components.
+deliverable:
+  en: >-
+    A committed test-mode payment-provider integration (server-side charge with test cards, no
+    real card data, no committed secrets). Portfolio piece #10.
+questions:
+  - id: provider
+    prompt: {en: "Why integrate a provider instead of processing cards yourself?"}
+    guidance: {en: "Card processing is hard and heavily regulated; providers handle it, so you integrate their API — safer, faster and keeping you out of most compliance scope."}
+  - id: testmode
+    prompt: {en: "Why work only in test/sandbox mode?"}
+    guidance: {en: "Test keys and the provider's published test cards mean no real money or real cards are involved — the safe, correct way to develop and exactly how this course works."}
+  - id: nocarddata
+    prompt: {en: "Why must real card data never touch your server?"}
+    guidance: {en: "The provider's client-side components collect card data and give you a token to charge; keeping card data off your server massively reduces risk and compliance scope."}
+rubric:
+  en:
+    - "Payment provider integrated in test/sandbox mode (test keys)"
+    - "Charge created end to end with published test cards (authorize/capture)"
+    - "Sensitive calls server-side; no real card data touches the server"
+    - "No committed secrets (placeholders/env); client-side-components rationale; integration committed"
+licence: CC-BY-SA-4.0

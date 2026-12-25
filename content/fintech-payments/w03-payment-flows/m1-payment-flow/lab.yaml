@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Payment lifecycle explained (authorization, capture, settlement)"
+  - "Parties described (merchant, processor/gateway, networks, banks)"
+  - "Why stages matter for correct systems (states, timing, failures) explained"
+  - "Authorization-vs-capture illustrated; write-up and diagram committed"
+rubric:
+  - {criterion: "Payment lifecycle explained (authorization, capture, settlement)", weight: 25}
+  - {criterion: "Parties described (merchant, processor/gateway, networks, banks)", weight: 25}
+  - {criterion: "Why stages matter for correct systems (states, timing, failures) explained", weight: 25}
+  - {criterion: "Authorization-vs-capture illustrated; write-up and diagram committed", weight: 25}

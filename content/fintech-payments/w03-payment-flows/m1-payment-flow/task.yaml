@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain how payments actually work: the lifecycle (authorization, capture, settlement), the
+    parties involved (merchant, processor/gateway, networks, banks), and why the stages matter
+    for building a correct payment system (states, timing, failures) — with the authorization-
+    vs-capture distinction illustrated.
+deliverable:
+  en: >-
+    A committed explanation (with a flow diagram) of the payment lifecycle, parties and why the
+    stages matter for building correct systems. Portfolio piece #7.
+questions:
+  - id: lifecycle
+    prompt: {en: "What are the stages of a card payment?"}
+    guidance: {en: "Authorization (validate and hold funds, no money moved), capture (request the money, often later), and settlement (money actually moves between banks, days later)."}
+  - id: states
+    prompt: {en: "Why do the stages matter for builders?"}
+    guidance: {en: "A payment has states over time (authorized-not-captured, captured-not-settled), isn't instant, and can fail or reverse at each stage; systems must model this, not assume 'paid = done'."}
+  - id: authcapture
+    prompt: {en: "What's the difference between authorization and capture?"}
+    guidance: {en: "Authorization holds funds without moving them; capture actually requests the money — e.g. authorize when an order is placed, capture when it ships."}
+rubric:
+  en:
+    - "Payment lifecycle explained (authorization, capture, settlement)"
+    - "Parties described (merchant, processor/gateway, networks, banks)"
+    - "Why stages matter for correct systems (states, timing, failures) explained"
+    - "Authorization-vs-capture illustrated; write-up and diagram committed"
+licence: CC-BY-SA-4.0

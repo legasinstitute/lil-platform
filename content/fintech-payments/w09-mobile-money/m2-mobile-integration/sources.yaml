@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Mobile money APIs (e.g. MTN MoMo / Orange sandbox)", url: "https://momodeveloper.mtn.com/", note: "Mobile-money API (sandbox)."}
+  - {title: "GSMA — Mobile Money API harmonisation", url: "https://www.gsma.com/mobilemoney/", note: "Mobile-money integration."}
+  - {title: "Request-to-pay flows", url: "https://www.gsma.com/mobilemoney/", note: "Mobile-money payment flows."}

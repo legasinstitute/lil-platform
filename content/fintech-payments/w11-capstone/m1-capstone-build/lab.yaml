@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete payments service integrates money foundation, ledger, wallets, multi-method payments, idempotency/consistency, reconciliation, security, fraud/risk, audit/compliance"
+  - "Correct, reliable, secure and provably sound"
+  - "Documented, runnable by another engineer (safe test/sandbox; no committed secrets)"
+  - "System-wide money-conservation demonstration; full service with tests committed"
+rubric:
+  - {criterion: "Complete payments service integrates money foundation, ledger, wallets, multi-method payments, idempotency/consistency, reconciliation, security, fraud/risk, audit/compliance", weight: 25}
+  - {criterion: "Correct, reliable, secure and provably sound", weight: 25}
+  - {criterion: "Documented, runnable by another engineer (safe test/sandbox; no committed secrets)", weight: 25}
+  - {criterion: "System-wide money-conservation demonstration; full service with tests committed", weight: 25}

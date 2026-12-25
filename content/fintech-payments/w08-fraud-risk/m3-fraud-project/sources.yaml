@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Stripe Radar", url: "https://stripe.com/docs/radar", note: "Fraud + risk systems."}
+  - {title: "Fraud metrics / tuning", url: "https://stripe.com/guides/fraud-prevention", note: "Measuring fraud systems."}
+  - {title: "Risk management (balance)", url: "https://www.ftc.gov/", note: "Fraud vs customer experience."}

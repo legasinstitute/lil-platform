@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Payment/ledger operation built: idempotent, atomic, concurrency-safe"
+  - "Adverse conditions simulated (duplicates, mid-op failures, concurrency)"
+  - "Proven correct under all (exactly-once, balanced, correct balances)"
+  - "Monitoring/limits note; operation and adversarial tests committed"
+rubric:
+  - {criterion: "Payment/ledger operation built: idempotent, atomic, concurrency-safe", weight: 25}
+  - {criterion: "Adverse conditions simulated (duplicates, mid-op failures, concurrency)", weight: 25}
+  - {criterion: "Proven correct under all (exactly-once, balanced, correct balances)", weight: 25}
+  - {criterion: "Monitoring/limits note; operation and adversarial tests committed", weight: 25}

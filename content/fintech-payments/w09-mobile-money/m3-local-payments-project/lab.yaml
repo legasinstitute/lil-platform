@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multi-method support built (card/mobile money/wallet/cash-on-delivery)"
+  - "Unified: every successful payment a correct transaction in the single ledger, reconciled"
+  - "State/reliability/security handled consistently across methods"
+  - "One-ledger rationale; tested across methods; system committed"
+rubric:
+  - {criterion: "Multi-method support built (card/mobile money/wallet/cash-on-delivery)", weight: 25}
+  - {criterion: "Unified: every successful payment a correct transaction in the single ledger, reconciled", weight: 25}
+  - {criterion: "State/reliability/security handled consistently across methods", weight: 25}
+  - {criterion: "One-ledger rationale; tested across methods; system committed", weight: 25}

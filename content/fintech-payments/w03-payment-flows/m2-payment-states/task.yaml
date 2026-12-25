@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Model a KFL payment as an explicit state machine (pending, authorized, captured, failed,
+    refunded, disputed, etc.), define and enforce valid transitions (rejecting invalid ones),
+    and handle failure and reversal states explicitly — proven by tests, with a bug a naive
+    boolean 'paid' flag would cause and how the state machine prevents it.
+deliverable:
+  en: >-
+    A committed payment state machine with all states, enforced valid transitions and explicit
+    failure/reversal handling, tested. Portfolio piece #8.
+questions:
+  - id: statemachine
+    prompt: {en: "Why model a payment as a state machine?"}
+    guidance: {en: "A payment moves through stages and can fail or reverse; explicit states and transitions (vs a boolean 'paid') are what make the system handle reality correctly."}
+  - id: transitions
+    prompt: {en: "Why enforce valid transitions?"}
+    guidance: {en: "Only certain transitions make sense (you can't capture a failed payment); enforcing them prevents impossible, money-corrupting states."}
+  - id: failure
+    prompt: {en: "Why handle failure and reversal states explicitly?"}
+    guidance: {en: "Payments fail, get refunded and disputed; representing and responding to each prevents the classic bugs (shipping on a failed payment, lost refunds)."}
+rubric:
+  en:
+    - "Payment modelled as an explicit state machine (all states)"
+    - "Valid transitions defined and enforced (invalid rejected)"
+    - "Failure and reversal states handled explicitly"
+    - "Boolean-flag bug shown and prevented; state machine tested and committed"
+licence: CC-BY-SA-4.0

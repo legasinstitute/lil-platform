@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "PCI Security Standards Council", url: "https://www.pcisecuritystandards.org/", note: "PCI DSS."}
+  - {title: "Stripe — Tokenization / PCI", url: "https://stripe.com/guides/pci-compliance", note: "Keeping card data out of scope."}
+  - {title: "OWASP — Sensitive data", url: "https://owasp.org/Top10/A02_2021-Cryptographic_Failures/", note: "Protecting sensitive data."}

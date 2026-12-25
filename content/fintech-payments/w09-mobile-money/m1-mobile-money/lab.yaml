@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "How mobile money works explained (accounts, agents, USSD/app, transfers)"
+  - "Ecosystem and local/African role described"
+  - "Why it matters as much as/more than cards for KFL explained"
+  - "Why USSD support matters; write-up committed"
+rubric:
+  - {criterion: "How mobile money works explained (accounts, agents, USSD/app, transfers)", weight: 25}
+  - {criterion: "Ecosystem and local/African role described", weight: 25}
+  - {criterion: "Why it matters as much as/more than cards for KFL explained", weight: 25}
+  - {criterion: "Why USSD support matters; write-up committed", weight: 25}

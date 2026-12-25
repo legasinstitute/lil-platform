@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Stripe — Radar rules / controls", url: "https://stripe.com/docs/radar/rules", note: "Risk controls."}
+  - {title: "Step-up authentication (concept)", url: "https://www.okta.com/", note: "Step-up verification."}
+  - {title: "Fraud monitoring", url: "https://stripe.com/guides/fraud-prevention", note: "Pattern monitoring."}

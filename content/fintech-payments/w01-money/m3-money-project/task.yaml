@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Assemble a robust, reusable money library (exact representation, safe operations, exact
+    allocation, currency safety, rounding, formatting), test it thoroughly (edge cases), and
+    document its guarantees and correct usage — noting why display and storage are separate
+    concerns.
+deliverable:
+  en: >-
+    A committed, thoroughly-tested, documented money library that is the trustworthy foundation
+    for all financial features. Portfolio piece #3.
+questions:
+  - id: bedrock
+    prompt: {en: "Why is the money library foundational?"}
+    guidance: {en: "Every financial feature (payments, wallets, ledgers) depends on it; if it's correct the rest has a trustworthy base, if it's wrong every feature inherits the bug."}
+  - id: edge
+    prompt: {en: "Why test the edge cases thoroughly?"}
+    guidance: {en: "Money bugs hide in edges (zero, negatives, large amounts, allocation remainders, rounding boundaries); thorough testing is what makes the library trustworthy enough to build on."}
+  - id: displaystore
+    prompt: {en: "Why separate display from storage?"}
+    guidance: {en: "Storage is exact integer minor units; display formats for humans (with currency) — conflating them (e.g. storing formatted strings) reintroduces imprecision and bugs."}
+rubric:
+  en:
+    - "Reusable money library assembled (representation/operations/allocation/currency/rounding/formatting)"
+    - "Thoroughly tested on edge cases"
+    - "Guarantees and correct usage documented"
+    - "Display/storage separation noted; library, tests, docs committed"
+licence: CC-BY-SA-4.0

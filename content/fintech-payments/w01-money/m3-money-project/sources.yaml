@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Martin Fowler — Money pattern", url: "https://martinfowler.com/eaaCatalog/money.html", note: "A money library design."}
+  - {title: "Stripe/Square engineering blogs", url: "https://stripe.com/blog/engineering", note: "Financial correctness."}
+  - {title: "ISO 4217", url: "https://www.iso.org/iso-4217-currency-codes.html", note: "Currency data."}

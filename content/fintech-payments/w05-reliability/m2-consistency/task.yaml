@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Make a money operation correct under failure and concurrency: wrap multi-step operations in
+    a database transaction for atomicity (all-or-nothing), handle concurrency safely
+    (locking/isolation or atomic conditional updates) to prevent races, and demonstrate a
+    partial failure rolling back cleanly and concurrent operations not corrupting the balance —
+    tested, with the race-condition bug shown and prevented.
+deliverable:
+  en: >-
+    A committed money operation that is atomic and concurrency-safe, proven against partial
+    failure and a race condition. Portfolio piece #14.
+questions:
+  - id: atomicity
+    prompt: {en: "Why wrap money operations in a transaction?"}
+    guidance: {en: "A multi-step operation that fails partway leaves money half-moved (corruption); atomicity ensures all steps happen or none, so no partial state is left."}
+  - id: race
+    prompt: {en: "What is a race condition in a money system?"}
+    guidance: {en: "Two concurrent operations read the same old balance and both proceed when only one should (e.g. overdrawing), corrupting the balance; locking/isolation or atomic updates prevent it."}
+  - id: hard
+    prompt: {en: "Why are these the hard, essential problems?"}
+    guidance: {en: "Money must stay correct under failure and concurrency; getting atomicity and concurrency wrong silently corrupts balances — exactly what separates a real money system from a toy."}
+rubric:
+  en:
+    - "Multi-step money operation made atomic (DB transaction, all-or-nothing)"
+    - "Concurrency handled safely (locking/isolation or atomic updates)"
+    - "Partial failure rolls back cleanly; concurrent ops don't corrupt balance (demonstrated)"
+    - "Race-condition bug shown and prevented; tested; implementation committed"
+licence: CC-BY-SA-4.0

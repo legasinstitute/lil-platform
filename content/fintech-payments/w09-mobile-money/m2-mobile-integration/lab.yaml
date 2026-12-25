@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Mobile-money API integrated in sandbox (request-to-pay)"
+  - "Flow handled as a state machine; confirmation/callback processed"
+  - "Successful payments recorded in ledger and reconciled"
+  - "No committed secrets; tested; flow-vs-cards explained; integration committed"
+rubric:
+  - {criterion: "Mobile-money API integrated in sandbox (request-to-pay)", weight: 25}
+  - {criterion: "Flow handled as a state machine; confirmation/callback processed", weight: 25}
+  - {criterion: "Successful payments recorded in ledger and reconciled", weight: 25}
+  - {criterion: "No committed secrets; tested; flow-vs-cards explained; integration committed", weight: 25}

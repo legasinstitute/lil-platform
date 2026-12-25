@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Double-entry bookkeeping (overview)", url: "https://www.ifrs.org/", note: "The accounting foundation."}
+  - {title: "Martin Fowler — Accounting patterns", url: "https://martinfowler.com/eaaDev/AccountingNarrative.html", note: "Accounts and entries in software."}
+  - {title: "Modern Treasury — Ledgers", url: "https://www.moderntreasury.com/journal", note: "Double-entry in payment systems."}

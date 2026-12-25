@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a reconciliation system for KFL: automatically reconcile the ledger against the
+    provider's records and internal invariants (e.g. total balances), handle timing, alert on
+    genuine exceptions, and produce a money-health report (reconciled, outstanding
+    discrepancies, anything unaccounted for) — with a 'money unaccounted for' metric, tested.
+deliverable:
+  en: >-
+    A committed reconciliation system making KFL's money provably correct: automated, exception-
+    alerting, with a money-health report and an unaccounted-for metric. Portfolio piece #18.
+questions:
+  - id: provable
+    prompt: {en: "Why does reconciliation make money 'provably' correct?"}
+    guidance: {en: "It continuously, independently verifies the money adds up against external and internal truth — so correctness is demonstrated and problems caught, not merely hoped for."}
+  - id: sources
+    prompt: {en: "What should KFL reconcile against?"}
+    guidance: {en: "The provider's records (external truth) and internal invariants (e.g. total wallet balances equal total funds) — so both external and internal correctness are verified."}
+  - id: unaccounted
+    prompt: {en: "Why is a 'money unaccounted for' metric the ultimate check?"}
+    guidance: {en: "It directly surfaces any value lost or created anywhere in the system — the single number that proves the whole system conserves money, or flags that it doesn't."}
+rubric:
+  en:
+    - "Reconciliation system reconciles ledger vs provider and internal invariants"
+    - "Automated; timing handled; genuine exceptions alerted"
+    - "Money-health report produced (reconciled/outstanding/unaccounted)"
+    - "'Money unaccounted for' metric explained; tested; system committed"
+licence: CC-BY-SA-4.0

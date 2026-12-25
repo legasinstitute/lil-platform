@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Double-entry ledger implemented (accounts, balanced transactions, money library)"
+  - "Balance enforced (unbalanced rejected); entries immutable (corrections via reversal)"
+  - "Account balances computed exactly from entries"
+  - "Tested (rejection, correction-by-reversal); ledger committed"
+rubric:
+  - {criterion: "Double-entry ledger implemented (accounts, balanced transactions, money library)", weight: 25}
+  - {criterion: "Balance enforced (unbalanced rejected); entries immutable (corrections via reversal)", weight: 25}
+  - {criterion: "Account balances computed exactly from entries", weight: 25}
+  - {criterion: "Tested (rejection, correction-by-reversal); ledger committed", weight: 25}

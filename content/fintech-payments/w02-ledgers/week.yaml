@@ -1,0 +1,5 @@
+id: w02-ledgers
+title: {en: "W2 Ledgers and double-entry (weeks 3-4)"}
+missions: [m1-double-entry, m2-build-ledger, m3-ledger-project]
+check: week-check.yaml
+module_proof: true

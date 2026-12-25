@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "GSMA — Mobile money", url: "https://www.gsma.com/mobilemoney/", note: "Serving local customers."}
+  - {title: "Modern Treasury — Unified ledger", url: "https://www.moderntreasury.com/journal", note: "One ledger, many methods."}
+  - {title: "Stripe — Multiple payment methods", url: "https://stripe.com/docs/payments/payment-methods", note: "Multi-method payments."}

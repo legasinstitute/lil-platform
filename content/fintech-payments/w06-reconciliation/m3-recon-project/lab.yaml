@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reconciliation system reconciles ledger vs provider and internal invariants"
+  - "Automated; timing handled; genuine exceptions alerted"
+  - "Money-health report produced (reconciled/outstanding/unaccounted)"
+  - "'Money unaccounted for' metric explained; tested; system committed"
+rubric:
+  - {criterion: "Reconciliation system reconciles ledger vs provider and internal invariants", weight: 25}
+  - {criterion: "Automated; timing handled; genuine exceptions alerted", weight: 25}
+  - {criterion: "Money-health report produced (reconciled/outstanding/unaccounted)", weight: 25}
+  - {criterion: "'Money unaccounted for' metric explained; tested; system committed", weight: 25}

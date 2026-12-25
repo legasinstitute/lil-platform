@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Implement basic risk controls for KFL: risk limits (per-transaction, daily, velocity), step-
+    up verification for risky actions (large/unusual transactions, new payees), and
+    monitoring/alerting for fraud patterns over time — tested (a limit enforced, a risky action
+    stepped up) — explaining how limits contain the damage of a compromise even when detection
+    fails.
+deliverable:
+  en: >-
+    A committed set of risk controls (limits, step-up verification, pattern monitoring) that
+    bound and detect risk, tested. Portfolio piece #23.
+questions:
+  - id: limits
+    prompt: {en: "Why impose transaction/velocity limits?"}
+    guidance: {en: "They cap how much can be lost or moved in a window, so even a successful fraud or compromise is bounded — containing damage regardless of detection."}
+  - id: stepup
+    prompt: {en: "What is step-up verification and why use it?"}
+    guidance: {en: "Extra verification applied only to risky actions (large transfers, new payees, unusual logins) — adding friction precisely where risk is higher, not for everyone."}
+  - id: depth
+    prompt: {en: "Why are risk controls defence in depth for money?"}
+    guidance: {en: "Detection catches individual fraud but misses some; limits bound the loss and monitoring catches patterns — so problems are contained and detected even when individual checks fail."}
+rubric:
+  en:
+    - "Risk limits implemented (per-transaction, daily, velocity)"
+    - "Step-up verification for risky actions"
+    - "Monitoring/alerting for fraud patterns over time"
+    - "Limit-contains-damage rationale; tested (limit enforced, action stepped up); controls committed"
+licence: CC-BY-SA-4.0

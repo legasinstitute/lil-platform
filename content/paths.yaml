@@ -173,20 +173,13 @@ paths:
   title: FinTech and Digital Payments Engineering
   school: Computing and Software
   entry: core
-  status: coming
+  status: open
   weeks: 24
   summary: Build payment and mobile-money systems that are correct, secure and reconciled.
-  planned:
-  - 'How money moves: banks, cards, mobile money'
-  - Ledgers and double-entry in code
-  - Payment APIs and webhooks
-  - Idempotency, reconciliation and failure handling
-  - Security, fraud and PCI DSS concepts
-  - KYC, AML and regulation
-  - USSD and SMS channels
-  - Data and reporting
-  - Testing financial systems
   capstone: KFL invoicing and mobile-money payment service with reconciliation.
+  courses:
+  - computing-core
+  - fintech-payments
 - id: data-analysis
   title: Data Analysis
   school: Data and AI

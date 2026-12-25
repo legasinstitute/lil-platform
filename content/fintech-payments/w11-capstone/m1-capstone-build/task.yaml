@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete payments service for KFL integrating the whole course — money foundation,
+    double-entry ledger, wallets, multi-method payments (card test mode, mobile money sandbox,
+    cash-on-delivery) unified on the ledger, idempotent/atomic/concurrency-safe processing,
+    reconciliation, security, fraud/risk controls, and audit/compliance capability — correct
+    (money never lost/created), reliable, secure and provably sound, as a documented service
+    runnable in safe test/sandbox environments with a system-wide money-conservation
+    demonstration.
+deliverable:
+  en: >-
+    A committed complete, correct, reliable, secure, provably-sound payments service integrating
+    the whole course, with a system-wide money-conservation proof. Capstone deliverable, part 1.
+questions:
+  - id: whole
+    prompt: {en: "What does the payments service integrate?"}
+    guidance: {en: "Money foundation, ledger, wallets, multi-method payments, idempotent/consistent processing, reconciliation, security, fraud/risk, and audit/compliance — the whole course in one correct service."}
+  - id: properties
+    prompt: {en: "What properties must the service have?"}
+    guidance: {en: "Correctness (money never lost/created), reliability (no double charges, failure/concurrency-safe), security, and provability (reconciliation and audit prove it's sound)."}
+  - id: conserve
+    prompt: {en: "Why demonstrate system-wide money conservation?"}
+    guidance: {en: "A system-wide reconciliation showing nothing unaccounted for is the ultimate proof the whole service conserves money — the single demonstration that it's truly correct."}
+rubric:
+  en:
+    - "Complete payments service integrates money foundation, ledger, wallets, multi-method payments, idempotency/consistency, reconciliation, security, fraud/risk, audit/compliance"
+    - "Correct, reliable, secure and provably sound"
+    - "Documented, runnable by another engineer (safe test/sandbox; no committed secrets)"
+    - "System-wide money-conservation demonstration; full service with tests committed"
+licence: CC-BY-SA-4.0

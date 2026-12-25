@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Implement an idempotent money operation: explain why retries make idempotency essential,
+    implement an idempotent payment/ledger operation using idempotency keys, and prove a retry
+    with the same key returns the original result (no double charge/record) — tested by
+    simulating retries, with why 'just don't retry' isn't a solution.
+deliverable:
+  en: >-
+    A committed idempotent payment/ledger operation (idempotency keys) proven not to double-
+    charge on retry. Portfolio piece #13.
+questions:
+  - id: idempotency
+    prompt: {en: "What is idempotency and why does money need it?"}
+    guidance: {en: "An operation safe to repeat (same effect once or many times); money needs it because unreliable networks cause retries that would otherwise double-charge."}
+  - id: key
+    prompt: {en: "How does an idempotency key work?"}
+    guidance: {en: "The client sends a unique key; the server records it and, on a repeat with the same key, returns the original result instead of performing the operation again — guaranteeing exactly-once effect."}
+  - id: notcareful
+    prompt: {en: "Why isn't 'just don't retry' a solution?"}
+    guidance: {en: "Retries are inevitable (lost responses, timeouts, clients, providers); you can't prevent them, so the operation itself must be safe to repeat."}
+rubric:
+  en:
+    - "Idempotency and why retries make it essential explained"
+    - "Idempotent payment/ledger operation implemented with idempotency keys"
+    - "Retry with same key returns original result (no double charge/record), proven"
+    - "Tested with simulated retries; why 'don't retry' fails; implementation committed"
+licence: CC-BY-SA-4.0

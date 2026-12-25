@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Webhook endpoint receives payment events (test mode)"
+  - "Each webhook verified (signature); unverified rejected"
+  - "Payment state updated from events; out-of-order/duplicate delivery handled"
+  - "Spoofed/unsigned webhook rejected (tested); verification rationale; handler committed"
+rubric:
+  - {criterion: "Webhook endpoint receives payment events (test mode)", weight: 25}
+  - {criterion: "Each webhook verified (signature); unverified rejected", weight: 25}
+  - {criterion: "Payment state updated from events; out-of-order/duplicate delivery handled", weight: 25}
+  - {criterion: "Spoofed/unsigned webhook rejected (tested); verification rationale; handler committed", weight: 25}

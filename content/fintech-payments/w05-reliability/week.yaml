@@ -1,0 +1,5 @@
+id: w05-reliability
+title: {en: "W5 Idempotency, reliability and consistency (weeks 9-10)"}
+missions: [m1-idempotency, m2-consistency, m3-reliability-project]
+check: week-check.yaml
+module_proof: true

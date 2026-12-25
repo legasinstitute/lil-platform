@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Stripe — Security / PCI", url: "https://stripe.com/docs/security", note: "Secure payment integration."}
+  - {title: "OWASP — Threat Modeling", url: "https://owasp.org/www-community/Threat_Modeling", note: "Payment threat model."}
+  - {title: "PCI DSS", url: "https://www.pcisecuritystandards.org/", note: "Payment data security."}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a KFL wallet system on your double-entry ledger: wallet accounts and operations (top-
+    up, debit, refund, transfer) each recorded as a balanced transaction, with exact balances
+    and a full statement for any wallet — and a check that total balances always equal total
+    funds, tested.
+deliverable:
+  en: >-
+    A committed wallet system on the ledger: real operations as balanced transactions, exact
+    auditable balances, statements, and a system-wide balance invariant. Portfolio piece #6.
+questions:
+  - id: onledger
+    prompt: {en: "Why build the wallet on a ledger rather than a balance field?"}
+    guidance: {en: "A mutable balance field drifts and can't be audited; building on the ledger makes every balance exact (derived from immutable history) and correct by construction."}
+  - id: operations
+    prompt: {en: "How are wallet operations recorded?"}
+    guidance: {en: "As balanced double-entry transactions (e.g. a top-up debits a funding account and credits the wallet), so money is only moved and the books always balance."}
+  - id: invariant
+    prompt: {en: "Why check that total balances equal total funds?"}
+    guidance: {en: "It's a system-wide invariant that must always hold; testing it proves the whole system conserves money and catches any bug that would create or lose value."}
+rubric:
+  en:
+    - "Wallet system built on the ledger (accounts + operations)"
+    - "Every operation a balanced double-entry transaction"
+    - "Exact balances and full statements produced"
+    - "System-wide balance invariant checked and tested; wallet system committed"
+licence: CC-BY-SA-4.0

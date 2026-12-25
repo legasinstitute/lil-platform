@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a secure payment integration for KFL: tokenized (no card data), protected secrets,
+    authorized money operations, reliable (idempotent) processing correctly tied to your ledger,
+    and a documented security posture (what's protected, how, PCI scope, residual risk) — with a
+    threat-model note on the main attacks and how the design defends each.
+deliverable:
+  en: >-
+    A committed secure-by-design payment integration (tokenized, secrets-protected, authorized,
+    reliable, ledger-tied) with a documented security posture and threat model. Portfolio piece
+    #21.
+questions:
+  - id: securebydesign
+    prompt: {en: "What does 'secure by design' mean for a payment integration?"}
+    guidance: {en: "The security is built into how it handles money and data (tokenization, authorization, reliability) rather than bolted on afterward — so safety is structural, not an add-on."}
+  - id: combine
+    prompt: {en: "Why combine correctness, reliability and security?"}
+    guidance: {en: "Handling money requires all three together — correct amounts, reliable processing (no double charges), and security (no stolen funds/data); any one missing makes it unsafe to run."}
+  - id: posture
+    prompt: {en: "Why document the security posture and threat model?"}
+    guidance: {en: "So the integration's protections, PCI scope, residual risk and defences against the main attacks are explicit and reviewable — essential for something handling money."}
+rubric:
+  en:
+    - "Secure payment integration: tokenized (no card data), protected secrets, authorized money operations"
+    - "Reliable (idempotent) processing correctly tied to the ledger"
+    - "Security posture documented (what's protected, how, PCI scope, residual risk)"
+    - "Threat-model note (main attacks and defences); secure integration committed"
+licence: CC-BY-SA-4.0

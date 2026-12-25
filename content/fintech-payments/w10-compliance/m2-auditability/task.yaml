@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design and implement audit trails for your payment system: record every money operation and
+    administrative action (who, when, what changed, why), make the trail immutable (append-only,
+    tamper-evident) and complete (no significant action unrecorded) — tested (an action
+    recorded, immutability enforced) — explaining why administrative/manual actions especially
+    need auditing.
+deliverable:
+  en: >-
+    A committed immutable, complete audit-trail implementation that can prove what happened, who
+    did it and when. Portfolio piece #29.
+questions:
+  - id: auditability
+    prompt: {en: "What does auditability mean for a money system?"}
+    guidance: {en: "The system can prove exactly what happened — every money operation and action recorded with who, when, what and why — as needed for compliance, disputes and investigations."}
+  - id: immutable
+    prompt: {en: "Why must the audit trail be immutable?"}
+    guidance: {en: "If records could be altered, they couldn't prove anything; an append-only, tamper-evident trail is what makes the records trustworthy evidence of what the system did."}
+  - id: manual
+    prompt: {en: "Why especially audit administrative/manual actions?"}
+    guidance: {en: "Manual actions (balance adjustments, limit overrides, refunds) are high-risk and error/fraud-prone; without auditing them, the system can't prove who did what, enabling abuse and unresolvable disputes."}
+rubric:
+  en:
+    - "Audit trails implemented for money operations and administrative actions"
+    - "Records who/when/what/why; trail immutable (append-only, tamper-evident)"
+    - "Completeness ensured (no significant action unrecorded)"
+    - "Why manual actions need auditing; tested; audit-trail implementation committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reusable money library assembled (representation/operations/allocation/currency/rounding/formatting)"
+  - "Thoroughly tested on edge cases"
+  - "Guarantees and correct usage documented"
+  - "Display/storage separation noted; library, tests, docs committed"
+rubric:
+  - {criterion: "Reusable money library assembled (representation/operations/allocation/currency/rounding/formatting)", weight: 25}
+  - {criterion: "Thoroughly tested on edge cases", weight: 25}
+  - {criterion: "Guarantees and correct usage documented", weight: 25}
+  - {criterion: "Display/storage separation noted; library, tests, docs committed", weight: 25}

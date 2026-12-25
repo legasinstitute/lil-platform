@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design basic fraud detection for KFL: explain common payment fraud types (stolen cards,
+    account takeover, friendly fraud), design fraud checks (signals/rules combined into
+    allow/review/block), and reason explicitly about the fraud-vs-friction trade-off — with an
+    example of a too-aggressive rule and how you'd refine it.
+deliverable:
+  en: >-
+    A committed fraud-check design for KFL with a clear treatment of the fraud-vs-friction
+    trade-off. Portfolio piece #22.
+questions:
+  - id: types
+    prompt: {en: "What are common payment fraud types?"}
+    guidance: {en: "Stolen cards, account takeover, and friendly fraud (disputing legitimate charges), among others — the recurring ways payment systems lose money to fraud."}
+  - id: tradeoff
+    prompt: {en: "What is the fraud-vs-friction trade-off?"}
+    guidance: {en: "Too lax loses money to fraud; too aggressive blocks legitimate customers (false positives), costing sales and trust — the central challenge is catching fraud without punishing honest users."}
+  - id: friction
+    prompt: {en: "How do good fraud systems manage friction?"}
+    guidance: {en: "By using signals smartly and reserving extra verification for genuinely risky transactions, not everyone — minimising both fraud and friction rather than trading one for the other."}
+rubric:
+  en:
+    - "Common fraud types explained (stolen cards, account takeover, friendly fraud)"
+    - "Fraud checks designed (signals/rules into allow/review/block)"
+    - "Fraud-vs-friction trade-off reasoned about explicitly"
+    - "Too-aggressive-rule example and refinement; design committed"
+licence: CC-BY-SA-4.0

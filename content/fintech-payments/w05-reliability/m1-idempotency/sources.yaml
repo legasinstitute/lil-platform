@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Stripe — Idempotent requests", url: "https://stripe.com/docs/api/idempotent_requests", note: "Idempotency keys."}
+  - {title: "Idempotency in distributed systems", url: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-apis/", note: "Safe retries."}
+  - {title: "Exactly-once semantics (concept)", url: "https://www.confluent.io/blog/exactly-once-semantics-are-possible-heres-how-apache-kafka-does-it/", note: "Exactly-once effect."}

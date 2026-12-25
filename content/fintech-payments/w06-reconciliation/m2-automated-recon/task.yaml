@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Automate your reconciliation to run regularly, handle routine timing differences without
+    alarming, and alert only on genuine exceptions (persistent mismatches, missing money,
+    unexpected amounts) — tested (a timing difference ignored, a real exception alerted) —
+    explaining why alerting on routine timing is as harmful as missing real exceptions.
+deliverable:
+  en: >-
+    A committed automated reconciliation that handles timing gracefully and alerts only on real
+    exceptions, tested. Portfolio piece #17.
+questions:
+  - id: automate
+    prompt: {en: "Why automate reconciliation?"}
+    guidance: {en: "Manual reconciliation doesn't scale; automated, regular reconciliation handles the volume and surfaces only what needs a human — essential for a real money system."}
+  - id: timing
+    prompt: {en: "Why handle routine timing differences without alarming?"}
+    guidance: {en: "Most discrepancies are transactions recorded on one side before the other and resolve next cycle; alarming on them trains the team to ignore alerts, so real problems get missed."}
+  - id: exceptions
+    prompt: {en: "What should trigger an alert?"}
+    guidance: {en: "Genuine exceptions — persistent mismatches, missing money, unexpected amounts — that signal a bug, operational problem or fraud; these need a human."}
+rubric:
+  en:
+    - "Reconciliation automated to run regularly (handles volume)"
+    - "Routine timing differences handled without alarming"
+    - "Alerts only on genuine exceptions (persistent mismatch, missing money, unexpected amounts)"
+    - "Timing-vs-exception balance explained; tested; automated reconciliation committed"
+licence: CC-BY-SA-4.0

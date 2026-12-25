@@ -172,6 +172,26 @@
     ]
    }
   },
+  "fintech-payments": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "python",
+    "pip-fintech",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w02": [
+     "postgresql"
+    ],
+    "w04": [
+     "docker"
+    ]
+   }
+  },
   "game-development": {
    "before_week_1": [
     "labkit-essentials",
@@ -689,6 +709,14 @@
    "purpose": "data analysis, notebooks and charts",
    "verify": "python3 -c \"import pandas, matplotlib\"",
    "verify_windows": "py -c \"import pandas, matplotlib\""
+  },
+  "pip-fintech": {
+   "name": "Python fintech packages",
+   "note": "Inside a virtual environment. Use ONLY provider test/sandbox keys and published test cards \u2014 never real money or real card data.",
+   "pip": "stripe==11.4.0 httpx==0.28.1 fastapi==0.122.0 uvicorn==0.40.0 pydantic==2.11.7 pytest==8.4.2 psycopg[binary]==3.2.3",
+   "purpose": "build payment/ledger software (money, API client, tests, service)",
+   "verify": "python3 -c \"import stripe, httpx, fastapi, pydantic, psycopg\"",
+   "verify_windows": "py -c \"import stripe, httpx, fastapi, pydantic, psycopg\""
   },
   "pip-ml": {
    "name": "Python machine-learning packages",

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Combined fraud-and-risk system built (detection + controls)"
+  - "Tuned for protection vs low friction for legitimate customers"
+  - "Measurable (fraud caught/missed, false positives, friction)"
+  - "Key metrics and their trade-offs stated; tuning approach noted; system committed"
+rubric:
+  - {criterion: "Combined fraud-and-risk system built (detection + controls)", weight: 25}
+  - {criterion: "Tuned for protection vs low friction for legitimate customers", weight: 25}
+  - {criterion: "Measurable (fraud caught/missed, false positives, friction)", weight: 25}
+  - {criterion: "Key metrics and their trade-offs stated; tuning approach noted; system committed", weight: 25}

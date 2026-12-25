@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Float corruption of money demonstrated"
+  - "Money represented as integer minor units with explicit currency"
+  - "Rounding handled explicitly and consistently"
+  - "Currency-mixing prevented; tested money type committed"
+rubric:
+  - {criterion: "Float corruption of money demonstrated", weight: 25}
+  - {criterion: "Money represented as integer minor units with explicit currency", weight: 25}
+  - {criterion: "Rounding handled explicitly and consistently", weight: 25}
+  - {criterion: "Currency-mixing prevented; tested money type committed", weight: 25}

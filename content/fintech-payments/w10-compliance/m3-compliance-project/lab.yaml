@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Compliance-and-audit design produced (KYC, AML monitoring, audit trails, records/reports, controls)"
+  - "How the system is able to comply made clear (capabilities, not legal claims)"
+  - "Honest assessment of what's covered vs needs specialist input/jurisdiction specifics"
+  - "Engineering-vs-expertise separation and why it matters; design committed"
+rubric:
+  - {criterion: "Compliance-and-audit design produced (KYC, AML monitoring, audit trails, records/reports, controls)", weight: 25}
+  - {criterion: "How the system is able to comply made clear (capabilities, not legal claims)", weight: 25}
+  - {criterion: "Honest assessment of what's covered vs needs specialist input/jurisdiction specifics", weight: 25}
+  - {criterion: "Engineering-vs-expertise separation and why it matters; design committed", weight: 25}

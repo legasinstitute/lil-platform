@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a webhook handler for payment events (test mode): receive events, verify each is
+    genuine (signature verification, rejecting unverified), update payment state from events,
+    and handle out-of-order/duplicate delivery safely — tested including rejecting a
+    spoofed/unsigned webhook, with an explanation of why signature verification is essential.
+deliverable:
+  en: >-
+    A committed verified, reliable webhook handler (signature-verified, state-updating,
+    delivery-safe) tested against spoofed events. Portfolio piece #11.
+questions:
+  - id: async
+    prompt: {en: "Why are webhooks needed?"}
+    guidance: {en: "Many payment events are asynchronous — the provider notifies your server when a payment succeeds/fails/settles/disputes, often later — so you need webhooks to learn the real outcome."}
+  - id: verify
+    prompt: {en: "Why verify webhook signatures?"}
+    guidance: {en: "Without verification anyone could POST a fake 'payment succeeded' to your endpoint; the signature proves the event genuinely came from the provider."}
+  - id: reliable
+    prompt: {en: "Why handle out-of-order/duplicate delivery?"}
+    guidance: {en: "Webhooks can arrive repeated, retried or out of order; handling them safely (idempotently) keeps your records correct despite unreliable delivery."}
+rubric:
+  en:
+    - "Webhook endpoint receives payment events (test mode)"
+    - "Each webhook verified (signature); unverified rejected"
+    - "Payment state updated from events; out-of-order/duplicate delivery handled"
+    - "Spoofed/unsigned webhook rejected (tested); verification rationale; handler committed"
+licence: CC-BY-SA-4.0

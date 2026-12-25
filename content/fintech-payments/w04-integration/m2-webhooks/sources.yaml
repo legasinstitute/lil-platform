@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Stripe — Webhooks", url: "https://stripe.com/docs/webhooks", note: "Receiving and verifying events."}
+  - {title: "Stripe — Webhook signatures", url: "https://stripe.com/docs/webhooks/signatures", note: "Verifying authenticity."}
+  - {title: "Webhook reliability patterns", url: "https://stripe.com/docs/webhooks/best-practices", note: "Handling retries/ordering."}

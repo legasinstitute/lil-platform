@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Payment provider integrated in test/sandbox mode (test keys)"
+  - "Charge created end to end with published test cards (authorize/capture)"
+  - "Sensitive calls server-side; no real card data touches the server"
+  - "No committed secrets (placeholders/env); client-side-components rationale; integration committed"
+rubric:
+  - {criterion: "Payment provider integrated in test/sandbox mode (test keys)", weight: 25}
+  - {criterion: "Charge created end to end with published test cards (authorize/capture)", weight: 25}
+  - {criterion: "Sensitive calls server-side; no real card data touches the server", weight: 25}
+  - {criterion: "No committed secrets (placeholders/env); client-side-components rationale; integration committed", weight: 25}

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a compliance-and-audit design for KFL's payments: how it supports KYC and AML, its
+    audit trails, records/reports and controls, making clear how the system is able to comply
+    (capabilities, not legal claims), and honestly assessing what's covered and what needs more
+    (specialist input, jurisdiction specifics) — clearly separating engineering capability from
+    compliance/legal expertise.
+deliverable:
+  en: >-
+    A committed compliance-and-audit design that makes KFL's payments able to comply, honest
+    about engineering capability vs needed expertise. Portfolio piece #30.
+questions:
+  - id: able
+    prompt: {en: "What does it mean to make a system 'able to comply'?"}
+    guidance: {en: "It provides the capabilities compliance requires — identity verification, suspicious-activity monitoring, audit trails, records/reports, controls — so it can operate legally, which a non-compliant-capable system can't."}
+  - id: honest
+    prompt: {en: "Why honestly flag what needs specialist expertise?"}
+    guidance: {en: "The engineer builds capability but isn't the compliance lawyer; honestly separating what's engineered from what needs legal/compliance input ensures real compliance and avoids dangerous overclaiming."}
+  - id: design
+    prompt: {en: "Why is compliance a design concern from the start?"}
+    guidance: {en: "A money system that can't support KYC/AML/audit can't legally operate, and retrofitting is very hard; designing the capability in from the start is what makes legal operation possible."}
+rubric:
+  en:
+    - "Compliance-and-audit design produced (KYC, AML monitoring, audit trails, records/reports, controls)"
+    - "How the system is able to comply made clear (capabilities, not legal claims)"
+    - "Honest assessment of what's covered vs needs specialist input/jurisdiction specifics"
+    - "Engineering-vs-expertise separation and why it matters; design committed"
+licence: CC-BY-SA-4.0

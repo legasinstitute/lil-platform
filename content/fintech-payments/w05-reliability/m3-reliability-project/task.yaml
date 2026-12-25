@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a reliable payment/ledger operation that is idempotent, atomic and concurrency-safe,
+    then prove it under adverse conditions (duplicate requests, mid-operation failures,
+    concurrent operations) — staying correct throughout (exactly-once, balanced, correct
+    balances) — with a note on what could still go wrong and how you'd detect it.
+deliverable:
+  en: >-
+    A committed reliable money operation (idempotent + atomic + concurrency-safe) proven correct
+    under adversarial testing, with a monitoring note. Portfolio piece #15.
+questions:
+  - id: combine
+    prompt: {en: "What makes a money operation reliable?"}
+    guidance: {en: "Idempotency (no double charges), atomicity (no partial states) and concurrency safety (no corrupted balances) together — so it's correct despite retries, failures and concurrency."}
+  - id: adversarial
+    prompt: {en: "Why test under adverse conditions?"}
+    guidance: {en: "Real systems face retries, failures and concurrency; only proving the operation stays correct under all of them shows it's actually trustworthy, not just correct in the happy path."}
+  - id: limits
+    prompt: {en: "Why note what could still go wrong?"}
+    guidance: {en: "Reliability includes knowing your limits; monitoring/alerting for the residual failure modes is part of running money systems safely — no operation is perfect."}
+rubric:
+  en:
+    - "Payment/ledger operation built: idempotent, atomic, concurrency-safe"
+    - "Adverse conditions simulated (duplicates, mid-op failures, concurrency)"
+    - "Proven correct under all (exactly-once, balanced, correct balances)"
+    - "Monitoring/limits note; operation and adversarial tests committed"
+licence: CC-BY-SA-4.0

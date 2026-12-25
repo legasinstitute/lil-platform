@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Implement safe money operations on your money type: add/subtract/multiply, and allocation
+    that splits an amount into parts summing exactly to the original (distributing the remainder
+    deliberately), with consistent rounding — proven by tests that nothing is lost or created.
+deliverable:
+  en: >-
+    A committed set of money operations including exact allocation, tested to prove money always
+    balances. Portfolio piece #2.
+questions:
+  - id: allocate
+    prompt: {en: "Why is allocation the trap in money arithmetic?"}
+    guidance: {en: "Splitting an amount can't always divide evenly (10.00 three ways); you must allocate the remainder deliberately so the parts sum exactly to the whole, or money leaks."}
+  - id: naive
+    prompt: {en: "What goes wrong with naive rounding of each part?"}
+    guidance: {en: "Rounding each part independently loses or creates a cent (3.33x3=9.99); only deliberate remainder allocation makes the parts sum back exactly."}
+  - id: balance
+    prompt: {en: "Why must money operations always balance?"}
+    guidance: {en: "A money system must never lose or invent value; operations that always balance to the cent keep it correct, trustworthy and auditable."}
+rubric:
+  en:
+    - "Safe add/subtract/multiply implemented on the money type"
+    - "Allocation splits amounts to sum exactly to the original"
+    - "Consistent rounding where division is unavoidable"
+    - "Tests prove nothing lost or created; operations committed"
+licence: CC-BY-SA-4.0
