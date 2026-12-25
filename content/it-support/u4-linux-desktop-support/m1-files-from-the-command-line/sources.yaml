@@ -1,4 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Service management terms follow common industry usage; no vendor exam material used.
+adapted_from: []   # Original LIL writing (KFL scenario); concepts follow common industry usage and the references below. No vendor exam material reproduced.
 references:
-  - {title: "LIL-written service desk practice, KFL scenario", url: "https://legasinstitute.com/", use: "original"}
+  - {title: "Linux man-pages (man7.org)", url: "https://man7.org/linux/man-pages/", note: "Authoritative reference for Linux commands."}
+  - {title: "The Linux Command Line (W. Shotts, free)", url: "https://linuxcommand.org/tlcl.php", note: "Navigating and handling files from the shell."}

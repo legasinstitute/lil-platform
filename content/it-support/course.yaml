@@ -6,6 +6,15 @@ owner: "IT Support authors (to be appointed)"
 review_date: 2027-12-01
 story:
   en: "KFL has opened an office in Accra with 60 staff, a warehouse and a call centre. Ama Owusu, the IT Support Lead, runs a two-person service desk and needs a third. You join her team: you answer tickets, fix computers, printers, accounts and networks, and keep the office safe and backed up. At the end you run the desk on your own for a simulated week."
+welcome:
+  en: |-
+    IT Support is how most people get their first real job in technology — and it is one of the most useful roles there is, because when something breaks, you are the person who fixes it. This course trains you for that job: not the theory of computers, but the daily work of keeping an office of sixty people running.
+
+    Over sixteen weeks you join KFL's new Accra service desk. You learn to run a ticket queue against SLAs and write to users so they feel helped; to troubleshoot hardware and software with a method that works every time and to document the fix; to administer Windows and Linux desktops; to diagnose network faults with standard tools; to manage accounts, passwords and MFA, and to handle joiners, movers and leavers safely; to support printers, phones and peripherals; and to keep the office secure and backed up. In the final week you run the desk on your own for a simulated week.
+
+    How you learn: every lesson is a real ticket, shown done on both Windows and Linux, then done by you with the fix written up — because in support, the fix that is not documented did not really happen. The skills here map onto the industry-standard foundations (service management and the CompTIA A+ areas), so the work is recognisable to any employer.
+
+    When it breaks, they call you. Let's make you the person who can always fix it — and explain it kindly.
 nice_work_roles: [Technical Support Specialist, System Administration]
 outcomes:
   en:

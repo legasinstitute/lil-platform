@@ -1,4 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Service management terms follow common industry usage; no vendor exam material used.
+adapted_from: []   # Original LIL writing (KFL scenario); concepts follow common industry usage and the references below. No vendor exam material reproduced.
 references:
-  - {title: "LIL-written service desk practice, KFL scenario", url: "https://legasinstitute.com/", use: "original"}
+  - {title: "CISA — Secure Our World", url: "https://www.cisa.gov/secure-our-world", note: "Plain-language security hygiene for everyday users."}
+  - {title: "CIS Controls (v8)", url: "https://www.cisecurity.org/controls/cis-controls-list", note: "Prioritised, practical security hygiene for an office."}
