@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Lock down a KFL server's access: apply a default-deny host firewall opening only required
+    ports, combine with hardened key-only SSH (from admin locations), document the access
+    posture, and test that allowed access works and everything else is refused — including an
+    accidentally-listening service.
+deliverable:
+  en: >-
+    A committed secure access posture (default-deny host firewall + hardened SSH) that exposes
+    only what's needed, documented and tested. Portfolio piece #18.
+questions:
+  - id: defaultdeny
+    prompt: {en: "Why default-deny inbound on the host firewall?"}
+    guidance: {en: "So only explicitly allowed ports are reachable; anything accidentally listening is blocked — minimising attack surface by default."}
+  - id: minimise
+    prompt: {en: "Why minimise a server's exposure?"}
+    guidance: {en: "Every reachable service is attack surface; exposing only what must be reachable is the single most effective way to reduce risk."}
+  - id: depth
+    prompt: {en: "How is this defense in depth?"}
+    guidance: {en: "The firewall blocks exposure even if a service is misconfigured to listen, and SSH is hardened — multiple layers so one mistake isn't catastrophic."}
+rubric:
+  en:
+    - "Default-deny host firewall; only required ports open"
+    - "Combined with hardened key-only SSH"
+    - "Access posture documented (what's open, to whom, why)"
+    - "Tested: allowed works, rest refused (incl. stray service); committed"
+licence: CC-BY-SA-4.0

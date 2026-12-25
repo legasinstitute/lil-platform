@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "nginx documentation", url: "https://nginx.org/en/docs/", note: "Web server config."}
+  - {title: "Let's Encrypt / Certbot", url: "https://certbot.eff.org/", note: "Free TLS certificates."}
+  - {title: "Mozilla — Server-side TLS", url: "https://wiki.mozilla.org/Security/Server_Side_TLS", note: "TLS configuration."}

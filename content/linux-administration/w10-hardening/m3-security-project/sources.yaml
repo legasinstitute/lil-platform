@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "CIS Benchmarks + Lynis", url: "https://www.cisecurity.org/cis-benchmarks", note: "Auditing posture."}
+  - {title: "NIST SP 800-123 — Server security", url: "https://csrc.nist.gov/pubs/sp/800/123/final", note: "Securing and documenting."}
+  - {title: "NIST — Risk documentation", url: "https://www.nist.gov/", note: "Residual risk."}

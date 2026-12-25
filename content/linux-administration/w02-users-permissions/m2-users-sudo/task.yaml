@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Administer access on a multi-user system: create and manage users and groups (using a group
+    for shared access), configure sudo for specific privileges (not full root), and apply least
+    privilege throughout — including a minimal-privilege service account.
+deliverable:
+  en: >-
+    A committed multi-user access setup with group-based access, least-privilege sudo grants and
+    a service account, with a note justifying the access decisions. Portfolio piece #5.
+questions:
+  - id: groups
+    prompt: {en: "Why use groups to grant access?"}
+    guidance: {en: "Groups grant the same access to many users at once (e.g. a devs group owning a directory), so access scales and is managed in one place."}
+  - id: sudo
+    prompt: {en: "Why configure specific sudo grants instead of sharing the root password?"}
+    guidance: {en: "So users get exactly the privileges they need and actions are attributable; the root password gives unlimited, unaccountable power."}
+  - id: leastpriv
+    prompt: {en: "What is least privilege and why apply it to accounts?"}
+    guidance: {en: "Each account/grant allows only what's needed, so a compromised or mistaken account can do limited damage — containing harm."}
+rubric:
+  en:
+    - "Users and groups managed; group used for shared access"
+    - "sudo configured for specific privileges, not full root"
+    - "Least privilege applied to accounts and grants"
+    - "Service account created; access decisions committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w01-the-system
+title: {en: "W1 The Linux system (weeks 1-2)"}
+missions: [m1-filesystem, m1b-shell-admin, m3-system-project]
+check: week-check.yaml
+module_proof: true

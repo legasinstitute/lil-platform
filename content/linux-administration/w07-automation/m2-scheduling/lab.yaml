@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Task scheduled with cron and a systemd timer; compared"
+  - "Job logs its outcome"
+  - "Verification/alerting that the job ran and succeeded"
+  - "A silent failure deliberately caught; schedules and job committed"
+rubric:
+  - {criterion: "Task scheduled with cron and a systemd timer; compared", weight: 25}
+  - {criterion: "Job logs its outcome", weight: 25}
+  - {criterion: "Verification/alerting that the job ran and succeeded", weight: 25}
+  - {criterion: "A silent failure deliberately caught; schedules and job committed", weight: 25}

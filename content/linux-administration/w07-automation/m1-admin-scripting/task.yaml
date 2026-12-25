@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a robust shell script that automates a real administration task (user provisioning,
+    health check, cleanup or report) with fail-fast behaviour, argument validation, logging and
+    error handling, safe to run unattended, tested on success and failure paths.
+deliverable:
+  en: >-
+    A committed, tested admin automation script that fails loudly, logs its work and runs safely
+    unattended, with a dry-run mode. Portfolio piece #19.
+questions:
+  - id: robust
+    prompt: {en: "What makes an admin script trustworthy?"}
+    guidance: {en: "Fail-fast (set -euo pipefail), validated input, logging of actions, error handling and idempotency — so it runs reliably unattended and fails loudly, not silently."}
+  - id: automate
+    prompt: {en: "Why automate repetitive admin tasks?"}
+    guidance: {en: "To remove toil and human error; a script does the task the same correct way every time, unlike error-prone manual repetition."}
+  - id: unattended
+    prompt: {en: "Why must an admin script be safe to run unattended?"}
+    guidance: {en: "Scripts run via schedulers and by colleagues; without logging and safe failure they can cause silent, hard-to-diagnose damage."}
+rubric:
+  en:
+    - "Real admin task automated with a robust script"
+    - "Fail-fast, validated input, logging, error handling"
+    - "Safe unattended; idempotent where possible; dry-run mode"
+    - "Success and failure paths tested; script committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Ansible documentation", url: "https://docs.ansible.com/", note: "Server as code."}
+  - {title: "systemd / package docs", url: "https://www.freedesktop.org/software/systemd/man/", note: "Services and packages."}
+  - {title: "Google SRE — Reliability", url: "https://sre.google/", note: "Recoverable systems."}

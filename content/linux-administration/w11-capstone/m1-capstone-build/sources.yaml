@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE Book", url: "https://sre.google/sre-book/table-of-contents/", note: "Operating to standard."}
+  - {title: "CIS Benchmarks", url: "https://www.cisecurity.org/cis-benchmarks", note: "Security standard."}
+  - {title: "Ansible", url: "https://docs.ansible.com/", note: "Reproducible provisioning."}

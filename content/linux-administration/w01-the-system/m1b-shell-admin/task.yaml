@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build shell administration fluency: inspect a Linux system's state, read and carefully edit
+    a config file (back up first, understand the setting), and use man pages to learn an
+    unfamiliar command — documenting a safe-config-edit discipline.
+deliverable:
+  en: >-
+    A committed note of system-inspection commands and a safe-config-edit checklist,
+    demonstrating careful shell administration. Portfolio piece #2.
+questions:
+  - id: inspect
+    prompt: {en: "What do you check to understand a system's current state?"}
+    guidance: {en: "Logged-in users, running processes, disk and memory usage, uptime — a quick picture of who/what is on the machine and its health."}
+  - id: safeedit
+    prompt: {en: "Why back up and understand a config before editing?"}
+    guidance: {en: "Careless config changes cause outages; backing up lets you revert, and understanding the setting prevents breaking the service."}
+  - id: man
+    prompt: {en: "Why rely on man pages instead of memorising commands?"}
+    guidance: {en: "You can't memorise everything; reading man pages precisely lets you learn any command on the spot and use it correctly."}
+rubric:
+  en:
+    - "System state inspected (users/processes/disk/memory/uptime)"
+    - "Config file read and carefully edited (backed up, understood)"
+    - "man pages used to learn a command"
+    - "Commands and safe-edit discipline committed"
+licence: CC-BY-SA-4.0

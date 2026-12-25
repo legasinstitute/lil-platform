@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Ansible documentation", url: "https://docs.ansible.com/", note: "Config management."}
+  - {title: "Twelve-Factor App", url: "https://12factor.net/", note: "Reproducible setups."}
+  - {title: "Debian — package management", url: "https://www.debian.org/doc/", note: "Scripting installs."}

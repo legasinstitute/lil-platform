@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Secure remote administration with SSH: set up key-based authentication to a server, harden
+    sshd (disable password auth and root login), and confirm key-only access works while
+    password/root login is refused — with a note on why each setting matters.
+deliverable:
+  en: >-
+    A committed hardened SSH setup (key-based auth, no passwords, no root login) verified to
+    refuse insecure logins, with a security rationale. Portfolio piece #17.
+questions:
+  - id: keys
+    prompt: {en: "Why use SSH keys instead of passwords?"}
+    guidance: {en: "A key pair means no password crosses the network and brute-forcing is infeasible; it's dramatically more secure than password auth."}
+  - id: harden
+    prompt: {en: "Why disable password authentication and root login on sshd?"}
+    guidance: {en: "To defeat brute-force attacks (no passwords to guess) and remove the most-targeted account (root) — forcing key-based, attributable, least-privilege access."}
+  - id: target
+    prompt: {en: "Why is SSH a priority to secure?"}
+    guidance: {en: "It's the remote front door to the server and a constant attack target; an exposed password-authenticated SSH is among the most attacked things online."}
+rubric:
+  en:
+    - "Key-based SSH authentication set up"
+    - "sshd hardened: password auth and root login disabled"
+    - "Key-only access works; password/root login refused (verified)"
+    - "Hardened config and rationale committed"
+licence: CC-BY-SA-4.0

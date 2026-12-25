@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete server integrates build, access, stack+TLS, storage, ops, backups, hardening, monitoring"
+  - "Reproducible, recovery-tested, defensibly secured, monitored"
+  - "Fully documented (operate/recover/extend runbook)"
+  - "One production-grade extra; full build, configs, automation and docs committed"
+rubric:
+  - {criterion: "Complete server integrates build, access, stack+TLS, storage, ops, backups, hardening, monitoring", weight: 25}
+  - {criterion: "Reproducible, recovery-tested, defensibly secured, monitored", weight: 25}
+  - {criterion: "Fully documented (operate/recover/extend runbook)", weight: 25}
+  - {criterion: "One production-grade extra; full build, configs, automation and docs committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Key-based SSH authentication set up"
+  - "sshd hardened: password auth and root login disabled"
+  - "Key-only access works; password/root login refused (verified)"
+  - "Hardened config and rationale committed"
+rubric:
+  - {criterion: "Key-based SSH authentication set up", weight: 25}
+  - {criterion: "sshd hardened: password auth and root login disabled", weight: 25}
+  - {criterion: "Key-only access works; password/root login refused (verified)", weight: 25}
+  - {criterion: "Hardened config and rationale committed", weight: 25}

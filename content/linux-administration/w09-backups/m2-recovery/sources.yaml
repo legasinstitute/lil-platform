@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE — Disaster recovery", url: "https://sre.google/", note: "DR planning."}
+  - {title: "CISA — Business continuity", url: "https://www.cisa.gov/", note: "Recovery planning."}
+  - {title: "restic/borg + reproducible builds", url: "https://restic.net/", note: "Recovery tooling."}

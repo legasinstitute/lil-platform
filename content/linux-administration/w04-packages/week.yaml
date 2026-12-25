@@ -1,0 +1,5 @@
+id: w04-packages
+title: {en: "W4 Package management and software (weeks 7-8)"}
+missions: [m1-packages, m2-reproducible, m3-software-project]
+check: week-check.yaml
+module_proof: true

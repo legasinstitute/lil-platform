@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Red Hat — LVM", url: "https://docs.redhat.com/", note: "Implementing the layout."}
+  - {title: "CIS Benchmarks — partitioning", url: "https://www.cisecurity.org/cis-benchmarks", note: "Separate filesystems for security."}
+  - {title: "Google SRE — Capacity", url: "https://sre.google/", note: "Capacity planning."}

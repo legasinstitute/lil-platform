@@ -1,0 +1,5 @@
+id: w05-storage
+title: {en: "W5 Storage, filesystems and LVM (weeks 9-10)"}
+missions: [m1-storage, m2-lvm, m3-storage-project]
+check: week-check.yaml
+module_proof: true

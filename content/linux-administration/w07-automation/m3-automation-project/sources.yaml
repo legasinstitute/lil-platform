@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "systemd timers", url: "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html", note: "Scheduling operations."}
+  - {title: "Google SRE — Eliminating toil", url: "https://sre.google/sre-book/eliminating-toil/", note: "Automating operations."}
+  - {title: "Ansible", url: "https://docs.ansible.com/", note: "Scaling automation."}

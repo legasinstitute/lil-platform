@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete KFL application server as code — packages, application, services, users and
+    configuration — reproducible and documented, and verify it by rebuilding the whole working
+    server on a fresh machine from the repo alone, with a disaster-recovery note.
+deliverable:
+  en: >-
+    A committed, reproducible, documented server build that stands up a complete working server
+    from the repo alone, verified on a fresh machine. Portfolio piece #12.
+questions:
+  - id: ascode
+    prompt: {en: "What does capturing a whole server as code achieve?"}
+    guidance: {en: "The server can be rebuilt, replicated and recovered from the repo alone — maintainable and trustworthy, not a fragile hand-built box."}
+  - id: verify
+    prompt: {en: "Why verify by rebuilding on a fresh machine?"}
+    guidance: {en: "It's the only proof the build is actually complete and reproducible; a build that only works on the original machine hides undocumented steps."}
+  - id: data
+    prompt: {en: "Why note what isn't captured (data)?"}
+    guidance: {en: "Code rebuilds the server but not its data; recognising data must be backed up separately is essential for real disaster recovery."}
+rubric:
+  en:
+    - "Complete server captured as code (packages/app/services/users/config)"
+    - "Reproducible and documented for another admin"
+    - "Verified by full rebuild on a fresh machine from the repo"
+    - "Disaster-recovery note; build committed"
+licence: CC-BY-SA-4.0

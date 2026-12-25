@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "US-CERT / CISA — Data backup options", url: "https://www.cisa.gov/", note: "Backup guidance."}
+  - {title: "PostgreSQL — Backup and restore", url: "https://www.postgresql.org/docs/current/backup.html", note: "Consistent database backups."}
+  - {title: "restic / borg", url: "https://restic.net/", note: "Automated backup tools."}

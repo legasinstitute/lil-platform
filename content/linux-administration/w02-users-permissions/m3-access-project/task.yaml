@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up secure access on a KFL server for a team: map roles to groups, create accounts, set
+    correct per-role permissions on shared resources, configure least-privilege sudo, document
+    the access policy and leaver process, and audit that no account exceeds its role.
+deliverable:
+  en: >-
+    A committed secure multi-user access setup with role-based groups, least-privilege sudo, a
+    documented access policy and a verification audit. Portfolio piece #6.
+questions:
+  - id: roles
+    prompt: {en: "Why map roles to groups and permissions?"}
+    guidance: {en: "So access reflects what each role needs and is managed consistently; role-based access is auditable and scales as people join and leave."}
+  - id: document
+    prompt: {en: "Why document the access policy?"}
+    guidance: {en: "So access is deliberate and auditable — anyone can see who can do what and why — rather than an undocumented tangle that hides over-privilege."}
+  - id: lifecycle
+    prompt: {en: "Why handle the leaver process?"}
+    guidance: {en: "Orphaned active accounts are a common security hole; disabling access when someone leaves closes a frequent breach vector."}
+rubric:
+  en:
+    - "Roles mapped to groups; accounts created; per-role permissions set"
+    - "Least-privilege sudo per role"
+    - "Access policy and leaver process documented"
+    - "Audit confirms no account exceeds its role; setup committed"
+licence: CC-BY-SA-4.0

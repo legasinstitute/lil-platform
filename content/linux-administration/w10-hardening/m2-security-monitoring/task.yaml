@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up security monitoring on a KFL server: monitor auth and system security events, detect
+    and auto-block intrusion attempts (e.g. fail2ban on SSH brute force), add file-integrity
+    monitoring on critical files, and write a basic incident response plan — demonstrated by
+    detecting a simulated brute-force.
+deliverable:
+  en: >-
+    A committed security-monitoring setup (event monitoring, auto-blocking intrusion detection,
+    file integrity) with an incident response plan and a demonstrated detection. Portfolio piece
+    #29.
+questions:
+  - id: events
+    prompt: {en: "Which security events matter most to monitor?"}
+    guidance: {en: "Authentication (especially failed logins), privilege use (sudo), and changes to critical files — the signals of attacks and compromise."}
+  - id: detect
+    prompt: {en: "How does something like fail2ban defend a server?"}
+    guidance: {en: "It watches logs and automatically blocks IPs that repeatedly fail login, killing brute-force attacks without manual intervention."}
+  - id: respond
+    prompt: {en: "Why have an incident response plan?"}
+    guidance: {en: "So that if you detect an intrusion you act correctly (isolate, investigate, preserve evidence, recover) rather than panicking — monitoring is only useful with a response."}
+rubric:
+  en:
+    - "Auth and system security events monitored"
+    - "Intrusion attempts detected and auto-blocked (e.g. fail2ban)"
+    - "File-integrity monitoring on critical files"
+    - "Incident response plan written; simulated brute-force detected; committed"
+licence: CC-BY-SA-4.0

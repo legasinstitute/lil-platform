@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Package manager used to install/update/remove/query"
+  - "Repositories and dependency resolution explained"
+  - "Security updates applied; patching value explained"
+  - "Safe-package-management note committed"
+rubric:
+  - {criterion: "Package manager used to install/update/remove/query", weight: 25}
+  - {criterion: "Repositories and dependency resolution explained", weight: 25}
+  - {criterion: "Security updates applied; patching value explained", weight: 25}
+  - {criterion: "Safe-package-management note committed", weight: 25}

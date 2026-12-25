@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "systemd.service manual", url: "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html", note: "Writing units."}
+  - {title: "systemd hardening (exec)", url: "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html", note: "Service hardening directives."}
+  - {title: "ArchWiki — systemd services", url: "https://wiki.archlinux.org/title/Systemd", note: "Unit files in practice."}

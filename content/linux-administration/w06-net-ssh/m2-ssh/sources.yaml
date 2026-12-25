@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OpenSSH — sshd_config", url: "https://man.openbsd.org/sshd_config", note: "Hardening SSH."}
+  - {title: "Mozilla — OpenSSH guidelines", url: "https://infosec.mozilla.org/guidelines/openssh", note: "SSH hardening."}
+  - {title: "CIS Benchmarks — SSH", url: "https://www.cisecurity.org/cis-benchmarks", note: "SSH security."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "RPO and RTO defined with what determines each"
+  - "Server made recoverable (reproducible rebuild + tested restore)"
+  - "Full recovery tested and timed (rebuild+restore+verify)"
+  - "DR plan and measured recovery time documented; committed"
+rubric:
+  - {criterion: "RPO and RTO defined with what determines each", weight: 25}
+  - {criterion: "Server made recoverable (reproducible rebuild + tested restore)", weight: 25}
+  - {criterion: "Full recovery tested and timed (rebuild+restore+verify)", weight: 25}
+  - {criterion: "DR plan and measured recovery time documented; committed", weight: 25}

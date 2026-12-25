@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate command of Linux permissions: read permissions and ownership and explain every
+    field, set them correctly with chmod (numeric and symbolic) and chown, and identify and fix
+    an insecure permission — with a note explaining the model.
+deliverable:
+  en: >-
+    A committed demonstration of reading, setting and securing file permissions and ownership,
+    with an insecure permission found and fixed. Portfolio piece #4.
+questions:
+  - id: model
+    prompt: {en: "What is the user/group/other, read/write/execute model?"}
+    guidance: {en: "Each file has an owner, a group and permission bits for user/group/other controlling read, write and execute — the basis of Linux access control."}
+  - id: direxec
+    prompt: {en: "What does execute mean on a directory?"}
+    guidance: {en: "It means you can enter/traverse it; read lists its contents — so a directory needs execute to be useful, a subtlety that confuses beginners."}
+  - id: insecure
+    prompt: {en: "Give an insecure permission and why it's dangerous."}
+    guidance: {en: "A world-readable private key or world-writable config — others can steal the key or tamper with the config, a classic local vulnerability."}
+rubric:
+  en:
+    - "Permissions and ownership read and every field explained"
+    - "Permissions set with chmod (numeric + symbolic); ownership with chown"
+    - "An insecure permission identified and fixed"
+    - "Model and fixes note committed"
+licence: CC-BY-SA-4.0

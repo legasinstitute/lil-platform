@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "CIS Benchmarks", url: "https://www.cisecurity.org/cis-benchmarks", note: "Hardening baselines."}
+  - {title: "Lynis", url: "https://cisofy.com/lynis/", note: "Auditing hardening."}
+  - {title: "NIST SP 800-123 — Server security", url: "https://csrc.nist.gov/pubs/sp/800/123/final", note: "Securing servers."}

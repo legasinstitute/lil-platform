@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "fail2ban", url: "https://github.com/fail2ban/fail2ban", note: "Blocking brute force."}
+  - {title: "AIDE (file integrity)", url: "https://aide.github.io/", note: "Detecting file changes."}
+  - {title: "NIST SP 800-61 — Incident handling", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", note: "Responding to incidents."}

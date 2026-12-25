@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate LVM: create a physical volume, volume group and logical volume (formatted and
+    mounted), then extend the logical volume and grow its filesystem online while mounted —
+    explaining the PV/VG/LV model and its flexibility.
+deliverable:
+  en: >-
+    A committed demonstration of setting up LVM and growing a volume online with no downtime,
+    with an explanation of the model. Portfolio piece #14.
+questions:
+  - id: model
+    prompt: {en: "What are PVs, VGs and LVs in LVM?"}
+    guidance: {en: "Physical volumes (disks/partitions) pool into a volume group, which is carved into logical volumes you format and mount — a flexible layer over raw disks."}
+  - id: online
+    prompt: {en: "Why is online extension LVM's key benefit?"}
+    guidance: {en: "You can add space and grow a volume and its filesystem while it's in use — no downtime, no rebuild — which fixed partitions can't do."}
+  - id: standard
+    prompt: {en: "Why is LVM standard on servers?"}
+    guidance: {en: "Storage needs change and downtime is expensive; LVM lets storage grow and adapt without outages, so it's the default choice."}
+rubric:
+  en:
+    - "PV, VG and LV created; volume formatted and mounted"
+    - "Logical volume extended and filesystem grown online (mounted)"
+    - "PV/VG/LV model and flexibility explained"
+    - "Snapshot use noted; commands committed"
+licence: CC-BY-SA-4.0

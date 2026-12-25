@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "nginx + systemd", url: "https://nginx.org/en/docs/", note: "Serving the app."}
+  - {title: "PostgreSQL docs", url: "https://www.postgresql.org/docs/", note: "The database tier."}
+  - {title: "Let's Encrypt", url: "https://certbot.eff.org/", note: "TLS for the stack."}

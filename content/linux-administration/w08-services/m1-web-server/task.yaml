@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run a web server: install and configure nginx to serve a site, reverse-proxy an application
+    behind it, and secure it with TLS (HTTPS) — with an HTTP-to-HTTPS redirect — verifying
+    serving, proxying and TLS all work.
+deliverable:
+  en: >-
+    A committed nginx configuration serving a site, reverse-proxying an app, and secured with
+    TLS, verified end to end. Portfolio piece #22.
+questions:
+  - id: proxy
+    prompt: {en: "What is a reverse proxy and why use one?"}
+    guidance: {en: "A web server in front of an app that handles connections, TLS and routing to the backend — so the app doesn't face the internet directly and gets TLS/connection handling for free."}
+  - id: tls
+    prompt: {en: "Why serve over TLS/HTTPS?"}
+    guidance: {en: "To encrypt traffic so credentials and data can't be read or tampered with in transit; plain HTTP exposes everything — and free automatable certs make it easy."}
+  - id: common
+    prompt: {en: "Why is this such a core admin skill?"}
+    guidance: {en: "Almost every web application on Linux sits behind a web server/reverse proxy doing exactly serve-proxy-TLS, so it's used constantly."}
+rubric:
+  en:
+    - "nginx installed; site served via a server block"
+    - "Application reverse-proxied behind nginx"
+    - "Secured with TLS; HTTP->HTTPS redirect"
+    - "Serving, proxying and TLS verified; config committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "systemd unit written (ExecStart, least-privilege user, dependencies)"
+  - "Resilient: Restart=on-failure, journal logging"
+  - "Enabled at boot; survives crash (auto-restart) and reboot (verified)"
+  - "Hardening directive and resource limit added; unit committed"
+rubric:
+  - {criterion: "systemd unit written (ExecStart, least-privilege user, dependencies)", weight: 25}
+  - {criterion: "Resilient: Restart=on-failure, journal logging", weight: 25}
+  - {criterion: "Enabled at boot; survives crash (auto-restart) and reboot (verified)", weight: 25}
+  - {criterion: "Hardening directive and resource limit added; unit committed", weight: 25}

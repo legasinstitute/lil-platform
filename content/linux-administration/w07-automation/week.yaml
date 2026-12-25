@@ -1,0 +1,5 @@
+id: w07-automation
+title: {en: "W7 Automation and scheduling (weeks 13-14)"}
+missions: [m1-admin-scripting, m2-scheduling, m3-automation-project]
+check: week-check.yaml
+module_proof: true

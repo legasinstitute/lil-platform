@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "disk/partition/filesystem/mount chain explained; storage inspected (lsblk/df/du)"
+  - "Filesystem mounted; persistent mount configured (fstab)"
+  - "Disk-full situation diagnosed and fixed at the cause"
+  - "Note committed"
+rubric:
+  - {criterion: "disk/partition/filesystem/mount chain explained; storage inspected (lsblk/df/du)", weight: 25}
+  - {criterion: "Filesystem mounted; persistent mount configured (fstab)", weight: 25}
+  - {criterion: "Disk-full situation diagnosed and fixed at the cause", weight: 25}
+  - {criterion: "Note committed", weight: 25}

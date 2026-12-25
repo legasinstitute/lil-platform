@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Harden a KFL server against a recognised baseline (e.g. CIS): minimise services/packages,
+    secure access (key-only SSH, least-privilege), default-deny firewall, patching and service
+    security — noting what each step protects against and verifying the result (e.g. with a
+    before/after audit).
+deliverable:
+  en: >-
+    A committed, verified server hardening against a recognised baseline, with each step's
+    rationale and a before/after audit showing measurable improvement. Portfolio piece #28.
+questions:
+  - id: surface
+    prompt: {en: "Why minimise attack surface?"}
+    guidance: {en: "What isn't installed or exposed can't be attacked; removing unneeded packages/services and closing ports is the most effective single defence."}
+  - id: understand
+    prompt: {en: "Why understand each hardening step, not just follow a checklist?"}
+    guidance: {en: "So you apply controls sensibly for your system and know what each protects against — blind checklist-following misapplies controls and misses the intent."}
+  - id: baseline
+    prompt: {en: "What's the value of a baseline like CIS?"}
+    guidance: {en: "A vetted, comprehensive checklist of controls so you don't miss important hardening — a tested starting point you apply with understanding."}
+rubric:
+  en:
+    - "Server hardened against a recognised baseline (services, access, firewall, patching, services)"
+    - "Each step's protective purpose noted"
+    - "Hardening verified (fewer ports, no password SSH, patched)"
+    - "Before/after audit shows improvement; steps and rationale committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "nftables wiki", url: "https://wiki.nftables.org/", note: "Host firewall."}
+  - {title: "OpenSSH guidelines", url: "https://infosec.mozilla.org/guidelines/openssh", note: "SSH hardening."}
+  - {title: "CIS Benchmarks", url: "https://www.cisecurity.org/cis-benchmarks", note: "Reducing attack surface."}

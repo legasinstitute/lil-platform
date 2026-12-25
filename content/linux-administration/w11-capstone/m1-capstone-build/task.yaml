@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Provision and operate a complete production-grade KFL server integrating the whole course —
+    reproducible build, least-privilege access, an application stack over TLS with a secured
+    database, LVM storage, automated operations, tested backups and timed recovery, hardening
+    and security monitoring — fully documented with an operations/recovery runbook.
+deliverable:
+  en: >-
+    A committed, complete, production-grade KFL server (reproducible, secured, backed-up,
+    monitored, documented) operable and recoverable by another admin from the runbook. Capstone
+    deliverable, part 1.
+questions:
+  - id: standard
+    prompt: {en: "What does 'production-grade, to standard' mean here?"}
+    guidance: {en: "Reproducible, access-controlled, serving over TLS, data secured and backed up with tested recovery, hardened, monitored and documented — not individual skills but a whole operable system."}
+  - id: recoverable
+    prompt: {en: "Why must the server be reproducible and recovery-tested?"}
+    guidance: {en: "So it can be rebuilt and restored after failure within known objectives; a server you can't recover isn't production-grade however well it runs today."}
+  - id: runbook
+    prompt: {en: "Why a full operations/recovery runbook?"}
+    guidance: {en: "So another admin can operate, recover and extend the server; production systems are run by teams and can't depend on their builder's memory."}
+rubric:
+  en:
+    - "Complete server integrates build, access, stack+TLS, storage, ops, backups, hardening, monitoring"
+    - "Reproducible, recovery-tested, defensibly secured, monitored"
+    - "Fully documented (operate/recover/extend runbook)"
+    - "One production-grade extra; full build, configs, automation and docs committed"
+licence: CC-BY-SA-4.0

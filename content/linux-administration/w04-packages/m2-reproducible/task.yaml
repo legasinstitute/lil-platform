@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Make a system's software setup reproducible: script the installation and configuration
+    (idempotent where possible), prove it rebuilds an identical system on a fresh machine, and
+    document a manifest of what's installed and why.
+deliverable:
+  en: >-
+    A committed, reproducible software-setup script with a documented manifest, proven to
+    rebuild an identical system. Portfolio piece #11.
+questions:
+  - id: snowflake
+    prompt: {en: "Why are hand-built 'snowflake' systems a liability?"}
+    guidance: {en: "They're undocumented and unrepeatable, so they can't be rebuilt, replicated or recovered reliably — turning any failure into slow, risky manual work."}
+  - id: reproducible
+    prompt: {en: "What does a reproducible setup give you?"}
+    guidance: {en: "The ability to rebuild the system identically, stand up matching ones, and recover from failure fast — because the setup is defined, not improvised."}
+  - id: manifest
+    prompt: {en: "Why document a software manifest?"}
+    guidance: {en: "So the system is understandable — what's installed and why — which is essential for maintenance, security review and handover."}
+rubric:
+  en:
+    - "Installation and configuration scripted (idempotent where possible)"
+    - "Proven to rebuild an identical system on a fresh machine"
+    - "Manifest of installed software and rationale documented"
+    - "Script and manifest committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Linux man-pages (chmod/chown)", url: "https://man7.org/linux/man-pages/man1/chmod.1.html", note: "Permissions commands."}
+  - {title: "The Linux Command Line (Shotts)", url: "https://linuxcommand.org/tlcl.php", note: "Permissions chapter."}
+  - {title: "ArchWiki — File permissions", url: "https://wiki.archlinux.org/title/File_permissions_and_attributes", note: "The model in depth."}

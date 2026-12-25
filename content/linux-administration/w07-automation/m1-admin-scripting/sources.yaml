@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google Shell Style Guide", url: "https://google.github.io/styleguide/shellguide.html", note: "Robust scripts."}
+  - {title: "ShellCheck", url: "https://www.shellcheck.net/", note: "Linting scripts."}
+  - {title: "The Linux Command Line (Shotts)", url: "https://linuxcommand.org/tlcl.php", note: "Scripting."}

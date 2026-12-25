@@ -1,0 +1,5 @@
+id: w08-services
+title: {en: "W8 Running real services (weeks 15-16)"}
+missions: [m1-web-server, m2-database-logs, m3-services-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate process management: inspect running processes (owners, states, resource use),
+    control a process with the right signal (TERM/KILL/HUP), and diagnose and resolve a resource
+    problem (CPU or memory hog) — with an explanatory note.
+deliverable:
+  en: >-
+    A committed demonstration of inspecting, signalling and diagnosing processes, including
+    resolving a resource hog. Portfolio piece #7.
+questions:
+  - id: signals
+    prompt: {en: "When do you use TERM vs KILL?"}
+    guidance: {en: "TERM asks the process to shut down cleanly (try first); KILL forces it when it ignores TERM but gives no chance to clean up — a last resort."}
+  - id: diagnose
+    prompt: {en: "How do you find what's slowing a server?"}
+    guidance: {en: "Inspect processes by CPU/memory (top/htop) to find the hog, then decide whether to signal, restart or investigate it."}
+  - id: zombie
+    prompt: {en: "What is a zombie process?"}
+    guidance: {en: "A finished child not yet reaped by its parent; it holds a PID but no resources and is usually harmless unless they accumulate."}
+rubric:
+  en:
+    - "Processes inspected (owners/states/resource use)"
+    - "Correct signal used to control a process"
+    - "A resource hog diagnosed and resolved"
+    - "Note on processes/signals/diagnosis committed"
+licence: CC-BY-SA-4.0

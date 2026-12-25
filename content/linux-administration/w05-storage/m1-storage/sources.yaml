@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "ArchWiki — File systems", url: "https://wiki.archlinux.org/title/File_systems", note: "Disks, partitions, filesystems."}
+  - {title: "Linux man-pages (lsblk/df/du/fstab)", url: "https://man7.org/linux/man-pages/man5/fstab.5.html", note: "Storage tools."}
+  - {title: "Red Hat — Managing storage", url: "https://docs.redhat.com/", note: "Storage administration."}

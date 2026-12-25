@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "systemd documentation", url: "https://www.freedesktop.org/software/systemd/man/latest/", note: "systemd and systemctl."}
+  - {title: "journalctl manual", url: "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html", note: "Reading logs."}
+  - {title: "ArchWiki — systemd", url: "https://wiki.archlinux.org/title/Systemd", note: "Practical systemd."}

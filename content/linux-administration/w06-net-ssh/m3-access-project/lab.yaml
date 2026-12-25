@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Default-deny host firewall; only required ports open"
+  - "Combined with hardened key-only SSH"
+  - "Access posture documented (what's open, to whom, why)"
+  - "Tested: allowed works, rest refused (incl. stray service); committed"
+rubric:
+  - {criterion: "Default-deny host firewall; only required ports open", weight: 25}
+  - {criterion: "Combined with hardened key-only SSH", weight: 25}
+  - {criterion: "Access posture documented (what's open, to whom, why)", weight: 25}
+  - {criterion: "Tested: allowed works, rest refused (incl. stray service); committed", weight: 25}

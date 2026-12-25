@@ -1,0 +1,46 @@
+id: linux-administration
+title: {en: "Linux Administration"}
+entry: core
+weeks: 24
+owner: "Linux Administration authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group runs its services on Linux servers that are fragile, insecure and understood by nobody — hand-built boxes one failure away from disaster. Sorie Kanu, KFL's senior systems administrator in Freetown, takes you on to learn to run Linux servers properly. Week by week you administer real systems — users and permissions, processes and services, storage, networking and SSH, automation, real services, backups and recovery, hardening and monitoring — until you can provision, secure, operate, back up, monitor and defend a complete production-grade server."
+nice_work_roles: [System Administration, Linux Engineering, Infrastructure]
+welcome:
+  en: |-
+    Linux runs the internet — the servers behind almost every website, app and service.
+    Administering those servers well is a craft of its own: not just making things work, but
+    making them secure, reliable, recoverable and understood, so they keep running and can be
+    fixed, rebuilt and handed over. This course teaches that craft hands-on, by administering
+    real systems and building a server you'd be proud to run in production.
+
+    Over twenty-four weeks you join KFL's systems team under Sorie. You start with the Linux
+    system itself — the filesystem, the shell, baselining a machine — then users, groups and
+    permissions; processes and services with systemd; package management and reproducible
+    setups; storage and LVM; networking and secure SSH access; automation and scheduling;
+    running real services (a web server with TLS, a database, logs); backups and tested disaster
+    recovery; and security hardening and monitoring. You finish by provisioning, securing,
+    operating and defending a complete production-grade server.
+
+    How you learn: gentle at the start, harder each week, always hands-on — administering real
+    Linux systems (a VM or container you control) with the real tools and daemons admins use
+    (systemd, LVM, nginx, PostgreSQL, SSH, nftables, fail2ban), and always to a professional
+    standard: reproducible, secured, backed up, monitored, documented. You will build
+    automations, run services, harden servers, and — crucially — actually test your backups by
+    restoring them and time a real recovery. By the end you will have operated real servers and
+    built one to production standard, with the judgement to run systems other people depend on.
+
+    Anyone can install Linux. Few can run a server that's secure, reliable, recoverable and
+    documented — and prove it. This course makes you one of them. Let's build.
+outcomes:
+  en:
+    - "Navigate and baseline a Linux system and work fluently in the shell."
+    - "Manage users, groups and permissions with least privilege."
+    - "Run and supervise services with systemd and manage processes."
+    - "Manage software reproducibly and storage flexibly with LVM."
+    - "Secure remote access and server networking."
+    - "Automate operations and run real services (web, database) with TLS."
+    - "Design and test backups and disaster recovery, and harden and monitor servers."
+    - "Provision, secure, operate and defend a complete production-grade server."
+award: {en: "LIL Certificate: Linux Administration"}

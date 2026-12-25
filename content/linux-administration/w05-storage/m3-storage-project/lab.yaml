@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Storage layout separates root, /var and app data onto LVM volumes"
+  - "Implemented with LVM and room to grow"
+  - "Disk-usage monitoring/alerting set (warns before full)"
+  - "Layout, growth plan and sizing rationale documented; committed"
+rubric:
+  - {criterion: "Storage layout separates root, /var and app data onto LVM volumes", weight: 25}
+  - {criterion: "Implemented with LVM and room to grow", weight: 25}
+  - {criterion: "Disk-usage monitoring/alerting set (warns before full)", weight: 25}
+  - {criterion: "Layout, growth plan and sizing rationale documented; committed", weight: 25}

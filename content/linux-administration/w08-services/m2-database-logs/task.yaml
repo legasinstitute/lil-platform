@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run a database well and manage logs: install and run PostgreSQL as a service, secure it
+    (strong auth, listen only where needed, least-privilege app user), and configure log
+    rotation across services so logs stay useful and never fill the disk — with a note on
+    securing data and logs.
+deliverable:
+  en: >-
+    A committed, secured database service (least privilege, not exposed) plus log rotation that
+    keeps logs useful and bounded, with a data/log note. Portfolio piece #23.
+questions:
+  - id: secure
+    prompt: {en: "How do you secure a database on a server?"}
+    guidance: {en: "Strong authentication, listen only where needed (not the open internet), and least-privilege per-app users — so it isn't exposed and a breach is contained."}
+  - id: rotation
+    prompt: {en: "Why configure log rotation?"}
+    guidance: {en: "Logs are vital but grow unbounded and will fill the disk (taking the server down); rotation keeps recent logs useful and bounds old ones."}
+  - id: stateful
+    prompt: {en: "Why do stateful services need extra care?"}
+    guidance: {en: "Their data must be secured and backed up, and their logs managed; careless handling causes exposed databases and full-disk outages — classic self-inflicted disasters."}
+rubric:
+  en:
+    - "PostgreSQL installed and run as a service"
+    - "Secured: strong auth, listening scoped, least-privilege app user"
+    - "Log rotation configured so logs stay useful and bounded"
+    - "Data/log note; config committed"
+licence: CC-BY-SA-4.0

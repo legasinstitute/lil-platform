@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate server networking: configure a server's address/route/DNS, inspect it with ip
+    and ss (addresses, routes, listening ports), and methodically diagnose a server-side
+    connectivity problem (address/route/DNS/listening/firewall) — with an explanatory note.
+deliverable:
+  en: >-
+    A committed demonstration of configuring and diagnosing server networking, resolving a
+    connectivity problem methodically. Portfolio piece #16.
+questions:
+  - id: config
+    prompt: {en: "What does configuring a server's networking involve?"}
+    guidance: {en: "Setting its IP address, routes and DNS so it's reachable and can reach dependencies — via the distro's network configuration."}
+  - id: ss
+    prompt: {en: "What does ss show and why is it useful?"}
+    guidance: {en: "Listening ports and active connections — so you can confirm a service is actually listening and see what's connected, key for troubleshooting and security."}
+  - id: method
+    prompt: {en: "How do you diagnose 'the server can't connect'?"}
+    guidance: {en: "Work outward: address, route, DNS resolution, is the service listening, is a firewall blocking — methodically, isolating the layer at fault."}
+rubric:
+  en:
+    - "Server networking configured (address/route/DNS)"
+    - "Inspected with ip and ss (addresses/routes/listening ports)"
+    - "Server-side connectivity problem diagnosed methodically"
+    - "Note committed"
+licence: CC-BY-SA-4.0
