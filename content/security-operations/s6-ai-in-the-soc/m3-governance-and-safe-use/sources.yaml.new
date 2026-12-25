@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
+references:
+  - {title: "NIST AI Risk Management Framework (AI RMF 1.0)", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "Governing AI use in security operations."}

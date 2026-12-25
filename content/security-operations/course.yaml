@@ -6,6 +6,15 @@ owner: "SOC authors (to be appointed)"
 review_date: 2027-12-01
 story:
   en: "You join the KFL Security Operations Centre in Nairobi under SOC lead Wanjiru Kamau. KFL now runs offices in Freetown, Accra, Lagos and Nairobi. Every week the attacker hidden in the data gets a little smarter."
+welcome:
+  en: |-
+    A Security Operations Centre is where an organisation finds out it is being attacked — and decides what to do about it. This course trains you for the defender's seat: not scanning headlines about hackers, but reading the actual evidence they leave in logs and network traffic, catching them, and running the response. It is one of the most in-demand roles in security, and it rewards people who are calm, methodical and honest about what the evidence does and does not show.
+
+    Over twenty-four teaching weeks plus a four-week enterprise residency, you work in KFL's SOC as the attacker in the data gets smarter each week. You learn to collect and query Windows, Linux, network and cloud logs; investigate traffic with Zeek and Wireshark; write, test and tune detection rules in Sigma mapped to MITRE ATT&CK; triage alerts and run the full incident lifecycle with a written report and timeline; hunt on a hypothesis and use threat intelligence; and use AI in the SOC without trusting it blindly. The residency puts you through four real incident waves — a phishing wave, insider data theft, an acquired network, cloud abuse — and ends with a live defence.
+
+    How you learn: every lesson is real evidence you query and judge, mapped to the same ATT&CK techniques and Sigma/NIST practices professional SOCs use. You produce detections, incident reports, hunt reports — the exact artifacts the job runs on — and you always separate what the evidence shows from what you infer.
+
+    Attackers only have to be right once; defenders have to be right, calmly, every day. Let's make you that defender.
 nice_work_roles: [Defensive Cybersecurity, Incident Response, Threat Analysis]
 outcomes:
   en:
