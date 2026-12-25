@@ -1,3 +1,5 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-adapted_concepts: ["CISA phishing guidance (US government work, public domain)"]
+references:
+  - {title: "CISA/NSA/FBI/MS-ISAC — Phishing Guidance: Stopping the Attack Cycle at Phase One", url: "https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one", note: "Phishing as the primary initial-access vector; signs and mitigations."}
+  - {title: "CISA — Teach employees to avoid phishing / report it", url: "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing", note: "Recognise and report; don't engage with the message's own links/numbers."}

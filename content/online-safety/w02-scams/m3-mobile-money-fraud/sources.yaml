@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "Current guidance from Sierra Leone mobile money providers and Bank of Sierra Leone on fraud reporting, before release."
+references:
+  - {title: "GSMA — Scam advice: mobile money abuse", url: "https://www.gsma.com/solutions-and-impact/technologies/security/scams/scam-advice-mobile-money-abuse/", note: "Fake agent / false transfer / PIN request pattern; real agents never need your PIN."}
+  - {title: "GSMA — Mobile money fraud typologies (2024)", url: "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/mobile-money/", note: "Social engineering, SIM swap, SMS fraud and identity theft in mobile money, with mitigations."}
+  - {title: "GSMA — Mitigating common fraud risks: best practices for the mobile money industry", url: "https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/wp-content/uploads/2019/12/Mitigating-common-fraud-risks-best-practices-for-the-mobile-money-industry.pdf", note: "Social engineering as the main initiation of mobile-money fraud."}

@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    For a set of mobile-money scenarios (wrong-transfer SMS, 'customer care' PIN request, fake agent,
+    SIM-swap signs), name the fraud and the exact move that stops it. Then harden your own wallet: a
+    PIN nobody else knows, a SIM PIN, the provider app's own lock if available, and the provider's
+    OFFICIAL customer-care number saved from the SIM pack/official site. Write the fast-report steps to
+    follow in the first minutes if money leaves your wallet wrongly.
+deliverable:
+  en: >-
+    Your scenario answers (fraud + defence each), a note confirming your wallet hardening (PIN set,
+    SIM PIN, app lock, official number saved — no PINs written down), and your report-fast checklist,
+    in Documents/LIL.
+questions:
+  - id: pin
+    prompt: {en: "'Customer care' calls and asks for your PIN (or to read a confirmation code to 'reverse a transfer'). Why is this always a scam?"}
+    guidance: {en: "Real providers/agents never need your PIN or a confirmation code; the code/PIN gives them access to move your funds. Verify only in the official app/USSD, never via the caller."}
+  - id: wrongtransfer
+    prompt: {en: "A message says money arrived by mistake and asks you to send it back. How do you check, and who actually reverses a real mistaken transfer?"}
+    guidance: {en: "Check the real balance in the app/USSD (not the SMS); if money genuinely arrived in error the PROVIDER reverses it, not you — so don't send anything."}
+  - id: report
+    prompt: {en: "Money left your wallet wrongly. What are your first steps, and why does speed matter?"}
+    guidance: {en: "Call the provider's official number immediately with the transaction ID (fast reports can freeze the receiving wallet), then police/cybercrime, and keep screenshots."}
+rubric:
+  en:
+    - "Each scenario correctly named with its defeating move"
+    - "Wallet hardened: PIN, SIM PIN, app lock, official number saved (no PINs recorded)"
+    - "Report-fast checklist is correct and ordered (provider first, with transaction ID)"
+    - "Understands provider-reverses-mistakes and never-share-PIN/code"
+licence: CC-BY-SA-4.0

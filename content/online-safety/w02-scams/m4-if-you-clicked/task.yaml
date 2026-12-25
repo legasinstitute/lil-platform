@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Build your personal incident playbook and prove you can run it. For each incident type (typed a
+    password into a fake page; opened an attachment/installed something; shared an MFA code or approved
+    a prompt; sent money or a PIN; just clicked, typed nothing), write the correct FIRST-30-MINUTES
+    steps in order. Then pick one of your own accounts and run the recovery checks: review active
+    sessions and sign-in activity, confirm recovery email/phone and MFA are unchanged, and check for
+    any forwarding rules or connected apps you did not add.
+deliverable:
+  en: >-
+    Your first-30-minutes playbook (five incident types, steps in order) and a short record of the
+    recovery checks you ran on one account and what you found, in Documents/LIL.
+questions:
+  - id: order
+    prompt: {en: "You typed your password into a fake page. What is the exact order of your first actions, and why that order?"}
+    guidance: {en: "From a safe device: change that password (and anywhere reused), sign out of all sessions, verify MFA + recovery email/phone weren't changed, then report. Order limits the attacker's window and stops re-entry."}
+  - id: persistence
+    prompt: {en: "After the immediate steps, what hidden changes do attackers leave to get back in, and where do you look?"}
+    guidance: {en: "New forwarding rules/filters, added recovery options, connected apps/app passwords. Check email rules, account security/recovery settings and connected apps."}
+  - id: report
+    prompt: {en: "Why report immediately even if you feel embarrassed, and what evidence should you preserve?"}
+    guidance: {en: "Fast reporting limits damage and protects others; keep the message, screenshots and times, and don't delete the phishing email before IT sees it. Anyone can be fooled — reporting is the professional move."}
+rubric:
+  en:
+    - "First-30-minutes steps correct and correctly ordered for all five incident types"
+    - "Recovery checks actually run on a real account (sessions, recovery options, forwarding rules, connected apps)"
+    - "Understands attacker persistence and evidence preservation"
+    - "Report-without-shame reasoning is sound"
+licence: CC-BY-SA-4.0

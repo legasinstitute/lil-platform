@@ -65,6 +65,10 @@ Your aunt received "Hi Auntie, it's Fatu, my phone fell in water, this is my new
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: identify the pattern in a set of SMS/WhatsApp scam messages, lock your own WhatsApp with two-step verification, and write the safe reply to a 'friend' asking for money or a code.
+
 ## Workplace note
 
 Companies are moving away from SMS codes for staff logins because of smishing and SIM swap. If a work account sends you a code you did not request, someone is trying to sign in as you: report it.

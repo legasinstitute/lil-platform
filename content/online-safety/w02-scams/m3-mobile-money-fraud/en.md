@@ -66,6 +66,10 @@ A driver's phone has had "no service" for three hours, while other phones next t
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: name the fraud in each mobile-money scenario, harden your own wallet (PIN, SIM PIN, app lock, saved official number), and write the fast-report steps if money leaves wrongly.
+
 ## Workplace note
 
 Businesses paying staff or suppliers by mobile money should require two people to approve large or new-recipient payments and confirm changes to payee numbers by phone. Mobile money providers and regulators publish fraud guidance; use the official version for your country when you teach others.

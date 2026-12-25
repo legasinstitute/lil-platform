@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Work a set of SMS/WhatsApp scam messages (from the kit or screenshots you've received). For each,
+    name the pattern (parcel fee, prize/job, 'new number' family, account/verification, the code
+    request) and the one move that defeats it. Secure your OWN WhatsApp: turn on two-step verification
+    (Settings > Account). Then write the safe reply to a 'family member on a new number' asking for
+    money, and explain the code-forwarding trap in one line a non-technical person will remember.
+deliverable:
+  en: >-
+    Your classified message list (pattern + defence for each), a screenshot that WhatsApp two-step
+    verification is on, and your safe-reply text, in Documents/LIL.
+questions:
+  - id: code
+    prompt: {en: "Someone messages 'I sent you a code by mistake, please forward it.' What is that code really, and what do you do?"}
+    guidance: {en: "It's the verification code to register YOUR account on a new phone; forwarding it hands your WhatsApp to the attacker, who then targets your contacts. Never share a code; two-step verification adds a PIN that blocks the takeover."}
+  - id: family
+    prompt: {en: "A 'family member on a new number' urgently needs money. How do you verify before doing anything?"}
+    guidance: {en: "Call the OLD number, or ask something only the real person would know; never send money or codes on the strength of an urgent text."}
+  - id: links
+    prompt: {en: "Why are links in unexpected texts especially dangerous on a phone, and what do you do instead of tapping?"}
+    guidance: {en: "Phones hide the real address and people read on the move; go to the official app/website yourself rather than tapping the link."}
+rubric:
+  en:
+    - "Each message correctly classified with its defeating move"
+    - "WhatsApp two-step verification turned on (evidenced)"
+    - "Safe reply verifies identity via a trusted channel; no money/codes sent"
+    - "Code-forwarding takeover explained correctly and memorably"
+licence: CC-BY-SA-4.0

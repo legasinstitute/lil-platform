@@ -65,6 +65,10 @@ A colleague whispers that she sent her bank details to a fake "HR" form yesterda
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: for each incident type, write the correct first-30-minutes steps in order, then run the recovery checks (sessions, recovery options, forwarding rules) on one of your own accounts.
+
 ## Workplace note
 
 Good organisations have a no-blame reporting culture for security mistakes, because hidden incidents cause the most damage. Many data protection laws require organisations to report serious personal data breaches to a regulator within a short deadline (72 hours under the GDPR), which is only possible if staff report quickly.
