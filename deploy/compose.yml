@@ -91,6 +91,12 @@ services:
       - ../identity/brand:/web/dist/custom:ro
     ports:
       - "127.0.0.1:${AUTHENTIK_LOCAL_PORT:-9000}:9000"
+    healthcheck:
+      test: ["CMD", "ak", "healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
 
   authentik-worker:
     image: ghcr.io/goauthentik/server:2026.8.7
@@ -100,6 +106,10 @@ services:
     environment: *ak_env
     depends_on:
       postgres: {condition: service_healthy}
+      # Start only after the server is healthy: both mount ak-data and the server's entrypoint
+      # creates the /data/media symlink first, avoiding a TOCTOU race that intermittently failed
+      # container start with "symlink ... file exists".
+      authentik-server: {condition: service_healthy}
     volumes:
       - ak-data:/data
       - ../identity/blueprints:/blueprints/custom:ro
