@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Connected IoT device senses, publishes over MQTT, subscribes to and acts on commands"
+  - "IoT realities handled (reconnect, efficient comms, sleep if applicable)"
+  - "Reliable participant in a larger system"
+  - "Remote command and drop-recovery demonstrated; device and docs committed"
+rubric:
+  - {criterion: "Connected IoT device senses, publishes over MQTT, subscribes to and acts on commands", weight: 25}
+  - {criterion: "IoT realities handled (reconnect, efficient comms, sleep if applicable)", weight: 25}
+  - {criterion: "Reliable participant in a larger system", weight: 25}
+  - {criterion: "Remote command and drop-recovery demonstrated; device and docs committed", weight: 25}

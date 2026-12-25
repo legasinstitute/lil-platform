@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MicroPython — Pin interrupts", url: "https://docs.micropython.org/en/latest/library/machine.Pin.html", note: "Interrupts."}
+  - {title: "Non-blocking timing (millis pattern)", url: "https://learn.sparkfun.com/", note: "Avoiding blocking."}
+  - {title: "Interrupts (concept)", url: "https://en.wikipedia.org/wiki/Interrupt", note: "How interrupts work."}

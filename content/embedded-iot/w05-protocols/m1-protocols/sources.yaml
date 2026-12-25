@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "I2C / SPI / UART (overviews)", url: "https://learn.sparkfun.com/tutorials/i2c", note: "Common protocols."}
+  - {title: "MicroPython — I2C/SPI/UART", url: "https://docs.micropython.org/en/latest/library/machine.I2C.html", note: "Protocol APIs."}
+  - {title: "Choosing a protocol", url: "https://learn.sparkfun.com/", note: "Protocol trade-offs."}

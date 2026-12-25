@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MQTT — specification/overview", url: "https://mqtt.org/", note: "The MQTT protocol."}
+  - {title: "MicroPython — umqtt", url: "https://github.com/micropython/micropython-lib/tree/master/micropython/umqtt.simple", note: "MQTT on a device."}
+  - {title: "MQTT publish/subscribe", url: "https://www.hivemq.com/mqtt/", note: "Pub/sub and brokers."}

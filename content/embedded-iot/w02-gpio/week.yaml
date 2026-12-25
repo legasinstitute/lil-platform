@@ -1,0 +1,5 @@
+id: w02-gpio
+title: {en: "W2 MicroPython and the microcontroller (weeks 3-4)"}
+missions: [m1-digital-io, m2-analog-pwm, m3-io-project]
+check: week-check.yaml
+module_proof: true

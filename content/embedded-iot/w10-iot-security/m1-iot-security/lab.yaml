@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Why IoT security is uniquely hard explained"
+  - "Device credentials secured (no default/hardcoded; unique, changeable, out of code)"
+  - "Communication secured (encryption in transit; device/backend authentication)"
+  - "Why default/hardcoded passwords are catastrophic; secured device committed"
+rubric:
+  - {criterion: "Why IoT security is uniquely hard explained", weight: 25}
+  - {criterion: "Device credentials secured (no default/hardcoded; unique, changeable, out of code)", weight: 25}
+  - {criterion: "Communication secured (encryption in transit; device/backend authentication)", weight: 25}
+  - {criterion: "Why default/hardcoded passwords are catastrophic; secured device committed", weight: 25}

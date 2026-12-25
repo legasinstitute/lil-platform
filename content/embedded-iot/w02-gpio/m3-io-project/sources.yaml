@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Wokwi", url: "https://docs.wokwi.com/", note: "Building/simulating the device."}
+  - {title: "MicroPython — ADC/PWM/Pin", url: "https://docs.micropython.org/", note: "Digital and analog I/O."}
+  - {title: "Embedded device design", url: "https://learn.sparkfun.com/", note: "Combining sensing and actuation."}

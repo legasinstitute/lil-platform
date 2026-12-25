@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build an IoT dashboard visualising your device(s)' data: live values and historical trends,
+    clear (good data-visualisation, important state at a glance) and actionable (surfaces what
+    needs attention — offline, out-of-range) — with a note on what it shows and why, and why
+    showing both live and history matters.
+deliverable:
+  en: >-
+    A committed IoT dashboard visualising live and historical device data clearly and
+    actionably. Portfolio piece #23.
+questions:
+  - id: dashboard
+    prompt: {en: "Why does IoT need a dashboard?"}
+    guidance: {en: "Telemetry is only valuable when people can see and act on it; a dashboard turns raw readings into understandable, actionable insight — where IoT delivers value."}
+  - id: liveandhistory
+    prompt: {en: "Why show both live values and history?"}
+    guidance: {en: "Live shows the current state (act now if a reading is bad); history shows trends and patterns (spot developing problems) — both are needed for real insight."}
+  - id: actionable
+    prompt: {en: "What makes a dashboard actionable?"}
+    guidance: {en: "It surfaces what needs attention (a device offline, a reading out of range) clearly, so people act on problems rather than just watching numbers."}
+rubric:
+  en:
+    - "IoT dashboard visualises live values and historical trends"
+    - "Clear (good data-visualisation, important state at a glance)"
+    - "Actionable (surfaces offline/out-of-range)"
+    - "Why live+history matters explained; dashboard and note committed"
+licence: CC-BY-SA-4.0

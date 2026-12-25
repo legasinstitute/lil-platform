@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Why deployed devices need updates and why secure updating is hard explained"
+  - "Secure OTA (verify genuine/signed before install) explained"
+  - "Device lifecycle (updatable, manageable, retireable by design) reasoned about"
+  - "Why insecure updates are worse than none; write-up (and any design) committed"
+rubric:
+  - {criterion: "Why deployed devices need updates and why secure updating is hard explained", weight: 25}
+  - {criterion: "Secure OTA (verify genuine/signed before install) explained", weight: 25}
+  - {criterion: "Device lifecycle (updatable, manageable, retireable by design) reasoned about", weight: 25}
+  - {criterion: "Why insecure updates are worse than none; write-up (and any design) committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Add a watchdog timer to a device (pet it in normal operation, let it reset on a hang) and
+    demonstrate it recovering the device from a simulated hang, and design failsafe behaviour
+    (outputs go to a safe state on fault) — with a note explaining the difference between a
+    watchdog and failsafe design and why you need both.
+deliverable:
+  en: >-
+    A committed device with a watchdog (recovers from a hang, demonstrated) and failsafe
+    behaviour (fails safely), with an explanatory note. Portfolio piece #26.
+questions:
+  - id: watchdog
+    prompt: {en: "What does a watchdog timer do?"}
+    guidance: {en: "It resets the device unless the code regularly pets it; if the code hangs and stops petting it, the watchdog times out and reboots the device automatically — recovering from a hang with no human."}
+  - id: failsafe
+    prompt: {en: "What is failsafe design?"}
+    guidance: {en: "Designing so that if the device fails, its outputs go to a safe state (valve closes, heater off), not a dangerous one — so a fault causes no harm."}
+  - id: both
+    prompt: {en: "Why do you need both?"}
+    guidance: {en: "A watchdog recovers from a hang but doesn't make the fault state safe; failsafe design makes faults safe but doesn't recover a hang — together they give dependable recovery AND safety."}
+rubric:
+  en:
+    - "Watchdog timer added (petted normally, resets on hang)"
+    - "Recovery from a simulated hang demonstrated"
+    - "Failsafe behaviour designed (outputs to safe state on fault)"
+    - "Watchdog-vs-failsafe difference and why both explained; device committed"
+licence: CC-BY-SA-4.0

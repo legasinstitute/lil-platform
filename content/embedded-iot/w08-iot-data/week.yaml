@@ -1,0 +1,5 @@
+id: w08-iot-data
+title: {en: "W8 IoT data and dashboards (weeks 15-16)"}
+missions: [m1-telemetry, m2-dashboards, m3-iot-data-project]
+check: week-check.yaml
+module_proof: true

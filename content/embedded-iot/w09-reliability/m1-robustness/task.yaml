@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write robust firmware for a device: defensively handle errors (failed sensor reads, network
+    timeouts), validate data/input (handle bad/out-of-range readings, don't act blindly), and
+    recover from faults (return to a working state rather than hang/crash) — with a note on the
+    reliability measures and an example of a failure the firmware survives.
+deliverable:
+  en: >-
+    A committed robust firmware (defensive error handling, data validation, fault recovery) that
+    keeps running despite failures. Portfolio piece #25.
+questions:
+  - id: unattended
+    prompt: {en: "Why does firmware robustness matter so much?"}
+    guidance: {en: "Devices run unattended in the field; a crash needing a manual reboot can be a failure lasting until someone physically visits, so the firmware must keep running or recover."}
+  - id: defensive
+    prompt: {en: "What makes firmware defensive?"}
+    guidance: {en: "It handles errors (failed reads, timeouts) without crashing, validates data so glitches don't cause bad actions, and recovers from faults to a working state — assuming anything that can fail will."}
+  - id: recover
+    prompt: {en: "Why is fault recovery important?"}
+    guidance: {en: "If something goes wrong, returning to a working state (rather than hanging dead) keeps the device functional unattended — the difference between a brief glitch and a dead device."}
+rubric:
+  en:
+    - "Robust firmware handles errors defensively (failed reads, timeouts)"
+    - "Data/input validated (bad/out-of-range handled, not acted on blindly)"
+    - "Fault recovery (returns to working state, not hang/crash)"
+    - "A survived-failure example and reliability note; firmware committed"
+licence: CC-BY-SA-4.0

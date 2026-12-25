@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MicroPython — machine.Pin (pull)", url: "https://docs.micropython.org/en/latest/library/machine.Pin.html", note: "Pull resistors."}
+  - {title: "Debouncing (concept)", url: "https://docs.wokwi.com/", note: "Handling button bounce."}
+  - {title: "MicroPython docs", url: "https://docs.micropython.org/", note: "Writing for hardware."}

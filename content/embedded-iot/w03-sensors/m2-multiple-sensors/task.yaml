@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Read multiple sensors together in the simulator, combine their readings into a meaningful
+    decision (basic sensor fusion), and manage timing/resources so the device stays responsive —
+    explaining why combining two sensors can beat either alone.
+deliverable:
+  en: >-
+    A committed program reading multiple sensors and combining them into a decision, with
+    responsive timing and a fusion rationale. Portfolio piece #8.
+questions:
+  - id: combine
+    prompt: {en: "Why combine multiple sensors?"}
+    guidance: {en: "Decisions often depend on several inputs, and combining readings (basic sensor fusion) is more robust than relying on any single sensor — enabling better decisions about the real situation."}
+  - id: timing
+    prompt: {en: "Why does timing matter with multiple sensors?"}
+    guidance: {en: "Some sensors are slow; you can't block on one and miss others, so you schedule reads sensibly to keep the device responsive while reading everything it needs."}
+  - id: robust
+    prompt: {en: "How can two sensors give a more reliable decision than one?"}
+    guidance: {en: "Each sensor has limits/noise; combining them (e.g. requiring hot AND present) cross-checks and reduces false decisions a single sensor would make."}
+rubric:
+  en:
+    - "Multiple sensors read together"
+    - "Readings combined into a meaningful decision (basic fusion)"
+    - "Timing/resources managed so the device stays responsive"
+    - "Why combining beats single-sensor explained; program and note committed"
+licence: CC-BY-SA-4.0

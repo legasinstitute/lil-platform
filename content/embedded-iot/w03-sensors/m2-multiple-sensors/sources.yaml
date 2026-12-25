@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Sensor fusion (concept)", url: "https://en.wikipedia.org/wiki/Sensor_fusion", note: "Combining sensors."}
+  - {title: "MicroPython — scheduling reads", url: "https://docs.micropython.org/", note: "Non-blocking reads."}
+  - {title: "Embedded sensing design", url: "https://learn.sparkfun.com/", note: "Multiple sensors."}

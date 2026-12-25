@@ -1,0 +1,5 @@
+id: w10-iot-security
+title: {en: "W10 Security for IoT (weeks 19-20)"}
+missions: [m1-iot-security, m2-updates, m3-iot-security-project]
+check: week-check.yaml
+module_proof: true

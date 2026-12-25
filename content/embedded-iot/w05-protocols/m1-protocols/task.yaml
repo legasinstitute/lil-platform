@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain the common embedded protocols (I2C, SPI, UART — how each works, wiring, trade-offs),
+    interface a device over a protocol in the simulator (e.g. a sensor or display over I2C/SPI),
+    and explain when each protocol is the right choice — including how I2C lets several devices
+    share two wires via addressing.
+deliverable:
+  en: >-
+    A committed program interfacing a device over a protocol, with a clear explanation and
+    comparison of I2C/SPI/UART. Portfolio piece #13.
+questions:
+  - id: protocols
+    prompt: {en: "What do I2C, SPI and UART each do?"}
+    guidance: {en: "I2C: many devices on two shared wires, addressed by ID; SPI: faster, more wires, one device selected at a time; UART: simple point-to-point serial between two devices."}
+  - id: choose
+    prompt: {en: "How do you choose a protocol?"}
+    guidance: {en: "I2C for several devices on few pins at moderate speed, SPI when you need speed (displays, fast sensors), UART for simple point-to-point (modules, GPS, debugging)."}
+  - id: i2caddr
+    prompt: {en: "How does I2C share two wires among devices?"}
+    guidance: {en: "Each device has an address; the master talks to one at a time by address on the shared bus, so many devices coexist on just two wires."}
+rubric:
+  en:
+    - "I2C, SPI and UART explained (how each works, wiring, trade-offs)"
+    - "A device interfaced over a protocol in the simulator"
+    - "When each protocol is right explained"
+    - "I2C addressing explained; program and comparison note committed"
+licence: CC-BY-SA-4.0

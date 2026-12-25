@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a feedback control loop in the simulator that drives an actuator toward a target using
+    sensor feedback (sense, compare to target, act to reduce the difference), using on/off
+    control with hysteresis (or simple proportional control) to avoid rapid switching, and show
+    it holding near target despite disturbances — explaining why hysteresis is needed.
+deliverable:
+  en: >-
+    A committed feedback control loop holding a value near a target via sensor feedback, with a
+    feedback-control note. Portfolio piece #11.
+questions:
+  - id: feedback
+    prompt: {en: "What is feedback control?"}
+    guidance: {en: "Sensing a value, comparing it to a target, and acting to reduce the difference — continuously — so the system reaches and holds the goal despite disturbances."}
+  - id: hysteresis
+    prompt: {en: "Why is hysteresis needed in on/off control?"}
+    guidance: {en: "Without a dead-band, the actuator switches rapidly on and off right at the target (chattering); hysteresis gives margin so it switches cleanly and doesn't flicker."}
+  - id: powerful
+    prompt: {en: "Why is closing the loop powerful?"}
+    guidance: {en: "Sense-compare-act-with-feedback is the heart of countless embedded systems (thermostats, cruise control, robotics); it lets a device actively maintain a goal, not just react once."}
+rubric:
+  en:
+    - "Feedback control loop built (sense/compare/act toward a target)"
+    - "On/off with hysteresis (or proportional) avoids rapid switching"
+    - "Holds near target despite disturbances (shown)"
+    - "Why hysteresis is needed explained; control program and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MicroPython — low-power / deep sleep", url: "https://docs.micropython.org/en/latest/esp32/quickref.html#deep-sleep-mode", note: "Sleep modes."}
+  - {title: "Embedded power management", url: "https://learn.sparkfun.com/", note: "Battery/efficiency design."}
+  - {title: "IoT power design", url: "https://www.nordicsemi.com/", note: "Low-power IoT."}

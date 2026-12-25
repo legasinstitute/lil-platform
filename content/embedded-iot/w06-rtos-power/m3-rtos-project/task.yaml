@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a device in simulation that is both responsive (interrupts, non-blocking timing) and
+    power-efficient (sleeps when idle), waking immediately on events/timer to do brief work then
+    sleeping again, and demonstrate both properties (catches events promptly, spends most time
+    asleep) — explaining how wake-on-interrupt resolves the sleep-vs-responsiveness tension.
+deliverable:
+  en: >-
+    A committed responsive-and-efficient device (wakes instantly on events, sleeps otherwise),
+    demonstrating both properties. Portfolio piece #18.
+questions:
+  - id: both
+    prompt: {en: "Why do real IoT devices need responsiveness AND efficiency?"}
+    guidance: {en: "They must react instantly to events yet last a long time on a battery; a device that is only one or the other either misses events or drains fast."}
+  - id: tension
+    prompt: {en: "How does waking on interrupts resolve the tension?"}
+    guidance: {en: "The device sleeps (efficient) but an interrupt wakes it immediately for an event (responsive) — so it reacts instantly despite being asleep most of the time."}
+  - id: mature
+    prompt: {en: "Why is this mature embedded design?"}
+    guidance: {en: "Balancing instant reaction with low power via wake-on-interrupt is exactly what makes remote battery IoT devices viable — the real-world combination that matters."}
+rubric:
+  en:
+    - "Device responsive (interrupts, non-blocking timing) and power-efficient (sleeps when idle)"
+    - "Wakes immediately on events/timer, does brief work, sleeps again"
+    - "Both demonstrated (catches events promptly, mostly asleep)"
+    - "Wake-on-interrupt resolves tension explained; device and docs committed"
+licence: CC-BY-SA-4.0

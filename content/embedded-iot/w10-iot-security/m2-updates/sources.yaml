@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Secure firmware updates / OTA", url: "https://www.nist.gov/", note: "Secure updates."}
+  - {title: "Code signing (concept)", url: "https://en.wikipedia.org/wiki/Code_signing", note: "Verifying updates."}
+  - {title: "IoT device lifecycle", url: "https://owasp.org/www-project-internet-of-things/", note: "Manageable devices."}

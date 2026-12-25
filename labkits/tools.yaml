@@ -474,6 +474,23 @@ tools:
       \ \u2014 never real money or real card data."
     verify: python3 -c "import stripe, httpx, fastapi, pydantic, psycopg"
     verify_windows: py -c "import stripe, httpx, fastapi, pydantic, psycopg"
+  pip-embedded:
+    name: Python embedded/IoT packages
+    purpose: talk to microcontrollers and build the IoT backend/dashboard (device tooling, MQTT, telemetry store, dashboard)
+    pip: mpremote==1.24.1 esptool==4.8.1 paho-mqtt==2.1.0 fastapi==0.122.0 uvicorn==0.40.0 influxdb-client==1.48.0
+      pytest==8.4.2
+    note: "Inside a virtual environment. The microcontroller work runs in the free Wokwi browser simulator (no hardware needed); these packages are for the host tooling, MQTT and the IoT backend/dashboard."
+    verify: python3 -c "import mpremote, esptool, paho.mqtt.client, fastapi"
+    verify_windows: py -c "import mpremote, esptool, paho.mqtt.client, fastapi"
+  mosquitto:
+    name: Eclipse Mosquitto (MQTT broker)
+    purpose: run a local MQTT broker so IoT devices can publish and subscribe
+    apt: mosquitto mosquitto-clients
+    brew: mosquitto
+    winget: EclipseFoundation.Mosquitto
+    note: "A lightweight MQTT broker for local IoT development. Devices publish telemetry and subscribe to commands through it."
+    verify: mosquitto -h
+    version_re: "version ([0-9.]+)"
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -777,3 +794,16 @@ courses:
       - postgresql
       w04:
       - docker
+  embedded-iot:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - python
+    - pip-embedded
+    - github
+    later:
+      w07:
+      - mosquitto

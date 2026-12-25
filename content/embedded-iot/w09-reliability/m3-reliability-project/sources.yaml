@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Embedded reliability engineering", url: "https://barrgroup.com/", note: "Field-ready firmware."}
+  - {title: "MicroPython — WDT + exception handling", url: "https://docs.micropython.org/", note: "Robustness + watchdog."}
+  - {title: "Fault injection testing", url: "https://en.wikipedia.org/wiki/Fault_injection", note: "Proving reliability."}

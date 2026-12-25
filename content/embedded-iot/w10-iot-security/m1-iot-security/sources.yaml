@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — IoT Top 10", url: "https://owasp.org/www-project-internet-of-things/", note: "IoT security risks."}
+  - {title: "IoT security essentials", url: "https://www.nist.gov/itl/applied-cybersecurity/nist-cybersecurity-iot-program", note: "Securing devices."}
+  - {title: "Secure MQTT / TLS", url: "https://www.hivemq.com/mqtt-security-fundamentals/", note: "Encrypted IoT comms."}

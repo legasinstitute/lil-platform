@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Wokwi", url: "https://docs.wokwi.com/", note: "Building/simulating the device."}
+  - {title: "Control theory basics (PID)", url: "https://en.wikipedia.org/wiki/PID_controller", note: "Feedback control."}
+  - {title: "Automation / robotics intro", url: "https://learn.sparkfun.com/", note: "Self-controlling devices."}

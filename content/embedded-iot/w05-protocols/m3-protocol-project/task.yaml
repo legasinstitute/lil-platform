@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a device in simulation that integrates several components over protocols (e.g. sensors
+    + a display + maybe an actuator) into one coherent working device (e.g. a weather station),
+    using each correctly via its library/datasheet, managing the buses (addressing/timing),
+    structured as a clean embedded loop — with clear, usable display output.
+deliverable:
+  en: >-
+    A committed multi-component device integrating sensors/display/actuators over protocols into
+    a coherent, usable device. Portfolio piece #15.
+questions:
+  - id: integration
+    prompt: {en: "What's the challenge in a multi-component device?"}
+    guidance: {en: "Integration: multiple devices on the buses (addressing, timing, resources), each used correctly via its library/datasheet, and a clean program structure that makes them work together."}
+  - id: realproduct
+    prompt: {en: "Why is this what real embedded products are?"}
+    guidance: {en: "Almost every embedded product is a microcontroller orchestrating several peripherals (sensors, displays, actuators); building one from real parts is the core of embedded engineering."}
+  - id: output
+    prompt: {en: "Why does clear display output matter?"}
+    guidance: {en: "It makes the device usable on its own, presenting readings/status to a person without needing a separate computer — a mark of a finished, real device."}
+rubric:
+  en:
+    - "Several components integrated over protocols into one device"
+    - "Each used correctly via library/datasheet; buses managed (addressing/timing)"
+    - "Coherent working device (clean embedded loop)"
+    - "Clear usable display output; device and documentation committed"
+licence: CC-BY-SA-4.0

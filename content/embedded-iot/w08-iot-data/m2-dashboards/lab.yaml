@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "IoT dashboard visualises live values and historical trends"
+  - "Clear (good data-visualisation, important state at a glance)"
+  - "Actionable (surfaces offline/out-of-range)"
+  - "Why live+history matters explained; dashboard and note committed"
+rubric:
+  - {criterion: "IoT dashboard visualises live values and historical trends", weight: 25}
+  - {criterion: "Clear (good data-visualisation, important state at a glance)", weight: 25}
+  - {criterion: "Actionable (surfaces offline/out-of-range)", weight: 25}
+  - {criterion: "Why live+history matters explained; dashboard and note committed", weight: 25}

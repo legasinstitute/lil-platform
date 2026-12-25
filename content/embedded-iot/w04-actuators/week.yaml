@@ -1,0 +1,5 @@
+id: w04-actuators
+title: {en: "W4 Actuators and control (weeks 7-8)"}
+missions: [m1-actuators, m2-control-loops, m3-control-project]
+check: week-check.yaml
+module_proof: true

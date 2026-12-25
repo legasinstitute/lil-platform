@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Watchdog timer added (petted normally, resets on hang)"
+  - "Recovery from a simulated hang demonstrated"
+  - "Failsafe behaviour designed (outputs to safe state on fault)"
+  - "Watchdog-vs-failsafe difference and why both explained; device committed"
+rubric:
+  - {criterion: "Watchdog timer added (petted normally, resets on hang)", weight: 25}
+  - {criterion: "Recovery from a simulated hang demonstrated", weight: 25}
+  - {criterion: "Failsafe behaviour designed (outputs to safe state on fault)", weight: 25}
+  - {criterion: "Watchdog-vs-failsafe difference and why both explained; device committed", weight: 25}

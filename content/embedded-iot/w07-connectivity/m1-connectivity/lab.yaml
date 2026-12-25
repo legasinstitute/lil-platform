@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Device connected to WiFi (credentials as secrets, not hardcoded)"
+  - "Network request made (send a reading or fetch data)"
+  - "Connectivity realities handled (reconnect on drop)"
+  - "Why reconnection matters explained; program and note committed"
+rubric:
+  - {criterion: "Device connected to WiFi (credentials as secrets, not hardcoded)", weight: 25}
+  - {criterion: "Network request made (send a reading or fetch data)", weight: 25}
+  - {criterion: "Connectivity realities handled (reconnect on drop)", weight: 25}
+  - {criterion: "Why reconnection matters explained; program and note committed", weight: 25}

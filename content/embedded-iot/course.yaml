@@ -1,0 +1,49 @@
+id: embedded-iot
+title: {en: "Embedded Systems and IoT"}
+entry: core
+weeks: 24
+owner: "Embedded and IoT authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group wants smart devices — cold-chain monitors for delivery vans, sensors across its warehouses, trackers that report from the field. Alusine Bah, an embedded and IoT engineer in Freetown, takes you on to learn to build them. Week by week you build real embedded and IoT devices — entirely in a free online simulator, so no hardware is needed — from blinking an LED to a complete, connected, reliable, secure IoT system that senses the physical world and turns it into insight KFL can act on."
+nice_work_roles: [Embedded Engineering, IoT Engineering, Firmware]
+welcome:
+  en: |-
+    Embedded systems are the computers inside everything, and IoT connects them to the wider
+    world — together they turn the physical world into data and action. Building them is a
+    distinctive craft: tiny computers with kilobytes of memory, direct control of physical
+    hardware, strict timing and power limits, and, when connected, all the challenges of
+    unreliable networks and security. This course teaches that craft hands-on — and entirely in
+    a free online simulator, so you build real devices with no hardware at all.
+
+    Over twenty-four weeks you join KFL's device team under Alusine. You start with the
+    foundations — what embedded is, and your first program — then digital and analog I/O,
+    sensors (the device's senses), actuators and feedback control (making it act on the world),
+    and communication protocols (talking to peripherals). Then timing, interrupts and power
+    (responsive, efficient devices), connectivity and IoT with MQTT, IoT data and dashboards,
+    reliability and robustness (devices that run unattended for years), and IoT security
+    (securing the devices everyone forgets to secure). You finish by building a complete, end-
+    to-end IoT system.
+
+    How you learn: gentle at the start, harder each week, always by building — real embedded
+    programs, sensing and control devices, connected IoT devices, and a full IoT system — all in
+    a free browser-based simulator (Wokwi with MicroPython) that needs no hardware and runs
+    anywhere. You will make devices that sense, decide, act, connect, and keep running reliably
+    and securely. By the end you will have built a complete IoT system and will understand, in
+    your hands, how the physical world becomes actionable data — the foundation of smart
+    devices, automation and the Internet of Things.
+
+    Anyone can imagine a smart device. Few can actually build one that senses reliably, controls
+    correctly, connects securely and runs unattended for years. This course makes you one of
+    them — no hardware required to start. Let's build.
+outcomes:
+  en:
+    - "Program microcontrollers with MicroPython: digital and analog I/O."
+    - "Interface sensors and actuators and build feedback control."
+    - "Use embedded communication protocols (I2C, SPI, UART)."
+    - "Build responsive, power-efficient firmware with interrupts and sleep."
+    - "Connect devices to networks and build IoT systems with MQTT, data and dashboards."
+    - "Write robust, failsafe firmware for unattended field operation."
+    - "Secure IoT devices and their communication and updates."
+    - "Build a complete, reliable, secure end-to-end IoT system."
+award: {en: "LIL Certificate: Embedded Systems and IoT"}

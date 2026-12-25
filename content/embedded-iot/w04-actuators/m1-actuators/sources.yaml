@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MicroPython — PWM / servo control", url: "https://docs.micropython.org/en/latest/library/machine.PWM.html", note: "Controlling actuators."}
+  - {title: "Driving motors/servos (overview)", url: "https://learn.sparkfun.com/tutorials/", note: "Drivers and power."}
+  - {title: "Wokwi — actuators", url: "https://docs.wokwi.com/", note: "Simulated actuators."}

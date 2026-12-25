@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete automatic control device in simulation that senses, decides and actuates
+    with feedback to achieve or maintain a goal (e.g. climate controller, light-follower,
+    automated process), robust (handles noise/edge cases, no oscillation) and responsive, tested
+    across conditions and disturbances — showing recovery from a disturbance.
+deliverable:
+  en: >-
+    A committed self-controlling device (full sense-decide-act-with-feedback) that is robust,
+    responsive and well-tested, documented. Portfolio piece #12.
+questions:
+  - id: selfcontrol
+    prompt: {en: "What makes this a self-controlling device?"}
+    guidance: {en: "It achieves or maintains a goal on its own via the full sense-decide-act-with-feedback loop — automation, not just one-off reaction."}
+  - id: robust
+    prompt: {en: "Why must it be robust and not oscillate?"}
+    guidance: {en: "Real control must handle sensor noise, edge cases and disturbances without misbehaving or oscillating; robustness is what makes the control usable rather than erratic."}
+  - id: foundation
+    prompt: {en: "Why is this the foundation of robotics/smart systems?"}
+    guidance: {en: "Automatic feedback control — maintaining goals despite disturbances — is the core of robotics, smart devices and industrial control; this device realises that core."}
+rubric:
+  en:
+    - "Complete automatic control device built (sense + feedback control + actuate)"
+    - "Robust (handles noise/edge cases, no oscillation) and responsive"
+    - "Tested across conditions and disturbances"
+    - "Disturbance recovery shown; device and documentation committed"
+licence: CC-BY-SA-4.0

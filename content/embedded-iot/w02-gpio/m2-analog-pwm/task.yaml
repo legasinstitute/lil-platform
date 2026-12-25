@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Work with analog signals in MicroPython: read an analog input (ADC) from a simulated sensor,
+    produce analog-like output with PWM (e.g. dim an LED), and combine them (an output that
+    varies with the analog input) — with a note explaining ADC and PWM duty cycle.
+deliverable:
+  en: >-
+    A committed program reading an analog sensor (ADC) and controlling a PWM output that varies
+    with it, with an ADC/PWM note. Portfolio piece #5.
+questions:
+  - id: adc
+    prompt: {en: "What does an ADC do?"}
+    guidance: {en: "Converts a continuously-varying input voltage (from an analog sensor) into a number, so the microcontroller can read how much — brightness, temperature, dial position."}
+  - id: pwm
+    prompt: {en: "How does PWM produce an analog-like output?"}
+    guidance: {en: "By switching a pin on and off very fast and varying the proportion of on-time (duty cycle), which averages to an effective analog level — dimming LEDs, controlling motor speed."}
+  - id: analogworld
+    prompt: {en: "Why do ADC and PWM matter?"}
+    guidance: {en: "The physical world varies continuously; ADC lets a device sense how much and PWM lets it control how much — enabling real interaction with sensors and actuators, not just on/off."}
+rubric:
+  en:
+    - "Analog input read via ADC from a simulated sensor"
+    - "Analog-like output produced with PWM"
+    - "Output that varies with the analog input combined"
+    - "ADC/PWM (duty cycle) note; program committed"
+licence: CC-BY-SA-4.0

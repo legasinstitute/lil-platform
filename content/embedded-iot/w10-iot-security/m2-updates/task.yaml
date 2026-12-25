@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain secure firmware updates and device lifecycle: why deployed devices need updates and
+    why updating them securely is hard, how secure OTA updates work (verifying an update is
+    genuine/signed before installing), and how to design for a manageable lifecycle (updatable,
+    manageable, retireable) — with why an insecure update mechanism is worse than none.
+deliverable:
+  en: >-
+    A committed account of secure OTA updates and lifecycle design (with an update-handling
+    design if feasible). Portfolio piece #29.
+questions:
+  - id: needupdates
+    prompt: {en: "Why do deployed devices need updates?"}
+    guidance: {en: "They live for years, during which bugs and security vulnerabilities are found; without updates they stay vulnerable, so updatability is essential for long-term security."}
+  - id: secureota
+    prompt: {en: "How does a secure OTA update work?"}
+    guidance: {en: "The device verifies an update is genuinely signed by you before installing it, so a malicious or tampered update is rejected — the update mechanism itself must be secure."}
+  - id: insecureupdate
+    prompt: {en: "Why is an insecure update mechanism worse than none?"}
+    guidance: {en: "If an attacker can push a fake update, they own the device entirely; signing/verification is what makes updates safe rather than a built-in backdoor."}
+rubric:
+  en:
+    - "Why deployed devices need updates and why secure updating is hard explained"
+    - "Secure OTA (verify genuine/signed before install) explained"
+    - "Device lifecycle (updatable, manageable, retireable by design) reasoned about"
+    - "Why insecure updates are worse than none; write-up (and any design) committed"
+licence: CC-BY-SA-4.0

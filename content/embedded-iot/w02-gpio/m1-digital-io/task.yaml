@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build digital I/O fluency in MicroPython: use digital output and input confidently,
+    configure pull-up/pull-down resistors (explaining why a floating input is a problem), and
+    debounce a button input (showing before/after) — writing clean, well-structured MicroPython
+    for hardware.
+deliverable:
+  en: >-
+    A committed demonstration of reliable digital I/O (pull resistors, debouncing) in clean
+    MicroPython, with before/after evidence. Portfolio piece #4.
+questions:
+  - id: floating
+    prompt: {en: "What is a floating input and why is it a problem?"}
+    guidance: {en: "An input pin not driven to a definite level reads randomly; a pull-up/pull-down resistor gives it a default state so it reads reliably."}
+  - id: debounce
+    prompt: {en: "Why debounce a button?"}
+    guidance: {en: "A mechanical button bounces (one press registers as many rapid changes); debouncing (code or hardware) makes one press count as one, so logic behaves correctly."}
+  - id: clean
+    prompt: {en: "Why does clean MicroPython for hardware matter?"}
+    guidance: {en: "Clear pin setup and readable, non-blocking-where-it-matters logic makes embedded programs reliable and maintainable, not erratic or fragile."}
+rubric:
+  en:
+    - "Digital output and input used confidently"
+    - "Pull resistors configured; floating-input problem explained"
+    - "Button debounced with before/after shown"
+    - "Clean, well-structured MicroPython committed"
+licence: CC-BY-SA-4.0

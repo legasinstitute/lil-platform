@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Device responsive (interrupts, non-blocking timing) and power-efficient (sleeps when idle)"
+  - "Wakes immediately on events/timer, does brief work, sleeps again"
+  - "Both demonstrated (catches events promptly, mostly asleep)"
+  - "Wake-on-interrupt resolves tension explained; device and docs committed"
+rubric:
+  - {criterion: "Device responsive (interrupts, non-blocking timing) and power-efficient (sleeps when idle)", weight: 25}
+  - {criterion: "Wakes immediately on events/timer, does brief work, sleeps again", weight: 25}
+  - {criterion: "Both demonstrated (catches events promptly, mostly asleep)", weight: 25}
+  - {criterion: "Wake-on-interrupt resolves tension explained; device and docs committed", weight: 25}

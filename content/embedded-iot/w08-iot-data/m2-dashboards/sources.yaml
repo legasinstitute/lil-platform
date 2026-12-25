@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Grafana / IoT dashboards", url: "https://grafana.com/", note: "Visualising IoT data."}
+  - {title: "Data visualisation principles", url: "https://www.edwardtufte.com/tufte/books_vdqi", note: "Clear visualisation."}
+  - {title: "IoT dashboard platforms", url: "https://thingsboard.io/", note: "IoT dashboards."}

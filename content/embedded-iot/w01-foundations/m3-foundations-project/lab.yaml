@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Embedded device reads an input and controls outputs"
+  - "Structured as the embedded loop, running continuously"
+  - "Input handled cleanly"
+  - "Simple state added (remembers between loops); device and documentation committed"
+rubric:
+  - {criterion: "Embedded device reads an input and controls outputs", weight: 25}
+  - {criterion: "Structured as the embedded loop, running continuously", weight: 25}
+  - {criterion: "Input handled cleanly", weight: 25}
+  - {criterion: "Simple state added (remembers between loops); device and documentation committed", weight: 25}

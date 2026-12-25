@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Several components integrated over protocols into one device"
+  - "Each used correctly via library/datasheet; buses managed (addressing/timing)"
+  - "Coherent working device (clean embedded loop)"
+  - "Clear usable display output; device and documentation committed"
+rubric:
+  - {criterion: "Several components integrated over protocols into one device", weight: 25}
+  - {criterion: "Each used correctly via library/datasheet; buses managed (addressing/timing)", weight: 25}
+  - {criterion: "Coherent working device (clean embedded loop)", weight: 25}
+  - {criterion: "Clear usable display output; device and documentation committed", weight: 25}

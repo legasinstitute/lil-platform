@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Time-series data (concept)", url: "https://en.wikipedia.org/wiki/Time_series", note: "IoT data structure."}
+  - {title: "MQTT to backend", url: "https://www.hivemq.com/", note: "Device-to-backend path."}
+  - {title: "IoT data platforms", url: "https://www.influxdata.com/", note: "Storing telemetry."}

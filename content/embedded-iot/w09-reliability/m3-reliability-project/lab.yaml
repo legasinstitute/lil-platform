@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Device made field-ready (robust firmware + watchdog + failsafe + adverse-condition handling)"
+  - "Realities of unattended deployment handled (sensor/network/data/power)"
+  - "Proven against those conditions (keeps running/recovers/fails safely)"
+  - "Each tested failure and how it survived listed; field-ready device committed"
+rubric:
+  - {criterion: "Device made field-ready (robust firmware + watchdog + failsafe + adverse-condition handling)", weight: 25}
+  - {criterion: "Realities of unattended deployment handled (sensor/network/data/power)", weight: 25}
+  - {criterion: "Proven against those conditions (keeps running/recovers/fails safely)", weight: 25}
+  - {criterion: "Each tested failure and how it survived listed; field-ready device committed", weight: 25}

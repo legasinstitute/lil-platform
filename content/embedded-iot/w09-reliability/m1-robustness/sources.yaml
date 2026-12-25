@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Embedded defensive programming", url: "https://barrgroup.com/embedded-systems/how-to/", note: "Robust firmware."}
+  - {title: "MicroPython — exception handling", url: "https://docs.micropython.org/", note: "Handling errors on device."}
+  - {title: "Fault tolerance (concept)", url: "https://en.wikipedia.org/wiki/Fault_tolerance", note: "Recovering from faults."}

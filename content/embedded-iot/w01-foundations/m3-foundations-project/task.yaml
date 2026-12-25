@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a small embedded device in simulation that reads an input (button) and controls
+    outputs (LEDs) in a continuous embedded loop (read/decide/set/repeat), handling the input
+    cleanly, with simple state so it remembers something between loops — documented.
+deliverable:
+  en: >-
+    A committed first complete embedded device in simulation (input + output + loop + state)
+    that reacts to the physical world, documented. Portfolio piece #3.
+questions:
+  - id: loop
+    prompt: {en: "What is the embedded loop?"}
+    guidance: {en: "Read inputs, decide, set outputs, repeat — the continuous structure of an embedded program that makes the device react to the world forever."}
+  - id: input
+    prompt: {en: "How does a device read a digital input like a button?"}
+    guidance: {en: "A button press makes an input pin go high or low; the program reads the pin each loop, handling it cleanly, to react to the press."}
+  - id: state
+    prompt: {en: "Why give the device state?"}
+    guidance: {en: "So it can remember something between loops (e.g. the current mode), enabling richer behaviour than a purely reactive device — the basis of real device logic."}
+rubric:
+  en:
+    - "Embedded device reads an input and controls outputs"
+    - "Structured as the embedded loop, running continuously"
+    - "Input handled cleanly"
+    - "Simple state added (remembers between loops); device and documentation committed"
+licence: CC-BY-SA-4.0

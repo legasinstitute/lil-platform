@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Common sensor interfaced in the simulator"
+  - "Data read and interpreted correctly (meaningful values with units)"
+  - "Imperfections handled (noise smoothed; calibration/range noted)"
+  - "Raw-vs-smoothed shown; program and note committed"
+rubric:
+  - {criterion: "Common sensor interfaced in the simulator", weight: 25}
+  - {criterion: "Data read and interpreted correctly (meaningful values with units)", weight: 25}
+  - {criterion: "Imperfections handled (noise smoothed; calibration/range noted)", weight: 25}
+  - {criterion: "Raw-vs-smoothed shown; program and note committed", weight: 25}

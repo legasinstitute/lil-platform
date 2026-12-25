@@ -1,0 +1,5 @@
+id: w07-connectivity
+title: {en: "W7 Connectivity and IoT (weeks 13-14)"}
+missions: [m1-connectivity, m2-mqtt, m3-connectivity-project]
+check: week-check.yaml
+module_proof: true

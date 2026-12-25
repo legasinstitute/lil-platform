@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 Embedded foundations (weeks 1-2)"}
+missions: [m1-what-is-embedded, m1b-first-program, m3-foundations-project]
+check: week-check.yaml
+module_proof: true

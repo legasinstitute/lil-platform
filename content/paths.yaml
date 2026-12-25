@@ -256,18 +256,13 @@ paths:
   title: Embedded Systems and IoT
   school: Infrastructure and Cloud
   entry: core
-  status: coming
-  weeks: 16
+  status: open
+  weeks: 24
   summary: Program microcontrollers and connect sensors to dashboards, securely.
-  planned:
-  - Electronics basics
-  - Microcontrollers in a simulator (SimulIDE)
-  - MicroPython
-  - Sensors and actuators
-  - Communication protocols (MQTT)
-  - IoT security
-  - Data to dashboards
   capstone: Cold-chain temperature monitor for KFL trucks, simulated end to end.
+  courses:
+  - computing-core
+  - embedded-iot
 - id: security-operations
   title: Security Operations
   school: Cybersecurity

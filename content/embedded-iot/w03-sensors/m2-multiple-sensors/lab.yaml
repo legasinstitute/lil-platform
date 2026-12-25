@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multiple sensors read together"
+  - "Readings combined into a meaningful decision (basic fusion)"
+  - "Timing/resources managed so the device stays responsive"
+  - "Why combining beats single-sensor explained; program and note committed"
+rubric:
+  - {criterion: "Multiple sensors read together", weight: 25}
+  - {criterion: "Readings combined into a meaningful decision (basic fusion)", weight: 25}
+  - {criterion: "Timing/resources managed so the device stays responsive", weight: 25}
+  - {criterion: "Why combining beats single-sensor explained; program and note committed", weight: 25}
