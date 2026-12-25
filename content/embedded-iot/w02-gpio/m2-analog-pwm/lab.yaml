@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Analog input read via ADC from a simulated sensor"
+  - "Analog-like output produced with PWM"
+  - "Output that varies with the analog input combined"
+  - "ADC/PWM (duty cycle) note; program committed"
+rubric:
+  - {criterion: "Analog input read via ADC from a simulated sensor", weight: 25}
+  - {criterion: "Analog-like output produced with PWM", weight: 25}
+  - {criterion: "Output that varies with the analog input combined", weight: 25}
+  - {criterion: "ADC/PWM (duty cycle) note; program committed", weight: 25}

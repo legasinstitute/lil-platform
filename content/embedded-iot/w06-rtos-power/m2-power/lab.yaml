@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "What consumes power explained"
+  - "Sleep modes used/described to cut consumption (wake on timer/event)"
+  - "Device behaviour designed for efficiency (burst-and-sleep, peripherals off)"
+  - "Qualitative battery-life estimate; power-efficient design committed"
+rubric:
+  - {criterion: "What consumes power explained", weight: 25}
+  - {criterion: "Sleep modes used/described to cut consumption (wake on timer/event)", weight: 25}
+  - {criterion: "Device behaviour designed for efficiency (burst-and-sleep, peripherals off)", weight: 25}
+  - {criterion: "Qualitative battery-life estimate; power-efficient design committed", weight: 25}

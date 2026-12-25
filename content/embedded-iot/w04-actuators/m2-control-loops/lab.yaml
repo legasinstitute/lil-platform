@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Feedback control loop built (sense/compare/act toward a target)"
+  - "On/off with hysteresis (or proportional) avoids rapid switching"
+  - "Holds near target despite disturbances (shown)"
+  - "Why hysteresis is needed explained; control program and note committed"
+rubric:
+  - {criterion: "Feedback control loop built (sense/compare/act toward a target)", weight: 25}
+  - {criterion: "On/off with hysteresis (or proportional) avoids rapid switching", weight: 25}
+  - {criterion: "Holds near target despite disturbances (shown)", weight: 25}
+  - {criterion: "Why hysteresis is needed explained; control program and note committed", weight: 25}

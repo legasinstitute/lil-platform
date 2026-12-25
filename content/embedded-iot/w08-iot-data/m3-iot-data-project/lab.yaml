@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "End-to-end pipeline built (sense/publish -> backend store -> dashboard)"
+  - "Data flow reliable (device/network realities, missing data handled)"
+  - "Dashboard delivers genuine insight and surfaces what matters"
+  - "One reading traced sensor-to-dashboard with failure points; pipeline and docs committed"
+rubric:
+  - {criterion: "End-to-end pipeline built (sense/publish -> backend store -> dashboard)", weight: 25}
+  - {criterion: "Data flow reliable (device/network realities, missing data handled)", weight: 25}
+  - {criterion: "Dashboard delivers genuine insight and surfaces what matters", weight: 25}
+  - {criterion: "One reading traced sensor-to-dashboard with failure points; pipeline and docs committed", weight: 25}

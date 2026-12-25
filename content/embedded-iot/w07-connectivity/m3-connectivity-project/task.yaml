@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a connected IoT device in simulation: it senses, publishes data over MQTT, subscribes
+    to and acts on commands, and handles IoT realities (reconnect on drop, efficient
+    communication, sleep between reports if applicable) — a reliable participant in a larger
+    system — demonstrating a remote command changing its behaviour and recovery from a
+    connection drop.
+deliverable:
+  en: >-
+    A committed connected IoT device (senses, publishes over MQTT, acts on commands, handles
+    network realities) that participates reliably in a system. Portfolio piece #21.
+questions:
+  - id: participant
+    prompt: {en: "What makes this a real IoT device?"}
+    guidance: {en: "It's a participant in a larger system — its data flows out over MQTT and it takes commands in — rather than a standalone gadget; a fleet of such devices is a smart system."}
+  - id: realities
+    prompt: {en: "Which IoT realities must it handle?"}
+    guidance: {en: "Unreliable networks (reconnect on drop), efficient communication, and ideally low power (sleep between reports) — the conditions real deployed IoT devices face."}
+  - id: bidirectional
+    prompt: {en: "Why both publish data and act on commands?"}
+    guidance: {en: "Useful IoT is two-way: devices report their state/readings and can be controlled remotely; handling both makes the device a full participant in the system."}
+rubric:
+  en:
+    - "Connected IoT device senses, publishes over MQTT, subscribes to and acts on commands"
+    - "IoT realities handled (reconnect, efficient comms, sleep if applicable)"
+    - "Reliable participant in a larger system"
+    - "Remote command and drop-recovery demonstrated; device and docs committed"
+licence: CC-BY-SA-4.0

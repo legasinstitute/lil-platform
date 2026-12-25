@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Secure one of your IoT devices end to end: secure credentials, encrypted authenticated
+    communication, a secure-update path, and robustness/failsafe, applying the IoT security
+    essentials consistently, then assess the security posture honestly (protected, residual
+    risks, production needs) and document it — stating the single biggest improvement over a
+    typical insecure IoT device.
+deliverable:
+  en: >-
+    A committed end-to-end-secured IoT device (credentials, comms, updates, reliability) with an
+    honest security posture assessment. Portfolio piece #30.
+questions:
+  - id: endtoend
+    prompt: {en: "What does securing an IoT device end to end involve?"}
+    guidance: {en: "Secure credentials, encrypted authenticated communication, a secure-update path, and robustness/failsafe — the essentials together, so the device is secure as a whole, not in one aspect."}
+  - id: honest
+    prompt: {en: "Why assess the security posture honestly?"}
+    guidance: {en: "No device is perfectly secure; stating what's protected, residual risks and production needs is professional and lets a deployer make informed decisions — honesty beats overclaiming."}
+  - id: weaklink
+    prompt: {en: "Why does building secure IoT matter so much?"}
+    guidance: {en: "Insecure IoT devices cause real large-scale harm (botnets, spying); a device built to be secure isn't the weak link, which, given typical IoT security, is a genuinely valuable capability."}
+rubric:
+  en:
+    - "IoT device secured end to end (credentials, encrypted/authenticated comms, secure-update path, robustness/failsafe)"
+    - "IoT security essentials applied consistently"
+    - "Security posture assessed honestly (protected, residual risks, production needs) and documented"
+    - "Biggest improvement over typical insecure IoT stated; secured device and assessment committed"
+licence: CC-BY-SA-4.0

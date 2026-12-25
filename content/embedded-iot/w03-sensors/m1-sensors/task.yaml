@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Interface a common sensor in the simulator (temperature/light/distance), read and correctly
+    interpret its data (convert to meaningful values with units), and handle imperfections
+    (smooth noisy readings, note calibration/range) — showing raw vs smoothed readings and why
+    smoothing matters.
+deliverable:
+  en: >-
+    A committed program that interfaces a sensor and reads it correctly (right units, smoothed),
+    with a raw-vs-smoothed comparison. Portfolio piece #7.
+questions:
+  - id: sensor
+    prompt: {en: "What does a sensor do for a device?"}
+    guidance: {en: "Converts a physical quantity (temperature, light, distance) into a signal the microcontroller can read — giving the device its senses."}
+  - id: interpret
+    prompt: {en: "Why must you interpret sensor data, not use it raw?"}
+    guidance: {en: "A raw reading (e.g. an ADC number) must be converted to a meaningful value with correct units via the sensor's formula; raw values are meaningless or misleading for decisions."}
+  - id: noise
+    prompt: {en: "Why handle sensor noise?"}
+    guidance: {en: "Sensor readings are jittery; smoothing/averaging gives a stable value so the device acts on reality, not on momentary noise."}
+rubric:
+  en:
+    - "Common sensor interfaced in the simulator"
+    - "Data read and interpreted correctly (meaningful values with units)"
+    - "Imperfections handled (noise smoothed; calibration/range noted)"
+    - "Raw-vs-smoothed shown; program and note committed"
+licence: CC-BY-SA-4.0

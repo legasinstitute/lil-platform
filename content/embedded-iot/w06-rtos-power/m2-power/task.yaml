@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design for power efficiency: explain what consumes power in an embedded device, use/describe
+    sleep modes to cut consumption (wake on timer or event, sleep otherwise), and design a
+    device's behaviour for efficiency (burst-and-sleep, peripherals off when unused) —
+    estimating qualitatively how much longer a battery lasts when sleeping most of the time.
+deliverable:
+  en: >-
+    A committed power-efficient device design using sleep modes and burst-and-sleep behaviour,
+    with a savings rationale. Portfolio piece #17.
+questions:
+  - id: consumes
+    prompt: {en: "What consumes power in an embedded device?"}
+    guidance: {en: "The microcontroller and peripherals when active; running flat out drains a battery fast, so reducing active time is the key to efficiency."}
+  - id: sleep
+    prompt: {en: "How do sleep modes cut power?"}
+    guidance: {en: "They put the device in a low-power state when idle, waking only on a timer or event; sleeping between brief work bursts cuts consumption to a fraction, extending battery life enormously."}
+  - id: remote
+    prompt: {en: "Why does power design make remote IoT viable?"}
+    guidance: {en: "Many IoT devices are battery-powered in hard-to-reach places; efficient burst-and-sleep design lets them last months, making deployment practical."}
+rubric:
+  en:
+    - "What consumes power explained"
+    - "Sleep modes used/described to cut consumption (wake on timer/event)"
+    - "Device behaviour designed for efficiency (burst-and-sleep, peripherals off)"
+    - "Qualitative battery-life estimate; power-efficient design committed"
+licence: CC-BY-SA-4.0

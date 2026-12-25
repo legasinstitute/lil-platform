@@ -1,0 +1,5 @@
+id: w09-reliability
+title: {en: "W9 Reliability and robustness (weeks 17-18)"}
+missions: [m1-robustness, m2-watchdog, m3-reliability-project]
+check: week-check.yaml
+module_proof: true

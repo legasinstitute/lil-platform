@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build an interactive embedded device in simulation using both digital (buttons/LEDs) and
+    analog (ADC/PWM) I/O meaningfully to do something useful (e.g. an auto-brightness light or a
+    multi-input controller) with modes/state, well-structured (embedded loop, clean I/O) and
+    tested across its behaviours — handling a sensor-range edge case.
+deliverable:
+  en: >-
+    A committed interactive device combining digital and analog I/O into useful behaviour, with
+    modes/state, tested. Portfolio piece #6.
+questions:
+  - id: combine
+    prompt: {en: "Why combine digital and analog I/O?"}
+    guidance: {en: "Real devices both switch (digital: buttons, indicators) and sense/control continuously (analog: brightness, speed); combining them is what makes a device genuinely useful."}
+  - id: meaningful
+    prompt: {en: "What makes the device meaningful rather than a demo?"}
+    guidance: {en: "It does a real job — senses the environment and responds usefully (auto-brightness, a controller) — with modes and state, like a real embedded product."}
+  - id: structure
+    prompt: {en: "Why structure it well and test across behaviours?"}
+    guidance: {en: "Clean I/O handling and a clear loop make it reliable; testing across inputs/modes/edges proves it behaves correctly, as embedded devices must."}
+rubric:
+  en:
+    - "Device uses both digital and analog I/O meaningfully"
+    - "Does something useful with modes/state"
+    - "Well-structured (embedded loop, clean I/O); tested across behaviours"
+    - "Sensor-range edge case handled; device and documentation committed"
+licence: CC-BY-SA-4.0

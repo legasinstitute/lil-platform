@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Make a device field-ready: combine robust firmware, a watchdog and failsafe behaviour,
+    handle the realities of unattended deployment (sensor failures, network drops, bad data,
+    power glitches), and prove it by testing against those conditions and showing it keeps
+    running/recovers/fails safely — listing each failure tested and how the device survived.
+deliverable:
+  en: >-
+    A committed field-ready device (robust + watchdog + failsafe + adverse-condition handling)
+    proven against simulated failures. Portfolio piece #27.
+questions:
+  - id: fieldready
+    prompt: {en: "What does 'field-ready' mean?"}
+    guidance: {en: "Deployable unattended and trusted to keep running — robust, watchdog-protected, failsafe, and proven to survive the adverse conditions of real deployment, not just working on the bench."}
+  - id: adverse
+    prompt: {en: "Which adverse conditions must a field device handle?"}
+    guidance: {en: "Sensor failures, network drops, bad/out-of-range data, and power glitches — the realities of unattended deployment that a bench test never shows."}
+  - id: prove
+    prompt: {en: "Why test against the failures?"}
+    guidance: {en: "Reliability is only real if proven; simulating the failures and showing the device keeps running, recovers and fails safely is the evidence that it's genuinely field-ready."}
+rubric:
+  en:
+    - "Device made field-ready (robust firmware + watchdog + failsafe + adverse-condition handling)"
+    - "Realities of unattended deployment handled (sensor/network/data/power)"
+    - "Proven against those conditions (keeps running/recovers/fails safely)"
+    - "Each tested failure and how it survived listed; field-ready device committed"
+licence: CC-BY-SA-4.0

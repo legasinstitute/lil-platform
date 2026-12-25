@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MicroPython — WDT (watchdog)", url: "https://docs.micropython.org/en/latest/library/machine.WDT.html", note: "Watchdog timer."}
+  - {title: "Fail-safe design (concept)", url: "https://en.wikipedia.org/wiki/Fail-safe", note: "Failing safely."}
+  - {title: "Embedded reliability", url: "https://barrgroup.com/", note: "Watchdogs and failsafes."}

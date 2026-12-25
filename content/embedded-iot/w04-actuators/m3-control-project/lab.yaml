@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete automatic control device built (sense + feedback control + actuate)"
+  - "Robust (handles noise/edge cases, no oscillation) and responsive"
+  - "Tested across conditions and disturbances"
+  - "Disturbance recovery shown; device and documentation committed"
+rubric:
+  - {criterion: "Complete automatic control device built (sense + feedback control + actuate)", weight: 25}
+  - {criterion: "Robust (handles noise/edge cases, no oscillation) and responsive", weight: 25}
+  - {criterion: "Tested across conditions and disturbances", weight: 25}
+  - {criterion: "Disturbance recovery shown; device and documentation committed", weight: 25}

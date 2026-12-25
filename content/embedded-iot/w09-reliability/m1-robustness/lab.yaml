@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Robust firmware handles errors defensively (failed reads, timeouts)"
+  - "Data/input validated (bad/out-of-range handled, not acted on blindly)"
+  - "Fault recovery (returns to working state, not hang/crash)"
+  - "A survived-failure example and reliability note; firmware committed"
+rubric:
+  - {criterion: "Robust firmware handles errors defensively (failed reads, timeouts)", weight: 25}
+  - {criterion: "Data/input validated (bad/out-of-range handled, not acted on blindly)", weight: 25}
+  - {criterion: "Fault recovery (returns to working state, not hang/crash)", weight: 25}
+  - {criterion: "A survived-failure example and reliability note; firmware committed", weight: 25}

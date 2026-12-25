@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Feedback control / bang-bang & PID (concept)", url: "https://en.wikipedia.org/wiki/Bang%E2%80%93bang_control", note: "Control loops."}
+  - {title: "Thermostat / hysteresis", url: "https://en.wikipedia.org/wiki/Hysteresis", note: "Dead-band control."}
+  - {title: "MicroPython control loops", url: "https://docs.micropython.org/", note: "Implementing control."}

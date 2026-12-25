@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MicroPython — network / WiFi", url: "https://docs.micropython.org/en/latest/esp32/quickref.html#networking", note: "Connecting to WiFi."}
+  - {title: "MicroPython — urequests (HTTP)", url: "https://docs.micropython.org/", note: "Network requests."}
+  - {title: "IoT connectivity (overview)", url: "https://www.nordicsemi.com/", note: "Connected devices."}

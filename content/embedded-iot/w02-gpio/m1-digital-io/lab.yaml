@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Digital output and input used confidently"
+  - "Pull resistors configured; floating-input problem explained"
+  - "Button debounced with before/after shown"
+  - "Clean, well-structured MicroPython committed"
+rubric:
+  - {criterion: "Digital output and input used confidently", weight: 25}
+  - {criterion: "Pull resistors configured; floating-input problem explained", weight: 25}
+  - {criterion: "Button debounced with before/after shown", weight: 25}
+  - {criterion: "Clean, well-structured MicroPython committed", weight: 25}

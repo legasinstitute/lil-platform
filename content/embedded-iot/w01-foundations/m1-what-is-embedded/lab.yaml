@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Embedded systems explained with real examples"
+  - "Microcontroller vs regular computer contrasted (memory/OS/hardware)"
+  - "Key constraints explained and why they shape the discipline"
+  - "A real device's embedded system described; explainer committed"
+rubric:
+  - {criterion: "Embedded systems explained with real examples", weight: 25}
+  - {criterion: "Microcontroller vs regular computer contrasted (memory/OS/hardware)", weight: 25}
+  - {criterion: "Key constraints explained and why they shape the discipline", weight: 25}
+  - {criterion: "A real device's embedded system described; explainer committed", weight: 25}

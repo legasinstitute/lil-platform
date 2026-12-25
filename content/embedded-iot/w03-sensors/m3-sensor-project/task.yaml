@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a sensing device in simulation that reads multiple sensors and makes sound decisions
+    (e.g. an environmental monitor reacting to conditions), with correct logic that handles
+    imperfections and edge cases (not reacting to noise), stays responsive, and is tested
+    thoroughly across conditions — including a decision that requires combining sensors.
+deliverable:
+  en: >-
+    A committed multi-sensor decision-making device with sound, responsive, well-tested
+    behaviour, documented. Portfolio piece #9.
+questions:
+  - id: sound
+    prompt: {en: "What makes the device's decisions sound?"}
+    guidance: {en: "Correct logic that handles sensor imperfections and edge cases, so it acts on real conditions — not noise or single bad readings — and makes correct calls."}
+  - id: robust
+    prompt: {en: "Why require combining sensors for a decision?"}
+    guidance: {en: "So no single noisy reading triggers an action; requiring agreement across sensors makes the decision far more robust and trustworthy."}
+  - id: heart
+    prompt: {en: "Why is a decision-making sensing device the heart of IoT?"}
+    guidance: {en: "Useful devices perceive their situation from sensors and act on it; this sense-decide-act capability is the foundation every connected/IoT product builds on."}
+rubric:
+  en:
+    - "Device reads multiple sensors and makes decisions"
+    - "Decisions sound (correct logic, handles imperfections/edge cases, not noise)"
+    - "Responsive; tested thoroughly across conditions"
+    - "A combine-required decision included and justified; device and docs committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Interface a richer peripheral in the simulator (e.g. a display or advanced sensor/module)
+    using its library correctly (initialise, call functions, handle the device), referencing the
+    datasheet for the detail you need (address, init, reading format) — noting one piece of
+    information you had to get from the datasheet and why the library alone wasn't enough.
+deliverable:
+  en: >-
+    A committed program interfacing a richer peripheral via its library and datasheet, with a
+    datasheet-use note. Portfolio piece #14.
+questions:
+  - id: library
+    prompt: {en: "What does a device library do?"}
+    guidance: {en: "Handles the protocol and command details of a peripheral, letting you initialise and use it through functions rather than raw protocol commands."}
+  - id: datasheet
+    prompt: {en: "Why is reading a datasheet an essential skill?"}
+    guidance: {en: "It's the component's authoritative technical document; finding what you need in it (address, init sequence, reading format, quirks) lets you use any device, even one with no tutorial."}
+  - id: display
+    prompt: {en: "Why are displays valuable on a device?"}
+    guidance: {en: "They give the device its own output — showing readings, status, information — making it far more useful and usable without needing a separate computer."}
+rubric:
+  en:
+    - "Richer peripheral interfaced via its library in the simulator"
+    - "Library used correctly (init, functions, device handling)"
+    - "Datasheet referenced for needed detail (address/init/format)"
+    - "A datasheet-sourced detail and why the library wasn't enough noted; program committed"
+licence: CC-BY-SA-4.0

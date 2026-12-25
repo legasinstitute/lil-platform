@@ -1,0 +1,5 @@
+id: w05-protocols
+title: {en: "W5 Communication protocols (weeks 9-10)"}
+missions: [m1-protocols, m2-protocol-devices, m3-protocol-project]
+check: week-check.yaml
+module_proof: true

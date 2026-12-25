@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Connect a simulated microcontroller to WiFi (credentials handled as secrets, not hardcoded)
+    and make a network request (e.g. send a sensor reading via HTTP, or fetch data), handling
+    connectivity realities (reconnect on drop) — explaining why a device must handle dropped
+    connections.
+deliverable:
+  en: >-
+    A committed program connecting a device to the network and sending/receiving data, handling
+    reconnection, with an IoT-connectivity note. Portfolio piece #19.
+questions:
+  - id: iot
+    prompt: {en: "What makes a device an IoT device?"}
+    guidance: {en: "Connecting it to a network so it can send data to and receive commands from the wider world — the 'Internet' in Internet of Things."}
+  - id: unreliable
+    prompt: {en: "Why must a device handle dropped connections?"}
+    guidance: {en: "Networks are unreliable and connections drop; a device that assumes the network is always up will fail, so it must detect drops and reconnect to stay functional."}
+  - id: secrets
+    prompt: {en: "Why handle WiFi credentials as secrets, not hardcoded?"}
+    guidance: {en: "Hardcoded credentials leak (especially if code is shared); keeping them out of the code (configured/injected) is basic security even for small devices."}
+rubric:
+  en:
+    - "Device connected to WiFi (credentials as secrets, not hardcoded)"
+    - "Network request made (send a reading or fetch data)"
+    - "Connectivity realities handled (reconnect on drop)"
+    - "Why reconnection matters explained; program and note committed"
+licence: CC-BY-SA-4.0

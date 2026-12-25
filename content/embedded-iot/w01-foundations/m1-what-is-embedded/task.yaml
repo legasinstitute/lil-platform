@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain what embedded systems are (with real examples), contrast a microcontroller with a
+    regular computer (memory, OS, hardware control), and explain the key constraints (memory,
+    power, timing, cost/size) and why they shape embedded as its own discipline — describing one
+    everyday device's embedded system and constraints.
+deliverable:
+  en: >-
+    A committed explainer of embedded systems, microcontrollers and their constraints, with a
+    real device example. Portfolio piece #1.
+questions:
+  - id: embedded
+    prompt: {en: "What is an embedded system?"}
+    guidance: {en: "A computer built into a device to do a specific job (not a general-purpose PC) — usually a microcontroller running one program to control the device."}
+  - id: microvspc
+    prompt: {en: "How does a microcontroller differ from a regular computer?"}
+    guidance: {en: "Tiny memory (kilobytes), often no operating system (code runs on the metal), direct control of physical pins, and hard constraints on power, cost, size and timing."}
+  - id: constraints
+    prompt: {en: "Why do embedded constraints make it its own discipline?"}
+    guidance: {en: "With kilobytes of memory, strict power/timing and direct hardware control, you must account for every byte and microsecond — a mindset quite different from regular software."}
+rubric:
+  en:
+    - "Embedded systems explained with real examples"
+    - "Microcontroller vs regular computer contrasted (memory/OS/hardware)"
+    - "Key constraints explained and why they shape the discipline"
+    - "A real device's embedded system described; explainer committed"
+licence: CC-BY-SA-4.0

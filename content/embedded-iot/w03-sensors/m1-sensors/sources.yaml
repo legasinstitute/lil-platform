@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Sensor interfacing (overview)", url: "https://learn.sparkfun.com/tutorials/", note: "Reading sensors."}
+  - {title: "MicroPython — reading sensors", url: "https://docs.micropython.org/", note: "Sensor code."}
+  - {title: "Signal smoothing / moving average", url: "https://en.wikipedia.org/wiki/Moving_average", note: "Handling noise."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "IoT device secured end to end (credentials, encrypted/authenticated comms, secure-update path, robustness/failsafe)"
+  - "IoT security essentials applied consistently"
+  - "Security posture assessed honestly (protected, residual risks, production needs) and documented"
+  - "Biggest improvement over typical insecure IoT stated; secured device and assessment committed"
+rubric:
+  - {criterion: "IoT device secured end to end (credentials, encrypted/authenticated comms, secure-update path, robustness/failsafe)", weight: 25}
+  - {criterion: "IoT security essentials applied consistently", weight: 25}
+  - {criterion: "Security posture assessed honestly (protected, residual risks, production needs) and documented", weight: 25}
+  - {criterion: "Biggest improvement over typical insecure IoT stated; secured device and assessment committed", weight: 25}

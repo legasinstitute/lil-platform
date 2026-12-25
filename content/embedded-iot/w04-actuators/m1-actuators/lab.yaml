@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Common actuators controlled (servo to angles, motor speed via PWM)"
+  - "How each type is controlled from code explained"
+  - "Why a driver is needed (power) and pin-controls-driver pattern explained"
+  - "Direct-drive consequence explained; program and note committed"
+rubric:
+  - {criterion: "Common actuators controlled (servo to angles, motor speed via PWM)", weight: 25}
+  - {criterion: "How each type is controlled from code explained", weight: 25}
+  - {criterion: "Why a driver is needed (power) and pin-controls-driver pattern explained", weight: 25}
+  - {criterion: "Direct-drive consequence explained; program and note committed", weight: 25}

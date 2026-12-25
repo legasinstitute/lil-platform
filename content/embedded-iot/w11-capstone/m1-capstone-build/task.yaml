@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete end-to-end IoT system in simulation integrating the whole course — a device
+    that senses and controls, connected over MQTT, reporting to a backend and dashboard, built
+    robust and failsafe (runs unattended) and secured end to end — genuinely useful (e.g. a
+    cold-chain monitor), documented for another engineer, and tested including adverse
+    conditions, with one self-chosen improvement.
+deliverable:
+  en: >-
+    A committed complete, dependable, secure end-to-end IoT system (device + connectivity +
+    backend/dashboard + reliability + security) turning sensing into actionable insight.
+    Capstone deliverable, part 1.
+questions:
+  - id: endtoend
+    prompt: {en: "What does the IoT system integrate?"}
+    guidance: {en: "A sensing/controlling device, responsive efficient firmware, MQTT connectivity, a backend and dashboard, robustness/failsafe, and end-to-end security — the whole course in one system."}
+  - id: standard
+    prompt: {en: "What does building it 'to standard' mean?"}
+    guidance: {en: "Genuinely useful, robust and failsafe (runs unattended), power-aware, secured end to end, and documented so another engineer could run and extend it — not a bench demo."}
+  - id: value
+    prompt: {en: "Why is an end-to-end system the deliverable?"}
+    guidance: {en: "IoT's value is the whole journey from physical sensing to actionable insight, dependably and securely; a single device is just a part — the system is what IoT engineering produces."}
+rubric:
+  en:
+    - "Complete end-to-end IoT system built (device sense+control, MQTT, backend/dashboard, reliability, security)"
+    - "Genuinely useful, robust, failsafe, power-aware and secured"
+    - "Documented for another engineer to understand and extend"
+    - "Tested incl. adverse conditions; one self-chosen improvement; full system committed"
+licence: CC-BY-SA-4.0

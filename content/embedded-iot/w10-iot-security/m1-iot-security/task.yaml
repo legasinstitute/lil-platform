@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Apply essential IoT security to a device: explain why IoT security is uniquely hard
+    (constrained, physical, numerous, long-lived, afterthought), secure the device's credentials
+    (no default/hardcoded; unique, changeable, out of code) and its communication (encryption in
+    transit; device/backend authentication) — with a note on the essentials and why
+    default/hardcoded passwords are catastrophic.
+deliverable:
+  en: >-
+    A committed secured IoT device (real credentials, encrypted communication, authentication)
+    with a note on IoT security essentials. Portfolio piece #28.
+questions:
+  - id: hard
+    prompt: {en: "Why is IoT security uniquely hard?"}
+    guidance: {en: "Devices are constrained (limited crypto power), physical (attacker may hold them), numerous and long-lived (rarely updated), and often built security-last — making them a massive real-world risk."}
+  - id: credentials
+    prompt: {en: "Why are default/hardcoded passwords catastrophic for IoT?"}
+    guidance: {en: "They let attackers compromise huge numbers of identical devices at once (mass botnets); unique, changeable, non-hardcoded credentials are essential to prevent this."}
+  - id: comms
+    prompt: {en: "Why encrypt IoT communication and authenticate devices?"}
+    guidance: {en: "So data can't be read or tampered with in transit and rogue devices/servers can't join; not trusting the network is essential since IoT data crosses untrusted networks."}
+rubric:
+  en:
+    - "Why IoT security is uniquely hard explained"
+    - "Device credentials secured (no default/hardcoded; unique, changeable, out of code)"
+    - "Communication secured (encryption in transit; device/backend authentication)"
+    - "Why default/hardcoded passwords are catastrophic; secured device committed"
+licence: CC-BY-SA-4.0

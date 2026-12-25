@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MicroPython — interrupts + deep sleep", url: "https://docs.micropython.org/", note: "Responsive and low-power."}
+  - {title: "Wake-on-interrupt (concept)", url: "https://www.nordicsemi.com/", note: "Sleep + instant wake."}
+  - {title: "Low-power IoT design", url: "https://learn.sparkfun.com/", note: "Responsive efficient devices."}

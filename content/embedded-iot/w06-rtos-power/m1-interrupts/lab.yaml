@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Interrupt used to respond immediately to an event"
+  - "Interrupt handler kept short (flag set, loop does the work)"
+  - "Blocking delays replaced with non-blocking timing"
+  - "Why handlers are short and blocking is bad explained; program committed"
+rubric:
+  - {criterion: "Interrupt used to respond immediately to an event", weight: 25}
+  - {criterion: "Interrupt handler kept short (flag set, loop does the work)", weight: 25}
+  - {criterion: "Blocking delays replaced with non-blocking timing", weight: 25}
+  - {criterion: "Why handlers are short and blocking is bad explained; program committed", weight: 25}

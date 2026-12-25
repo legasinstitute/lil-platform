@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone IoT system to a mixed technical-and-leadership audience:
+    what it does and its value (in business terms), how it works (device to dashboard), the key
+    decisions (reliability, power, security) and why, honest limits and what real deployment
+    would need, and a roadmap — with robust answers to hard questions and a 'from simulation to
+    the field' section.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a delivered or recorded defence, covering
+    value, architecture, reliability/power/security decisions, honest limits and roadmap, with
+    prepared answers to hard questions. Capstone deliverable, part 2.
+questions:
+  - id: value
+    prompt: {en: "How do you present an IoT system to leaders?"}
+    guidance: {en: "Lead with what it does and its value in business terms (e.g. fewer spoiled deliveries), then have the architecture and technical decisions ready at depth for engineers."}
+  - id: defend
+    prompt: {en: "How do you defend reliability and security decisions?"}
+    guidance: {en: "With the mechanisms and reasoning — robustness/watchdog/failsafe for field reliability, secure credentials/comms/updates for security — and the tests/evidence behind them."}
+  - id: field
+    prompt: {en: "Why be honest about simulation-to-field?"}
+    guidance: {en: "It's built and tested in simulation; honestly stating what real deployment needs (hardware, field testing, scale, certification) is what makes the system credibly deployable rather than just a demo."}
+rubric:
+  en:
+    - "Presentation and summary cover value, how it works, reliability/power/security decisions, limits, roadmap"
+    - "Pitched for a mixed technical-and-leadership audience"
+    - "Robust prepared answers (field-failure, security, fleet deployment, biggest risk)"
+    - "'From simulation to the field' honesty section; delivered and committed"
+licence: CC-BY-SA-4.0

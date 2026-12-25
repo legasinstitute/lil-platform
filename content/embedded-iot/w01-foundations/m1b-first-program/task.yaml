@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up an embedded simulator (e.g. Wokwi) running MicroPython on a simulated microcontroller
+    and write a first program that controls an output pin (blink an LED), run it and confirm the
+    behaviour — then extend it to a second LED at a different rate.
+deliverable:
+  en: >-
+    A committed first embedded program (blink) running in a simulator, controlling output pins,
+    with a setup note. Portfolio piece #2.
+questions:
+  - id: simulator
+    prompt: {en: "Why use a simulator?"}
+    guidance: {en: "It runs MicroPython on a simulated microcontroller with simulated components for free, with no hardware — so you can learn and build embedded systems anywhere."}
+  - id: gpio
+    prompt: {en: "What does blink teach?"}
+    guidance: {en: "The core embedded act: your code controls a physical GPIO pin directly, in a forever loop, with timing — the foundation everything else builds on."}
+  - id: loop
+    prompt: {en: "Why does embedded code run a forever loop?"}
+    guidance: {en: "An embedded program controls a device continuously; it typically loops forever reading inputs and setting outputs, rather than running once and exiting like a script."}
+rubric:
+  en:
+    - "Embedded simulator set up (MicroPython on a simulated microcontroller)"
+    - "First program controls an output pin (blink)"
+    - "Runs and behaves as expected"
+    - "Extended to a second LED at a different rate; program and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "IoT product deployment", url: "https://www.nordicsemi.com/", note: "Simulation to the field."}
+  - {title: "OWASP IoT Top 10", url: "https://owasp.org/www-project-internet-of-things/", note: "Defending IoT security."}
+  - {title: "Heilmeier Catechism", url: "https://www.darpa.mil/about-us/heilmeier-catechism", note: "Defending a system."}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MicroPython — ADC", url: "https://docs.micropython.org/en/latest/library/machine.ADC.html", note: "Analog input."}
+  - {title: "MicroPython — PWM", url: "https://docs.micropython.org/en/latest/library/machine.PWM.html", note: "PWM output."}
+  - {title: "PWM explained", url: "https://learn.sparkfun.com/tutorials/pulse-width-modulation", note: "Duty cycle."}

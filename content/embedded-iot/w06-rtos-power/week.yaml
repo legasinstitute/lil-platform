@@ -1,0 +1,5 @@
+id: w06-rtos-power
+title: {en: "W6 Timing, interrupts and power (weeks 11-12)"}
+missions: [m1-interrupts, m2-power, m3-rtos-project]
+check: week-check.yaml
+module_proof: true

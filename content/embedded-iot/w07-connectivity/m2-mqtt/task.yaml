@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use MQTT in the simulator: connect a device to a broker, publish sensor data to a topic and
+    subscribe to a topic to receive commands, and explain the publish/subscribe model and why
+    MQTT suits IoT (lightweight, decoupled, unreliable networks) — including how pub/sub
+    decouples devices and why that's valuable at scale.
+deliverable:
+  en: >-
+    A committed program using MQTT (publish data, subscribe for commands via a broker) with an
+    explanation of pub/sub and why MQTT suits IoT. Portfolio piece #20.
+questions:
+  - id: mqtt
+    prompt: {en: "Why is MQTT the dominant IoT protocol?"}
+    guidance: {en: "It's lightweight (little overhead for constrained devices/bandwidth), uses publish/subscribe via a broker, and handles the intermittent connectivity IoT faces — fitting IoT's realities."}
+  - id: pubsub
+    prompt: {en: "What is the publish/subscribe model?"}
+    guidance: {en: "Devices publish messages to topics and subscribe to topics to receive them, routed by a central broker — so publishers and subscribers are decoupled and don't need to know each other."}
+  - id: decouple
+    prompt: {en: "Why is decoupling valuable at scale?"}
+    guidance: {en: "With many devices, publishers needn't know who consumes their data and vice versa; the broker routes by topic, so the system scales and evolves without devices being wired to each other."}
+rubric:
+  en:
+    - "Device connected to an MQTT broker"
+    - "Sensor data published to a topic; commands received via subscription"
+    - "Pub/sub model and why MQTT suits IoT explained"
+    - "How pub/sub decouples devices and its value at scale explained; program committed"
+licence: CC-BY-SA-4.0

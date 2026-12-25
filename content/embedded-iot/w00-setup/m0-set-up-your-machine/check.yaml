@@ -1,0 +1,14 @@
+questions:
+  - id: q1
+    type: single
+    prompt: {en: "Where should you install course tools from?"}
+    options: {en: ["The package manager or the publisher's own site", "Any download link", "A friend's USB stick"]}
+    answer: 0
+    feedback: {en: "Official sources only."}
+  - id: q2
+    type: single
+    prompt: {en: "A tool is 'not recognised' just after installing. First try…"}
+    options: {en: ["Close and reopen the terminal", "Reinstall Windows", "Skip the course"]}
+    answer: 0
+    feedback: {en: "The terminal reads PATH when it starts."}
+licence: CC-BY-SA-4.0

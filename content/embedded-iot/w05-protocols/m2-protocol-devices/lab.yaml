@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Richer peripheral interfaced via its library in the simulator"
+  - "Library used correctly (init, functions, device handling)"
+  - "Datasheet referenced for needed detail (address/init/format)"
+  - "A datasheet-sourced detail and why the library wasn't enough noted; program committed"
+rubric:
+  - {criterion: "Richer peripheral interfaced via its library in the simulator", weight: 25}
+  - {criterion: "Library used correctly (init, functions, device handling)", weight: 25}
+  - {criterion: "Datasheet referenced for needed detail (address/init/format)", weight: 25}
+  - {criterion: "A datasheet-sourced detail and why the library wasn't enough noted; program committed", weight: 25}

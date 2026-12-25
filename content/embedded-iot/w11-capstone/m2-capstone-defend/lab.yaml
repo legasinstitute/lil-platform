@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Presentation and summary cover value, how it works, reliability/power/security decisions, limits, roadmap"
+  - "Pitched for a mixed technical-and-leadership audience"
+  - "Robust prepared answers (field-failure, security, fleet deployment, biggest risk)"
+  - "'From simulation to the field' honesty section; delivered and committed"
+rubric:
+  - {criterion: "Presentation and summary cover value, how it works, reliability/power/security decisions, limits, roadmap", weight: 25}
+  - {criterion: "Pitched for a mixed technical-and-leadership audience", weight: 25}
+  - {criterion: "Robust prepared answers (field-failure, security, fleet deployment, biggest risk)", weight: 25}
+  - {criterion: "'From simulation to the field' honesty section; delivered and committed", weight: 25}

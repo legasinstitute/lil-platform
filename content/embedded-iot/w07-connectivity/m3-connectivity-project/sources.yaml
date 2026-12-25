@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MQTT + MicroPython", url: "https://mqtt.org/", note: "Connected IoT devices."}
+  - {title: "IoT device architecture", url: "https://www.nordicsemi.com/", note: "Devices in a system."}
+  - {title: "Wokwi — IoT simulation", url: "https://docs.wokwi.com/", note: "Simulating connected devices."}

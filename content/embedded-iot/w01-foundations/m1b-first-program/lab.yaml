@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Embedded simulator set up (MicroPython on a simulated microcontroller)"
+  - "First program controls an output pin (blink)"
+  - "Runs and behaves as expected"
+  - "Extended to a second LED at a different rate; program and note committed"
+rubric:
+  - {criterion: "Embedded simulator set up (MicroPython on a simulated microcontroller)", weight: 25}
+  - {criterion: "First program controls an output pin (blink)", weight: 25}
+  - {criterion: "Runs and behaves as expected", weight: 25}
+  - {criterion: "Extended to a second LED at a different rate; program and note committed", weight: 25}

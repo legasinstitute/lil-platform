@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build an end-to-end IoT data pipeline in simulation: device(s) sense and publish -> backend
+    receives and stores as time-series -> dashboard visualises live and historically, clearly
+    and actionably — with reliable data flow (handling device/network realities, missing data)
+    and genuine insight — tracing one reading from sensor to dashboard and noting where it could
+    fail.
+deliverable:
+  en: >-
+    A committed end-to-end IoT data pipeline (sense -> store -> dashboard) delivering reliable,
+    actionable insight. Portfolio piece #24.
+questions:
+  - id: journey
+    prompt: {en: "What is the end-to-end IoT data journey?"}
+    guidance: {en: "From a physical quantity sensed by a device, through reliable publish and storage, to a dashboard where a person sees and acts on insight — sense to insight to action."}
+  - id: system
+    prompt: {en: "Why is the pipeline the system, not a single device?"}
+    guidance: {en: "IoT's value is the whole journey; a single device is just a part — the system is sensing flowing reliably to insight people act on, which is what IoT is for."}
+  - id: reliable
+    prompt: {en: "Why must the data flow be reliable?"}
+    guidance: {en: "Devices and networks are unreliable and data can be missing; handling that keeps the pipeline trustworthy so the insight reflects reality, not gaps."}
+rubric:
+  en:
+    - "End-to-end pipeline built (sense/publish -> backend store -> dashboard)"
+    - "Data flow reliable (device/network realities, missing data handled)"
+    - "Dashboard delivers genuine insight and surfaces what matters"
+    - "One reading traced sensor-to-dashboard with failure points; pipeline and docs committed"
+licence: CC-BY-SA-4.0

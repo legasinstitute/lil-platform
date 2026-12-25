@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Device connected to an MQTT broker"
+  - "Sensor data published to a topic; commands received via subscription"
+  - "Pub/sub model and why MQTT suits IoT explained"
+  - "How pub/sub decouples devices and its value at scale explained; program committed"
+rubric:
+  - {criterion: "Device connected to an MQTT broker", weight: 25}
+  - {criterion: "Sensor data published to a topic; commands received via subscription", weight: 25}
+  - {criterion: "Pub/sub model and why MQTT suits IoT explained", weight: 25}
+  - {criterion: "How pub/sub decouples devices and its value at scale explained; program committed", weight: 25}

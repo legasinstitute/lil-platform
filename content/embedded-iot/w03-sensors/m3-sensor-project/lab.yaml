@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Device reads multiple sensors and makes decisions"
+  - "Decisions sound (correct logic, handles imperfections/edge cases, not noise)"
+  - "Responsive; tested thoroughly across conditions"
+  - "A combine-required decision included and justified; device and docs committed"
+rubric:
+  - {criterion: "Device reads multiple sensors and makes decisions", weight: 25}
+  - {criterion: "Decisions sound (correct logic, handles imperfections/edge cases, not noise)", weight: 25}
+  - {criterion: "Responsive; tested thoroughly across conditions", weight: 25}
+  - {criterion: "A combine-required decision included and justified; device and docs committed", weight: 25}

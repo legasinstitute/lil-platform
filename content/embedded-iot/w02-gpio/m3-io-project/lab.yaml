@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Device uses both digital and analog I/O meaningfully"
+  - "Does something useful with modes/state"
+  - "Well-structured (embedded loop, clean I/O); tested across behaviours"
+  - "Sensor-range edge case handled; device and documentation committed"
+rubric:
+  - {criterion: "Device uses both digital and analog I/O meaningfully", weight: 25}
+  - {criterion: "Does something useful with modes/state", weight: 25}
+  - {criterion: "Well-structured (embedded loop, clean I/O); tested across behaviours", weight: 25}
+  - {criterion: "Sensor-range edge case handled; device and documentation committed", weight: 25}

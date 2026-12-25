@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build the path from device to stored telemetry: send device telemetry to a backend (device
+    -> broker -> server/store), store it as structured time-series (reading + device +
+    timestamp, queryable), and reason about IoT data realities (volume, timing/ordering,
+    aggregation) — explaining why IoT data is time-series and how that shapes storage and
+    querying.
+deliverable:
+  en: >-
+    A committed telemetry path (device to structured, queryable time-series store) with a note
+    on structuring IoT data. Portfolio piece #22.
+questions:
+  - id: telemetry
+    prompt: {en: "What is IoT telemetry and why get it to a backend?"}
+    guidance: {en: "Streams of device readings over time; they're only valuable once they reach a backend where they can be stored, queried, analysed and acted on."}
+  - id: timeseries
+    prompt: {en: "Why is IoT data time-series and how does that shape storage?"}
+    guidance: {en: "Each reading is a value with a timestamp from a device; storing it tagged by device and time lets you query a device's values over time ranges — the natural IoT query."}
+  - id: volume
+    prompt: {en: "Why reason about volume and timing?"}
+    guidance: {en: "Many devices reporting frequently produce large, asynchronous, possibly-out-of-order data; you may aggregate/sample and must handle timing to keep the data manageable and correct."}
+rubric:
+  en:
+    - "Telemetry sent to a backend (device -> broker -> store)"
+    - "Stored as structured, queryable time-series (reading + device + timestamp)"
+    - "IoT data realities reasoned about (volume, timing/ordering, aggregation)"
+    - "Why time-series shapes storage/querying explained; telemetry path committed"
+licence: CC-BY-SA-4.0

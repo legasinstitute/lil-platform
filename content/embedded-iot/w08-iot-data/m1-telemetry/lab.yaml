@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Telemetry sent to a backend (device -> broker -> store)"
+  - "Stored as structured, queryable time-series (reading + device + timestamp)"
+  - "IoT data realities reasoned about (volume, timing/ordering, aggregation)"
+  - "Why time-series shapes storage/querying explained; telemetry path committed"
+rubric:
+  - {criterion: "Telemetry sent to a backend (device -> broker -> store)", weight: 25}
+  - {criterion: "Stored as structured, queryable time-series (reading + device + timestamp)", weight: 25}
+  - {criterion: "IoT data realities reasoned about (volume, timing/ordering, aggregation)", weight: 25}
+  - {criterion: "Why time-series shapes storage/querying explained; telemetry path committed", weight: 25}

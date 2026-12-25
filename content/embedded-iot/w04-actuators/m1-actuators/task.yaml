@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Control common actuators in the simulator (a servo to precise angles, a motor's speed with
+    PWM), explain how each type is controlled from code, and explain why actuators usually need
+    a driver (power) and the pin-controls-driver pattern — including what happens if you power a
+    motor directly from a pin.
+deliverable:
+  en: >-
+    A committed program controlling actuators (servo, motor) with an explanation of control and
+    the power/driver reality. Portfolio piece #10.
+questions:
+  - id: actuators
+    prompt: {en: "What are actuators and why do they matter?"}
+    guidance: {en: "Devices that turn decisions into physical action (motors, servos, relays, displays); they're the output half of embedded — how a device acts on the world."}
+  - id: control
+    prompt: {en: "How are different actuators controlled?"}
+    guidance: {en: "A servo by sending a position (often via PWM), a motor's speed by PWM, a relay by a digital output — each driven appropriately from code."}
+  - id: driver
+    prompt: {en: "Why do actuators usually need a driver?"}
+    guidance: {en: "Most actuators need more power than a microcontroller pin can supply; a driver (transistor/motor driver/relay) is powered separately and switched by the pin — the pin controls, the driver powers."}
+rubric:
+  en:
+    - "Common actuators controlled (servo to angles, motor speed via PWM)"
+    - "How each type is controlled from code explained"
+    - "Why a driver is needed (power) and pin-controls-driver pattern explained"
+    - "Direct-drive consequence explained; program and note committed"
+licence: CC-BY-SA-4.0
