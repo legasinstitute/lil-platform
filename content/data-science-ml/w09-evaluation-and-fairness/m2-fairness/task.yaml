@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Measure the delay model's fairness across a sensitive grouping (region or customer type):
+    compare performance and error-rate parity across groups (e.g. recall / missed-late rate) and
+    apply the four-fifths rule of thumb to selection rates, interpret whether the model is
+    unfair to a group and investigate a likely source (under-representation, a proxy feature),
+    then decide and document an action (more/representative data, remove proxy, per-group
+    threshold, or do-not-ship) with its trade-offs in a FAIRNESS.md.
+deliverable:
+  en: >-
+    A committed FAIRNESS.md and notebook: per-group fairness measured (parity + four-fifths), a
+    disparity interpreted with a likely source, and a documented, trade-off-aware action.
+    Portfolio project #14.
+questions:
+  - id: pergroup
+    prompt: {en: "Why check fairness per group rather than trusting the overall metric?"}
+    guidance: {en: "A good aggregate can hide that one group is served much worse (e.g. rural lates missed); harm lives in the per-group disparity."}
+  - id: source
+    prompt: {en: "Where does model bias come from, and what source did you find?"}
+    guidance: {en: "Biased/under-represented data, biased labels, and proxy features; identified a likely source (e.g. sparse rural data or a region proxy)."}
+  - id: act
+    prompt: {en: "What did you decide to do about the unfairness, and why document it?"}
+    guidance: {en: "A concrete, trade-off-aware action (more data / remove proxy / per-group threshold / do-not-ship); documenting it is an ethical and legal expectation."}
+rubric:
+  en:
+    - "Performance and error-rate parity measured across groups; four-fifths applied"
+    - "Disparity interpreted; a likely bias source investigated"
+    - "A trade-off-aware action decided and documented"
+    - "FAIRNESS.md + notebook committed"
+licence: CC-BY-SA-4.0

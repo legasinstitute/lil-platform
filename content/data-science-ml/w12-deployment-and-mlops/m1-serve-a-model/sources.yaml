@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "FastAPI — documentation", url: "https://fastapi.tiangolo.com/", note: "Building a validated prediction API."}
+  - {title: "scikit-learn — Model persistence", url: "https://scikit-learn.org/stable/model_persistence.html", note: "Saving and loading pipelines."}
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}

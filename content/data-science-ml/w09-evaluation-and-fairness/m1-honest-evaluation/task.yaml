@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up an honest evaluation protocol for your classifier: a correct train/validation/test
+    split (test touched once), cross-validation with the right split type (grouped by entity
+    and/or time-based as appropriate), active leakage-hunting (investigate any suspiciously high
+    score; check features for future/target info and that preprocessing is fit on train only),
+    and reporting of CV mean±spread plus one sealed-test result vs baseline. Fix any leak you
+    find.
+deliverable:
+  en: >-
+    A committed notebook with a rigorous evaluation protocol (right split type, sealed test
+    set), at least one leakage check (and any leak found and fixed), and results reported with
+    uncertainty. Portfolio project #13.
+questions:
+  - id: threeway
+    prompt: {en: "Why keep a separate validation and test set, and what goes wrong if you tune on the test set?"}
+    guidance: {en: "Validation is for tuning/choosing, test for one honest final estimate; tuning on test contaminates it so its number no longer reflects real performance."}
+  - id: groupsplit
+    prompt: {en: "When do you need a grouped (or time-based) split, and what leakage does it prevent?"}
+    guidance: {en: "When rows share an entity (a customer) or time order matters; otherwise the model sees near-duplicate/future data across folds and scores are inflated."}
+  - id: leak
+    prompt: {en: "What suspiciously-good result did you investigate, and what was the leak?"}
+    guidance: {en: "A too-high score traced to a future/target-derived feature or preprocessing fit on all data; removing it gave an honest score."}
+rubric:
+  en:
+    - "Correct train/validation/test protocol; test sealed until the end"
+    - "Cross-validation with the right split type (grouped/time-based)"
+    - "Leakage actively hunted; any leak found and fixed"
+    - "CV mean±spread and sealed-test result vs baseline reported; committed"
+licence: CC-BY-SA-4.0

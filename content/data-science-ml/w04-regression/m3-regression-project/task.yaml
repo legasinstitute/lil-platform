@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build an honest end-to-end delay-hours regression: a scikit-learn Pipeline (preprocessing +
+    regressor fit on train only, no leakage), honest evaluation (cross-validated and final-test
+    MAE/RMSE/R² vs baseline plus a short residual analysis of where it is most wrong), and a
+    MODEL-CARD.md stating purpose, data, features, metrics, where it works and fails,
+    limits/risks (leakage checked, under-represented groups) and intended use.
+deliverable:
+  en: >-
+    A committed pipeline, notebook and MODEL-CARD.md: a leakage-safe, cross-validated delay
+    predictor with its error characterised and honestly documented for safe use. Portfolio
+    project #5.
+questions:
+  - id: pipeline
+    prompt: {en: "Why wrap preprocessing and the model in a Pipeline fit on train only?"}
+    guidance: {en: "So preprocessing (scaling/encoding) learns only from training data, preventing leakage, and the whole flow is reproducible and deployable."}
+  - id: residuals
+    prompt: {en: "What did your residual analysis reveal about where the model is weakest?"}
+    guidance: {en: "Named cases (e.g. rural/extreme-weather) where error is largest; characterising failure is as important as the headline metric."}
+  - id: card
+    prompt: {en: "Why write a model card, and what must it say about safe use?"}
+    guidance: {en: "It documents purpose, metrics, limits and intended use so others don't misuse it; e.g. supports not replaces dispatcher judgement, unreliable on rare routes."}
+rubric:
+  en:
+    - "Leakage-safe scikit-learn Pipeline (preprocess + model) fit on train only"
+    - "Cross-validated and final-test metrics vs baseline; residual analysis"
+    - "MODEL-CARD.md documents purpose, metrics, limits and intended use"
+    - "Committed"
+licence: CC-BY-SA-4.0

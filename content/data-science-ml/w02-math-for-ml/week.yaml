@@ -1,0 +1,5 @@
+id: w02-math-for-ml
+title: {en: "W2 The maths ML really needs (weeks 3-4)"}
+missions: [m1-linear-algebra-intuition, m2-probability-and-stats]
+check: week-check.yaml
+module_proof: true

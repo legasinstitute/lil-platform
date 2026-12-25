@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Dig into drivers of delay: build a correlation matrix/heatmap of numeric features and delay
+    (noting strong relationships and near-duplicate features), produce grouped summaries
+    locating where delay concentrates (by route, urgent, month), and investigate the top
+    outliers — deciding with reasons whether each is a data error or a real case to keep, and
+    documenting it.
+deliverable:
+  en: >-
+    A committed notebook with a correlation heatmap, grouped summaries locating delay, and a
+    reasoned, documented investigation of outliers (kept vs removed) — sharpening what the model
+    should learn.
+questions:
+  - id: corr
+    prompt: {en: "What did the correlation heatmap tell you, and what are near-duplicate (highly correlated) features a sign of?"}
+    guidance: {en: "Which features relate to delay; two highly-correlated features carry overlapping information, relevant when choosing features later."}
+  - id: outliers
+    prompt: {en: "Why investigate outliers rather than delete them, and what did you decide about the 24h delays?"}
+    guidance: {en: "They may be the important real cases (weather/road events) not noise; decided per case with reasons, kept/flagged the genuine ones."}
+  - id: segment
+    prompt: {en: "Why look within segments and not just overall?"}
+    guidance: {en: "Patterns (and even trend direction, Simpson's paradox) can differ by group; overall-only analysis can mislead."}
+rubric:
+  en:
+    - "Correlation heatmap built; strong/near-duplicate relationships noted"
+    - "Grouped summaries locate where delay concentrates"
+    - "Outliers investigated and kept/removed with documented reasons"
+    - "Committed"
+licence: CC-BY-SA-4.0

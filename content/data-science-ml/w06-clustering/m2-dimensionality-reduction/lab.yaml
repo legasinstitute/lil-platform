@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Features scaled; PCA fitted; explained variance reported and used to choose components"
+  - "2D visualisation coloured by group with a described interpretation"
+  - "What is lost stated; when to keep more components explained"
+  - "Committed"
+rubric:
+  - {criterion: "Features scaled; PCA fitted; explained variance reported and used to choose components", weight: 25}
+  - {criterion: "2D visualisation coloured by group with a described interpretation", weight: 25}
+  - {criterion: "What is lost stated; when to keep more components explained", weight: 25}
+  - {criterion: "Committed", weight: 25}

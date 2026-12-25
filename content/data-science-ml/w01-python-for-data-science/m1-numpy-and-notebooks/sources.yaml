@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "NumPy — Absolute beginners guide", url: "https://numpy.org/doc/stable/user/absolute_beginners.html", note: "Arrays and vectorised operations."}
+  - {title: "Project Jupyter — documentation", url: "https://docs.jupyter.org/", note: "Working in notebooks."}
+  - {title: "pandas documentation", url: "https://pandas.pydata.org/docs/", note: "Data loading and manipulation."}

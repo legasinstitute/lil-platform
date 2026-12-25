@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explore the shipment data with plots: a delay histogram, a distance-vs-delay scatter, and
+    delay-by-route box plots (all titled with labelled axes), then write what each reveals
+    (including outliers and any data problems) and form two testable hypotheses about what
+    drives delay. Read the plots critically — watch for outlier-driven trends and tiny-sample
+    group differences.
+deliverable:
+  en: >-
+    A committed EDA notebook with correct, labelled plots, a critical reading of each, any data
+    problems found, and two hypotheses for the modelling weeks. Portfolio project #2.
+questions:
+  - id: chart
+    prompt: {en: "Why a histogram for delay but a scatter for distance-vs-delay?"}
+    guidance: {en: "Histogram shows one variable's distribution/shape; scatter shows the relationship between two numbers. Match chart to question."}
+  - id: critical
+    prompt: {en: "What did reading a plot critically reveal that a summary statistic would have hidden?"}
+    guidance: {en: "e.g. outlier-driven trend, tiny-sample group difference, or mis-recorded zeros; plots expose structure means hide."}
+  - id: hypotheses
+    prompt: {en: "What two hypotheses did EDA give you to test by modelling?"}
+    guidance: {en: "Concrete, testable claims (e.g. delay rises with distance; rural routes worse); EDA generates the questions models answer."}
+rubric:
+  en:
+    - "Correct, labelled histogram, scatter and box plots"
+    - "Each plot read critically; outliers/data problems noted"
+    - "Two testable hypotheses formed"
+    - "Committed"
+licence: CC-BY-SA-4.0

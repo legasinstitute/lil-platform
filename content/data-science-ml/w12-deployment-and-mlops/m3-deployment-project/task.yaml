@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver a production-ready prediction service: containerise your FastAPI service
+    (Dockerfile; secrets via env; nothing baked in) with /predict, /health and model-version in
+    responses, wire structured prediction logging (no personal data) and the drift/performance
+    monitoring, and write a RUNBOOK.md (how to run, endpoints, model version/metrics, retrain
+    trigger + safe-redeploy steps, known limits) — such that someone else could run, call,
+    monitor and maintain it from the runbook alone.
+deliverable:
+  en: >-
+    A committed containerised, observable, documented prediction service with monitoring and a
+    runbook: a deployable, operable artifact a colleague could run and maintain. Portfolio
+    project #20 and the core of the capstone.
+questions:
+  - id: prodready
+    prompt: {en: "What makes this more than a /predict endpoint — i.e. production-ready?"}
+    guidance: {en: "Containerised, validated, observable (logging + drift/perf monitoring), documented runbook with retrain/redeploy plan, safe human-in-the-loop use."}
+  - id: operable
+    prompt: {en: "Could someone else run and maintain it from your runbook, and what does the runbook cover?"}
+    guidance: {en: "Yes; it covers how to run, endpoints, model version/metrics, retrain trigger and safe redeploy, and known limits."}
+  - id: safe
+    prompt: {en: "How does the service avoid acting unsafely on a prediction?"}
+    guidance: {en: "It warns/assists with a human in the loop and never auto-acts; intended use and limits are documented."}
+rubric:
+  en:
+    - "Containerised FastAPI service (secrets via env); /predict, /health, model version"
+    - "Structured prediction logging + drift/performance monitoring wired"
+    - "RUNBOOK.md: run, endpoints, metrics, retrain/redeploy, limits"
+    - "Runnable/maintainable from the runbook alone; committed"
+licence: CC-BY-SA-4.0

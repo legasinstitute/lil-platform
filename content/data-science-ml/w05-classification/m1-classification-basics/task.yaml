@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a late/not-late classifier: create the binary target from your week-3 definition,
+    split train/test, fit LogisticRegression, obtain predicted probabilities (not just labels),
+    and show how two thresholds (e.g. 0.5 and 0.3) change which shipments are flagged —
+    describing the trade-off (catching more late vs more false alarms) in business terms. Also
+    report the class balance.
+deliverable:
+  en: >-
+    A committed notebook training a probability-outputting classifier for late/not,
+    demonstrating the threshold trade-off in business terms, with class balance reported.
+    Portfolio project #6.
+questions:
+  - id: probability
+    prompt: {en: "Why look at predicted probabilities rather than only 0/1 labels?"}
+    guidance: {en: "Probabilities carry confidence and let you choose a threshold to fit the decision; labels alone hide that and the trade-off."}
+  - id: threshold
+    prompt: {en: "Why is the decision threshold a business choice, and what changes between 0.5 and 0.3?"}
+    guidance: {en: "Lower threshold flags more shipments (more true lates caught, more false alarms); the right point depends on the cost of each error, a business call."}
+  - id: imbalance
+    prompt: {en: "Why does class imbalance (few late) make this harder, and what does it foreshadow?"}
+    guidance: {en: "The model can predict 'on time' always and look accurate; foreshadows that accuracy is the wrong metric (next module)."}
+rubric:
+  en:
+    - "Binary late/not target built from the definition; train/test split"
+    - "LogisticRegression fitted; probabilities obtained"
+    - "Two thresholds compared with a business-terms trade-off"
+    - "Class balance reported; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Data, coverage, quality and limits described"
+  - "Drivers stated with evidence and honest caveats"
+  - "Precise target defined; leakage/bias risks identified"
+  - "Clear modelling recommendation; committed"
+rubric:
+  - {criterion: "Data, coverage, quality and limits described", weight: 25}
+  - {criterion: "Drivers stated with evidence and honest caveats", weight: 25}
+  - {criterion: "Precise target defined; leakage/bias risks identified", weight: 25}
+  - {criterion: "Clear modelling recommendation; committed", weight: 25}

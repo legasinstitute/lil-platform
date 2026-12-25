@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Train a linear regression to predict shipment delay hours with scikit-learn: select features
+    and the numeric target from your clean data, split into train/test with a fixed
+    random_state, fit LinearRegression, report and interpret the coefficients in plain words,
+    predict on the held-out test set, and compare the error against a mean-prediction baseline.
+    Never judge the model on data it trained on.
+deliverable:
+  en: >-
+    A committed notebook training and interpreting a linear regression on a proper train/test
+    split, with coefficients explained and performance compared to a baseline. Portfolio project
+    #4.
+questions:
+  - id: split
+    prompt: {en: "Why fit on the training set and judge only on a held-out test set?"}
+    guidance: {en: "Judging on training data measures memorisation, not prediction; held-out data estimates real-world performance. Non-negotiable."}
+  - id: coef
+    prompt: {en: "Interpret one of your coefficients in plain words. Why be careful not to read it as causal?"}
+    guidance: {en: "e.g. +0.04 h delay per km, holding others fixed; it's an association in this data, not proof the feature causes delay."}
+  - id: baseline
+    prompt: {en: "What baseline did you compare against and why does beating it matter?"}
+    guidance: {en: "Predicting the mean delay for everyone; a model that can't beat the mean adds no value — always measure against a baseline."}
+rubric:
+  en:
+    - "Features/target chosen; train/test split with fixed seed"
+    - "LinearRegression fitted; coefficients reported and interpreted"
+    - "Tested on held-out data; compared to a mean baseline"
+    - "No training-set evaluation; committed"
+licence: CC-BY-SA-4.0

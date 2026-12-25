@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "FastAPI — documentation", url: "https://fastapi.tiangolo.com/", note: "The service layer."}
+  - {title: "Docker — Get started", url: "https://docs.docker.com/get-started/", note: "Containerising the service."}
+  - {title: "Google — MLOps", url: "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning", note: "Operating models in production."}

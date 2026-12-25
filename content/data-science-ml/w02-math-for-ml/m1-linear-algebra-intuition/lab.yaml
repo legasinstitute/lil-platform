@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Feature matrix and weight vector built in NumPy"
+  - "Predictions computed via dot product / X @ w + b"
+  - "Each weight's meaning and the effect of changing it explained"
+  - "Connected to 'training finds the weights'; committed"
+rubric:
+  - {criterion: "Feature matrix and weight vector built in NumPy", weight: 25}
+  - {criterion: "Predictions computed via dot product / X @ w + b", weight: 25}
+  - {criterion: "Each weight's meaning and the effect of changing it explained", weight: 25}
+  - {criterion: "Connected to 'training finds the weights'; committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "A small neural net trained on an image task, runnable on modest hardware"
+  - "Transfer learning used or clearly explained"
+  - "Accuracy and compute/time cost reported"
+  - "Where deep learning fits vs classical methods noted; committed"
+rubric:
+  - {criterion: "A small neural net trained on an image task, runnable on modest hardware", weight: 25}
+  - {criterion: "Transfer learning used or clearly explained", weight: 25}
+  - {criterion: "Accuracy and compute/time cost reported", weight: 25}
+  - {criterion: "Where deep learning fits vs classical methods noted; committed", weight: 25}

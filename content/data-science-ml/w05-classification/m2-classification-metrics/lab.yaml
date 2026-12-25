@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Confusion matrix + precision/recall/F1 computed and contrasted with accuracy"
+  - "Cost of false-alarm vs missed-late reasoned; precision-vs-recall chosen"
+  - "Threshold chosen to match the cost; metrics shown vs 0.5; PR-AUC reported"
+  - "Accuracy exposed as misleading; committed"
+rubric:
+  - {criterion: "Confusion matrix + precision/recall/F1 computed and contrasted with accuracy", weight: 25}
+  - {criterion: "Cost of false-alarm vs missed-late reasoned; precision-vs-recall chosen", weight: 25}
+  - {criterion: "Threshold chosen to match the cost; metrics shown vs 0.5; PR-AUC reported", weight: 25}
+  - {criterion: "Accuracy exposed as misleading; committed", weight: 25}

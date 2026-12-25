@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up monitoring for the deployed model: add prediction logging to your service (inputs,
+    prediction, timestamp, model version — no personal data/secrets), simulate production over
+    time by feeding data whose distribution shifts and compute/plot a drift signal (feature-
+    distribution change) and, where outcomes are available, live performance (recall) over time,
+    then define a retrain trigger (performance threshold or drift level) and a safe redeploy
+    rule (re-evaluate + re-check fairness before shipping). Capture it in MONITORING.md.
+deliverable:
+  en: >-
+    A committed monitoring setup and MONITORING.md: prediction logging, a drift signal and live-
+    performance tracking over simulated time, and a defined retrain trigger with a safe (re-
+    evaluated, fairness-checked) redeploy rule. Portfolio project #19.
+questions:
+  - id: drift
+    prompt: {en: "What is the difference between data drift and concept drift, and give a KFL example of each?"}
+    guidance: {en: "Data drift = inputs change (new routes); concept drift = the input-outcome relationship changes (a new depot). Both decay the model."}
+  - id: outcome
+    prompt: {en: "Why monitor live performance against real outcomes, not just input distributions?"}
+    guidance: {en: "Concept drift can decay performance without obvious input drift; only comparing predictions to actual outcomes catches it. Hence the feedback loop."}
+  - id: retrain
+    prompt: {en: "When do you retrain, and why re-evaluate and re-check fairness before redeploying?"}
+    guidance: {en: "On a performance/drift trigger; never auto-ship a retrain — it could be worse or unfair, so re-evaluate and re-check fairness first."}
+rubric:
+  en:
+    - "Prediction logging added (no personal data/secrets)"
+    - "A drift signal and live performance tracked over simulated time"
+    - "A retrain trigger defined with a safe re-evaluate+fairness redeploy rule"
+    - "MONITORING.md; committed"
+licence: CC-BY-SA-4.0

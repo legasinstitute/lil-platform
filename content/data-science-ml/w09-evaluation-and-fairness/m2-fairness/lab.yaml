@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Performance and error-rate parity measured across groups; four-fifths applied"
+  - "Disparity interpreted; a likely bias source investigated"
+  - "A trade-off-aware action decided and documented"
+  - "FAIRNESS.md + notebook committed"
+rubric:
+  - {criterion: "Performance and error-rate parity measured across groups; four-fifths applied", weight: 25}
+  - {criterion: "Disparity interpreted; a likely bias source investigated", weight: 25}
+  - {criterion: "A trade-off-aware action decided and documented", weight: 25}
+  - {criterion: "FAIRNESS.md + notebook committed", weight: 25}

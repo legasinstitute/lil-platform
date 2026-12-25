@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Communicate the late-shipment system to a mixed non-technical audience (managers + drivers):
+    a one-page plain-language explainer (what it does, how well with honest numbers in plain
+    terms and the uncertainty, how to use it as a warning not an order, where it fails/limits,
+    privacy and recourse) and a 5-minute talk conveying the same without jargon or hype —
+    validated by having someone non-technical confirm they understand what to do and what not to
+    expect.
+deliverable:
+  en: >-
+    A committed plain-language explainer and talk notes for the ML system: honest about
+    capability, uncertainty and limits, usable by managers and drivers without over-trusting or
+    misusing it. Portfolio project #22.
+questions:
+  - id: plain
+    prompt: {en: "How did you explain 'how good is it?' honestly without jargon?"}
+    guidance: {en: "Plain numbers in context (e.g. 'catches ~7 in 10 late shipments, with some false alarms') and the uncertainty — no jargon, no hype."}
+  - id: use
+    prompt: {en: "What did you tell users about how to use the warning, and why stress that?"}
+    guidance: {en: "It assists judgement, not an order; stresses it to counter automation bias (over-trusting the model) and keep humans in the loop."}
+  - id: resist
+    prompt: {en: "Why resist pressure to drop the caveats for a punchier message?"}
+    guidance: {en: "Oversold ML gets misused and loses trust the first time it's wrong; honesty about limits is what keeps it trusted and safely used."}
+rubric:
+  en:
+    - "Plain-language explainer: what it does, how well (honest numbers + uncertainty), how to use, limits, privacy/recourse"
+    - "A jargon-free, hype-free 5-minute talk conveying the same"
+    - "Validated with a non-technical reader/listener"
+    - "Committed"
+licence: CC-BY-SA-4.0

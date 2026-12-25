@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Plain-language explainer: what it does, how well (honest numbers + uncertainty), how to use, limits, privacy/recourse"
+  - "A jargon-free, hype-free 5-minute talk conveying the same"
+  - "Validated with a non-technical reader/listener"
+  - "Committed"
+rubric:
+  - {criterion: "Plain-language explainer: what it does, how well (honest numbers + uncertainty), how to use, limits, privacy/recourse", weight: 25}
+  - {criterion: "A jargon-free, hype-free 5-minute talk conveying the same", weight: 25}
+  - {criterion: "Validated with a non-technical reader/listener", weight: 25}
+  - {criterion: "Committed", weight: 25}

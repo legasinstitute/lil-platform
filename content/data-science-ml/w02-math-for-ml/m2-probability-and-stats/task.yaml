@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build statistical intuition on the shipment data: plot the delay distribution and choose the
+    right summary (mean vs median) with justification, compute correlations between features and
+    delay and argue for one whether it could be causal or not, and demonstrate the base-rate
+    trap (why an 'always on time' predictor can be high-accuracy yet useless). Explain your
+    reasoning throughout, treating every number as an estimate with uncertainty.
+deliverable:
+  en: >-
+    A committed notebook showing distribution shape and the right summary, correlations with a
+    causation argument, and the base-rate/accuracy trap — with reasoning that reflects
+    statistical humility.
+questions:
+  - id: skew
+    prompt: {en: "Why might the median beat the mean for describing delays, and how did the distribution's shape guide your choice?"}
+    guidance: {en: "Right-skew makes the mean larger than typical; the median better represents a typical shipment. Look at shape before summarising."}
+  - id: corrcause
+    prompt: {en: "Give your correlation example and argue whether it is likely causal."}
+    guidance: {en: "A concrete pair (e.g. distance~delay plausibly causal; a spurious seasonal link not); shows they don't read cause into correlation."}
+  - id: baserate
+    prompt: {en: "Why can a model be 95% accurate and useless, and what does that warn you about?"}
+    guidance: {en: "If 95% are on time, 'always on time' scores 95% but predicts nothing useful; accuracy alone lies on imbalanced data — preview of evaluation."}
+rubric:
+  en:
+    - "Distribution shape described; right summary chosen and justified"
+    - "Correlations computed; a causal-vs-not argument made for one"
+    - "Base-rate/accuracy trap demonstrated on the late share"
+    - "Reasoning reflects uncertainty; committed"
+licence: CC-BY-SA-4.0

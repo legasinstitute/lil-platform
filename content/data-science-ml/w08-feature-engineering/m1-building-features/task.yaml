@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Engineer better features for the delay model: one-hot encode categoricals, extract date
+    features (day-of-week, month, rainy-season), add at least two leakage-safe domain features
+    (e.g. weight-per-km, route's prior late-rate), and transform/scale as needed — all inside a
+    ColumnTransformer/Pipeline fit on train only — then measure the lift with cross-validation
+    vs your previous feature set, keeping what helps and dropping what does not, and confirm no
+    leakage.
+deliverable:
+  en: >-
+    A committed notebook with a leakage-safe feature-engineering pipeline and cross-validated
+    before/after scores showing which engineered features actually helped. Portfolio project
+    #12.
+questions:
+  - id: categorical
+    prompt: {en: "How did you turn categories into something a model can use, and when is one-hot the wrong choice?"}
+    guidance: {en: "One-hot for low-cardinality (route/city); for high-cardinality it explodes dimensions, so use target/frequency encoding carefully. Shows judgement."}
+  - id: leakage
+    prompt: {en: "How did you keep feature engineering leakage-safe?"}
+    guidance: {en: "No future-derived features; fit encoders/scalers on train only (ColumnTransformer in a Pipeline). The core discipline."}
+  - id: measure
+    prompt: {en: "How did you decide which engineered features to keep?"}
+    guidance: {en: "Cross-validated lift vs the previous set; kept those that improved test performance, dropped the rest — honest measurement, not intuition."}
+rubric:
+  en:
+    - "Categoricals encoded, date features extracted, ≥2 domain features added"
+    - "All transforms in a ColumnTransformer/Pipeline fit on train only"
+    - "Lift measured by cross-validation; helpful features kept, others dropped"
+    - "No leakage confirmed; before/after shown; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Features/target chosen; train/test split with fixed seed"
+  - "LinearRegression fitted; coefficients reported and interpreted"
+  - "Tested on held-out data; compared to a mean baseline"
+  - "No training-set evaluation; committed"
+rubric:
+  - {criterion: "Features/target chosen; train/test split with fixed seed", weight: 25}
+  - {criterion: "LinearRegression fitted; coefficients reported and interpreted", weight: 25}
+  - {criterion: "Tested on held-out data; compared to a mean baseline", weight: 25}
+  - {criterion: "No training-set evaluation; committed", weight: 25}

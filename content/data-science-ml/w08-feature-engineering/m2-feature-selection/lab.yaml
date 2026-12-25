@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Feature importance assessed (permutation on test set)"
+  - "Noise/redundant features dropped; performance confirmed to hold"
+  - "One prediction explained in plain language for ops"
+  - "Importance caveats acknowledged; committed"
+rubric:
+  - {criterion: "Feature importance assessed (permutation on test set)", weight: 25}
+  - {criterion: "Noise/redundant features dropped; performance confirmed to hold", weight: 25}
+  - {criterion: "One prediction explained in plain language for ops", weight: 25}
+  - {criterion: "Importance caveats acknowledged; committed", weight: 25}

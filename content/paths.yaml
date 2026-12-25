@@ -138,10 +138,9 @@ paths:
     title: Data Science and Machine Learning
     school: Data and AI
     entry: core
-    status: coming
-    weeks: 28
+    status: open
     summary: "Build, evaluate, deploy and monitor machine learning models."
-    planned: [Python for data science, Linear algebra and probability refresh, Exploratory analysis, Regression, Classification, Clustering, Time series, Feature engineering, Model evaluation and fairness, Neural network basics, NLP basics, Deploying a model, Monitoring and MLOps basics, Ethics and governance]
+    courses: [computing-core, data-science-ml]
     capstone: "Shipment-delay prediction service, deployed with monitoring."
   - id: ai-engineering
     title: AI Engineering

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}
+  - {title: "scikit-learn — Classification metrics", url: "https://scikit-learn.org/stable/modules/model_evaluation.html#classification-metrics", note: "Confusion matrix, precision, recall, F1, PR-AUC."}
+  - {title: "Google — Classification: precision & recall", url: "https://developers.google.com/machine-learning/crash-course/classification/precision-and-recall", note: "The precision-recall trade-off."}

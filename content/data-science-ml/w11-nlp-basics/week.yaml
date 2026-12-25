@@ -1,0 +1,5 @@
+id: w11-nlp-basics
+title: {en: "W11 Natural language processing basics (weeks 25)"}
+missions: [m1-text-as-data, m2-nlp-project]
+check: week-check.yaml
+module_proof: true

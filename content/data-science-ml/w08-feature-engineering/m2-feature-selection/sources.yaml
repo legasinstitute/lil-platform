@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}
+  - {title: "scikit-learn — Permutation importance", url: "https://scikit-learn.org/stable/modules/permutation_importance.html", note: "Reliable feature importance and its caveats."}
+  - {title: "SHAP — documentation", url: "https://shap.readthedocs.io/", note: "Explaining individual predictions."}

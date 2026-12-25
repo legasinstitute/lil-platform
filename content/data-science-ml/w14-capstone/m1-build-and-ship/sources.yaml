@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}
+  - {title: "FastAPI — documentation", url: "https://fastapi.tiangolo.com/", note: "Serving the model."}
+  - {title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "Responsible deployment."}

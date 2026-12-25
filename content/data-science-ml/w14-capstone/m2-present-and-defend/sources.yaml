@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "Google — Model Cards", url: "https://modelcards.withgoogle.com/about", note: "Presenting a model honestly."}
+  - {title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "Defending responsible decisions."}
+  - {title: "Make a README", url: "https://www.makeareadme.com/", note: "Presenting the work."}

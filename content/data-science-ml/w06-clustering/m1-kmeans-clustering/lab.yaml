@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Features scaled; k chosen with elbow + silhouette"
+  - "k-means fitted; clusters profiled and named in plain language"
+  - "Clusters sanity-checked for operational sense; fragility/assumptions noted"
+  - "Committed"
+rubric:
+  - {criterion: "Features scaled; k chosen with elbow + silhouette", weight: 25}
+  - {criterion: "k-means fitted; clusters profiled and named in plain language", weight: 25}
+  - {criterion: "Clusters sanity-checked for operational sense; fragility/assumptions noted", weight: 25}
+  - {criterion: "Committed", weight: 25}

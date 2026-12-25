@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}
+  - {title: "scikit-learn — Text classification", url: "https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html", note: "End-to-end text pipelines."}
+  - {title: "Google — Model Cards", url: "https://modelcards.withgoogle.com/about", note: "Documenting an NLP model's limits."}

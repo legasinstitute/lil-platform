@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Ethical risks and affected people identified (incl. automation bias/misuse)"
+  - "Mapped to NIST AI RMF or ISO 42001 with per-function requirements"
+  - "A concrete control stated for each significant risk"
+  - "Misuse scenario + safeguard; RESPONSIBLE-ML.md committed"
+rubric:
+  - {criterion: "Ethical risks and affected people identified (incl. automation bias/misuse)", weight: 25}
+  - {criterion: "Mapped to NIST AI RMF or ISO 42001 with per-function requirements", weight: 25}
+  - {criterion: "A concrete control stated for each significant risk", weight: 25}
+  - {criterion: "Misuse scenario + safeguard; RESPONSIBLE-ML.md committed", weight: 25}

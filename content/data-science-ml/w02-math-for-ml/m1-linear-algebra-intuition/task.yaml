@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build linear-algebra intuition in NumPy: construct a feature matrix X for several shipments
+    (rows) and features (columns), pick weights by hand, compute predictions with the dot
+    product (X @ w + b), and explain what each weight means and how changing one moves the
+    predictions — connecting it to the idea that training a model is finding the weights.
+deliverable:
+  en: >-
+    A committed notebook demonstrating features-as-vectors/matrices and prediction-as-weighted-
+    sum, with clear explanations tying the maths to what a model does.
+questions:
+  - id: dotproduct
+    prompt: {en: "How does a dot product turn a shipment's features into a single prediction?"}
+    guidance: {en: "Multiplies each feature by its weight and sums (plus a bias); a weighted combination of features — exactly a linear model's prediction."}
+  - id: training
+    prompt: {en: "In your own words, what does 'a model learns' mean in terms of weights?"}
+    guidance: {en: "Training searches for the weights (and bias) that make predictions best match the real outcomes in the data."}
+  - id: matrix
+    prompt: {en: "Why represent the whole dataset as a matrix and use X @ w?"}
+    guidance: {en: "It computes a prediction for every row at once efficiently; this vectorisation is why ML uses matrices (and GPUs)."}
+rubric:
+  en:
+    - "Feature matrix and weight vector built in NumPy"
+    - "Predictions computed via dot product / X @ w + b"
+    - "Each weight's meaning and the effect of changing it explained"
+    - "Connected to 'training finds the weights'; committed"
+licence: CC-BY-SA-4.0

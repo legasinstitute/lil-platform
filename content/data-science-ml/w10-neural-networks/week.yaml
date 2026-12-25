@@ -1,0 +1,5 @@
+id: w10-neural-networks
+title: {en: "W10 Neural network basics (weeks 23-24)"}
+missions: [m1-what-neural-nets-are, m2-a-neural-net-for-images]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Clean leakage-checked data → fairly-compared, leakage-safe model"
+  - "Honest evaluation at a justified operating point + per-group fairness"
+  - "Exact pipeline served as a validated, containerised, monitored API"
+  - "Model card + responsible-ML review + plain-language explainer; README + done-status; committed"
+rubric:
+  - {criterion: "Clean leakage-checked data → fairly-compared, leakage-safe model", weight: 25}
+  - {criterion: "Honest evaluation at a justified operating point + per-group fairness", weight: 25}
+  - {criterion: "Exact pipeline served as a validated, containerised, monitored API", weight: 25}
+  - {criterion: "Model card + responsible-ML review + plain-language explainer; README + done-status; committed", weight: 25}

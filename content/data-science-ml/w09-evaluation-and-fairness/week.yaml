@@ -1,0 +1,5 @@
+id: w09-evaluation-and-fairness
+title: {en: "W9 Model evaluation and fairness (weeks 20-22)"}
+missions: [m1-honest-evaluation, m2-fairness, m3-evaluation-report-project]
+check: week-check.yaml
+module_proof: true

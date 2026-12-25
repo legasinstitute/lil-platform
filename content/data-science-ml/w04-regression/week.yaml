@@ -1,0 +1,5 @@
+id: w04-regression
+title: {en: "W4 Regression (weeks 8-10)"}
+missions: [m1-linear-regression, m2-evaluating-regression, m3-regression-project]
+check: week-check.yaml
+module_proof: true

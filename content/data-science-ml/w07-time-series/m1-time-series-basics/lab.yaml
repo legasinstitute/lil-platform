@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Delays on a datetime index; resampled with a rolling-mean trend"
+  - "Seasonality and autocorrelation identified"
+  - "Time-based train/test split made; random-split leakage explained"
+  - "A leakage-safe lagged feature built; committed"
+rubric:
+  - {criterion: "Delays on a datetime index; resampled with a rolling-mean trend", weight: 25}
+  - {criterion: "Seasonality and autocorrelation identified", weight: 25}
+  - {criterion: "Time-based train/test split made; random-split leakage explained", weight: 25}
+  - {criterion: "A leakage-safe lagged feature built; committed", weight: 25}

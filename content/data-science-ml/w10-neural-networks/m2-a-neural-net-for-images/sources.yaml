@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}
+  - {title: "TensorFlow — Transfer learning tutorial", url: "https://www.tensorflow.org/tutorials/images/transfer_learning", note: "Using a pretrained image model."}
+  - {title: "PyTorch — Transfer learning tutorial", url: "https://pytorch.org/tutorials/beginner/transfer_learning_tutorial.html", note: "Fine-tuning a pretrained model."}

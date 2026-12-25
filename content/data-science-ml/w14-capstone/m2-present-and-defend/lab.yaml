@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Report/README: problem, data, honest metrics + operating point, fairness, deployment/monitoring, decision, run instructions"
+  - "Architecture note covering the full pipeline + monitoring/retrain and where fairness/leakage/oversight sit"
+  - "Short demo (data → live prediction → monitoring)"
+  - "Prepared, honest defences of six key decisions incl. limits; committed"
+rubric:
+  - {criterion: "Report/README: problem, data, honest metrics + operating point, fairness, deployment/monitoring, decision, run instructions", weight: 25}
+  - {criterion: "Architecture note covering the full pipeline + monitoring/retrain and where fairness/leakage/oversight sit", weight: 25}
+  - {criterion: "Short demo (data → live prediction → monitoring)", weight: 25}
+  - {criterion: "Prepared, honest defences of six key decisions incl. limits; committed", weight: 25}

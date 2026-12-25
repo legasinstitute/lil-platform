@@ -1,0 +1,32 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Do a responsible-ML review of your delay/triage model: list the ethical risks (fairness,
+    transparency, privacy, accountability, safety/misuse, automation bias) and who could be
+    harmed, map it to a governance framework (NIST AI RMF Govern/Map/Measure/Manage or ISO/IEC
+    42001) stating what each function requires here, and for each significant risk state a
+    concrete control (human-in-the-loop, model card, appeal route, monitoring, data
+    minimisation). Capture it in RESPONSIBLE-ML.md, including a realistic misuse scenario and
+    its control.
+deliverable:
+  en: >-
+    A committed RESPONSIBLE-ML.md: the model's ethical risks and who could be harmed, mapped to
+    a recognised framework, each with a concrete control, plus a misuse scenario and its
+    safeguard. Portfolio project #21.
+questions:
+  - id: risks
+    prompt: {en: "Name two ethical risks of your model beyond accuracy and who each could harm."}
+    guidance: {en: "e.g. fairness (rural customers under-served), automation bias (dispatchers over-trust), privacy; names the harmed party. Harm beyond metrics."}
+  - id: framework
+    prompt: {en: "How did a framework (NIST AI RMF / ISO 42001) help structure your review?"}
+    guidance: {en: "Its functions (Govern/Map/Measure/Manage) prompt the right questions — context, measurement, risk management, accountability — and record the answers."}
+  - id: control
+    prompt: {en: "Pick one risk and the control you'd put in place."}
+    guidance: {en: "A concrete control (human-in-the-loop, appeal route, model card, monitoring, data minimisation) matched to the risk. Responsibility built in."}
+rubric:
+  en:
+    - "Ethical risks and affected people identified (incl. automation bias/misuse)"
+    - "Mapped to NIST AI RMF or ISO 42001 with per-function requirements"
+    - "A concrete control stated for each significant risk"
+    - "Misuse scenario + safeguard; RESPONSIBLE-ML.md committed"
+licence: CC-BY-SA-4.0

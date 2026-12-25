@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "NIST SP 1270 — Bias in AI", url: "https://doi.org/10.6028/NIST.SP.1270", note: "Sources of bias and managing it."}
+  - {title: "Google — ML fairness", url: "https://developers.google.com/machine-learning/crash-course/fairness/", note: "Measuring and addressing fairness."}
+  - {title: "US EEOC — Four-fifths rule (AI)", url: "https://www.eeoc.gov/select-issues-assessing-adverse-impact-software-algorithms-and-artificial-intelligence-used", note: "The adverse-impact rule of thumb."}

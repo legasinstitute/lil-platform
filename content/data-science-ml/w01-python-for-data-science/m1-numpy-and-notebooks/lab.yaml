@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Works in a notebook; data loaded into a NumPy array"
+  - "Summary stats computed vectorised (no loops)"
+  - "Boolean indexing used to filter late shipments"
+  - "Results explained in markdown; committed"
+rubric:
+  - {criterion: "Works in a notebook; data loaded into a NumPy array", weight: 25}
+  - {criterion: "Summary stats computed vectorised (no loops)", weight: 25}
+  - {criterion: "Boolean indexing used to filter late shipments", weight: 25}
+  - {criterion: "Results explained in markdown; committed", weight: 25}

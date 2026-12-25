@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Baseline(s) and a forecasting model built"
+  - "Evaluated by rolling time-ordered backtest; MAE/RMSE vs baseline (no random split)"
+  - "Uncertainty reported; unreliable cases stated"
+  - "FORECAST.md + notebook committed"
+rubric:
+  - {criterion: "Baseline(s) and a forecasting model built", weight: 25}
+  - {criterion: "Evaluated by rolling time-ordered backtest; MAE/RMSE vs baseline (no random split)", weight: 25}
+  - {criterion: "Uncertainty reported; unreliable cases stated", weight: 25}
+  - {criterion: "FORECAST.md + notebook committed", weight: 25}

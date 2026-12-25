@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Serve the late-shipment model as an API: save the fitted pipeline (preprocessing + model)
+    with joblib and build a FastAPI service with a validated input model, a /predict returning
+    the late probability and warn flag at your justified operating threshold, and a /health —
+    ensuring serving uses the exact training pipeline (no re-implemented preprocessing) to avoid
+    training/serving skew, validating input and returning clean errors, and keeping
+    secrets/personal data out of logs. Test with curl or the auto docs.
+deliverable:
+  en: >-
+    A committed FastAPI prediction service that loads the exact trained pipeline and returns a
+    probability + warning for a validated shipment input, with clean error handling and a skew
+    guard — the model the portal can call. Portfolio project #18.
+questions:
+  - id: skew
+    prompt: {en: "What is training/serving skew and how does serving the saved pipeline prevent it?"}
+    guidance: {en: "When serving preprocessing differs from training, predictions drift; saving and serving the whole fitted pipeline guarantees identical preprocessing."}
+  - id: validate
+    prompt: {en: "Why validate the request input, and what does your service do on a bad request?"}
+    guidance: {en: "To reject malformed/wrong-type inputs before predicting; returns a clean error (e.g. 422) rather than crashing or guessing."}
+  - id: threshold
+    prompt: {en: "Where does the operating threshold live in the service, and why there?"}
+    guidance: {en: "In the service's decision (proba >= threshold); keeping the justified operating point at serving time makes the warn flag match the business choice."}
+rubric:
+  en:
+    - "Fitted pipeline (preprocess + model) saved and served exactly (no skew)"
+    - "FastAPI /predict returns probability + warn at the operating threshold; /health present"
+    - "Input validated; clean errors; no secrets/personal data logged"
+    - "Tested with curl/auto docs; committed"
+licence: CC-BY-SA-4.0
