@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Turn your lab into a complete, documented, reproducible testing environment: varied
+    vulnerable targets (incl. a vulnerable web app) at different difficulties, documented
+    tooling, reproducibility (snapshots/build docs), re-verified isolation, and a reset
+    procedure — ready for the whole course.
+deliverable:
+  en: >-
+    A committed, complete, documented, reproducible, verified-isolated lab with varied targets
+    and a reset procedure — the environment for all course practicals. Portfolio piece #6.
+questions:
+  - id: foundation
+    prompt: {en: "Why invest in a complete lab?"}
+    guidance: {en: "It's the foundation of all offensive-security learning — a safe, legal place to practise real techniques freely, break things without consequence, and reset — paying off in every later week."}
+  - id: reproducible
+    prompt: {en: "Why make the lab reproducible with a reset procedure?"}
+    guidance: {en: "So a broken target is a quick reset, not a dead end; repeatable practice needs the ability to return targets to a known state quickly."}
+  - id: varied
+    prompt: {en: "Why varied targets at different difficulties?"}
+    guidance: {en: "To practise a range of techniques and build skill progressively, and to have the right targets (e.g. a vulnerable web app) for each part of the course."}
+rubric:
+  en:
+    - "Lab built out with varied vulnerable targets (incl. web app) at different difficulties"
+    - "Tooling set up and documented; lab reproducible (snapshots/build docs)"
+    - "Isolation re-verified; environment documented clearly"
+    - "Reset procedure; lab documentation committed"
+licence: CC-BY-SA-4.0

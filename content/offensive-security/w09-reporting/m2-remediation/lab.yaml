@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Specific, actionable remediation written (root cause, not just instance)"
+  - "Fixes prioritised by risk and effort"
+  - "Remediation roadmap (now/soon/over time)"
+  - "Why root-cause fixing prevents recurrence; remediation committed"
+rubric:
+  - {criterion: "Specific, actionable remediation written (root cause, not just instance)", weight: 25}
+  - {criterion: "Fixes prioritised by risk and effort", weight: 25}
+  - {criterion: "Remediation roadmap (now/soon/over time)", weight: 25}
+  - {criterion: "Why root-cause fixing prevents recurrence; remediation committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OpenVAS / Greenbone", url: "https://www.greenbone.net/", note: "An open vulnerability scanner."}
+  - {title: "NIST SP 800-115", url: "https://csrc.nist.gov/pubs/sp/800/115/final", note: "Scanning in assessment."}
+  - {title: "OWASP — Vulnerability scanning tools", url: "https://owasp.org/www-community/Vulnerability_Scanning_Tools", note: "Scanners and limits."}

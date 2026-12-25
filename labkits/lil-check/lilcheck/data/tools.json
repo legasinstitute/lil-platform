@@ -273,6 +273,31 @@
     ]
    }
   },
+  "offensive-security": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "linux-cli",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w02": [
+     "pentest-lab"
+    ],
+    "w04": [
+     "nmap"
+    ],
+    "w06": [
+     "metasploit"
+    ],
+    "w07": [
+     "zap"
+    ]
+   }
+  },
   "online-safety": {
    "before_week_1": [
     "labkit-essentials",
@@ -539,6 +564,16 @@
    "verify": "shellcheck --version",
    "version_re": "version: ([0-9.]+)"
   },
+  "metasploit": {
+   "apt": "(included in Kali)",
+   "brew": "see Kali/Docker",
+   "name": "Metasploit Framework (lab validation)",
+   "note": "Use ONLY against intentionally-vulnerable targets in your own isolated lab, to validate findings safely. Never against systems you are not authorized to test.",
+   "purpose": "validate known vulnerabilities on intentionally-vulnerable lab targets",
+   "verify": "msfconsole --version 2>/dev/null || echo \"via Kali\"",
+   "version_re": "([0-9.]+)",
+   "winget": "use Kali"
+  },
   "navigator": {
    "name": "MITRE ATT&CK Navigator",
    "purpose": "coverage layers (S3)",
@@ -575,6 +610,16 @@
    "version_re": "nginx/([0-9.]+)",
    "winget": "use WSL2 (Ubuntu)"
   },
+  "nmap": {
+   "apt": "nmap",
+   "brew": "nmap",
+   "name": "Nmap (scanner)",
+   "note": "Scan ONLY lab targets you own.",
+   "purpose": "host/port/service discovery in the lab",
+   "verify": "nmap --version",
+   "version_re": "version ([0-9.]+)",
+   "winget": "Insecure.Nmap"
+  },
   "node": {
    "apt": "nodejs npm (for the current LTS, prefer nvm: https://github.com/nvm-sh/nvm then nvm install --lts)",
    "brew": "node",
@@ -602,6 +647,16 @@
    "verify": "ollama --version",
    "version_re": "version ([0-9.]+)",
    "winget": "Ollama.Ollama"
+  },
+  "pentest-lab": {
+   "apt": "virtualbox; Kali and target VMs on a host-only (isolated) network",
+   "brew": "virtualbox (or UTM) + Kali + vulnerable VMs",
+   "name": "Isolated pentest lab (virtualization + Kali + vulnerable targets)",
+   "note": "Build a host-only (internet-isolated) network. Practise ONLY here, on intentionally-vulnerable targets you own (Metasploitable, VulnHub, a vulnerable web app). Never test any system you are not explicitly authorized to test.",
+   "purpose": "a private, contained lab \u2014 the ONLY place to practise, on targets you own",
+   "verify": "VBoxManage --version 2>/dev/null || echo \"lab configured\"",
+   "version_re": "([0-9.]+)",
+   "winget": "use VirtualBox + Kali + intentionally-vulnerable VMs"
   },
   "pip-ai": {
    "name": "Python AI-engineering packages",

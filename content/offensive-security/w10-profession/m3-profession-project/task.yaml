@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce two professional-readiness documents: a complete engagement plan for a simulated KFL
+    pentest (scope, authorization, methodology, standards, reporting, retesting, professional
+    practices) and a personal career roadmap (skills, certifications, responsible practice,
+    ethics) — both grounded in standards and ethical practice, with ethics and authorization at
+    the centre.
+deliverable:
+  en: >-
+    A committed engagement plan and ethical career roadmap showing readiness to work as a
+    professional, trustworthy offensive-security practitioner. Portfolio piece #30.
+questions:
+  - id: plan
+    prompt: {en: "What does a complete engagement plan demonstrate?"}
+    guidance: {en: "That you understand the whole professional process ethically and to standard — scope/authorization, methodology, standards, reporting, retesting, and professional practices — not just techniques."}
+  - id: roadmap
+    prompt: {en: "Why a career roadmap?"}
+    guidance: {en: "Offensive security is a career of continuous learning and responsible practice; a roadmap (skills, certifications, responsible engagement, ethics) shows a grounded path from learner to trusted professional."}
+  - id: ethicscenter
+    prompt: {en: "Why put ethics and authorization at the centre?"}
+    guidance: {en: "They're the foundation that makes the entire profession legitimate; centring them shows you understand that trustworthiness, not just skill, is what makes an offensive-security professional."}
+rubric:
+  en:
+    - "Complete engagement plan (scope/authorization/methodology/standards/reporting/retesting/practices)"
+    - "Personal career roadmap (skills/certifications/responsible practice/ethics)"
+    - "Both grounded in standards and ethical practice"
+    - "Ethics and authorization centred; plan and roadmap committed"
+licence: CC-BY-SA-4.0

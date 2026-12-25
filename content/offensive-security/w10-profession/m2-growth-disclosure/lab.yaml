@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Continuous-learning plan via legal safe practice (lab/vulnerable platforms/CTFs)"
+  - "Responsible disclosure in practice explained; bug bounties as authorized testing"
+  - "Ethical positive community contribution described"
+  - "Bug-bounty scope rules explained; plan committed"
+rubric:
+  - {criterion: "Continuous-learning plan via legal safe practice (lab/vulnerable platforms/CTFs)", weight: 25}
+  - {criterion: "Responsible disclosure in practice explained; bug bounties as authorized testing", weight: 25}
+  - {criterion: "Ethical positive community contribution described", weight: 25}
+  - {criterion: "Bug-bounty scope rules explained; plan committed", weight: 25}

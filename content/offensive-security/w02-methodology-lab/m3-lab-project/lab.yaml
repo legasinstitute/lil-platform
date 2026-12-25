@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Lab built out with varied vulnerable targets (incl. web app) at different difficulties"
+  - "Tooling set up and documented; lab reproducible (snapshots/build docs)"
+  - "Isolation re-verified; environment documented clearly"
+  - "Reset procedure; lab documentation committed"
+rubric:
+  - {criterion: "Lab built out with varied vulnerable targets (incl. web app) at different difficulties", weight: 25}
+  - {criterion: "Tooling set up and documented; lab reproducible (snapshots/build docs)", weight: 25}
+  - {criterion: "Isolation re-verified; environment documented clearly", weight: 25}
+  - {criterion: "Reset procedure; lab documentation committed", weight: 25}

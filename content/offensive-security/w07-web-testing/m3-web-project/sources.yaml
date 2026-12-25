@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Web Security Testing Guide", url: "https://owasp.org/www-project-web-security-testing-guide/", note: "Complete web testing."}
+  - {title: "PortSwigger Web Security Academy", url: "https://portswigger.net/web-security", note: "Web pentest techniques (lab)."}
+  - {title: "PTES", url: "http://www.pentest-standard.org/", note: "Pentest deliverables."}

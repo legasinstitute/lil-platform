@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce the engagement documents for a simulated test against your own lab: a clear scope
+    (in/out of bounds), rules of engagement (allowed tests, timing, off-limits, contacts,
+    sensitive-finding handling), and a statement of authorization — with explicit stop
+    conditions — all agreed before any testing.
+deliverable:
+  en: >-
+    A committed set of engagement documents (scope, rules of engagement, authorization, stop
+    conditions) for a self-authorized lab engagement. Portfolio piece #3.
+questions:
+  - id: first
+    prompt: {en: "Why is the engagement paperwork the first deliverable?"}
+    guidance: {en: "It's what makes testing legal, safe and bounded; it must exist and be agreed before any testing, and it defines the line the tester never crosses."}
+  - id: scope
+    prompt: {en: "What must a scope and rules of engagement cover?"}
+    guidance: {en: "Exactly which systems/tests are in and out of bounds, allowed actions and timing, off-limits actions, emergency contacts, and how to handle sensitive findings."}
+  - id: stop
+    prompt: {en: "Why define stop conditions?"}
+    guidance: {en: "So the tester immediately halts and contacts the client in dangerous situations (a system breaking, real data or an existing breach found) — protecting the client and staying ethical."}
+rubric:
+  en:
+    - "Scope defined for a lab engagement (in/out of bounds)"
+    - "Rules of engagement written (allowed/timing/off-limits/contacts/sensitive findings)"
+    - "Authorization stated (self-authorized for own lab)"
+    - "Stop conditions included; engagement documents committed"
+licence: CC-BY-SA-4.0

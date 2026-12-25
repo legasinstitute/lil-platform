@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "EC-Council / PTES — Pre-engagement", url: "http://www.pentest-standard.org/index.php/Pre-engagement", note: "Scope and rules of engagement."}
+  - {title: "US Computer Fraud and Abuse Act (overview)", url: "https://www.justice.gov/criminal/cybercrime", note: "The legal line (example jurisdiction)."}
+  - {title: "OSSTMM — Rules of engagement", url: "https://www.isecom.org/OSSTMM.3.pdf", note: "Engagement rules."}

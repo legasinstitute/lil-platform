@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Phases explained (pre-engagement through reporting)"
+  - "What each phase achieves and how it feeds the next"
+  - "Why structured methodology beats unstructured testing"
+  - "Why reporting is the real deliverable; overview committed"
+rubric:
+  - {criterion: "Phases explained (pre-engagement through reporting)", weight: 25}
+  - {criterion: "What each phase achieves and how it feeds the next", weight: 25}
+  - {criterion: "Why structured methodology beats unstructured testing", weight: 25}
+  - {criterion: "Why reporting is the real deliverable; overview committed", weight: 25}

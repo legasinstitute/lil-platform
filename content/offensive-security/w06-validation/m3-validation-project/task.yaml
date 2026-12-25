@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Validate the prioritised weaknesses from your assessment on your lab targets (safely, in
+    scope) and produce evidence-backed findings — each stating the weakness, its demonstrated
+    impact (with proof) and its remediation — making each compelling and actionable, with one
+    finding's impact written in business terms.
+deliverable:
+  en: >-
+    A committed set of evidence-backed, validated findings (weakness + demonstrated impact +
+    remediation) — the heart of a pentest report. Portfolio piece #18.
+questions:
+  - id: evidence
+    prompt: {en: "What makes a finding evidence-backed?"}
+    guidance: {en: "It states the weakness, demonstrates its impact with proof (what an attacker could actually do), and gives remediation — 'it IS exploitable, here's proof, here's the fix', not theory."}
+  - id: compelling
+    prompt: {en: "Why is demonstrated impact more compelling than theory?"}
+    guidance: {en: "A client acts on proven impact far more readily than on a theoretical vulnerability; demonstrated impact is what drives real remediation."}
+  - id: vs
+    prompt: {en: "How does this distinguish a pentest from a scan?"}
+    guidance: {en: "A scan lists possible issues; a pentest validates them, proves impact, and ties each to a fix — evidence-backed findings are what make it a pentest."}
+rubric:
+  en:
+    - "Prioritised weaknesses validated on lab targets (safely, in scope)"
+    - "Evidence-backed findings produced (weakness + demonstrated impact + proof + remediation)"
+    - "Each finding compelling and actionable"
+    - "One finding's impact in business terms; findings committed"
+licence: CC-BY-SA-4.0

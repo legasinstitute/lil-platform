@@ -1,0 +1,5 @@
+id: w07-web-testing
+title: {en: "W7 Web application testing (weeks 13-14)"}
+missions: [m1-web-testing, m2-web-depth, m3-web-project]
+check: week-check.yaml
+module_proof: true

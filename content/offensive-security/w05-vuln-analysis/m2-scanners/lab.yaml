@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Vulnerability scanner run against a lab target"
+  - "Output triaged (real confirmed, false positives dismissed, prioritised)"
+  - "What the scanner found vs what it misses articulated"
+  - "Why a clean scan isn't security explained; results committed"
+rubric:
+  - {criterion: "Vulnerability scanner run against a lab target", weight: 25}
+  - {criterion: "Output triaged (real confirmed, false positives dismissed, prioritised)", weight: 25}
+  - {criterion: "What the scanner found vs what it misses articulated", weight: 25}
+  - {criterion: "Why a clean scan isn't security explained; results committed", weight: 25}

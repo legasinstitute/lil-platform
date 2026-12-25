@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Conduct a complete authorized penetration test of your own lab, applying the whole
+    methodology ethically: scope/authorization, reconnaissance, scanning/enumeration,
+    vulnerability analysis, controlled validation (safe, in scope), web testing, impact
+    assessment, and a professional report with executive summary, evidence-backed prioritised
+    findings and remediation — with a retest plan.
+deliverable:
+  en: >-
+    A committed complete, authorized, ethical penetration test of the lab with a professional
+    report (evidence-backed prioritised findings, remediation) and a retest plan. Capstone
+    deliverable, part 1.
+questions:
+  - id: whole
+    prompt: {en: "What does a complete engagement bring together?"}
+    guidance: {en: "Scoping/authorization, recon, scanning/enumeration, vulnerability analysis, controlled validation, web testing, impact assessment, and a professional report with remediation — the whole methodology, ethically, end to end."}
+  - id: ethical
+    prompt: {en: "How is the whole engagement kept ethical?"}
+    guidance: {en: "It's self-authorized on your own isolated lab, stays strictly in scope, works safely (no harm), is fully documented, and follows professional standards throughout — nothing else is ever touched."}
+  - id: report
+    prompt: {en: "Why does it culminate in a report with remediation?"}
+    guidance: {en: "The engagement's value is the report — evidence-backed prioritised findings with actionable remediation — which turns the whole test into security improvement for the client."}
+rubric:
+  en:
+    - "Complete authorized pentest of own lab: scope through impact assessment, methodically"
+    - "Methodology and professional/ethical practices followed (in scope, safe, documented)"
+    - "Professional report: executive summary, evidence-backed prioritised findings, remediation"
+    - "Retest plan; full engagement committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a full vulnerability assessment of your lab: combine automated scanning with manual
+    analysis, verify the real weaknesses, prioritise by real risk, and recommend remediation for
+    each finding — with a top-priority summary of the fixes that most reduce risk.
+deliverable:
+  en: >-
+    A committed vulnerability assessment of the lab: verified, prioritised findings each with
+    remediation, and a top-priority summary. Portfolio piece #15.
+questions:
+  - id: assessment
+    prompt: {en: "How does a vulnerability assessment differ from a penetration test?"}
+    guidance: {en: "An assessment identifies and prioritises weaknesses (with remediation) without necessarily exploiting them; a pentest goes further to validate and demonstrate impact."}
+  - id: combine
+    prompt: {en: "Why combine automated scanning with manual analysis?"}
+    guidance: {en: "Scanners are fast and broad but miss logic/context issues; manual analysis adds judgement and finds what they miss — together they give fuller, verified coverage."}
+  - id: remediation
+    prompt: {en: "Why is remediation the key professional step?"}
+    guidance: {en: "The value of an assessment is telling the organisation what to fix first and how; a prioritised problem list without remediation is only half the job."}
+rubric:
+  en:
+    - "Vulnerability assessment combines automated scanning and manual analysis"
+    - "Real weaknesses verified; prioritised by real risk"
+    - "Remediation recommended for each finding"
+    - "Top-priority summary; assessment committed"
+licence: CC-BY-SA-4.0

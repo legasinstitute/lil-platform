@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build an isolated practice lab for offensive security: a private, contained virtual network
+    with an attacker machine (e.g. Kali) and intentionally-vulnerable target(s), verified to be
+    isolated (cannot reach any real/external network) — documented, with an explanation of how
+    you verified isolation and why it makes practice safe and legal.
+deliverable:
+  en: >-
+    A committed, documented, verified-isolated practice lab (attacker + vulnerable targets on a
+    contained network) — the only target for the course. Portfolio piece #5.
+questions:
+  - id: lab
+    prompt: {en: "Why practise only in an isolated lab?"}
+    guidance: {en: "It's the only place offensive techniques can be practised safely and legally — on targets you own and built to be tested, with no risk to any real system."}
+  - id: isolation
+    prompt: {en: "Why is isolation the key property?"}
+    guidance: {en: "It guarantees your testing can never reach or affect anything outside the lab, removing all risk and any legality question; without isolation, practice is dangerous and potentially illegal."}
+  - id: targets
+    prompt: {en: "What are intentionally-vulnerable targets?"}
+    guidance: {en: "Purpose-built learning systems (Metasploitable, vulnerable VMs/apps) designed to be tested, so you practise on real weaknesses legally and safely."}
+rubric:
+  en:
+    - "Isolated, contained virtual lab network built"
+    - "Attacker machine and intentionally-vulnerable target(s) added"
+    - "Isolation verified (cannot reach real/external networks)"
+    - "Setup documented; isolation-verification and rationale explained; committed"
+licence: CC-BY-SA-4.0

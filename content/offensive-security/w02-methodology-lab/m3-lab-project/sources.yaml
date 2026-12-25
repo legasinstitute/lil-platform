@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Kali Linux", url: "https://www.kali.org/docs/", note: "Tooling setup."}
+  - {title: "VulnHub / intentionally-vulnerable VMs", url: "https://www.vulnhub.com/", note: "Varied practice targets."}
+  - {title: "OWASP Juice Shop", url: "https://owasp.org/www-project-juice-shop/", note: "A vulnerable web app target."}

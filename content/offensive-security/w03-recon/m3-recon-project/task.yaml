@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a professional reconnaissance report for a simulated lab engagement: information
+    gathered, organised and interpreted, the attack surface mapped and prioritised for later
+    phases, with defensive observations (exposure to reduce) — written to feed the next phases
+    and inform the client.
+deliverable:
+  en: >-
+    A committed reconnaissance report: organised, interpreted findings with a prioritised attack
+    surface and defensive observations. Portfolio piece #9.
+questions:
+  - id: output
+    prompt: {en: "What is the output of the recon phase?"}
+    guidance: {en: "A reconnaissance report: the information gathered, organised and interpreted, with the attack surface mapped — the foundation that feeds and focuses the rest of the test."}
+  - id: judgement
+    prompt: {en: "What does good recon reporting show besides thoroughness?"}
+    guidance: {en: "Judgement — knowing what the findings mean and which matter — so the report prioritises the attack surface and guides where later phases should focus."}
+  - id: dual
+    prompt: {en: "Why include defensive observations in a recon report?"}
+    guidance: {en: "The professional's purpose is to help; noting exposure the organisation could reduce delivers defensive value directly from recon, before any further testing."}
+rubric:
+  en:
+    - "Recon report: information gathered, organised and interpreted"
+    - "Attack surface mapped and prioritised for later phases"
+    - "Defensive observations (exposure to reduce) included"
+    - "Written to feed next phases; report committed"
+licence: CC-BY-SA-4.0

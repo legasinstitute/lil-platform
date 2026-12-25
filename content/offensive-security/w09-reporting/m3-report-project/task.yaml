@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce the complete, professional, client-ready penetration test report for your lab
+    engagement: executive summary, methodology/scope, all validated findings with evidence and
+    risk ratings, prioritised remediation (with a roadmap), and an overall assessment — clear
+    for both executive and engineer audiences.
+deliverable:
+  en: >-
+    A committed complete, client-ready pentest report integrating findings, evidence, risk and
+    prioritised remediation with a roadmap. Portfolio piece #27.
+questions:
+  - id: capstone
+    prompt: {en: "Why is the report the capstone deliverable?"}
+    guidance: {en: "It's where the whole engagement turns into clear, actionable value; the client judges the work by it and acts on it, so a strong report is what makes the test worth paying for."}
+  - id: integrate
+    prompt: {en: "What does the complete report integrate?"}
+    guidance: {en: "Executive summary, methodology/scope, all validated findings with evidence and risk ratings, prioritised remediation and roadmap, and an overall assessment — the whole engagement in one deliverable."}
+  - id: clientready
+    prompt: {en: "What makes a report client-ready?"}
+    guidance: {en: "Clear, accurate, professionally formatted, serving both executive and engineer audiences, and actionable — so the client can understand the risk and work through the fixes."}
+rubric:
+  en:
+    - "Complete report: exec summary, methodology/scope, findings, overall assessment"
+    - "Validated findings integrated with evidence, risk ratings, prioritised remediation"
+    - "Clear, professional, client-ready for both audiences"
+    - "Remediation roadmap page; complete report committed"
+licence: CC-BY-SA-4.0

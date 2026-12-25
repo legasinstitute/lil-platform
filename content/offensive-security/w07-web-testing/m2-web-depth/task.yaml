@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    On your lab app, test by hand the high-impact web weaknesses scanners miss: authentication
+    (bypass/weak controls), access control (reach other users' data/functions — IDOR/privilege),
+    and business logic (abuse the intended workflow) — explaining why these require a human.
+deliverable:
+  en: >-
+    A committed set of hand-found authentication, access-control and business-logic findings on
+    the lab app, with why they need a human. Portfolio piece #20.
+questions:
+  - id: highimpact
+    prompt: {en: "Why are auth, access-control and logic flaws the most serious?"}
+    guidance: {en: "They often allow reaching others' data, becoming admin, or abusing core workflows — high-impact outcomes — and broken access control is the #1 web risk."}
+  - id: human
+    prompt: {en: "Why can't scanners find these?"}
+    guidance: {en: "Scanners don't understand what should be allowed or how a workflow is meant to work, so they can't recognise access-control or business-logic abuse — only a human can."}
+  - id: value
+    prompt: {en: "Why do these findings prove a human tester's value?"}
+    guidance: {en: "Finding the high-impact flaws no tool can is exactly what a human tester adds beyond a scan — the most serious results usually come from this manual testing."}
+rubric:
+  en:
+    - "Authentication tested by hand (bypass/weak controls)"
+    - "Access control tested by hand (others' data/functions — IDOR/privilege)"
+    - "Business-logic flaws tested (workflow abuse)"
+    - "Why these need a human explained; findings committed"
+licence: CC-BY-SA-4.0

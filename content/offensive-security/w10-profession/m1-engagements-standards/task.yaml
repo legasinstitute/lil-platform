@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain how offensive security works as a profession: the end-to-end engagement lifecycle
+    (scoping/authorization through reporting and retesting), the standards that guide testing
+    (PTES, OSSTMM, OWASP) and what they provide, and the professional practices that make a
+    tester effective and trustworthy (communication, scope discipline, working with defenders) —
+    including what retesting is and why it matters.
+deliverable:
+  en: >-
+    A committed account of professional offensive-security practice: engagement lifecycle,
+    standards, and effective trustworthy practices. Portfolio piece #28.
+questions:
+  - id: lifecycle
+    prompt: {en: "What is the lifecycle of a real engagement?"}
+    guidance: {en: "Scoping and authorization, planning, execution to a methodology, reporting, and retesting to confirm fixes worked — a structured, professional process end to end."}
+  - id: standards
+    prompt: {en: "What do standards like PTES provide?"}
+    guidance: {en: "Methodology, coverage and consistency so tests are thorough and comparable — a shared professional basis rather than ad hoc testing."}
+  - id: collaborate
+    prompt: {en: "Why do the best testers work with defenders?"}
+    guidance: {en: "Offense and defence collaborating (purple teaming) delivers more value than an adversarial stance; the goal is improving the organisation's security, which collaboration serves best."}
+rubric:
+  en:
+    - "Engagement lifecycle explained (scoping through reporting and retesting)"
+    - "Standards (PTES/OSSTMM/OWASP) and what they provide described"
+    - "Professional practices (communication, scope, collaboration) explained"
+    - "Retesting explained; write-up committed"
+licence: CC-BY-SA-4.0

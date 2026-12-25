@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Isolated, contained virtual lab network built"
+  - "Attacker machine and intentionally-vulnerable target(s) added"
+  - "Isolation verified (cannot reach real/external networks)"
+  - "Setup documented; isolation-verification and rationale explained; committed"
+rubric:
+  - {criterion: "Isolated, contained virtual lab network built", weight: 25}
+  - {criterion: "Attacker machine and intentionally-vulnerable target(s) added", weight: 25}
+  - {criterion: "Isolation verified (cannot reach real/external networks)", weight: 25}
+  - {criterion: "Setup documented; isolation-verification and rationale explained; committed", weight: 25}

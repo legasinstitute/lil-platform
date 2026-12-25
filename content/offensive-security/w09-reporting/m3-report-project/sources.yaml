@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "PTES — Reporting", url: "http://www.pentest-standard.org/index.php/Reporting", note: "Complete report."}
+  - {title: "SANS — Report templates", url: "https://www.sans.org/", note: "Professional reporting."}
+  - {title: "NIST SP 800-115", url: "https://csrc.nist.gov/pubs/sp/800/115/final", note: "Assessment deliverables."}

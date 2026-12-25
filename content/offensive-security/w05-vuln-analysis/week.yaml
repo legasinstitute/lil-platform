@@ -1,0 +1,5 @@
+id: w05-vuln-analysis
+title: {en: "W5 Vulnerability analysis (weeks 9-10)"}
+missions: [m1-identifying, m2-scanners, m3-vuln-project]
+check: week-check.yaml
+module_proof: true

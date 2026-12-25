@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete engagement plan (scope/authorization/methodology/standards/reporting/retesting/practices)"
+  - "Personal career roadmap (skills/certifications/responsible practice/ethics)"
+  - "Both grounded in standards and ethical practice"
+  - "Ethics and authorization centred; plan and roadmap committed"
+rubric:
+  - {criterion: "Complete engagement plan (scope/authorization/methodology/standards/reporting/retesting/practices)", weight: 25}
+  - {criterion: "Personal career roadmap (skills/certifications/responsible practice/ethics)", weight: 25}
+  - {criterion: "Both grounded in standards and ethical practice", weight: 25}
+  - {criterion: "Ethics and authorization centred; plan and roadmap committed", weight: 25}

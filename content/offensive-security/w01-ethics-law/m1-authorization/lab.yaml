@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Authorization established as the absolute foundation, with reasoning"
+  - "Scope and rules of engagement explained with key elements"
+  - "Legal line stated plainly (unauthorized access is a crime)"
+  - "Why 'harmless' unauthorized testing is disqualifying; write-up committed"
+rubric:
+  - {criterion: "Authorization established as the absolute foundation, with reasoning", weight: 25}
+  - {criterion: "Scope and rules of engagement explained with key elements", weight: 25}
+  - {criterion: "Legal line stated plainly (unauthorized access is a crime)", weight: 25}
+  - {criterion: "Why 'harmless' unauthorized testing is disqualifying; write-up committed", weight: 25}

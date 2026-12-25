@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Vulnerabilities identified from enumeration (versions/CVEs, misconfigurations)"
+  - "Severity assessed with CVSS; likely false positives filtered"
+  - "Prioritised by real risk in context"
+  - "CVSS-vs-real-risk explained; analysis committed"
+rubric:
+  - {criterion: "Vulnerabilities identified from enumeration (versions/CVEs, misconfigurations)", weight: 25}
+  - {criterion: "Severity assessed with CVSS; likely false positives filtered", weight: 25}
+  - {criterion: "Prioritised by real risk in context", weight: 25}
+  - {criterion: "CVSS-vs-real-risk explained; analysis committed", weight: 25}

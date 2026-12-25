@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Lab target scanned with nmap (hosts/ports/services/versions)"
+  - "Appropriate scan types used and explained"
+  - "Results interpreted (ports/services/versions of interest)"
+  - "Defensive notes on unnecessary exposure; results committed"
+rubric:
+  - {criterion: "Lab target scanned with nmap (hosts/ports/services/versions)", weight: 25}
+  - {criterion: "Appropriate scan types used and explained", weight: 25}
+  - {criterion: "Results interpreted (ports/services/versions of interest)", weight: 25}
+  - {criterion: "Defensive notes on unnecessary exposure; results committed", weight: 25}

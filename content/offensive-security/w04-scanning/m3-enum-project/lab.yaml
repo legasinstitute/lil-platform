@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Whole lab scanned and enumerated; every host/service discovered"
+  - "Complete organised service inventory built (per-host detail)"
+  - "Attack surface prioritised for vulnerability analysis"
+  - "Delivered as a defensive exposure map too; inventory committed"
+rubric:
+  - {criterion: "Whole lab scanned and enumerated; every host/service discovered", weight: 25}
+  - {criterion: "Complete organised service inventory built (per-host detail)", weight: 25}
+  - {criterion: "Attack surface prioritised for vulnerability analysis", weight: 25}
+  - {criterion: "Delivered as a defensive exposure map too; inventory committed", weight: 25}

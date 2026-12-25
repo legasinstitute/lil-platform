@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Plan continuous skill development through legal, safe practice (your lab, intentionally-
+    vulnerable platforms, CTFs — never real systems), explain responsible disclosure in practice
+    and how bug bounty programs provide authorized testing of real systems, and describe ethical
+    positive community contribution — including what bug-bounty scope rules mean.
+deliverable:
+  en: >-
+    A committed continuous-learning and responsible-engagement plan: safe legal practice,
+    responsible disclosure, bug bounties, and ethical contribution. Portfolio piece #29.
+questions:
+  - id: learn
+    prompt: {en: "Why is continuous learning part of the job, and how do you do it legally?"}
+    guidance: {en: "The field changes constantly; you stay current through legal, safe practice — your own lab, intentionally-vulnerable platforms, CTFs — and research, never on real systems without authorization."}
+  - id: bugbounty
+    prompt: {en: "How do bug bounty programs enable legal testing of real systems?"}
+    guidance: {en: "They grant authorization to test specified real systems within defined scope rules, and reward valid findings — the legal, ethical way to test real targets with permission."}
+  - id: contribute
+    prompt: {en: "What is ethical community contribution?"}
+    guidance: {en: "Sharing knowledge, tools and defensive insight and practising responsible disclosure — contributing positively, never releasing exploits that cause harm — which builds a trustworthy reputation."}
+rubric:
+  en:
+    - "Continuous-learning plan via legal safe practice (lab/vulnerable platforms/CTFs)"
+    - "Responsible disclosure in practice explained; bug bounties as authorized testing"
+    - "Ethical positive community contribution described"
+    - "Bug-bounty scope rules explained; plan committed"
+licence: CC-BY-SA-4.0

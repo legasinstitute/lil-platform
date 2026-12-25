@@ -1,0 +1,5 @@
+id: w01-ethics-law
+title: {en: "W1 Ethics, law and authorization (weeks 1-2)"}
+missions: [m1-authorization, m1b-ethics-disclosure, m3-roe-project]
+check: week-check.yaml
+module_proof: true

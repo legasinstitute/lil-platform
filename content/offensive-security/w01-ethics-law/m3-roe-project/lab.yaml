@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Scope defined for a lab engagement (in/out of bounds)"
+  - "Rules of engagement written (allowed/timing/off-limits/contacts/sensitive findings)"
+  - "Authorization stated (self-authorized for own lab)"
+  - "Stop conditions included; engagement documents committed"
+rubric:
+  - {criterion: "Scope defined for a lab engagement (in/out of bounds)", weight: 25}
+  - {criterion: "Rules of engagement written (allowed/timing/off-limits/contacts/sensitive findings)", weight: 25}
+  - {criterion: "Authorization stated (self-authorized for own lab)", weight: 25}
+  - {criterion: "Stop conditions included; engagement documents committed", weight: 25}

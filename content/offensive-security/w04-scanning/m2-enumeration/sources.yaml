@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Nmap — Service/version & NSE", url: "https://nmap.org/book/nse.html", note: "Enumeration with nmap."}
+  - {title: "PTES — Vulnerability analysis", url: "http://www.pentest-standard.org/", note: "Enumeration phase."}
+  - {title: "OWASP — Testing information gathering", url: "https://owasp.org/www-project-web-security-testing-guide/", note: "Service enumeration (web)."}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain reconnaissance: why it's the first and most valuable phase, the difference between
+    passive (OSINT, invisible) and active (interactive, detectable) recon, and its defensive
+    value (what it reveals about an organisation's exposure) — and why reducing the exposed
+    footprint is an effective defence.
+deliverable:
+  en: >-
+    A committed account of reconnaissance, passive vs active, and its defensive implications.
+    Portfolio piece #7.
+questions:
+  - id: recon
+    prompt: {en: "Why is reconnaissance so valuable?"}
+    guidance: {en: "It's where attackers learn what's there before touching anything; the more known about systems, technologies and exposure, the easier every later phase — you can't test what you don't know exists."}
+  - id: passiveactive
+    prompt: {en: "What's the difference between passive and active recon?"}
+    guidance: {en: "Passive gathers from public sources without touching the target (invisible); active interacts with the target (detectable) — a trade-off of stealth vs information."}
+  - id: defense
+    prompt: {en: "What's the defensive value of understanding recon?"}
+    guidance: {en: "It reveals what an organisation exposes to the world; reducing that footprint is a cheap, effective defence against attackers who depend on freely-available information."}
+rubric:
+  en:
+    - "Reconnaissance and its value explained"
+    - "Passive vs active recon distinguished"
+    - "Defensive value (exposure revealed) explained"
+    - "Why reducing exposed footprint defends; write-up committed"
+licence: CC-BY-SA-4.0

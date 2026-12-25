@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run a vulnerability scanner against a lab target, triage its output (confirm real findings,
+    dismiss false positives, prioritise), and articulate what it found and what it would miss
+    (logic flaws, chained/novel issues) — explaining why a clean scan doesn't mean a secure
+    system.
+deliverable:
+  en: >-
+    A committed scanner run with triaged results and a clear-eyed analysis of the scanner's
+    limits. Portfolio piece #14.
+questions:
+  - id: triage
+    prompt: {en: "Why triage scanner output?"}
+    guidance: {en: "Scanners produce false positives and noise; you must confirm which findings are real and prioritise by actual risk, or you act on noise and miss what matters."}
+  - id: limits
+    prompt: {en: "What do vulnerability scanners miss?"}
+    guidance: {en: "Known signatured issues are their strength, but they miss logic flaws, chained vulnerabilities, business-logic problems and novel/context-dependent issues — which human testing finds."}
+  - id: cleanscan
+    prompt: {en: "Why doesn't a clean scan mean a secure system?"}
+    guidance: {en: "Scanners only find known issues they're signatured for; a system can pass a scan yet have serious logic or design flaws a scanner can't see."}
+rubric:
+  en:
+    - "Vulnerability scanner run against a lab target"
+    - "Output triaged (real confirmed, false positives dismissed, prioritised)"
+    - "What the scanner found vs what it misses articulated"
+    - "Why a clean scan isn't security explained; results committed"
+licence: CC-BY-SA-4.0

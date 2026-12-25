@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "PTES — Reporting (remediation)", url: "http://www.pentest-standard.org/", note: "Remediation guidance."}
+  - {title: "OWASP — Proactive Controls", url: "https://owasp.org/www-project-proactive-controls/", note: "Root-cause fixes."}
+  - {title: "NIST — Remediation prioritisation", url: "https://www.nist.gov/", note: "Prioritising fixes."}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Practise reconnaissance against a target in your own lab: gather information (systems,
+    services, technologies, versions), build a clear organised target profile, and identify the
+    attack surface — noting, for the defender, which exposed information was most useful and
+    should be reduced.
+deliverable:
+  en: >-
+    A committed reconnaissance of a lab target: an organised target profile and attack-surface
+    map, with defensive notes. Portfolio piece #8.
+questions:
+  - id: profile
+    prompt: {en: "What goes into a target profile?"}
+    guidance: {en: "The target's systems, services, technologies and versions, and potential entry points — organised so it drives the next phases of the test."}
+  - id: thorough
+    prompt: {en: "Why be thorough and organised in recon?"}
+    guidance: {en: "Comprehensive, well-organised recon makes the whole test effective; it reveals where to look and what to enumerate — sloppy recon produces a sloppy, incomplete test."}
+  - id: defense
+    prompt: {en: "Why note which exposed information was most useful?"}
+    guidance: {en: "It tells the defender what to reduce or hide — the freely-available information an attacker would exploit — turning the recon into a defensive recommendation."}
+rubric:
+  en:
+    - "Information gathered about a lab target (systems/services/tech/versions)"
+    - "Clear organised target profile built"
+    - "Attack surface identified"
+    - "Defensive notes on exposed information; recon and profile committed"
+licence: CC-BY-SA-4.0

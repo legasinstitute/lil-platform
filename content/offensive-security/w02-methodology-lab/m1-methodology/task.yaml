@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain the penetration-testing methodology: the phases (pre-engagement, reconnaissance,
+    scanning/enumeration, vulnerability analysis, exploitation/validation, post-exploitation,
+    reporting), what each achieves and how it feeds the next, and why a structured methodology
+    beats unstructured testing — and why reporting is the real deliverable.
+deliverable:
+  en: >-
+    A committed methodology overview covering the phases, their purpose and flow, and why
+    structure matters. Portfolio piece #4.
+questions:
+  - id: phases
+    prompt: {en: "What are the main phases of a penetration test?"}
+    guidance: {en: "Pre-engagement, reconnaissance, scanning/enumeration, vulnerability analysis, exploitation/validation, post-exploitation, and reporting — a structured flow from authorization to deliverable."}
+  - id: structure
+    prompt: {en: "Why follow a methodology rather than hack randomly?"}
+    guidance: {en: "Structure ensures thorough coverage, efficiency, repeatability and consistent defensible results; random testing misses things and can't be relied on."}
+  - id: reporting
+    prompt: {en: "Why is reporting the real deliverable?"}
+    guidance: {en: "The point of a test is to help the client fix weaknesses; the report with findings and remediation is what delivers that value — exploitation is only a means to document impact."}
+rubric:
+  en:
+    - "Phases explained (pre-engagement through reporting)"
+    - "What each phase achieves and how it feeds the next"
+    - "Why structured methodology beats unstructured testing"
+    - "Why reporting is the real deliverable; overview committed"
+licence: CC-BY-SA-4.0

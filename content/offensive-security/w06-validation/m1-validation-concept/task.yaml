@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    On your own lab's intentionally-vulnerable target, practise controlled validation: explain
+    why testers validate findings and the strict line between proving a finding and causing
+    damage, confirm an identified weakness is genuinely present (controlled, stopping at proof),
+    and document it — explaining what 'stop at proof' means.
+deliverable:
+  en: >-
+    A committed note and controlled validation on a lab target: a weakness confirmed real,
+    demonstrated without harm, with the proof-not-damage discipline explained. Portfolio piece
+    #16.
+questions:
+  - id: why
+    prompt: {en: "Why validate findings?"}
+    guidance: {en: "To confirm a weakness is genuinely exploitable (not a false positive) and demonstrate its real impact — a demonstrated finding is far more compelling and actionable than theory."}
+  - id: line
+    prompt: {en: "What's the line between proving a finding and causing damage?"}
+    guidance: {en: "You confirm the weakness and its impact just enough to demonstrate and document it, then stop — never destroying data, disrupting service, or going beyond what's needed; always in scope."}
+  - id: stop
+    prompt: {en: "What does 'stop at proof' mean and why?"}
+    guidance: {en: "Demonstrate the finding exists and its impact, then stop — going further causes needless harm and risk and is unprofessional; the goal is a documented finding that drives a fix, not damage."}
+rubric:
+  en:
+    - "Why findings are validated explained"
+    - "Strict proof-vs-damage line explained"
+    - "Identified weakness confirmed genuinely present on an owned lab target, controlled, stopping at proof"
+    - "'Stop at proof' explained; note and validation committed"
+licence: CC-BY-SA-4.0

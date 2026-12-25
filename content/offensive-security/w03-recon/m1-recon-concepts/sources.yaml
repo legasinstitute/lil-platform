@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "PTES — Intelligence Gathering", url: "http://www.pentest-standard.org/index.php/Intelligence_Gathering", note: "Recon phase."}
+  - {title: "OSINT Framework", url: "https://osintframework.com/", note: "Passive information sources."}
+  - {title: "MITRE ATT&CK — Reconnaissance", url: "https://attack.mitre.org/tactics/TA0043/", note: "Recon from the defender's view."}

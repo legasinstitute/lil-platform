@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Test the vulnerable web app in your lab methodically (every function, input, trust boundary)
+    using an intercepting proxy and structured testing, find common web weaknesses, and map each
+    to the OWASP Top 10 — for one finding, describing both the attacker's exploitation and the
+    defender's fix.
+deliverable:
+  en: >-
+    A committed methodical web-app test of the lab app: common weaknesses found and mapped to
+    the OWASP Top 10, with an attacker/defender view. Portfolio piece #19.
+questions:
+  - id: methodical
+    prompt: {en: "Why test a web app methodically?"}
+    guidance: {en: "Structured coverage (every function, input, trust boundary, following a testing guide) finds weaknesses systematically; ad hoc poking misses whole areas."}
+  - id: proxy
+    prompt: {en: "What does an intercepting proxy give you?"}
+    guidance: {en: "The ability to inspect and manipulate the app's requests/responses — essential for testing inputs and trust boundaries the UI doesn't expose."}
+  - id: map
+    prompt: {en: "Why map findings to the OWASP Top 10?"}
+    guidance: {en: "It makes findings understandable, ties each directly to known remediation, and connects the attacker's view to the defender's fixes."}
+rubric:
+  en:
+    - "Lab web app tested methodically (functions/inputs/trust boundaries)"
+    - "Common weaknesses found with an intercepting proxy and structured testing"
+    - "Each finding mapped to the OWASP Top 10"
+    - "Attacker/defender view for one finding; findings committed"
+licence: CC-BY-SA-4.0

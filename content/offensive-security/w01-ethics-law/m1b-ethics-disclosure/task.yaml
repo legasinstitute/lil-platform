@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write the professional ethics of offensive security (confidentiality, integrity, do no harm,
+    stay in scope), explain responsible disclosure and why it protects everyone, and describe
+    how to handle sensitive findings (real data, an existing breach) — and why publishing an
+    exploit for an unpatched vulnerability causes harm.
+deliverable:
+  en: >-
+    A committed account of offensive-security ethics, responsible disclosure and sensitive-
+    finding handling. Portfolio piece #2.
+questions:
+  - id: trust
+    prompt: {en: "Why are ethics paramount in offensive security?"}
+    guidance: {en: "A tester is trusted with the ability and access to cause enormous damage; confidentiality, honesty, do-no-harm and staying in scope are what make that trust justified and the work beneficial."}
+  - id: disclosure
+    prompt: {en: "What is responsible disclosure?"}
+    guidance: {en: "Reporting vulnerabilities privately to the owner and allowing time to fix before any public details, so the flaw gets fixed without handing attackers a working exploit."}
+  - id: sensitive
+    prompt: {en: "How do you handle a sensitive finding like real customer data or an existing breach?"}
+    guidance: {en: "Stop, preserve it, report it through the agreed channel, and never exfiltrate or misuse it — the finding is handled to help, not harm."}
+rubric:
+  en:
+    - "Professional ethics written (confidentiality, integrity, do no harm, in scope)"
+    - "Responsible disclosure explained with why it protects everyone"
+    - "Sensitive-finding handling described"
+    - "Why publishing an unpatched exploit causes harm; write-up committed"
+licence: CC-BY-SA-4.0

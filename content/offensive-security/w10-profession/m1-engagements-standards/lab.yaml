@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Engagement lifecycle explained (scoping through reporting and retesting)"
+  - "Standards (PTES/OSSTMM/OWASP) and what they provide described"
+  - "Professional practices (communication, scope, collaboration) explained"
+  - "Retesting explained; write-up committed"
+rubric:
+  - {criterion: "Engagement lifecycle explained (scoping through reporting and retesting)", weight: 25}
+  - {criterion: "Standards (PTES/OSSTMM/OWASP) and what they provide described", weight: 25}
+  - {criterion: "Professional practices (communication, scope, collaboration) explained", weight: 25}
+  - {criterion: "Retesting explained; write-up committed", weight: 25}

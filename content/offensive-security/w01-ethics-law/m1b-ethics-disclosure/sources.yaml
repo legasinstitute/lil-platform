@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "FIRST — Responsible disclosure / CVD", url: "https://www.first.org/global/sigs/vulnerability-coordination/", note: "Coordinated vulnerability disclosure."}
+  - {title: "PTES", url: "http://www.pentest-standard.org/", note: "Professional conduct."}
+  - {title: "ISC2 / EC-Council code of ethics", url: "https://www.isc2.org/ethics", note: "Ethics for security professionals."}

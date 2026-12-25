@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "PTES — Reporting / presentation", url: "http://www.pentest-standard.org/", note: "Communicating findings."}
+  - {title: "SANS — Communicating risk", url: "https://www.sans.org/", note: "Presenting to leadership."}
+  - {title: "Heilmeier Catechism", url: "https://www.darpa.mil/about-us/heilmeier-catechism", note: "Defending a rigorous engagement."}

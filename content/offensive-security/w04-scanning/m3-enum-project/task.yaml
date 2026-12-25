@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Scan and enumerate your whole lab environment: discover every host and service, enumerate
+    each in detail, and build a complete organised service inventory (per host: services,
+    versions, configs) with the attack surface prioritised for vulnerability analysis —
+    delivered also as a defensive exposure map.
+deliverable:
+  en: >-
+    A committed complete service inventory of the lab (thorough discovery, per-host detail,
+    prioritised attack surface) doubling as a defensive exposure map. Portfolio piece #12.
+questions:
+  - id: complete
+    prompt: {en: "Why is complete discovery essential?"}
+    guidance: {en: "You can't find a weakness in a service you never discovered; thorough scanning and enumeration of the whole environment is what makes the rest of the test complete."}
+  - id: prioritise
+    prompt: {en: "Why prioritise the attack surface?"}
+    guidance: {en: "Discovery finds a lot; prioritising what's most worth investigating (old versions, unusual services, misconfigurations) makes vulnerability analysis efficient and focused."}
+  - id: exposuremap
+    prompt: {en: "Why does the inventory double as a defensive exposure map?"}
+    guidance: {en: "It's a complete map of everything the environment exposes — exactly what defenders need to reduce attack surface — so the discovery work serves both offense and defence."}
+rubric:
+  en:
+    - "Whole lab scanned and enumerated; every host/service discovered"
+    - "Complete organised service inventory built (per-host detail)"
+    - "Attack surface prioritised for vulnerability analysis"
+    - "Delivered as a defensive exposure map too; inventory committed"
+licence: CC-BY-SA-4.0

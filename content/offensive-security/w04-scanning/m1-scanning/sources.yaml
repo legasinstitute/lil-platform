@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Nmap — Reference Guide", url: "https://nmap.org/book/man.html", note: "Scanning with nmap."}
+  - {title: "PTES — Vulnerability analysis", url: "http://www.pentest-standard.org/", note: "Scanning phase."}
+  - {title: "MITRE ATT&CK — Discovery", url: "https://attack.mitre.org/tactics/TA0007/", note: "Discovery from the defender's view."}

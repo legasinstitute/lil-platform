@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Vulnerability assessment combines automated scanning and manual analysis"
+  - "Real weaknesses verified; prioritised by real risk"
+  - "Remediation recommended for each finding"
+  - "Top-priority summary; assessment committed"
+rubric:
+  - {criterion: "Vulnerability assessment combines automated scanning and manual analysis", weight: 25}
+  - {criterion: "Real weaknesses verified; prioritised by real risk", weight: 25}
+  - {criterion: "Remediation recommended for each finding", weight: 25}
+  - {criterion: "Top-priority summary; assessment committed", weight: 25}

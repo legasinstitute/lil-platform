@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Perform vulnerability analysis on your lab enumeration: identify vulnerabilities (map
+    services/versions to known weaknesses, note misconfigurations), assess severity with CVSS
+    (filtering likely false positives), and prioritise by real risk in context — explaining why
+    CVSS severity isn't the same as real risk.
+deliverable:
+  en: >-
+    A committed vulnerability analysis of the lab: accurately identified, CVSS-scored, context-
+    prioritised weaknesses. Portfolio piece #13.
+questions:
+  - id: identify
+    prompt: {en: "How do you identify vulnerabilities from discovery?"}
+    guidance: {en: "Map precise service/versions to published vulnerabilities/CVEs and recognise misconfigurations/weak settings, using vulnerability databases and carefully-used scanners, confirming they likely apply."}
+  - id: cvss
+    prompt: {en: "What does CVSS give you?"}
+    guidance: {en: "A standard severity score based on exploitability and impact — a common language for how serious a vulnerability is, before contextual prioritisation."}
+  - id: risk
+    prompt: {en: "Why isn't CVSS severity the same as real risk?"}
+    guidance: {en: "Context matters — a high-severity issue on an exposed critical system outranks the same score on an isolated low-value one; real risk prioritises by exposure and impact in context."}
+rubric:
+  en:
+    - "Vulnerabilities identified from enumeration (versions/CVEs, misconfigurations)"
+    - "Severity assessed with CVSS; likely false positives filtered"
+    - "Prioritised by real risk in context"
+    - "CVSS-vs-real-risk explained; analysis committed"
+licence: CC-BY-SA-4.0

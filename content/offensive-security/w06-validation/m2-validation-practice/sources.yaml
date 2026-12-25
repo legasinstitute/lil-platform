@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Metasploit (lab use) / standard tooling", url: "https://docs.metasploit.com/", note: "Validating known issues in a lab."}
+  - {title: "PTES — Exploitation", url: "http://www.pentest-standard.org/", note: "Controlled validation."}
+  - {title: "OWASP — Testing guide", url: "https://owasp.org/www-project-web-security-testing-guide/", note: "Documenting findings."}
