@@ -19,6 +19,17 @@ TEMPLATE = (ROOT / "tools/explainer-player/template.html").read_text(encoding="u
 
 def build(content_dir: Path, out_dir: Path) -> int:
     n = 0
+    # Premium interactive HTML explainers: copy through as-is.
+    for ex in sorted(content_dir.glob("*/*/*/explainer.html")):
+        if "_templates" in ex.parts:
+            continue
+        course, module = ex.parts[-4], ex.parts[-2]
+        dest = out_dir / course / f"{module}.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(ex.read_text(encoding="utf-8"), encoding="utf-8")
+        n += 1
+        print(f"built {dest}")
+    # Legacy 3D explainers (optional).
     for ex in sorted(content_dir.glob("*/*/*/explainer.yaml")):
         if "_templates" in ex.parts:
             continue
