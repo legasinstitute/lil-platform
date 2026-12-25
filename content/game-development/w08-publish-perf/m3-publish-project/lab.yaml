@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Best game brought to a public-ready bar"
+  - "Performant/optimised and published with a proper page"
+  - "Playtested, improved and documented (incl. known issues)"
+  - "Postmortem written; committed and link shared"
+rubric:
+  - {criterion: "Best game brought to a public-ready bar", weight: 25}
+  - {criterion: "Performant/optimised and published with a proper page", weight: 25}
+  - {criterion: "Playtested, improved and documented (incl. known issues)", weight: 25}
+  - {criterion: "Postmortem written; committed and link shared", weight: 25}

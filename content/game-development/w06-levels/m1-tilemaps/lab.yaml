@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "TileSet with collision and properties created"
+  - "Level painted with a TileMap"
+  - "Layout iterated to improve it"
+  - "Background/decoration layer added; level committed"
+rubric:
+  - {criterion: "TileSet with collision and properties created", weight: 25}
+  - {criterion: "Level painted with a TileMap", weight: 25}
+  - {criterion: "Layout iterated to improve it", weight: 25}
+  - {criterion: "Background/decoration layer added; level committed", weight: 25}

@@ -1,0 +1,5 @@
+id: w09-capstone
+title: {en: "W9 Capstone: build and ship a complete game (weeks 17-24)"}
+missions: [m1-capstone-build, m2-capstone-defend]
+check: week-check.yaml
+module_proof: true

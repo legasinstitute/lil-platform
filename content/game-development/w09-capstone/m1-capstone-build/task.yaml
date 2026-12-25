@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design, build and ship a complete, polished, published game bringing together the whole
+    course — a fun core loop (prototyped), real game feel, designed content with a difficulty
+    curve, full UI, audio and juice, saving, stable performance — published live with a proper
+    page, built iteratively and committed throughout.
+deliverable:
+  en: >-
+    A committed, live-published, polished flagship game that integrates the whole course and
+    proves you can take an idea to a shipped product. Capstone deliverable, part 1.
+questions:
+  - id: scope
+    prompt: {en: "How do you scope a capstone game?"}
+    guidance: {en: "Finishable but ambitious enough to show range; prototype to confirm the fun, then build iteratively — a finished game beats an over-scoped unfinished one."}
+  - id: iterative
+    prompt: {en: "Why build iteratively (playable early, then deepen)?"}
+    guidance: {en: "A playable core early de-risks the project and lets you test and polish continuously, rather than integrating everything at the end and hoping."}
+  - id: whole
+    prompt: {en: "What should the capstone demonstrate?"}
+    guidance: {en: "The full range — fun mechanics, feel, designed content, UI, audio/juice, saving, performance, proper publishing — integrated into one finished, shipped game."}
+rubric:
+  en:
+    - "Finishable-but-ambitious game designed; core prototyped for fun"
+    - "Built iteratively: mechanics, feel, content, UI, audio, juice, saving, performance"
+    - "Polished to a public-ready bar"
+    - "Published live with a proper page; committed throughout; one stretch feature added"
+licence: CC-BY-SA-4.0

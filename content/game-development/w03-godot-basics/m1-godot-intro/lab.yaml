@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Godot installed; editor navigated"
+  - "Scene with a node and a movement GDScript runs"
+  - "Saved as a reusable scene"
+  - "Nodes-vs-scenes note; project committed"
+rubric:
+  - {criterion: "Godot installed; editor navigated", weight: 25}
+  - {criterion: "Scene with a node and a movement GDScript runs", weight: 25}
+  - {criterion: "Saved as a reusable scene", weight: 25}
+  - {criterion: "Nodes-vs-scenes note; project committed", weight: 25}

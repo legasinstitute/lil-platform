@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Several tilemap-built levels designed with intent"
+  - "Intentional difficulty curve (teach → challenge)"
+  - "Progress saved between levels"
+  - "Difficulty playtested and adjusted; published live and committed"
+rubric:
+  - {criterion: "Several tilemap-built levels designed with intent", weight: 25}
+  - {criterion: "Intentional difficulty curve (teach → challenge)", weight: 25}
+  - {criterion: "Progress saved between levels", weight: 25}
+  - {criterion: "Difficulty playtested and adjusted; published live and committed", weight: 25}

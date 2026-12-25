@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Presentation and postmortem cover demo, design, technical decisions, playtesting, limits, roadmap"
+  - "Pitched for a showcase/studio audience"
+  - "Robust prepared answers (design choices, cuts, scaling)"
+  - "Honest limits and self-reflection; delivered and committed"
+rubric:
+  - {criterion: "Presentation and postmortem cover demo, design, technical decisions, playtesting, limits, roadmap", weight: 25}
+  - {criterion: "Pitched for a showcase/studio audience", weight: 25}
+  - {criterion: "Robust prepared answers (design choices, cuts, scaling)", weight: 25}
+  - {criterion: "Honest limits and self-reflection; delivered and committed", weight: 25}

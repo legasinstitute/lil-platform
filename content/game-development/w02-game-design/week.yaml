@@ -1,0 +1,5 @@
+id: w02-game-design
+title: {en: "W2 Game design fundamentals (weeks 3-4)"}
+missions: [m1-mechanics, m2-design-doc, m3-prototype]
+check: week-check.yaml
+module_proof: true

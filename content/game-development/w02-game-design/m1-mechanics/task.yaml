@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Analyse a game you know well as a system: name its core mechanic and core loop, explain what
+    makes it feel good (feedback, control, pacing, choices), and extract a design lesson for
+    your own games.
+deliverable:
+  en: >-
+    A committed design analysis identifying a game's core mechanic, loop and feel, with a
+    concrete design lesson. Portfolio piece #4.
+questions:
+  - id: mechanic
+    prompt: {en: "What is a core mechanic and a core loop?"}
+    guidance: {en: "A mechanic is a rule of interaction; the core loop is the act-feedback-improve cycle the player repeats and wants to keep repeating."}
+  - id: feel
+    prompt: {en: "Where does 'game feel' come from?"}
+    guidance: {en: "How mechanics respond — tight controls, immediate clear feedback, and meaningful choices — not from the art alone."}
+  - id: intentional
+    prompt: {en: "Why analyse games before designing your own?"}
+    guidance: {en: "To design intentionally toward fun rather than copying surface features and hoping; judgement comes from understanding why games work."}
+rubric:
+  en:
+    - "Core mechanic and core loop identified"
+    - "Feel analysed (feedback, control, pacing, choices)"
+    - "A concrete design lesson extracted"
+    - "Analysis committed"
+licence: CC-BY-SA-4.0

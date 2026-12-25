@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete small game from scratch (Pong/Breakout/Snake) with title, scoring, win/lose
+    and restart, polished to feel finished, and publish it as a live web page anyone can play in
+    a browser.
+deliverable:
+  en: >-
+    A committed, finished, live-published from-scratch game playable in a browser via a link,
+    with a persistent high score. Portfolio piece #3 — your first shipped game.
+questions:
+  - id: finished
+    prompt: {en: "What makes even a tiny game 'finished' rather than a prototype?"}
+    guidance: {en: "A clear start/play/end, responsive controls, visible feedback, and a restart — it feels complete and someone can just play it."}
+  - id: live
+    prompt: {en: "Why publish the game live rather than keep it as a code file?"}
+    guidance: {en: "A playable link is the actual product; shipping something people can play is the point of game development and proves you can finish."}
+  - id: ship
+    prompt: {en: "Why does shipping a complete small game matter more than a big unfinished one?"}
+    guidance: {en: "Finishing is the rare, valuable skill; a shipped small game teaches the whole arc that an unfinished large one never does."}
+rubric:
+  en:
+    - "Complete game with title, scoring, win/lose, restart"
+    - "Polished to feel finished"
+    - "Published live and playable in a browser"
+    - "Persistent high score; source committed and link shared"
+licence: CC-BY-SA-4.0

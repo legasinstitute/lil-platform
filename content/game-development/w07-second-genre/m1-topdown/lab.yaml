@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Top-down movement and aiming built"
+  - "Many entities spawned and cleaned up properly"
+  - "Basic playable top-down scene"
+  - "Transfer note written; committed"
+rubric:
+  - {criterion: "Top-down movement and aiming built", weight: 25}
+  - {criterion: "Many entities spawned and cleaned up properly", weight: 25}
+  - {criterion: "Basic playable top-down scene", weight: 25}
+  - {criterion: "Transfer note written; committed", weight: 25}

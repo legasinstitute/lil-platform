@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — 2D movement overview", url: "https://docs.godotengine.org/en/stable/tutorials/2d/2d_movement.html", note: "Top-down movement."}
+  - {title: "Godot — Instancing", url: "https://docs.godotengine.org/en/stable/getting_started/step_by_step/instancing.html", note: "Spawning entities."}
+  - {title: "Godot — Object pooling (perf)", url: "https://docs.godotengine.org/en/stable/tutorials/performance/index.html", note: "Managing many objects."}

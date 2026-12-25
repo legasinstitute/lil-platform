@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Collision detection working"
+  - "Score and win/lose conditions"
+  - "Explicit game states with restart"
+  - "Playable mini-game with difficulty ramp committed"
+rubric:
+  - {criterion: "Collision detection working", weight: 25}
+  - {criterion: "Score and win/lose conditions", weight: 25}
+  - {criterion: "Explicit game states with restart", weight: 25}
+  - {criterion: "Playable mini-game with difficulty ramp committed", weight: 25}

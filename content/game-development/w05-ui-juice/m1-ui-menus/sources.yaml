@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — GUI / Control nodes", url: "https://docs.godotengine.org/en/stable/tutorials/ui/", note: "Game UI."}
+  - {title: "Godot — Size and anchors", url: "https://docs.godotengine.org/en/stable/tutorials/ui/size_and_anchors.html", note: "Responsive layout."}
+  - {title: "Godot — Scene transitions", url: "https://docs.godotengine.org/en/stable/tutorials/scripting/singletons_autoload.html", note: "Managing scenes."}

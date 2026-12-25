@@ -162,21 +162,13 @@ paths:
   title: Game Development
   school: Computing and Software
   entry: core
-  status: coming
+  status: open
   weeks: 20
   summary: Design, build and publish 2D and 3D games with Godot.
-  planned:
-  - Game design
-  - Godot basics and GDScript
-  - 2D games
-  - Physics and input
-  - Art pipeline (Krita, Blender basics)
-  - Audio
-  - UI and menus
-  - 3D basics
-  - Publishing to web and Android
-  - Playtesting
   capstone: Complete small game published on itch.io.
+  courses:
+  - computing-core
+  - game-development
 - id: fintech-payments
   title: FinTech and Digital Payments Engineering
   school: Computing and Software

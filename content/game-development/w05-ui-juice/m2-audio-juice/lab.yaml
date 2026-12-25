@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Sound effects on key actions and background music"
+  - "Juice added (particles/shake/hit-stop/tweens)"
+  - "Kept tasteful — feedback, not chaos"
+  - "Before/after demonstrates the difference; committed"
+rubric:
+  - {criterion: "Sound effects on key actions and background music", weight: 25}
+  - {criterion: "Juice added (particles/shake/hit-stop/tweens)", weight: 25}
+  - {criterion: "Kept tasteful — feedback, not chaos", weight: 25}
+  - {criterion: "Before/after demonstrates the difference; committed", weight: 25}

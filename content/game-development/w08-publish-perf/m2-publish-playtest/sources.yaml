@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "itch.io — Creator docs", url: "https://itch.io/docs/creators/", note: "Publishing a game page."}
+  - {title: "Schell — The Art of Game Design (playtesting)", url: "https://schellgames.com/art-of-game-design", note: "Structured playtesting."}
+  - {title: "GDC — Playtesting talks", url: "https://www.gdcvault.com/", note: "Learning from players."}

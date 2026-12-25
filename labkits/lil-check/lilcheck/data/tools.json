@@ -125,6 +125,22 @@
     ]
    }
   },
+  "game-development": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "node",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w03": [
+     "godot"
+    ]
+   }
+  },
   "grc-privacy": {
    "before_week_1": [
     "labkit-essentials",
@@ -319,6 +335,16 @@
    "purpose": "pushing repositories and pull requests",
    "verify": null,
    "web": "Create a free account at github.com, turn on two-factor authentication, then: gh auth login (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key"
+  },
+  "godot": {
+   "apt": "see https://godotengine.org/download (single binary, no install needed)",
+   "brew": "--cask godot",
+   "name": "Godot Engine",
+   "note": "Godot is a single self-contained binary \u2014 no installation required; download and run. Exports HTML5 so games are playable in a browser. Runs on modest hardware.",
+   "purpose": "free open-source 2D/3D game engine (exports to the web)",
+   "verify": "godot --version",
+   "version_re": "([0-9][0-9.]+)",
+   "winget": "GodotEngine.GodotEngine"
   },
   "k3d": {
    "apt": "see https://k3d.io/#installation and kubectl install docs",

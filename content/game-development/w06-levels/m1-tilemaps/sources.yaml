@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — Using TileMaps", url: "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html", note: "Tilemap workflow."}
+  - {title: "Godot — Using TileSets", url: "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html", note: "Tiles and collision."}
+  - {title: "Gamedev — Level design basics", url: "https://www.gamedeveloper.com/design", note: "Designing levels."}

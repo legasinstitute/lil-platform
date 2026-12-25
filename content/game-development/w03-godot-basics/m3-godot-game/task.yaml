@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete small game in Godot (title, play, scoring, win/lose, restart) from scenes,
+    scripts and signals, export it to HTML5, and publish it live so anyone can play it in a
+    browser via a link.
+deliverable:
+  en: >-
+    A committed Godot game, exported to HTML5 and published live and playable in a browser, with
+    a persisted setting. Portfolio piece #9 — your first shipped engine game.
+questions:
+  - id: export
+    prompt: {en: "Why export the Godot game to HTML5 and publish it live?"}
+    guidance: {en: "So it's a shareable, instantly-playable link rather than a file — a real portfolio piece people can actually play."}
+  - id: compose
+    prompt: {en: "How does building from scenes/scripts/signals help?"}
+    guidance: {en: "It keeps the game modular and maintainable — reusable scenes, decoupled logic — so a complete game stays manageable."}
+  - id: loop
+    prompt: {en: "What is the build-finish-publish loop and why repeat it?"}
+    guidance: {en: "Build a scoped game, finish it, publish it live; repeating this rhythm is how game developers actually ship and improve."}
+rubric:
+  en:
+    - "Complete small Godot game (title/play/win-lose/restart)"
+    - "Built from scenes, scripts and signals"
+    - "Exported to HTML5 and published live and playable"
+    - "Persisted setting; project committed and link shared"
+licence: CC-BY-SA-4.0

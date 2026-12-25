@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Add sound, music and tasteful juice (particles, screen shake, hit-stop, tweens) to a working
+    game so key actions feel satisfying, keeping it restrained, with a clear before/after
+    demonstrating the difference feel makes.
+deliverable:
+  en: >-
+    A committed game transformed by sound and tasteful juice, with a before/after showing how
+    much feel improved. Portfolio piece #14.
+questions:
+  - id: juice
+    prompt: {en: "What is juice and why does it matter so much?"}
+    guidance: {en: "Feedback (sound, particles, shake, hit-stop, tweens) that makes actions feel satisfying; it transforms game feel without changing the rules."}
+  - id: restraint
+    prompt: {en: "Why keep juice tasteful?"}
+    guidance: {en: "Too much feedback becomes noise and overwhelms the player; the goal is satisfying clarity, not chaos."}
+  - id: value
+    prompt: {en: "Why is juice a high-value skill?"}
+    guidance: {en: "It makes even simple games feel professional and satisfying, and it's learnable — a big payoff for the effort, and transferable to any interactive product."}
+rubric:
+  en:
+    - "Sound effects on key actions and background music"
+    - "Juice added (particles/shake/hit-stop/tweens)"
+    - "Kept tasteful — feedback, not chaos"
+    - "Before/after demonstrates the difference; committed"
+licence: CC-BY-SA-4.0

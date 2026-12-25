@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a small, finishable game and write a one-page design document: concept, core mechanic
+    and loop, player goal, minimum fun-making features, and an explicit 'not doing' list, scoped
+    realistically to your time and skills.
+deliverable:
+  en: >-
+    A committed one-page design document for a finishable game, with a ruthless scope and an
+    explicit cut list. Portfolio piece #5.
+questions:
+  - id: scope
+    prompt: {en: "Why is scoping the make-or-break of a game project?"}
+    guidance: {en: "Over-scoped games don't ship; a finished small game beats an unfinished ambitious one, so cutting to a finishable core is essential."}
+  - id: cut
+    prompt: {en: "Why is the 'not doing' list as important as the feature list?"}
+    guidance: {en: "It protects scope and focus; naming what's out prevents the creep that kills projects."}
+  - id: fun
+    prompt: {en: "Why state what makes the game fun in one sentence?"}
+    guidance: {en: "It keeps every decision anchored to the core experience, so you build what matters and cut what doesn't."}
+rubric:
+  en:
+    - "Game is realistically finishable in a few weeks"
+    - "One-page doc: concept, loop, goal, minimum features"
+    - "Explicit 'not doing' / cut list"
+    - "Scope sanity-checked; doc committed"
+licence: CC-BY-SA-4.0

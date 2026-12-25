@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Take your best game to a public-ready bar: performant and optimised, published with a proper
+    page, playtested and improved, and documented (what it is, how built, known issues) — with a
+    short postmortem.
+deliverable:
+  en: >-
+    A committed, public-ready published game — performant, properly presented, playtested,
+    documented — with a postmortem. Portfolio piece #24.
+questions:
+  - id: bar
+    prompt: {en: "What is the 'public-ready' bar?"}
+    guidance: {en: "Runs smoothly, published with a proper page, playtested and improved, and documented — the standard before showing a game to the world."}
+  - id: standbehind
+    prompt: {en: "What's the difference between 'made' and 'shipped and stand behind'?"}
+    guidance: {en: "Shipping to a public-ready bar means it's polished, performant, tested and documented — something you'd confidently put in front of anyone."}
+  - id: postmortem
+    prompt: {en: "Why write a postmortem after shipping?"}
+    guidance: {en: "Reflecting on what went well and what you'd change turns each project into learning — a professional habit that compounds over a career."}
+rubric:
+  en:
+    - "Best game brought to a public-ready bar"
+    - "Performant/optimised and published with a proper page"
+    - "Playtested, improved and documented (incl. known issues)"
+    - "Postmortem written; committed and link shared"
+licence: CC-BY-SA-4.0

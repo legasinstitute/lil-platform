@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate the core GDScript patterns in a Godot project: scripted movement and a rule, a
+    signal connecting two nodes (e.g. UI reacts to the player being hit), and runtime scene
+    instancing (spawning bullets/enemies/pickups).
+deliverable:
+  en: >-
+    A committed Godot project demonstrating scripts, signals and runtime instancing working
+    together. Portfolio piece #8.
+questions:
+  - id: signal
+    prompt: {en: "What problem do signals solve?"}
+    guidance: {en: "They let a node announce an event and others respond without tight coupling, so objects stay independent and the game stays maintainable."}
+  - id: instance
+    prompt: {en: "Why instance scenes at runtime?"}
+    guidance: {en: "To create dynamic content (bullets, enemies, pickups) from reusable scene templates as the game runs."}
+  - id: decouple
+    prompt: {en: "Why prefer a signal over one node directly calling another?"}
+    guidance: {en: "Decoupling makes the game easier to extend and change; tightly coupled objects become a tangle as the game grows."}
+rubric:
+  en:
+    - "GDScript movement and a rule written"
+    - "Signal connects two nodes cleanly"
+    - "Scene instanced at runtime"
+    - "All three demonstrated; project committed"
+licence: CC-BY-SA-4.0

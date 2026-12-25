@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Finishable-but-ambitious game designed; core prototyped for fun"
+  - "Built iteratively: mechanics, feel, content, UI, audio, juice, saving, performance"
+  - "Polished to a public-ready bar"
+  - "Published live with a proper page; committed throughout; one stretch feature added"
+rubric:
+  - {criterion: "Finishable-but-ambitious game designed; core prototyped for fun", weight: 25}
+  - {criterion: "Built iteratively: mechanics, feel, content, UI, audio, juice, saving, performance", weight: 25}
+  - {criterion: "Polished to a public-ready bar", weight: 25}
+  - {criterion: "Published live with a proper page; committed throughout; one stretch feature added", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Game published with a proper page (description, media, controls)"
+  - "Structured playtest with real players, watching without explaining"
+  - "Feedback noted, prioritised and acted on"
+  - "Updated build and playtest-and-changes report committed"
+rubric:
+  - {criterion: "Game published with a proper page (description, media, controls)", weight: 25}
+  - {criterion: "Structured playtest with real players, watching without explaining", weight: 25}
+  - {criterion: "Feedback noted, prioritised and acted on", weight: 25}
+  - {criterion: "Updated build and playtest-and-changes report committed", weight: 25}

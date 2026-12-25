@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a multi-level game whose strength is its level design: several tilemap-built levels
+    with an intentional difficulty curve (teaching level, rising challenge, new elements),
+    progress saved between levels, playtested and adjusted, and published live.
+deliverable:
+  en: >-
+    A committed, live-published multi-level game with intentionally designed levels, a tested
+    difficulty curve and saved progression. Portfolio piece #18.
+questions:
+  - id: curve
+    prompt: {en: "What is a difficulty curve and how do you design one?"}
+    guidance: {en: "A paced rise in challenge — teach safely, then test with rising difficulty and new elements; designed by intent and tuned by playtesting."}
+  - id: intent
+    prompt: {en: "Why give each level a design intent?"}
+    guidance: {en: "So each level teaches or tests something specific; purposeless levels feel like filler and flatten the game's pacing."}
+  - id: levelsgame
+    prompt: {en: "Why are levels, not just mechanics, where the game lives?"}
+    guidance: {en: "Mechanics are the toy; levels turn them into a paced, satisfying experience — good level design is what makes a game worth playing."}
+rubric:
+  en:
+    - "Several tilemap-built levels designed with intent"
+    - "Intentional difficulty curve (teach → challenge)"
+    - "Progress saved between levels"
+    - "Difficulty playtested and adjusted; published live and committed"
+licence: CC-BY-SA-4.0

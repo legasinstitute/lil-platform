@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Schell — The Art of Game Design (lenses)", url: "https://schellgames.com/art-of-game-design", note: "Design thinking."}
+  - {title: "Hunicke et al. — MDA Framework", url: "https://users.cs.northwestern.edu/~hunicke/MDA.pdf", note: "Mechanics, dynamics, aesthetics."}
+  - {title: "Swink — Game Feel", url: "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient", note: "What makes control satisfying."}

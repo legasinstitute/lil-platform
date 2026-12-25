@@ -1,0 +1,5 @@
+id: w03-godot-basics
+title: {en: "W3 Build with a real engine: Godot (weeks 5-6)"}
+missions: [m1-godot-intro, m2-gdscript, m3-godot-game]
+check: week-check.yaml
+module_proof: true

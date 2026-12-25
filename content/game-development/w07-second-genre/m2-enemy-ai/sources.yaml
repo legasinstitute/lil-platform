@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Nystrom — Game Programming Patterns: State", url: "https://gameprogrammingpatterns.com/state.html", note: "AI state machines."}
+  - {title: "Godot — Finite state machine (tutorial)", url: "https://docs.godotengine.org/en/stable/tutorials/scripting/", note: "Implementing states."}
+  - {title: "Game AI Pro", url: "https://www.gameaipro.com/", note: "Practical game AI."}

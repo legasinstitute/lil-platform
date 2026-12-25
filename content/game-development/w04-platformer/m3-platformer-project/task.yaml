@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete, polished platformer with several levels (rising challenge), at least one
+    enemy, lives/health and a win state, and publish it live and playable in a browser via a
+    link.
+deliverable:
+  en: >-
+    A committed, finished, live-published multi-level platformer with an enemy, progression and
+    a win state. Portfolio piece #12 — your second, larger shipped game.
+questions:
+  - id: progression
+    prompt: {en: "How do you create a sense of progression across levels?"}
+    guidance: {en: "Rising challenge and new elements level to level, paced so the player learns then is tested — your W2 pacing applied."}
+  - id: scope
+    prompt: {en: "Why build several small levels rather than one huge one?"}
+    guidance: {en: "Small levels are finishable and easier to pace and polish; a finished 5-level game beats an unfinished sprawling one."}
+  - id: ship
+    prompt: {en: "Why publish this larger game live too?"}
+    guidance: {en: "Finishing and shipping a bigger game proves you can carry substantial scope to completion — the skill that gets developers hired."}
+rubric:
+  en:
+    - "Complete platformer: several levels, enemy, lives/health, win state"
+    - "Sense of progression / rising challenge"
+    - "Polished feel; published live and playable"
+    - "Level-select or progress persistence; project committed and link shared"
+licence: CC-BY-SA-4.0

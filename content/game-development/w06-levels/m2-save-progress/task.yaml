@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Implement robust save/load in a game: persist progress, score and settings, load and apply
+    them on start, and handle no-save (first run) and corrupt/old-save cases gracefully (fall
+    back to defaults, never crash), with a clear-save option.
+deliverable:
+  en: >-
+    A committed save/load system that persists progress and settings and survives first-run and
+    corrupt-save cases without crashing. Portfolio piece #17.
+questions:
+  - id: persist
+    prompt: {en: "What should a game save, and why does saving matter?"}
+    guidance: {en: "Progress, scores, unlocks and settings — so play survives closing the game; losing progress makes a game feel broken and loses players."}
+  - id: edge
+    prompt: {en: "Why handle no-save and corrupt-save cases?"}
+    guidance: {en: "First runs have no save and files can be corrupt or outdated; crashing or wiping progress on these feels broken — fall back to defaults instead."}
+  - id: serialise
+    prompt: {en: "Why serialise save data as something like JSON?"}
+    guidance: {en: "It's simple, debuggable and portable; you can read and fix saves and understand exactly what's stored."}
+rubric:
+  en:
+    - "Progress, score and settings saved and loaded"
+    - "Saved settings applied on start"
+    - "No-save and corrupt-save handled without crashing"
+    - "Clear-save option; system committed and edge cases tested"
+licence: CC-BY-SA-4.0

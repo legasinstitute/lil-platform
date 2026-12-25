@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Diagnose and fix a real performance problem in one of your games: profile to find where
+    frame time actually goes, fix the biggest bottleneck (not a guess), and confirm a stable
+    frame rate by measuring before and after, including a browser build.
+deliverable:
+  en: >-
+    A committed performance fix with before/after frame data showing you found and fixed the
+    real bottleneck by measuring. Portfolio piece #22.
+questions:
+  - id: measure
+    prompt: {en: "Why profile before optimising?"}
+    guidance: {en: "The real bottleneck is rarely where you'd guess; measuring first means you fix what actually matters instead of wasting effort."}
+  - id: stable
+    prompt: {en: "Why aim for a stable frame rate over a high one?"}
+    guidance: {en: "Consistent frame times feel smooth; a high but stuttery rate feels worse — stability is what players perceive as good performance."}
+  - id: web
+    prompt: {en: "Why test the browser and low-end builds?"}
+    guidance: {en: "Web and modest hardware are where games often fall over; running well there reaches far more players, which is the point of shipping."}
+rubric:
+  en:
+    - "A performance problem identified"
+    - "Profiled to find the real bottleneck (not guessed)"
+    - "Biggest bottleneck fixed; improvement measured"
+    - "Before/after frame data and browser test; committed"
+licence: CC-BY-SA-4.0

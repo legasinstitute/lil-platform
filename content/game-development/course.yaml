@@ -1,0 +1,47 @@
+id: game-development
+title: {en: "Game Development"}
+entry: core
+weeks: 24
+owner: "Game Development authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group wants to reach young customers and train its own talent through games — but nobody on the team can build one. Ibrahim Conteh, a game developer in Freetown, takes you on to learn the craft properly. Week by week you build real, playable games: first from scratch to understand the fundamentals, then in Godot, a free industry engine that exports straight to the web so everything you make is live and shareable. You build a platformer, a game in a second genre, and a polished flagship capstone — each finished, each published, each something you can hand someone as a link and say 'I made this'."
+nice_work_roles: [Game Development, Gameplay Programming, Game Design]
+welcome:
+  en: |-
+    Game development is one of the most demanding and rewarding kinds of programming: it
+    combines code, design, art, sound and psychology into something people choose to spend their
+    time on. It is also where many developers fail — not for lack of ideas, but because they
+    never finish. This course is built around finishing: you will ship multiple complete,
+    playable games, each one live on the web, because a shipped small game teaches more and
+    proves more than a hundred abandoned big ones.
+
+    Over twenty-four weeks you learn with Ibrahim by building. You start by hand-coding a game
+    from scratch — the game loop, collision, state — so you understand what an engine actually
+    does. Then game design fundamentals (mechanics, feel, scope, prototyping to find the fun).
+    Then you move to Godot, a free, genuine, industry engine that exports to the browser, and
+    build steadily harder games: movement and game feel, a complete platformer, UI, audio and
+    the 'juice' that makes games satisfying, tilemaps and real level design, a complete game in
+    a second genre with enemy AI, and performance, publishing and playtesting. You finish by
+    designing, building, shipping and defending a polished flagship game.
+
+    How you learn: gentle at the start, harder each week, always by building and always
+    finishing — on a free stack (plain JavaScript for the fundamentals, then Godot) that runs on
+    modest hardware and exports straight to the web, so every game you make is live and
+    shareable. By the end you will have several finished, published games in your portfolio,
+    each playable from a link, and the two things studios actually look for: real fundamentals
+    and proof that you ship.
+
+    Anyone can start a game. Almost no one finishes one. This course makes you someone who ships
+    finished, polished, playable games — more than once. Let's build.
+outcomes:
+  en:
+    - "Build a game from scratch and explain the game loop, collision and state."
+    - "Design games with sound mechanics, good feel, and realistic scope."
+    - "Build complete 2D games in Godot and export them to the web, live."
+    - "Create game feel, UI, audio and juice that make games satisfying."
+    - "Design levels and encounters with a real difficulty curve."
+    - "Build in more than one genre, including simple enemy AI."
+    - "Optimise, publish and improve games through playtesting."
+    - "Design, ship and defend a complete, polished, published game."
+award: {en: "LIL Certificate: Game Development"}

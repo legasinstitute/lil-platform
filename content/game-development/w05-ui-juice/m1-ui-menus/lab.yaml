@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Title menu, HUD, pause menu and win/lose screens built"
+  - "Clean transitions between scenes"
+  - "HUD readable and unobtrusive"
+  - "UI scales to window size; game committed"
+rubric:
+  - {criterion: "Title menu, HUD, pause menu and win/lose screens built", weight: 25}
+  - {criterion: "Clean transitions between scenes", weight: 25}
+  - {criterion: "HUD readable and unobtrusive", weight: 25}
+  - {criterion: "UI scales to window size; game committed", weight: 25}

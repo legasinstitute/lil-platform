@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Enemy with a patrol/chase/attack/return state machine"
+  - "Attacks telegraphed and fair to react to"
+  - "A challenging-but-fair encounter designed"
+  - "Second enemy type added; states/fairness note committed"
+rubric:
+  - {criterion: "Enemy with a patrol/chase/attack/return state machine", weight: 25}
+  - {criterion: "Attacks telegraphed and fair to react to", weight: 25}
+  - {criterion: "A challenging-but-fair encounter designed", weight: 25}
+  - {criterion: "Second enemy type added; states/fairness note committed", weight: 25}

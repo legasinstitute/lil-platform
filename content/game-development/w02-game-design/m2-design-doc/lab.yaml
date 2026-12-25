@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Game is realistically finishable in a few weeks"
+  - "One-page doc: concept, loop, goal, minimum features"
+  - "Explicit 'not doing' / cut list"
+  - "Scope sanity-checked; doc committed"
+rubric:
+  - {criterion: "Game is realistically finishable in a few weeks", weight: 25}
+  - {criterion: "One-page doc: concept, loop, goal, minimum features", weight: 25}
+  - {criterion: "Explicit 'not doing' / cut list", weight: 25}
+  - {criterion: "Scope sanity-checked; doc committed", weight: 25}

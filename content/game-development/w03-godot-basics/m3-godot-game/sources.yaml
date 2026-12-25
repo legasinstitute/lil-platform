@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — Exporting for the web", url: "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html", note: "HTML5 export."}
+  - {title: "itch.io — HTML5 games", url: "https://itch.io/docs/creators/html5", note: "Publishing live."}
+  - {title: "Godot — Saving games", url: "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html", note: "Persisting settings."}
