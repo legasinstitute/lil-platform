@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; concepts informed by the references below.
 references:
-  - {title: "Microsoft, AI for Beginners (MIT licence)", url: "https://github.com/microsoft/AI-For-Beginners", use: "concepts only"}
+  - {title: "plainlanguage.gov — Federal plain language guidelines", url: "https://www.plainlanguage.gov/guidelines/", note: "Lead with what the reader needs, use everyday words, active voice, and cut padding."}
+  - {title: "NIST AI 600-1, Generative AI Profile (July 2024)", url: "https://doi.org/10.6028/NIST.AI.600-1", note: "Transparency and disclosure of AI use in produced content."}
   - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only"}

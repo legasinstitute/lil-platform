@@ -20,7 +20,7 @@ Someone pasted a full customer complaint, with phone number and address, into a 
 
 ## Concept
 
-When you type into an AI tool, the text is **sent to the provider's computers**. Depending on the service and its settings, it may be stored, reviewed by people, or used to improve the service. Your organisation may have an approved tool with a contract that protects its data; personal free accounts usually do not.
+When you type into an AI tool, the text is **sent to the provider's computers**. Depending on the service and its settings, it may be stored, reviewed by people, or used to improve the service. Your organisation may have an approved tool with a contract that protects its data; personal free accounts usually do not. In 2023 Samsung engineers pasted confidential source code into ChatGPT to get help with it; the company could not get the data back and banned the tool. This is not rare: surveys have found a measurable share of office staff pasting company data into AI tools. Once it leaves, it is gone.
 
 **Three decisions**
 

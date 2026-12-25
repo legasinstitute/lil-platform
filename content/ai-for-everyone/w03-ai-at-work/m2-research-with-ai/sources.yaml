@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; concepts informed by the references below.
 references:
-  - {title: "Microsoft, AI for Beginners (MIT licence)", url: "https://github.com/microsoft/AI-For-Beginners", use: "concepts only"}
-  - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only"}
+  - {title: "Mata v. Avianca, Inc. (S.D.N.Y. 2023)", url: "https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.", note: "AI produced citations that looked real but did not exist; every reference must be opened and checked."}
+  - {title: "OWASP Top 10 for LLM Applications 2025 — LLM09: Misinformation", url: "https://genai.owasp.org/llm-top-10/", note: "Fabricated and misquoted sources are a known production failure, even with web-connected tools."}
+  - {title: "NIST AI 600-1, Generative AI Profile (July 2024)", url: "https://doi.org/10.6028/NIST.AI.600-1", use: "concepts only — information integrity"}

@@ -33,7 +33,7 @@ Everyone says "AI" for everything now: the printer, the phone keyboard, the chat
 **What AI is good at**: drafts, summaries, ideas, rewording, translation for a first check, spotting patterns in large data.
 **What it is bad at**: being sure of facts, knowing recent or private information it was never shown, taking responsibility, and decisions that affect people's lives or money without a person checking.
 
-**A useful rule**: AI can **draft and suggest**; a person **checks and decides**. The more a mistake would cost (money, health, someone's job, the law), the more checking is needed, and some decisions should never be handed over.
+**A useful rule**: AI can **draft and suggest**; a person **checks and decides**. The more a mistake would cost (money, health, someone's job, the law), the more checking is needed, and some decisions should never be handed over. This is not just good sense: regulators now expect it. Since February 2025 the EU's AI Act requires organisations to make sure staff who use AI are trained to use it properly, and frameworks like the US NIST AI Risk Management Framework are built around the idea that a named person stays accountable for an AI-informed decision.
 
 **Visual:** the diagram "Three kinds of smart software" shows rules written by people, patterns learned from data, and new content generated from learned patterns, with one KFL example each.
 

@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; concepts informed by the references below.
 references:
-  - {title: "Microsoft, AI for Beginners (MIT licence)", url: "https://github.com/microsoft/AI-For-Beginners", use: "concepts only"}
-  - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only"}
+  - {title: "LibreOffice Calc — Functions by category (SUMIF, COUNTIFS, AVERAGEIF)", url: "https://help.libreoffice.org/latest/en-US/text/scalc/01/04060000.html", note: "The spreadsheet functions used to recompute AI-claimed figures."}
+  - {title: "EuSpRIG — Spreadsheet risk and horror stories", url: "https://eusprig.org/research-info/horror-stories/", note: "Why figures used for decisions must be recomputed with a repeatable method."}
+  - {title: "NIST AI 600-1, Generative AI Profile (July 2024)", url: "https://doi.org/10.6028/NIST.AI.600-1", use: "concepts only — confabulation of numbers"}

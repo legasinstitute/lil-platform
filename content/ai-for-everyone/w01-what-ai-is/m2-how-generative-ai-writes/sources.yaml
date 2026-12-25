@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; concepts informed by the references below.
 references:
-  - {title: "Microsoft, AI for Beginners (MIT licence)", url: "https://github.com/microsoft/AI-For-Beginners", use: "concepts only"}
-  - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only"}
+  - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only — next-token prediction, temperature"}
+  - {title: "NIST AI 600-1, Generative AI Profile (July 2024)", url: "https://doi.org/10.6028/NIST.AI.600-1", note: "Names confabulation (hallucination) as a risk unique to or made worse by generative AI."}
+  - {title: "Mata v. Avianca, Inc., 678 F. Supp. 3d 443 (S.D.N.Y. 2023)", url: "https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.", note: "A fluent, confident AI answer was entirely false: ChatGPT invented court cases a lawyer then filed."}
