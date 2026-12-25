@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a multi-turn command-line KFL support bot on your local model that keeps bounded
+    history, uses a strong system prompt, and refuses to invent information it doesn't have
+    (offering escalation instead).
+deliverable:
+  en: >-
+    A committed, working CLI support bot that holds a conversation, stays within a context
+    budget, and demonstrably refuses to fabricate shipment details. Portfolio piece #3 and the
+    seed of your capstone.
+questions:
+  - id: refuse
+    prompt: {en: "How did you make the bot refuse instead of inventing facts, and why does it matter?"}
+    guidance: {en: "System-prompt rules plus having no data to invent from; inventing shipment details destroys trust and can mislead customers."}
+  - id: history
+    prompt: {en: "How do you stop conversation history from overflowing the context window?"}
+    guidance: {en: "Cap turns or summarise older ones so total tokens stay within budget; unbounded history eventually breaks or truncates silently."}
+  - id: escalate
+    prompt: {en: "Why is 'I don't know, let me escalate' a good default for a support bot?"}
+    guidance: {en: "It's honest, keeps the customer helped, and routes hard cases to humans instead of guessing."}
+rubric:
+  en:
+    - "Multi-turn CLI bot works on a local model"
+    - "History bounded to a context budget"
+    - "Bot refuses and escalates instead of inventing facts"
+    - "Code committed and tested on unanswerable questions"
+licence: CC-BY-SA-4.0

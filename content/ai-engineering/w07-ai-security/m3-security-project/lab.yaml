@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Threats enumerated and each tested and severity-rated"
+  - "Mitigations applied across injection, leakage, tool misuse, jailbreaks, cost"
+  - "Report states residual risk and a go/no-go recommendation"
+  - "Automated security tests attached; committed"
+rubric:
+  - {criterion: "Threats enumerated and each tested and severity-rated", weight: 25}
+  - {criterion: "Mitigations applied across injection, leakage, tool misuse, jailbreaks, cost", weight: 25}
+  - {criterion: "Report states residual risk and a go/no-go recommendation", weight: 25}
+  - {criterion: "Automated security tests attached; committed", weight: 25}

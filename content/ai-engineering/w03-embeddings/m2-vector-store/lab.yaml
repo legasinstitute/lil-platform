@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Documents chunked sensibly with overlap"
+  - "Embeddings stored in a vector DB with source metadata"
+  - "Meaning-based queries return ranked relevant passages"
+  - "Two chunk sizes compared; indexer and query tool committed"
+rubric:
+  - {criterion: "Documents chunked sensibly with overlap", weight: 25}
+  - {criterion: "Embeddings stored in a vector DB with source metadata", weight: 25}
+  - {criterion: "Meaning-based queries return ranked relevant passages", weight: 25}
+  - {criterion: "Two chunk sizes compared; indexer and query tool committed", weight: 25}

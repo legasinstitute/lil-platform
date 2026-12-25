@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Hugging Face — PEFT / LoRA", url: "https://huggingface.co/docs/peft/index", note: "Parameter-efficient fine-tuning."}
+  - {title: "Hu et al. — LoRA", url: "https://arxiv.org/abs/2106.09685", note: "The LoRA method."}
+  - {title: "Hugging Face — Fine-tuning guide", url: "https://huggingface.co/docs/transformers/training", note: "Training a model."}

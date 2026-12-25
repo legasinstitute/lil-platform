@@ -1,0 +1,5 @@
+id: w08-serving
+title: {en: "W8 Serving and productionising (weeks 15-16)"}
+missions: [m1-api-service, m2-cost-latency, m3-deploy-project]
+check: week-check.yaml
+module_proof: true

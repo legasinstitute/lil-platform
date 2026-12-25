@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "System card covers purpose, data, limits, risks and evaluation"
+  - "Audit-logging design records decisions while respecting privacy"
+  - "Regulatory-context note (data protection, EU AI Act) written"
+  - "Data-retention policy included; all committed"
+rubric:
+  - {criterion: "System card covers purpose, data, limits, risks and evaluation", weight: 25}
+  - {criterion: "Audit-logging design records decisions while respecting privacy", weight: 25}
+  - {criterion: "Regulatory-context note (data protection, EU AI Act) written", weight: 25}
+  - {criterion: "Data-retention policy included; all committed", weight: 25}

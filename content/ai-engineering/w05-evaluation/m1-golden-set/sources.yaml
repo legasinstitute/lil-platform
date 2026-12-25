@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Create strong empirical evaluations", url: "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests", note: "Building eval sets."}
+  - {title: "OpenAI Evals", url: "https://github.com/openai/evals", note: "An eval framework."}
+  - {title: "Hugging Face — Evaluating LLMs", url: "https://huggingface.co/learn/cookbook/en/llm_judge", note: "Scoring approaches."}

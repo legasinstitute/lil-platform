@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Per-request token and cost logging added"
+  - "Context reduced via tighter prompt and history handling"
+  - "Before/after shows lower cost at equal quality"
+  - "Note and code committed"
+rubric:
+  - {criterion: "Per-request token and cost logging added", weight: 25}
+  - {criterion: "Context reduced via tighter prompt and history handling", weight: 25}
+  - {criterion: "Before/after shows lower cost at equal quality", weight: 25}
+  - {criterion: "Note and code committed", weight: 25}

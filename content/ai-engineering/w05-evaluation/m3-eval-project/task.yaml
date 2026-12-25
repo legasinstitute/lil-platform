@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use your evaluation harness to compare at least two models and two prompt/retrieval variants
+    on quality, cost and latency, and write a one-page evidence-based recommendation for what
+    KFL should ship, with trade-offs and a 'what would change our mind' line.
+deliverable:
+  en: >-
+    A committed evaluation report with a results table across configurations and a clear,
+    justified shipping recommendation including trade-offs and revisit conditions. Portfolio
+    piece #15.
+questions:
+  - id: tradeoff
+    prompt: {en: "How do you weigh quality against cost and latency in a recommendation?"}
+    guidance: {en: "Against the task's real bar: ship the cheapest/fastest option that passes quality for the actual traffic, not the top scorer regardless of cost."}
+  - id: decision
+    prompt: {en: "Why end an evaluation with a decision and a revisit condition?"}
+    guidance: {en: "Evidence is only useful if it drives a call; stating when you'd revisit keeps the decision honest as conditions change."}
+  - id: communicate
+    prompt: {en: "How do you present eval results to a non-engineer manager?"}
+    guidance: {en: "A table of the few numbers that matter and a plain recommendation with trade-offs, not raw logs or jargon."}
+rubric:
+  en:
+    - "At least two models and two variants compared on quality/cost/latency"
+    - "Results tabulated clearly"
+    - "Evidence-based recommendation with trade-offs and a revisit condition"
+    - "Report and raw outputs committed"
+licence: CC-BY-SA-4.0

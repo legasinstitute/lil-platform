@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "10+ failures collected and classified by inspecting retrieved context"
+  - "Correct fix applied per failure class"
+  - "Conflicting-source handling added"
+  - "Before/after improvement shown; failure log committed"
+rubric:
+  - {criterion: "10+ failures collected and classified by inspecting retrieved context", weight: 25}
+  - {criterion: "Correct fix applied per failure class", weight: 25}
+  - {criterion: "Conflicting-source handling added", weight: 25}
+  - {criterion: "Before/after improvement shown; failure log committed", weight: 25}

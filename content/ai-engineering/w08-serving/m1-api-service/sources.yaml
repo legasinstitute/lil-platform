@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "FastAPI", url: "https://fastapi.tiangolo.com/", note: "Building the API service."}
+  - {title: "FastAPI — Streaming responses", url: "https://fastapi.tiangolo.com/advanced/custom-response/#streamingresponse", note: "Token streaming."}
+  - {title: "Twelve-Factor App", url: "https://12factor.net/", note: "Production service practices."}

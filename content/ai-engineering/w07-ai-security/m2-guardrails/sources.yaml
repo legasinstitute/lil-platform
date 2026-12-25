@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/", note: "LLM risks and mitigations."}
+  - {title: "Anthropic — Reduce prompt leak", url: "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-prompt-leak", note: "Protecting the system prompt."}
+  - {title: "NIST AI Risk Management Framework", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "Managing AI risk."}

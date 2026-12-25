@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a version-controlled golden set of 25-30 KFL questions with expected answers/criteria
+    (including edge cases), write a scorer, and produce a baseline quality score with a
+    breakdown by question type.
+deliverable:
+  en: >-
+    A committed golden set and scorer plus a recorded baseline score and breakdown — the quality
+    number you'll defend and improve for the rest of the course. Portfolio piece #13.
+questions:
+  - id: golden
+    prompt: {en: "Why build a golden set rather than judge answers ad hoc?"}
+    guidance: {en: "It gives a repeatable, defensible number so improvements and regressions are measured, not argued about."}
+  - id: criteria
+    prompt: {en: "How do you set acceptance criteria for open-ended answers?"}
+    guidance: {en: "Define what a good answer must and must not do (cite sources, no date promises) so scoring is consistent."}
+  - id: edge
+    prompt: {en: "Why include edge and adversarial cases in the set?"}
+    guidance: {en: "Average-case scores hide dangerous failures; edge cases reveal where the system breaks and must be watched."}
+rubric:
+  en:
+    - "Golden set of 25-30 questions with expected answers/criteria, version-controlled"
+    - "Scorer runs the system and records pass/partial/fail"
+    - "Baseline score and per-type breakdown produced"
+    - "Edge/adversarial cases included; committed"
+licence: CC-BY-SA-4.0

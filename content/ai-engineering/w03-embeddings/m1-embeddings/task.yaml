@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Generate embeddings for a set of KFL support questions, compute cosine similarity,
+    demonstrate one success and one failure case of semantic matching, and write up honestly
+    what embeddings can and cannot do.
+deliverable:
+  en: >-
+    A committed notebook that generates embeddings, computes similarity, shows a clear success
+    and a clear failure (e.g. negation/exact-ID), with a written explanation. Portfolio piece
+    #7.
+questions:
+  - id: embedding
+    prompt: {en: "What is an embedding and why does it enable search by meaning?"}
+    guidance: {en: "A vector representing meaning so similar texts sit close; you can match intent even with no shared keywords."}
+  - id: limit
+    prompt: {en: "Give a case where semantic search fails and why."}
+    guidance: {en: "Negation ('not delivered' vs 'delivered') or exact IDs — embeddings capture topic similarity, not logical truth or precise tokens."}
+  - id: cosine
+    prompt: {en: "Why cosine similarity rather than raw distance?"}
+    guidance: {en: "It compares direction (meaning) regardless of vector magnitude, which is what matters for text similarity."}
+rubric:
+  en:
+    - "Embeddings generated for real questions"
+    - "Cosine similarity computed and interpreted"
+    - "One success and one failure case shown and explained"
+    - "Notebook and write-up committed"
+licence: CC-BY-SA-4.0

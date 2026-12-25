@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Token counting", url: "https://docs.claude.com/en/docs/build-with-claude/token-counting", note: "Measuring context size."}
+  - {title: "Anthropic — Long context tips", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/long-context-tips", note: "Using the window well."}
+  - {title: "Liu et al. — Lost in the Middle", url: "https://arxiv.org/abs/2307.03172", note: "Why position in context matters."}

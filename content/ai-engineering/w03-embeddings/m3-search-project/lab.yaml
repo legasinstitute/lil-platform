@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clean search interface returns ranked, sourced passages"
+  - "Similarity threshold yields honest 'no good match'"
+  - "recall@k measured on a labelled test set; misses listed"
+  - "Tool and eval committed"
+rubric:
+  - {criterion: "Clean search interface returns ranked, sourced passages", weight: 25}
+  - {criterion: "Similarity threshold yields honest 'no good match'", weight: 25}
+  - {criterion: "recall@k measured on a labelled test set; misses listed", weight: 25}
+  - {criterion: "Tool and eval committed", weight: 25}

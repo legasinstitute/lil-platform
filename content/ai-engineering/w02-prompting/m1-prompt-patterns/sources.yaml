@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Prompt engineering overview", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview", note: "Core prompt patterns."}
+  - {title: "Anthropic — Use examples (multishot)", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting", note: "Few-shot prompting."}
+  - {title: "Brown et al. — Language Models are Few-Shot Learners", url: "https://arxiv.org/abs/2005.14165", note: "Why examples work."}

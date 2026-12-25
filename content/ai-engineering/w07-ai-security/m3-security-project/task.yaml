@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run a structured red-team of your assistant across the main LLM threats, rate and mitigate
+    each, and write a security report (findings, mitigations, residual risk, go/no-go) backed by
+    an automated security test suite.
+deliverable:
+  en: >-
+    A committed security report covering the main LLM threats with severity ratings,
+    mitigations, honest residual risk and a go/no-go recommendation, plus the automated tests
+    that enforce it. Portfolio piece #21.
+questions:
+  - id: residual
+    prompt: {en: "Why state residual risk instead of claiming the system is secure?"}
+    guidance: {en: "No system is perfectly secure; honest residual risk lets the business make an informed go/no-go and know what to monitor."}
+  - id: structured
+    prompt: {en: "Why red-team by enumerated threats rather than random probing?"}
+    guidance: {en: "Systematic coverage ensures the serious threats are all tested and rated, not just the ones you happened to think of."}
+  - id: wallet
+    prompt: {en: "What is denial-of-wallet and how did you mitigate it?"}
+    guidance: {en: "An attacker driving up model-call costs; mitigated with rate limits, cost ceilings and monitoring."}
+rubric:
+  en:
+    - "Threats enumerated and each tested and severity-rated"
+    - "Mitigations applied across injection, leakage, tool misuse, jailbreaks, cost"
+    - "Report states residual risk and a go/no-go recommendation"
+    - "Automated security tests attached; committed"
+licence: CC-BY-SA-4.0

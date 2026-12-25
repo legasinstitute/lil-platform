@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Add tool use to your assistant: define at least one tool (e.g. order-status lookup) with a
+    schema, let the model request it, validate and execute it safely in your code, and return
+    the result — proving the model requests but your code decides.
+deliverable:
+  en: >-
+    A committed tool-using assistant that calls a defined function when appropriate, with
+    argument validation and safe execution under your code's control. Portfolio piece #16.
+questions:
+  - id: propose
+    prompt: {en: "Why must your code, not the model, decide whether to execute a tool call?"}
+    guidance: {en: "The model's output is untrusted; your code validates arguments and enforces permissions so a bad or malicious call can't act."}
+  - id: schema
+    prompt: {en: "What does the tool schema and description do?"}
+    guidance: {en: "Tells the model when and how to call the tool and lets your code validate the arguments it returns."}
+  - id: when
+    prompt: {en: "How does the model decide whether a tool is needed?"}
+    guidance: {en: "From the question and tool descriptions it requests a call when the task needs live/action data, and answers directly otherwise."}
+rubric:
+  en:
+    - "Tool defined with clear schema and description"
+    - "Model requests the tool appropriately; parsed correctly"
+    - "Arguments validated and executed safely under your code's control"
+    - "Tested with tool and non-tool questions; committed"
+licence: CC-BY-SA-4.0

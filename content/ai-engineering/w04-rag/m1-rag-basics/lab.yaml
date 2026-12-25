@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "RAG pipeline retrieves then answers from passages only"
+  - "Answers are cited and traceable to sources"
+  - "Out-of-scope questions get an honest 'not covered'"
+  - "Debug mode shows retrieved context; committed"
+rubric:
+  - {criterion: "RAG pipeline retrieves then answers from passages only", weight: 25}
+  - {criterion: "Answers are cited and traceable to sources", weight: 25}
+  - {criterion: "Out-of-scope questions get an honest 'not covered'", weight: 25}
+  - {criterion: "Debug mode shows retrieved context; committed", weight: 25}

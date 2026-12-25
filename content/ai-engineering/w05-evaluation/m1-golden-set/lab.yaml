@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Golden set of 25-30 questions with expected answers/criteria, version-controlled"
+  - "Scorer runs the system and records pass/partial/fail"
+  - "Baseline score and per-type breakdown produced"
+  - "Edge/adversarial cases included; committed"
+rubric:
+  - {criterion: "Golden set of 25-30 questions with expected answers/criteria, version-controlled", weight: 25}
+  - {criterion: "Scorer runs the system and records pass/partial/fail", weight: 25}
+  - {criterion: "Baseline score and per-type breakdown produced", weight: 25}
+  - {criterion: "Edge/adversarial cases included; committed", weight: 25}

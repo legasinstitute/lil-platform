@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Build with Claude overview", url: "https://docs.claude.com/en/docs/build-with-claude/overview", note: "Assembling an assistant."}
+  - {title: "Es et al. — RAGAS", url: "https://arxiv.org/abs/2309.15217", note: "Measuring faithfulness."}
+  - {title: "Google — People + AI Guidebook", url: "https://pair.withgoogle.com/guidebook/", note: "Designing honest AI products."}

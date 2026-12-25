@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Chroma", url: "https://docs.trychroma.com/", note: "Querying the vector store."}
+  - {title: "Information retrieval evaluation (recall@k)", url: "https://en.wikipedia.org/wiki/Evaluation_measures_(information_retrieval)", note: "Retrieval metrics."}
+  - {title: "Streamlit", url: "https://docs.streamlit.io/", note: "A quick web UI for internal tools."}

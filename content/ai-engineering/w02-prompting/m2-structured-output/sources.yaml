@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Pydantic", url: "https://docs.pydantic.dev/", note: "Validate and parse structured output."}
+  - {title: "Anthropic — Increase output consistency (JSON)", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/increase-consistency", note: "Structured output techniques."}
+  - {title: "OpenAI — Structured outputs guide", url: "https://platform.openai.com/docs/guides/structured-outputs", note: "Schema-constrained generation."}

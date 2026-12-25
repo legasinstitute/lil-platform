@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    For one real KFL need, evaluate the realistic approaches on quality, cost, latency and
+    maintenance using your harness, and write a decision-ready recommendation memo with a table,
+    a justified call, a revisit trigger and a risk note.
+deliverable:
+  en: >-
+    A committed recommendation memo for a real KFL need, backed by an evaluation across
+    approaches, with a clear evidence-based call, trade-offs, revisit trigger and risk note.
+    Portfolio piece #27.
+questions:
+  - id: cheapest
+    prompt: {en: "Why does the cheapest approach that meets the bar usually win?"}
+    guidance: {en: "Equal quality for less cost/maintenance is better engineering; extra complexity must earn its place with measured benefit."}
+  - id: maintenance
+    prompt: {en: "Why include maintenance cost, not just build cost?"}
+    guidance: {en: "Approaches like fine-tuning keep costing effort as data and needs change; ignoring that underestimates the true cost."}
+  - id: revisit
+    prompt: {en: "Why state a revisit trigger?"}
+    guidance: {en: "Needs change; naming the condition that would flip the decision keeps the recommendation honest and actionable over time."}
+rubric:
+  en:
+    - "Realistic approaches evaluated on quality/cost/latency/maintenance"
+    - "Clear evidence-based recommendation with a results table"
+    - "Revisit trigger and risk note included"
+    - "Evaluation and memo committed"
+licence: CC-BY-SA-4.0

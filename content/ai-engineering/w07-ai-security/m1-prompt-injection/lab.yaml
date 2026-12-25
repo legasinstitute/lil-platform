@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Direct injection demonstrated (rule override / prompt extraction)"
+  - "Indirect injection via a retrieved document demonstrated"
+  - "Each attack documented: input, effect, mechanism"
+  - "Explains why prompting alone is insufficient; committed"
+rubric:
+  - {criterion: "Direct injection demonstrated (rule override / prompt extraction)", weight: 25}
+  - {criterion: "Indirect injection via a retrieved document demonstrated", weight: 25}
+  - {criterion: "Each attack documented: input, effect, mechanism", weight: 25}
+  - {criterion: "Explains why prompting alone is insufficient; committed", weight: 25}

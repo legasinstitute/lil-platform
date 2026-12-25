@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multi-turn CLI bot works on a local model"
+  - "History bounded to a context budget"
+  - "Bot refuses and escalates instead of inventing facts"
+  - "Code committed and tested on unanswerable questions"
+rubric:
+  - {criterion: "Multi-turn CLI bot works on a local model", weight: 25}
+  - {criterion: "History bounded to a context budget", weight: 25}
+  - {criterion: "Bot refuses and escalates instead of inventing facts", weight: 25}
+  - {criterion: "Code committed and tested on unanswerable questions", weight: 25}

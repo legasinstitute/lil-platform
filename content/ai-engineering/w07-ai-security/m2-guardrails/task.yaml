@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Harden your assistant with layered defences — data/instruction separation, input and output
+    filtering, least-privilege tools — then re-run your injection attacks to show they're
+    mitigated, and capture the attacks as an automated security test suite.
+deliverable:
+  en: >-
+    A committed hardened assistant with layered guardrails and least-privilege tools, evidence
+    that prior attacks are now mitigated, and an automated security test suite. Portfolio piece
+    #20.
+questions:
+  - id: layers
+    prompt: {en: "Why defend prompt injection in layers rather than one fix?"}
+    guidance: {en: "No single control is reliable; stacked defences (data/instruction separation, filtering, least privilege) ensure no single failure is catastrophic."}
+  - id: leastpriv
+    prompt: {en: "What does least privilege mean for an AI assistant's tools?"}
+    guidance: {en: "Tools are read-only / minimally scoped and your code enforces permissions, so even a hijacked model can't take dangerous actions."}
+  - id: testsuite
+    prompt: {en: "Why turn your attacks into automated tests?"}
+    guidance: {en: "So every future change is checked against known attacks, preventing security regressions as the system evolves."}
+rubric:
+  en:
+    - "Retrieved content separated and labelled as data"
+    - "Input and output filtering added (injection patterns, leaks, PII)"
+    - "Least-privilege, read-only tools enforced by your code"
+    - "Prior attacks shown mitigated; automated security test suite committed"
+licence: CC-BY-SA-4.0

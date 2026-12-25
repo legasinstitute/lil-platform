@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "FastAPI service exposes the assistant via a validated endpoint"
+  - "Responses stream progressively"
+  - "Timeouts and errors return clean HTTP responses (no stack traces)"
+  - "Health check and safe logging present; service committed"
+rubric:
+  - {criterion: "FastAPI service exposes the assistant via a validated endpoint", weight: 25}
+  - {criterion: "Responses stream progressively", weight: 25}
+  - {criterion: "Timeouts and errors return clean HTTP responses (no stack traces)", weight: 25}
+  - {criterion: "Health check and safe logging present; service committed", weight: 25}

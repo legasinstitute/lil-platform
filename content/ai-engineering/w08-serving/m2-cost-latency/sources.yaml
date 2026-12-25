@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — Reducing latency", url: "https://docs.claude.com/en/docs/build-with-claude/reducing-latency", note: "Latency levers."}
+  - {title: "Redis", url: "https://redis.io/docs/latest/", note: "Caching layer."}
+  - {title: "Google SRE Book", url: "https://sre.google/books/", note: "Production reliability and SLOs."}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Anthropic — System prompts", url: "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/system-prompts", note: "Setting role and rules."}
+  - {title: "Ollama Python library", url: "https://github.com/ollama/ollama-python", note: "Multi-turn chat calls."}
+  - {title: "OWASP Top 10 for LLM Applications", url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/", note: "LLM01 overreliance / hallucination."}

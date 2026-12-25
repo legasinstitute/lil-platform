@@ -1,0 +1,5 @@
+id: w09-approaches
+title: {en: "W9 Prompting vs RAG vs fine-tuning (weeks 17-18)"}
+missions: [m1-approach-choice, m2-finetune-demo, m3-approach-project]
+check: week-check.yaml
+module_proof: true

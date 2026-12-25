@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Integrate RAG and tool use into one bounded, fully-logged KFL support assistant that answers
+    doc questions from sources and handles live-data questions via safe tool calls, then
+    evaluate it on your golden set to confirm faithfulness held.
+deliverable:
+  en: >-
+    A committed integrated assistant (RAG + safe tools + bounded control + logging) with
+    evaluation results showing capability gained without losing faithfulness. Portfolio piece
+    #18.
+questions:
+  - id: integrate
+    prompt: {en: "How did you decide when the assistant answers from docs vs calls a tool?"}
+    guidance: {en: "Doc/policy questions use RAG grounding; live/action questions (order status) use a validated tool call — chosen by what the question needs."}
+  - id: faithful
+    prompt: {en: "Why re-run the golden set after adding tools?"}
+    guidance: {en: "Added capability can hurt grounding; evaluation confirms faithfulness held rather than assuming it."}
+  - id: log
+    prompt: {en: "Why log every tool call and answer source?"}
+    guidance: {en: "For audit, debugging and security — you must be able to trace what the assistant did and why."}
+rubric:
+  en:
+    - "RAG and tool use integrated in one assistant"
+    - "Grounded answers for docs; safe, validated tool calls for live data"
+    - "All tool calls bounded and logged"
+    - "Evaluated on golden set; faithfulness held; committed"
+licence: CC-BY-SA-4.0

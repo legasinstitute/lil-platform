@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — LLM AI Security & Governance Checklist", url: "https://genai.owasp.org/resource/llm-applications-cybersecurity-and-governance-checklist/", note: "Structured LLM security review."}
+  - {title: "MITRE ATLAS", url: "https://atlas.mitre.org/", note: "Adversarial threats to AI systems."}
+  - {title: "NIST AI RMF", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "Risk documentation."}
