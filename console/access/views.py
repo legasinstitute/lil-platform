@@ -8,7 +8,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from . import academics, audit, catalogue, changes, perms, portal_client
-from .models import AuditEntry, ChangeRecord, Grant, Person, Role
+from .models import AuditEntry, ChangeRecord, ConsoleSetting, Grant, Person, Role
 
 
 def _ip(request):
@@ -604,3 +604,38 @@ def analytics_view(request):
     return render(request, "console/analytics.html", {
         "offline": offline, "totals": data.get("totals", {}), "courses": courses,
         "paths": data.get("by_path", []), "cohorts": data.get("cohorts", []), "signups": signups})
+
+
+# --- Console settings: key/value config the CEO controls (ADR 0004) ---
+@perms.require("console.settings.edit")
+@require_GET
+def settings_list(request):
+    audit.record(request.person.email, "console.settings.view", "list", {}, _ip(request))
+    return render(request, "console/settings.html", {
+        "settings": ConsoleSetting.objects.order_by("key")})
+
+
+@perms.require("console.settings.edit")
+@require_POST
+def setting_save(request):
+    key = (request.POST.get("key") or "").strip()
+    value = request.POST.get("value", "")
+    if not key:
+        messages.error(request, "A key is required.")
+        return redirect("settings")
+    obj, created = ConsoleSetting.objects.update_or_create(
+        key=key, defaults={"value": value, "updated_by": request.person.email})
+    audit.record(request.person.email, "console.settings.save", key,
+                 {"created": created}, _ip(request))
+    messages.success(request, f"Setting '{key}' {'added' if created else 'updated'}.")
+    return redirect("settings")
+
+
+@perms.require("console.settings.edit")
+@require_POST
+def setting_delete(request, key):
+    n, _ = ConsoleSetting.objects.filter(key=key).delete()
+    if n:
+        audit.record(request.person.email, "console.settings.delete", key, {}, _ip(request))
+        messages.success(request, f"Setting '{key}' removed.")
+    return redirect("settings")
