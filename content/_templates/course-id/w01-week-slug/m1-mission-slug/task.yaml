@@ -1,0 +1,13 @@
+# A hands-on graded task (preferred over a quiz). The learner does real work, submits a deliverable,
+# then answers questions ABOUT THEIR OWN WORK. A tutor grades against the rubric (pass / revise).
+# Either this file or check.yaml must be present; a mission may have both during transition.
+brief: {en: "What the learner builds or does, in enterprise terms.", fr: "…"}
+deliverable: {en: "What they submit — a link, file, or screenshot of their result.", fr: "…"}
+questions:
+  - id: q1
+    prompt: {en: "A question about a choice they made in their own work.", fr: "…"}
+    guidance: {en: "What a strong answer shows (for the tutor).", fr: "…"}
+rubric:
+  en: ["Deliverable meets the brief", "Choices are explained and sound", "Works / is reproducible"]
+  fr: []
+licence: CC-BY-SA-4.0
