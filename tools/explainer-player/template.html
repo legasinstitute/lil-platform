@@ -38,7 +38,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.m
 const D = JSON.parse(document.getElementById("data").textContent);
 const stage = document.getElementById("stage");
 const scene = new THREE.Scene(); scene.background = new THREE.Color("#f4f1de");
-const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100); cam.position.set(0, 2.2, 6);
+const cam = new THREE.PerspectiveCamera(45, 1, 0.1, 100); cam.position.set(0, 2.4, 8);
 const renderer = new THREE.WebGLRenderer({ antialias:true }); stage.appendChild(renderer.domElement);
 scene.add(new THREE.AmbientLight(0xffffff, 0.75));
 const dir = new THREE.DirectionalLight(0xffffff, 0.8); dir.position.set(3, 5, 4); scene.add(dir);
@@ -50,10 +50,25 @@ function geom(o){ const s=o.size||[1,1,1];
     case "cone": return new THREE.ConeGeometry(s[0]||.5,s[1]||1,32);
     case "plane": return new THREE.PlaneGeometry(s[0]||1,s[1]||1);
     default: return new THREE.BoxGeometry(s[0]||1,s[1]||1,s[2]||1); } }
-const meshes = {};
+function makeLabel(text){
+  const pad=24, fs=52, cv=document.createElement("canvas"), ctx=cv.getContext("2d");
+  ctx.font=`bold ${fs}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+  const w=Math.ceil(ctx.measureText(text).width)+pad*2, h=fs+pad*2;
+  cv.width=w; cv.height=h; ctx.font=`bold ${fs}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+  ctx.fillStyle="rgba(255,255,255,0.9)"; const r=14;
+  ctx.beginPath(); ctx.moveTo(r,0); ctx.arcTo(w,0,w,h,r); ctx.arcTo(w,h,0,h,r); ctx.arcTo(0,h,0,0,r); ctx.arcTo(0,0,w,0,r); ctx.fill();
+  ctx.fillStyle="#3d405b"; ctx.textAlign="center"; ctx.textBaseline="middle"; ctx.fillText(text, w/2, h/2);
+  const tex=new THREE.CanvasTexture(cv); tex.anisotropy=8;
+  const spr=new THREE.Sprite(new THREE.SpriteMaterial({ map:tex, transparent:true, depthTest:false }));
+  spr.scale.set(w/h*0.55, 0.55, 1); spr.renderOrder=10; return spr;
+}
+const meshes = {}, labels = {};
 for (const o of (D.scene?.objects||[])){
   const m = new THREE.Mesh(geom(o), new THREE.MeshStandardMaterial({ color:o.color||"#0b7a75" }));
   if (o.pos) m.position.set(...o.pos); m.userData.base = o.color||"#0b7a75"; meshes[o.id]=m; scene.add(m);
+  const txt = o.label?.en;
+  if (txt){ const spr=makeLabel(txt); const p=o.pos||[0,0,0]; const top=(o.size?.[1]||1)/2;
+    spr.position.set(p[0], p[1]+top+0.55, p[2]); labels[o.id]=spr; scene.add(spr); }
 }
 let i = 0; const steps = D.steps||[];
 function applyStep(){
@@ -62,6 +77,7 @@ function applyStep(){
     m.visible = show.includes(id);
     m.material.emissive = new THREE.Color(hi.has(id) ? "#e07a5f" : "#000000");
     m.material.emissiveIntensity = hi.has(id) ? 0.6 : 0;
+    if (labels[id]) labels[id].visible = m.visible;
   }
   if (st.camera?.pos) cam.position.set(...st.camera.pos);
   if (st.camera?.look) cam.lookAt(...st.camera.look); else cam.lookAt(0,0,0);
