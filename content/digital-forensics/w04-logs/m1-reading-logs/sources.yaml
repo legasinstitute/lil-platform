@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Linux auth/syslog + journalctl", url: "https://man7.org/linux/man-pages/", note: "System logs."}
+  - {title: "OWASP — Logging Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html", note: "What logs record."}
+  - {title: "SANS — Log analysis", url: "https://www.sans.org/", note: "Investigative log analysis."}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Practise sound evidence handling on sample evidence: compute its cryptographic hash, make
+    and verify a faithful working copy (hashes match), and maintain a chain-of-custody record —
+    so later analysis is defensible.
+deliverable:
+  en: >-
+    A committed demonstration of hashing, verified copying and a chain-of-custody record proving
+    faithful, accountable evidence handling. Portfolio piece #2.
+questions:
+  - id: hash
+    prompt: {en: "How does hashing prove evidence integrity?"}
+    guidance: {en: "A cryptographic hash changes if any bit changes; a matching hash later proves the data is unaltered, so your copy is provably faithful."}
+  - id: copy
+    prompt: {en: "Why work on a verified copy, not the original?"}
+    guidance: {en: "To keep the original untouched and provably unchanged; analysis can alter data, so you work on a hash-verified bit-for-bit copy."}
+  - id: mismatch
+    prompt: {en: "What if the copy's hash doesn't match the original?"}
+    guidance: {en: "The copy isn't faithful (corrupt or altered) and can't be trusted; you re-acquire and investigate why, rather than analysing a bad copy."}
+rubric:
+  en:
+    - "Evidence hashed (cryptographic hash computed)"
+    - "Faithful working copy made and hash-verified against the original"
+    - "Chain-of-custody record maintained"
+    - "Hashes, verification and custody record committed"
+licence: CC-BY-SA-4.0

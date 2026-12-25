@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone investigation to leadership (and as if facing scrutiny):
+    the incident, methodology, evidence-backed findings and timeline, confidence, limits and
+    recommendations — with robust answers to hard questions about the soundness of findings,
+    methodology, alternative explanations and objectivity, plus a reflection on following the
+    evidence.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a delivered or recorded defence, covering
+    the incident, methodology, findings, timeline, confidence, limits and recommendations, with
+    prepared answers to hard questions. Capstone deliverable, part 2.
+questions:
+  - id: defend
+    prompt: {en: "How do you defend a forensic finding under challenge?"}
+    guidance: {en: "With the evidence behind it and a sound, repeatable methodology — showing the finding follows from the evidence and would hold up to independent scrutiny."}
+  - id: alternatives
+    prompt: {en: "Why address alternative explanations?"}
+    guidance: {en: "A defensible investigation considers and rules out alternatives against the evidence; ignoring them leaves the conclusion vulnerable and possibly wrong."}
+  - id: objectivity
+    prompt: {en: "Why reflect on following the evidence, not expectation?"}
+    guidance: {en: "Objectivity is a core duty; demonstrating that conclusions followed the evidence rather than a desired outcome is what makes the investigation trustworthy and just."}
+rubric:
+  en:
+    - "Presentation and summary cover incident, methodology, findings, timeline, confidence, limits, recommendations"
+    - "Pitched for leadership and potential scrutiny"
+    - "Robust prepared answers (soundness, methodology, alternatives, objectivity)"
+    - "Reflection on following the evidence; delivered and committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w07-timeline
+title: {en: "W7 Timeline and incident reconstruction (weeks 13-14)"}
+missions: [m1-timelines, m2-reconstruction, m3-timeline-project]
+check: week-check.yaml
+module_proof: true

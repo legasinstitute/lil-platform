@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a DFIR playbook for KFL: response-lifecycle steps, forensic procedures (sound
+    evidence handling, what to collect, preserving volatile data), roles, communication and
+    readiness, usable under pressure and both effective and evidence-preserving, covering common
+    incident types — with a 'first 30 minutes' quick-reference.
+deliverable:
+  en: >-
+    A committed DFIR playbook that lets KFL respond soundly and investigably to incidents,
+    usable under pressure, with a first-30-minutes quick-reference. Portfolio piece #30.
+questions:
+  - id: playbook
+    prompt: {en: "Why does an organisation need a DFIR playbook?"}
+    guidance: {en: "So incidents are handled soundly and investigably every time, by whoever is there — turning individual skill into a repeatable organisational capability, not dependent on one expert."}
+  - id: both
+    prompt: {en: "Why must response be both effective and evidence-preserving?"}
+    guidance: {en: "You must contain and recover AND preserve/gather evidence; a response that stops the incident but destroys the evidence leaves you unable to understand or prevent recurrence."}
+  - id: pressure
+    prompt: {en: "Why must the playbook be usable under pressure?"}
+    guidance: {en: "Incidents are high-stress; a clear, actionable playbook (not a textbook) is what actually gets followed correctly when it matters, including the critical first steps."}
+rubric:
+  en:
+    - "Playbook covers lifecycle, forensic procedures, roles, communication, readiness"
+    - "Usable under pressure; both effective and evidence-preserving"
+    - "Common incident types covered"
+    - "First-30-minutes quick-reference; playbook committed"
+licence: CC-BY-SA-4.0

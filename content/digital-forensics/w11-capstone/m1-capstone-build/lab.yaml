@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Full investigation across disk/memory/network/logs with sound evidence handling"
+  - "Suspicious artifacts triaged safely; cross-source timeline reconstructed"
+  - "Complete defensible report: evidence-backed findings, methodology, confidence, ethics, recommendations"
+  - "'What I could not determine' section; full investigation committed"
+rubric:
+  - {criterion: "Full investigation across disk/memory/network/logs with sound evidence handling", weight: 25}
+  - {criterion: "Suspicious artifacts triaged safely; cross-source timeline reconstructed", weight: 25}
+  - {criterion: "Complete defensible report: evidence-backed findings, methodology, confidence, ethics, recommendations", weight: 25}
+  - {criterion: "'What I could not determine' section; full investigation committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a complete forensic report for a simulated KFL investigation: findings integrated
+    across all sources (each tied to evidence with confidence), documented methodology,
+    conclusions within the evidence, ethical/legal rigour (objectivity, defensible handling),
+    and clear actionable communication — with the report stating its own limits.
+deliverable:
+  en: >-
+    A committed complete forensic report that would withstand scrutiny: evidence-backed,
+    methodical, objective, clear and actionable, explicit about its limits. Portfolio piece #27.
+questions:
+  - id: culmination
+    prompt: {en: "Why is the report the culmination of an investigation?"}
+    guidance: {en: "It's where technical rigour, honest reasoning, ethical duty and clear communication come together into the trustworthy document the organisation relies on and acts on."}
+  - id: scrutiny
+    prompt: {en: "What makes a report withstand scrutiny?"}
+    guidance: {en: "Findings tied to evidence, sound documented methodology, appropriate confidence, objectivity, defensible handling, and conclusions that don't exceed the evidence."}
+  - id: limits
+    prompt: {en: "Why state the report's own limits?"}
+    guidance: {en: "Acknowledging what wasn't determined and what evidence was unavailable is a hallmark of trustworthiness — it prevents overreach and lets readers weigh the findings correctly."}
+rubric:
+  en:
+    - "Complete report integrating findings across all sources, each evidence-tied with confidence"
+    - "Methodology documented; conclusions within the evidence"
+    - "Ethical/legal rigour (objectivity, defensible handling); clear and actionable"
+    - "Report states its own limits; committed"
+licence: CC-BY-SA-4.0

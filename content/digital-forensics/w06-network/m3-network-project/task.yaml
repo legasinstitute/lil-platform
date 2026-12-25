@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Investigate a practice incident capture end to end: identify what happened on the network,
+    build the network account (contact, control, data movement) with traffic evidence per step,
+    corroborate with other evidence, and report with appropriate confidence and the limits of
+    network evidence — including reasoning about encrypted traffic.
+deliverable:
+  en: >-
+    A committed end-to-end network investigation: an evidence-backed, corroborated account of
+    the incident's network activity, honest about limits including encryption. Portfolio piece
+    #18.
+questions:
+  - id: account
+    prompt: {en: "What is the network account of an incident?"}
+    guidance: {en: "How the attacker made contact, controlled the compromise, and what data moved where — the communication side of the attack, backed by traffic evidence."}
+  - id: limits
+    prompt: {en: "What can't network evidence show?"}
+    guidance: {en: "Encrypted traffic's contents (though you still see volume, timing and endpoints), and what happened on hosts — which is why corroboration with host evidence matters."}
+  - id: combine
+    prompt: {en: "Why combine network and host investigations?"}
+    guidance: {en: "The network shows communication, host forensics shows on-system actions; together they fully explain the incident — how it got in, was controlled, and what was taken."}
+rubric:
+  en:
+    - "Practice incident capture investigated end to end"
+    - "Network account built (contact/control/data movement) with traffic evidence per step"
+    - "Corroborated with other evidence; confidence and limits stated"
+    - "Reasoning about encrypted traffic; investigation report committed"
+licence: CC-BY-SA-4.0

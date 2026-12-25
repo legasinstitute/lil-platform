@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "The Sleuth Kit / dcfldd", url: "https://www.sleuthkit.org/", note: "Imaging and analysis."}
+  - {title: "NIST — Hardware Write Blocker testing", url: "https://www.nist.gov/itl/ssd/software-quality-group/computer-forensics-tool-testing-program-cftt", note: "Write blockers."}
+  - {title: "Autopsy", url: "https://www.autopsy.com/", note: "Examining images."}

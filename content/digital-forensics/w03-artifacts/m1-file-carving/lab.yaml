@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "File carving and signatures explained"
+  - "Files carved from raw data by signature"
+  - "Files with no filesystem record recovered"
+  - "A carving limitation noted; carved files and note committed"
+rubric:
+  - {criterion: "File carving and signatures explained", weight: 25}
+  - {criterion: "Files carved from raw data by signature", weight: 25}
+  - {criterion: "Files with no filesystem record recovered", weight: 25}
+  - {criterion: "A carving limitation noted; carved files and note committed", weight: 25}

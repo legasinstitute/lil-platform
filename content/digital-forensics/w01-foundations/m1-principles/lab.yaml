@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Core principles explained (integrity, documentation, chain of custody, repeatability)"
+  - "Per principle: what it protects and why findings fail without it"
+  - "Concrete KFL-incident example"
+  - "Guide committed"
+rubric:
+  - {criterion: "Core principles explained (integrity, documentation, chain of custody, repeatability)", weight: 25}
+  - {criterion: "Per principle: what it protects and why findings fail without it", weight: 25}
+  - {criterion: "Concrete KFL-incident example", weight: 25}
+  - {criterion: "Guide committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "SANS — DFIR", url: "https://www.sans.org/", note: "Incident reconstruction."}
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", note: "Mapping attacker actions."}
+  - {title: "NIST SP 800-61 — Incident handling", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", note: "Incident analysis."}

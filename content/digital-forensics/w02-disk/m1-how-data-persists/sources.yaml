@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "The Sleuth Kit / Autopsy — Filesystem forensics", url: "https://www.sleuthkit.org/", note: "Filesystem analysis."}
+  - {title: "Carrier — File System Forensic Analysis (concepts)", url: "https://www.digital-evidence.org/fsfa/", note: "How filesystems store data."}
+  - {title: "NIST — Forensics", url: "https://csrc.nist.gov/pubs/sp/800/86/final", note: "Media analysis."}

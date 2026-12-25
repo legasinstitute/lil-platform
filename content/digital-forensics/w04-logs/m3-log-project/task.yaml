@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Reconstruct a simulated KFL incident from its logs: find the relevant events, correlate them
+    into a sequence, interpret what happened (access, actions, impact), and report an incident
+    timeline with the log evidence for each step, stating confidence and gaps — plus a 'what
+    logging would have helped' note.
+deliverable:
+  en: >-
+    A committed log-based incident reconstruction: an evidence-backed timeline with honest
+    confidence and gaps, and actionable logging recommendations. Portfolio piece #12.
+questions:
+  - id: reconstruct
+    prompt: {en: "How do you reconstruct an incident from logs?"}
+    guidance: {en: "Find the relevant events, correlate them across logs into a sequence, and interpret it as a story of access, actions and impact — each step backed by log evidence."}
+  - id: evidence
+    prompt: {en: "Why tie each timeline step to its log evidence?"}
+    guidance: {en: "So the reconstruction is defensible and checkable; an unsupported timeline is just a story, while evidence-backed steps can be trusted and acted on."}
+  - id: logginggap
+    prompt: {en: "Why recommend what logging would have helped?"}
+    guidance: {en: "Gaps that hindered the investigation are actionable lessons; better logging makes future incidents reconstructable, which is a key preventive outcome."}
+rubric:
+  en:
+    - "Relevant events found and correlated into a sequence"
+    - "Sequence interpreted (access, actions, impact)"
+    - "Incident timeline reported with log evidence per step; confidence and gaps stated"
+    - "Logging-improvement recommendations; reconstruction committed"
+licence: CC-BY-SA-4.0

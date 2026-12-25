@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Forensic readiness assessed (logging, retention, time sync, processes)"
+  - "Improvements recommended to make incidents investigable"
+  - "Anti-forensics explained enough to recognise and design against"
+  - "Off-system logging rationale; assessment and recommendations committed"
+rubric:
+  - {criterion: "Forensic readiness assessed (logging, retention, time sync, processes)", weight: 25}
+  - {criterion: "Improvements recommended to make incidents investigable", weight: 25}
+  - {criterion: "Anti-forensics explained enough to recognise and design against", weight: 25}
+  - {criterion: "Off-system logging rationale; assessment and recommendations committed", weight: 25}

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a clear, defensible forensic report for a simulated investigation: executive summary,
+    scope/methodology, findings (each tied to evidence with stated confidence, no overreach) and
+    conclusions, readable for both technical and non-technical audiences — with a <150-word
+    executive summary a leader can act on.
+deliverable:
+  en: >-
+    A committed forensic report: evidence-backed findings with confidence, sound documented
+    methodology, readable for both audiences, with a crisp executive summary. Portfolio piece
+    #25.
+questions:
+  - id: report
+    prompt: {en: "Why is the report the deliverable of an investigation?"}
+    guidance: {en: "It's where the investigation's value is realised — a great investigation with a poor report helps no one; the report communicates and defends the findings."}
+  - id: defensible
+    prompt: {en: "What makes a forensic report defensible?"}
+    guidance: {en: "Every finding tied to specific evidence, sound documented methodology (repeatable), appropriate confidence, and conclusions that don't overreach the evidence."}
+  - id: audiences
+    prompt: {en: "Why write for both technical and non-technical readers?"}
+    guidance: {en: "Leadership needs the plain-language summary and impact to act; technical readers need the detail and evidence to verify — the report must serve both."}
+rubric:
+  en:
+    - "Report has executive summary, scope/methodology, findings, conclusions"
+    - "Each finding tied to evidence; confidence stated; no overreach"
+    - "Readable for both technical and non-technical audiences"
+    - "<150-word actionable executive summary; report committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Presentation and summary cover incident, methodology, findings, timeline, confidence, limits, recommendations"
+  - "Pitched for leadership and potential scrutiny"
+  - "Robust prepared answers (soundness, methodology, alternatives, objectivity)"
+  - "Reflection on following the evidence; delivered and committed"
+rubric:
+  - {criterion: "Presentation and summary cover incident, methodology, findings, timeline, confidence, limits, recommendations", weight: 25}
+  - {criterion: "Pitched for leadership and potential scrutiny", weight: 25}
+  - {criterion: "Robust prepared answers (soundness, methodology, alternatives, objectivity)", weight: 25}
+  - {criterion: "Reflection on following the evidence; delivered and committed", weight: 25}

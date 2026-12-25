@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "SANS — DFIR", url: "https://www.sans.org/", note: "Multi-source reconstruction."}
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", note: "Structuring the attack narrative."}
+  - {title: "Plaso", url: "https://plaso.readthedocs.io/", note: "Combining sources on a timeline."}

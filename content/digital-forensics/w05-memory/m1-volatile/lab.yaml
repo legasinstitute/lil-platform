@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "What lives in volatile memory explained"
+  - "Order of volatility and capture-before-shutdown explained"
+  - "Memory acquisition described"
+  - "Memory-only evidence example; explainer committed"
+rubric:
+  - {criterion: "What lives in volatile memory explained", weight: 25}
+  - {criterion: "Order of volatility and capture-before-shutdown explained", weight: 25}
+  - {criterion: "Memory acquisition described", weight: 25}
+  - {criterion: "Memory-only evidence example; explainer committed", weight: 25}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Acquire a forensic disk image of sample media the right way: a bit-for-bit image, hashed
+    during acquisition and verified against the source, examined read-only — explaining the role
+    of a write blocker and why a bit-for-bit image beats copying files.
+deliverable:
+  en: >-
+    A committed sound disk-acquisition (bit-for-bit image, verified hashes, read-only
+    examination) with the write-blocker and bit-for-bit rationale. Portfolio piece #5.
+questions:
+  - id: bitforbit
+    prompt: {en: "Why a bit-for-bit image rather than copying files?"}
+    guidance: {en: "It captures everything — deleted data, slack and unallocated space — not just the visible files, which is where much forensic evidence lives."}
+  - id: verify
+    prompt: {en: "Why hash the image against the source?"}
+    guidance: {en: "To prove the image is a faithful, unaltered copy; a matching hash makes everything found in it defensible."}
+  - id: writeblock
+    prompt: {en: "What does a write blocker do?"}
+    guidance: {en: "It prevents any writes to the source media during acquisition, guaranteeing the original is untouched — essential for defensible evidence."}
+rubric:
+  en:
+    - "Bit-for-bit forensic image acquired from sample media"
+    - "Hashed during acquisition and verified against the source"
+    - "Examined read-only; write-blocker role explained"
+    - "Acquisition record, hashes and verification committed"
+licence: CC-BY-SA-4.0

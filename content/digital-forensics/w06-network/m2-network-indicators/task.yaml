@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Reconstruct the network side of a simulated incident: identify indicators of compromise in a
+    practice capture (bad addresses, beaconing, unusual protocols), reconstruct the sequence of
+    network activity (initial contact, C2, exfiltration), and corroborate it with other evidence
+    — explaining how beaconing reveals command-and-control.
+deliverable:
+  en: >-
+    A committed network reconstruction with an IOC list and a corroborated sequence of the
+    attack's network activity. Portfolio piece #17.
+questions:
+  - id: ioc
+    prompt: {en: "What are indicators of compromise in traffic?"}
+    guidance: {en: "Signals of malicious activity — suspicious/known-bad addresses, beaconing patterns, unusual protocols — that flag an attack's presence in the network."}
+  - id: beacon
+    prompt: {en: "What is beaconing and why does it reveal C2?"}
+    guidance: {en: "Periodic, regular connections from a compromised host to a controller; its machine-like regularity is a giveaway of command-and-control communication."}
+  - id: corroborate
+    prompt: {en: "Why corroborate the network narrative with host evidence?"}
+    guidance: {en: "The network shows communication, host evidence (disk/memory/logs) shows what happened on the systems; together they form the full, defensible picture of the attack."}
+rubric:
+  en:
+    - "IOCs identified in a practice capture"
+    - "Network activity sequence reconstructed (initial contact, C2, exfiltration)"
+    - "Corroborated with other evidence where available"
+    - "Beaconing/C2 explained; reconstruction and IOC list committed"
+licence: CC-BY-SA-4.0

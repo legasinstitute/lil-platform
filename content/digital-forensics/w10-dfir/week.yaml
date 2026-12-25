@@ -1,0 +1,5 @@
+id: w10-dfir
+title: {en: "W10 DFIR process and readiness (weeks 19-20)"}
+missions: [m1-dfir-process, m2-readiness, m3-dfir-project]
+check: week-check.yaml
+module_proof: true

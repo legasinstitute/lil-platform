@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Plaso / log2timeline", url: "https://plaso.readthedocs.io/", note: "Super-timelines."}
+  - {title: "SANS — Timeline analysis", url: "https://www.sans.org/", note: "Forensic timelines."}
+  - {title: "NIST SP 800-86", url: "https://csrc.nist.gov/pubs/sp/800/86/final", note: "Correlating evidence by time."}

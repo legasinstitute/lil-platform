@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NIST SP 800-92 — Log management", url: "https://csrc.nist.gov/pubs/sp/800/92/final", note: "Logging and retention."}
+  - {title: "SANS — Forensic readiness", url: "https://www.sans.org/", note: "Readiness planning."}
+  - {title: "MITRE ATT&CK — Defense Evasion", url: "https://attack.mitre.org/tactics/TA0005/", note: "Recognising anti-forensics."}

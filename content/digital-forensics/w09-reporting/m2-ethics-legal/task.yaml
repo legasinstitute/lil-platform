@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain an investigator's ethical and legal duties (authority, privacy/legality,
+    objectivity) and what makes digital evidence admissible (handling to legal standards), with
+    an example of acting outside authority or objectivity and the harm it causes — and why
+    contradicting evidence must be reported.
+deliverable:
+  en: >-
+    A committed write-up of forensic ethics, legality, objectivity and admissibility, with a
+    concrete harm example. Portfolio piece #26.
+questions:
+  - id: authority
+    prompt: {en: "Why must an investigator act only within authority?"}
+    guidance: {en: "Accessing systems or data without authorisation is illegal even for an investigator; exceeding authority is unethical and destroys the investigation's legitimacy."}
+  - id: objectivity
+    prompt: {en: "Why is objectivity a duty?"}
+    guidance: {en: "Findings affect people's lives; you must follow the evidence and report what exonerates as readily as what incriminates, never shaping findings to a desired outcome."}
+  - id: admissible
+    prompt: {en: "What makes digital evidence admissible?"}
+    guidance: {en: "Handling to legal standards — integrity, chain of custody, sound documented methodology; evidence collected or handled improperly is worthless in court."}
+rubric:
+  en:
+    - "Ethical/legal duties explained (authority, privacy/legality, objectivity)"
+    - "Admissibility and legal-standard handling explained"
+    - "Example of acting outside authority/objectivity and its harm"
+    - "Why contradicting evidence must be reported; write-up committed"
+licence: CC-BY-SA-4.0

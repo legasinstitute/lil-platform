@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Autopsy", url: "https://www.autopsy.com/", note: "Artifact and file analysis."}
+  - {title: "Digital Corpora", url: "https://digitalcorpora.org/", note: "Practice scenarios."}
+  - {title: "SWGDE — Reporting", url: "https://www.swgde.org/", note: "Evidence-grounded findings."}

@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 Digital forensics foundations (weeks 1-2)"}
+missions: [m1-principles, m1b-chain-custody, m3-evidence-project]
+check: week-check.yaml
+module_proof: true

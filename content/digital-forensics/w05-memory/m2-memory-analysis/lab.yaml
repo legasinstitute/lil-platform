@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Practice memory image analysed with Volatility"
+  - "Process list, connections and artifacts extracted"
+  - "Suspicious activity identified (odd processes/connections/memory-only)"
+  - "Memory-only evidence found and explained; analysis committed"
+rubric:
+  - {criterion: "Practice memory image analysed with Volatility", weight: 25}
+  - {criterion: "Process list, connections and artifacts extracted", weight: 25}
+  - {criterion: "Suspicious activity identified (odd processes/connections/memory-only)", weight: 25}
+  - {criterion: "Memory-only evidence found and explained; analysis committed", weight: 25}

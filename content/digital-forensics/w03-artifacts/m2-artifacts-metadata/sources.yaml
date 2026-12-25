@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Autopsy — artifact analysis", url: "https://www.autopsy.com/", note: "System artifacts."}
+  - {title: "SANS — Windows/Linux forensic artifacts", url: "https://www.sans.org/posters/", note: "Artifact references."}
+  - {title: "ExifTool", url: "https://exiftool.org/", note: "File metadata."}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "SANS — SIEM / log correlation", url: "https://www.sans.org/", note: "Correlating events."}
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", note: "Patterns of attacker activity."}
+  - {title: "Elastic / log analysis", url: "https://www.elastic.co/", note: "Correlating at scale."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Recoverable files carved; artifacts/metadata analysed on the incident image"
+  - "Corroborated into an evidence-backed account"
+  - "Shows vs suggests distinguished; gaps and alternatives noted"
+  - "Each conclusion tied to its evidence; confidence/limits section; report committed"
+rubric:
+  - {criterion: "Recoverable files carved; artifacts/metadata analysed on the incident image", weight: 25}
+  - {criterion: "Corroborated into an evidence-backed account", weight: 25}
+  - {criterion: "Shows vs suggests distinguished; gaps and alternatives noted", weight: 25}
+  - {criterion: "Each conclusion tied to its evidence; confidence/limits section; report committed", weight: 25}

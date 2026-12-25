@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    On a practice incident image, recover and analyse artifacts (carve files, interpret
+    artifacts/metadata, corroborate) to build an evidence-backed account of what happened,
+    distinguishing what the evidence shows from what it suggests, noting gaps and alternatives,
+    with each conclusion tied to its supporting evidence.
+deliverable:
+  en: >-
+    A committed artifact-analysis report: an evidence-backed account tying each conclusion to
+    its evidence, with honest confidence and limits. Portfolio piece #9.
+questions:
+  - id: account
+    prompt: {en: "How do you build an account of events from artifacts?"}
+    guidance: {en: "Carve and analyse artifacts/metadata, corroborate across sources, and assemble the corroborated findings into a sequence — each step grounded in evidence."}
+  - id: confidence
+    prompt: {en: "Why state findings with appropriate confidence?"}
+    guidance: {en: "Evidence supports some conclusions firmly and others only tentatively; stating confidence honestly (and flagging the unproven) keeps the investigation credible and avoids overreach."}
+  - id: gaps
+    prompt: {en: "Why note gaps and alternative explanations?"}
+    guidance: {en: "What the evidence doesn't show matters; acknowledging gaps and alternatives prevents a misleading, overconfident narrative."}
+rubric:
+  en:
+    - "Recoverable files carved; artifacts/metadata analysed on the incident image"
+    - "Corroborated into an evidence-backed account"
+    - "Shows vs suggests distinguished; gaps and alternatives noted"
+    - "Each conclusion tied to its evidence; confidence/limits section; report committed"
+licence: CC-BY-SA-4.0

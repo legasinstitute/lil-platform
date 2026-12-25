@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "IOCs identified in a practice capture"
+  - "Network activity sequence reconstructed (initial contact, C2, exfiltration)"
+  - "Corroborated with other evidence where available"
+  - "Beaconing/C2 explained; reconstruction and IOC list committed"
+rubric:
+  - {criterion: "IOCs identified in a practice capture", weight: 25}
+  - {criterion: "Network activity sequence reconstructed (initial contact, C2, exfiltration)", weight: 25}
+  - {criterion: "Corroborated with other evidence where available", weight: 25}
+  - {criterion: "Beaconing/C2 explained; reconstruction and IOC list committed", weight: 25}

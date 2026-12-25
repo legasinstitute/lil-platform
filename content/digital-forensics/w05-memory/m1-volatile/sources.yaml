@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Volatility Foundation", url: "https://www.volatilityfoundation.org/", note: "Memory forensics."}
+  - {title: "RFC 3227 — Order of volatility", url: "https://www.rfc-editor.org/rfc/rfc3227", note: "Evidence collection order."}
+  - {title: "SANS — Memory forensics", url: "https://www.sans.org/", note: "Volatile evidence."}

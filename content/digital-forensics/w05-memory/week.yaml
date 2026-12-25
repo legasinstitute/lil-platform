@@ -1,0 +1,5 @@
+id: w05-memory
+title: {en: "W5 Memory forensics (weeks 9-10)"}
+missions: [m1-volatile, m2-memory-analysis, m3-memory-project]
+check: week-check.yaml
+module_proof: true

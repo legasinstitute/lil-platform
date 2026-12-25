@@ -408,6 +408,33 @@ tools:
       \ target for all find-and-fix work. Never practise on systems you do not own."
     verify: docker --version
     version_re: version ([0-9.]+)
+  sleuthkit:
+    name: The Sleuth Kit + Autopsy
+    purpose: disk and filesystem forensics
+    apt: sleuthkit autopsy
+    winget: use the Autopsy installer / WSL2
+    brew: sleuthkit
+    note: Open-source disk forensics. Examine practice images read-only.
+    verify: fls -V 2>/dev/null || mmls -V
+    version_re: ([0-9.]+)
+  volatility:
+    name: Volatility 3 (memory forensics)
+    purpose: analyse memory images
+    apt: pipx install volatility3 (or pip --break-system-packages)
+    winget: pipx install volatility3
+    brew: pipx install volatility3
+    note: Standard memory-forensics framework. Analyse practice memory images.
+    verify: vol --help >/dev/null 2>&1 && echo ok
+    version_re: ([0-9.]+)
+  forensics-tools:
+    name: Forensics helpers (carving, hashing, exif)
+    purpose: carving, hashing and metadata for investigations
+    apt: scalpel foremost libimage-exiftool-perl
+    winget: use WSL2 (Ubuntu)
+    brew: scalpel exiftool
+    note: File carving, hashing and metadata extraction on practice evidence you control.
+    verify: exiftool -ver
+    version_re: ([0-9.]+)
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -661,3 +688,20 @@ courses:
       - zap
       w06:
       - gitleaks
+  digital-forensics:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - linux-cli
+    - github
+    later:
+      w02:
+      - sleuthkit
+      - forensics-tools
+      w05:
+      - volatility
+      w06:
+      - wireshark

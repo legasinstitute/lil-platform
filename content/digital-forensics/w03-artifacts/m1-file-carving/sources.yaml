@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Scalpel / Foremost (file carving)", url: "https://github.com/sleuthkit/scalpel", note: "Carving tools."}
+  - {title: "The Sleuth Kit", url: "https://www.sleuthkit.org/", note: "Raw data recovery."}
+  - {title: "NIST — File carving", url: "https://www.nist.gov/itl/ssd/software-quality-group", note: "Carving concepts."}

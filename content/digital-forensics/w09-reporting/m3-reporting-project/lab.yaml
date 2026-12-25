@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete report integrating findings across all sources, each evidence-tied with confidence"
+  - "Methodology documented; conclusions within the evidence"
+  - "Ethical/legal rigour (objectivity, defensible handling); clear and actionable"
+  - "Report states its own limits; committed"
+rubric:
+  - {criterion: "Complete report integrating findings across all sources, each evidence-tied with confidence", weight: 25}
+  - {criterion: "Methodology documented; conclusions within the evidence", weight: 25}
+  - {criterion: "Ethical/legal rigour (objectivity, defensible handling); clear and actionable", weight: 25}
+  - {criterion: "Report states its own limits; committed", weight: 25}

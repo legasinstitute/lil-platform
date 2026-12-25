@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Recover files by carving: explain file signatures (magic bytes), carve files from raw data
+    (unallocated space or a sample) by their signatures, recover files that have no filesystem
+    record, and note a limitation of carving.
+deliverable:
+  en: >-
+    A committed file-carving exercise recovering files from raw data by signature, with an
+    explanation of how carving works and its limits. Portfolio piece #7.
+questions:
+  - id: carving
+    prompt: {en: "What is file carving and when do you need it?"}
+    guidance: {en: "Recovering files by their content signatures rather than filesystem metadata — needed when the filesystem is damaged or the file's record is gone but the data remains."}
+  - id: signatures
+    prompt: {en: "How do file signatures enable carving?"}
+    guidance: {en: "Many file types start (and sometimes end) with known magic bytes; a carver scans raw data for these to find and extract files with no filesystem entry."}
+  - id: limit
+    prompt: {en: "What limits file carving?"}
+    guidance: {en: "Fragmented files (not contiguous) may carve as partial or corrupt; carving works best on contiguous data and can miss or mangle fragmented files."}
+rubric:
+  en:
+    - "File carving and signatures explained"
+    - "Files carved from raw data by signature"
+    - "Files with no filesystem record recovered"
+    - "A carving limitation noted; carved files and note committed"
+licence: CC-BY-SA-4.0

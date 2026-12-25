@@ -1,0 +1,5 @@
+id: w03-artifacts
+title: {en: "W3 File and artifact analysis (weeks 5-6)"}
+missions: [m1-file-carving, m2-artifacts-metadata, m3-artifact-project]
+check: week-check.yaml
+module_proof: true
