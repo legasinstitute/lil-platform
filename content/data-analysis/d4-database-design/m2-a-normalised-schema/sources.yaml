@@ -1,7 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing; concepts informed by the open references below.
+adapted_from: []   # Original LIL writing (KFL data); concepts and facts checked against the references below.
 references:
-  - {title: "Microsoft, Data Science for Beginners (MIT licence)", url: "https://github.com/microsoft/Data-Science-For-Beginners", use: "concepts only"}
-  - {title: "The Carpentries, Data Carpentry lessons (CC BY 4.0)", url: "https://datacarpentry.org/lessons/", use: "concepts only"}
-  - {title: "pandas documentation (BSD licence)", url: "https://pandas.pydata.org/docs/", use: "function names"}
-  - {title: "SQLite documentation (public domain)", url: "https://www.sqlite.org/docs.html", use: "SQL syntax"}
+  - {title: "Database normalization (overview)", url: "https://en.wikipedia.org/wiki/Database_normalization", note: "1NF/2NF/3NF and why they reduce anomalies."}
+  - {title: "PostgreSQL — tutorial & queries", url: "https://www.postgresql.org/docs/current/tutorial.html", note: "SQL in a production RDBMS."}

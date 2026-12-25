@@ -6,6 +6,15 @@ owner: "Data Analysis authors (to be appointed)"
 review_date: 2027-12-01
 story:
   en: "KFL Group delivered 3,000 parcels across Freetown, Accra, Lagos and Nairobi in the first half of 2027, and nobody is sure whether service is getting better. Achieng Otieno, Head of Data at KFL Group in Nairobi, brings you into her small analytics team. You learn to ask good questions, query, clean, analyse and visualise data, and finally present KFL's delivery performance to its managers."
+welcome:
+  en: |-
+    Every organisation is drowning in data and starving for answers. A data analyst is the person who turns rows in a file into a decision a manager can actually make — and who can tell the difference between a real finding and a number that only looks like one. That second skill, honesty with data, is rarer and more valuable than any tool.
+
+    Over twenty weeks you join KFL Group's analytics team with one real question running through the whole course: is our delivery service actually getting better? You learn to turn a vague business question into a clear analysis plan; to query and reshape data in spreadsheets, SQL and Python with pandas; to design a sound database; to clean messy data and document every change; to use statistics correctly — including knowing when a difference is real and why correlation is not causation; to build honest charts and dashboards; to tell the story so managers act on it; and to check AI-assisted analysis rather than trust it. You finish by presenting KFL's delivery performance end to end.
+
+    How you learn: every lesson works on real KFL delivery data, shows the method, then has you produce the artifact — a query, a cleaned dataset with its log, a chart, a memo. You keep every piece as proof, and you always say where your numbers came from.
+
+    Anyone can make a chart. Few can make an honest one that changes a decision. Let's make you one of the few.
 nice_work_roles: [Data Analysis]
 outcomes:
   en:
