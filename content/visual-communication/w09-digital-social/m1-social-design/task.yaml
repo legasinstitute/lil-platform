@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design social/digital graphics to the correct formats/sizes for the platform, for the feed
+    (grab attention fast, read at a glance — strong focal point, bold clear type, high
+    contrast), legible at small size and on-brand — shrinking your graphic to thumbnail size to
+    show it still works and explaining what makes it scroll-stopping and legible.
+deliverable:
+  en: >-
+    A committed set of scroll-stopping, legible, on-brand social/digital graphics in correct
+    formats. Portfolio piece #25.
+questions:
+  - id: formats
+    prompt: {en: "Why design to specific formats?"}
+    guidance: {en: "Platforms have specific sizes/ratios (square, portrait, vertical/stories); designing to them ensures the graphic displays correctly rather than being cropped or letterboxed."}
+  - id: feed
+    prompt: {en: "How do you design for the feed?"}
+    guidance: {en: "People scroll fast and see graphics small, so the design must grab attention quickly and read at a glance — a strong focal point, bold clear type, high contrast; subtlety and small text get lost."}
+  - id: onbrand
+    prompt: {en: "Why keep social graphics on-brand?"}
+    guidance: {en: "So they clearly belong to the brand (consistent colours, type, style) and build recognition, even while being optimised for the fast, small-scale feed environment."}
+rubric:
+  en:
+    - "Graphics designed to correct platform formats/sizes"
+    - "Designed for the feed (grabs attention fast, reads at a glance; bold, high-contrast, focal point)"
+    - "Legible at small size and on-brand"
+    - "Thumbnail-size test shown working and scroll-stopping/legibility explained; graphics and note committed"
+licence: CC-BY-SA-4.0

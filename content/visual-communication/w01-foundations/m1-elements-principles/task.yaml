@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Learn the elements of design (line, shape, colour, texture, space, type) and principles
+    (balance, contrast, hierarchy, alignment, repetition, proximity, whitespace), and analyse a
+    real design by naming the elements and principles at work (and any missing), explaining how
+    they create or fail to create hierarchy and order — and explaining, using the principles,
+    exactly why a design you find weak doesn't work.
+deliverable:
+  en: >-
+    A committed analysis of a real design using the elements and principles of design. Portfolio
+    piece #1.
+questions:
+  - id: elements
+    prompt: {en: "What are the elements of design?"}
+    guidance: {en: "The raw materials: line, shape, form, colour, texture, space (including whitespace), and type — what a design is made from."}
+  - id: principles
+    prompt: {en: "What are the principles of design?"}
+    guidance: {en: "How you arrange elements well: balance, contrast, hierarchy, alignment, repetition, proximity, and use of whitespace — what makes an arrangement work."}
+  - id: eye
+    prompt: {en: "Why learn to see with them?"}
+    guidance: {en: "So you can say precisely why a design works or doesn't (e.g. 'weak hierarchy, nothing dominates'), rather than vaguely that it looks off — the trained eye every designer needs."}
+rubric:
+  en:
+    - "Elements and principles learned (named correctly)"
+    - "A real design analysed using them (present and missing)"
+    - "How principles create/fail hierarchy and order explained"
+    - "A weak design explained via the principles; analysis committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete print publication designed for a real purpose, on-brand"
+  - "Beautifully designed (layout, type, colour, composition, imagery across pages)"
+  - "Fully production-ready (bleed, margins, CMYK, 300 DPI); true print-ready PDF exported"
+  - "File confirmed production-ready; why beauty + correctness required explained; publication and file committed"
+rubric:
+  - {criterion: "Complete print publication designed for a real purpose, on-brand", weight: 25}
+  - {criterion: "Beautifully designed (layout, type, colour, composition, imagery across pages)", weight: 25}
+  - {criterion: "Fully production-ready (bleed, margins, CMYK, 300 DPI); true print-ready PDF exported", weight: 25}
+  - {criterion: "File confirmed production-ready; why beauty + correctness required explained; publication and file committed", weight: 25}

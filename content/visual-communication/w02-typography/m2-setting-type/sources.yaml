@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Readable typography", url: "https://www.smashingmagazine.com/2020/07/css-techniques-legibility/", note: "Readability."}
+  - {title: "Leading and measure", url: "https://practicaltypography.com/line-spacing.html", note: "Spacing and line length."}
+  - {title: "Typographic detail", url: "https://practicaltypography.com/", note: "Professional detail."}

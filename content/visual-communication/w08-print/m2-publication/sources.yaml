@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Publication/layout design", url: "https://www.canva.com/learn/brochure-design/", note: "Multi-page design."}
+  - {title: "Master grids", url: "https://www.interaction-design.org/literature/topics/grids", note: "Document grids."}
+  - {title: "Editorial/document flow", url: "https://www.smashingmagazine.com/2017/12/building-better-ui-designs-layout-grids/", note: "Consistency and flow."}

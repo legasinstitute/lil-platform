@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Examine design ethics (honesty, dark patterns, fair representation, truthful information
+    design, real-world impact) and apply them by identifying deception/manipulation (in an
+    example or your own work) and designing the honest alternative, explaining the
+    responsibility that comes with design's persuasive power — taking a deceptive or
+    manipulative design and redesigning it honestly, explaining what made the original
+    unethical.
+deliverable:
+  en: >-
+    A committed design-ethics analysis plus an honest redesign of a deceptive/manipulative
+    example. Portfolio piece #29.
+questions:
+  - id: why
+    prompt: {en: "Why does design carry ethical responsibility?"}
+    guidance: {en: "Design is persuasive — it shapes what people believe and do — so that power comes with responsibility to use it honestly rather than to deceive or manipulate."}
+  - id: honest
+    prompt: {en: "What is honest design?"}
+    guidance: {en: "Design that doesn't deceive — no misleading claims or visuals, no fake urgency, no distorted charts — and avoids dark patterns that trick people into actions against their interest."}
+  - id: responsibility
+    prompt: {en: "What does designing responsibly include?"}
+    guidance: {en: "Honesty, avoiding manipulative patterns, representing people fairly (no harmful stereotypes, inclusive imagery), truthful information design, and considering the real-world impact of the design."}
+rubric:
+  en:
+    - "Design ethics examined (honesty, dark patterns, fair representation, truthful info design, impact)"
+    - "Deception/manipulation identified and an honest alternative designed"
+    - "The responsibility of design's persuasive power explained"
+    - "A deceptive design redesigned honestly and its unethical aspects explained; analysis committed"
+licence: CC-BY-SA-4.0

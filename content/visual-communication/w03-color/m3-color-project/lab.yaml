@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Colour-driven piece designed (colour carries mood, hierarchy, impact)"
+  - "Controlled colour system used (roles, proportion) on sound theory (harmony, meaning, contrast)"
+  - "Accessible; colour used purposefully and with restraint"
+  - "How colour creates mood/guides eye explained; accessibility confirmed; design committed"
+rubric:
+  - {criterion: "Colour-driven piece designed (colour carries mood, hierarchy, impact)", weight: 25}
+  - {criterion: "Controlled colour system used (roles, proportion) on sound theory (harmony, meaning, contrast)", weight: 25}
+  - {criterion: "Accessible; colour used purposefully and with restraint", weight: 25}
+  - {criterion: "How colour creates mood/guides eye explained; accessibility confirmed; design committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a piece (poster, cover, graphic) where colour carries mood, hierarchy and impact,
+    using a controlled colour system (roles, proportion) built on sound theory (harmony,
+    meaning, contrast), kept accessible and used purposefully with restraint — explaining how
+    your colour choices create the mood and guide the eye, and confirming it stays accessible.
+deliverable:
+  en: >-
+    A committed colour-driven design where a purposeful, controlled colour system carries mood,
+    hierarchy and impact, accessibly. Portfolio piece #9.
+questions:
+  - id: driven
+    prompt: {en: "What is a colour-driven design?"}
+    guidance: {en: "A piece where colour does much of the work — setting mood (via harmony and meaning), supporting hierarchy (the accent draws the eye), and creating impact — through a controlled colour system."}
+  - id: restraint
+    prompt: {en: "Why use colour with restraint?"}
+    guidance: {en: "Mood and impact come from intentional choices and good proportion, not from piling on colours; restraint is what gives colour its power and marks skilled work."}
+  - id: control
+    prompt: {en: "What does wielding colour with control show?"}
+    guidance: {en: "That you can use one of design's most powerful and most-misused tools purposefully and accessibly — a hallmark of real design skill."}
+rubric:
+  en:
+    - "Colour-driven piece designed (colour carries mood, hierarchy, impact)"
+    - "Controlled colour system used (roles, proportion) on sound theory (harmony, meaning, contrast)"
+    - "Accessible; colour used purposefully and with restraint"
+    - "How colour creates mood/guides eye explained; accessibility confirmed; design committed"
+licence: CC-BY-SA-4.0

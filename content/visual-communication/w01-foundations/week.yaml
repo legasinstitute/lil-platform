@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 Design foundations (weeks 1-2)"}
+missions: [m1-elements-principles, m1b-tools-setup, m3-composition-project]
+check: week-check.yaml
+module_proof: true

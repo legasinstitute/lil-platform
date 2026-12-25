@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Print design basics", url: "https://www.canva.com/learn/print-design/", note: "Print fundamentals."}
+  - {title: "Bleed and safe area", url: "https://www.adobe.com/creativecloud/design/discover/bleed.html", note: "Bleed/margins."}
+  - {title: "CMYK vs RGB", url: "https://www.canva.com/learn/rgb-vs-cmyk/", note: "Colour for print."}

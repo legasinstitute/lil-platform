@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Refined logo (with variations), brand colours and typography, and visual language delivered"
+  - "Coherent (one unmistakable brand) and applicable (works on real things)"
+  - "Identity shown working in context (mockups: card, poster, social post)"
+  - "Coherence across applications explained (specific consistent elements); identity and applications committed"
+rubric:
+  - {criterion: "Refined logo (with variations), brand colours and typography, and visual language delivered", weight: 25}
+  - {criterion: "Coherent (one unmistakable brand) and applicable (works on real things)", weight: 25}
+  - {criterion: "Identity shown working in context (mockups: card, poster, social post)", weight: 25}
+  - {criterion: "Coherence across applications explained (specific consistent elements); identity and applications committed", weight: 25}

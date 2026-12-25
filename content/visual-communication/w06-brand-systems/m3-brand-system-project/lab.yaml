@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete brand identity system delivered (foundations, logo + variations, colour, type, graphic style)"
+  - "Documented in proper guidelines (reproducible by anyone)"
+  - "Applied across real collateral (card, letterhead, poster, social, signage)"
+  - "Two different pieces shown as one brand, tied to foundations; complete system committed"
+rubric:
+  - {criterion: "Complete brand identity system delivered (foundations, logo + variations, colour, type, graphic style)", weight: 25}
+  - {criterion: "Documented in proper guidelines (reproducible by anyone)", weight: 25}
+  - {criterion: "Applied across real collateral (card, letterhead, poster, social, signage)", weight: 25}
+  - {criterion: "Two different pieces shown as one brand, tied to foundations; complete system committed", weight: 25}

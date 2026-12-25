@@ -1,0 +1,5 @@
+id: w02-typography
+title: {en: "W2 Typography (weeks 3-4)"}
+missions: [m1-type-fundamentals, m2-setting-type, m3-type-project]
+check: week-check.yaml
+module_proof: true

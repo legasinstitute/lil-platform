@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Image prepared in GIMP (adjustments, crop, clean-up, correct export)"
+  - "Composed and cropped for impact (focal point, rule of thirds, emphasis)"
+  - "Integrated into a design so it strengthens the message"
+  - "Before/after shown and crop's compositional improvement explained; image and use committed"
+rubric:
+  - {criterion: "Image prepared in GIMP (adjustments, crop, clean-up, correct export)", weight: 25}
+  - {criterion: "Composed and cropped for impact (focal point, rule of thirds, emphasis)", weight: 25}
+  - {criterion: "Integrated into a design so it strengthens the message", weight: 25}
+  - {criterion: "Before/after shown and crop's compositional improvement explained; image and use committed", weight: 25}

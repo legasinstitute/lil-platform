@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Colour system built (roles: primary, secondary, accent, neutrals, semantic)"
+  - "Applied in sensible proportion (~60/30/10; mostly neutral, colour for impact)"
+  - "Applied consistently across a small design"
+  - "Proportion explained (neutral-dominant, accent placement); system and application committed"
+rubric:
+  - {criterion: "Colour system built (roles: primary, secondary, accent, neutrals, semantic)", weight: 25}
+  - {criterion: "Applied in sensible proportion (~60/30/10; mostly neutral, colour for impact)", weight: 25}
+  - {criterion: "Applied consistently across a small design", weight: 25}
+  - {criterion: "Proportion explained (neutral-dominant, accent placement); system and application committed", weight: 25}

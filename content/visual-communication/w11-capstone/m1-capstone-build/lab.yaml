@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete brand designed (foundations, identity system, guidelines, custom assets) for a real/realistic client"
+  - "Applied across collateral spanning print (production-ready) and digital/social (campaign kit)"
+  - "Communicates clearly and honestly; built with full craft; cohesive and professional-grade"
+  - "Brand shown across a print and a digital piece as one brand; complete brand and campaign committed"
+rubric:
+  - {criterion: "Complete brand designed (foundations, identity system, guidelines, custom assets) for a real/realistic client", weight: 25}
+  - {criterion: "Applied across collateral spanning print (production-ready) and digital/social (campaign kit)", weight: 25}
+  - {criterion: "Communicates clearly and honestly; built with full craft; cohesive and professional-grade", weight: 25}
+  - {criterion: "Brand shown across a print and a digital piece as one brand; complete brand and campaign committed", weight: 25}

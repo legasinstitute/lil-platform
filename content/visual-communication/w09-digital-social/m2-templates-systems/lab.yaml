@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reusable template created (swap content, consistent layout)"
+  - "One design adapted across several formats by reflowing (not stretching)"
+  - "Everything consistent (same elements/colours/message; recognisably one design)"
+  - "One design in three formats shown and reflow explained; template and adaptations committed"
+rubric:
+  - {criterion: "Reusable template created (swap content, consistent layout)", weight: 25}
+  - {criterion: "One design adapted across several formats by reflowing (not stretching)", weight: 25}
+  - {criterion: "Everything consistent (same elements/colours/message; recognisably one design)", weight: 25}
+  - {criterion: "One design in three formats shown and reflow explained; template and adaptations committed", weight: 25}

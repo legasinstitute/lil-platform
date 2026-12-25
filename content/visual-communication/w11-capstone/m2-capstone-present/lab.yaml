@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Capstone presented professionally (brand story/strategy, identity and campaign, decisions, craft)"
+  - "Key decisions' thinking explained (grounded in brand meaning and communication goal, not taste)"
+  - "Choices defended under questioning (why, how it serves brand/audience, hardest problem, refinements)"
+  - "Most important decision's reasoning presented as to a client; presentation delivered and committed"
+rubric:
+  - {criterion: "Capstone presented professionally (brand story/strategy, identity and campaign, decisions, craft)", weight: 25}
+  - {criterion: "Key decisions' thinking explained (grounded in brand meaning and communication goal, not taste)", weight: 25}
+  - {criterion: "Choices defended under questioning (why, how it serves brand/audience, hardest problem, refinements)", weight: 25}
+  - {criterion: "Most important decision's reasoning presented as to a client; presentation delivered and committed", weight: 25}

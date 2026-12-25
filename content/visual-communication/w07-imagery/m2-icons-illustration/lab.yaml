@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clear, consistent icon set designed in vector (clear, simple, consistent)"
+  - "Simple vector illustration/graphic created in the same style"
+  - "Set is cohesive (one visual voice)"
+  - "Consistency explained and why a label-needing icon has failed; icons and illustration committed"
+rubric:
+  - {criterion: "Clear, consistent icon set designed in vector (clear, simple, consistent)", weight: 25}
+  - {criterion: "Simple vector illustration/graphic created in the same style", weight: 25}
+  - {criterion: "Set is cohesive (one visual voice)", weight: 25}
+  - {criterion: "Consistency explained and why a label-needing icon has failed; icons and illustration committed", weight: 25}

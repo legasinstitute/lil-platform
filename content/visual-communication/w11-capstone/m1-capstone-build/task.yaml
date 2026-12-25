@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a complete brand and an applied campaign integrating the whole course: brand
+    foundations, a complete identity system (logo + variations, colour, typography, graphic
+    style) with guidelines, custom visual assets (imagery treatment, icons, illustration),
+    applied across collateral spanning print (production-ready) and digital/social (campaign kit
+    across formats), communicating clearly and honestly and built with full craft, cohesive and
+    professional-grade — showing the brand across one print and one digital piece and explaining
+    how both are unmistakably the same brand.
+deliverable:
+  en: >-
+    A committed complete brand and applied campaign integrating the entire course — a
+    professional-grade body of work. Capstone deliverable, part 1.
+questions:
+  - id: integrate
+    prompt: {en: "What does the capstone integrate?"}
+    guidance: {en: "Brand foundations, a complete identity system with guidelines, custom visual assets, and the brand applied across print and digital collateral — all with full craft and clear, honest communication: the whole course in one body of work."}
+  - id: acrossmedia
+    prompt: {en: "Why apply the brand across print and digital?"}
+    guidance: {en: "A real brand lives everywhere; showing it production-ready in print and as a multi-format digital campaign proves it's a complete, usable identity brought to life across media, not just a logo."}
+  - id: portfolio
+    prompt: {en: "Why is this what defines a portfolio?"}
+    guidance: {en: "A complete brand and campaign is the comprehensive, professional-grade project that showcases every skill integrated — exactly the kind of work that defines a graphic-design portfolio and wins clients and jobs."}
+rubric:
+  en:
+    - "Complete brand designed (foundations, identity system, guidelines, custom assets) for a real/realistic client"
+    - "Applied across collateral spanning print (production-ready) and digital/social (campaign kit)"
+    - "Communicates clearly and honestly; built with full craft; cohesive and professional-grade"
+    - "Brand shown across a print and a digital piece as one brand; complete brand and campaign committed"
+licence: CC-BY-SA-4.0

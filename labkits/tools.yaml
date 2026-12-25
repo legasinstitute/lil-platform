@@ -496,6 +496,24 @@ tools:
     purpose: design and prototype user interfaces (industry-standard UI/UX tool, free for individuals)
     web: 'Create a free account at figma.com (free Starter plan, works in the browser). No install needed; optionally install the desktop app.'
     verify: null
+  inkscape:
+    name: Inkscape (vector graphics editor)
+    purpose: design logos, icons, illustration and vector layout (professional, free, open-source)
+    apt: inkscape
+    brew: --cask inkscape
+    winget: Inkscape.Inkscape
+    note: "Free, open-source, professional vector editor. Vector graphics scale to any size without quality loss — the right tool for logos, icons, type and layout."
+    verify: inkscape --version
+    version_re: "Inkscape ([0-9.]+)"
+  gimp:
+    name: GIMP (raster image editor)
+    purpose: edit photos and raster images, prepare and compose imagery (professional, free, open-source)
+    apt: gimp
+    brew: --cask gimp
+    winget: GIMP.GIMP
+    note: "Free, open-source, professional raster/photo editor. Raster is pixels — the right tool for photos and photo-based work."
+    verify: gimp --version
+    version_re: "GIMP version ([0-9.]+)"
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -818,6 +836,16 @@ courses:
     - labkit-essentials
     - firefox
     - figma
+    - git
+    - github
+    later: {}
+  visual-communication:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - inkscape
+    - gimp
     - git
     - github
     later: {}

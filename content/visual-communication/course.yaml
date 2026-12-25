@@ -1,0 +1,49 @@
+id: visual-communication
+title: {en: "Visual Communication and Graphic Design"}
+entry: open
+weeks: 24
+owner: "Design authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group and the businesses around it need design — logos and brands, posters and brochures, social campaigns, signage. Isatu Mansaray, a graphic designer in Freetown, takes you on to learn the craft properly. Week by week you make real design — in Inkscape and GIMP, both free and professional — from the fundamentals of type, colour and layout through logos and brand identity, imagery, print and digital, to a complete brand and campaign that communicates clearly, honestly and beautifully."
+nice_work_roles: [Graphic Design, Brand Design, Visual Communication]
+welcome:
+  en: |-
+    Graphic design is visual communication — using type, colour, image and layout to carry a
+    message to the people it's meant for. It's a craft built on learnable fundamentals and real
+    practice, and you can do all of it with free, professional tools. This course teaches that
+    craft hands-on, by making real design.
+
+    Over twenty-four weeks you join KFL's design work under Isatu, and you build a body of real
+    design. You start with the foundations — the elements and principles, and the free
+    professional tools Inkscape and GIMP — then typography, colour, layout and composition (the
+    craft of arranging type, colour and space), logo and brand identity, brand systems (a
+    complete brand with guidelines), imagery and iconography (custom visual assets), print and
+    publication design (production-ready print), and digital and social media design (campaigns
+    for the feed). You finish with design for communication and ethics — designing to get a
+    message across, honestly — and a complete brand-and-campaign capstone, presented and
+    defended as a professional.
+
+    How you learn: gentle at the start, harder each week, always by making — real compositions,
+    type and colour work, logos, a full brand identity with guidelines, custom icons and
+    illustration, a print publication, a social campaign kit, and a complete brand brought to
+    life across media — all in Inkscape (vector) and GIMP (raster), which are free and
+    professional. You'll build a portfolio of thirty real pieces. And a single discipline runs
+    through all of it: design communicates — the measure of a piece is whether its message lands
+    with its audience, done with craft and honesty, not whether it merely looks nice.
+
+    Anyone can make something that looks decorated. Few can design a message that communicates,
+    build a coherent brand, produce production-ready print and scroll-stopping digital, and
+    defend every choice with reasoning. This course makes you one of them — with free tools and
+    a portfolio to show for it. Let's make.
+outcomes:
+  en:
+    - "Apply the elements and principles of design with a trained eye."
+    - "Use typography, colour, layout and composition with craft."
+    - "Design effective logos and complete brand identity systems with guidelines."
+    - "Create custom imagery, icons and illustration in a cohesive visual language."
+    - "Produce production-ready print and publication design."
+    - "Design scroll-stopping, on-brand digital and social media campaigns."
+    - "Design to communicate a message clearly, honestly and ethically."
+    - "Deliver and defend a complete brand and campaign as a professional."
+award: {en: "LIL Certificate: Visual Communication and Graphic Design"}

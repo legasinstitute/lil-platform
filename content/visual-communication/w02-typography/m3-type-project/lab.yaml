@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Type-led piece designed (poster/quote/title/type-layout)"
+  - "Type carries both message (typefaces/feeling) and aesthetic (scale, contrast, arrangement)"
+  - "Executed with typographic craft (well set, detailed)"
+  - "How type carries the message without images explained; piece and note committed"
+rubric:
+  - {criterion: "Type-led piece designed (poster/quote/title/type-layout)", weight: 25}
+  - {criterion: "Type carries both message (typefaces/feeling) and aesthetic (scale, contrast, arrangement)", weight: 25}
+  - {criterion: "Executed with typographic craft (well set, detailed)", weight: 25}
+  - {criterion: "How type carries the message without images explained; piece and note committed", weight: 25}

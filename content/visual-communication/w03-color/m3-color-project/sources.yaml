@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Colour in design", url: "https://www.interaction-design.org/literature/topics/color-theory", note: "Colour-driven."}
+  - {title: "Mood with colour", url: "https://www.canva.com/learn/color-meanings-symbolism/", note: "Colour and mood."}
+  - {title: "Accessible colour", url: "https://webaim.org/articles/contrast/", note: "Accessibility."}

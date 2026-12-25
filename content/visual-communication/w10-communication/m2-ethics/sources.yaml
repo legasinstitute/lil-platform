@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Dark patterns", url: "https://www.deceptive.design/", note: "Manipulative design."}
+  - {title: "Design ethics", url: "https://www.interaction-design.org/literature/topics/design-ethics", note: "Ethical design."}
+  - {title: "Honest information design", url: "https://www.nngroup.com/articles/misleading-data-visualizations/", note: "Truthful data design."}

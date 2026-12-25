@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Brand foundations defined (purpose/value, personality, audience, distinctiveness)"
+  - "Foundations connected to visual direction (type, colour, style)"
+  - "How designing from meaning differs from taste explained"
+  - "One trait's specific visual decisions shown; foundations and direction committed"
+rubric:
+  - {criterion: "Brand foundations defined (purpose/value, personality, audience, distinctiveness)", weight: 25}
+  - {criterion: "Foundations connected to visual direction (type, colour, style)", weight: 25}
+  - {criterion: "How designing from meaning differs from taste explained", weight: 25}
+  - {criterion: "One trait's specific visual decisions shown; foundations and direction committed", weight: 25}

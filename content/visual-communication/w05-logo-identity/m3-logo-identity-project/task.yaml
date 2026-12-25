@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver a complete logo and mini identity for a real/realistic brand: a refined logo (with
+    variations), brand colours and typography, and a coherent visual language, shown working in
+    context (mockups: card, poster, social post) — coherent (one unmistakable brand) and
+    applicable (works on real things) — explaining what makes your identity coherent across its
+    applications, pointing to specific consistent elements.
+deliverable:
+  en: >-
+    A committed coherent, applied logo and mini identity (logo + variations, colours, type,
+    visual language) shown working in context. Portfolio piece #15.
+questions:
+  - id: miniidentity
+    prompt: {en: "What does a logo and mini identity include?"}
+    guidance: {en: "A refined logo with variations, the brand's colours and typography, a coherent visual language, and the identity shown working in context (mockups) — a brand's usable visual foundation."}
+  - id: context
+    prompt: {en: "Why show the identity in context?"}
+    guidance: {en: "Mockups (card, poster, post) prove it's a usable identity that works on real things, not just elements on a page — which is how a brand identity is actually judged and used."}
+  - id: valued
+    prompt: {en: "Why is brand identity a valued deliverable?"}
+    guidance: {en: "It's a core design service and a standout portfolio piece; creating a coherent, applied identity shows you can build a brand's visual foundation — among the most valued things a graphic designer does."}
+rubric:
+  en:
+    - "Refined logo (with variations), brand colours and typography, and visual language delivered"
+    - "Coherent (one unmistakable brand) and applicable (works on real things)"
+    - "Identity shown working in context (mockups: card, poster, social post)"
+    - "Coherence across applications explained (specific consistent elements); identity and applications committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a small campaign (several coordinated pieces) around a real, worthwhile message that
+    communicates clearly, persuades honestly (ethical, no deception), fits the audience, and is
+    designed for real impact, cohesive (one campaign) and applying all your craft — stating the
+    real-world change it aims for and showing how it communicates honestly and persuasively to
+    achieve it.
+deliverable:
+  en: >-
+    A committed cohesive campaign around a real message — clear, honest, audience-fit and
+    impact-driven. Portfolio piece #30.
+questions:
+  - id: purpose
+    prompt: {en: "What makes this a campaign with real purpose?"}
+    guidance: {en: "It's built around a real, worthwhile message (public-information, awareness, or an honest promotion) and designed to actually change what the audience thinks or does — design put to real use."}
+  - id: honest
+    prompt: {en: "Why persuade honestly?"}
+    guidance: {en: "Design is persuasive and must be used ethically; the campaign should be compelling without deception or manipulation — bringing design-as-communication and design ethics together."}
+  - id: cohesive
+    prompt: {en: "Why must the pieces be cohesive?"}
+    guidance: {en: "Several coordinated pieces (poster, social, flyer) should work as one campaign — consistent and mutually reinforcing — so the message lands with more impact than isolated pieces would."}
+rubric:
+  en:
+    - "Small campaign designed around a real, worthwhile message (coordinated pieces)"
+    - "Communicates clearly, persuades honestly (ethical), fits the audience"
+    - "Designed for real impact; cohesive (one campaign); applies all craft"
+    - "Aimed real-world change stated and honest persuasion shown; campaign and note committed"
+licence: CC-BY-SA-4.0

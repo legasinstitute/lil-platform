@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Social media design", url: "https://www.canva.com/learn/social-media-design/", note: "Designing for social."}
+  - {title: "Designing for the feed", url: "https://www.canva.com/learn/social-media-graphics/", note: "Scroll-stopping."}
+  - {title: "Small-screen legibility", url: "https://www.nngroup.com/articles/mobile-content/", note: "Legible at size."}

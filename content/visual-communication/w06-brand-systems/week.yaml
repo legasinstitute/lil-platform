@@ -1,0 +1,5 @@
+id: w06-brand-systems
+title: {en: "W6 Brand systems (weeks 11-12)"}
+missions: [m1-brand-strategy, m2-brand-guidelines, m3-brand-system-project]
+check: week-check.yaml
+module_proof: true

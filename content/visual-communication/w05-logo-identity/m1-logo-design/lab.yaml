@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Logo designed through a proper process (many concepts, refined)"
+  - "Simple, memorable, appropriate, versatile and timeless"
+  - "Delivered as a clean vector mark with versatility shown (small, one-colour, light/dark)"
+  - "Tiny-size/one-colour use shown and simplicity explained; logo and note committed"
+rubric:
+  - {criterion: "Logo designed through a proper process (many concepts, refined)", weight: 25}
+  - {criterion: "Simple, memorable, appropriate, versatile and timeless", weight: 25}
+  - {criterion: "Delivered as a clean vector mark with versatility shown (small, one-colour, light/dark)", weight: 25}
+  - {criterion: "Tiny-size/one-colour use shown and simplicity explained; logo and note committed", weight: 25}

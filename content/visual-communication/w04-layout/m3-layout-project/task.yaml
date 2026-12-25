@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a complete poster or flyer for a real KFL purpose, integrating type (well
+    chosen/set), a colour system (proportion, accessible), a grid-based layout, and strong
+    composition (focal point, white space, flow), so it's both striking (grabs attention) and
+    clear (message and action come across) — explaining how each fundamental contributes to it
+    being striking and clear.
+deliverable:
+  en: >-
+    A committed complete poster/flyer integrating type, colour, layout and composition into a
+    striking, clear piece. Portfolio piece #12.
+questions:
+  - id: integrate
+    prompt: {en: "What does this piece integrate?"}
+    guidance: {en: "Typography (W2), a colour system (W3), a grid-based layout (W4.1) and strong composition (W4.2) — all the fundamentals brought together into one finished design."}
+  - id: strikingclear
+    prompt: {en: "What are the two goals?"}
+    guidance: {en: "Striking (it grabs attention — someone would stop and look) and clear (the message and any action come across) — a design must do both to be effective."}
+  - id: whatitis
+    prompt: {en: "Why is this what graphic design is?"}
+    guidance: {en: "Integrating all the fundamentals into a finished, effective piece that communicates — not applying one skill in isolation — is the actual practice of graphic design."}
+rubric:
+  en:
+    - "Complete poster/flyer designed for a real purpose"
+    - "Type, colour system, grid layout and composition integrated"
+    - "Both striking (grabs attention) and clear (message/action lands)"
+    - "How each fundamental contributes explained; finished piece and note committed"
+licence: CC-BY-SA-4.0

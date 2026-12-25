@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a complete social media campaign kit for a KFL promotion: graphics across the key
+    formats (feed, story, banner — scroll-stopping, legible), a reusable template, and a
+    consistent campaign look that's clearly on-brand — cohesive, multi-format and scalable —
+    showing the kit across its formats and explaining what makes it one cohesive, on-brand
+    campaign that could be extended.
+deliverable:
+  en: >-
+    A committed complete, consistent, on-brand, multi-format social media campaign kit with a
+    reusable template. Portfolio piece #27.
+questions:
+  - id: kit
+    prompt: {en: "What is a social campaign kit?"}
+    guidance: {en: "A coherent set of on-brand graphics across the key formats (feed, story, banner) plus a reusable template — not one graphic but an extensible set of assets for a campaign."}
+  - id: cohesive
+    prompt: {en: "What makes a campaign kit cohesive?"}
+    guidance: {en: "A unifying visual theme and consistent, on-brand elements so every piece is unmistakably one campaign and one brand across all formats."}
+  - id: relevant
+    prompt: {en: "Why is a campaign kit a valuable portfolio piece?"}
+    guidance: {en: "It mirrors exactly what digital/social designers deliver, and digital design is a huge share of design work today — so a strong, scalable, multi-format kit is highly in-demand and relevant."}
+rubric:
+  en:
+    - "Complete campaign kit designed (graphics across key formats) for a promotion"
+    - "Consistent and on-brand (one cohesive campaign look, clearly the brand)"
+    - "Reusable template included (scalable/extensible)"
+    - "Kit shown across formats and cohesion/extensibility explained; campaign kit committed"
+licence: CC-BY-SA-4.0

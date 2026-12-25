@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Elements of design", url: "https://www.canva.com/learn/design-elements-principles/", note: "Elements and principles."}
+  - {title: "Principles of design", url: "https://www.interaction-design.org/literature/topics/principles-of-design", note: "Design principles."}
+  - {title: "Visual hierarchy", url: "https://www.nngroup.com/articles/visual-hierarchy-ux-definition/", note: "Hierarchy."}

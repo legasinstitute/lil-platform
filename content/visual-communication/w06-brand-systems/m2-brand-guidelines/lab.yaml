@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete brand guidelines built (logo rules, colours with values/roles, typography, imagery/style)"
+  - "How to apply the brand consistently specified (do's and don'ts)"
+  - "Example applications included (clearly usable)"
+  - "One logo 'don't' written and its prevented misuse explained; guidelines committed"
+rubric:
+  - {criterion: "Complete brand guidelines built (logo rules, colours with values/roles, typography, imagery/style)", weight: 25}
+  - {criterion: "How to apply the brand consistently specified (do's and don'ts)", weight: 25}
+  - {criterion: "Example applications included (clearly usable)", weight: 25}
+  - {criterion: "One logo 'don't' written and its prevented misuse explained; guidelines committed", weight: 25}

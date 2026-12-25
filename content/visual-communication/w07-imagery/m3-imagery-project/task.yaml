@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create a cohesive set of custom visual assets for a brand/design (treated imagery, a custom
+    icon set, simple illustration) in one visual language, giving it a distinctive voice
+    (crafted, unmistakable — not generic stock), and apply the assets in context (a page, cards,
+    a social template) — showing how your assets share one visual language and explaining the
+    distinctiveness they give versus generic stock.
+deliverable:
+  en: >-
+    A committed cohesive custom visual asset set (imagery treatment + icons + illustration) in
+    one voice, applied in context. Portfolio piece #21.
+questions:
+  - id: assetset
+    prompt: {en: "What's in a custom visual asset set?"}
+    guidance: {en: "Treated imagery (consistent style), a custom icon set, and simple illustration/graphics — all sharing one visual language, so they feel like one family."}
+  - id: voice
+    prompt: {en: "What does a custom asset set give a design?"}
+    guidance: {en: "A distinctive visual voice — crafted and unmistakable — that custom assets in a consistent style provide and generic stock can't; it makes the design look considered and unique."}
+  - id: cohesion
+    prompt: {en: "Why must the assets share one visual language?"}
+    guidance: {en: "Consistency across imagery, icons and illustration makes them cohesive (one family); a mismatched set looks amateur, while one voice makes the design unified and distinctive."}
+rubric:
+  en:
+    - "Cohesive custom visual asset set created (treated imagery, icon set, illustration) in one voice"
+    - "Gives the design a distinctive voice (crafted, not generic stock)"
+    - "Assets applied in context (page, cards, social template)"
+    - "Shared visual language shown and distinctiveness vs stock explained; asset set and application committed"
+licence: CC-BY-SA-4.0

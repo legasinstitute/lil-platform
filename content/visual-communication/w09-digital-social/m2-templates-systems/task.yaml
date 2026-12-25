@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create a reusable template (swap content, consistent layout) for a repeating format, and
+    adapt one design across several formats (square, story, banner) by reflowing (not
+    stretching) while keeping everything consistent (same elements/colours/message, recognisably
+    one design) — showing one design in three formats and explaining how you reflowed it for
+    each while keeping it the same design.
+deliverable:
+  en: >-
+    A committed reusable template plus a design adapted consistently across several formats.
+    Portfolio piece #26.
+questions:
+  - id: templates
+    prompt: {en: "What are design templates for?"}
+    guidance: {en: "Reusable layouts where you swap content (only the headline/image changes) — producing many consistent pieces fast and letting non-designers reuse the brand."}
+  - id: adapt
+    prompt: {en: "How do you adapt a design across formats?"}
+    guidance: {en: "By reflowing it for each size/ratio (square, story, banner) — re-laying out so each is well-composed — not just stretching one layout, while keeping the same elements, colours and message."}
+  - id: scale
+    prompt: {en: "Why do templates and adaptation matter?"}
+    guidance: {en: "Real digital design is many pieces across many formats (a campaign); templates and adaptation give efficiency (produce a lot without redrawing) and consistency (one unified look) at scale."}
+rubric:
+  en:
+    - "Reusable template created (swap content, consistent layout)"
+    - "One design adapted across several formats by reflowing (not stretching)"
+    - "Everything consistent (same elements/colours/message; recognisably one design)"
+    - "One design in three formats shown and reflow explained; template and adaptations committed"
+licence: CC-BY-SA-4.0

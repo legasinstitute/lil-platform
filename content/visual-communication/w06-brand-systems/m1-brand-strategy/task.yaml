@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Define a brand's foundations (purpose/value, personality, audience, what makes it distinct)
+    and connect them to visual direction (type, colour, style that express them), explaining how
+    designing from meaning differs from designing from taste — taking one personality trait and
+    showing the specific visual decisions it drives.
+deliverable:
+  en: >-
+    A committed set of brand foundations and the visual direction they imply, designed from
+    meaning. Portfolio piece #16.
+questions:
+  - id: foundations
+    prompt: {en: "What are a brand's foundations?"}
+    guidance: {en: "Its purpose/value, personality (what it's like as a person — a few adjectives), audience, and what makes it distinct — what the brand stands for, before the visuals."}
+  - id: drive
+    prompt: {en: "How do foundations drive visuals?"}
+    guidance: {en: "They give every visual choice a reason rooted in meaning — e.g. a trustworthy, down-to-earth brand points to sturdy type and grounded colour — so type, colour and style express the brand."}
+  - id: meaning
+    prompt: {en: "Why design from meaning, not taste?"}
+    guidance: {en: "Choices rooted in the brand's meaning make the identity coherent, appropriate and defensible; taste-based choices are arbitrary and can't be justified or kept consistent."}
+rubric:
+  en:
+    - "Brand foundations defined (purpose/value, personality, audience, distinctiveness)"
+    - "Foundations connected to visual direction (type, colour, style)"
+    - "How designing from meaning differs from taste explained"
+    - "One trait's specific visual decisions shown; foundations and direction committed"
+licence: CC-BY-SA-4.0

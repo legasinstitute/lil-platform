@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Extend your logo into identity basics: logo variations (primary, simplified, one-colour,
+    reversed), the brand's colours and typography (as the brand's own), and the beginnings of a
+    consistent visual language (how the elements combine coherently) — showing your brand
+    elements applied to two different things (e.g. a card and a post) and explaining what makes
+    them coherent.
+deliverable:
+  en: >-
+    A committed set of brand identity basics (logo variations, colours, typography, visual
+    language) that is coherent. Portfolio piece #14.
+questions:
+  - id: identity
+    prompt: {en: "How is a brand identity more than a logo?"}
+    guidance: {en: "It's the coherent visual system a brand uses everywhere — logo and its variations, colours, typography and a consistent visual language — not just one mark."}
+  - id: variations
+    prompt: {en: "Why does a logo need variations?"}
+    guidance: {en: "Different contexts need different versions (primary, simplified/icon, one-colour, reversed for dark backgrounds) so the brand works everywhere while staying recognisable."}
+  - id: coherence
+    prompt: {en: "Why is coherence the point?"}
+    guidance: {en: "So everything the brand produces (card, poster, post) looks unmistakably like that brand — consistent use of the elements is what makes a brand recognisable and trusted."}
+rubric:
+  en:
+    - "Logo extended into identity basics (variations: primary, simplified, one-colour, reversed)"
+    - "Brand colours and typography defined (as the brand's own)"
+    - "Consistent visual language begun (elements combine coherently)"
+    - "Elements applied to two things and coherence explained; identity basics and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Colour theory basics", url: "https://www.interaction-design.org/literature/topics/color-theory", note: "Colour theory."}
+  - {title: "Colour harmonies", url: "https://www.canva.com/colors/color-wheel/", note: "Harmonies."}
+  - {title: "Colour contrast/accessibility", url: "https://webaim.org/articles/contrast/", note: "Accessible colour."}

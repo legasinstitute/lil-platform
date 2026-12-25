@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Type set for excellent readability (headline + body)"
+  - "Size, leading, measure, tracking, alignment controlled appropriately"
+  - "Typographic detail attended to (real quotes, dashes, consistent spacing)"
+  - "Before/after shown and changes explained; set type and note committed"
+rubric:
+  - {criterion: "Type set for excellent readability (headline + body)", weight: 25}
+  - {criterion: "Size, leading, measure, tracking, alignment controlled appropriately", weight: 25}
+  - {criterion: "Typographic detail attended to (real quotes, dashes, consistent spacing)", weight: 25}
+  - {criterion: "Before/after shown and changes explained; set type and note committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Piece designed for a specific communication goal and audience"
+  - "Message clear (unmistakable), compelling (right tone/imagery/type) and appropriate (fits audience)"
+  - "Design judged by whether it communicates (ideally audience-tested)"
+  - "Key message stated and shown made unmistakable; piece and evaluation committed"
+rubric:
+  - {criterion: "Piece designed for a specific communication goal and audience", weight: 25}
+  - {criterion: "Message clear (unmistakable), compelling (right tone/imagery/type) and appropriate (fits audience)", weight: 25}
+  - {criterion: "Design judged by whether it communicates (ideally audience-tested)", weight: 25}
+  - {criterion: "Key message stated and shown made unmistakable; piece and evaluation committed", weight: 25}

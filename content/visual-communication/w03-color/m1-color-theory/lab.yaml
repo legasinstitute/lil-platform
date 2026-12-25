@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Harmonious palette built using a colour harmony"
+  - "Colour meaning/emotion used purposefully (cultural variation noted)"
+  - "Contrast and accessibility ensured (legible text; not colour-alone)"
+  - "Harmony, a meaning choice, and a contrast check shown; palette and rationale committed"
+rubric:
+  - {criterion: "Harmonious palette built using a colour harmony", weight: 25}
+  - {criterion: "Colour meaning/emotion used purposefully (cultural variation noted)", weight: 25}
+  - {criterion: "Contrast and accessibility ensured (legible text; not colour-alone)", weight: 25}
+  - {criterion: "Harmony, a meaning choice, and a contrast check shown; palette and rationale committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a small set of clear, consistent icons in vector (Inkscape — clear, simple,
+    consistent style/weight) and a simple vector illustration or graphic in the same visual
+    style, ensuring the set is cohesive (one visual voice) — showing your icon set and
+    explaining what makes it consistent and why an icon that needs a label has failed.
+deliverable:
+  en: >-
+    A committed cohesive set of custom vector icons plus a simple illustration in one visual
+    style. Portfolio piece #20.
+questions:
+  - id: icons
+    prompt: {en: "What makes a good icon (set)?"}
+    guidance: {en: "Clear (instantly recognisable — one that needs a label has failed), simple (reduced to essentials), and consistent as a set (same style, weight, size, visual language)."}
+  - id: illustration
+    prompt: {en: "Why make simple vector illustration?"}
+    guidance: {en: "Custom illustrations and graphics give a design a distinctive look stock images can't; even simple vector shapes in a consistent style add personality and cohesion."}
+  - id: voice
+    prompt: {en: "Why make your own assets?"}
+    guidance: {en: "Custom icons and graphics give a design its own cohesive visual voice rather than a generic found-asset look — a valuable, creative skill that makes work distinctive."}
+rubric:
+  en:
+    - "Clear, consistent icon set designed in vector (clear, simple, consistent)"
+    - "Simple vector illustration/graphic created in the same style"
+    - "Set is cohesive (one visual voice)"
+    - "Consistency explained and why a label-needing icon has failed; icons and illustration committed"
+licence: CC-BY-SA-4.0

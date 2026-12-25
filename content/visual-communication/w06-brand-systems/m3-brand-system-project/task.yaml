@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver a complete brand identity system: brand foundations, a refined logo and variations,
+    a full colour system and typography, a graphic/visual style, documented in proper brand
+    guidelines (reproducible by anyone), and shown applied across real collateral (several
+    mockups: card, letterhead, poster, social, signage) — coherent, documented and applied —
+    showing two very different pieces of collateral that are unmistakably the same brand, tied
+    back to its foundations.
+deliverable:
+  en: >-
+    A committed complete brand identity system (foundations to guidelines to applied collateral)
+    — a professional-grade, coherent brand. Portfolio piece #18.
+questions:
+  - id: complete
+    prompt: {en: "What does a complete brand identity system include?"}
+    guidance: {en: "Brand foundations, a refined logo and variations, a colour system and typography, a graphic style, documented guidelines, and the brand applied across real collateral — a brand done end to end."}
+  - id: threeproperties
+    prompt: {en: "What must the system be?"}
+    guidance: {en: "Coherent (unmistakably one brand, grounded in its foundations), documented (reproducible by anyone via guidelines), and applied (shown working on real collateral)."}
+  - id: flagship
+    prompt: {en: "Why is a complete brand system a flagship deliverable?"}
+    guidance: {en: "It's the fullest expression of identity design and a major portfolio centrepiece — exactly the kind of comprehensive, professional work that wins clients and jobs."}
+rubric:
+  en:
+    - "Complete brand identity system delivered (foundations, logo + variations, colour, type, graphic style)"
+    - "Documented in proper guidelines (reproducible by anyone)"
+    - "Applied across real collateral (card, letterhead, poster, social, signage)"
+    - "Two different pieces shown as one brand, tied to foundations; complete system committed"
+licence: CC-BY-SA-4.0

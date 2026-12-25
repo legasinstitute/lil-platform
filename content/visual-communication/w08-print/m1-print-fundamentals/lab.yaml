@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Print setup correct (bleed, margins/safe area, document size)"
+  - "CMYK colour and 300 DPI resolution used appropriately"
+  - "Print-ready file prepared (PDF with bleed, CMYK, fonts embedded/outlined)"
+  - "Bleed explained (and failure without it) and CMYK vs RGB explained; print-ready file committed"
+rubric:
+  - {criterion: "Print setup correct (bleed, margins/safe area, document size)", weight: 25}
+  - {criterion: "CMYK colour and 300 DPI resolution used appropriately", weight: 25}
+  - {criterion: "Print-ready file prepared (PDF with bleed, CMYK, fonts embedded/outlined)", weight: 25}
+  - {criterion: "Bleed explained (and failure without it) and CMYK vs RGB explained; print-ready file committed", weight: 25}

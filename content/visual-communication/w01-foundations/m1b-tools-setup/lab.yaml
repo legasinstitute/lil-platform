@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Inkscape and GIMP set up and navigated (canvas, tools, layers)"
+  - "Vector-vs-raster distinction and when to use each explained"
+  - "First simple graphic produced (e.g. in Inkscape)"
+  - "Vector vs raster scaling shown and why it matters for logos; file and note committed"
+rubric:
+  - {criterion: "Inkscape and GIMP set up and navigated (canvas, tools, layers)", weight: 25}
+  - {criterion: "Vector-vs-raster distinction and when to use each explained", weight: 25}
+  - {criterion: "First simple graphic produced (e.g. in Inkscape)", weight: 25}
+  - {criterion: "Vector vs raster scaling shown and why it matters for logos; file and note committed", weight: 25}

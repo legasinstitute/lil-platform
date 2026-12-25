@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a type-led piece (typographic poster, quote design, title treatment, or type-driven
+    layout) where the type carries both the message (right typefaces/feeling) and the aesthetic
+    (scale, contrast, arrangement, hierarchy from type), executed with typographic craft (well
+    set, attention to detail) — explaining how your type choices and arrangement carry the
+    message with no reliance on images.
+deliverable:
+  en: >-
+    A committed type-led design piece where typography carries message and aesthetic, executed
+    with craft. Portfolio piece #6.
+questions:
+  - id: typeled
+    prompt: {en: "What is a type-led design?"}
+    guidance: {en: "A piece where typography is the main event — poster, quote design, title treatment, type-driven layout — so the type choices, setting and arrangement are essentially the whole design."}
+  - id: carry
+    prompt: {en: "How does type carry message and aesthetic?"}
+    guidance: {en: "The right typefaces convey the content and feeling (message), and scale, contrast, arrangement and hierarchy built from type make it look good (aesthetic) — without relying on imagery."}
+  - id: test
+    prompt: {en: "Why is a type-led piece a demanding test?"}
+    guidance: {en: "With type as the hero there's nowhere to hide; the piece succeeds or fails on typographic skill alone — so a strong one proves genuine, highly-valued typographic ability."}
+rubric:
+  en:
+    - "Type-led piece designed (poster/quote/title/type-layout)"
+    - "Type carries both message (typefaces/feeling) and aesthetic (scale, contrast, arrangement)"
+    - "Executed with typographic craft (well set, detailed)"
+    - "How type carries the message without images explained; piece and note committed"
+licence: CC-BY-SA-4.0
