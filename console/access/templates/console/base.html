@@ -14,7 +14,7 @@
     <nav aria-label="Main">
       <a href="/">Dashboard</a>
       {% for item in nav_items %}<a href="{% url item.url %}">{{ item.label }}</a>{% endfor %}
-      {% if is_owner %}<a href="{% url 'roles' %}">Roles</a><a href="{% url 'queue' %}">Queue</a>{% endif %}
+      {% if is_owner %}<a href="{% url 'roles' %}">Roles</a><a href="{% url 'settings' %}">Settings</a><a href="{% url 'queue' %}">Queue</a>{% endif %}
     </nav>
     <div class="who">
       <span class="whoami">{{ person.name }}{% if is_owner %} <span class="tag owner">Owner</span>{% endif %}</span>

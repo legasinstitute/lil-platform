@@ -49,6 +49,10 @@ urlpatterns = [
     path("roles/", views.roles, name="roles"),
     path("analytics/", views.analytics_view, name="analytics"),
     path("audit/", views.audit_log, name="audit"),
+    path("settings/", views.settings_list, name="settings"),
+    path("settings/save/", views.setting_save, name="setting_save"),
+    path("settings/<str:key>/delete/", views.setting_delete, name="setting_delete"),
+
     path("queue/", views.queue, name="queue"),
     path("queue/<int:pk>/retry/", views.queue_retry, name="queue_retry"),
 

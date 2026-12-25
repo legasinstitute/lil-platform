@@ -860,3 +860,48 @@ class ConsoleAnalyticsViewTests(TestCase):
         self.assertContains(r, "online-safety")
         self.assertContains(r, "Freetown Jan")
         self.assertContains(r, "2026-11")
+
+
+class ConsoleSettingsUITests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command("seed_roles")
+
+    def _login(self, owner=False, perm=None):
+        u, p = make_person(owner=owner)
+        if perm:
+            Grant.objects.create(person=p, permission=perm)
+        self.client.force_login(u)
+        return u, p
+
+    def test_requires_settings_perm(self):
+        self._login()
+        self.assertEqual(self.client.get("/settings/").status_code, 404)
+
+    def test_owner_can_view(self):
+        self._login(owner=True)
+        self.assertEqual(self.client.get("/settings/").status_code, 200)
+
+    def test_add_and_update_setting(self):
+        from access.models import ConsoleSetting
+        self._login(perm="console.settings.edit")
+        self.client.post("/settings/save/", {"key": "analytics_embed_url", "value": "https://x"})
+        s = ConsoleSetting.objects.get(key="analytics_embed_url")
+        self.assertEqual(s.value, "https://x")
+        self.client.post("/settings/save/", {"key": "analytics_embed_url", "value": "https://y"})
+        s.refresh_from_db()
+        self.assertEqual(s.value, "https://y")
+        self.assertTrue(AuditEntry.objects.filter(action="console.settings.save").exists())
+
+    def test_blank_key_rejected(self):
+        from access.models import ConsoleSetting
+        self._login(perm="console.settings.edit")
+        self.client.post("/settings/save/", {"key": "", "value": "x"})
+        self.assertEqual(ConsoleSetting.objects.count(), 0)
+
+    def test_delete_setting(self):
+        from access.models import ConsoleSetting
+        self._login(perm="console.settings.edit")
+        ConsoleSetting.objects.create(key="flag", value="1")
+        self.client.post("/settings/flag/delete/")
+        self.assertFalse(ConsoleSetting.objects.filter(key="flag").exists())
