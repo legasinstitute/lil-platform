@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Evaluate a real product (app or website) against usability heuristics (e.g. Nielsen's 10):
+    work through its key tasks, identify usability problems (which heuristic, where, severity,
+    why it hurts users), and communicate the findings clearly and constructively (problem,
+    impact, suggested fix) — analysing the single most severe problem in depth.
+deliverable:
+  en: >-
+    A committed heuristic evaluation report of a real product, with problems tied to heuristics,
+    severity, impact and fixes. Portfolio piece #3.
+questions:
+  - id: heuristics
+    prompt: {en: "What is a heuristic evaluation?"}
+    guidance: {en: "A structured assessment of a product's usability against established principles (e.g. Nielsen's 10 heuristics), identifying where it violates them and how that hurts users."}
+  - id: identify
+    prompt: {en: "What makes a usability problem well-reported?"}
+    guidance: {en: "Naming which heuristic it violates, where it occurs, how severe it is, and why it's a problem for users — grounded in principle, not just opinion."}
+  - id: criticaleye
+    prompt: {en: "Why does a designer need this critical eye?"}
+    guidance: {en: "You can't improve a design until you can objectively see what works and what doesn't; principled, constructive diagnosis is the foundation of all design improvement."}
+rubric:
+  en:
+    - "Real product evaluated against usability heuristics"
+    - "Problems identified (heuristic, location, severity, user impact)"
+    - "Findings communicated clearly and constructively (problem, impact, fix)"
+    - "Most severe problem analysed in depth; report committed"
+licence: CC-BY-SA-4.0

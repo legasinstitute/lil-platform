@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Typography in UI", url: "https://www.nngroup.com/articles/typography-terms-ux/", note: "Type in UI."}
+  - {title: "Colour in UI / accessibility", url: "https://www.nngroup.com/articles/color-enhance-design/", note: "Purposeful colour."}
+  - {title: "Whitespace / spacing", url: "https://www.nngroup.com/articles/whitespace/", note: "Spacing."}

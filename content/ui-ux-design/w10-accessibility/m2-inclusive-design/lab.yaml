@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Inclusive design principles applied (full range of human diversity)"
+  - "Who the design might exclude recognised and why (connection, language, age, device, situation, culture)"
+  - "Designed to include them; benefit to broader user base explained"
+  - "One excluded group identified with an including change; analysis committed"
+rubric:
+  - {criterion: "Inclusive design principles applied (full range of human diversity)", weight: 25}
+  - {criterion: "Who the design might exclude recognised and why (connection, language, age, device, situation, culture)", weight: 25}
+  - {criterion: "Designed to include them; benefit to broader user base explained", weight: 25}
+  - {criterion: "One excluded group identified with an including change; analysis committed", weight: 25}

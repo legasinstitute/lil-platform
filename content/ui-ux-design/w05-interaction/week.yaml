@@ -1,0 +1,5 @@
+id: w05-interaction
+title: {en: "W5 Interaction design (weeks 9-10)"}
+missions: [m1-interaction, m2-microinteractions, m3-interaction-project]
+check: week-check.yaml
+module_proof: true

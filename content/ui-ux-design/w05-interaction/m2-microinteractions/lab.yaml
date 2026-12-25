@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Purposeful microinteractions/transitions designed"
+  - "Motion used to aid understanding (change, attention, screen relationships)"
+  - "Subtle, fast, meaningful; gratuitous animation avoided"
+  - "One microinteraction's purpose explained (helps not decorates); designs committed"
+rubric:
+  - {criterion: "Purposeful microinteractions/transitions designed", weight: 25}
+  - {criterion: "Motion used to aid understanding (change, attention, screen relationships)", weight: 25}
+  - {criterion: "Subtle, fast, meaningful; gratuitous animation avoided", weight: 25}
+  - {criterion: "One microinteraction's purpose explained (helps not decorates); designs committed", weight: 25}

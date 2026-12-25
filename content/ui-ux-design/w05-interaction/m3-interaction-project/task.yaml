@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design the complete interaction layer for your product: feedback and all states (loading,
+    empty, error, success) for every key screen, and purposeful microinteractions/motion where
+    they aid understanding and delight, keeping everything usable and purposeful (no gratuitous
+    behaviour) — showing how the most interaction-heavy screen's full behaviour serves real use.
+deliverable:
+  en: >-
+    A committed complete interaction and state design for the whole product, making it feel
+    responsive and alive while staying purposeful. Portfolio piece #15.
+questions:
+  - id: layer
+    prompt: {en: "What is the interaction layer?"}
+    guidance: {en: "Feedback for every action, all states for every screen, and purposeful motion across the whole product — how the product behaves everywhere, not just how its ideal-case screens look."}
+  - id: realuse
+    prompt: {en: "Why does it matter for real use?"}
+    guidance: {en: "Real use is full of waiting, empty data, errors and actions needing confirmation; designing the whole interaction layer makes the product feel responsive and alive in those real conditions, not just in a static mockup."}
+  - id: purposeful
+    prompt: {en: "Why keep it purposeful?"}
+    guidance: {en: "Every behaviour, state and animation should serve the user (clarity, feedback, confidence); gratuitous behaviour harms usability, so purpose is what keeps the rich interaction helpful."}
+rubric:
+  en:
+    - "Complete interaction layer designed (feedback + all states for every key screen)"
+    - "Purposeful microinteractions/motion added where they aid understanding/delight"
+    - "Everything usable and purposeful (no gratuitous behaviour)"
+    - "Most interaction-heavy screen's behaviour shown serving real use; design committed"
+licence: CC-BY-SA-4.0

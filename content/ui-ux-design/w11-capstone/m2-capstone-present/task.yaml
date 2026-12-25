@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone as a professional case study: problem and users, process,
+    design, key decisions and why (grounded in evidence — research, patterns, testing — not
+    taste), testing and improvement, accessibility/inclusion, and outcome; defend it under
+    questioning (why decisions, how you know it works, trade-offs, what you'd change) with
+    evidence and reasoning — presenting the evidence and reasoning for your single biggest
+    design decision as you would in an interview.
+deliverable:
+  en: >-
+    A committed professional case study plus a delivered or recorded defence, grounding every
+    key decision in evidence and answering hard questions. Capstone deliverable, part 2.
+questions:
+  - id: casestudy
+    prompt: {en: "What goes in a design case study?"}
+    guidance: {en: "The problem and users (research-grounded), your process, the design, the key decisions and why, the testing and improvement, accessibility/inclusion, and the outcome — the whole evidenced story."}
+  - id: evidence
+    prompt: {en: "Why ground decisions in evidence, not taste?"}
+    guidance: {en: "Design decisions defended with research, patterns and testing are credible and professional; 'because I liked it' is not — critique and interviews demand evidence and reasoning."}
+  - id: career
+    prompt: {en: "Why is presenting and defending so important?"}
+    guidance: {en: "Design work is only as strong as your ability to communicate and defend it; a strong, well-defended case study is the single most important thing in getting hired and winning buy-in."}
+rubric:
+  en:
+    - "Case study crafted (problem/users, process, design, decisions, testing, accessibility, outcome)"
+    - "Every key decision grounded in evidence (research, patterns, testing), not taste"
+    - "Defended under questioning (why, how you know, trade-offs, what you'd change) with evidence"
+    - "Biggest decision's evidence/reasoning presented as in an interview; delivered and committed"
+licence: CC-BY-SA-4.0

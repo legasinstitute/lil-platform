@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build an interactive prototype of your product's key flows in Figma: link screens and add
+    interactions so it's realistic enough to test (key flows work, responds to taps, feels like
+    the product), including relevant states/transitions from your interaction design —
+    explaining why an interactive prototype is essential for usability testing versus static
+    screens.
+deliverable:
+  en: >-
+    A committed interactive prototype (link) of the product's key flows, realistic enough to
+    test and demonstrate. Portfolio piece #22.
+questions:
+  - id: prototype
+    prompt: {en: "What is an interactive prototype?"}
+    guidance: {en: "A clickable version of a design where users can move through the flows as if it were a real product, built by linking screens and adding interactions — no code."}
+  - id: realistic
+    prompt: {en: "What makes a prototype good enough to test?"}
+    guidance: {en: "The key flows work, it responds to taps and feels like using the product — realistic enough that users can genuinely try it and reveal problems a static mockup can't."}
+  - id: why
+    prompt: {en: "Why are prototypes essential?"}
+    guidance: {en: "For usability testing (users can actually try the flows, revealing real problems) and communication (showing stakeholders and developers how the product should work, far better than describing it)."}
+rubric:
+  en:
+    - "Interactive prototype of key flows built in Figma (screens linked, interactions added)"
+    - "Realistic enough to test (flows work, responds to taps, feels like the product)"
+    - "Relevant states/transitions from interaction design included"
+    - "Why a prototype beats static screens for testing explained; prototype committed"
+licence: CC-BY-SA-4.0

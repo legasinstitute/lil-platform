@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NN/g — interaction design", url: "https://www.nngroup.com/topic/interaction-design/", note: "Interaction layer."}
+  - {title: "States + feedback", url: "https://www.nngroup.com/articles/empty-state-interface-design/", note: "All states."}
+  - {title: "Purposeful motion", url: "https://www.nngroup.com/articles/animation-purpose-ux/", note: "Meaningful motion."}

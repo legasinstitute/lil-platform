@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce the complete structure and flows for your product: a validated information
+    architecture (structure, labels, navigation) and user flows for all its key tasks (with
+    alternates and errors), coherent end to end (structure supports flows; flows cover the
+    brief's key tasks) and validated against users' mental models — tracing one key task from
+    the brief through the IA and flow end to end.
+deliverable:
+  en: >-
+    A committed complete structure-and-flows package (validated IA + key-task flows with
+    alternates/errors) forming the product's coherent skeleton. Portfolio piece #9.
+questions:
+  - id: skeleton
+    prompt: {en: "What is the structure-and-flows skeleton?"}
+    guidance: {en: "The IA (how the product is organised) plus the user flows (how users move through it to their goals) — defining how the whole product fits together and works before any visual design."}
+  - id: coherent
+    prompt: {en: "What makes it coherent end to end?"}
+    guidance: {en: "The structure supports the flows, the flows cover the key tasks the brief identified, and users can get where they need — the whole product works as a system, not isolated screens."}
+  - id: foundation
+    prompt: {en: "Why get this right before visual design?"}
+    guidance: {en: "Everything designed next hangs on this skeleton; a sound structure gives the detailed design a foundation, while a wrong one can't be fixed by any amount of visual polish."}
+rubric:
+  en:
+    - "Complete validated IA and user flows (all key tasks, alternates/errors) produced"
+    - "Coherent end to end (structure supports flows; flows cover brief's tasks)"
+    - "Structure validated against users' mental models"
+    - "One brief task traced through IA and flow end to end; package committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w04-wireframing
+title: {en: "W4 Wireframing and low-fidelity (weeks 7-8)"}
+missions: [m1-wireframing, m2-layout-patterns, m3-wireframe-project]
+check: week-check.yaml
+module_proof: true

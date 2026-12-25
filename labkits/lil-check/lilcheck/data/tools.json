@@ -399,6 +399,17 @@
     ]
    }
   },
+  "ui-ux-design": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "figma",
+    "git",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "web-development": {
    "before_week_1": [
     "labkit-essentials",
@@ -489,6 +500,12 @@
    "verify": "fail2ban-client --version",
    "version_re": "v?([0-9.]+)",
    "winget": "use WSL2 (Ubuntu)"
+  },
+  "figma": {
+   "name": "Figma account",
+   "purpose": "design and prototype user interfaces (industry-standard UI/UX tool, free for individuals)",
+   "verify": null,
+   "web": "Create a free account at figma.com (free Starter plan, works in the browser). No install needed; optionally install the desktop app."
   },
   "firefox": {
    "apt": "snap install firefox (preinstalled on Ubuntu)",

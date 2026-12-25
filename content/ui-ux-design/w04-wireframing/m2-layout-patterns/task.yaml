@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Apply established UI patterns well in your designs: choose the right pattern for the
+    content/task, design layouts that serve the task (important things prominent, clear primary
+    action, prioritised content), and follow convention for standard interactions while
+    innovating only where it genuinely helps — explaining one place you followed a pattern and
+    one where you deviated, with reasoning.
+deliverable:
+  en: >-
+    A committed set of pattern-based, task-serving screen designs with a rationale for pattern
+    choices. Portfolio piece #11.
+questions:
+  - id: patterns
+    prompt: {en: "Why use established UI patterns?"}
+    guidance: {en: "They're standard solutions users already understand, so the design is usable immediately and you don't waste effort reinventing solved problems."}
+  - id: rightpattern
+    prompt: {en: "How do you choose and lay out a pattern?"}
+    guidance: {en: "Pick the pattern that suits the content and task (list vs cards vs table), and lay it out so the important thing is prominent with a clear primary action and prioritised content."}
+  - id: convention
+    prompt: {en: "When follow convention vs innovate?"}
+    guidance: {en: "Follow convention for standard interactions users expect (e.g. navigation); innovate only where the problem is genuinely new and it demonstrably helps users — novelty for its own sake hurts usability."}
+rubric:
+  en:
+    - "Established UI patterns used appropriately (right pattern for content/task)"
+    - "Layouts serve the task (prominence, clear primary action, prioritised content)"
+    - "Convention followed for standard interactions; innovation only where it helps"
+    - "A followed pattern and a deviation explained; designs committed"
+licence: CC-BY-SA-4.0

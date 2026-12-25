@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run a complete test-and-iterate cycle on your product: a proper usability test with
+    representative users and realistic tasks, synthesis and prioritisation of findings,
+    iteration to fix the priority problems (addressing causes), and a clear demonstration of
+    improvement (re-test or before/after showing each fix solves a real problem) — summarising
+    the top problems found, what you changed, and the evidence the product improved.
+deliverable:
+  en: >-
+    A committed complete test-and-iterate cycle showing the product measurably improved from
+    real user evidence. Portfolio piece #27.
+questions:
+  - id: cycle
+    prompt: {en: "What is the test-and-iterate cycle?"}
+    guidance: {en: "Test with real users, synthesise and prioritise findings, iterate to fix priority problems (addressing causes), and demonstrate the improvement — the essence of user-centered design."}
+  - id: evidence
+    prompt: {en: "Why ground changes in user behaviour?"}
+    guidance: {en: "So the product improves because of real user data, not the designer's opinion or ego; evidence-based iteration is what makes design reliably better."}
+  - id: portfolio
+    prompt: {en: "Why is a complete cycle so compelling in a portfolio?"}
+    guidance: {en: "It proves you make products that actually work for people — you test, listen and improve on evidence — which is exactly what the field values in a designer."}
+rubric:
+  en:
+    - "Proper usability test run (representative users, realistic tasks)"
+    - "Findings synthesised and prioritised; design iterated to fix priority problems (causes)"
+    - "Improvement demonstrated (re-test or before/after showing fixes solve real problems)"
+    - "Whole cycle summarised (problems, changes, improvement evidence); cycle committed"
+licence: CC-BY-SA-4.0

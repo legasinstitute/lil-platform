@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NN/g — user flows / journeys", url: "https://www.nngroup.com/articles/journey-mapping-101/", note: "Flows and journeys."}
+  - {title: "Flow design", url: "https://www.interaction-design.org/literature/topics/user-flow", note: "User flows."}
+  - {title: "Error path design", url: "https://www.nngroup.com/articles/error-message-guidelines/", note: "Handling errors."}

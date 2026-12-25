@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NN/g — visual design", url: "https://www.nngroup.com/topic/visual-design/", note: "Visual design."}
+  - {title: "Design consistency", url: "https://www.nngroup.com/articles/consistency-and-standards/", note: "Consistent product."}
+  - {title: "UI portfolio work", url: "https://www.nngroup.com/articles/ux-portfolios/", note: "Portfolio-quality design."}

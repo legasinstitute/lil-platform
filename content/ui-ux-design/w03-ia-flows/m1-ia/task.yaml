@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design and validate the information architecture for your product: structure and group
+    content/features and label them grounded in how users think (from research, not internal org
+    structure), design navigation, and validate the structure with users (e.g. card sorting) —
+    explaining one labelling or grouping choice you changed based on how users actually think.
+deliverable:
+  en: >-
+    A committed IA (structure/site map), labels and validation findings for your product,
+    grounded in users' mental models. Portfolio piece #7.
+questions:
+  - id: ia
+    prompt: {en: "What is information architecture?"}
+    guidance: {en: "The organisation and structure of a product's content and features — how things are grouped, labelled and navigated — so users can find what they need and know where they are."}
+  - id: mentalmodel
+    prompt: {en: "Why ground IA in how users think?"}
+    guidance: {en: "So the structure matches users' mental models (how they expect things grouped and named), not the company's internal org; mismatched IA makes things impossible to find."}
+  - id: cardsort
+    prompt: {en: "What does card sorting do?"}
+    guidance: {en: "It shows how users themselves group and name items, validating (or correcting) your structure against their mental model rather than your assumptions."}
+rubric:
+  en:
+    - "IA designed (structure, grouping, labels)"
+    - "Grounded in how users think (research), not internal org structure"
+    - "Navigation designed; structure validated with users (card sorting)"
+    - "A user-driven labelling/grouping change explained; IA and findings committed"
+licence: CC-BY-SA-4.0

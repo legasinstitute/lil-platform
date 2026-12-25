@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Make your product genuinely accessible and inclusive: meet key WCAG guidelines (contrast,
+    labels, structure, targets, no colour-only meaning), remove the exclusions you identified
+    (design for the groups you'd have left out), verify the improvements concretely (contrast
+    ratios, label coverage, target sizes), and document what you did — listing the specific
+    fixes made and the verification for each.
+deliverable:
+  en: >-
+    A committed accessible and inclusive version of the product, verified and documented.
+    Portfolio piece #30.
+questions:
+  - id: accessibleinclusive
+    prompt: {en: "What does making a product accessible and inclusive involve?"}
+    guidance: {en: "Meeting key WCAG guidelines (contrast, labels, structure, targets) and removing the exclusions identified — so it works for the full range of real users, not an imagined average one."}
+  - id: verify
+    prompt: {en: "Why verify the improvements concretely?"}
+    guidance: {en: "Accessibility is only real if checked — measured contrast ratios, label coverage, target sizes — not just claimed; verification is what makes the accessibility genuine and defensible."}
+  - id: capability
+    prompt: {en: "Why is this a valued capability?"}
+    guidance: {en: "It's a professional responsibility (often legally required) and, for products serving diverse populations, reaches more people; demonstrating verifiable accessibility/inclusion is increasingly required in the field."}
+rubric:
+  en:
+    - "Product meets key WCAG guidelines (contrast, labels, structure, targets, no colour-only meaning)"
+    - "Identified exclusions removed (designed for left-out groups)"
+    - "Improvements verified concretely (contrast ratios, label coverage, target sizes)"
+    - "Specific fixes and their verification listed; accessible/inclusive product and docs committed"
+licence: CC-BY-SA-4.0

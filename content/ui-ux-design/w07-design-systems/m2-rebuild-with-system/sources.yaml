@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Design system documentation", url: "https://www.nngroup.com/articles/design-systems-101/", note: "Documenting systems."}
+  - {title: "Component guidelines", url: "https://help.figma.com/hc/en-us/articles/360039238753-Guide-to-components", note: "Using components."}
+  - {title: "Developer handoff", url: "https://help.figma.com/hc/en-us/articles/360040028114-Guide-to-Dev-Mode", note: "Handoff."}

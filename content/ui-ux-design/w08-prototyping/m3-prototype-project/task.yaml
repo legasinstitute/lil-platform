@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver a full interactive prototype of your product: all key flows clickable end to end,
+    realistic content, states/interactions rendered, built from your hi-fi design-system
+    screens, polished and robust (feels real, journeys work, no derailing dead-ends) — ready to
+    test and present — giving it to someone and noting one thing their attempt to use it
+    revealed.
+deliverable:
+  en: >-
+    A committed full, realistic, interactive prototype of the whole product, ready for usability
+    testing and presentation. Portfolio piece #24.
+questions:
+  - id: full
+    prompt: {en: "What is a full interactive prototype?"}
+    guidance: {en: "The closest thing to the real product without code — all key flows clickable end to end, realistic content, states and interactions rendered, built from the hi-fi design-system screens, polished and robust."}
+  - id: purpose
+    prompt: {en: "What is the prototype for?"}
+    guidance: {en: "Testing with users (making the design tangible and testable) and presenting to stakeholders (showing exactly how the product works) — the deliverable that connects design to validation."}
+  - id: portfolio
+    prompt: {en: "Why is it a portfolio centrepiece?"}
+    guidance: {en: "It shows a working product experience, not just static screens — strong evidence of design ability that lets anyone actually use what you designed."}
+rubric:
+  en:
+    - "Full interactive prototype delivered (all key flows clickable end to end)"
+    - "Realistic content; states/interactions rendered; built from hi-fi systemised screens"
+    - "Polished and robust (feels real, journeys work, no derailing dead-ends)"
+    - "One thing a person's use attempt revealed noted; full prototype committed"
+licence: CC-BY-SA-4.0

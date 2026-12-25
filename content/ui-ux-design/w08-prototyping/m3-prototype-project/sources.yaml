@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Figma prototyping guide", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", note: "Full prototypes."}
+  - {title: "Prototypes 101", url: "https://www.nngroup.com/articles/prototypes-101/", note: "Prototype as deliverable."}
+  - {title: "UX portfolio prototypes", url: "https://www.nngroup.com/articles/ux-portfolios/", note: "Portfolio prototypes."}

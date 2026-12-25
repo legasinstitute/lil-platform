@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain what UX and UI design are (with a concrete example distinguishing them), describe
+    the user-centered design process (research to iterate), and explain the user-centered
+    mindset (users and goals over personal taste) and why it matters — describing one UX and one
+    UI aspect of a product you use.
+deliverable:
+  en: >-
+    A committed explainer of UX vs UI, the design process and the user-centered mindset, with a
+    real product example. Portfolio piece #1.
+questions:
+  - id: uxvsui
+    prompt: {en: "What's the difference between UX and UI?"}
+    guidance: {en: "UX is how the product works for the person (the whole experience, whether they achieve their goal easily); UI is the visible interactive surface (screens, buttons, layout, type, colour). Linked but distinct."}
+  - id: process
+    prompt: {en: "What is the user-centered design process?"}
+    guidance: {en: "Research, define, ideate, design, prototype, test, iterate — understanding real users and needs, designing to meet them, and testing with users, looping back to improve."}
+  - id: mindset
+    prompt: {en: "What is the user-centered mindset and why does it matter?"}
+    guidance: {en: "Deciding based on what works for users (evidenced by research and testing), not on personal taste; it's what makes design solve real problems rather than decorate screens."}
+rubric:
+  en:
+    - "UX vs UI explained with a concrete example"
+    - "User-centered design process described (research to iterate)"
+    - "User-centered mindset explained and why it matters"
+    - "One UX and one UI aspect of a real product described; explainer committed"
+licence: CC-BY-SA-4.0

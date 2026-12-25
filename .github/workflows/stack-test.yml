@@ -85,16 +85,16 @@ jobs:
             done
           done
           q() { docker compose exec -T postgres psql -U postgres -d moodle -tAc "$1"; }
-          test "$(q "SELECT COUNT(*) FROM mdl_course WHERE idnumber IN ('ai-for-everyone','computing-core','data-analysis','digital-essentials','grc-privacy','it-support','online-safety','productivity-office','security-operations','web-development','mobile-development','software-testing','data-science-ml','ai-engineering','cloud-devops','game-development','networking','linux-administration','application-security','digital-forensics','offensive-security','fintech-payments','embedded-iot')")" = 23
-          test "$(q "SELECT COUNT(*) FROM mdl_page")" = 683
-          test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 315
+          test "$(q "SELECT COUNT(*) FROM mdl_course WHERE idnumber IN ('ai-for-everyone','computing-core','data-analysis','digital-essentials','grc-privacy','it-support','online-safety','productivity-office','security-operations','web-development','mobile-development','software-testing','data-science-ml','ai-engineering','cloud-devops','game-development','networking','linux-administration','application-security','digital-forensics','offensive-security','fintech-payments','embedded-iot','ui-ux-design')")" = 24
+          test "$(q "SELECT COUNT(*) FROM mdl_page")" = 716
+          test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 316
           test "$(q "SELECT COUNT(*) FROM mdl_quiz WHERE sumgrades = 0")" = 0
-          echo "23 courses, 683 pages, 315 quizzes, all quizzes have questions"
+          echo "24 courses, 716 pages, 316 quizzes, all quizzes have questions"
       - name: Learner entry points (site home, self enrolment, sign-up redirect)
         working-directory: deploy
         run: |
           out=$(docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_site.php 2>&1); echo "$out"
-          echo "$out" | grep -q "23 courses step by step"
+          echo "$out" | grep -q "24 courses step by step"
           seq=$(docker compose exec -T -u www-data moodle php -r 'define("CLI_SCRIPT", true); require "/var/www/moodle/config.php"; echo $DB->count_records_select("course_modules", $DB->sql_like("availability", ":a"), ["a" => "%\"cm\":-1%"]), " ", $DB->count_records("enrol", ["enrol" => "self", "status" => 0]);')
           echo "activities waiting for the previous one / open self-enrolment instances: $seq"
           test "$(echo $seq | cut -d" " -f1)" -gt 100 && test "$(echo $seq | cut -d" " -f2)" = "0"

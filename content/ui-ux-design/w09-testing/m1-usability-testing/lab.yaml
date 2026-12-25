@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Usability test planned (representative users, realistic tasks, learning goals)"
+  - "Run with discipline (tasks given, then watched quietly — no leading/helping)"
+  - "Real usability problems identified (hesitation, errors, confusion, failure)"
+  - "Why staying quiet matters (what helping hides) explained; plan and problems committed"
+rubric:
+  - {criterion: "Usability test planned (representative users, realistic tasks, learning goals)", weight: 25}
+  - {criterion: "Run with discipline (tasks given, then watched quietly — no leading/helping)", weight: 25}
+  - {criterion: "Real usability problems identified (hesitation, errors, confusion, failure)", weight: 25}
+  - {criterion: "Why staying quiet matters (what helping hides) explained; plan and problems committed", weight: 25}

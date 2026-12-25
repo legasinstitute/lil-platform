@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Accessibility fundamentals and key WCAG guidelines learned (contrast, targets, labels, structure, language)"
+  - "Designing for diverse abilities (vision, motor, cognitive) explained"
+  - "Why accessibility is a responsibility and better for everyone explained"
+  - "One screen's contrast checked against WCAG; write-up with examples committed"
+rubric:
+  - {criterion: "Accessibility fundamentals and key WCAG guidelines learned (contrast, targets, labels, structure, language)", weight: 25}
+  - {criterion: "Designing for diverse abilities (vision, motor, cognitive) explained", weight: 25}
+  - {criterion: "Why accessibility is a responsibility and better for everyone explained", weight: 25}
+  - {criterion: "One screen's contrast checked against WCAG; write-up with examples committed", weight: 25}

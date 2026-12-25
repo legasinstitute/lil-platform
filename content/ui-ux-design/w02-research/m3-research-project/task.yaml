@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a complete research-grounded design brief for a real, useful product you'll design:
+    do real (even small) user research, synthesise it into personas, needs and a sharp problem,
+    and write a brief (who it's for, the problem, user goals, constraints) all genuinely
+    grounded in evidence (every user claim traceable to research) and focused — showing the
+    research evidence behind one design goal.
+deliverable:
+  en: >-
+    A committed research-to-brief package (research, personas, needs, problem, goals,
+    constraints) grounding a real design project in evidence. Portfolio piece #6.
+questions:
+  - id: foundation
+    prompt: {en: "Why start a project with a research-grounded brief?"}
+    guidance: {en: "It sets the project on solid, evidenced ground so everything designed next is user-centered from the outset — the difference between design that works and design that only looks good."}
+  - id: grounded
+    prompt: {en: "What makes the brief genuinely grounded?"}
+    guidance: {en: "Every claim about users is traceable to actual research, not assumption; the problem and goals are focused and evidenced, not a vague wish-list."}
+  - id: goals
+    prompt: {en: "Why define user goals and success?"}
+    guidance: {en: "So design decisions can be judged against what users need to achieve — giving the project a clear, evidenced target rather than subjective taste."}
+rubric:
+  en:
+    - "Real useful product chosen; real research done"
+    - "Synthesised into personas, needs and a sharp problem"
+    - "Design brief written (users, problem, goals, constraints) grounded in evidence"
+    - "Research behind one goal shown; complete brief package committed"
+licence: CC-BY-SA-4.0

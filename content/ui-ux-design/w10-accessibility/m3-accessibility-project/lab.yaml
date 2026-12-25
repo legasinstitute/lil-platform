@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Product meets key WCAG guidelines (contrast, labels, structure, targets, no colour-only meaning)"
+  - "Identified exclusions removed (designed for left-out groups)"
+  - "Improvements verified concretely (contrast ratios, label coverage, target sizes)"
+  - "Specific fixes and their verification listed; accessible/inclusive product and docs committed"
+rubric:
+  - {criterion: "Product meets key WCAG guidelines (contrast, labels, structure, targets, no colour-only meaning)", weight: 25}
+  - {criterion: "Identified exclusions removed (designed for left-out groups)", weight: 25}
+  - {criterion: "Improvements verified concretely (contrast ratios, label coverage, target sizes)", weight: 25}
+  - {criterion: "Specific fixes and their verification listed; accessible/inclusive product and docs committed", weight: 25}

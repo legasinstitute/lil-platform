@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "User flows mapped for key tasks"
+  - "Designed to reach the goal smoothly (fewest steps, logical order)"
+  - "Alternate and error paths handled (failures, decisions, edge cases)"
+  - "One flow's error/alternate paths shown and justified; flows committed"
+rubric:
+  - {criterion: "User flows mapped for key tasks", weight: 25}
+  - {criterion: "Designed to reach the goal smoothly (fewest steps, logical order)", weight: 25}
+  - {criterion: "Alternate and error paths handled (failures, decisions, edge cases)", weight: 25}
+  - {criterion: "One flow's error/alternate paths shown and justified; flows committed", weight: 25}

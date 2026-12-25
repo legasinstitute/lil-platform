@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Inclusive design principles", url: "https://www.microsoft.com/design/inclusive/", note: "Inclusive design."}
+  - {title: "NN/g — inclusive design", url: "https://www.nngroup.com/articles/inclusive-design/", note: "Designing without exclusion."}
+  - {title: "Designing for low-bandwidth/global", url: "https://www.nngroup.com/articles/designing-for-slow-connections/", note: "Diverse contexts."}

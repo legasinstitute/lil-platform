@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Interactive prototype of key flows built in Figma (screens linked, interactions added)"
+  - "Realistic enough to test (flows work, responds to taps, feels like the product)"
+  - "Relevant states/transitions from interaction design included"
+  - "Why a prototype beats static screens for testing explained; prototype committed"
+rubric:
+  - {criterion: "Interactive prototype of key flows built in Figma (screens linked, interactions added)", weight: 25}
+  - {criterion: "Realistic enough to test (flows work, responds to taps, feels like the product)", weight: 25}
+  - {criterion: "Relevant states/transitions from interaction design included", weight: 25}
+  - {criterion: "Why a prototype beats static screens for testing explained; prototype committed", weight: 25}

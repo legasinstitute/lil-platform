@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Map user flows for your product's key tasks: design them to reach the goal smoothly (fewest
+    necessary steps, logical order) and handle alternate and error paths (failures, decision
+    points, edge cases) — taking one flow and showing its error/alternate paths and why handling
+    them matters for real users.
+deliverable:
+  en: >-
+    A committed set of user flows for the product's key tasks, including alternate and error
+    paths. Portfolio piece #8.
+questions:
+  - id: flow
+    prompt: {en: "What is a user flow and why design it?"}
+    guidance: {en: "The sequence of steps to complete a task; designing flows ensures the product works end to end (the user can reach the goal smoothly), not just as isolated screens."}
+  - id: smooth
+    prompt: {en: "What makes a flow well-designed?"}
+    guidance: {en: "It reaches the goal with the fewest necessary steps in a logical order, each step clear — efficient and obvious rather than convoluted."}
+  - id: errorpaths
+    prompt: {en: "Why handle alternate and error paths?"}
+    guidance: {en: "Real users hit failures, decision points and edge cases; a flow that only handles the happy path breaks in reality, so handling these is essential for a product that actually works."}
+rubric:
+  en:
+    - "User flows mapped for key tasks"
+    - "Designed to reach the goal smoothly (fewest steps, logical order)"
+    - "Alternate and error paths handled (failures, decisions, edge cases)"
+    - "One flow's error/alternate paths shown and justified; flows committed"
+licence: CC-BY-SA-4.0

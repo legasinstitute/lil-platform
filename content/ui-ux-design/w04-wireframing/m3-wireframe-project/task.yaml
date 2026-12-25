@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Wireframe your whole product's key journeys end to end: all screens for the main flows,
+    working together as coherent journeys with sound patterns and hierarchy, then get early
+    feedback (users/peers) and iterate to fix flow/layout problems — describing one problem
+    early feedback revealed and how you fixed it before any visual design.
+deliverable:
+  en: >-
+    A committed end-to-end set of wireframes for the whole product, validated by early feedback
+    and iteration. Portfolio piece #12.
+questions:
+  - id: wholeproduct
+    prompt: {en: "Why wireframe the whole product end to end?"}
+    guidance: {en: "To work out the complete experience — structure, content and flows — at low fidelity before any visual investment, proving the whole thing works as coherent journeys."}
+  - id: feedback
+    prompt: {en: "Why get early feedback on wireframes?"}
+    guidance: {en: "Low fidelity invites honest feedback and is cheap to change; fixing flow and layout problems now, before polish, is far cheaper than fixing them in a finished visual design."}
+  - id: validated
+    prompt: {en: "What's the value of a validated low-fi product?"}
+    guidance: {en: "You know the structure, content and flows work before spending effort on visuals, so visual design builds on a sound, tested foundation rather than guesses."}
+rubric:
+  en:
+    - "Whole product's key journeys wireframed end to end"
+    - "Screens work together as coherent journeys with sound patterns/hierarchy"
+    - "Early feedback gathered; iterated to fix flow/layout problems"
+    - "A feedback-driven fix (pre-visual) described; end-to-end wireframes committed"
+licence: CC-BY-SA-4.0

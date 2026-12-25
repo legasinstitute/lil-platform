@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NN/g — analysing test findings", url: "https://www.nngroup.com/articles/usability-test-report/", note: "Synthesising findings."}
+  - {title: "Prioritising problems", url: "https://www.nngroup.com/articles/prioritize-ux-of-features/", note: "Prioritisation."}
+  - {title: "Design iteration", url: "https://www.nngroup.com/articles/design-iteration-brings-powerful-results/", note: "Iterating."}

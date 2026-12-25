@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete interaction layer designed (feedback + all states for every key screen)"
+  - "Purposeful microinteractions/motion added where they aid understanding/delight"
+  - "Everything usable and purposeful (no gratuitous behaviour)"
+  - "Most interaction-heavy screen's behaviour shown serving real use; design committed"
+rubric:
+  - {criterion: "Complete interaction layer designed (feedback + all states for every key screen)", weight: 25}
+  - {criterion: "Purposeful microinteractions/motion added where they aid understanding/delight", weight: 25}
+  - {criterion: "Everything usable and purposeful (no gratuitous behaviour)", weight: 25}
+  - {criterion: "Most interaction-heavy screen's behaviour shown serving real use; design committed", weight: 25}

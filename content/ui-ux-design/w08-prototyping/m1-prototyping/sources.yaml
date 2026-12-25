@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Figma — prototyping", url: "https://help.figma.com/hc/en-us/articles/360040314193-Guide-to-prototyping-in-Figma", note: "Prototyping in Figma."}
+  - {title: "NN/g — prototyping", url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/", note: "Prototype fidelity."}
+  - {title: "Prototyping for testing", url: "https://www.nngroup.com/articles/prototyping/", note: "Why prototype."}

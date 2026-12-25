@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "UI design patterns", url: "https://www.nngroup.com/articles/ui-design-patterns/", note: "Established patterns."}
+  - {title: "Jakob's law (conventions)", url: "https://lawsofux.com/jakobs-law/", note: "Following convention."}
+  - {title: "Designing for the task", url: "https://www.nngroup.com/articles/task-analysis/", note: "Task-serving layouts."}

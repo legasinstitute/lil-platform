@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Interaction Design Foundation — UX basics", url: "https://www.interaction-design.org/literature", note: "What UX/UI are."}
+  - {title: "Nielsen Norman Group — UX definitions", url: "https://www.nngroup.com/articles/definition-user-experience/", note: "UX vs UI."}
+  - {title: "Design thinking process", url: "https://www.nngroup.com/articles/design-thinking/", note: "The design process."}

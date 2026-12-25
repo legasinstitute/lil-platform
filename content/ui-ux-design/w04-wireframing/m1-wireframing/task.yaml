@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Wireframe your product's key screens (from your flows) at low fidelity: focus on layout,
+    content and hierarchy (no colour/fonts/polish), and iterate quickly (try alternatives,
+    refine) — showing two wireframe alternatives for one screen and explaining which you chose
+    and why in terms of the task.
+deliverable:
+  en: >-
+    A committed set of low-fidelity wireframes for the product's key screens, with
+    layout/hierarchy decisions and an iteration example. Portfolio piece #10.
+questions:
+  - id: wireframe
+    prompt: {en: "What is a wireframe?"}
+    guidance: {en: "A low-fidelity screen design (boxes, labels, placeholder content) showing layout, content and hierarchy without colour, fonts, images or polish."}
+  - id: lowfi
+    prompt: {en: "Why work at low fidelity?"}
+    guidance: {en: "It's fast (try many layouts quickly), keeps focus on structure and content over decoration, and is cheap to change — so feedback is honest and iteration is easy."}
+  - id: before
+    prompt: {en: "Why wireframe before visual design?"}
+    guidance: {en: "To work out what a screen should do and contain before how it looks — far cheaper than discovering layout problems after investing in a polished design."}
+rubric:
+  en:
+    - "Key screens wireframed at low fidelity (from flows)"
+    - "Focused on layout, content and hierarchy (no colour/fonts/polish)"
+    - "Iterated quickly (alternatives tried, refined)"
+    - "Two alternatives for one screen compared and justified; wireframes committed"
+licence: CC-BY-SA-4.0

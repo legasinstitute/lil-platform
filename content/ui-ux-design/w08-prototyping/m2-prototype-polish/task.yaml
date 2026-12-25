@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Make your prototype test-ready: use realistic content and data (not placeholder text), cover
+    the paths testing needs (flows to test plus alternates/errors users may hit), and make it
+    robust enough to test (key taps work, no unintended dead-ends) — explaining how placeholder
+    content or a missing path could give misleading usability-test results.
+deliverable:
+  en: >-
+    A committed test-ready prototype (realistic content, needed paths, robust) that will yield
+    honest testing results. Portfolio piece #23.
+questions:
+  - id: realcontent
+    prompt: {en: "Why use realistic content in a prototype?"}
+    guidance: {en: "Placeholder text ('Lorem ipsum', 'Item 1') makes users evaluate differently and hides real problems (like text that's too long); real content makes the test reflect the real product."}
+  - id: paths
+    prompt: {en: "Why cover the paths testing needs?"}
+    guidance: {en: "So the test isn't derailed by a dead-end — the flows you'll test, plus the alternates and error states users might hit, must work for the session to yield useful findings."}
+  - id: honest
+    prompt: {en: "Why does realism matter for test results?"}
+    guidance: {en: "An unrealistic prototype gives misleading results (users confused by placeholders or stuck on unbuilt paths); realism is what makes what you learn reflect the real product."}
+rubric:
+  en:
+    - "Realistic content and data used (not placeholder)"
+    - "Paths testing needs covered (flows to test + alternates/errors)"
+    - "Robust enough to test (key taps work, no unintended dead-ends)"
+    - "How placeholders/missing paths mislead explained; test-ready prototype committed"
+licence: CC-BY-SA-4.0

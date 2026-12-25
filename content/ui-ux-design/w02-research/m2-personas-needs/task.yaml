@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Synthesise your research into something you can design from: find patterns (recurring needs,
+    frustrations, behaviours), create useful personas (realistic key user types with goals,
+    context, frustrations), and define users' needs/goals and a sharp problem definition
+    grounded in research — writing the problem as a 'how might we' question grounded in what you
+    found.
+deliverable:
+  en: >-
+    A committed synthesis: personas, needs/goals and a sharp, research-grounded problem
+    definition. Portfolio piece #5.
+questions:
+  - id: synthesis
+    prompt: {en: "Why synthesise research?"}
+    guidance: {en: "Raw notes aren't designable; synthesis distils patterns into personas, needs and a problem definition — turning insight into a foundation you can actually design from."}
+  - id: personas
+    prompt: {en: "What makes a persona useful?"}
+    guidance: {en: "A concise, realistic portrait of a key user type (goals, context, frustrations) grounded in research, so the team designs for real people rather than a vague 'user'."}
+  - id: problem
+    prompt: {en: "Why define a sharp problem?"}
+    guidance: {en: "A specific, research-grounded problem (e.g. a 'how might we' question) focuses the design on solving something real; a vague ambition leads to unfocused, assumption-driven design."}
+rubric:
+  en:
+    - "Research synthesised (patterns found)"
+    - "Useful personas created (realistic types: goals, context, frustrations)"
+    - "Needs/goals and a sharp, research-grounded problem defined"
+    - "Problem as a 'how might we' grounded in research; synthesis committed"
+licence: CC-BY-SA-4.0

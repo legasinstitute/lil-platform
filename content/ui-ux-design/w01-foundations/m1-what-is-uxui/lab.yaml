@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "UX vs UI explained with a concrete example"
+  - "User-centered design process described (research to iterate)"
+  - "User-centered mindset explained and why it matters"
+  - "One UX and one UI aspect of a real product described; explainer committed"
+rubric:
+  - {criterion: "UX vs UI explained with a concrete example", weight: 25}
+  - {criterion: "User-centered design process described (research to iterate)", weight: 25}
+  - {criterion: "User-centered mindset explained and why it matters", weight: 25}
+  - {criterion: "One UX and one UI aspect of a real product described; explainer committed", weight: 25}

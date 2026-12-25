@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a few purposeful microinteractions/transitions for your product: use motion to aid
+    understanding (show change, guide attention, relate screens), keeping them subtle, fast and
+    meaningful and avoiding gratuitous animation — explaining one microinteraction's purpose
+    (what it clarifies or confirms) and why it helps rather than decorates.
+deliverable:
+  en: >-
+    A committed set of purposeful microinteractions/transitions with rationale, aiding
+    understanding without gratuitous animation. Portfolio piece #14.
+questions:
+  - id: micro
+    prompt: {en: "What are microinteractions?"}
+    guidance: {en: "Small, focused interface moments (toggling a switch, an item appearing, a field validating) that, done well, aid understanding, give feedback and add delight."}
+  - id: motion
+    prompt: {en: "How should motion be used?"}
+    guidance: {en: "To help — show what changed, guide attention, relate screens, confirm actions — subtly and fast, not to decorate or slow the user down."}
+  - id: gratuitous
+    prompt: {en: "Why avoid gratuitous animation?"}
+    guidance: {en: "Excessive or slow animation harms usability and annoys users; good motion is subtle, fast and meaningful, staying out of the user's way while making the product feel polished."}
+rubric:
+  en:
+    - "Purposeful microinteractions/transitions designed"
+    - "Motion used to aid understanding (change, attention, screen relationships)"
+    - "Subtle, fast, meaningful; gratuitous animation avoided"
+    - "One microinteraction's purpose explained (helps not decorates); designs committed"
+licence: CC-BY-SA-4.0

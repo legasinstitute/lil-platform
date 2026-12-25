@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NN/g — prototyping fidelity", url: "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/", note: "Low-fi end to end."}
+  - {title: "Design iteration", url: "https://www.nngroup.com/articles/design-iteration-brings-powerful-results/", note: "Iterating on feedback."}
+  - {title: "Wireflows", url: "https://www.nngroup.com/articles/wireflows/", note: "Screens as journeys."}

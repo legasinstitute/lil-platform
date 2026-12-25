@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Whole product designed to high fidelity (all key screens, consistent)"
+  - "Visual fundamentals applied; strict consistency; real content"
+  - "States and interactions rendered visually; attractive and usable"
+  - "Hero screen presented (attractive and usable) explained; complete visual design committed"
+rubric:
+  - {criterion: "Whole product designed to high fidelity (all key screens, consistent)", weight: 25}
+  - {criterion: "Visual fundamentals applied; strict consistency; real content", weight: 25}
+  - {criterion: "States and interactions rendered visually; attractive and usable", weight: 25}
+  - {criterion: "Hero screen presented (attractive and usable) explained; complete visual design committed", weight: 25}

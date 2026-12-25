@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Product's screens rebuilt from components and tokens (one-offs replaced)"
+  - "Product now truly consistent (built from the system as source of truth)"
+  - "System documented (components, tokens, usage rules) for others/future"
+  - "One guideline explained (prevents misuse); rebuilt product and docs committed"
+rubric:
+  - {criterion: "Product's screens rebuilt from components and tokens (one-offs replaced)", weight: 25}
+  - {criterion: "Product now truly consistent (built from the system as source of truth)", weight: 25}
+  - {criterion: "System documented (components, tokens, usage rules) for others/future", weight: 25}
+  - {criterion: "One guideline explained (prevents misuse); rebuilt product and docs committed", weight: 25}
