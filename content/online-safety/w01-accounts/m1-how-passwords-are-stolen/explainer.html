@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long would your password hold?</title>
+<meta name="claude:search" content="An interactive step-through security lesson in a flat, bold-outlined illustration style on a warm paper grid. A defender figure keeps a password in a locked box while an attacker figure's computers fire a stream of guesses; outlined pills show possible passwords, guesses per second and time to crack, updating each step as length and attacker scale change. Has a step rail, replay and auto-play, keyboard control and a you'll-learn checklist. A brute-force / password-strength teaching widget.">
+<style>
+  :root{
+    --paper:#f4ece0;--paper-2:#efe5d6;--ink:#1d1a16;--ink-soft:#6a6052;
+    --teal:#2bb3a8;--teal-d:#17857c;--coral:#ff7a5c;--coral-d:#e85f40;--gold:#e9b949;
+    --slate:#2d3252;--ok:#4bbf87;--card:#fffdf8;--line:#1d1a16;
+    --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --serif:"Fraunces",Georgia,serif;--sans:"Atkinson Hyperlegible",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  }
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box} html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.45;
+    -webkit-font-smoothing:antialiased}
+  .shell{max-width:1140px;margin:0 auto;padding:22px 18px 46px;
+    display:grid;grid-template-columns:1fr 322px;grid-template-areas:"head head" "stage side" "rail side";gap:16px}
+  @media (max-width:880px){.shell{grid-template-columns:1fr;grid-template-areas:"head" "stage" "rail" "side"}}
+
+  header{grid-area:head}
+  .crumb{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);font-weight:600;margin:0 0 6px}
+  .crumb b{color:var(--teal-d)}
+  h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,4vw,2.25rem);margin:0 0 5px;line-height:1.05}
+  .sub{color:var(--ink-soft);margin:0 0 12px;font-size:1.02rem;max-width:60ch}
+  .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-family:var(--mono);font-size:.72rem;font-weight:700;border:2px solid var(--line);border-radius:999px;
+    padding:4px 11px;background:var(--card);display:inline-flex;gap:6px;align-items:center}
+  .tag.t1{background:#e7f6f3} .tag.t2{background:#fdeee8} .tag.t3{background:#fbf3dc}
+
+  /* STAGE */
+  .stage{grid-area:stage;background:var(--paper-2);border:2.5px solid var(--line);border-radius:18px;
+    overflow:hidden;position:relative;
+    background-image:linear-gradient(#1d1a1608 1px,transparent 1px),linear-gradient(90deg,#1d1a1608 1px,transparent 1px);
+    background-size:27px 27px}
+  .counters{display:flex;gap:10px;padding:14px 14px 0;flex-wrap:wrap}
+  .ct{background:var(--card);border:2.5px solid var(--line);border-radius:12px;padding:8px 13px;min-width:150px;flex:1;
+    box-shadow:3px 3px 0 #1d1a1612}
+  .ct .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.03em;color:var(--ink-soft);font-weight:700;display:flex;gap:6px;align-items:center}
+  .ct .v{font-family:var(--mono);font-weight:700;font-size:clamp(1.05rem,2.4vw,1.45rem);margin-top:2px;letter-spacing:-.01em}
+  .ct.attack .v{color:var(--coral-d)} .ct.hold .v{color:var(--teal-d)} .ct.weak .v{color:#c98a00}
+  svg.scene{display:block;width:100%;height:auto}
+
+  /* RAIL (steps) */
+  .rail{grid-area:rail;background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 #1d1a1610}
+  .rail-top{display:flex;gap:8px;align-items:center;margin-bottom:11px;flex-wrap:wrap}
+  .btn{font:inherit;font-weight:800;border:2.5px solid var(--line);border-radius:11px;padding:7px 15px;cursor:pointer;
+    background:var(--teal);color:#06231f;box-shadow:3px 3px 0 var(--line);transition:transform .05s,box-shadow .05s}
+  .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--line)}
+  .btn.ghost{background:var(--card);color:var(--ink)}
+  .btn:disabled{opacity:.4;cursor:default;box-shadow:none;transform:none}
+  .hint{margin-left:auto;font-family:var(--mono);font-size:.66rem;color:var(--ink-soft)}
+  .track{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px}
+  .node{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:70px;
+    background:none;border:0;font:inherit;color:inherit;padding:2px}
+  .node .ring{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--line);display:grid;place-items:center;
+    font-family:var(--mono);font-size:.74rem;font-weight:700;color:var(--ink-soft);background:var(--card)}
+  .node .cap{font-size:.67rem;color:var(--ink-soft);text-align:center;line-height:1.15;max-width:76px}
+  .node.on .ring{background:var(--teal);color:#06231f}
+  .node.on .cap{color:var(--ink);font-weight:700}
+  .node.seen .ring{background:#cdeee8}
+
+  /* SIDE */
+  .side{grid-area:side;display:flex;flex-direction:column;gap:14px}
+  .narr{background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:18px;box-shadow:4px 4px 0 #1d1a1610}
+  .narr .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px}
+  .narr .step{font-family:var(--mono);color:var(--ink-soft);font-size:.74rem;font-weight:700}
+  .narr .kind{font-family:var(--mono);font-size:.66rem;font-weight:700;border:2px solid var(--line);border-radius:999px;padding:2px 9px;background:var(--paper-2)}
+  .narr h2{font-family:var(--serif);font-weight:600;font-size:1.28rem;margin:0 0 9px;line-height:1.12}
+  .narr p{margin:0;font-size:.98rem;color:#3c362e}
+  .learn{background:var(--card);border:2.5px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:4px 4px 0 #1d1a1610}
+  .learn h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.03em;color:var(--ink-soft);margin:0 0 9px;font-weight:700}
+  .learn ul{margin:0;padding:0}
+  .learn li{list-style:none;padding:5px 0 5px 28px;position:relative;font-size:.92rem;color:var(--ink-soft)}
+  .learn li::before{content:"";position:absolute;left:0;top:5px;width:18px;height:18px;border:2.5px solid var(--line);border-radius:6px;background:var(--card)}
+  .learn li.on{color:var(--ink)}
+  .learn li.on::before{background:var(--teal)}
+  .learn li.on::after{content:"✓";position:absolute;left:3.5px;top:3px;color:#06231f;font-size:.78rem;font-weight:900}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header>
+    <p class="crumb">Online safety <b>/</b> Passwords <b>/</b> Lesson</p>
+    <h1>How long would your password hold?</h1>
+    <p class="sub">An attacker steals the password file and guesses offline, with no limits. Only one thing decides whether they ever get in.</p>
+    <div class="meta">
+      <span class="tag t1">◷ 8 min read</span>
+      <span class="tag t2">▁▃▅ Beginner</span>
+      <span class="tag t3">≡ 7 steps</span>
+    </div>
+  </header>
+
+  <section class="stage" aria-label="Scene">
+    <div class="counters">
+      <div class="ct" id="c-combos"><div class="k">⬡ POSSIBLE PASSWORDS</div><div class="v">—</div></div>
+      <div class="ct attack" id="c-rate"><div class="k">⚡ GUESSES / SECOND</div><div class="v">—</div></div>
+      <div class="ct" id="c-time"><div class="k">◷ TIME TO CRACK</div><div class="v">—</div></div>
+    </div>
+
+    <svg class="scene" viewBox="0 0 840 440" role="img" aria-label="A defender keeps a password in a locked box while an attacker's computers fire guesses at it">
+      <defs>
+        <style>
+          .o{stroke:#1d1a16;stroke-width:2.6;stroke-linejoin:round}
+          .o2{stroke:#1d1a16;stroke-width:2;stroke-linejoin:round}
+          .lbl{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:13px;fill:#1d1a16}
+          .lblw{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:700;font-size:13px;fill:#6a6052}
+        </style>
+      </defs>
+
+      <!-- subtle floor shadows -->
+      <ellipse cx="150" cy="330" rx="46" ry="11" fill="#1d1a16" opacity=".08"/>
+      <ellipse cx="340" cy="332" rx="62" ry="13" fill="#1d1a16" opacity=".08"/>
+      <ellipse cx="560" cy="332" rx="70" ry="13" fill="#1d1a16" opacity=".08"/>
+      <ellipse cx="720" cy="330" rx="46" ry="11" fill="#1d1a16" opacity=".08"/>
+
+      <!-- DEFENDER -->
+      <g transform="translate(150,232)">
+        <path class="o" d="M-20 92 Q-22 36 0 34 Q22 36 20 92 Z" fill="#2bb3a8"/>
+        <circle class="o" cx="0" cy="18" r="17" fill="#f3d2b0"/>
+        <path class="o2" d="M-17 14 Q-14 -6 0 -7 Q14 -6 17 14 Q10 2 0 2 Q-10 2 -17 14 Z" fill="#3a2f28"/>
+        <circle cx="-6" cy="20" r="2" fill="#1d1a16"/><circle cx="6" cy="20" r="2" fill="#1d1a16"/>
+      </g>
+      <g transform="translate(150,340)"><rect class="o2" x="-38" y="0" width="76" height="26" rx="9" fill="#fffdf8"/><text class="lbl" x="0" y="17" text-anchor="middle">you</text></g>
+
+      <!-- PASSWORD BOX -->
+      <g transform="translate(286,214)">
+        <rect class="o" x="0" y="14" width="108" height="92" rx="12" fill="#cfd4d9"/>
+        <rect class="o2" x="0" y="14" width="108" height="24" rx="12" fill="#e3e7ea"/>
+        <circle class="o" cx="54" cy="66" r="21" fill="#eef1f3"/>
+        <circle class="o2" cx="54" cy="66" r="12" fill="#cfd4d9"/>
+        <line id="dial" class="o2" x1="54" y1="66" x2="54" y2="52" stroke-linecap="round"/>
+        <circle cx="54" cy="66" r="3.2" fill="#1d1a16"/>
+      </g>
+      <!-- password text pill above box -->
+      <g id="pwcard" transform="translate(286,170)">
+        <rect class="o" x="0" y="0" width="108" height="30" rx="9" fill="#fffdf8"/>
+        <text id="pwtext" class="lbl" x="12" y="20" font-size="15">sierra</text>
+      </g>
+      <g transform="translate(286,340)"><rect class="o2" x="-10" y="0" width="128" height="26" rx="9" fill="#fffdf8"/><text class="lbl" x="54" y="17" text-anchor="middle">🔒 your password</text></g>
+
+      <!-- ATTACKER SERVERS -->
+      <g id="servers" transform="translate(500,206)"></g>
+      <g transform="translate(560,340)"><rect class="o2" x="-78" y="0" width="156" height="26" rx="9" fill="#fffdf8"/><text id="attackerLabel" class="lblw" x="0" y="17" text-anchor="middle">the attacker's computer</text></g>
+
+      <!-- guess beam -->
+      <g id="beam"></g>
+
+      <!-- ATTACKER PERSON -->
+      <g transform="translate(720,232)">
+        <path class="o" d="M-20 92 Q-22 36 0 34 Q22 36 20 92 Z" fill="#8a6fe0"/>
+        <circle class="o" cx="0" cy="18" r="17" fill="#f3d2b0"/>
+        <path class="o2" d="M-17 16 Q-16 -8 0 -8 Q16 -8 17 16 Q17 0 0 -2 Q-17 0 -17 16 Z" fill="#241c3a"/>
+        <circle cx="-6" cy="20" r="2" fill="#1d1a16"/><circle cx="6" cy="20" r="2" fill="#1d1a16"/>
+      </g>
+      <g transform="translate(720,340)"><rect class="o2" x="-46" y="0" width="92" height="26" rx="9" fill="#fffdf8"/><text class="lbl" x="0" y="17" text-anchor="middle">the attacker</text></g>
+      <!-- speech bubble -->
+      <g transform="translate(602,148)">
+        <rect class="o" x="0" y="0" width="186" height="34" rx="12" fill="#fdeee8"/>
+        <path class="o2" d="M112 32 L124 50 L140 32 Z" fill="#fdeee8"/>
+        <text class="lbl" x="15" y="22" fill="#c0442a">offline — no lockout</text>
+      </g>
+
+      <text id="verdict" x="420" y="422" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="19" fill="#c0442a"></text>
+    </svg>
+  </section>
+
+  <section class="rail" aria-label="Steps">
+    <div class="rail-top">
+      <button class="btn ghost" id="back">← Back</button>
+      <button class="btn" id="next">Next →</button>
+      <button class="btn ghost" id="replay">↻ Replay</button>
+      <button class="btn ghost" id="play">▶ Auto-play</button>
+      <span class="hint">← → step · R replay · space plays</span>
+    </div>
+    <div class="track" id="track"></div>
+  </section>
+
+  <aside class="side">
+    <div class="narr" aria-live="polite">
+      <div class="top"><span class="step" id="stepno">Step 1 / 7</span><span class="kind">CONCEPT</span></div>
+      <h2 id="ntitle"></h2>
+      <p id="nbody"></p>
+    </div>
+    <div class="learn">
+      <h3>YOU'LL LEARN</h3>
+      <ul id="learn">
+        <li data-i="0">Why only length and variety protect you</li>
+        <li data-i="1">How each character multiplies the work</li>
+        <li data-i="2">Why length beats complexity rules</li>
+        <li data-i="3">How attackers scale guesses cheaply</li>
+        <li data-i="4">How to choose a passphrase that holds</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const SETS={lower:26,lowdig:36,mixed:62,symbols:95};
+  const plural=(r,n)=> n+(Number(r)===1?'':'s');
+  function fmtTime(sec){ if(sec<1)return'instant'; if(sec>3.15e24)return'longer than the universe';
+    const u=[['second',1],['minute',60],['hour',3600],['day',86400],['year',31557600],['century',3155760000],['million years',3.15576e13],['billion years',3.15576e16]];
+    let n='second',d=1; for(const[a,s]of u){if(sec>=s){n=a;d=s;}} const v=sec/d; const r=v>=100?Math.round(v).toLocaleString():(v>=10?v.toFixed(0):v.toFixed(1));
+    return r+' '+(n==='century'?(Number(r)===1?'century':'centuries'):plural(r,n)); }
+  function fmtBig(n){ if(n<1e4)return Math.round(n).toLocaleString(); const e=Math.floor(Math.log10(n)); return '10^'+e+' options'; }
+  function fmtRate(n){ return n>=1e12?(n/1e12)+' trillion':n>=1e9?(n/1e9)+' billion':n>=1e6?(n/1e6)+' million':n.toLocaleString(); }
+
+  const steps=[
+    {pw:'sierra',set:'lower',len:6,rate:1e9,n:1,label:'the attacker\u2019s computer',kind:'SETUP',learn:0,
+      title:'A password in enemy hands',body:'The site was breached, so the attacker holds the scrambled hash of your password. They guess it offline — no limits, no lockout. One modern PC tries about a billion a second.'},
+    {pw:'sierra',set:'lower',len:6,rate:1e9,n:1,label:'the attacker\u2019s computer',kind:'CONCEPT',learn:1,
+      title:'Only size and variety count',body:'They never see your word, only its hash. All that protects you is how many passwords they must try — the alphabet size raised to the length. Six lowercase letters is almost nothing.'},
+    {pw:'sierra24',set:'lowdig',len:8,rate:1e9,n:1,label:'the attacker\u2019s computer',kind:'CONCEPT',learn:1,
+      title:'Make it longer',body:'Two more characters, now letters and digits. Each extra character multiplies the possibilities, so the time to crack leaps — from the very same machine.'},
+    {pw:'Sierra_24!',set:'symbols',len:10,rate:1e9,n:1,label:'the attacker\u2019s computer',kind:'CONCEPT',learn:2,
+      title:'Add the complexity rules',body:'Upper, lower, digit, symbol. It helps — but going from 8 to 10 characters helped more than the symbols did. Length is the bigger lever.'},
+    {pw:'Sierra_24!',set:'symbols',len:10,rate:1e12,n:6,label:'a 1,000-PC botnet',kind:'CONCEPT',learn:3,
+      title:'The attacker scales up',body:'Guessing is cheap to parallelise. Rent a thousand machines and the same password falls a thousand times faster. You cannot out-buy them on speed.'},
+    {pw:'freetown-mango-lantern-77',set:'lowdig',len:25,rate:1e12,n:6,label:'a 1,000-PC botnet',kind:'CONCEPT',learn:4,
+      title:'A passphrase changes everything',body:'Four unrelated words and a number — easy to remember, twenty-five characters long. Even the botnet is buried by the length. This is your biggest lever.'},
+    {pw:'freetown-mango-lantern-77',set:'lowdig',len:25,rate:1e12,n:6,label:'a 1,000-PC botnet',kind:'RECAP',learn:4,
+      title:'What to actually do',body:'Use a long passphrase or a password manager, a different one per site, and turn on two-factor. And remember: this whole race only exists when a site stores passwords badly — strong sites slow every guess on purpose.'},
+  ];
+
+  const el=id=>document.getElementById(id);
+  function tower(x,y,lit){ const dot=lit?'#ff7a5c':'#4bbf87';
+    return `<g transform="translate(${x},${y})">
+      <rect class="o" x="0" y="0" width="42" height="74" rx="8" fill="#2d3252"/>
+      ${[11,31,51].map(o=>`<rect class="o2" x="7" y="${o}" width="28" height="13" rx="3" fill="#3b4068"/>`).join('')}
+      ${[11,31,51].map(o=>`<circle cx="29" cy="${o+6.5}" r="2.8" fill="${dot}" stroke="#1d1a16" stroke-width="1"/>`).join('')}
+      <rect x="11" y="${13}" width="12" height="3" rx="1.5" fill="#6a6f99"/>
+    </g>`; }
+  function renderServers(n){
+    const single=[[38,34]];
+    const cluster=[[72,2],[118,16],[26,16],[72,36],[118,52],[26,52]];
+    const order = n===1 ? single : cluster.slice(0,n);
+    el('servers').innerHTML = order.map(([x,y])=>tower(x,y,n>1)).join('');
+  }
+  function renderBeam(fast){ const N=fast?8:4; let h='';
+    for(let k=0;k<N;k++){ const d=(k/N*(fast?0.5:1.1)).toFixed(2);
+      h+=`<circle r="4" fill="#ff7a5c" stroke="#1d1a16" stroke-width="1.5"><animateMotion dur="${fast?0.75:1.25}s" begin="${d}s" repeatCount="indefinite" path="M512,250 Q410,180 352,252"/><animate attributeName="opacity" values="0;1;1;0" dur="${fast?0.75:1.25}s" begin="${d}s" repeatCount="indefinite"/></circle>`; }
+    el('beam').innerHTML=h; }
+
+  let i=0,timer=null; const seen=new Set(); const track=el('track');
+  const caps=['in enemy hands','size & variety','make it longer','complexity rules','attacker scales up','passphrase wins','what to do'];
+  steps.forEach((s,n)=>{ const b=document.createElement('button'); b.className='node'; b.type='button';
+    b.innerHTML=`<span class="ring">${n+1}</span><span class="cap">${caps[n]}</span>`;
+    b.onclick=()=>{stop();i=n;render();}; track.appendChild(b); });
+  function setC(id,v,cls){ const c=el(id); c.querySelector('.v').textContent=v; c.className='ct'+(cls?' '+cls:''); }
+
+  function render(){
+    const s=steps[i]; seen.add(i);
+    const combos=Math.pow(SETS[s.set],s.len), secs=combos/s.rate/2, fast=secs<86400*30;
+    setC('c-combos',fmtBig(combos));
+    setC('c-rate',fmtRate(s.rate),'attack');
+    setC('c-time',fmtTime(secs),fast?'weak':'hold');
+    el('pwtext').textContent=s.pw;
+    el('pwcard').querySelector('rect').setAttribute('width',Math.max(108,s.pw.length*10+24));
+    renderServers(s.n); el('attackerLabel').textContent=s.label; renderBeam(s.rate>=1e12);
+    el('dial').setAttribute('transform', fast?'rotate(140,54,66)':'rotate(0,54,66)');
+    const v=el('verdict');
+    v.textContent = secs<60?'Cracked almost instantly':secs<86400?'Cracked within a day':secs<3.15e7?'Cracked within a year':secs<3.15e11?'Holds for centuries':'Effectively uncrackable by guessing';
+    v.setAttribute('fill', fast?'#c0442a':'#17857c');
+    el('stepno').textContent='Step '+(i+1)+' / '+steps.length;
+    document.querySelector('.kind').textContent=s.kind;
+    el('ntitle').textContent=s.title; el('nbody').textContent=s.body;
+    document.querySelectorAll('#learn li').forEach(li=>li.classList.toggle('on',Number(li.dataset.i)<=s.learn));
+    el('back').disabled=i===0; el('next').disabled=i===steps.length-1;
+    [...track.children].forEach((b,n)=>{b.classList.toggle('on',n===i);b.classList.toggle('seen',seen.has(n)&&n!==i);});
+  }
+  const go=n=>{if(n>=0&&n<steps.length){i=n;render();}};
+  const stop=()=>{if(timer){clearInterval(timer);timer=null;el('play').textContent='▶ Auto-play';}};
+  el('next').onclick=()=>{stop();go(i+1);}; el('back').onclick=()=>{stop();go(i-1);};
+  el('replay').onclick=()=>{stop();seen.clear();go(0);};
+  el('play').onclick=()=>{ if(timer){stop();} else {el('play').textContent='❚❚ Pause';timer=setInterval(()=>{i>=steps.length-1?stop():go(i+1);},2800);} };
+  addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){stop();go(i+1);} if(e.key==='ArrowLeft'){stop();go(i-1);} if(e.key==='r'||e.key==='R')el('replay').click(); if(e.key===' '){e.preventDefault();el('play').click();} });
+  render();
+})();
+</script>
+</body>
+</html>
