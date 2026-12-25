@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; concepts informed by the references below.
 references:
-  - {title: "Microsoft, AI for Beginners (MIT licence)", url: "https://github.com/microsoft/AI-For-Beginners", use: "concepts only"}
-  - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only"}
+  - {title: "OWASP Top 10 for LLM Applications 2025 — LLM02: Sensitive Information Disclosure", url: "https://genai.owasp.org/llm-top-10/", note: "What you type into a tool can be stored, reviewed, or surface in other outputs."}
+  - {title: "Samsung bans staff AI use after ChatGPT data leak (Bloomberg, May 2023)", url: "https://www.bloomberg.com/news/articles/2023-05-02/samsung-bans-chatgpt-and-other-generative-ai-use-by-staff-after-leak", note: "Engineers pasted source code into ChatGPT; the data could not be retrieved."}
+  - {title: "Cyberhaven — confidential data entering ChatGPT at work (2023)", url: "https://www.cyberhaven.com/blog/4-2-of-workers-have-pasted-company-data-into-chatgpt", note: "A measured share of staff pasted company data into AI tools — the everyday version of the risk."}

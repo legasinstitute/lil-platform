@@ -6,6 +6,15 @@ owner: "AI for Everyone author (to be appointed)"
 review_date: 2027-12-01
 story:
   en: "KFL's managers want every office worker to use AI assistants well and safely. Fatmata Bangura, head of KFL's office in Freetown, asks you to become the team's AI helper: learn what these tools really do, get good results from them, check everything they say, and keep KFL's data and customers safe."
+welcome:
+  en: |-
+    Everyone at work is suddenly using AI — and most of them are using it wrong. They trust answers that are invented, paste customer details into tools that keep them, and send out writing that sounds confident and says nothing. The people who get ahead are not the ones who use AI the most. They are the ones who use it well: who get real results from it, catch its mistakes before anyone else sees them, and keep their organisation's data and customers safe.
+
+    Over four weeks you become your office's trusted AI helper. First you learn what these tools actually are — how a language model predicts text rather than looks up truth, and why that one idea explains almost every mistake it makes. Then you learn to prompt well and improve answers step by step. Then you put AI to real work: writing, research and data — always checking every claim, citation and number yourself. Finally you learn to use it responsibly: protect confidential data, spot unfair results, and say honestly how you used it. You finish by writing a real proposal to your managers.
+
+    How you learn: every lesson starts with a real task from a Freetown office, shows you exactly how it is done, then has you do it with real tools and keep the proof. This is the skill employers are asking for right now — not "knows about AI", but "uses AI well and safely, and I can trust their work".
+
+    AI drafts and suggests. You check and decide. Let's make you the person whose AI work can be trusted.
 outcomes:
   en:
     - "Explain what AI, machine learning and generative AI are, and what they cannot do."

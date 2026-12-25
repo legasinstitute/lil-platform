@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; concepts informed by the references below.
 references:
-  - {title: "Microsoft, AI for Beginners (MIT licence)", url: "https://github.com/microsoft/AI-For-Beginners", use: "concepts only"}
-  - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only"}
+  - {title: "NIST AI Risk Management Framework (AI RMF 1.0)", url: "https://www.nist.gov/itl/ai-risk-management-framework", note: "Framing costs, risks and controls for a proposed AI use (govern, map, measure, manage)."}
+  - {title: "EU AI Act, Article 4 — AI literacy (in force 2 Feb 2025)", url: "https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers", note: "Responsible, accountable use of AI by trained staff — the stance of a good proposal."}
+  - {title: "Mata v. Avianca, Inc. (S.D.N.Y. 2023)", url: "https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc.", note: "Why every claim in a proposal must be sourced and checked, with the date noted."}

@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; concepts informed by the references below.
 references:
-  - {title: "Microsoft, AI for Beginners (MIT licence)", url: "https://github.com/microsoft/AI-For-Beginners", use: "concepts only"}
-  - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only"}
+  - {title: "US EEOC — Assessing Adverse Impact in Software, Algorithms and AI under Title VII (2023)", url: "https://www.eeoc.gov/select-issues-assessing-adverse-impact-software-algorithms-and-artificial-intelligence-used", note: "The four-fifths (80%) rule of thumb applied to AI selection tools, and its limits."}
+  - {title: "EEOC v. iTutorGroup — first US AI hiring-bias settlement ($365,000, 2023)", url: "https://www.eeoc.gov/newsroom/itutorgroup-pay-365000-settle-eeoc-discriminatory-hiring-suit", note: "Software that automatically rejected older applicants; a real adverse-impact case."}
+  - {title: "NIST SP 1270 — Towards a Standard for Identifying and Managing Bias in AI (2022)", url: "https://doi.org/10.6028/NIST.SP.1270", note: "How bias enters AI through data and proxies, and why human review is needed."}

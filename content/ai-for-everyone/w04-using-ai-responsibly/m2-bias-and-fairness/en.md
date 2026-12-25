@@ -24,7 +24,7 @@ AI learns from past data. If the past was unfair, or the data under-represents s
 
 **Check outcomes by group**: for each group, the **selection rate** is the number selected divided by the number who applied. Compare the rates.
 
-**The four-fifths rule of thumb**: if one group's selection rate is less than 80% (four-fifths) of the highest group's rate, that is a warning sign of possible adverse impact (it comes from US employment guidance). It is not proof of discrimination, and passing it is not proof of fairness. It tells you to look closer and to involve people.
+**The four-fifths rule of thumb**: if one group's selection rate is less than 80% (four-fifths) of the highest group's rate, that is a warning sign of possible adverse impact. It comes from the US EEOC's long-standing Uniform Guidelines, and in 2023 the EEOC confirmed it applies to AI hiring tools too. It is not proof of discrimination, and passing it is not proof of fairness. It tells you to look closer and to involve people. The risk is real: in 2023 a tutoring company paid US$365,000 to settle the EEOC's first AI-hiring case, over software set to reject older applicants automatically.
 
 **What to do**: pause automatic decisions, have people review, check which data the tool uses (location may stand in for other things, such as ethnicity or income), and ask the supplier how the tool was tested.
 

@@ -25,7 +25,7 @@ The chatbot told a customer we deliver on Sundays. We don't. How can something t
 That explains both its strengths and its weaknesses:
 
 - It writes fluent, well-organised text, because it has seen a lot of fluent text.
-- It has **no built-in way to check truth**. A sentence that sounds like the training text can be completely false. This is often called a **hallucination**.
+- It has **no built-in way to check truth**. A sentence that sounds like the training text can be completely false. This is often called a **hallucination** (specialists also say *confabulation*, the word NIST uses in its 2024 Generative AI risk profile). In 2023 a New York lawyer filed a court brief full of cases ChatGPT had invented, complete with fake quotes and citations; the court sanctioned him. The writing was flawless. None of the cases existed.
 - It only knows what was in its training text, plus anything you give it in the conversation or that a connected tool looks up.
 
 **Temperature** is a setting that controls how adventurous the next-word choice is. Low temperature: safer, more repetitive. High temperature: more varied, more surprising, more likely to wander.

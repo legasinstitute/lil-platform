@@ -1,5 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; concepts informed by the references below.
 references:
-  - {title: "Microsoft, AI for Beginners (MIT licence)", url: "https://github.com/microsoft/AI-For-Beginners", use: "concepts only"}
-  - {title: "Microsoft, Generative AI for Beginners (MIT licence)", url: "https://github.com/microsoft/generative-ai-for-beginners", use: "concepts only"}
+  - {title: "OpenAI — Prompt engineering guide", url: "https://platform.openai.com/docs/guides/prompt-engineering", note: "Role, clear instructions, context, examples, and asking the model to say when it is unsure."}
+  - {title: "Anthropic — Prompt engineering overview", url: "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview", note: "Being explicit, giving context, and using examples to set the style."}
+  - {title: "Google — Prompting guide for Gemini / Workspace", url: "https://workspace.google.com/learning/content/gemini-prompt-guide", note: "The task-context-format pattern for everyday office prompts."}
