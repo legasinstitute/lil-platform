@@ -1,0 +1,29 @@
+# Hands-on graded task (draft — pending expert sign-off). Demonstrates the task.yaml framework on a
+# real, already-signed-off module. Additive: the module keeps its quiz (check.yaml) for now.
+brief:
+  en: >-
+    Take three real emails from your own inbox (or the three samples in the kit). For each, mark the
+    warning signs — sender address, link destination, urgency, the request, and any attachment — and
+    decide: safe, report, or delete. Then build a one-page "Spot it in seconds" training card your
+    team could pin by their desk.
+deliverable:
+  en: >-
+    A link to your training card (a doc, slide, or image) plus your three marked-up emails (screenshots
+    with your notes). Redact any real personal data first.
+questions:
+  - id: own_hardest
+    prompt: {en: "Which of your three emails was hardest to judge, and which single sign settled it?"}
+    guidance: {en: "Shows they can name a concrete sign (lookalike domain, mismatched sender, urgency) and reason from it, not a gut feeling."}
+  - id: own_link
+    prompt: {en: "Paste one link you checked and explain, reading it right-to-left, what its real destination was."}
+    guidance: {en: "Shows the right-to-left domain reading from the module — the true domain sits just before the first slash."}
+  - id: own_report
+    prompt: {en: "On your training card, what do you tell a colleague to do instead of forwarding a suspicious email?"}
+    guidance: {en: "Report and describe it without the link; never forward the live link to colleagues."}
+rubric:
+  en:
+    - "All three emails marked for sender, links, urgency, request and attachments"
+    - "Link destinations read correctly (true domain identified)"
+    - "Training card is clear, correct, and usable by a non-technical colleague"
+    - "Reporting advice is sound (report + describe, don't forward the link)"
+licence: CC-BY-SA-4.0
