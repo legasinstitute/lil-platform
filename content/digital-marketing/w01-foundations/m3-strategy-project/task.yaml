@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a coherent digital marketing strategy for a real KFL product/service, connecting
+    audience, measurable goals, the funnel stages to address, and the channels/approach —
+    coherent (channels chosen to reach this audience toward these goals, not a random list) —
+    justifying one channel choice by linking it to your audience, a funnel stage and a goal.
+deliverable:
+  en: >-
+    A committed coherent digital marketing strategy (audience, goals, funnel, channels)
+    grounding a real effort. Portfolio piece #3.
+questions:
+  - id: strategy
+    prompt: {en: "What makes a marketing strategy coherent?"}
+    guidance: {en: "Audience, measurable goals, funnel stages and channel choices all connected and justified — channels chosen because they reach this audience toward these goals — not a random list of tactics."}
+  - id: connect
+    prompt: {en: "Why connect channels to audience, funnel and goals?"}
+    guidance: {en: "So each channel earns its place by reaching the right people at the right stage toward a real objective; unconnected channel choices waste effort and can't be judged."}
+  - id: foundation
+    prompt: {en: "Why start with a strategy?"}
+    guidance: {en: "It makes everything built next (content, SEO, social, email, paid, landing pages) serve a clear plan — the difference between marketing that compounds and effort that scatters."}
+rubric:
+  en:
+    - "Marketing strategy produced for a real product/service"
+    - "Audience, measurable goals, funnel stages and channels/approach connected"
+    - "Coherent (channels chosen to reach this audience toward these goals)"
+    - "One channel choice justified via audience/funnel/goal; strategy committed"
+licence: CC-BY-SA-4.0

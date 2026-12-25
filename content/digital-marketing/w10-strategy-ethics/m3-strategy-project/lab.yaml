@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete marketing strategy document produced (audience, goals, channels, funnel, campaign approach)"
+  - "Budget with ROI reasoning and measurement/KPIs included"
+  - "Ethics/privacy commitments included; coherent, accountable and responsible"
+  - "Accountability (budget + KPIs) and responsibility (ethics/privacy) shown connected; document committed"
+rubric:
+  - {criterion: "Complete marketing strategy document produced (audience, goals, channels, funnel, campaign approach)", weight: 25}
+  - {criterion: "Budget with ROI reasoning and measurement/KPIs included", weight: 25}
+  - {criterion: "Ethics/privacy commitments included; coherent, accountable and responsible", weight: 25}
+  - {criterion: "Accountability (budget + KPIs) and responsibility (ethics/privacy) shown connected; document committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "SEO content", url: "https://moz.com/beginners-guide-to-seo", note: "SEO content."}
+  - {title: "Targeting demand", url: "https://ahrefs.com/blog/keyword-research/", note: "Search demand."}
+  - {title: "Helpful content + SEO", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", note: "Valuable + optimised."}

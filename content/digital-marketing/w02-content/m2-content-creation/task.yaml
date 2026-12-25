@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create effective content: write clearly and engagingly in the audience's language (strong
+    headline, hook, value without padding), structure it for online reading (short paragraphs,
+    subheadings, lists, bold key points — scannable), and choose a format that fits the purpose,
+    audience and channel — writing a compelling headline and explaining why headlines matter so
+    much.
+deliverable:
+  en: >-
+    A committed well-written, scannable content piece in a fitting format, with a strong
+    headline. Portfolio piece #5.
+questions:
+  - id: writing
+    prompt: {en: "What makes marketing content effective to read?"}
+    guidance: {en: "Clear, engaging writing in the audience's language with a strong headline (which decides whether people read at all), a hook, and value delivered without padding."}
+  - id: scannable
+    prompt: {en: "Why structure content for scanning?"}
+    guidance: {en: "People scan online rather than read every word; short paragraphs, subheadings, lists and bold key points make content navigable and the value visible even to skimmers — a wall of text loses people."}
+  - id: format
+    prompt: {en: "Why match format to purpose?"}
+    guidance: {en: "Different formats (how-to, listicle, explainer, video, infographic) suit different content, audiences and channels; choosing the right one serves the content and the reader best."}
+rubric:
+  en:
+    - "Clear, engaging content written (strong headline, hook, no padding)"
+    - "Structured for online reading (scannable: short paragraphs, subheadings, lists, bold)"
+    - "Format chosen to fit purpose, audience and channel"
+    - "A compelling headline written and why headlines matter explained; content and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Digital marketing and the funnel explained (awareness to retention)"
+  - "Main channels named with what each does / which stage it serves"
+  - "Why strategy (goals, audience) precedes tactics explained"
+  - "A channel mapped to a funnel stage with reasoning; explainer committed"
+rubric:
+  - {criterion: "Digital marketing and the funnel explained (awareness to retention)", weight: 25}
+  - {criterion: "Main channels named with what each does / which stage it serves", weight: 25}
+  - {criterion: "Why strategy (goals, audience) precedes tactics explained", weight: 25}
+  - {criterion: "A channel mapped to a funnel stage with reasoning; explainer committed", weight: 25}

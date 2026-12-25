@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Integrated campaign delivered (content/SEO, social, email, landing page, planned paid)"
+  - "Integrated across the funnel (awareness to retention); coordinated (consistent message, timing)"
+  - "Tied to one goal and to measurement (KPIs)"
+  - "Channel reinforcement across the funnel and whole-campaign measurement shown; campaign committed"
+rubric:
+  - {criterion: "Integrated campaign delivered (content/SEO, social, email, landing page, planned paid)", weight: 25}
+  - {criterion: "Integrated across the funnel (awareness to retention); coordinated (consistent message, timing)", weight: 25}
+  - {criterion: "Tied to one goal and to measurement (KPIs)", weight: 25}
+  - {criterion: "Channel reinforcement across the funnel and whole-campaign measurement shown; campaign committed", weight: 25}

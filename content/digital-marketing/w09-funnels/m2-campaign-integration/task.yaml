@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design an integrated multi-channel campaign: several channels coordinated around one
+    goal/objective, carrying a consistent core message/offer across channels (adapted per
+    channel) with coordinated timing (channels working in concert) — showing your campaign's
+    core message across two channels and explaining how timing/consistency reinforce it.
+deliverable:
+  en: >-
+    A committed integrated multi-channel campaign design, coordinated and consistent around one
+    goal. Portfolio piece #26.
+questions:
+  - id: integrated
+    prompt: {en: "What is an integrated multi-channel campaign?"}
+    guidance: {en: "Several channels run together, coordinated around one goal and a central message/offer — each playing its role and pointing at the same objective."}
+  - id: consistent
+    prompt: {en: "Why a consistent message across channels?"}
+    guidance: {en: "A consistent core offer/value (adapted per channel) reinforces rather than confuses; someone encountering it on social, then search, then email experiences reinforcement, not a disjointed mess."}
+  - id: timing
+    prompt: {en: "Why coordinate timing?"}
+    guidance: {en: "Channels working in concert (e.g. a launch firing social, email and paid together) multiply impact through reinforcement and create a coherent experience, versus scattered, uncoordinated activity."}
+rubric:
+  en:
+    - "Multi-channel campaign designed, coordinated around one goal"
+    - "Consistent core message/offer carried across channels (adapted per channel)"
+    - "Timing coordinated (channels in concert)"
+    - "Core message across two channels shown and reinforcement explained; campaign design committed"
+licence: CC-BY-SA-4.0

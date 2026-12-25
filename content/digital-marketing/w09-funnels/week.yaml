@@ -1,0 +1,5 @@
+id: w09-funnels
+title: {en: "W9 Funnels and integrated campaigns (weeks 17-18)"}
+missions: [m1-funnel-journey, m2-campaign-integration, m3-funnel-project]
+check: week-check.yaml
+module_proof: true

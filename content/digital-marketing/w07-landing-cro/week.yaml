@@ -1,0 +1,5 @@
+id: w07-landing-cro
+title: {en: "W7 Landing pages and conversion (weeks 13-14)"}
+missions: [m1-landing-pages, m2-cro-testing, m3-landing-project]
+check: week-check.yaml
+module_proof: true

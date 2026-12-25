@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Optimise a page/content for a target keyword applying on-page fundamentals (title tag,
+    headings, content quality, meta description, URL, image alt text, internal links), ensuring
+    the content genuinely satisfies the search intent (quality first) and optimising for readers
+    first, search engines second (no keyword-stuffing) — explaining why writing for readers
+    beats keyword-stuffing for ranking.
+deliverable:
+  en: >-
+    A committed on-page-optimised page/content for a target keyword, serving readers first.
+    Portfolio piece #8.
+questions:
+  - id: onpage
+    prompt: {en: "What are on-page SEO fundamentals?"}
+    guidance: {en: "Title tag (with keyword, compelling), headings (keyword-using, structuring), high-quality relevant content, meta description, clean URL, image alt text, and internal links — the on-page signals that help ranking."}
+  - id: quality
+    prompt: {en: "What's the biggest on-page factor?"}
+    guidance: {en: "High-quality, relevant content that genuinely answers the search intent; thin or off-topic content won't rank no matter how optimised the other signals are."}
+  - id: readersfirst
+    prompt: {en: "Why optimise for readers first?"}
+    guidance: {en: "Modern search rewards content that genuinely satisfies the searcher; keyword-stuffing or writing for robots backfires, so serving the reader is also what ranks."}
+rubric:
+  en:
+    - "Page optimised for a target keyword (title, headings, content, meta, URL, alt, internal links)"
+    - "Content genuinely satisfies the search intent (quality first)"
+    - "Optimised for readers first, no keyword-stuffing"
+    - "Why reader-first beats keyword-stuffing explained; optimised page and note committed"
+licence: CC-BY-SA-4.0

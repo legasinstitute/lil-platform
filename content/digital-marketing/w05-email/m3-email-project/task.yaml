@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver a complete email effort: a list-building offer (ethical opt-in — a lead magnet or
+    compelling reason to subscribe), a broadcast campaign email, and an automated nurture
+    sequence, all permission-based and valuable and designed to move subscribers toward your
+    goal — tracing a new subscriber's journey (opt-in -> nurture -> goal) and showing how each
+    step adds value.
+deliverable:
+  en: >-
+    A committed complete email effort (list-building offer, campaign email, nurture sequence)
+    toward a goal. Portfolio piece #15.
+questions:
+  - id: effort
+    prompt: {en: "What's in a complete email effort?"}
+    guidance: {en: "A list-building offer (ethical opt-in), a broadcast campaign email, and an automated nurture sequence — attracting subscribers, reaching them with campaigns, and nurturing them automatically."}
+  - id: permission
+    prompt: {en: "Why keep it permission-based and valuable?"}
+    guidance: {en: "People who opted in for value engage and trust you; respecting them (permission, relevance, value) is both ethical and what makes email deliver its strong return."}
+  - id: program
+    prompt: {en: "Why is this a real email program?"}
+    guidance: {en: "It uses the audience you own end to end — attract, nurture, reach — toward a goal; it mirrors what email marketers actually deliver, not a single email."}
+rubric:
+  en:
+    - "List-building offer delivered (ethical opt-in: lead magnet / compelling reason)"
+    - "Broadcast campaign email and automated nurture sequence created"
+    - "All permission-based and valuable; designed to move subscribers toward the goal"
+    - "A subscriber journey (opt-in -> nurture -> goal) traced with value at each step; email effort committed"
+licence: CC-BY-SA-4.0

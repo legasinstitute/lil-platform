@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain content marketing (valuable content that attracts vs interrupting with ads), plan
+    content around the audience's real needs (their questions, problems, interests), and create
+    a piece of genuinely valuable content (useful, clear, trustworthy — not disguised
+    advertising) — explaining why content planned around the audience's needs works better than
+    content about yourself.
+deliverable:
+  en: >-
+    A committed piece of genuinely valuable content plus the plan/reasoning behind it. Portfolio
+    piece #4.
+questions:
+  - id: contentmktg
+    prompt: {en: "What is content marketing?"}
+    guidance: {en: "Attracting and retaining an audience with consistently valuable, relevant content that helps them — rather than interrupting with ads — building trust and authority so people find and choose you."}
+  - id: needs
+    prompt: {en: "Why plan content around audience needs?"}
+    guidance: {en: "Content tied to what your audience actually wants to know or solve earns attention and trust; content about yourself doesn't help them, so it doesn't attract or build authority."}
+  - id: value
+    prompt: {en: "What makes content work?"}
+    guidance: {en: "Genuine value — useful, clear, trustworthy help — not thinly-disguised advertising; people engage with and return to content that actually helps them."}
+rubric:
+  en:
+    - "Content marketing explained (valuable content vs interrupting)"
+    - "Content planned around the audience's real needs (questions, problems, interests)"
+    - "A genuinely valuable content piece created (useful, clear, not disguised advertising)"
+    - "Why audience-need content beats self-focused content explained; piece and plan committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Capstone presented to a business (strategy/goals, campaign, budget/ROI, measurement, ethics)"
+  - "Business case made (cost, expected return, how success is judged)"
+  - "Decisions defended under questioning (strategy/spend, how you know, risks, ROI) with reasoning/evidence"
+  - "ROI case presented as to a funder and one spending decision defended; presentation delivered and committed"
+rubric:
+  - {criterion: "Capstone presented to a business (strategy/goals, campaign, budget/ROI, measurement, ethics)", weight: 25}
+  - {criterion: "Business case made (cost, expected return, how success is judged)", weight: 25}
+  - {criterion: "Decisions defended under questioning (strategy/spend, how you know, risks, ROI) with reasoning/evidence", weight: 25}
+  - {criterion: "ROI case presented as to a funder and one spending decision defended; presentation delivered and committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create effective ad(s): compelling copy (clear benefit + call to action) and strong
+    creative, matched to the audience and their intent, and aligned with its targeting and
+    landing page (message match) — showing your ad, its targeting and its landing-page promise
+    and explaining how they match.
+deliverable:
+  en: >-
+    A committed effective ad (copy + creative) matched to audience/intent and aligned with
+    targeting and a landing page. Portfolio piece #17.
+questions:
+  - id: effective
+    prompt: {en: "What makes an ad effective?"}
+    guidance: {en: "Compelling copy (clear value/benefit and call to action), strong relevant creative, and relevance to the targeted audience and their intent — grabbing attention and earning the click/action in seconds."}
+  - id: messagematch
+    prompt: {en: "What is message match and why does it matter?"}
+    guidance: {en: "The targeted people, the ad's promise, and the landing page must all align; if the ad promises X but the page is about Y, people bounce and the spend is wasted."}
+  - id: intent
+    prompt: {en: "Why match the ad to audience and intent?"}
+    guidance: {en: "A search ad should answer the query; a social ad should fit the audience's interests — relevance to who's targeted and what they want is what earns the click and the conversion."}
+rubric:
+  en:
+    - "Effective ad(s) created (compelling copy: benefit + CTA; strong creative)"
+    - "Ad matched to the audience and their intent"
+    - "Ad aligned with its targeting and landing page (message match)"
+    - "Ad, targeting and landing-page promise shown to match; ad(s) and note committed"
+licence: CC-BY-SA-4.0

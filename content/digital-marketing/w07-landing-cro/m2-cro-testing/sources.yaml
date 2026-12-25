@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "CRO basics", url: "https://cxl.com/guides/conversion-optimization/", note: "CRO."}
+  - {title: "A/B testing", url: "https://blog.hubspot.com/marketing/how-to-do-a-b-testing", note: "A/B tests."}
+  - {title: "Evidence-based optimisation", url: "https://cxl.com/blog/ab-testing-guide/", note: "Data over opinion."}

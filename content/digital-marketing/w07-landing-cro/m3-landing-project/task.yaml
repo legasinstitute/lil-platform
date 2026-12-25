@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a real landing page for your goal (focused, clear value proposition, strong CTA,
+    trust, simple form), align it with your traffic sources (message match across
+    ads/content/emails), and set out how you'd optimise it (a conversion hypothesis + A/B test)
+    — explaining how your page is aligned with one traffic source and what you'd A/B test first
+    to improve it.
+deliverable:
+  en: >-
+    A committed real, focused, aligned landing page plus an evidence-based optimisation plan.
+    Portfolio piece #21.
+questions:
+  - id: built
+    prompt: {en: "Why build a real landing page?"}
+    guidance: {en: "It's the tangible conversion point where all your traffic lands and turns into results; a real, focused, persuasive page is the deliverable, not a description."}
+  - id: aligned
+    prompt: {en: "Why align it with traffic sources?"}
+    guidance: {en: "Message match — whoever arrives from an ad, post or email finds what they were promised — prevents bounces; a page misaligned with its sources wastes the traffic driven to it."}
+  - id: conversionpoint
+    prompt: {en: "Why is the landing page so critical?"}
+    guidance: {en: "All the traffic-generating work (content, social, email, paid) is wasted if the page doesn't convert; it's the point where the marketing effort becomes actual leads/customers."}
+rubric:
+  en:
+    - "Real landing page built for the goal (focused, value prop, strong CTA, trust, simple form)"
+    - "Aligned with traffic sources (message match across ads/content/emails)"
+    - "Evidence-based optimisation set out (conversion hypothesis + A/B test)"
+    - "Alignment with one source and first A/B test explained; page and optimisation plan committed"
+licence: CC-BY-SA-4.0

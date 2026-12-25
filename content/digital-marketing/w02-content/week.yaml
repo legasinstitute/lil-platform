@@ -1,0 +1,5 @@
+id: w02-content
+title: {en: "W2 Content marketing (weeks 3-4)"}
+missions: [m1-content-strategy, m2-content-creation, m3-content-project]
+check: week-check.yaml
+module_proof: true

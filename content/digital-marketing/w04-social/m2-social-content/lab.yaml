@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Engaging, platform-appropriate social content created (value/entertaining/conversation)"
+  - "Content calendar built (what, where, when) for consistency"
+  - "Mix balanced (mostly value/engagement, promotion smaller)"
+  - "Why mostly-value beats all-promotion explained with your mix; content and calendar committed"
+rubric:
+  - {criterion: "Engaging, platform-appropriate social content created (value/entertaining/conversation)", weight: 25}
+  - {criterion: "Content calendar built (what, where, when) for consistency", weight: 25}
+  - {criterion: "Mix balanced (mostly value/engagement, promotion smaller)", weight: 25}
+  - {criterion: "Why mostly-value beats all-promotion explained with your mix; content and calendar committed", weight: 25}

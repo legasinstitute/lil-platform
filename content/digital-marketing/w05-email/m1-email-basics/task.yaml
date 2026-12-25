@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain why email marketing is valuable (you own the audience; strong return), how to build
+    a permission-based list ethically (opt-in, value for signing up — never bought/scraped), and
+    create an effective email (subject line, scannable value, one clear call to action,
+    respectful) — explaining why a small permission-based list beats a large bought one and why
+    the subject line matters so much.
+deliverable:
+  en: >-
+    A committed effective email plus a note on ethical list-building and email best practice.
+    Portfolio piece #13.
+questions:
+  - id: own
+    prompt: {en: "Why is email valuable?"}
+    guidance: {en: "You own the audience — unlike social (algorithm-gated) or paid (rented attention), an email list is yours to reach directly — and email consistently delivers strong return."}
+  - id: permission
+    prompt: {en: "Why a permission-based list?"}
+    guidance: {en: "People who opted in willingly (for value) engage and trust you; bought or scraped lists are often illegal, don't work, and get you marked as spam — a small permission list beats a large bought one."}
+  - id: email
+    prompt: {en: "What makes an email effective?"}
+    guidance: {en: "A subject line that earns the open (the open hinges on it), scannable valuable content, one clear call to action, and respect for the reader (relevant, not too frequent)."}
+rubric:
+  en:
+    - "Email marketing's value explained (own the audience; strong return)"
+    - "Ethical permission-based list-building explained (opt-in, value; never bought/scraped)"
+    - "Effective email created (subject line, scannable value, one clear CTA, respectful)"
+    - "Why permission list beats bought, and subject-line importance explained; email and note committed"
+licence: CC-BY-SA-4.0

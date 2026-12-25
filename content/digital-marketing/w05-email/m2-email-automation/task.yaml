@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design an automated email sequence (e.g. a welcome/nurture series) triggered by signup,
+    planned with a goal (each email moves the subscriber a step), delivering value (not just
+    sell), well-paced and considering triggered/relevant sends — explaining how your sequence
+    nurtures a new subscriber toward the goal, email by email.
+deliverable:
+  en: >-
+    A committed automated email sequence (emails + triggers/timing) that nurtures subscribers
+    toward a goal. Portfolio piece #14.
+questions:
+  - id: automation
+    prompt: {en: "What is email automation?"}
+    guidance: {en: "Sequences that send automatically based on triggers (e.g. signup), so email scales — every subscriber gets a planned journey without you sending each email manually."}
+  - id: nurture
+    prompt: {en: "What does a nurture sequence do?"}
+    guidance: {en: "It moves a subscriber over time from new to a goal (customer, active user) via a planned series — welcome, deliver value, build relationship, make an offer — each email a step."}
+  - id: valuepace
+    prompt: {en: "Why value-first and well-paced?"}
+    guidance: {en: "Sequences that only sell lose people; delivering value (with the offer as part of it) and sensible pacing keep subscribers engaged and moving toward the goal."}
+rubric:
+  en:
+    - "Automated email sequence designed (e.g. welcome/nurture, triggered by signup)"
+    - "Planned with a goal (each email moves the subscriber a step); value-first"
+    - "Well-paced; triggered/relevant sends considered"
+    - "How the sequence nurtures toward the goal email by email explained; sequence and note committed"
+licence: CC-BY-SA-4.0

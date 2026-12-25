@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Strong publishable content piece created (valuable, well-crafted, serves strategy/funnel)"
+  - "Content plan built (topics tied to needs/goals, formats, sustainable cadence)"
+  - "Plan strategic (moves audience toward goals) and sustainable (realistic cadence)"
+  - "How the plan serves goals and why cadence matters explained; piece and plan committed"
+rubric:
+  - {criterion: "Strong publishable content piece created (valuable, well-crafted, serves strategy/funnel)", weight: 25}
+  - {criterion: "Content plan built (topics tied to needs/goals, formats, sustainable cadence)", weight: 25}
+  - {criterion: "Plan strategic (moves audience toward goals) and sustainable (realistic cadence)", weight: 25}
+  - {criterion: "How the plan serves goals and why cadence matters explained; piece and plan committed", weight: 25}

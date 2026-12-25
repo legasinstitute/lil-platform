@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain how search engines work (crawl, index, rank by relevance/quality/intent/credibility)
+    and do keyword research for your audience/topic (find real search phrases, consider search
+    intent, weigh volume vs competition) to target what your audience actually searches —
+    finding one keyword your audience really uses that differs from how you'd phrase it and
+    explaining the lesson.
+deliverable:
+  en: >-
+    A committed keyword research for your audience/topic plus a note on how search works.
+    Portfolio piece #7.
+questions:
+  - id: howsearch
+    prompt: {en: "How do search engines rank pages?"}
+    guidance: {en: "They crawl and index pages, then rank results for a query by relevance and quality — matching intent, useful content, good UX, and credibility/links."}
+  - id: keywords
+    prompt: {en: "What is keyword research?"}
+    guidance: {en: "Discovering the actual words and phrases your audience searches for (in their words, not your terminology), considering search intent and the volume-vs-competition trade-off."}
+  - id: intent
+    prompt: {en: "Why consider search intent and real phrasing?"}
+    guidance: {en: "People search in their own words for a specific intent (info, buy, find); targeting real phrases and the right intent is what gets your content found by people actively looking."}
+rubric:
+  en:
+    - "How search works explained (crawl, index, rank by relevance/quality/intent/credibility)"
+    - "Keyword research done for the audience/topic (real phrases, intent considered)"
+    - "Volume vs competition weighed; real searches targeted"
+    - "A real audience keyword differing from your phrasing found and the lesson explained; research and note committed"
+licence: CC-BY-SA-4.0

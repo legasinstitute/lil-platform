@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "KPIs defined for the goals; tracking set up or described"
+  - "Data analysed soundly (no vanity metrics or misreadings)"
+  - "Clear, honest, actionable report produced (KPIs vs goals, findings, recommendations)"
+  - "One evidence-based recommendation shown with its data; report committed"
+rubric:
+  - {criterion: "KPIs defined for the goals; tracking set up or described", weight: 25}
+  - {criterion: "Data analysed soundly (no vanity metrics or misreadings)", weight: 25}
+  - {criterion: "Clear, honest, actionable report produced (KPIs vs goals, findings, recommendations)", weight: 25}
+  - {criterion: "One evidence-based recommendation shown with its data; report committed", weight: 25}

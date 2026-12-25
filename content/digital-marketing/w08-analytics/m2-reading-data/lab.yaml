@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Marketing data interpreted (what metrics say; compared to goals/benchmarks)"
+  - "Sound conclusions drawn; common misreadings avoided (correlation/cause, noise, vanity, context)"
+  - "Conclusions turned into concrete decisions/actions"
+  - "One finding's specific decision and reasoning shown; interpretation and decisions committed"
+rubric:
+  - {criterion: "Marketing data interpreted (what metrics say; compared to goals/benchmarks)", weight: 25}
+  - {criterion: "Sound conclusions drawn; common misreadings avoided (correlation/cause, noise, vanity, context)", weight: 25}
+  - {criterion: "Conclusions turned into concrete decisions/actions", weight: 25}
+  - {criterion: "One finding's specific decision and reasoning shown; interpretation and decisions committed", weight: 25}

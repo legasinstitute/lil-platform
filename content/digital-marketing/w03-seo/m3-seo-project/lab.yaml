@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Keyword/topic with real search demand researched and targeted (fits audience/strategy)"
+  - "Genuinely valuable content created (fully answers the search intent)"
+  - "Optimised end to end on-page (title, headings, structure, meta, images, links)"
+  - "Targeted keyword (intent/demand) and how content/optimisation target it shown; content and notes committed"
+rubric:
+  - {criterion: "Keyword/topic with real search demand researched and targeted (fits audience/strategy)", weight: 25}
+  - {criterion: "Genuinely valuable content created (fully answers the search intent)", weight: 25}
+  - {criterion: "Optimised end to end on-page (title, headings, structure, meta, images, links)", weight: 25}
+  - {criterion: "Targeted keyword (intent/demand) and how content/optimisation target it shown; content and notes committed", weight: 25}

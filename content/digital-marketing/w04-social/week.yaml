@@ -1,0 +1,5 @@
+id: w04-social
+title: {en: "W4 Social media marketing (weeks 7-8)"}
+missions: [m1-social-strategy, m2-social-content, m3-social-project]
+check: week-check.yaml
+module_proof: true

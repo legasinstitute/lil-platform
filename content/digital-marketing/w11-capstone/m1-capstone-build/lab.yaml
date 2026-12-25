@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete end-to-end campaign built for a real goal (strategy, content/SEO, social, email, landing page, planned paid)"
+  - "Integrated across the funnel and coordinated; includes measurement/KPIs, budget/ROI, ethics/privacy"
+  - "Coherent, accountable and responsible; documented as a campaign"
+  - "Campaign traced first-touch to conversion/measurement with every channel's role; campaign committed"
+rubric:
+  - {criterion: "Complete end-to-end campaign built for a real goal (strategy, content/SEO, social, email, landing page, planned paid)", weight: 25}
+  - {criterion: "Integrated across the funnel and coordinated; includes measurement/KPIs, budget/ROI, ethics/privacy", weight: 25}
+  - {criterion: "Coherent, accountable and responsible; documented as a campaign", weight: 25}
+  - {criterion: "Campaign traced first-touch to conversion/measurement with every channel's role; campaign committed", weight: 25}

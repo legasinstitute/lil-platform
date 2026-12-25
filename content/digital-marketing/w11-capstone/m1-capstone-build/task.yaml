@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design and build a complete end-to-end digital marketing campaign for a real goal,
+    integrating the whole course: strategy, content/SEO, social, email, a landing page and
+    planned paid, integrated across the funnel and coordinated, with measurement/KPIs,
+    budget/ROI and ethics/privacy — coherent, accountable and responsible, documented as a
+    campaign — tracing it from a stranger's first touch to conversion and measurement, showing
+    every channel's role.
+deliverable:
+  en: >-
+    A committed complete, end-to-end digital marketing campaign integrating the entire course —
+    coherent, accountable, responsible. Capstone deliverable, part 1.
+questions:
+  - id: endtoend
+    prompt: {en: "What does the complete campaign integrate?"}
+    guidance: {en: "Strategy, content/SEO, social, email, a landing page and planned paid, integrated across the funnel and coordinated, with measurement/KPIs, budget/ROI and ethics/privacy — the whole discipline in one campaign."}
+  - id: threeproperties
+    prompt: {en: "What must the campaign be?"}
+    guidance: {en: "Coherent (all channels working toward one goal), accountable (budgeted and measurable with KPIs), and responsible (ethical and privacy-respecting) — a real, defensible campaign, not just creative ideas."}
+  - id: hires
+    prompt: {en: "Why is this what defines a portfolio?"}
+    guidance: {en: "A complete, real, accountable campaign integrating every skill is exactly what a digital marketing portfolio showcases and what the field hires on — proof you can plan and run marketing end to end."}
+rubric:
+  en:
+    - "Complete end-to-end campaign built for a real goal (strategy, content/SEO, social, email, landing page, planned paid)"
+    - "Integrated across the funnel and coordinated; includes measurement/KPIs, budget/ROI, ethics/privacy"
+    - "Coherent, accountable and responsible; documented as a campaign"
+    - "Campaign traced first-touch to conversion/measurement with every channel's role; campaign committed"
+licence: CC-BY-SA-4.0

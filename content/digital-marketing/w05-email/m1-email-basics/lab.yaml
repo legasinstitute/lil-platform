@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Email marketing's value explained (own the audience; strong return)"
+  - "Ethical permission-based list-building explained (opt-in, value; never bought/scraped)"
+  - "Effective email created (subject line, scannable value, one clear CTA, respectful)"
+  - "Why permission list beats bought, and subject-line importance explained; email and note committed"
+rubric:
+  - {criterion: "Email marketing's value explained (own the audience; strong return)", weight: 25}
+  - {criterion: "Ethical permission-based list-building explained (opt-in, value; never bought/scraped)", weight: 25}
+  - {criterion: "Effective email created (subject line, scannable value, one clear CTA, respectful)", weight: 25}
+  - {criterion: "Why permission list beats bought, and subject-line importance explained; email and note committed", weight: 25}

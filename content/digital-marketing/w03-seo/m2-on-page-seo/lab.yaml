@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Page optimised for a target keyword (title, headings, content, meta, URL, alt, internal links)"
+  - "Content genuinely satisfies the search intent (quality first)"
+  - "Optimised for readers first, no keyword-stuffing"
+  - "Why reader-first beats keyword-stuffing explained; optimised page and note committed"
+rubric:
+  - {criterion: "Page optimised for a target keyword (title, headings, content, meta, URL, alt, internal links)", weight: 25}
+  - {criterion: "Content genuinely satisfies the search intent (quality first)", weight: 25}
+  - {criterion: "Optimised for readers first, no keyword-stuffing", weight: 25}
+  - {criterion: "Why reader-first beats keyword-stuffing explained; optimised page and note committed", weight: 25}

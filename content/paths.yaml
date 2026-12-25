@@ -32,19 +32,13 @@ paths:
   title: Digital Marketing and Content
   school: Digital Business and Creative
   entry: foundations
-  status: coming
-  weeks: 16
+  status: open
+  weeks: 24
   summary: Plan, write, publish and measure marketing for a real service.
-  planned:
-  - Marketing fundamentals and audiences
-  - Writing for the web
-  - Websites with WordPress
-  - SEO
-  - Social media strategy
-  - Email marketing (Mautic)
-  - Analytics and measurement
-  - AI in marketing
   capstone: Full launch campaign for a KFL service with a results report.
+  courses:
+  - computing-core
+  - digital-marketing
 - id: visual-communication
   title: Visual Communication and AI-Assisted Design
   school: Digital Business and Creative

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Define a target audience (characteristics, needs, where they are, what moves them — ideally
+    a persona or two) and set clear, measurable marketing goals (SMART-style) for a real
+    marketing effort, explaining how audience and goals will ground later channel/tactic choices
+    — rewriting a vague goal as a clear, measurable one and explaining why that's better.
+deliverable:
+  en: >-
+    A committed target audience definition and clear measurable goals grounding a marketing
+    effort. Portfolio piece #2.
+questions:
+  - id: audience
+    prompt: {en: "Why define a target audience first?"}
+    guidance: {en: "So you speak to real people with real needs in the places they are, not to 'everyone' (which reaches no one); a sharp audience (persona) grounds every message and channel choice."}
+  - id: goals
+    prompt: {en: "What makes a marketing goal good?"}
+    guidance: {en: "Clear and measurable (SMART-style) — '200 signups in 3 months', not 'more customers' — so you can choose the right tactics and later tell whether it worked."}
+  - id: ground
+    prompt: {en: "How do audience and goals ground decisions?"}
+    guidance: {en: "Every channel, message and tactic should be chosen because it reaches this audience toward this goal — making all later decisions purposeful rather than arbitrary."}
+rubric:
+  en:
+    - "Target audience defined (characteristics, needs, where they are, what moves them)"
+    - "Clear, measurable goals set (SMART-style)"
+    - "How audience and goals ground later choices explained"
+    - "A vague goal rewritten as measurable and justified; audience and goals committed"
+licence: CC-BY-SA-4.0

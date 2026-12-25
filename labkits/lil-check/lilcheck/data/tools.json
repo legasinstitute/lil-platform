@@ -172,6 +172,17 @@
     ]
    }
   },
+  "digital-marketing": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "libreoffice",
+    "git",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "embedded-iot": {
    "before_week_1": [
     "labkit-essentials",

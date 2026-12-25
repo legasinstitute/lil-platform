@@ -1,0 +1,47 @@
+id: digital-marketing
+title: {en: "Digital Marketing"}
+entry: open
+weeks: 24
+owner: "Marketing authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group and the traders it serves need customers — found online, reached across channels, converted and kept. Kadiatu Koroma, a digital marketer in Freetown, takes you on to learn to do it properly. Week by week you build a real marketing campaign end to end — strategy, content and SEO, social, email, paid (in sandbox), landing pages, analytics — all with free tools, culminating in a complete, measured, accountable digital marketing campaign."
+nice_work_roles: [Digital Marketing, Growth Marketing, Content and Social]
+welcome:
+  en: |-
+    Digital marketing is how businesses get found, reach people, convert them into customers and
+    keep them — across content, search, social, email, paid ads and the web. It's a learnable,
+    measurable discipline, and you can practise all of it with free tools and real assets. This
+    course teaches it hands-on, by building a real campaign end to end.
+
+    Over twenty-four weeks you join KFL's marketing under Kadiatu, and you build a complete
+    campaign. You start with foundations — the funnel, channels, and strategy (audience and
+    goals first) — then content marketing, SEO (be found in search), social media marketing,
+    email marketing (the audience you own), paid advertising (planned in sandbox, no real
+    spend), landing pages and conversion optimisation, analytics and measurement (measure what
+    matters), and funnels and integrated campaigns (channels working as one). You finish with
+    strategy, budget, ROI and ethics, and a complete end-to-end campaign capstone, presented and
+    defended as a marketing lead.
+
+    How you learn: gentle at the start, harder each week, always by doing — a real strategy,
+    real content optimised for search, a social campaign, an email nurture sequence, a built
+    landing page, a sandbox paid campaign, a measurement report, and a full integrated campaign
+    — all with free tools and sandbox accounts (no ad spend required). You'll build a portfolio
+    of thirty real marketing deliverables. Two disciplines run through everything: start from
+    strategy (audience and goals, not tactics), and measure what matters (results, not vanity
+    metrics) — and do it honestly, respecting people and their privacy.
+
+    Anyone can post and hope. Few can plan a strategy, run coordinated channels across the
+    funnel, convert and measure, show the ROI, and do it ethically. This course makes you one of
+    them — with free tools and a portfolio to prove it. Let's grow.
+outcomes:
+  en:
+    - "Build a digital marketing strategy grounded in audience and goals."
+    - "Create content and optimise it for search (SEO)."
+    - "Run social media and email marketing (including automation)."
+    - "Plan paid advertising campaigns and build converting landing pages."
+    - "Measure marketing with the right metrics and turn data into decisions."
+    - "Integrate channels into coordinated, full-funnel campaigns."
+    - "Budget marketing, reason about ROI, and market ethically and lawfully."
+    - "Deliver and defend a complete, measured digital marketing campaign."
+award: {en: "LIL Certificate: Digital Marketing"}

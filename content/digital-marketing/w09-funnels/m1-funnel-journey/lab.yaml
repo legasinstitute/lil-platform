@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Customer journey mapped (awareness, consideration, conversion, retention)"
+  - "Which channels serve each stage and how they hand off shown"
+  - "Channels integrated into a coherent funnel (reinforcing, not in silos)"
+  - "One customer's path across 3+ channels traced with hand-offs; journey and funnel committed"
+rubric:
+  - {criterion: "Customer journey mapped (awareness, consideration, conversion, retention)", weight: 25}
+  - {criterion: "Which channels serve each stage and how they hand off shown", weight: 25}
+  - {criterion: "Channels integrated into a coherent funnel (reinforcing, not in silos)", weight: 25}
+  - {criterion: "One customer's path across 3+ channels traced with hand-offs; journey and funnel committed", weight: 25}

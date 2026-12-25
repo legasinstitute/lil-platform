@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Landing page focused on one conversion goal (one action, distractions removed)"
+  - "Compelling value proposition (above the fold), strong CTA(s), trust elements"
+  - "Form kept simple (asks only what's needed)"
+  - "Why single-goal/distraction-free converts better explained; landing page and note committed"
+rubric:
+  - {criterion: "Landing page focused on one conversion goal (one action, distractions removed)", weight: 25}
+  - {criterion: "Compelling value proposition (above the fold), strong CTA(s), trust elements", weight: 25}
+  - {criterion: "Form kept simple (asks only what's needed)", weight: 25}
+  - {criterion: "Why single-goal/distraction-free converts better explained; landing page and note committed", weight: 25}

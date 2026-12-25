@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "How paid search and paid social work explained (and when each fits)"
+  - "Targeting explained and why it's most of the battle"
+  - "Bidding/auctions, budgets and key metrics (CTR, CPC, conversions, CPA) explained"
+  - "Why targeting beats a clever ad explained with a wasted-spend example; explainer committed"
+rubric:
+  - {criterion: "How paid search and paid social work explained (and when each fits)", weight: 25}
+  - {criterion: "Targeting explained and why it's most of the battle", weight: 25}
+  - {criterion: "Bidding/auctions, budgets and key metrics (CTR, CPC, conversions, CPA) explained", weight: 25}
+  - {criterion: "Why targeting beats a clever ad explained with a wasted-spend example; explainer committed", weight: 25}

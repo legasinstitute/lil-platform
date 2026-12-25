@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Analysing marketing data", url: "https://blog.hubspot.com/marketing/marketing-analytics", note: "Interpreting data."}
+  - {title: "Data to decisions", url: "https://blog.hubspot.com/marketing/data-driven-marketing", note: "Acting on data."}
+  - {title: "Common data mistakes", url: "https://cxl.com/blog/analytics-mistakes/", note: "Avoiding misreadings."}

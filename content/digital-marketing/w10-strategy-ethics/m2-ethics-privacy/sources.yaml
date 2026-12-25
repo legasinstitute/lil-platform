@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Marketing ethics", url: "https://blog.hubspot.com/marketing/marketing-ethics", note: "Ethical marketing."}
+  - {title: "Privacy / GDPR for marketers", url: "https://blog.hubspot.com/marketing/gdpr-compliance", note: "Privacy and consent."}
+  - {title: "Dark patterns", url: "https://www.deceptive.design/", note: "Avoiding manipulation."}
