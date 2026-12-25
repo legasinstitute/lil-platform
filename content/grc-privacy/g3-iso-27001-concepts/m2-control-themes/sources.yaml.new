@@ -1,0 +1,5 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. Frameworks and laws are summarised in LIL's own words; no standard text is copied.
+references:
+  - {title: "ISO/IEC 27001:2022 — Information security management", url: "https://www.iso.org/standard/27001", use: "ISMS concepts, Annex A themes, summarised"}
+  - {title: "NIST SP 800-53 — Security and Privacy Controls", url: "https://csrc.nist.gov/projects/risk-management/sp800-53-controls/release-search", use: "control families and types"}
