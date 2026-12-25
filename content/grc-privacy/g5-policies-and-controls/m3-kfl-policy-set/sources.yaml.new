@@ -1,0 +1,4 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. Frameworks and laws are summarised in LIL's own words; no standard text is copied.
+references:
+  - {title: "SANS — Security policy templates", url: "https://www.sans.org/information-security-policy/", note: "Structure and content of workable policies."}

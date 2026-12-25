@@ -1,0 +1,5 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing. Frameworks and laws are summarised in LIL's own words; no standard text is copied.
+references:
+  - {title: "NIST Cybersecurity Framework 2.0 — Govern function", url: "https://www.nist.gov/cyberframework", note: "Framing a board briefing around governance and risk."}
+  - {title: "plainlanguage.gov — Federal plain language guidelines", url: "https://www.plainlanguage.gov/guidelines/", note: "A clear, decision-focused board briefing."}

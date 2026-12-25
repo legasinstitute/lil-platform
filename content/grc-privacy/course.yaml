@@ -6,6 +6,15 @@ owner: "GRC and Privacy authors (to be appointed)"
 review_date: 2027-12-01
 story:
   en: "KFL Group now runs offices in Freetown, Accra, Lagos and Nairobi and plans a fifth in Kigali. Customers, banks and regulators ask hard questions about risk, security and personal data. Ngozi Eze, Head of Risk and Compliance at KFL Group in Lagos, hires you as a GRC analyst. Together you build KFL's first proper risk register, policy set, audit programme and privacy records."
+welcome:
+  en: |-
+    Governance, risk and compliance is where security meets the business. A GRC analyst is the person who can answer the hard questions customers, banks and regulators ask — Is our data safe? What are our risks? Can you prove it? — and turn the answers into registers, policies and records an organisation can actually run on. It is a career path that values clear thinking and careful writing over deep technical skill, and it is in growing demand everywhere data is regulated.
+
+    Over twenty weeks you join KFL Group as a GRC analyst and build the company's first proper GRC baseline from nothing. You learn governance and the three-lines model; how to use NIST CSF 2.0 profiles and ISO/IEC 27001 to plan security; how to assess, score, treat and record risks in a register; how to write policies, choose and test controls, and report audit findings with evidence; how to apply data-protection principles from GDPR and African laws including breach handling, records of processing and DPIAs; and how to assess third-party and AI risk. You finish by briefing KFL's board.
+
+    How you learn: every lesson produces a real GRC artifact — a charter, a CSF profile, a risk register, a policy, a DPIA, a vendor assessment — grounded in the actual frameworks and laws (NIST, ISO, GDPR, the Nigeria and Kenya data-protection acts, the EU AI Act). You always write in plain words and back every claim with evidence.
+
+    Compliance is not paperwork for its own sake — it is how an organisation earns trust and keeps it. Let's make you the person who can build that.
 nice_work_roles: [Cybersecurity Policy and Planning, Privacy Compliance, Security Control Assessment]
 outcomes:
   en:
