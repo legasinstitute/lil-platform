@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Load and front-end findings synthesised with real numbers"
+  - "Bottlenecks ranked by impact; recommendations prioritised with expected effect"
+  - "A clear, evidence-backed peak-readiness verdict"
+  - "Decision-ready and method stated; committed"
+rubric:
+  - {criterion: "Load and front-end findings synthesised with real numbers", weight: 25}
+  - {criterion: "Bottlenecks ranked by impact; recommendations prioritised with expected effect", weight: 25}
+  - {criterion: "A clear, evidence-backed peak-readiness verdict", weight: 25}
+  - {criterion: "Decision-ready and method stated; committed", weight: 25}

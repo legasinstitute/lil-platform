@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Automate two critical portal journeys with Playwright (login and track-a-parcel): use user-
+    facing locators (get_by_role/get_by_label/get_by_text) and auto-retrying expect assertions
+    rather than manual sleeps, run them headed then headless, fix any flakiness via auto-waiting
+    and robust locators, and report any real mismatch as a bug. Set up the browsers with
+    playwright install.
+deliverable:
+  en: >-
+    A committed Playwright suite covering the login and track journeys with robust locators and
+    no sleep-based waits, runnable headless, plus any UI bug it exposed. Portfolio project #9.
+questions:
+  - id: locators
+    prompt: {en: "Why prefer get_by_role/get_by_label over CSS/XPath selectors?"}
+    guidance: {en: "They match how users and accessibility tools see the page and survive restyling, so tests are robust; brittle selectors break on harmless markup changes."}
+  - id: waiting
+    prompt: {en: "How does Playwright avoid flaky waits, and why are manual sleeps a bad idea?"}
+    guidance: {en: "expect and actions auto-wait/retry until ready or timeout; fixed sleeps are either too short (flaky) or too slow, and don't adapt to real timing."}
+  - id: critical
+    prompt: {en: "Why automate only the critical journeys at the UI level rather than everything?"}
+    guidance: {en: "UI tests are slow and more fragile; reserve them for high-value journeys and push the rest down to API/unit levels (the pyramid)."}
+rubric:
+  en:
+    - "Login and track journeys automated with Playwright"
+    - "User-facing locators and auto-retrying expect used; no manual sleeps"
+    - "Runs headed and headless; flakiness avoided"
+    - "Real mismatches reported; committed"
+licence: CC-BY-SA-4.0

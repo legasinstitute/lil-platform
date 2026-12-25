@@ -1,0 +1,5 @@
+id: w02-test-design
+title: {en: "W2 Test design techniques (weeks 3-4)"}
+missions: [m1-black-box-techniques, m2-exploratory-testing, m3-traceability-project]
+check: week-check.yaml
+module_proof: true

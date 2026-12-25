@@ -1,0 +1,5 @@
+id: w07-security-testing
+title: {en: "W7 Security testing basics (weeks 13)"}
+missions: [m1-security-testing-basics]
+check: week-check.yaml
+module_proof: true

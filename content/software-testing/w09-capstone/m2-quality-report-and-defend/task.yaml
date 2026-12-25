@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Finish the capstone like a QA lead: write the portal's QUALITY-REPORT.md (verdict first;
+    scope/coverage; results across unit/API/UI; open bugs by severity; performance and security
+    headlines; risks; recommendation with conditions), a README/presentation (what you tested,
+    the strategy and pyramid shape, how to run each suite, headline findings, CI status), and
+    prepared answers to five likely questions (pyramid balance, automate-vs-manual, severity
+    decisions, biggest uncovered risks, what to test next).
+deliverable:
+  en: >-
+    QUALITY-REPORT.md, a README/presentation of the testing, and your prepared decision defences
+    committed — a clear, evidence-backed ship verdict and the ability to defend the testing
+    behind it. Portfolio centrepiece.
+questions:
+  - id: verdict
+    prompt: {en: "What is your ship verdict for the portal and the key evidence and conditions behind it?"}
+    guidance: {en: "A clear ship/ship-with-issues/do-not-ship tied to coverage, open high-severity bugs and performance/security headlines, with conditions. Decision, not data."}
+  - id: defend
+    prompt: {en: "Answer now: why your pyramid balance, and what is the biggest risk you could not fully cover?"}
+    guidance: {en: "Many unit/API, few E2E for cost/robustness; a named uncovered risk (e.g. payment edges) honestly stated. Judgement + honesty."}
+  - id: next
+    prompt: {en: "What would you test next with more time, and why those?"}
+    guidance: {en: "Prioritised, reasoned next steps (more exploratory on pay, contract tests for a new endpoint). Shows maturity."}
+rubric:
+  en:
+    - "Verdict-first quality report with coverage, results, bugs, risks, recommendation"
+    - "README/presentation: what was tested, strategy, how to run each suite, CI status"
+    - "Prepared, honest defences of five key testing decisions"
+    - "Evidence-backed and honest about gaps; committed"
+licence: CC-BY-SA-4.0

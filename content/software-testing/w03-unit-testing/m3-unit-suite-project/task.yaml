@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Build a trustworthy unit-test suite for one real portal module (e.g. fee/pricing or
+    sync/queue logic): behaviour-named designed cases plus boundaries and error cases, fixtures
+    for setup, mocked boundaries for isolation, meaningful coverage of the important logic (not
+    chasing 100%), fast and green, running in CI on every push. Write a short UNIT-TESTS.md
+    stating what it covers, the coverage figure and the known gaps.
+deliverable:
+  en: >-
+    The committed unit suite and UNIT-TESTS.md: a fast, isolated, meaningfully-covered suite for
+    one module running in CI, with an honest report of coverage and gaps. Portfolio project #6.
+questions:
+  - id: trust
+    prompt: {en: "What makes a unit suite 'trustworthy' rather than just 'present'?"}
+    guidance: {en: "Behaviour-named, isolated, meaningful coverage of important logic/branches, fast, run automatically — and honest about gaps, not padded to 100%."}
+  - id: ci
+    prompt: {en: "Why run the suite in CI on every push rather than only locally?"}
+    guidance: {en: "It catches regressions from anyone's change automatically, regardless of who remembered to run tests. Core safety net."}
+  - id: honest
+    prompt: {en: "What gaps does your report admit, and why state them?"}
+    guidance: {en: "e.g. real-network behaviour left to integration tests; stating gaps lets the team judge risk instead of assuming full coverage."}
+rubric:
+  en:
+    - "Behaviour-named suite with designed cases, boundaries and errors"
+    - "Fixtures and mocked boundaries; fast and green"
+    - "Meaningful coverage with important gaps closed; not chasing 100%"
+    - "Runs in CI (or described); honest UNIT-TESTS.md; committed"
+licence: CC-BY-SA-4.0

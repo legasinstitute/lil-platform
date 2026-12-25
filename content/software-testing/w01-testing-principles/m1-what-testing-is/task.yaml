@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Write a clear testing briefing for the KFL team (testing-briefing.md): what testing is and
+    is not, the seven ISTQB principles in your own words each with a KFL portal example, QA vs
+    QC and verification vs validation, and three concrete portal situations where casual 'it
+    worked on my machine' testing would miss a real bug. Ground it in why we test — finding
+    failures early where they cost most — not in tools.
+deliverable:
+  en: >-
+    testing-briefing.md committed: a correct, plain-language briefing with the principles
+    applied to KFL and three realistic missed-bug examples.
+questions:
+  - id: absence
+    prompt: {en: "What does 'testing shows the presence of bugs, not their absence' mean for how you decide what to test?"}
+    guidance: {en: "You can't prove perfection, so you test by risk — the places where failure matters most — rather than trying to cover everything. Core mindset."}
+  - id: pesticide
+    prompt: {en: "Explain the pesticide paradox with a KFL example and what you do about it."}
+    guidance: {en: "The same tests stop finding new bugs (e.g. always testing tidy phone numbers); you must vary cases and add edges. Shows real understanding."}
+  - id: qavsqc
+    prompt: {en: "What is the difference between QA and QC, and why is QA 'everyone's job'?"}
+    guidance: {en: "QA builds the process that produces quality (reviews, CI, standards); QC checks the product (running tests); quality is designed in, not inspected in at the end."}
+rubric:
+  en:
+    - "Explains what testing is/is not and why we test (presence not absence, risk-based)"
+    - "All seven principles in own words, each with a KFL example"
+    - "QA vs QC and verification vs validation correct"
+    - "Three realistic missed-bug examples; committed"
+licence: CC-BY-SA-4.0

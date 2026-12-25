@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Each test level defined with examples from the learner's own suites"
+  - "Automate-vs-manual decisions justified; risk mapped to effort"
+  - "Run cadence and explicit merge/ship quality gates"
+  - "Pyramid-shaped (not ice-cream-cone); ~2 pages; committed"
+rubric:
+  - {criterion: "Each test level defined with examples from the learner's own suites", weight: 25}
+  - {criterion: "Automate-vs-manual decisions justified; risk mapped to effort", weight: 25}
+  - {criterion: "Run cadence and explicit merge/ship quality gates", weight: 25}
+  - {criterion: "Pyramid-shaped (not ice-cream-cone); ~2 pages; committed", weight: 25}

@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    On your own KFL portal test build only (authorised systems only — never a site you don't
+    own), test for the OWASP Top 10 basics by hand (injection, XSS, broken access control,
+    missing auth) and with an OWASP ZAP baseline/passive scan, verify the scanner's findings by
+    hand (discarding false positives), and write a SECURITY-FINDINGS.md recording each real
+    finding with repro, impact and OWASP class, plus the rules of engagement you followed.
+deliverable:
+  en: >-
+    SECURITY-FINDINGS.md committed: verified security findings on your own test build, each with
+    repro/impact/OWASP class, a ZAP baseline scan used as leads-to-verify, and the
+    authorisation/rules-of-engagement stated. Portfolio project #13.
+questions:
+  - id: roe
+    prompt: {en: "What is the one rule about which systems you may security-test, and why does it matter?"}
+    guidance: {en: "Only systems you are explicitly authorised to test (here, your own test build); scanning/attacking others is illegal and harmful regardless of intent."}
+  - id: verify
+    prompt: {en: "Why treat ZAP's output as leads to verify rather than confirmed bugs?"}
+    guidance: {en: "Scanners produce false positives; a finding must be reproduced by hand to confirm it is real and assess impact before reporting."}
+  - id: classes
+    prompt: {en: "Name two OWASP classes you tested and the crafted input or check you used for each."}
+    guidance: {en: "e.g. injection via ' OR '1'='1, XSS via an onerror payload, access control via A-requests-B; shows hands-on understanding."}
+rubric:
+  en:
+    - "Tested the basics (injection, XSS, access control, auth) by hand on own build"
+    - "ZAP baseline scan run; findings verified by hand (false positives discarded)"
+    - "Each real finding has repro, impact and OWASP class"
+    - "Rules of engagement/authorisation stated; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,28 @@
+id: software-testing
+title: {en: "Software Testing and QA"}
+entry: core
+weeks: 16
+owner: "Software Testing authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL's customer portal keeps shipping bugs that reach customers \u2014 wrong fees, broken logins, a page that falls over under load. Patrick Koroma, who runs quality for KFL's engineering team in Freetown, hires you to change that. Week by week you learn to find bugs on purpose and prove quality: you write test plans and cases, automate unit, API and UI tests, load-test and security-test the portal, and report quality to managers. By the end you own a full test suite and quality report for the portal."
+nice_work_roles: [Software Testing, Quality Assurance, Test Automation]
+welcome:
+  en: |-
+    Every team ships bugs. The ones customers never see are the ones a good tester caught first. This course makes you that tester \u2014 the person who finds the problem before the customer does, and who can prove, with evidence, that software is ready to ship. It is one of the most hireable skills in tech, and it rewards curiosity and care more than raw coding.
+
+    Over sixteen weeks you join KFL's QA team and test its customer portal for real. You start with how to think about testing and how to find and report bugs clearly, then designing good test cases, then automating: unit tests with pytest, API tests, UI tests with Playwright, load tests, and basic security testing \u2014 and finally writing a test strategy and a quality report, and using AI to help generate tests while checking its work. Every week you produce something a real QA team produces: a test plan, a bug report, an automated suite, a performance report.
+
+    How you learn: gentle at the start, harder each week, always by doing \u2014 breaking things on purpose, automating the checks, and reporting what you find. Every lesson is a real task from Patrick, shown done, then done by you, with your tests and reports committed to Git.
+
+    Anyone can say 'it works'. A tester proves whether it does. Let's make you the person whose sign-off a team trusts.
+outcomes:
+  en:
+    - "Explain testing principles and the role of QA in shipping software."
+    - "Design test cases from requirements with proven techniques."
+    - "Automate unit tests with pytest and API tests against a real service."
+    - "Automate UI tests with Playwright for critical user journeys."
+    - "Run load and basic security tests and report what they reveal."
+    - "Write a test strategy and a clear quality report for managers."
+    - "Use AI to help generate tests, and check its output before trusting it."
+award: {en: "LIL Certificate: Software Testing and QA"}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal QA); facts checked against the references below.
+references:
+  - {title: "ISTQB Foundation syllabus", url: "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/", note: "The standard body of knowledge for software testing."}
+  - {title: "ISTQB — Test management/planning", url: "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/", note: "Test planning, entry/exit criteria."}
+  - {title: "Ministry of Testing — Risk-based testing", url: "https://www.ministryoftesting.com/", note: "Prioritising testing by risk."}

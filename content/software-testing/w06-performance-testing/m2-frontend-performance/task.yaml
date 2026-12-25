@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Measure the portal's front-end performance with Lighthouse under throttling (Slow 4G + 4x
+    CPU): record LCP, CLS, INP and bundle size, set a sensible performance budget for the
+    audience, state which metrics pass or fail it, and automate the check (Lighthouse CI) or
+    describe how it would gate the build. Report in FRONTEND-PERF.md. Measure the cheap-phone
+    experience, not your laptop.
+deliverable:
+  en: >-
+    FRONTEND-PERF.md and any CI config committed: throttled Core Web Vitals + bundle size
+    measured against a stated performance budget, with pass/fail per metric and a plan to catch
+    regressions automatically.
+questions:
+  - id: throttle
+    prompt: {en: "Why measure under Slow-4G/4x-CPU throttling rather than on your dev machine?"}
+    guidance: {en: "Your laptop hides the experience most KFL users get; throttling reflects the cheap-phone/weak-network reality."}
+  - id: budget
+    prompt: {en: "What is a performance budget and how does it turn performance into a testable requirement?"}
+    guidance: {en: "A threshold (e.g. LCP < 2.5s, bundle < 300KB) a build is checked against, so performance passes/fails like any other requirement instead of being a vibe."}
+  - id: vitals
+    prompt: {en: "What do LCP, CLS and INP each tell you about the user's experience?"}
+    guidance: {en: "LCP = load speed of main content, CLS = visual stability (no jumpiness), INP = responsiveness to interaction. The three felt dimensions."}
+rubric:
+  en:
+    - "Core Web Vitals + bundle measured under throttling"
+    - "A sensible performance budget set; pass/fail stated per metric"
+    - "Automated budget check (Lighthouse CI) or clearly described"
+    - "FRONTEND-PERF.md committed"
+licence: CC-BY-SA-4.0

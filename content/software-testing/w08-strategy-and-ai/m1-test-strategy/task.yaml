@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Write a test strategy for the portal (TEST-STRATEGY.md, ~2 pages): what is tested at each
+    level (unit / API / UI / exploratory) with examples from your own suites, what you automate
+    vs test manually and why, risk mapped to testing effort (most effort on money/auth), when
+    tests run (push/nightly/pre-release) and the quality gates for merge and ship — consistent
+    with the test pyramid and avoiding the ice-cream-cone anti-pattern.
+deliverable:
+  en: >-
+    TEST-STRATEGY.md committed: a concise, pyramid-shaped strategy tying your
+    unit/API/UI/exploratory suites together with automate-vs-manual decisions, risk-based
+    effort, run cadence and quality gates. Portfolio project #14.
+questions:
+  - id: pyramid
+    prompt: {en: "What is the test pyramid and why is the ice-cream-cone its anti-pattern?"}
+    guidance: {en: "Many fast unit tests, fewer API, few UI; the cone (mostly slow UI tests) is slow, flaky and expensive to maintain."}
+  - id: automate
+    prompt: {en: "Give one thing you chose to automate and one you chose to keep manual, with the reason."}
+    guidance: {en: "e.g. automate the pay contract (stable, high-value, regression-prone); keep usability exploratory (judgment a human must make)."}
+  - id: gates
+    prompt: {en: "What are your quality gates for merge and ship, and why have them?"}
+    guidance: {en: "e.g. all suite levels green + no high-severity bugs open; gates make 'done' explicit and enforceable rather than a guess."}
+rubric:
+  en:
+    - "Each test level defined with examples from the learner's own suites"
+    - "Automate-vs-manual decisions justified; risk mapped to effort"
+    - "Run cadence and explicit merge/ship quality gates"
+    - "Pyramid-shaped (not ice-cream-cone); ~2 pages; committed"
+licence: CC-BY-SA-4.0

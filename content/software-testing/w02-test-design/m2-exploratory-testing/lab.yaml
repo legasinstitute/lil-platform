@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Three time-boxed charters on risky areas"
+  - "Structured session notes driven by heuristics"
+  - "Bugs turned into proper reproducible reports"
+  - "Exploration is repeatable from the notes; committed"
+rubric:
+  - {criterion: "Three time-boxed charters on risky areas", weight: 25}
+  - {criterion: "Structured session notes driven by heuristics", weight: 25}
+  - {criterion: "Bugs turned into proper reproducible reports", weight: 25}
+  - {criterion: "Exploration is repeatable from the notes; committed", weight: 25}

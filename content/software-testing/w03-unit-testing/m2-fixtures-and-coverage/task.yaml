@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Strengthen the pytest suite: refactor to use at least one fixture for shared setup, write a
+    test that uses a mock/fake (monkeypatch or unittest.mock) to isolate code from a dependency
+    (API, clock or randomness), then run pytest --cov, read the report, and add tests for at
+    least one genuinely important uncovered branch — noting why some uncovered code is fine to
+    leave. Treat coverage as a guide, not a 100% target.
+deliverable:
+  en: >-
+    The committed, strengthened suite: a shared fixture, a boundary mock that isolates the unit,
+    and coverage used to close a real gap, with a short note on why you did not chase 100%.
+questions:
+  - id: mock
+    prompt: {en: "What did you mock and why mock at the boundary rather than your own logic?"}
+    guidance: {en: "Mocked an external dependency (API/clock) so the unit runs fast and deterministically; mocking your own logic would test the mock, not the code."}
+  - id: fixture
+    prompt: {en: "What does your fixture provide, and how does it help test isolation?"}
+    guidance: {en: "Shared fresh setup per test (e.g. a seeded store) so tests don't depend on order or each other's state."}
+  - id: coverage
+    prompt: {en: "Why is coverage a guide not a goal, and what did you do with the report?"}
+    guidance: {en: "100% with weak asserts proves nothing and trivial code isn't worth testing; used it to find and cover an important uncovered branch, left trivial gaps."}
+rubric:
+  en:
+    - "At least one fixture shares setup; tests are isolated"
+    - "A mock/fake isolates the unit from a dependency at the boundary"
+    - "Coverage measured and used to close a genuine gap"
+    - "Coverage treated as a guide (noted); committed"
+licence: CC-BY-SA-4.0

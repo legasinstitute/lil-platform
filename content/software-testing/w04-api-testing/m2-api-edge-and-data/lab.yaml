@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Auth tested (401 without token, success with token)"
+  - "Authorization tested per resource (A cannot reach B); leaks reported"
+  - "Stateful + idempotency behaviour verified"
+  - "Tests independent and order-robust; tokens in env; committed"
+rubric:
+  - {criterion: "Auth tested (401 without token, success with token)", weight: 25}
+  - {criterion: "Authorization tested per resource (A cannot reach B); leaks reported", weight: 25}
+  - {criterion: "Stateful + idempotency behaviour verified", weight: 25}
+  - {criterion: "Tests independent and order-robust; tokens in env; committed", weight: 25}

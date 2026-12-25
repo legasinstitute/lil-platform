@@ -1,0 +1,5 @@
+id: w04-api-testing
+title: {en: "W4 API testing (weeks 7-8)"}
+missions: [m1-testing-http-apis, m2-api-edge-and-data, m3-api-suite-project]
+check: week-check.yaml
+module_proof: true

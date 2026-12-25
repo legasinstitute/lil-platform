@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Requirements listed and id'd; clear runnable test cases written"
+  - "Cases traced to requirements in a matrix proving coverage"
+  - "At least one gap found and filled; orphans flagged"
+  - "Cases reuse design techniques; committed"
+rubric:
+  - {criterion: "Requirements listed and id'd; clear runnable test cases written", weight: 25}
+  - {criterion: "Cases traced to requirements in a matrix proving coverage", weight: 25}
+  - {criterion: "At least one gap found and filled; orphans flagged", weight: 25}
+  - {criterion: "Cases reuse design techniques; committed", weight: 25}

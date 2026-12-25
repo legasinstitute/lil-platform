@@ -1,0 +1,5 @@
+id: w05-ui-automation
+title: {en: "W5 UI automation with Playwright (weeks 9-10)"}
+missions: [m1-playwright-basics, m2-robust-e2e, m3-e2e-suite-project]
+check: week-check.yaml
+module_proof: true

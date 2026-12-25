@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal QA); facts checked against the references below.
+references:
+  - {title: "ISTQB Foundation syllabus", url: "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/", note: "The standard body of knowledge for software testing."}
+  - {title: "Locust — documentation", url: "https://docs.locust.io/", note: "Backend load evidence."}
+  - {title: "web.dev — Core Web Vitals", url: "https://web.dev/articles/vitals", note: "Front-end evidence."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Critical journeys covered end to end behind page objects"
+  - "Independent with clean test data; robust (no flakiness)"
+  - "Runs headless in CI, traces on failure, gates merges; fast"
+  - "Honest E2E-TESTS.md; committed"
+rubric:
+  - {criterion: "Critical journeys covered end to end behind page objects", weight: 25}
+  - {criterion: "Independent with clean test data; robust (no flakiness)", weight: 25}
+  - {criterion: "Runs headless in CI, traces on failure, gates merges; fast", weight: 25}
+  - {criterion: "Honest E2E-TESTS.md; committed", weight: 25}

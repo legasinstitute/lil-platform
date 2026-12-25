@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Produce a reviewable test-case set for the release traced to requirements: list and id the
+    requirements, write clear runnable test cases (id, title, preconditions, steps, test data,
+    expected result, traced requirement) reusing your week-2 designs and exploratory findings,
+    and build a traceability matrix that proves coverage and exposes gaps (fill at least one)
+    and any orphan tests.
+deliverable:
+  en: >-
+    test-cases.md and traceability.md committed: clear cases traced to requirements with a
+    matrix proving coverage and surfacing at least one gap you then filled. Portfolio project
+    #4.
+questions:
+  - id: trace
+    prompt: {en: "What two things does a traceability matrix let you prove or find?"}
+    guidance: {en: "That every requirement has a test (coverage) and where there are gaps (untested requirement) or orphans (test with no requirement). Core QA evidence."}
+  - id: gap
+    prompt: {en: "What coverage gap did you find, and how did the matrix make it visible?"}
+    guidance: {en: "A requirement with no linked test (e.g. 'customer sees only their parcels'); the matrix row had no test case, so the gap was obvious."}
+  - id: good
+    prompt: {en: "What makes a test case good enough for someone else to run?"}
+    guidance: {en: "Id, preconditions, exact steps, test data, and a clear expected result, plus the requirement it verifies — unambiguous and runnable."}
+rubric:
+  en:
+    - "Requirements listed and id'd; clear runnable test cases written"
+    - "Cases traced to requirements in a matrix proving coverage"
+    - "At least one gap found and filled; orphans flagged"
+    - "Cases reuse design techniques; committed"
+licence: CC-BY-SA-4.0

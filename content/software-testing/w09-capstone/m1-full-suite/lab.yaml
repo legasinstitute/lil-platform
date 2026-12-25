@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Test plan + requirement-traced cases for core features"
+  - "Automated unit/API/UI suite green in CI, gating merges"
+  - "Load + front-end-perf (vs budget) + verified security findings; exploratory evidence"
+  - "Real bugs reported clearly; README to run each suite; committed"
+rubric:
+  - {criterion: "Test plan + requirement-traced cases for core features", weight: 25}
+  - {criterion: "Automated unit/API/UI suite green in CI, gating merges", weight: 25}
+  - {criterion: "Load + front-end-perf (vs budget) + verified security findings; exploratory evidence", weight: 25}
+  - {criterion: "Real bugs reported clearly; README to run each suite; committed", weight: 25}

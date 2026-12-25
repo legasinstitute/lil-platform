@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Use an AI assistant you are allowed to use to draft tests for one area (e.g. the fee rules
+    or an endpoint), then verify every generated test: read it, run it, prove it fails when you
+    break the code (mutation), fix weak or meaningless assertions, remove any invented APIs, and
+    add the edge and auth cases it missed — checking against the real requirement, not the AI's
+    guess, and never pasting secrets or proprietary code. Record prompts, what was wrong, and
+    your changes in AI-TESTS-NOTES.md.
+deliverable:
+  en: >-
+    The verified AI-assisted tests and AI-TESTS-NOTES.md committed: a test set you can defend
+    line by line, with evidence you caught the AI's weak/invented/missing cases and that each
+    test actually tests something (mutation-checked). Portfolio project #16.
+questions:
+  - id: assertnothing
+    prompt: {en: "Why is a test that always passes worse than no test, and how did you catch one from the AI?"}
+    guidance: {en: "It gives false confidence that something is covered when it isn't; caught by reading asserts and by mutating the code and seeing the test stay green."}
+  - id: verify
+    prompt: {en: "How did you prove an AI-generated test actually tests the behaviour?"}
+    guidance: {en: "Broke the code on purpose (mutation) and confirmed the test turns red, then green when restored. Proof, not trust."}
+  - id: limits
+    prompt: {en: "What did the AI do well on your task, and where did it fall short?"}
+    guidance: {en: "Good: boilerplate, case tables, speed; short: meaningless asserts, invented APIs, missed edges/auth. Balanced, accountable judgement."}
+rubric:
+  en:
+    - "AI used to draft tests; prompts kept"
+    - "Every generated test read, run and mutation-checked to prove it tests something"
+    - "Weak asserts fixed, invented APIs removed, missing edge/auth cases added"
+    - "No secrets shared with the AI; AI-TESTS-NOTES.md; committed"
+licence: CC-BY-SA-4.0

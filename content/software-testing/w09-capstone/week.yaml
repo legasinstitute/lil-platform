@@ -1,0 +1,5 @@
+id: w09-capstone
+title: {en: "W9 Capstone: the KFL portal quality project (week 16)"}
+missions: [m1-full-suite, m2-quality-report-and-defend]
+check: week-check.yaml
+module_proof: true

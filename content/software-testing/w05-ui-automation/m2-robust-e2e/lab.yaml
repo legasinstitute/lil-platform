@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "UI tests refactored behind page objects; read as user actions"
+  - "Test data/state seeded and cleaned; tests independent"
+  - "Trace/screenshot on failure enabled and used to diagnose a failure"
+  - "Committed"
+rubric:
+  - {criterion: "UI tests refactored behind page objects; read as user actions", weight: 25}
+  - {criterion: "Test data/state seeded and cleaned; tests independent", weight: 25}
+  - {criterion: "Trace/screenshot on failure enabled and used to diagnose a failure", weight: 25}
+  - {criterion: "Committed", weight: 25}

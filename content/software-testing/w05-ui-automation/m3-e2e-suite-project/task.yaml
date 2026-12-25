@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Assemble an end-to-end Playwright suite covering the portal's critical journeys
+    (register/login, track, prices, pay), structured with page objects, independent with clean
+    test data, running headless in CI on every push with traces/screenshots retained on failure
+    and failing the build on any failure — kept few, critical and fast. Write an E2E-TESTS.md
+    listing journeys covered, run time and known gaps.
+deliverable:
+  en: >-
+    The committed E2E suite + CI wiring + E2E-TESTS.md: a small, robust, CI-gating safety net
+    over the critical journeys, with an honest coverage report. Portfolio project #10.
+questions:
+  - id: few
+    prompt: {en: "Why keep the E2E suite to a few critical journeys rather than covering every screen?"}
+    guidance: {en: "E2E is slow and fragile (top of the pyramid); cover only journeys whose breakage is unacceptable, pushing the rest to API/unit levels."}
+  - id: ci
+    prompt: {en: "What does your CI do on failure to make a break easy to diagnose, and why gate merges on it?"}
+    guidance: {en: "Retains traces/screenshots and fails the build; gating stops a broken critical journey (login/pay) reaching main."}
+  - id: trust
+    prompt: {en: "Why is a small green suite more valuable than a large flaky one?"}
+    guidance: {en: "A trusted suite gets acted on; a flaky one gets ignored or deleted, so its coverage is worthless. Trust is the point."}
+rubric:
+  en:
+    - "Critical journeys covered end to end behind page objects"
+    - "Independent with clean test data; robust (no flakiness)"
+    - "Runs headless in CI, traces on failure, gates merges; fast"
+    - "Honest E2E-TESTS.md; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Locust test models realistic behaviour against a test environment"
+  - "Throughput, p50/p95/p99 latency and error rate recorded as load rises"
+  - "Saturation/breaking point identified with a cause hypothesis"
+  - "Run safely (not production); LOAD-TEST.md committed"
+rubric:
+  - {criterion: "Locust test models realistic behaviour against a test environment", weight: 25}
+  - {criterion: "Throughput, p50/p95/p99 latency and error rate recorded as load rises", weight: 25}
+  - {criterion: "Saturation/breaking point identified with a cause hypothesis", weight: 25}
+  - {criterion: "Run safely (not production); LOAD-TEST.md committed", weight: 25}

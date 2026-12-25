@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal QA); facts checked against the references below.
+references:
+  - {title: "ISTQB Foundation syllabus", url: "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/", note: "The standard body of knowledge for software testing."}
+  - {title: "Ministry of Testing — How to write a bug report", url: "https://www.ministryoftesting.com/", note: "Reporting defects clearly."}
+  - {title: "Mozilla — Bug writing guidelines", url: "https://bugzilla.mozilla.org/page.cgi?id=bug-writing.html", note: "A classic guide to actionable reports."}

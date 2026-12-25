@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "AI used to draft tests; prompts kept"
+  - "Every generated test read, run and mutation-checked to prove it tests something"
+  - "Weak asserts fixed, invented APIs removed, missing edge/auth cases added"
+  - "No secrets shared with the AI; AI-TESTS-NOTES.md; committed"
+rubric:
+  - {criterion: "AI used to draft tests; prompts kept", weight: 25}
+  - {criterion: "Every generated test read, run and mutation-checked to prove it tests something", weight: 25}
+  - {criterion: "Weak asserts fixed, invented APIs removed, missing edge/auth cases added", weight: 25}
+  - {criterion: "No secrets shared with the AI; AI-TESTS-NOTES.md; committed", weight: 25}

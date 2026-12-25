@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Verdict and recommendation up front with conditions"
+  - "Scope/coverage stated; results by area incl. critical journeys"
+  - "Open bugs by severity (high-severity surfaced, not hidden)"
+  - "Informative (not misleading) metrics; one page; committed"
+rubric:
+  - {criterion: "Verdict and recommendation up front with conditions", weight: 25}
+  - {criterion: "Scope/coverage stated; results by area incl. critical journeys", weight: 25}
+  - {criterion: "Open bugs by severity (high-severity surfaced, not hidden)", weight: 25}
+  - {criterion: "Informative (not misleading) metrics; one page; committed", weight: 25}

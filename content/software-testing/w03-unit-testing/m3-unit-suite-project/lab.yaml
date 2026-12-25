@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Behaviour-named suite with designed cases, boundaries and errors"
+  - "Fixtures and mocked boundaries; fast and green"
+  - "Meaningful coverage with important gaps closed; not chasing 100%"
+  - "Runs in CI (or described); honest UNIT-TESTS.md; committed"
+rubric:
+  - {criterion: "Behaviour-named suite with designed cases, boundaries and errors", weight: 25}
+  - {criterion: "Fixtures and mocked boundaries; fast and green", weight: 25}
+  - {criterion: "Meaningful coverage with important gaps closed; not chasing 100%", weight: 25}
+  - {criterion: "Runs in CI (or described); honest UNIT-TESTS.md; committed", weight: 25}

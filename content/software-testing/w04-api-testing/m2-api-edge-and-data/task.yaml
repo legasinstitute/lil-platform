@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Test the API's security-relevant and stateful behaviour: auth tests (401 without a token,
+    success with one), an explicit authorization test that customer A cannot read/modify
+    customer B's parcel (expect 403/404 — report it as a bug if it leaks), a stateful flow test
+    (create → update → verify) and an idempotency test where promised, with every test
+    independent (own setup/teardown, passes in any order) and tokens kept in the environment.
+deliverable:
+  en: >-
+    The committed auth/authorization/stateful API tests: broken-access-control checked per
+    resource (and reported if it leaks), stateful and idempotent behaviour verified, and a suite
+    that passes in any order with no hard-coded secrets. Builds the API suite toward the
+    capstone.
+questions:
+  - id: authz
+    prompt: {en: "How did you test that customer A cannot access customer B's data, and why is this the most important API test?"}
+    guidance: {en: "A's token requesting B's resource must return 403/404, never B's data; broken access control is the most damaging and common API bug."}
+  - id: independent
+    prompt: {en: "Why must each API test set up and clean up its own data, and how did you prove it?"}
+    guidance: {en: "So tests don't leak state or depend on order (a classic flaky-test cause); proved by running the suite in a different order and still passing."}
+  - id: secrets
+    prompt: {en: "Where do the auth tokens come from in your tests, and why not hard-code them?"}
+    guidance: {en: "From environment/config, never committed or logged; hard-coded tokens leak and tie tests to one secret. Matches the project's rule."}
+rubric:
+  en:
+    - "Auth tested (401 without token, success with token)"
+    - "Authorization tested per resource (A cannot reach B); leaks reported"
+    - "Stateful + idempotency behaviour verified"
+    - "Tests independent and order-robust; tokens in env; committed"
+licence: CC-BY-SA-4.0
