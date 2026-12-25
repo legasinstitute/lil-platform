@@ -1,2 +1,9 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
+references:
+  - {title: "Microsoft — Windows 11 power states / Fast Startup (shut down, sleep, hibernate)", url: "https://support.microsoft.com/windows/shut-down-sleep-or-hibernate-your-pc-bc2a0cf52-dd45-27fb-6b6b-57f84c82b9e4", note: "Why Restart does a full boot and Shut down (Fast Startup) does not."}
+  - {title: "Microsoft — Windows Update and update history", url: "https://support.microsoft.com/windows/windows-update-faq-8a903416-6f45-0718-f5c7-375e92dddeb2", note: "Checking for and installing OS updates."}
+  - {title: "Ubuntu Server docs — Automatic (unattended) updates", url: "https://documentation.ubuntu.com/server/how-to/software/automatic-updates/", note: "apt update/upgrade and unattended-upgrades for security patches; runs daily by default."}
+  - {title: "Ubuntu — security updates, LTS and ESM / Livepatch", url: "https://documentation.ubuntu.com/security/security-updates/", note: "LTS 5-year support, Ubuntu Pro/ESM extension, Livepatch kernel fixes without reboot."}
+  - {title: "ManageEngine — Why patch management is important", url: "https://www.manageengine.com/patch-management/articles/why-patch-management-is-important.html", note: "Exploiting vulnerabilities is now the leading way breaches begin."}
+  - {title: "Ivanti — How important is patching really (WannaCry/NotPetya; Patch Tuesday)", url: "https://www.ivanti.com/blog/how-important-is-patching-really", note: "Major outbreaks exploited already-patched flaws; Patch Tuesday is the second Tuesday monthly."}

@@ -1,0 +1,31 @@
+# Hands-on graded task. Additive: the module keeps check.yaml for the quick knowledge check.
+brief:
+  en: >-
+    Bring the machine you use up to KFL's baseline and prove it. Three things: (1) install every
+    pending OS update and complete it with a Restart (not Shut down); (2) set the machine to lock
+    itself after 5 minutes or less and confirm the lock shortcut works; (3) write Mariama's new-starter
+    "power and updates" note (max 8 lines) covering lock, sleep, restart-to-update, shut down and weekly
+    updates. On Windows use Settings -> Windows Update and check Update history; on Linux use
+    `sudo apt update && sudo apt upgrade` (or Software Updater).
+deliverable:
+  en: >-
+    A short update record (date + what was installed, from Update history or the apt output), a
+    screenshot showing the auto-lock timeout you set, and the finished new-starter note. Save all three
+    in Documents/LIL.
+questions:
+  - id: restart
+    prompt: {en: "Did you finish the update with Restart or Shut down, and why does that choice matter on a Windows machine with Fast Startup on?"}
+    guidance: {en: "Restart is a full/clean boot that completes pending updates and clears memory; a normal Shut down uses Fast Startup (partial hibernate) and may not finish the update. Shows they understand the Fast Startup caveat."}
+  - id: lock
+    prompt: {en: "What idle timeout did you set, and what is the difference between locking and signing out?"}
+    guidance: {en: "Timeout 5 min or less; locking hides the screen but keeps the session running (fast to resume), signing out closes programs and frees the machine for another user (use on shared PCs)."}
+  - id: why
+    prompt: {en: "In your own words, why is installing updates weekly one of the most valuable security habits — what is the race between a patch and an attacker?"}
+    guidance: {en: "When a patch/CVE is published attackers reverse-engineer it and scan for unpatched machines; ~60% of breaches trace to already-fixed vulnerabilities (WannaCry/NotPetya). Prompt patching closes the window."}
+rubric:
+  en:
+    - "Updates installed and completed with a Restart; update record saved with a date"
+    - "Auto-lock set to 5 minutes or less and evidenced; lock shortcut demonstrated"
+    - "New-starter note is correct, clear and usable (covers the five behaviours)"
+    - "Answers show why Restart finishes an update and why prompt patching matters"
+licence: CC-BY-SA-4.0

@@ -1,2 +1,8 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing. Outcomes aligned to DigComp (CC BY 4.0) area 1.
+references:
+  - {title: "W3C WAI — WCAG overview (POUR principles)", url: "https://www.w3.org/WAI/standards-guidelines/wcag/", note: "The international web-accessibility baseline: Perceivable, Operable, Understandable, Robust."}
+  - {title: "ETSI EN 301 549 — Accessibility requirements for ICT products and services", url: "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/", note: "European standard incorporating WCAG and extending to hardware/software; underpins the EAA."}
+  - {title: "US Access Board — Section 508 ICT standards", url: "https://www.access-board.gov/ict/", note: "US federal requirement referencing WCAG for software and web."}
+  - {title: "Microsoft — Fix blurry apps / display scaling (DPI)", url: "https://support.microsoft.com/windows/fix-apps-that-appear-blurry-in-windows-e9d368d4-7295-29e6-9fb5-ec364c0a263d", note: "Why non-native resolution / scaling can blur; keep native resolution and change scale."}
+  - {title: "Microsoft Learn — High DPI and display scaling", url: "https://learn.microsoft.com/windows/win32/hidpi/high-dpi-desktop-application-development-on-windows", note: "DPI/scaling background: keep native resolution and change scale; non-DPI-aware apps blur when scaled."}
