@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "PCI DSS explained practically; why minimising scope matters"
+  - "Tokenization used so no raw card data touches the system"
+  - "Charge/manage by token; tokens stored, never card numbers"
+  - "PCI-scope-reduction note; 'never store it' rationale; implementation committed"
+rubric:
+  - {criterion: "PCI DSS explained practically; why minimising scope matters", weight: 25}
+  - {criterion: "Tokenization used so no raw card data touches the system", weight: 25}
+  - {criterion: "Charge/manage by token; tokens stored, never card numbers", weight: 25}
+  - {criterion: "PCI-scope-reduction note; 'never store it' rationale; implementation committed", weight: 25}

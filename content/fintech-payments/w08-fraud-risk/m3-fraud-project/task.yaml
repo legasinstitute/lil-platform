@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a combined fraud-and-risk system for KFL (detection + controls) tuned for the balance
+    (strong fraud protection, low friction for legitimate customers), made measurable (fraud
+    caught/missed, false positives, friction) so it can be improved — with the key metrics
+    stated and the trade-off each represents, and a note on tuning over time.
+deliverable:
+  en: >-
+    A committed, measurable, balanced fraud-and-risk system for KFL with defined metrics and a
+    tuning approach. Portfolio piece #24.
+questions:
+  - id: balance
+    prompt: {en: "What balance must a fraud-and-risk system strike?"}
+    guidance: {en: "Strong protection against fraud and low friction for legitimate customers — the central trade-off; the goal is sensible risk management, not blocking everything suspicious."}
+  - id: measurable
+    prompt: {en: "Why must the system be measurable?"}
+    guidance: {en: "Fraud systems are tuned, not set-and-forget; metrics (fraud caught/missed, false positives, friction) let you evaluate and improve the balance over time."}
+  - id: evolving
+    prompt: {en: "Why is a fraud system never 'done'?"}
+    guidance: {en: "Fraud evolves and the right balance shifts; you continually measure and re-tune, so ongoing measurement and adjustment are part of the system, not a one-time setup."}
+rubric:
+  en:
+    - "Combined fraud-and-risk system built (detection + controls)"
+    - "Tuned for protection vs low friction for legitimate customers"
+    - "Measurable (fraud caught/missed, false positives, friction)"
+    - "Key metrics and their trade-offs stated; tuning approach noted; system committed"
+licence: CC-BY-SA-4.0

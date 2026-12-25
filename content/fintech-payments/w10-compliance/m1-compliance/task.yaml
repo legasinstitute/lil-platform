@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain KYC and AML at a practical level and why they exist, describe what financial
+    regulation requires of a money system (identity verification, monitoring,
+    records/reporting), and explain how to build so compliance is possible by design — including
+    why building compliance capability in from the start beats retrofitting it.
+deliverable:
+  en: >-
+    A committed practical account of KYC, AML, financial regulation and designing for
+    compliance. Portfolio piece #28.
+questions:
+  - id: kycaml
+    prompt: {en: "What are KYC and AML and why do they exist?"}
+    guidance: {en: "KYC verifies who customers are; AML detects/prevents money laundering — both exist because money systems can be abused for fraud, laundering and worse, so regulators require guarding against it."}
+  - id: requires
+    prompt: {en: "What does financial regulation require of a money system?"}
+    guidance: {en: "The ability to verify identity, monitor for and report suspicious activity, and produce the records regulators require — capabilities the system must support."}
+  - id: bydesign
+    prompt: {en: "Why design for compliance from the start?"}
+    guidance: {en: "Retrofitting identity, monitoring and audit trails into a system that can't support them is extremely hard; building the capability in from the start makes compliance possible and far cheaper."}
+rubric:
+  en:
+    - "KYC and AML explained practically with why they exist"
+    - "What regulation requires of a money system described (identity/monitoring/records)"
+    - "How to build so compliance is possible by design explained"
+    - "Why build-in beats retrofit; write-up committed"
+licence: CC-BY-SA-4.0

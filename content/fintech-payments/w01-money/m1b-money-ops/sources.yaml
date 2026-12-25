@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Martin Fowler — Money (allocation)", url: "https://martinfowler.com/eaaCatalog/money.html", note: "Allocation pattern."}
+  - {title: "Square/Stripe engineering — money handling", url: "https://stripe.com/blog", note: "Money arithmetic in practice."}
+  - {title: "ISO 4217", url: "https://www.iso.org/iso-4217-currency-codes.html", note: "Minor units and rounding."}

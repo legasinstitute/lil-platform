@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Audit trails implemented for money operations and administrative actions"
+  - "Records who/when/what/why; trail immutable (append-only, tamper-evident)"
+  - "Completeness ensured (no significant action unrecorded)"
+  - "Why manual actions need auditing; tested; audit-trail implementation committed"
+rubric:
+  - {criterion: "Audit trails implemented for money operations and administrative actions", weight: 25}
+  - {criterion: "Records who/when/what/why; trail immutable (append-only, tamper-evident)", weight: 25}
+  - {criterion: "Completeness ensured (no significant action unrecorded)", weight: 25}
+  - {criterion: "Why manual actions need auditing; tested; audit-trail implementation committed", weight: 25}

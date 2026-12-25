@@ -1,0 +1,5 @@
+id: w06-reconciliation
+title: {en: "W6 Reconciliation (weeks 11-12)"}
+missions: [m1-reconciliation, m2-automated-recon, m3-recon-project]
+check: week-check.yaml
+module_proof: true

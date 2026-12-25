@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a reconciliation that matches your records against an authoritative external source
+    (provider/bank records), identifies discrepancies (missing, amount differences, duplicates,
+    timing) and classifies each (timing, error, needs investigation) — with a discrepancy report
+    by type and an explanation of why an independent source is required.
+deliverable:
+  en: >-
+    A committed reconciliation that matches records against an external source and reports
+    classified discrepancies. Portfolio piece #16.
+questions:
+  - id: recon
+    prompt: {en: "What is reconciliation and why is it essential?"}
+    guidance: {en: "Independently verifying your records match an authoritative external source (provider/bank); code has bugs and systems drift, so it's the safety net that catches money problems."}
+  - id: classify
+    prompt: {en: "Why classify discrepancies?"}
+    guidance: {en: "Different discrepancies mean different things (a timing difference will resolve, an amount mismatch is a real error/bug/fraud); classifying them directs the right response."}
+  - id: independent
+    prompt: {en: "Why must reconciliation use an independent source?"}
+    guidance: {en: "Checking your system against itself can't catch its own bugs; only comparison with an independent authoritative record (the provider/bank/actual money) reveals real discrepancies."}
+rubric:
+  en:
+    - "Reconciliation matches records against an authoritative source"
+    - "Discrepancies identified (missing, amount differences, duplicates, timing)"
+    - "Each discrepancy classified (timing/error/investigation)"
+    - "Independent-source rationale; discrepancy report by type committed"
+licence: CC-BY-SA-4.0

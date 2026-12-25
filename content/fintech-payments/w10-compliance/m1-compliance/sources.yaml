@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "FATF — AML/KYC standards", url: "https://www.fatf-gafi.org/", note: "AML and KYC."}
+  - {title: "Financial regulation (overview)", url: "https://www.worldbank.org/en/topic/financialsector", note: "Why regulation exists."}
+  - {title: "Stripe — KYC/compliance (concepts)", url: "https://stripe.com/docs/connect/identity-verification", note: "Compliance in systems."}

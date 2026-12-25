@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Modern Treasury — Ledgers & payments", url: "https://www.moderntreasury.com/journal", note: "Building payment systems."}
+  - {title: "Stripe — Payments platform", url: "https://stripe.com/docs", note: "Payment service design."}
+  - {title: "Martin Fowler — Money / Accounting patterns", url: "https://martinfowler.com/eaaDev/AccountingNarrative.html", note: "Financial correctness."}

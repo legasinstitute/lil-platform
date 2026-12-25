@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Secure payment integration: tokenized (no card data), protected secrets, authorized money operations"
+  - "Reliable (idempotent) processing correctly tied to the ledger"
+  - "Security posture documented (what's protected, how, PCI scope, residual risk)"
+  - "Threat-model note (main attacks and defences); secure integration committed"
+rubric:
+  - {criterion: "Secure payment integration: tokenized (no card data), protected secrets, authorized money operations", weight: 25}
+  - {criterion: "Reliable (idempotent) processing correctly tied to the ledger", weight: 25}
+  - {criterion: "Security posture documented (what's protected, how, PCI scope, residual risk)", weight: 25}
+  - {criterion: "Threat-model note (main attacks and defences); secure integration committed", weight: 25}

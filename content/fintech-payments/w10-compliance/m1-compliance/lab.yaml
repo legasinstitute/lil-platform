@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "KYC and AML explained practically with why they exist"
+  - "What regulation requires of a money system described (identity/monitoring/records)"
+  - "How to build so compliance is possible by design explained"
+  - "Why build-in beats retrofit; write-up committed"
+rubric:
+  - {criterion: "KYC and AML explained practically with why they exist", weight: 25}
+  - {criterion: "What regulation requires of a money system described (identity/monitoring/records)", weight: 25}
+  - {criterion: "How to build so compliance is possible by design explained", weight: 25}
+  - {criterion: "Why build-in beats retrofit; write-up committed", weight: 25}

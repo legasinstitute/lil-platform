@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build mobile-money payment handling against a provider's sandbox: integrate the API
+    (request-to-pay flow), handle the flow as a state machine and process the
+    confirmation/callback, and record and reconcile successful payments in your ledger — sandbox
+    only, no committed secrets, tested — explaining how the flow differs from cards and which
+    existing patterns still apply.
+deliverable:
+  en: >-
+    A committed sandbox mobile-money integration (request-to-pay, state machine, callback,
+    ledger, reconciliation) accepting payments the local way. Portfolio piece #26.
+questions:
+  - id: flow
+    prompt: {en: "How does a mobile-money flow often differ from a card flow?"}
+    guidance: {en: "It's commonly request-to-pay: your system requests payment, the customer confirms on their phone (USSD/app), and you're notified asynchronously — rather than charging a card token directly."}
+  - id: sameprinciples
+    prompt: {en: "Which existing patterns apply to mobile money?"}
+    guidance: {en: "State machine (the payment's states), webhooks/callbacks (async result), ledger recording, and reconciliation — the same principles as cards, applied to the mobile-money flow."}
+  - id: real
+    prompt: {en: "Why does mobile-money integration make the system 'real' for this market?"}
+    guidance: {en: "It lets KFL accept the way its customers actually pay; a system supporting only cards would be unusable for most local customers, so mobile money is what makes it real."}
+rubric:
+  en:
+    - "Mobile-money API integrated in sandbox (request-to-pay)"
+    - "Flow handled as a state machine; confirmation/callback processed"
+    - "Successful payments recorded in ledger and reconciled"
+    - "No committed secrets; tested; flow-vs-cards explained; integration committed"
+licence: CC-BY-SA-4.0

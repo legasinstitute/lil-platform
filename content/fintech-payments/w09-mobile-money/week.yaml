@@ -1,0 +1,5 @@
+id: w09-mobile-money
+title: {en: "W9 Mobile money and local payments (weeks 17-18)"}
+missions: [m1-mobile-money, m2-mobile-integration, m3-local-payments-project]
+check: week-check.yaml
+module_proof: true

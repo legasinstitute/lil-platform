@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Integrate the payment provider (test mode) with your payment state machine and double-entry
+    ledger: on genuine success (confirmed via webhook) record a balanced ledger transaction,
+    keep your records in sync with the provider (record what happened, nothing that didn't), and
+    add a check reconciling your ledger against the provider — tested (success recorded, failure
+    not).
+deliverable:
+  en: >-
+    A committed end-to-end payment integration (provider + state + ledger + webhooks) with
+    internal records always matching the provider, tested. Portfolio piece #12.
+questions:
+  - id: sync
+    prompt: {en: "Why must your records match the provider?"}
+    guidance: {en: "Money the provider says moved must be in your ledger, and nothing recorded that didn't happen; if they disagree, your view of money is wrong — a serious payment bug."}
+  - id: onsuccess
+    prompt: {en: "Why record in the ledger only on genuine, webhook-confirmed success?"}
+    guidance: {en: "Because only a confirmed success means money actually moved; recording on an unconfirmed or failed attempt would put false money in the ledger."}
+  - id: consistency
+    prompt: {en: "Why does provider/ledger consistency matter so much?"}
+    guidance: {en: "Payments are about money moving between systems; the entire correctness of a payment system is that internal records and the provider agree, exactly."}
+rubric:
+  en:
+    - "Provider integrated (test mode) with payment state machine and ledger"
+    - "On webhook-confirmed success, balanced ledger transaction recorded"
+    - "Records kept in sync with provider (what happened, nothing that didn't)"
+    - "Ledger/provider reconciliation check; tested (success recorded, failure not); integration committed"
+licence: CC-BY-SA-4.0

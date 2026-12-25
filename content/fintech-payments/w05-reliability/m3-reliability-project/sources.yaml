@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "AWS — Making retries safe (idempotency)", url: "https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-apis/", note: "Reliable operations."}
+  - {title: "PostgreSQL — Transactions & isolation", url: "https://www.postgresql.org/docs/current/transaction-iso.html", note: "Atomicity and concurrency."}
+  - {title: "Google SRE — Reliability", url: "https://sre.google/", note: "Reliability engineering."}

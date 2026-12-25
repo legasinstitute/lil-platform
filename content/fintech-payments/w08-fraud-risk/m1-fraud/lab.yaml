@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Common fraud types explained (stolen cards, account takeover, friendly fraud)"
+  - "Fraud checks designed (signals/rules into allow/review/block)"
+  - "Fraud-vs-friction trade-off reasoned about explicitly"
+  - "Too-aggressive-rule example and refinement; design committed"
+rubric:
+  - {criterion: "Common fraud types explained (stolen cards, account takeover, friendly fraud)", weight: 25}
+  - {criterion: "Fraud checks designed (signals/rules into allow/review/block)", weight: 25}
+  - {criterion: "Fraud-vs-friction trade-off reasoned about explicitly", weight: 25}
+  - {criterion: "Too-aggressive-rule example and refinement; design committed", weight: 25}

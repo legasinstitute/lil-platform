@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build multi-method payment support for KFL (card test mode, mobile money sandbox, wallet,
+    cash-on-delivery) unified so every successful payment is a correct transaction in your
+    single double-entry ledger and reconciled, with consistent state/reliability/security across
+    methods — tested across methods — explaining why one unified ledger beats separate silos.
+deliverable:
+  en: >-
+    A committed multi-method payment system unified on one ledger, serving every customer
+    correctly, tested across methods. Portfolio piece #27.
+questions:
+  - id: inclusive
+    prompt: {en: "Why support multiple payment methods?"}
+    guidance: {en: "Different customers pay differently (locally, mostly mobile money); supporting card, mobile money, wallet and cash-on-delivery lets every customer pay the way they're able — inclusivity."}
+  - id: unify
+    prompt: {en: "Why unify all methods on one ledger?"}
+    guidance: {en: "So the business has one correct, consistent view of its money regardless of how it came in; separate silos per method fragment the picture and cause reconciliation and correctness problems."}
+  - id: consistent
+    prompt: {en: "Why handle state/reliability/security consistently across methods?"}
+    guidance: {en: "Every method moves money, so each needs correct state handling, idempotency and security; consistent handling keeps the whole system trustworthy regardless of payment method."}
+rubric:
+  en:
+    - "Multi-method support built (card/mobile money/wallet/cash-on-delivery)"
+    - "Unified: every successful payment a correct transaction in the single ledger, reconciled"
+    - "State/reliability/security handled consistently across methods"
+    - "One-ledger rationale; tested across methods; system committed"
+licence: CC-BY-SA-4.0

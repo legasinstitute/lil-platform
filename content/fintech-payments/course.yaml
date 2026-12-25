@@ -1,0 +1,50 @@
+id: fintech-payments
+title: {en: "FinTech and Payments"}
+entry: core
+weeks: 24
+owner: "FinTech and Payments authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group wants to let customers pay for deliveries by wallet, card and — above all — mobile money, and to track every cent correctly. Adama Turay, KFL's payments engineer in Freetown, takes you on to learn to build financial software properly, where a single bug can lose real money. Week by week you build real payment systems — money handling, double-entry ledgers, payment integrations, idempotency and reconciliation, security, fraud controls, mobile money, and compliance — entirely in safe test and sandbox environments, until you build a complete payments service that is correct, reliable, secure and provably sound."
+nice_work_roles: [FinTech Engineering, Payments Engineering, Financial Software]
+welcome:
+  en: |-
+    FinTech engineering is software where correctness isn't optional: a bug doesn't just crash a
+    page, it loses or invents real money, breaks trust, and can break the law. Building payment
+    systems demands a particular discipline — exactness, reliability under failure, security,
+    and the ability to prove the money is right. This course teaches that discipline hands-on,
+    by building real payment software, entirely in safe test and sandbox environments where no
+    real money is ever at risk.
+
+    Over twenty-four weeks you join KFL's payments team under Adama. You start with the absolute
+    foundations — representing money correctly (never floats) and double-entry ledgers, the
+    500-year-old idea every money system runs on. Then how payments actually work and modelling
+    them correctly, integrating a payment provider (in test mode), and the hard problems that
+    define financial software: idempotency (never charge twice), consistency under failure and
+    concurrency, and reconciliation (proving the money adds up). Then security and protecting
+    payment data, fraud and risk, mobile money and local payments (the way most people here
+    actually pay), and compliance, regulation and auditability. You finish by building a
+    complete payments service that is correct, reliable, secure and provably sound.
+
+    How you learn: gentle at the start, harder each week, always by building — real money
+    libraries, ledgers, wallets, payment integrations and reconciliation systems — and always
+    safely, in test and sandbox environments with test keys and test cards, never real money or
+    real card data. Every piece is built to the standard money demands: exact, reliable, secure,
+    and provable. By the end you will have built a complete payments service and will
+    understand, in your hands, what it takes to handle money in software without ever losing a
+    cent.
+
+    Anyone can write code that usually works. Financial software has to be correct, reliable and
+    provable, because it handles money — and few can build that. This course makes you one of
+    them. Let's build.
+outcomes:
+  en:
+    - "Represent and operate on money correctly (never floats; exact allocation)."
+    - "Build double-entry ledgers and wallet systems that cannot lose money."
+    - "Model payment flows and integrate a payment provider safely (test mode)."
+    - "Make money operations idempotent, consistent and reliable under failure and concurrency."
+    - "Reconcile records to prove the money adds up, and secure a payment system."
+    - "Handle fraud and risk, and integrate mobile money and local payment methods."
+    - "Design for compliance (KYC/AML) and auditability."
+    - "Build a complete payments service that is correct, reliable, secure and provably sound."
+award: {en: "LIL Certificate: FinTech and Payments"}

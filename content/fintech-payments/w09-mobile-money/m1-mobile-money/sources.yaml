@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "GSMA — State of the Industry: Mobile Money", url: "https://www.gsma.com/mobilemoney/", note: "Mobile money globally."}
+  - {title: "Orange Money / M-Pesa (overviews)", url: "https://www.orange.com/", note: "Mobile money services."}
+  - {title: "CGAP — Digital financial services", url: "https://www.cgap.org/", note: "Financial inclusion."}

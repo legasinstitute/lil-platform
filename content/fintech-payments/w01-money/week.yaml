@@ -1,0 +1,5 @@
+id: w01-money
+title: {en: "W1 Money in software (weeks 1-2)"}
+missions: [m1-money-representation, m1b-money-ops, m3-money-project]
+check: week-check.yaml
+module_proof: true

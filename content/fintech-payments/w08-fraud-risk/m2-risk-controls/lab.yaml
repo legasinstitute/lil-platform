@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Risk limits implemented (per-transaction, daily, velocity)"
+  - "Step-up verification for risky actions"
+  - "Monitoring/alerting for fraud patterns over time"
+  - "Limit-contains-damage rationale; tested (limit enforced, action stepped up); controls committed"
+rubric:
+  - {criterion: "Risk limits implemented (per-transaction, daily, velocity)", weight: 25}
+  - {criterion: "Step-up verification for risky actions", weight: 25}
+  - {criterion: "Monitoring/alerting for fraud patterns over time", weight: 25}
+  - {criterion: "Limit-contains-damage rationale; tested (limit enforced, action stepped up); controls committed", weight: 25}

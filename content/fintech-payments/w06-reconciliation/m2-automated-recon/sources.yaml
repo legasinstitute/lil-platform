@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Modern Treasury — Automated reconciliation", url: "https://www.moderntreasury.com/journal", note: "Reconciliation at scale."}
+  - {title: "Google SRE — Alerting on symptoms", url: "https://sre.google/workbook/alerting-on-slos/", note: "Signal vs noise."}
+  - {title: "Stripe — Reporting/reconciliation", url: "https://stripe.com/docs/reports", note: "Automated matching."}

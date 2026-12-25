@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Martin Fowler — Money pattern", url: "https://martinfowler.com/eaaCatalog/money.html", note: "Representing money."}
+  - {title: "IEEE 754 / floating point", url: "https://floating-point-gui.de/", note: "Why floats are inexact."}
+  - {title: "ISO 4217 — Currency codes", url: "https://www.iso.org/iso-4217-currency-codes.html", note: "Currencies and minor units."}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain how mobile money works (phone-number accounts, agents, USSD/app, transfers),
+    describe its ecosystem and role in local/African markets, and explain why building for it
+    matters as much as or more than cards for a business like KFL — including why USSD support
+    matters for reaching all customers.
+deliverable:
+  en: >-
+    A committed account of mobile money, its ecosystem, and why it's essential (often primary)
+    for serving real customers locally. Portfolio piece #25.
+questions:
+  - id: mobilemoney
+    prompt: {en: "How does mobile money work?"}
+    guidance: {en: "Users hold money in an account tied to their phone number, cash in/out through agents (local shops), and transact via USSD or an app — no bank account or card needed."}
+  - id: primary
+    prompt: {en: "Why does mobile money matter as much as or more than cards for KFL?"}
+    guidance: {en: "Most of its customers actually use mobile money, not cards; building only for cards would miss the majority, so mobile money is often the primary method to support."}
+  - id: ussd
+    prompt: {en: "Why is USSD support important?"}
+    guidance: {en: "USSD works on any phone without internet, so it reaches all customers — including those without smartphones or data — making the payment method genuinely inclusive."}
+rubric:
+  en:
+    - "How mobile money works explained (accounts, agents, USSD/app, transfers)"
+    - "Ecosystem and local/African role described"
+    - "Why it matters as much as/more than cards for KFL explained"
+    - "Why USSD support matters; write-up committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain double-entry bookkeeping (accounts, debits, credits, balance) and record several KFL
+    transactions as balanced double-entry (a payment, a refund, a fee), explaining how double-
+    entry makes a system correct, auditable and self-checking — and why an unbalanced entry must
+    be rejected.
+deliverable:
+  en: >-
+    A committed explanation and worked double-entry transactions, correct and balanced, with the
+    self-checking rationale. Portfolio piece #4.
+questions:
+  - id: doubleentry
+    prompt: {en: "What is double-entry bookkeeping?"}
+    guidance: {en: "Recording each transaction as equal debits and credits across accounts, so money is only moved (never created/destroyed) and the books always balance."}
+  - id: selfcheck
+    prompt: {en: "Why does double-entry make a system self-checking?"}
+    guidance: {en: "A transaction that doesn't balance is by construction an error; imbalance reveals bugs, so the accounting rule itself catches mistakes."}
+  - id: reject
+    prompt: {en: "Why reject an unbalanced entry?"}
+    guidance: {en: "Recording it would corrupt the ledger (money created or lost); the system must enforce balance so the books stay correct and auditable."}
+rubric:
+  en:
+    - "Double-entry explained (accounts, debits, credits, balance)"
+    - "KFL transactions recorded as balanced double-entry"
+    - "How it makes the system correct/auditable/self-checking explained"
+    - "Why unbalanced entries are rejected; entries and explanation committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "FATF — AML/CFT standards", url: "https://www.fatf-gafi.org/", note: "Compliance requirements."}
+  - {title: "Stripe — Compliance / Connect", url: "https://stripe.com/docs/connect/identity-verification", note: "Compliance capabilities."}
+  - {title: "Regulatory audit / records", url: "https://www.worldbank.org/en/topic/financialsector", note: "Records and controls."}

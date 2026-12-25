@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Provider integrated (test mode) with payment state machine and ledger"
+  - "On webhook-confirmed success, balanced ledger transaction recorded"
+  - "Records kept in sync with provider (what happened, nothing that didn't)"
+  - "Ledger/provider reconciliation check; tested (success recorded, failure not); integration committed"
+rubric:
+  - {criterion: "Provider integrated (test mode) with payment state machine and ledger", weight: 25}
+  - {criterion: "On webhook-confirmed success, balanced ledger transaction recorded", weight: 25}
+  - {criterion: "Records kept in sync with provider (what happened, nothing that didn't)", weight: 25}
+  - {criterion: "Ledger/provider reconciliation check; tested (success recorded, failure not); integration committed", weight: 25}

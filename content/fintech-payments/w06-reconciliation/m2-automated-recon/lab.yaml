@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reconciliation automated to run regularly (handles volume)"
+  - "Routine timing differences handled without alarming"
+  - "Alerts only on genuine exceptions (persistent mismatch, missing money, unexpected amounts)"
+  - "Timing-vs-exception balance explained; tested; automated reconciliation committed"
+rubric:
+  - {criterion: "Reconciliation automated to run regularly (handles volume)", weight: 25}
+  - {criterion: "Routine timing differences handled without alarming", weight: 25}
+  - {criterion: "Alerts only on genuine exceptions (persistent mismatch, missing money, unexpected amounts)", weight: 25}
+  - {criterion: "Timing-vs-exception balance explained; tested; automated reconciliation committed", weight: 25}

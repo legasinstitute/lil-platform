@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "KFL's real flows modelled (wallet/card/cash-on-delivery, refunds, failures)"
+  - "All states and edge cases handled (partial refunds, failed captures, cancellations)"
+  - "Each flow documented clearly (diagrams + state descriptions)"
+  - "A tricky case modelled end to end; flows committed"
+rubric:
+  - {criterion: "KFL's real flows modelled (wallet/card/cash-on-delivery, refunds, failures)", weight: 25}
+  - {criterion: "All states and edge cases handled (partial refunds, failed captures, cancellations)", weight: 25}
+  - {criterion: "Each flow documented clearly (diagrams + state descriptions)", weight: 25}
+  - {criterion: "A tricky case modelled end to end; flows committed", weight: 25}

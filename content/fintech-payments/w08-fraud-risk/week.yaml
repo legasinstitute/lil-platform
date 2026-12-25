@@ -1,0 +1,5 @@
+id: w08-fraud-risk
+title: {en: "W8 Fraud and risk (weeks 15-16)"}
+missions: [m1-fraud, m2-risk-controls, m3-fraud-project]
+check: week-check.yaml
+module_proof: true

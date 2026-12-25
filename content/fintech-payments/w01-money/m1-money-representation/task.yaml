@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a correct money representation: demonstrate why floats corrupt money, represent money
+    as integer minor units with an explicit currency, handle rounding explicitly and
+    consistently, and prove exactness with tests — showing how your type prevents mixing
+    currencies.
+deliverable:
+  en: >-
+    A committed, tested money type (integer minor units, explicit currency, defined rounding)
+    that is provably exact and prevents currency-mixing. Portfolio piece #1.
+questions:
+  - id: floats
+    prompt: {en: "Why must money never be a float?"}
+    guidance: {en: "Floats can't represent most decimals exactly, causing rounding errors; in money that means lost or invented value — unacceptable and the classic beginner catastrophe."}
+  - id: minorunits
+    prompt: {en: "How do you represent money correctly?"}
+    guidance: {en: "As integer minor units (cents etc.) with an explicit currency, so amounts are exact; rounding is handled explicitly and consistently when division is needed."}
+  - id: currency
+    prompt: {en: "Why pair every amount with a currency?"}
+    guidance: {en: "An amount with no currency is meaningless and mixing currencies silently is a serious bug; an explicit currency prevents invalid operations."}
+rubric:
+  en:
+    - "Float corruption of money demonstrated"
+    - "Money represented as integer minor units with explicit currency"
+    - "Rounding handled explicitly and consistently"
+    - "Currency-mixing prevented; tested money type committed"
+licence: CC-BY-SA-4.0

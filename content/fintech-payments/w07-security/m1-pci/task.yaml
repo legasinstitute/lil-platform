@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Implement payment handling that keeps card data out of your systems via tokenization:
+    explain PCI DSS practically and why minimising scope matters, use the provider's
+    tokenization so no raw card data touches your server, charge/manage by token (store tokens,
+    never card numbers), and note the PCI scope reduction — with why 'a breach exposes no card
+    data' beats 'we store it securely'.
+deliverable:
+  en: >-
+    A committed tokenization-based payment handling where no card data touches your system, with
+    a PCI-scope-reduction note. Portfolio piece #19.
+questions:
+  - id: scope
+    prompt: {en: "What's the practical key to PCI compliance?"}
+    guidance: {en: "Minimise scope by never storing or touching raw card data; the less card data your systems handle, the less of the onerous PCI standard applies."}
+  - id: tokenization
+    prompt: {en: "How does tokenization protect card data?"}
+    guidance: {en: "The provider collects the card client-side and returns a token; your server only ever sees and charges the token, so a breach exposes no card data because none is stored."}
+  - id: position
+    prompt: {en: "Why is 'never store it' stronger than 'store it securely'?"}
+    guidance: {en: "Data you don't hold can't be breached; eliminating card data from your systems removes the risk entirely, rather than trying to perfectly protect something inherently dangerous to hold."}
+rubric:
+  en:
+    - "PCI DSS explained practically; why minimising scope matters"
+    - "Tokenization used so no raw card data touches the system"
+    - "Charge/manage by token; tokens stored, never card numbers"
+    - "PCI-scope-reduction note; 'never store it' rationale; implementation committed"
+licence: CC-BY-SA-4.0

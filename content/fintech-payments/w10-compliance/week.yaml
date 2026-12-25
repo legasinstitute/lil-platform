@@ -1,0 +1,5 @@
+id: w10-compliance
+title: {en: "W10 Compliance, regulation and auditability (weeks 19-20)"}
+missions: [m1-compliance, m2-auditability, m3-compliance-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,5 @@
+id: w07-security
+title: {en: "W7 Security and protecting payment data (weeks 13-14)"}
+missions: [m1-pci, m2-payment-security, m3-security-project]
+check: week-check.yaml
+module_proof: true

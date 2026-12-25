@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Model KFL's real payment flows as correct state machines: delivery payment
+    (wallet/card/cash-on-delivery), refunds (full and partial), and failures — handling all
+    states and edge cases (partial refunds, failed captures, cancellations), documented clearly
+    (diagrams + state descriptions) — with one genuinely tricky case modelled end to end.
+deliverable:
+  en: >-
+    A committed set of KFL payment flows modelled as correct, documented state machines handling
+    all states and edge cases. Portfolio piece #9.
+questions:
+  - id: real
+    prompt: {en: "Why model KFL's real flows before building?"}
+    guidance: {en: "Modelling how money actually moves (including messy cases) gives the implementation a correct map, so the feature reflects reality and handles the cases that cause money bugs."}
+  - id: edge
+    prompt: {en: "Why focus on edge cases?"}
+    guidance: {en: "The edges (partial refunds, failed captures, cancellations) are where real money bugs live; modelling them explicitly is what makes the eventual implementation correct."}
+  - id: codcash
+    prompt: {en: "Why does cash-on-delivery need its own flow?"}
+    guidance: {en: "Its money moves differently (authorize on order, settle on delivery, handle non-delivery); modelling it as its own state machine captures that reality rather than forcing it into a card flow."}
+rubric:
+  en:
+    - "KFL's real flows modelled (wallet/card/cash-on-delivery, refunds, failures)"
+    - "All states and edge cases handled (partial refunds, failed captures, cancellations)"
+    - "Each flow documented clearly (diagrams + state descriptions)"
+    - "A tricky case modelled end to end; flows committed"
+licence: CC-BY-SA-4.0

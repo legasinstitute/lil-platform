@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Secrets secured (out of code, runtime injection, least privilege)"
+  - "Every money-moving API authenticated and authorized server-side"
+  - "Sensitive data protected; least privilege applied to money operations"
+  - "Strict-authorization rationale with a dangerous-missing-check example; hardened system committed"
+rubric:
+  - {criterion: "Secrets secured (out of code, runtime injection, least privilege)", weight: 25}
+  - {criterion: "Every money-moving API authenticated and authorized server-side", weight: 25}
+  - {criterion: "Sensitive data protected; least privilege applied to money operations", weight: 25}
+  - {criterion: "Strict-authorization rationale with a dangerous-missing-check example; hardened system committed", weight: 25}

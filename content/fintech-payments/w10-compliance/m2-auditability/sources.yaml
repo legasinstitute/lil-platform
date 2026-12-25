@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "FATF / regulatory recordkeeping", url: "https://www.fatf-gafi.org/", note: "Audit and recordkeeping requirements."}
+  - {title: "Immutable audit logs", url: "https://owasp.org/www-community/controls/", note: "Audit trail design."}
+  - {title: "Modern Treasury — Ledgers (immutability)", url: "https://www.moderntreasury.com/journal", note: "Immutable financial records."}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Stripe — PaymentIntent lifecycle", url: "https://stripe.com/docs/payments/payment-intents", note: "Payment states."}
+  - {title: "Martin Fowler — State pattern", url: "https://refactoring.guru/design-patterns/state", note: "State machines."}
+  - {title: "Payments engineering — state modelling", url: "https://stripe.com/blog/engineering", note: "Modelling payment state."}

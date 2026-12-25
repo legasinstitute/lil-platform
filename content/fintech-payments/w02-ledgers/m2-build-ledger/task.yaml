@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a double-entry ledger in code: accounts and balanced transactions (using your money
+    library), enforced balance (reject unbalanced transactions) and immutability (corrections
+    via reversing entries, never edits), with correct balance computation from entries — tested,
+    including rejection and correction-by-reversal.
+deliverable:
+  en: >-
+    A committed double-entry ledger that enforces balance and immutability and computes balances
+    exactly — correct by construction. Portfolio piece #5.
+questions:
+  - id: enforce
+    prompt: {en: "Why enforce balance in the ledger itself?"}
+    guidance: {en: "So it's impossible to record money being created or lost; the ledger rejects any unbalanced transaction, making wrong states unrepresentable — correct by construction."}
+  - id: immutable
+    prompt: {en: "Why are ledger entries immutable?"}
+    guidance: {en: "Editing/deleting would destroy the auditable history and could hide errors; corrections are new reversing entries, preserving the full, trustworthy record."}
+  - id: balances
+    prompt: {en: "How are account balances computed?"}
+    guidance: {en: "By summing the movements (entries) for an account — always exactly from the immutable history — rather than storing a mutable balance that could drift."}
+rubric:
+  en:
+    - "Double-entry ledger implemented (accounts, balanced transactions, money library)"
+    - "Balance enforced (unbalanced rejected); entries immutable (corrections via reversal)"
+    - "Account balances computed exactly from entries"
+    - "Tested (rejection, correction-by-reversal); ledger committed"
+licence: CC-BY-SA-4.0

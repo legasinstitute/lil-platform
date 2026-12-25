@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Safe add/subtract/multiply implemented on the money type"
+  - "Allocation splits amounts to sum exactly to the original"
+  - "Consistent rounding where division is unavoidable"
+  - "Tests prove nothing lost or created; operations committed"
+rubric:
+  - {criterion: "Safe add/subtract/multiply implemented on the money type", weight: 25}
+  - {criterion: "Allocation splits amounts to sum exactly to the original", weight: 25}
+  - {criterion: "Consistent rounding where division is unavoidable", weight: 25}
+  - {criterion: "Tests prove nothing lost or created; operations committed", weight: 25}

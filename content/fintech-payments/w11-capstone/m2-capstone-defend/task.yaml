@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone payments service to a mixed technical-and-leadership
+    audience: how it works, how you know the money is correct (ledger/reconciliation/audit),
+    reliability, security, the methods it supports, honest limits and a roadmap — with robust
+    answers to hard questions (how money is never lost, double-request handling, reconciliation,
+    what production needs) and a clear 'what's needed to run with real money' section.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a delivered or recorded defence, covering
+    how it works, correctness/provability, reliability, security, methods, limits and roadmap,
+    with prepared answers to hard questions. Capstone deliverable, part 2.
+questions:
+  - id: correct
+    prompt: {en: "How do you demonstrate the money is correct?"}
+    guidance: {en: "Through double-entry (balance by construction), reconciliation showing money is conserved (nothing unaccounted for), and audit trails — the provability that the money is right, not just assertion."}
+  - id: defend
+    prompt: {en: "How do you defend reliability and security decisions?"}
+    guidance: {en: "With the mechanisms and evidence — idempotency keys (no double charge under retry), atomicity/concurrency control, tokenization and authorization — and tests proving they hold under adverse conditions."}
+  - id: production
+    prompt: {en: "Why be honest about production-readiness?"}
+    guidance: {en: "It's a correct test/sandbox service; running with real money needs specialist compliance, scale and specific regulatory work — honestly stating that gap is professional and is what a leader needs to plan."}
+rubric:
+  en:
+    - "Presentation and summary cover how it works, correctness/provability, reliability, security, methods, limits, roadmap"
+    - "Pitched for a mixed technical-and-leadership audience"
+    - "Robust prepared answers (money never lost, double-request, reconciliation, production needs)"
+    - "'What's needed to run with real money' section; delivered and committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w04-integration
+title: {en: "W4 Integrating a payment provider (weeks 7-8)"}
+missions: [m1-provider, m2-webhooks, m3-integration-project]
+check: week-check.yaml
+module_proof: true

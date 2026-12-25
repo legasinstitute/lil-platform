@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multi-step money operation made atomic (DB transaction, all-or-nothing)"
+  - "Concurrency handled safely (locking/isolation or atomic updates)"
+  - "Partial failure rolls back cleanly; concurrent ops don't corrupt balance (demonstrated)"
+  - "Race-condition bug shown and prevented; tested; implementation committed"
+rubric:
+  - {criterion: "Multi-step money operation made atomic (DB transaction, all-or-nothing)", weight: 25}
+  - {criterion: "Concurrency handled safely (locking/isolation or atomic updates)", weight: 25}
+  - {criterion: "Partial failure rolls back cleanly; concurrent ops don't corrupt balance (demonstrated)", weight: 25}
+  - {criterion: "Race-condition bug shown and prevented; tested; implementation committed", weight: 25}

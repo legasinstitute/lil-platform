@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reconciliation matches records against an authoritative source"
+  - "Discrepancies identified (missing, amount differences, duplicates, timing)"
+  - "Each discrepancy classified (timing/error/investigation)"
+  - "Independent-source rationale; discrepancy report by type committed"
+rubric:
+  - {criterion: "Reconciliation matches records against an authoritative source", weight: 25}
+  - {criterion: "Discrepancies identified (missing, amount differences, duplicates, timing)", weight: 25}
+  - {criterion: "Each discrepancy classified (timing/error/investigation)", weight: 25}
+  - {criterion: "Independent-source rationale; discrepancy report by type committed", weight: 25}

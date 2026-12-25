@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Idempotency and why retries make it essential explained"
+  - "Idempotent payment/ledger operation implemented with idempotency keys"
+  - "Retry with same key returns original result (no double charge/record), proven"
+  - "Tested with simulated retries; why 'don't retry' fails; implementation committed"
+rubric:
+  - {criterion: "Idempotency and why retries make it essential explained", weight: 25}
+  - {criterion: "Idempotent payment/ledger operation implemented with idempotency keys", weight: 25}
+  - {criterion: "Retry with same key returns original result (no double charge/record), proven", weight: 25}
+  - {criterion: "Tested with simulated retries; why 'don't retry' fails; implementation committed", weight: 25}

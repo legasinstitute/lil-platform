@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Secure your payment system end to end: protect secrets (out of code, runtime injection,
+    least privilege), authenticate and authorize every money-moving API server-side (right
+    actors, right operations), protect sensitive data, and apply least privilege to money
+    operations — with a note on the measures and why authorization on money operations must be
+    especially strict.
+deliverable:
+  en: >-
+    A committed hardened payment system (secrets, authenticated/authorized money APIs, protected
+    data, least privilege) with a security note. Portfolio piece #20.
+questions:
+  - id: target
+    prompt: {en: "Why must a payment system be secured especially thoroughly?"}
+    guidance: {en: "It handles money and sensitive data, making it a top attack target; the stakes (stolen funds, exposed data) demand security to the highest standard."}
+  - id: authz
+    prompt: {en: "Why must authorization on money operations be strict?"}
+    guidance: {en: "Money operations (payments, refunds, transfers) directly move value; a missing authorization check lets the wrong actor move money — so each must be authorized server-side, every time."}
+  - id: leastpriv
+    prompt: {en: "Why apply least privilege to money operations?"}
+    guidance: {en: "So a compromised component can't drain accounts; tightly controlling who/what can move money, and how much, contains the damage of any breach."}
+rubric:
+  en:
+    - "Secrets secured (out of code, runtime injection, least privilege)"
+    - "Every money-moving API authenticated and authorized server-side"
+    - "Sensitive data protected; least privilege applied to money operations"
+    - "Strict-authorization rationale with a dangerous-missing-check example; hardened system committed"
+licence: CC-BY-SA-4.0
