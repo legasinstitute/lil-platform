@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Run a real 20-minute depot-style call and leave behind a record people can act on. Send a calendar
+    invitation with a timed agenda (3-5 items, each with an owner and minutes), the link, the time zone,
+    and what to prepare. Run the call on the Jitsi practice server, rotating chair / presenter /
+    note-taker and practising mute, video off, lower quality and screen-share. Write minutes with
+    attendees, decisions, and action items where EVERY action has a named owner and a due date. Send
+    them the same day.
+deliverable:
+  en: >-
+    The invitation (`invitation.txt`/`.ics`) and the minutes (`minutes.md`) with decisions and
+    owner+due-date action items, in Documents/LIL/W04.
+questions:
+  - id: actions
+    prompt: {en: "Copy one action item from your minutes. Does it have a named owner and a due date — and why is 'we'll look into it' not acceptable?"}
+    guidance: {en: "A real action item: '<name> does <thing> by <date>'. Without an owner and date, nothing happens; research shows most meetings end with unclear next steps."}
+  - id: agenda
+    prompt: {en: "Why send the agenda in advance, and why put minutes and an owner against each item rather than a single open discussion?"}
+    guidance: {en: "Advance agenda => people attend prepared; timed items with owners keep a 30-min call on track and make it a decision engine, not a status monologue (which could be async)."}
+  - id: lowdata
+    prompt: {en: "The depots have expensive, weak data. What did you do during the call to keep it usable for them, and why does audio come first?"}
+    guidance: {en: "Video off / low quality, screen-share sparingly, mute when not speaking; audio carries the decisions and uses far less data than video."}
+rubric:
+  en:
+    - "Invitation has a timed agenda with owners, the link, time zone and prep"
+    - "Call was run with role rotation and the data-saving practices"
+    - "Minutes capture decisions AND action items, each with owner + due date, sent same day"
+    - "Shows why meetings exist for decisions/actions and when a message would do instead"
+licence: CC-BY-SA-4.0

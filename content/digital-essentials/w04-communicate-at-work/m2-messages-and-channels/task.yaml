@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Bring the out-of-control drivers' chat under control. Audit the 40 practice messages: for each,
+    decide the right channel (keep in chat, move to email, should have been a call, or should-not-post),
+    and flag the six that contain personal data or secrets with what should happen to them and why.
+    Write the five channel rules a driver will actually follow. Rewrite three weak messages into strong
+    ones (context + ask + deadline + @mention). Post one strong message in your own topic and reply to a
+    classmate's in the same topic.
+deliverable:
+  en: >-
+    The completed `channel-audit.csv`, the five channel rules, and your three rewritten messages, in
+    Documents/LIL/W04.
+questions:
+  - id: channel
+    prompt: {en: "Pick one message you moved OUT of chat. Why was chat the wrong channel, and what makes something belong in email or a call instead?"}
+    guidance: {en: "Chat = quick coordination; email = record/outside/formal; call = urgent/sensitive/3+ back-and-forths. Shows channel-fit reasoning, including the async-default idea."}
+  - id: data
+    prompt: {en: "Which message contained personal data, why is that a problem in a group chat, and what should happen to it?"}
+    guidance: {en: "Identifies PII (ID card, customer phone); group chats are archived/searchable and sharing PII there can be a data-protection breach; remove and report to the data-protection lead."}
+  - id: strong
+    prompt: {en: "Show one weak message and your rewrite. What did you add so it can be acted on without a follow-up question?"}
+    guidance: {en: "Rewrite carries context + specific ask + deadline + @mention in one message, instead of 'hi'/'you there?'. Shows a self-contained, actionable message."}
+rubric:
+  en:
+    - "All 40 messages classified with a channel and a reason; the six PII items flagged correctly"
+    - "Five channel rules are clear and followable by a non-technical driver"
+    - "Three rewrites are self-contained and actionable (context, ask, deadline, mention)"
+    - "Understands sync vs async and why work chat is a searchable record"
+licence: CC-BY-SA-4.0

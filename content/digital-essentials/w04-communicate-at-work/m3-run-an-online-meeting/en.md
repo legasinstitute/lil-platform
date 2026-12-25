@@ -21,7 +21,9 @@ From next Monday we will hold a 30-minute video call with the Kissy, Bo and Kene
 
 ## Concept
 
-**A meeting is expensive**: 30 minutes with six people is three hours of work. Every meeting needs a purpose, an agenda and an owner.
+**A meeting is expensive**: 30 minutes with six people is three hours of work. Every meeting needs a purpose, an agenda and an owner — and if the purpose is just to share information one way, it should have been a written update, not a meeting.
+
+**The output of a meeting is decisions and action items — not the meeting itself.** Research on workplace meetings found that most knowledge workers frequently sit in meetings that end only by scheduling *another* meeting, and that over half leave without a clear idea of the next steps or who owns what. The fix is simple and strict: **every action item has a named owner and a due date.** "We'll look into that" is not an action item; "Abu books the Bo tyre by Thursday" is. Capture them as they are decided, state each decision aloud so the note-taker records it, and send the minutes the same day.
 
 **Before**
 
@@ -73,6 +75,10 @@ The Kenema depot keeps dropping off the call because of poor connection. Write t
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: set up and run a real 20-minute depot-style call with an agenda, then deliver minutes with decisions and action items (owner + due date) sent the same day.
 
 ## Workplace note
 

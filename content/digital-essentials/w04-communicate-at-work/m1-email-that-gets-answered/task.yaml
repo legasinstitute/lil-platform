@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Fix a real failed email. Read Ibrahim's original in the Lab inbox, list why it did not work, then
+    write the replacement to Mr Koroma using BLUF (bottom line and the dated request first), a clear
+    subject, the facts as a short list, and the right people in To/Cc (Mariama copied). Reply to his
+    follow-up (statement of account) to him only, with the right attachment. Finally, write the
+    two-line fraud note on the fake "change our bank details" email. Save each as .eml or .txt in the
+    outbox; nothing is actually sent.
+deliverable:
+  en: >-
+    The three saved emails (payment request, statement reply, and the fraud note) in
+    Documents/LIL/W04/email-lab/outbox, plus your configured signature.
+questions:
+  - id: bluf
+    prompt: {en: "Quote your subject line and first sentence. How do they tell Mr Koroma what is needed and by when before he reads anything else?"}
+    guidance: {en: "Subject states topic + what's needed; first sentence is the bottom line and the dated request (BLUF), not a greeting or back-story. Shows lead-with-the-ask."}
+  - id: addressing
+    prompt: {en: "Who went in To, who in Cc, and why? When would Reply (not Reply all) have mattered here?"}
+    guidance: {en: "To = who must act (Mr Koroma); Cc = who should know (accounts lead / Mariama). The statement reply goes to him only — Reply, not Reply all — to avoid copying the whole thread unnecessarily."}
+  - id: fraud
+    prompt: {en: "The 'update our bank details' email looked perfect. Why did you not act on it, and what is the rule finance teams use?"}
+    guidance: {en: "Bank-detail-change requests are classic invoice/BEC fraud; verify by phone to a known number before changing any details — even if the email looks genuine."}
+rubric:
+  en:
+    - "Replacement email is BLUF: subject + first line carry the ask and deadline"
+    - "Facts are specific (invoices, dates, amounts) and To/Cc are correct"
+    - "Statement reply is to the right person only, with the right attachment"
+    - "Fraud note identifies the bank-detail scam and the verify-by-phone rule"
+licence: CC-BY-SA-4.0

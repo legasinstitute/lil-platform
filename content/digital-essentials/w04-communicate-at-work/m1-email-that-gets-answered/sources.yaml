@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Outcomes aligned to DigComp 2.2 area 2.1 and 2.5 (netiquette).
-verify:
-  - "Typical attachment size limits (around 20-25 MB) against current Gmail and Outlook help pages."
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "BLUF (communication) — overview and origin (Army Regulation 25-50)", url: "https://en.wikipedia.org/wiki/BLUF_(communication)", note: "Bottom Line Up Front: key point first, active voice, signal the response required."}
+  - {title: "MIT Communication Lab — How to write effective emails", url: "https://mitcommlab.mit.edu/aeroastro/2025/03/17/how-to-write-effective-emails/", note: "Write emails with the bottom line up front; structure for a scanning reader."}
+  - {title: "US FBI — Business Email Compromise (invoice / bank-detail fraud)", url: "https://www.fbi.gov/how-we-can-help-you/scams-and-safety/common-frauds-and-scams/business-email-compromise", note: "Why 'change of bank details' requests must be verified by a known phone number."}
