@@ -482,6 +482,26 @@ def _internal_ok(request):
     return "HTTP_CF_CONNECTING_IP" not in request.META and hmac.compare_digest(key, settings.INTERNAL_KEY)
 
 
+def _int_param(request, name, default, lo=0, hi=None):
+    """Parse a query-string int defensively: bad input falls back to default, then clamps to [lo, hi]."""
+    try:
+        v = int(request.GET.get(name, default))
+    except (TypeError, ValueError):
+        v = default
+    v = max(lo, v)
+    return min(v, hi) if hi is not None else v
+
+
+def _json_or_empty(body):
+    """Parse a JSON request body, treating empty or malformed input as {} so field validation (not a
+    500) decides the outcome."""
+    try:
+        data = json.loads(body or "{}")
+        return data if isinstance(data, dict) else {}
+    except ValueError:
+        return {}
+
+
 @require_GET
 def internal_may_start(request):
     """For Moodle's lil/enrol.php: may this learner start this course? Never reachable publicly."""
@@ -666,8 +686,8 @@ def internal_console_learners(request):
     if not _internal_ok(request):
         raise Http404
     q = (request.GET.get("q") or "").strip()
-    limit = min(int(request.GET.get("limit", 50)), 200)
-    offset = int(request.GET.get("offset", 0))
+    limit = _int_param(request, "limit", 50, lo=1, hi=200)
+    offset = _int_param(request, "offset", 0, lo=0)
     qs = Student.objects.select_related("user").order_by("-onboarded_at", "student_number")
     if q:
         qs = qs.filter(Q(student_number__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q)
@@ -702,7 +722,7 @@ def internal_console_learner(request):
 def internal_console_exempt(request):
     if not _internal_ok(request):
         raise Http404
-    body = json.loads(request.body or "{}")
+    body = _json_or_empty(request.body)
     s = Student.objects.filter(student_number=(body.get("number") or "").strip()).first()
     if not s:
         return JsonResponse({"ok": False, "error": "no such learner"}, status=404)
@@ -779,7 +799,7 @@ def internal_console_event_save(request):
     if not _internal_ok(request):
         raise Http404
     from .models import Event
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     fields = dict(title=b.get("title", "").strip(), kind=b.get("kind", "class"),
                   summary=b.get("summary", ""), scope=b.get("scope", "all"), scope_id=b.get("scope_id", ""),
                   duration_minutes=int(b.get("duration_minutes", 60)), host_name=b.get("host_name", ""),
@@ -813,7 +833,7 @@ def internal_console_event_cancel(request):
     if not _internal_ok(request):
         raise Http404
     from .models import Event
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     ev = Event.objects.filter(pk=b.get("id")).first()
     if not ev:
         return JsonResponse({"ok": False, "error": "no such event"}, status=404)
@@ -829,7 +849,7 @@ def internal_console_event_broadcast(request):
         raise Http404
     from django.core.mail import send_mass_mail
     from .models import Event
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     ev = Event.objects.filter(pk=b.get("id")).first()
     if not ev:
         return JsonResponse({"ok": False, "error": "no such event"}, status=404)
@@ -862,7 +882,7 @@ def internal_console_announcement_save(request):
     if not _internal_ok(request):
         raise Http404
     from .models import Announcement
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     title, body = (b.get("title") or "").strip(), (b.get("body") or "").strip()
     if not title or not body:
         return JsonResponse({"ok": False, "error": "title and body required"}, status=400)
@@ -888,7 +908,7 @@ def internal_console_announcement_broadcast(request):
         raise Http404
     from django.core.mail import send_mass_mail
     from .models import Announcement
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     a = Announcement.objects.filter(pk=b.get("id")).first()
     if not a:
         return JsonResponse({"ok": False, "error": "no such announcement"}, status=404)
@@ -914,7 +934,7 @@ def internal_console_tutor_save(request):
         raise Http404
     from django.contrib.auth import get_user_model
     from .models import Tutor
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     name = (b.get("name") or "").strip()
     email = (b.get("email") or "").strip().lower()
     if not name or not email:
@@ -948,7 +968,7 @@ def internal_console_tutor_assign(request):
     if not _internal_ok(request):
         raise Http404
     from .models import Tutor, TutorAssignment
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     t = Tutor.objects.filter(pk=b.get("tutor_id")).first()
     scope, scope_id = b.get("scope"), (b.get("scope_id") or "").strip()
     if not t or scope not in ("course", "path") or not scope_id:
@@ -965,7 +985,7 @@ def internal_console_tutor_unassign(request):
     if not _internal_ok(request):
         raise Http404
     from .models import TutorAssignment
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     n, _ = TutorAssignment.objects.filter(pk=b.get("assignment_id")).delete()
     return JsonResponse({"ok": bool(n)})
 
@@ -1052,7 +1072,7 @@ def internal_console_submission_grade(request):
     if not _internal_ok(request):
         raise Http404
     from .models import TaskSubmission
-    b = json.loads(request.body or "{}")
+    b = _json_or_empty(request.body)
     s = TaskSubmission.objects.filter(pk=b.get("id")).first()
     if not s:
         return JsonResponse({"ok": False, "error": "no such submission"}, status=404)

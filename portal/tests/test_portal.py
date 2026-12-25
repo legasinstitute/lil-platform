@@ -1084,3 +1084,28 @@ class TaskSubmissionTests(TestCase):
         self.assertEqual(self.client.post("/internal/console/submission/grade",
                          json.dumps({"id": sub.pk, "result": "bogus"}),
                          content_type="application/json", **self.H).status_code, 400)
+
+
+@override_settings(FILE_KEY=KEY)
+class InternalRobustnessTests(TestCase):
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+
+    def test_bad_limit_offset_dont_500(self):
+        make_user("a@example.test")
+        for qs in ("?limit=abc", "?offset=xyz", "?limit=-5", "?limit=9999", "?offset=-1"):
+            r = self.client.get("/internal/console/learners" + qs, **self.H)
+            self.assertEqual(r.status_code, 200, qs)
+        # clamp upper bound
+        self.assertLessEqual(self.client.get("/internal/console/learners?limit=9999", **self.H).json()["limit"], 200)
+        self.assertGreaterEqual(self.client.get("/internal/console/learners?limit=0", **self.H).json()["limit"], 1)
+
+    def test_malformed_json_body_is_400_not_500(self):
+        # event/save validates fields; malformed body -> treated as empty -> 400 (title/starts_at required)
+        r = self.client.post("/internal/console/event/save", "{not json",
+                             content_type="application/json", **self.H)
+        self.assertEqual(r.status_code, 400)
+
+    def test_empty_body_is_400_not_500(self):
+        r = self.client.post("/internal/console/announcement/save", "",
+                             content_type="application/json", **self.H)
+        self.assertEqual(r.status_code, 400)
