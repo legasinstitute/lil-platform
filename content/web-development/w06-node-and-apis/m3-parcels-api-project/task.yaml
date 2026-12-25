@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Refactor the Express API into layers (app.js, routes/parcels.js, data/store.js — all storage
+    behind the store so the DB can slot in next week), enable CORS for your Vite origin, and
+    point the React portal's fetches at the API so the parcel list and search use live data from
+    your server. Run both servers together and document how in the README.
+deliverable:
+  en: >-
+    The structured API and the updated React front-end committed, running together: the portal
+    lists and searches parcels served by your own Express API (not the static file), with CORS
+    working and the layering ready for a database. First full-stack project.
+questions:
+  - id: layers
+    prompt: {en: "Why route all data access through store.js instead of touching the array in the routes? What does it buy you next week?"}
+    guidance: {en: "It isolates storage so swapping the array for PostgreSQL changes only store.js, not the routes. Shows forward-looking design."}
+  - id: cors
+    prompt: {en: "What is CORS and why did your browser calls fail until you configured it?"}
+    guidance: {en: "Browsers block cross-origin requests unless the server sends permission; configuring cors for the front-end origin allows it. Common real blocker."}
+  - id: fullstack
+    prompt: {en: "Trace one request from the React search box to a response and back onto the screen."}
+    guidance: {en: "Front-end fetch → Express route → store lookup → JSON response → React state → render. Shows end-to-end understanding."}
+rubric:
+  en:
+    - "API split into app/routes/store with all storage behind the store"
+    - "CORS configured; React front-end calls the API, not the static file"
+    - "Both servers run together; live data flows end to end"
+    - "README explains how to run both; committed"
+licence: CC-BY-SA-4.0

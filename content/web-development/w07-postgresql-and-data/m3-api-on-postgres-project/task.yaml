@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Make the portal persistent: rewrite data/store.js to use the pg driver with PostgreSQL for
+    all five operations, using parameterised queries ($1,$2) exclusively — never string-built
+    SQL — so it is safe from SQL injection. Keep DATABASE_URL in a git-ignored .env (with a
+    committed .env.example of CHANGE_ME), leave the route files unchanged, and run front-end +
+    API + database together so data survives a restart.
+deliverable:
+  en: >-
+    The database-backed API and full stack committed (.env ignored, .env.example present): the
+    React portal reads and writes PostgreSQL through parameterised queries, data persists across
+    restarts, and a malicious-looking input is handled as plain text. Persistent full-stack
+    portal — major portfolio project.
+questions:
+  - id: param
+    prompt: {en: "Show one of your queries and explain how parameterisation stops SQL injection."}
+    guidance: {en: "e.g. SELECT ... WHERE id=$1 with [id]; the value travels separately from the SQL so it can never be executed as code. Core security point."}
+  - id: secrets
+    prompt: {en: "Where is the database connection string kept, and why is it not committed to Git?"}
+    guidance: {en: "In an environment variable via a git-ignored .env; committing credentials leaks them in history. Matches the repo's secrets rule."}
+  - id: layering
+    prompt: {en: "How much of your route code changed when you swapped the array for PostgreSQL, and why so little?"}
+    guidance: {en: "Almost none — only store.js, because storage was isolated behind it in week 6. Payoff of good layering."}
+rubric:
+  en:
+    - "store.js uses pg with parameterised queries for all operations; routes unchanged"
+    - "No string-built SQL anywhere; malicious input handled safely"
+    - "DATABASE_URL from env; .env git-ignored; .env.example committed"
+    - "Data persists across restart; full stack runs; committed with README"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Five RESTful routes over the resource with correct methods"
+  - "JSON bodies parsed; writes validated; 400/404/201/204 used correctly"
+  - "Every route and error case tested"
+  - "README documents the requests; committed"
+rubric:
+  - {criterion: "Five RESTful routes over the resource with correct methods", weight: 25}
+  - {criterion: "JSON bodies parsed; writes validated; 400/404/201/204 used correctly", weight: 25}
+  - {criterion: "Every route and error case tested", weight: 25}
+  - {criterion: "README documents the requests; committed", weight: 25}

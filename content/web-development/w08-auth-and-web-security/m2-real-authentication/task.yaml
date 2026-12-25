@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Add real authentication to the portal: register and login routes that hash passwords with
+    bcrypt/argon2 (never plain text), a secure session (HttpOnly/SameSite cookie or JWT),
+    requireLogin middleware, and a GET /my/parcels that returns only the logged-in customer's
+    parcels — with single-parcel reads authorised by ownership (403 otherwise). Add
+    login/register forms in React. Keep all secrets out of the repo. You never store or type a
+    user's real password; the user sets it.
+deliverable:
+  en: >-
+    The authenticated portal committed (no secrets in the repo): working register/login with
+    hashed passwords, a secure session, and server-side authorisation proven by customer A being
+    unable to read customer B's parcel. Builds on last module's access-control finding.
+questions:
+  - id: hash
+    prompt: {en: "Why store a bcrypt/argon2 hash instead of the password, and why not MD5 or SHA-256?"}
+    guidance: {en: "Hashes are one-way so a DB leak does not reveal passwords; bcrypt/argon2 are deliberately slow and salted, unlike fast general hashes. Core credential security."}
+  - id: cookie
+    prompt: {en: "Why must the session cookie be HttpOnly and SameSite, and what attack does each mitigate?"}
+    guidance: {en: "HttpOnly stops JS/XSS reading it; SameSite reduces CSRF. Shows session-security understanding."}
+  - id: authorize
+    prompt: {en: "How does your server stop customer A reading customer B's parcel, and why can't the front-end be trusted to do it?"}
+    guidance: {en: "Server checks the resource's owner against the session user and returns 403; the front-end is attacker-controllable. Ties to broken access control."}
+rubric:
+  en:
+    - "Passwords hashed with bcrypt/argon2; only hashes stored"
+    - "Secure session (HttpOnly/SameSite or JWT) and requireLogin middleware"
+    - "Server-side ownership authorisation; cross-user read returns 403"
+    - "React login/register forms; no secrets committed"
+licence: CC-BY-SA-4.0

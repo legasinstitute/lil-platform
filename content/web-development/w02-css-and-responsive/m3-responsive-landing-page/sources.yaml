@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "MDN Web Docs", url: "https://developer.mozilla.org/", note: "The reference for HTML, CSS and JavaScript."}
+  - {title: "MDN — Responsive design", url: "https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design", note: "Media queries and responsive techniques."}
+  - {title: "web.dev — Responsive web design basics", url: "https://web.dev/articles/responsive-web-design-basics", note: "Mobile-first and the viewport."}

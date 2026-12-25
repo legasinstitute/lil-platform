@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Array of parcel objects processed with map/filter/reduce appropriately"
+  - "Correct day total, per-city counts, urgent list and heaviest parcel"
+  - "Each result labelled and verified by hand"
+  - "Committed to Git"
+rubric:
+  - {criterion: "Array of parcel objects processed with map/filter/reduce appropriately", weight: 25}
+  - {criterion: "Correct day total, per-city counts, urgent list and heaviest parcel", weight: 25}
+  - {criterion: "Each result labelled and verified by hand", weight: 25}
+  - {criterion: "Committed to Git", weight: 25}

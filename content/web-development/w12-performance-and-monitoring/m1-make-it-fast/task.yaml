@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Measure the portal's performance honestly with Lighthouse on a throttled profile (Slow 4G +
+    4x CPU), then make at least three real improvements across the stack — an image
+    optimisation, a JavaScript bundle reduction (e.g. route code-splitting), and a database
+    index and/or pagination on a genuinely slow query (verified with EXPLAIN ANALYZE) — and re-
+    measure to prove the gains with before/after numbers in a PERF.md.
+deliverable:
+  en: >-
+    PERF.md and the improvements committed: before/after Core Web Vitals and bundle/query
+    numbers, and the concrete changes (image, bundle, index/pagination) that moved them, each
+    backed by a measurement rather than a guess.
+questions:
+  - id: measure
+    prompt: {en: "Why measure on a throttled Slow-4G/CPU profile instead of your laptop, and which metrics did you record?"}
+    guidance: {en: "Your laptop hides the experience most customers get; LCP/CLS/INP + bundle/query times reflect reality. Shows honest measurement."}
+  - id: biggest
+    prompt: {en: "Which single change gave the biggest improvement, and how did you know it would?"}
+    guidance: {en: "Named change (e.g. index or image) chosen because the measurement showed it was the worst cost. Shows measure-then-fix discipline."}
+  - id: index
+    prompt: {en: "How did an index speed up the slow query, and how did EXPLAIN ANALYZE show it?"}
+    guidance: {en: "It let Postgres find rows via an index scan instead of scanning the whole table; the plan changed from seq scan to index scan with a far lower time."}
+rubric:
+  en:
+    - "Baseline measured on a throttled profile; key metrics recorded"
+    - ">=3 improvements across front-end and database (image, bundle, index/pagination)"
+    - "Slow query improvement verified with EXPLAIN ANALYZE"
+    - "Before/after numbers in PERF.md; committed"
+licence: CC-BY-SA-4.0

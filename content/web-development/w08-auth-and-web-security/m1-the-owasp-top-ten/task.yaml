@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Study the OWASP Top 10 and work on a deliberately vulnerable sample: find and demonstrate
+    (against your own local app only) a SQL injection and a stored XSS, then fix both —
+    parameterise the query and render user text as text, not markup. Write a short note mapping
+    each flaw to its OWASP category and its standard fix, and identify one broken-access-control
+    issue to fix after adding auth.
+deliverable:
+  en: >-
+    Your fixed sample plus a note committed: evidence you could exploit the injection and XSS
+    before the fix and that both fail after, each mapped to its OWASP category and fix, with a
+    broken-access-control issue identified.
+questions:
+  - id: inj
+    prompt: {en: "How did you exploit the SQL injection, and what exact change closed it?"}
+    guidance: {en: "e.g. ' OR '1'='1 returned all rows; parameterised query ($1 + values) closed it. Shows they understand cause and fix."}
+  - id: xss
+    prompt: {en: "What is XSS, how did innerHTML enable it, and why does textContent (or React escaping) fix it?"}
+    guidance: {en: "Attacker script runs in another user's browser; innerHTML parses it as markup; textContent inserts it as inert text. Core front-end security."}
+  - id: trust
+    prompt: {en: "Why must access control be checked on the server even if the front-end hides a button?"}
+    guidance: {en: "The front-end is fully controllable by the attacker; only server-side checks against the logged-in user actually protect data."}
+rubric:
+  en:
+    - "Injection and XSS each demonstrated then fixed (exploit now fails)"
+    - "Fixes are correct: parameterisation and text-not-markup"
+    - "Each flaw mapped to its OWASP category and standard fix"
+    - "A broken-access-control issue identified; committed"
+licence: CC-BY-SA-4.0

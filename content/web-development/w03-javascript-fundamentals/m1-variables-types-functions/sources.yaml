@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "MDN Web Docs", url: "https://developer.mozilla.org/", note: "The reference for HTML, CSS and JavaScript."}
+  - {title: "MDN — JavaScript first steps", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps", note: "Variables, types, functions."}
+  - {title: "Node.js docs", url: "https://nodejs.org/en/docs", note: "Running JavaScript outside the browser."}

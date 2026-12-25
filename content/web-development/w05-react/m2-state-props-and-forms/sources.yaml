@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "React docs — Adding interactivity (state)", url: "https://react.dev/learn/state-a-components-memory", note: "useState and events."}
+  - {title: "React docs — Synchronizing with Effects", url: "https://react.dev/learn/synchronizing-with-effects", note: "useEffect for data loading."}
+  - {title: "React docs — Sharing state between components", url: "https://react.dev/learn/sharing-state-between-components", note: "Lifting state up."}

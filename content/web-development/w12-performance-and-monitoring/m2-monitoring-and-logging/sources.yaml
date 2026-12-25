@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "pino — Node logger", url: "https://getpino.io/", note: "Fast structured JSON logging."}
+  - {title: "Sentry — docs", url: "https://docs.sentry.io/", note: "Error tracking with stack traces (free tier)."}
+  - {title: "Google SRE — Monitoring distributed systems", url: "https://sre.google/sre-book/monitoring-distributed-systems/", note: "What to monitor and why."}

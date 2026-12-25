@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Core flows work end to end on a deployed public URL"
+  - "Accessible, responsive, secure (no repo secrets; clean audit), typed"
+  - "Tests green (unit+API+E2E); CI gates main; containerised"
+  - "Structured logging, health/ready, performance measured; README with live URL; committed"
+rubric:
+  - {criterion: "Core flows work end to end on a deployed public URL", weight: 25}
+  - {criterion: "Accessible, responsive, secure (no repo secrets; clean audit), typed", weight: 25}
+  - {criterion: "Tests green (unit+API+E2E); CI gates main; containerised", weight: 25}
+  - {criterion: "Structured logging, health/ready, performance measured; README with live URL; committed", weight: 25}

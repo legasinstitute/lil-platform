@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "Express — Guide", url: "https://expressjs.com/en/guide/routing.html", note: "Structuring routes and middleware."}
+  - {title: "MDN — CORS", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS", note: "Why cross-origin calls are blocked and how to allow them."}
+  - {title: "React docs — Fetching data", url: "https://react.dev/learn/synchronizing-with-effects#fetching-data", note: "Calling an API from React."}

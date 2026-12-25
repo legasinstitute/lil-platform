@@ -1,0 +1,5 @@
+id: w04-the-browser-and-dom
+title: {en: "W4 The browser and the DOM (weeks 7-8)"}
+missions: [m1-select-and-change-the-page, m2-events-and-fetch, m3-status-checker-project]
+check: week-check.yaml
+module_proof: true

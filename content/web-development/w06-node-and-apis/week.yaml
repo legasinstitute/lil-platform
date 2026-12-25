@@ -1,0 +1,5 @@
+id: w06-node-and-apis
+title: {en: "W6 Node.js and APIs (weeks 13-16)"}
+missions: [m1-a-node-server, m2-rest-api-with-express, m3-parcels-api-project]
+check: week-check.yaml
+module_proof: true

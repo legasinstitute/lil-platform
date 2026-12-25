@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Build a minimal HTTP server in Node (no framework yet): GET /health returns 200 with
+    {ok:true}; GET /parcels returns your parcel array as JSON with 200; everything else returns
+    a 404 JSON error. Set Content-Type: application/json on every response. Test each route with
+    curl -i and note the status codes.
+deliverable:
+  en: >-
+    A Node project with server.js committed; the three behaviours (health, parcels, 404)
+    verified with curl -i showing correct status codes and JSON bodies.
+questions:
+  - id: methods
+    prompt: {en: "What is the difference between GET and POST, and which did you use for /parcels and why?"}
+    guidance: {en: "GET reads without changing data (used for /parcels); POST creates/changes. Shows method semantics."}
+  - id: status
+    prompt: {en: "Which status codes does your server send and when? Why not return 200 for a missing parcel?"}
+    guidance: {en: "200 ok, 404 not found, etc.; returning 200 for missing data misleads clients and breaks their error handling."}
+  - id: contenttype
+    prompt: {en: "Why set Content-Type: application/json, and what breaks if you forget it?"}
+    guidance: {en: "It tells the client the body is JSON so it parses correctly; without it clients may treat it as text/HTML."}
+rubric:
+  en:
+    - "GET /health and GET /parcels return correct JSON with 200"
+    - "Unknown routes return 404 JSON"
+    - "Content-Type set on every response"
+    - "Verified with curl -i (status codes noted); committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Add two sections to your kfl-portal index.html: a 'Track your parcel' form (a labelled,
+    required tracking-number text input, a labelled city select, a submit button) and a
+    'Delivery times' table built correctly (caption, thead with scoped th, tbody rows). Every
+    input must have an associated label; the table must be a real data table, not layout. The
+    whole page must be fully usable with the keyboard alone.
+deliverable:
+  en: >-
+    Updated index.html committed to your kfl-portal repo, with the form and table, reachable and
+    labelled when navigating by keyboard.
+questions:
+  - id: labels
+    prompt: {en: "How did you connect each label to its input, and why does it matter?"}
+    guidance: {en: "label for= matches input id (or wraps it); without it screen readers cannot name the field and taps miss. Core accessibility point."}
+  - id: inputtype
+    prompt: {en: "Which input types did you choose and why does the type matter beyond looks?"}
+    guidance: {en: "email/tel/number change the mobile keyboard and give built-in validation; type is behaviour, not decoration."}
+  - id: tablevslayout
+    prompt: {en: "Why must a table be used only for data, with th and scope, and not for page layout?"}
+    guidance: {en: "th+scope tell assistive tech how cells relate; using tables for layout breaks that and is fragile. CSS does layout (week 2)."}
+rubric:
+  en:
+    - "A form with every control labelled and the key field required"
+    - "Correct input types chosen for the data"
+    - "A real data table: caption, scoped headers, body rows"
+    - "Entire page operable by keyboard; committed to Git"
+licence: CC-BY-SA-4.0

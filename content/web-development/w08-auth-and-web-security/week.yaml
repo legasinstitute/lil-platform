@@ -1,0 +1,5 @@
+id: w08-auth-and-web-security
+title: {en: "W8 Authentication and web security (weeks 20-22)"}
+missions: [m1-the-owasp-top-ten, m2-real-authentication, m3-harden-and-ship-project]
+check: week-check.yaml
+module_proof: true

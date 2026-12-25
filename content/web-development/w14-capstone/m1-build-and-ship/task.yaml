@@ -1,0 +1,32 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Integrate the whole course into one deployed KFL customer portal and ship it against a
+    definition of done: working core flows (register, log in, track, history, prices, support),
+    accessible and responsive, React + Node/Express + PostgreSQL with parameterised queries,
+    secured (hashed passwords, sessions, server-side authorisation, headers, no repo secrets,
+    clean npm audit), tested (unit + API + one E2E), typed with a shared Parcel type,
+    containerised, CI-gated and deployed to a public URL, with structured logging, health/ready
+    endpoints and measured performance.
+deliverable:
+  en: >-
+    The complete, deployed KFL customer portal: a public live URL, a green CI pipeline on main,
+    a README listing features and the definition-of-done status, and the full source committed.
+    The centrepiece of your portfolio.
+questions:
+  - id: done
+    prompt: {en: "Which items on the definition of done are fully met, and did you cut any scope to get there? Why is a smaller done-thing better than a bigger half-done one?"}
+    guidance: {en: "Honest status per item and scope cuts made; a genuinely finished smaller product is shippable and credible, a half-working big one is not."}
+  - id: integrate
+    prompt: {en: "What was the hardest part of integrating the pieces you built separately, and how did you solve it?"}
+    guidance: {en: "A concrete integration problem (CORS, auth across front/back, deploy config) and its fix. Shows real full-stack work."}
+  - id: defend
+    prompt: {en: "Pick one request (e.g. 'track my parcel') and trace it from the browser through auth, API, database and back. "}
+    guidance: {en: "A correct end-to-end trace through the real stack. Prepares them to defend the project."}
+rubric:
+  en:
+    - "Core flows work end to end on a deployed public URL"
+    - "Accessible, responsive, secure (no repo secrets; clean audit), typed"
+    - "Tests green (unit+API+E2E); CI gates main; containerised"
+    - "Structured logging, health/ready, performance measured; README with live URL; committed"
+licence: CC-BY-SA-4.0

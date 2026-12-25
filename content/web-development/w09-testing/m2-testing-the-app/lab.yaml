@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "API test asserts status + body for a good and a bad request"
+  - "Component test asserts user-visible behaviour (found/not-found)"
+  - "One Playwright E2E test drives a real browser through a key flow"
+  - "All behind npm test; committed"
+rubric:
+  - {criterion: "API test asserts status + body for a good and a bad request", weight: 25}
+  - {criterion: "Component test asserts user-visible behaviour (found/not-found)", weight: 25}
+  - {criterion: "One Playwright E2E test drives a real browser through a key flow", weight: 25}
+  - {criterion: "All behind npm test; committed", weight: 25}

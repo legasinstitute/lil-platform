@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "MDN Web Docs", url: "https://developer.mozilla.org/", note: "The reference for HTML, CSS and JavaScript."}
+  - {title: "MDN — Web forms", url: "https://developer.mozilla.org/en-US/docs/Learn/Forms", note: "Form controls, labels and validation."}
+  - {title: "WebAIM", url: "https://webaim.org/", note: "Practical accessibility techniques and checks."}

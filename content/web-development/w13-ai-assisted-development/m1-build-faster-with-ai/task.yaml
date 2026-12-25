@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Use an AI assistant you are allowed to use to build a real new portal feature (e.g. parcel
+    history: an endpoint + a React view), then review every generated line and fix at least one
+    correctness issue and one security issue (or prove you checked and there were none), write
+    tests around it, and never paste secrets or customer data into the assistant. Record your
+    prompts, your changes and your security check in AI-NOTES.md.
+deliverable:
+  en: >-
+    The AI-assisted feature, its tests and AI-NOTES.md committed: a working feature you can
+    explain line by line, evidence you caught and fixed issues in the generated code, passing
+    tests, and a note documenting the prompts, changes and security review.
+questions:
+  - id: own
+    prompt: {en: "Pick one line of the AI-generated code and explain exactly what it does. Why is 'I can explain every line' the rule before committing AI code?"}
+    guidance: {en: "A correct explanation of a real line; if you can't explain it you can't maintain or defend it, and may ship a subtle bug or hole."}
+  - id: security
+    prompt: {en: "Which security issue did you find (or specifically check for) in the AI's code, and how did you fix it?"}
+    guidance: {en: "e.g. string-built SQL → parameterised; innerHTML → text; missing auth check → added. Applies week 8 to AI output."}
+  - id: limits
+    prompt: {en: "What is AI genuinely good for here, and where did it fall short on your task?"}
+    guidance: {en: "Good: scaffolding, boilerplate, explanations, test drafts; short: correctness on edges, your security rules, codebase context. Balanced judgement."}
+rubric:
+  en:
+    - "A real feature built with AI assistance, fully understood by the learner"
+    - ">=1 correctness and >=1 security issue found and fixed (or checked with evidence)"
+    - "Tests written around the feature and passing; no secrets shared with the AI"
+    - "AI-NOTES.md records prompts, changes and the security check; committed"
+licence: CC-BY-SA-4.0

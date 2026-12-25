@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Valid HTML5 skeleton (doctype, lang, charset, viewport, title)"
+  - "Correct semantic structure: one h1, header/main/footer, sections with headings"
+  - "A list and an image with meaningful alt text"
+  - "Committed to Git with a clear message"
+rubric:
+  - {criterion: "Valid HTML5 skeleton (doctype, lang, charset, viewport, title)", weight: 25}
+  - {criterion: "Correct semantic structure: one h1, header/main/footer, sections with headings", weight: 25}
+  - {criterion: "A list and an image with meaningful alt text", weight: 25}
+  - {criterion: "Committed to Git with a clear message", weight: 25}

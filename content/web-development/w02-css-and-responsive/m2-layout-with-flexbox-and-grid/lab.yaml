@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "A responsive card grid using Grid auto-fit/minmax that reflows to one column"
+  - "A Flexbox nav row with gap and alignment"
+  - "Branded, bordered cards; no floats/layout tables"
+  - "Verified by resizing; committed"
+rubric:
+  - {criterion: "A responsive card grid using Grid auto-fit/minmax that reflows to one column", weight: 25}
+  - {criterion: "A Flexbox nav row with gap and alignment", weight: 25}
+  - {criterion: "Branded, bordered cards; no floats/layout tables", weight: 25}
+  - {criterion: "Verified by resizing; committed", weight: 25}

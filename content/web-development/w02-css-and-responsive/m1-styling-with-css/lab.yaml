@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Stylesheet linked; :root brand variables used throughout"
+  - "Readable body: brand colours, sans-serif, line-height, centred column"
+  - "Headings, links and table styled; visible focus kept"
+  - "Low specificity (classes), committed to Git"
+rubric:
+  - {criterion: "Stylesheet linked; :root brand variables used throughout", weight: 25}
+  - {criterion: "Readable body: brand colours, sans-serif, line-height, centred column", weight: 25}
+  - {criterion: "Headings, links and table styled; visible focus kept", weight: 25}
+  - {criterion: "Low specificity (classes), committed to Git", weight: 25}

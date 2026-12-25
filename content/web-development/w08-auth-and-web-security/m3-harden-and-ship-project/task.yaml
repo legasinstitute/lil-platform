@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Do a hardening pass on the portal against a launch security checklist (injection, XSS + CSP,
+    access control, auth, security headers via Helmet, secrets in env, npm audit, safe error
+    handling) and write a one-page SECURITY-REVIEW.md recording each item's status, any finding
+    and its fix. Fix everything you find; ensure no secrets are in the repo and dependencies
+    have no known-vulnerable packages left unaddressed.
+deliverable:
+  en: >-
+    The hardened portal plus SECURITY-REVIEW.md committed: Helmet headers set, npm audit
+    addressed, all input validated/parameterised, access control enforced, secrets only in a
+    git-ignored .env, and a clear written review. Standout portfolio piece.
+questions:
+  - id: found
+    prompt: {en: "What did your hardening pass actually find and fix (name two concrete things)?"}
+    guidance: {en: "e.g. missing security headers added via Helmet, a vulnerable dependency updated, a stack-trace-leaking error handler fixed. Shows real work, not a checkbox."}
+  - id: headers
+    prompt: {en: "What does a Content-Security-Policy do, and which attack class does it blunt?"}
+    guidance: {en: "Restricts what sources scripts/styles can load/run from, reducing the impact of XSS. Shows defence-in-depth."}
+  - id: secrets
+    prompt: {en: "How did you confirm no secrets are in your repository, including its history?"}
+    guidance: {en: "Grepped the tree, moved secrets to .env (git-ignored) with .env.example placeholders; noted history must stay clean. Matches repo rule."}
+rubric:
+  en:
+    - "Every checklist item confirmed or fixed (injection, XSS/CSP, access control, auth)"
+    - "Helmet headers set; npm audit findings resolved; errors don't leak internals"
+    - "No secrets in the repo; .env ignored; .env.example documents them"
+    - "SECURITY-REVIEW.md written; committed"
+licence: CC-BY-SA-4.0

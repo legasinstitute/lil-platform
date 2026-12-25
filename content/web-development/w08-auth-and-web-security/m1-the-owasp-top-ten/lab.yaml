@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Injection and XSS each demonstrated then fixed (exploit now fails)"
+  - "Fixes are correct: parameterisation and text-not-markup"
+  - "Each flaw mapped to its OWASP category and standard fix"
+  - "A broken-access-control issue identified; committed"
+rubric:
+  - {criterion: "Injection and XSS each demonstrated then fixed (exploit now fails)", weight: 25}
+  - {criterion: "Fixes are correct: parameterisation and text-not-markup", weight: 25}
+  - {criterion: "Each flaw mapped to its OWASP category and standard fix", weight: 25}
+  - {criterion: "A broken-access-control issue identified; committed", weight: 25}

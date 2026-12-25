@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Replace hand-testing with real unit tests: add Vitest (or use node --test) and write
+    fees.test.js covering a normal parcel, an urgent one, both weight-band boundaries, the
+    unknown-city default, and at least two error cases with toThrow. Add a test script to
+    package.json, make all tests pass, and demonstrate a deliberately broken rule turning a test
+    red with a useful message before you fix it.
+deliverable:
+  en: >-
+    fees.test.js and the test script committed; a green run of meaningful unit tests covering
+    edges and errors, plus your note on the red-then-green cycle you did by breaking and fixing
+    a rule.
+questions:
+  - id: aaa
+    prompt: {en: "What do arrange-act-assert mean, and why name a test by behaviour rather than by the function name?"}
+    guidance: {en: "Set up inputs, call, check result; behaviour names make a failure instantly meaningful ('rejects negative weight'). Shows test craft."}
+  - id: edges
+    prompt: {en: "Which edge cases did you test and why do they matter more than the happy path?"}
+    guidance: {en: "Boundaries, defaults, error cases — that is where bugs hide; the happy path usually already works. Shows real coverage thinking."}
+  - id: redgreen
+    prompt: {en: "Describe what happened when you broke a rule on purpose. Why is that a good thing to verify?"}
+    guidance: {en: "A specific test failed with a clear message; it proves the tests actually catch regressions rather than always passing."}
+rubric:
+  en:
+    - "Real framework used; tests cover normal, urgent, boundaries, default, errors"
+    - "arrange-act-assert structure; behaviour-named tests"
+    - "Error paths tested with toThrow; test script in package.json"
+    - "Red-then-green cycle demonstrated; committed"
+licence: CC-BY-SA-4.0

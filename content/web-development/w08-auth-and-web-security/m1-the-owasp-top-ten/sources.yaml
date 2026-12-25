@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", note: "The most critical web application security risks."}
+  - {title: "OWASP Cheat Sheet Series", url: "https://cheatsheetseries.owasp.org/", note: "Concrete prevention guidance per risk."}
+  - {title: "MDN — Website security", url: "https://developer.mozilla.org/en-US/docs/Learn/Server-side/First_steps/Website_security", note: "Common attacks and defences."}

@@ -1,0 +1,5 @@
+id: w11-cicd-and-containers
+title: {en: "W11 CI/CD and containers (weeks 27-28)"}
+missions: [m1-containers-with-docker, m2-ci-cd-pipeline]
+check: week-check.yaml
+module_proof: true

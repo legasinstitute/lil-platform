@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "cityFee, weightSurcharge and deliveryFee implemented as pure functions"
+  - "const/let used correctly; unknown city handled with a default"
+  - "Runs under Node; results checked by hand"
+  - "Weight rule documented; committed to Git"
+rubric:
+  - {criterion: "cityFee, weightSurcharge and deliveryFee implemented as pure functions", weight: 25}
+  - {criterion: "const/let used correctly; unknown city handled with a default", weight: 25}
+  - {criterion: "Runs under Node; results checked by hand", weight: 25}
+  - {criterion: "Weight rule documented; committed to Git", weight: 25}

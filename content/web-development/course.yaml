@@ -1,0 +1,28 @@
+id: web-development
+title: {en: "Web Development"}
+entry: core
+weeks: 32
+owner: "Web Development authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group wants its own customer portal so customers can track parcels, pay and get help without calling the office. Kojo Addai, who leads web engineering for KFL from Accra, takes you on as a junior web developer. Week by week you build real, working pieces of the portal \u2014 and smaller apps along the way \u2014 until, at the end, you ship the whole thing: built, tested, secured and deployed, and you defend it."
+nice_work_roles: [Software Development, Front-end Development, Full-stack Development]
+welcome:
+  en: |-
+    This is the course that turns you into someone who can build and ship a real web application \u2014 the kind customers actually use. You do not start by memorising theory. You start by building, on day one, and you keep building: every single week ends with something that runs, that you can open in a browser, show someone, and put in a portfolio. By the end you will have a dozen working projects and one full application you took from an empty folder to a deployed, tested, secured product.
+
+    Over thirty-two weeks you join KFL's web team and build its customer portal from nothing. You begin with hand-written HTML and accessibility, then responsive CSS, then JavaScript and the browser; then you move up to React, a Node API, a PostgreSQL database, real login and web security, automated tests, TypeScript, containers and deployment pipelines, performance and monitoring, and finally using AI to help you build \u2014 safely, checking its work. Each topic adds a real feature to the portal and leaves you a standalone project too: a parcel-fee calculator, a status checker, an API, a tested and secured app.
+
+    How you learn: gentle at the start, harder each week, always by building. Every lesson is a real task from Kojo, shown done, then done by you, with the working code committed to Git as your proof. You will break things, read errors, and fix them \u2014 that is the job, and you will get good at it.
+
+    You do not learn to build by reading about building. You learn by building. Let's start.
+outcomes:
+  en:
+    - "Build accessible, responsive web pages with semantic HTML and modern CSS."
+    - "Program interactive behaviour with JavaScript, the DOM and the browser's APIs."
+    - "Build front-ends with React and back-ends with Node.js and REST APIs."
+    - "Model and query data in PostgreSQL and connect it to an application."
+    - "Add real authentication and defend against common web security flaws."
+    - "Test, type-check, containerise, deploy, monitor and improve a real application."
+    - "Use AI assistants to build faster while checking and owning every line."
+award: {en: "LIL Certificate: Web Development"}

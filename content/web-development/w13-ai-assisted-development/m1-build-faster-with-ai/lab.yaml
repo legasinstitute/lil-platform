@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "A real feature built with AI assistance, fully understood by the learner"
+  - ">=1 correctness and >=1 security issue found and fixed (or checked with evidence)"
+  - "Tests written around the feature and passing; no secrets shared with the AI"
+  - "AI-NOTES.md records prompts, changes and the security check; committed"
+rubric:
+  - {criterion: "A real feature built with AI assistance, fully understood by the learner", weight: 25}
+  - {criterion: ">=1 correctness and >=1 security issue found and fixed (or checked with evidence)", weight: 25}
+  - {criterion: "Tests written around the feature and passing; no secrets shared with the AI", weight: 25}
+  - {criterion: "AI-NOTES.md records prompts, changes and the security check; committed", weight: 25}

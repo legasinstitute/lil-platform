@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "TypeScript — Handbook", url: "https://www.typescriptlang.org/docs/handbook/intro.html", note: "Typing functions, objects and generics."}
+  - {title: "React + TypeScript", url: "https://react.dev/learn/typescript", note: "Typing components and props."}
+  - {title: "Zod", url: "https://zod.dev/", note: "Runtime validation that infers TypeScript types."}

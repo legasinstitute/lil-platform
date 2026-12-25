@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "React docs — Quick Start", url: "https://react.dev/learn", note: "Components, JSX, props, lists."}
+  - {title: "Vite guide", url: "https://vite.dev/guide/", note: "Scaffolding and the dev server."}
+  - {title: "MDN Web Docs", url: "https://developer.mozilla.org/", note: "The reference for HTML, CSS and JavaScript."}

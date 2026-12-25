@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "React Router docs", url: "https://reactrouter.com/", note: "Client-side routing."}
+  - {title: "React docs — Thinking in React", url: "https://react.dev/learn/thinking-in-react", note: "Component structure and where state lives."}
+  - {title: "Vite — Building for production", url: "https://vite.dev/guide/build", note: "Production build and deployment."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Multi-page React app with Router, NavBar and >=3 routes + a 404"
+  - "Shared state in App; page-local form state local; fee logic reused"
+  - "Clean small components; branded and responsive"
+  - "Built for production and deployed; live URL in README; committed"
+rubric:
+  - {criterion: "Multi-page React app with Router, NavBar and >=3 routes + a 404", weight: 25}
+  - {criterion: "Shared state in App; page-local form state local; fee logic reused", weight: 25}
+  - {criterion: "Clean small components; branded and responsive", weight: 25}
+  - {criterion: "Built for production and deployed; live URL in README; committed", weight: 25}

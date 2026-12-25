@@ -1,0 +1,5 @@
+id: w10-typescript
+title: {en: "W10 TypeScript (weeks 25-26)"}
+missions: [m1-types-that-catch-bugs, m2-typing-the-app]
+check: week-check.yaml
+module_proof: true

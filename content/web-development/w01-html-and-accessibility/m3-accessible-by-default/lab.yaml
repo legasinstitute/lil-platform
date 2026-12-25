@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "One clean page with correct landmarks and in-order headings"
+  - "All images, labels and lang correct; contrast meets AA"
+  - "Fully keyboard operable with visible focus"
+  - "Checker passes after fixes; recorded before/after; committed (and ideally published)"
+rubric:
+  - {criterion: "One clean page with correct landmarks and in-order headings", weight: 25}
+  - {criterion: "All images, labels and lang correct; contrast meets AA", weight: 25}
+  - {criterion: "Fully keyboard operable with visible focus", weight: 25}
+  - {criterion: "Checker passes after fixes; recorded before/after; committed (and ideally published)", weight: 25}

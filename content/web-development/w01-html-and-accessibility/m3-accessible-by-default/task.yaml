@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Pull your About page, form and table into one clean, accessible KFL information site
+    (index.html). Run an accessibility checker (Lighthouse or WAVE), record the starting score,
+    then fix every issue — landmarks, in-order headings, alt text, labels, colour contrast, html
+    lang, visible keyboard focus — and re-run until it passes. Do a keyboard-only pass too. Push
+    to GitHub and publish it with GitHub Pages if you can, so it has a public URL.
+deliverable:
+  en: >-
+    The committed, accessible site in your kfl-portal repo; your before/after checker scores;
+    and (ideally) a public GitHub Pages URL. This is portfolio project #1.
+questions:
+  - id: fixes
+    prompt: {en: "Name three issues the checker (or your keyboard pass) found and exactly how you fixed each."}
+    guidance: {en: "Concrete fixes (added alt, fixed heading order, raised contrast, added label). Shows they did the work, not just ran a tool."}
+  - id: keyboardvstool
+    prompt: {en: "Why do you test with the keyboard as well as an automated checker?"}
+    guidance: {en: "Tools catch ~a third of issues; keyboard/focus-order and sense of labels need a human. Shows mature understanding."}
+  - id: contrast
+    prompt: {en: "Why is colour never the only signal, and how did you check contrast?"}
+    guidance: {en: "Colour-blind/low-vision users miss colour-only meaning; checked ratio with the tool/contrast checker against WCAG AA."}
+rubric:
+  en:
+    - "One clean page with correct landmarks and in-order headings"
+    - "All images, labels and lang correct; contrast meets AA"
+    - "Fully keyboard operable with visible focus"
+    - "Checker passes after fixes; recorded before/after; committed (and ideally published)"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Script linked with defer; elements selected with querySelector"
+  - "Page content/data held in JS and rendered via textContent"
+  - "A list built in the DOM with createElement/append"
+  - "No console errors; committed"
+rubric:
+  - {criterion: "Script linked with defer; elements selected with querySelector", weight: 25}
+  - {criterion: "Page content/data held in JS and rendered via textContent", weight: 25}
+  - {criterion: "A list built in the DOM with createElement/append", weight: 25}
+  - {criterion: "No console errors; committed", weight: 25}

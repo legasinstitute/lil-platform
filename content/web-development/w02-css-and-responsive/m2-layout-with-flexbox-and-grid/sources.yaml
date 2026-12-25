@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "MDN Web Docs", url: "https://developer.mozilla.org/", note: "The reference for HTML, CSS and JavaScript."}
+  - {title: "MDN — CSS Grid layout", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout", note: "Two-dimensional layout."}
+  - {title: "MDN — Flexbox", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout", note: "One-dimensional layout."}

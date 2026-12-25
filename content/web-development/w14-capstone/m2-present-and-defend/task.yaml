@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Make your capstone legible and defensible: finish the README (live URL, stack, features,
+    local run steps, definition-of-done status), write a one-page ARCHITECTURE.md (components,
+    request flow, where auth/validation/secrets sit), record a 3-5 minute demo of the real flows
+    on the live site, and prepare clear answers to five likely questions about your technical
+    decisions (security, data model, testing, performance, trade-offs).
+deliverable:
+  en: >-
+    README, ARCHITECTURE.md, a linked 3-5 minute demo recording, and your prepared decision
+    defences — the presentation package that turns the shipped portal into a portfolio
+    centrepiece and interview material.
+questions:
+  - id: architecture
+    prompt: {en: "In your own words, describe the portal's architecture and trace one request through it."}
+    guidance: {en: "Clear front-end → API → DB description with auth/validation points. Shows they understand what they built, not just that it runs."}
+  - id: defend
+    prompt: {en: "Answer now: how does the portal keep one customer from reading another's data, and how are passwords stored?"}
+    guidance: {en: "Server-side ownership authorisation; bcrypt/argon2 hashes. The core security story they must be able to tell."}
+  - id: nextsteps
+    prompt: {en: "What are the top improvements you'd make with more time, and why those?"}
+    guidance: {en: "Honest, prioritised improvements with reasoning. Shows maturity and self-awareness employers value."}
+rubric:
+  en:
+    - "Complete README: live URL, stack, features, run steps, done-status"
+    - "One-page ARCHITECTURE.md covering request flow, auth, validation, secrets"
+    - "A 3-5 minute demo of the real flows, linked"
+    - "Prepared, honest defences of five key decisions; committed"
+licence: CC-BY-SA-4.0

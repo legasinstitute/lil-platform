@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Every checklist item confirmed or fixed (injection, XSS/CSP, access control, auth)"
+  - "Helmet headers set; npm audit findings resolved; errors don't leak internals"
+  - "No secrets in the repo; .env ignored; .env.example documents them"
+  - "SECURITY-REVIEW.md written; committed"
+rubric:
+  - {criterion: "Every checklist item confirmed or fixed (injection, XSS/CSP, access control, auth)", weight: 25}
+  - {criterion: "Helmet headers set; npm audit findings resolved; errors don't leak internals", weight: 25}
+  - {criterion: "No secrets in the repo; .env ignored; .env.example documents them", weight: 25}
+  - {criterion: "SECURITY-REVIEW.md written; committed", weight: 25}

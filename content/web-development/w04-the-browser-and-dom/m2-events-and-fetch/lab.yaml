@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket and concept, and the worked example."}
+  - {en: "Build the deliverable step by step, committing to Git as you go."}
+  - {en: "Test it yourself against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any problem you solved."}
+seed_rules: []
+expected:
+  - "Form submit handled with preventDefault and an event listener"
+  - "Data fetched with async/await and res.ok checked"
+  - "Found, not-found and network-failure paths all handled clearly"
+  - "All three tested (incl. offline); committed"
+rubric:
+  - {criterion: "Form submit handled with preventDefault and an event listener", weight: 25}
+  - {criterion: "Data fetched with async/await and res.ok checked", weight: 25}
+  - {criterion: "Found, not-found and network-failure paths all handled clearly", weight: 25}
+  - {criterion: "All three tested (incl. offline); committed", weight: 25}

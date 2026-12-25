@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and ships something real.
+brief:
+  en: >-
+    Make the portal operable: structured JSON logging of every request (method, path, status,
+    duration) and every error — never logging secrets; an error-handling middleware that logs
+    the full error but returns a safe generic message; a /health endpoint and a /ready that
+    checks the database (503 when it's down); and uptime monitoring pointed at it. Simulate a
+    database outage and show the logs and the /ready 503 reflecting it.
+deliverable:
+  en: >-
+    The instrumented portal committed: searchable structured logs, safe error handling (and
+    optionally an error-tracking service), /health and /ready endpoints, and evidence (your
+    note) that a simulated outage produced a 503 and clear logs rather than silence.
+questions:
+  - id: structured
+    prompt: {en: "Why log structured JSON with fields rather than free-text console.log, and what did you make sure never to log?"}
+    guidance: {en: "JSON is searchable/aggregatable by field; never log passwords, tokens or personal data. Shows operable logging."}
+  - id: ready
+    prompt: {en: "What is the difference between /health and a /ready that checks the database, and why have both?"}
+    guidance: {en: "/health says the process is up; /ready says it can actually serve (DB reachable). A monitor on /ready catches dependency outages."}
+  - id: errors
+    prompt: {en: "When an unhandled error happens, what does the customer see and what do you get, and why that split?"}
+    guidance: {en: "Customer gets a generic message (no stack/SQL leak); you get the full stack server-side/in the tracker. Security + debuggability."}
+rubric:
+  en:
+    - "Structured request and error logging; no secrets logged"
+    - "Error middleware logs fully but returns a safe generic message"
+    - "/health and DB-checking /ready (503 when down); uptime monitoring in place"
+    - "Simulated outage shown via logs and /ready 503; committed"
+licence: CC-BY-SA-4.0

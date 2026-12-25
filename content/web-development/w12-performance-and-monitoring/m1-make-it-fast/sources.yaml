@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "web.dev — Core Web Vitals", url: "https://web.dev/articles/vitals", note: "LCP, CLS, INP and how to improve them."}
+  - {title: "Google — Lighthouse", url: "https://developer.chrome.com/docs/lighthouse/overview/", note: "Measuring performance."}
+  - {title: "PostgreSQL — Using EXPLAIN", url: "https://www.postgresql.org/docs/current/using-explain.html", note: "Reading query plans and the effect of indexes."}

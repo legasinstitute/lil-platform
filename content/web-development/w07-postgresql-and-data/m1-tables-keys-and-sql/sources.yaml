@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal project); facts checked against the references below.
+references:
+  - {title: "PostgreSQL — Tutorial", url: "https://www.postgresql.org/docs/current/tutorial.html", note: "Creating tables, types and queries."}
+  - {title: "PostgreSQL — Data Definition", url: "https://www.postgresql.org/docs/current/ddl.html", note: "Keys, constraints and defaults."}
+  - {title: "PostgreSQL — psql", url: "https://www.postgresql.org/docs/current/app-psql.html", note: "The command-line client."}
