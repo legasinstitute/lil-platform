@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Debian — apt / package management", url: "https://www.debian.org/doc/manuals/debian-reference/ch02.en.html", note: "Package management."}
+  - {title: "Red Hat — dnf", url: "https://docs.fedoraproject.org/en-US/quick-docs/dnf/", note: "Package management (RPM)."}
+  - {title: "CIS Benchmarks — patching", url: "https://www.cisecurity.org/cis-benchmarks", note: "Keeping systems updated."}

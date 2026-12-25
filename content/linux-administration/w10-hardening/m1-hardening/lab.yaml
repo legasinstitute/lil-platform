@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Server hardened against a recognised baseline (services, access, firewall, patching, services)"
+  - "Each step's protective purpose noted"
+  - "Hardening verified (fewer ports, no password SSH, patched)"
+  - "Before/after audit shows improvement; steps and rationale committed"
+rubric:
+  - {criterion: "Server hardened against a recognised baseline (services, access, firewall, patching, services)", weight: 25}
+  - {criterion: "Each step's protective purpose noted", weight: 25}
+  - {criterion: "Hardening verified (fewer ports, no password SSH, patched)", weight: 25}
+  - {criterion: "Before/after audit shows improvement; steps and rationale committed", weight: 25}

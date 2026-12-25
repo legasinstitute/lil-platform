@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE Book", url: "https://sre.google/sre-book/table-of-contents/", note: "Operations and reliability."}
+  - {title: "CIS Benchmarks", url: "https://www.cisecurity.org/cis-benchmarks", note: "Defending security choices."}
+  - {title: "Heilmeier Catechism", url: "https://www.darpa.mil/about-us/heilmeier-catechism", note: "Defending a technical project."}

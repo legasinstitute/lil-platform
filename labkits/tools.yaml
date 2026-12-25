@@ -361,6 +361,24 @@ tools:
     note: Modern, simple VPN. Lab uses wg/wg-quick inside namespaces.
     verify: wg --version
     version_re: wireguard-tools v([0-9.]+)
+  nginx:
+    name: nginx (web server / reverse proxy)
+    purpose: serve sites and reverse-proxy apps with TLS
+    apt: nginx
+    winget: use WSL2 (Ubuntu)
+    brew: nginx
+    note: Common web server and reverse proxy. Use with Certbot (Let's Encrypt) for free TLS.
+    verify: nginx -v
+    version_re: nginx/([0-9.]+)
+  fail2ban:
+    name: fail2ban (intrusion prevention)
+    purpose: auto-block brute-force login attempts
+    apt: fail2ban
+    winget: use WSL2 (Ubuntu)
+    brew: use a Linux VM
+    note: Watches logs and bans IPs with repeated failed logins. Used in the security-monitoring week.
+    verify: fail2ban-client --version
+    version_re: v?([0-9.]+)
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -578,3 +596,21 @@ courses:
       - nftables
       w08:
       - wireguard
+  linux-administration:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - linux-cli
+    - github
+    later:
+      w06:
+      - wireguard
+      w08:
+      - nginx
+      - postgresql
+      w10:
+      - nftables
+      - fail2ban

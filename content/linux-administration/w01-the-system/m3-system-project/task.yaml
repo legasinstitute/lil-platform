@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a complete baseline profile of a Linux system you control — identity
+    (distro/version/kernel), resources, users, services, key config and its normal state —
+    written as a document an admin could operate the system from and spot changes against.
+deliverable:
+  en: >-
+    A committed system baseline profile covering identity, resources, users, services, config
+    and normal state, usable for operations and change-detection. Portfolio piece #3.
+questions:
+  - id: baseline
+    prompt: {en: "What is a system baseline and why produce one?"}
+    guidance: {en: "A record of a system's identity, resources, users, services, config and normal state — so you can spot changes, hand it over, and operate it confidently."}
+  - id: normal
+    prompt: {en: "Why record the system's normal state?"}
+    guidance: {en: "Because troubleshooting is spotting deviation from normal; without a baseline you can't tell whether current load or free space is a problem."}
+  - id: understand
+    prompt: {en: "Why does producing a baseline make you a better admin of the system?"}
+    guidance: {en: "It forces end-to-end understanding of the machine — what it is, runs and serves — which is the foundation for operating and fixing it."}
+rubric:
+  en:
+    - "System profiled: identity, resources, users, services, key config"
+    - "Normal state recorded as a baseline"
+    - "Written as an operable document"
+    - "Troubleshooting-first section; baseline committed"
+licence: CC-BY-SA-4.0

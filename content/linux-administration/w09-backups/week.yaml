@@ -1,0 +1,5 @@
+id: w09-backups
+title: {en: "W9 Backups, recovery and reliability (weeks 17-18)"}
+missions: [m1-backups, m2-recovery, m3-reliability-project]
+check: week-check.yaml
+module_proof: true

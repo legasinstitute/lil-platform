@@ -241,21 +241,13 @@ paths:
   title: Linux Systems Administration
   school: Infrastructure and Cloud
   entry: core
-  status: coming
+  status: open
   weeks: 20
   summary: Run, automate, back up and harden Linux servers.
-  planned:
-  - Users, permissions and files
-  - Processes and services (systemd)
-  - Storage and filesystems
-  - Networking on Linux
-  - Web and database servers
-  - Shell scripting
-  - Automation with Ansible
-  - Logging and monitoring
-  - Backups and recovery
-  - Hardening
   capstone: Rebuild and harden KFL's web server fleet from code.
+  courses:
+  - computing-core
+  - linux-administration
 - id: cloud-devops
   title: Cloud and DevOps
   school: Infrastructure and Cloud

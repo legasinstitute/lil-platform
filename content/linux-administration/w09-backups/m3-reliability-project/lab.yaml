@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Automated 3-2-1 backups with failure monitoring/alerting"
+  - "Documented recovery procedure anyone could follow"
+  - "Full recovery tested and timed against RPO/RTO"
+  - "Restore-drill schedule; system, runbook and test result committed"
+rubric:
+  - {criterion: "Automated 3-2-1 backups with failure monitoring/alerting", weight: 25}
+  - {criterion: "Documented recovery procedure anyone could follow", weight: 25}
+  - {criterion: "Full recovery tested and timed against RPO/RTO", weight: 25}
+  - {criterion: "Restore-drill schedule; system, runbook and test result committed", weight: 25}

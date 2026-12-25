@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "System state inspected (users/processes/disk/memory/uptime)"
+  - "Config file read and carefully edited (backed up, understood)"
+  - "man pages used to learn a command"
+  - "Commands and safe-edit discipline committed"
+rubric:
+  - {criterion: "System state inspected (users/processes/disk/memory/uptime)", weight: 25}
+  - {criterion: "Config file read and carefully edited (backed up, understood)", weight: 25}
+  - {criterion: "man pages used to learn a command", weight: 25}
+  - {criterion: "Commands and safe-edit discipline committed", weight: 25}

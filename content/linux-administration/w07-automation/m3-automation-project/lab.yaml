@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Recurring operations automated (report/cleanup/update/backup)"
+  - "Scheduled reliably with logging and problem alerting"
+  - "Documented for the team to rely on and extend"
+  - "Daily summary added; automation suite committed"
+rubric:
+  - {criterion: "Recurring operations automated (report/cleanup/update/backup)", weight: 25}
+  - {criterion: "Scheduled reliably with logging and problem alerting", weight: 25}
+  - {criterion: "Documented for the team to rely on and extend", weight: 25}
+  - {criterion: "Daily summary added; automation suite committed", weight: 25}

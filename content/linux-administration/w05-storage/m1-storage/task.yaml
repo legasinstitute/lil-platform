@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate storage fundamentals: explain the disk->partition->filesystem->mount chain,
+    inspect storage (lsblk/df/du), configure a persistent mount, and diagnose and resolve a
+    'disk full' situation by finding and fixing the cause — with an explanatory note.
+deliverable:
+  en: >-
+    A committed demonstration of storage inspection, mounting, and resolving a disk-full
+    situation at its cause. Portfolio piece #13.
+questions:
+  - id: chain
+    prompt: {en: "What is the disk->partition->filesystem->mount chain?"}
+    guidance: {en: "A disk is partitioned, each partition is formatted with a filesystem, and filesystems are mounted into the directory tree — the layers that make storage usable."}
+  - id: full
+    prompt: {en: "How do you handle a full filesystem?"}
+    guidance: {en: "df to find the full filesystem, du to find what's using the space (often runaway logs), then fix the cause (rotate/clean) not just the symptom."}
+  - id: fstab
+    prompt: {en: "Why configure mounts in fstab?"}
+    guidance: {en: "So filesystems mount automatically and persistently at boot; a mount done only by hand disappears after a reboot."}
+rubric:
+  en:
+    - "disk/partition/filesystem/mount chain explained; storage inspected (lsblk/df/du)"
+    - "Filesystem mounted; persistent mount configured (fstab)"
+    - "Disk-full situation diagnosed and fixed at the cause"
+    - "Note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w02-users-permissions
+title: {en: "W2 Users, groups and permissions (weeks 3-4)"}
+missions: [m1-permissions, m2-users-sudo, m3-access-project]
+check: week-check.yaml
+module_proof: true

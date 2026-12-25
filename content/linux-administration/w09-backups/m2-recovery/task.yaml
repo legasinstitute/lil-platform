@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Plan and test disaster recovery for a KFL server: define RPO and RTO and what determines
+    each, make the server recoverable (reproducible rebuild + tested restore), and test and time
+    a full recovery (rebuild + restore + verify) against your objectives.
+deliverable:
+  en: >-
+    A committed, tested disaster-recovery plan with defined RPO/RTO and a timed full recovery
+    proving the server can be rebuilt and restored within objectives. Portfolio piece #26.
+questions:
+  - id: rporto
+    prompt: {en: "What are RPO and RTO and what determines each?"}
+    guidance: {en: "RPO is acceptable data loss (set by backup frequency); RTO is acceptable recovery time (set by rebuild+restore speed) — the two targets that frame DR."}
+  - id: recoverable
+    prompt: {en: "How do you make a server recoverable?"}
+    guidance: {en: "Combine a reproducible build (rebuild the server as code) with tested backups (restore the data), so recovery is rebuild + restore + verify, not improvisation."}
+  - id: time
+    prompt: {en: "Why time a full recovery?"}
+    guidance: {en: "To know your real RTO rather than hoping; a measured recovery tells you whether you actually meet your objective and where the time goes."}
+rubric:
+  en:
+    - "RPO and RTO defined with what determines each"
+    - "Server made recoverable (reproducible rebuild + tested restore)"
+    - "Full recovery tested and timed (rebuild+restore+verify)"
+    - "DR plan and measured recovery time documented; committed"
+licence: CC-BY-SA-4.0

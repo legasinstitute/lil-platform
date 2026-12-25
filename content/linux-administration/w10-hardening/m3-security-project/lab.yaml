@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Server hardened, access-controlled, monitored and backed up to a defensible standard"
+  - "Posture audited (tool + checklist)"
+  - "Posture report: controls, audit results, honest residual risk, recommendations"
+  - "Prioritised next-steps; secured config and report committed"
+rubric:
+  - {criterion: "Server hardened, access-controlled, monitored and backed up to a defensible standard", weight: 25}
+  - {criterion: "Posture audited (tool + checklist)", weight: 25}
+  - {criterion: "Posture report: controls, audit results, honest residual risk, recommendations", weight: 25}
+  - {criterion: "Prioritised next-steps; secured config and report committed", weight: 25}

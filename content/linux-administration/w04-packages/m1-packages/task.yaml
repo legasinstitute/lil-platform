@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate safe package management: install/update/remove/query software with the package
+    manager, explain repositories and dependency resolution, apply security updates, and explain
+    why prompt patching and avoiding web-script installs matter.
+deliverable:
+  en: >-
+    A committed demonstration of package management (install/query/update) with a note on safe
+    practice and the security value of patching. Portfolio piece #10.
+questions:
+  - id: why
+    prompt: {en: "Why use a package manager instead of downloading binaries?"}
+    guidance: {en: "It installs from trusted repos, resolves dependencies, and tracks installs for clean updates/removal — avoiding the malware and dependency chaos of web downloads."}
+  - id: patch
+    prompt: {en: "Why does prompt patching matter so much?"}
+    guidance: {en: "Unpatched software is a leading breach cause; applying security updates promptly closes known holes before attackers exploit them."}
+  - id: curlbash
+    prompt: {en: "Why is piping a web script to a shell risky?"}
+    guidance: {en: "You run unreviewed code from the internet as a privileged user with no record or verification — a direct path to compromise."}
+rubric:
+  en:
+    - "Package manager used to install/update/remove/query"
+    - "Repositories and dependency resolution explained"
+    - "Security updates applied; patching value explained"
+    - "Safe-package-management note committed"
+licence: CC-BY-SA-4.0

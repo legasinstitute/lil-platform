@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "systemctl used to start/stop/restart/enable and check services"
+  - "Status and logs read (systemctl status, journalctl -u)"
+  - "A failed service diagnosed and fixed via status+journal"
+  - "Note committed"
+rubric:
+  - {criterion: "systemctl used to start/stop/restart/enable and check services", weight: 25}
+  - {criterion: "Status and logs read (systemctl status, journalctl -u)", weight: 25}
+  - {criterion: "A failed service diagnosed and fixed via status+journal", weight: 25}
+  - {criterion: "Note committed", weight: 25}

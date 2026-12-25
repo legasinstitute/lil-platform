@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Backup strategy follows 3-2-1"
+  - "Automated backups of the right data (proper DB dump, configs, app data)"
+  - "Restore performed and data verified intact"
+  - "Backup setup and restore-verification report committed"
+rubric:
+  - {criterion: "Backup strategy follows 3-2-1", weight: 25}
+  - {criterion: "Automated backups of the right data (proper DB dump, configs, app data)", weight: 25}
+  - {criterion: "Restore performed and data verified intact", weight: 25}
+  - {criterion: "Backup setup and restore-verification report committed", weight: 25}

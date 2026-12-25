@@ -1,0 +1,5 @@
+id: w06-net-ssh
+title: {en: "W6 Networking and secure access for admins (weeks 11-12)"}
+missions: [m1-net-config, m2-ssh, m3-access-project]
+check: week-check.yaml
+module_proof: true

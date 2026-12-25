@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "nginx installed; site served via a server block"
+  - "Application reverse-proxied behind nginx"
+  - "Secured with TLS; HTTP->HTTPS redirect"
+  - "Serving, proxying and TLS verified; config committed"
+rubric:
+  - {criterion: "nginx installed; site served via a server block", weight: 25}
+  - {criterion: "Application reverse-proxied behind nginx", weight: 25}
+  - {criterion: "Secured with TLS; HTTP->HTTPS redirect", weight: 25}
+  - {criterion: "Serving, proxying and TLS verified; config committed", weight: 25}

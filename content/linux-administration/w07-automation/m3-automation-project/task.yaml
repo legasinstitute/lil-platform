@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Automate a KFL server's routine operations (health report, cleanup, update check, backup
+    trigger) as robust scripts scheduled reliably with logging and alerting on problems,
+    documented for the team — with a daily summary an admin can read in seconds.
+deliverable:
+  en: >-
+    A committed server operations-automation suite (scheduled, logged, monitored, documented)
+    that handles routine upkeep and alerts on trouble. Portfolio piece #21.
+questions:
+  - id: proactive
+    prompt: {en: "What's the shift from reactive to proactive operations?"}
+    guidance: {en: "From 'the server broke' to 'the server told me it needs attention' — automation handles routine work and alerts early, catching problems before they're outages."}
+  - id: scale
+    prompt: {en: "How does operations automation help one admin manage many servers?"}
+    guidance: {en: "Routine upkeep runs itself and only exceptions need attention, so an admin's time scales across many servers instead of being consumed by manual chores."}
+  - id: summary
+    prompt: {en: "Why a daily summary?"}
+    guidance: {en: "So an admin can confirm in seconds that everything ran and see anything needing attention — visibility without wading through logs."}
+rubric:
+  en:
+    - "Recurring operations automated (report/cleanup/update/backup)"
+    - "Scheduled reliably with logging and problem alerting"
+    - "Documented for the team to rely on and extend"
+    - "Daily summary added; automation suite committed"
+licence: CC-BY-SA-4.0

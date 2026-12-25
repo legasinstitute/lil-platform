@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Filesystem hierarchy explored and documented"
+  - "Each key directory's purpose noted with a real example"
+  - "Finding a config, log and binary by kind demonstrated"
+  - "Reference sheet committed"
+rubric:
+  - {criterion: "Filesystem hierarchy explored and documented", weight: 25}
+  - {criterion: "Each key directory's purpose noted with a real example", weight: 25}
+  - {criterion: "Finding a config, log and binary by kind demonstrated", weight: 25}
+  - {criterion: "Reference sheet committed", weight: 25}

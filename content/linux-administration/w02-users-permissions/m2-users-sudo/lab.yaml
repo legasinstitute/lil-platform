@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Users and groups managed; group used for shared access"
+  - "sudo configured for specific privileges, not full root"
+  - "Least privilege applied to accounts and grants"
+  - "Service account created; access decisions committed"
+rubric:
+  - {criterion: "Users and groups managed; group used for shared access", weight: 25}
+  - {criterion: "sudo configured for specific privileges, not full root", weight: 25}
+  - {criterion: "Least privilege applied to accounts and grants", weight: 25}
+  - {criterion: "Service account created; access decisions committed", weight: 25}

@@ -1,0 +1,5 @@
+id: w10-hardening
+title: {en: "W10 Security hardening and monitoring (weeks 19-20)"}
+missions: [m1-hardening, m2-security-monitoring, m3-security-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Filesystem Hierarchy Standard", url: "https://refspecs.linuxfoundation.org/FHS_3.0/fhs-3.0.html", note: "System layout."}
+  - {title: "Linux man-pages", url: "https://man7.org/linux/man-pages/", note: "Inspection tools."}
+  - {title: "Google SRE — Documentation", url: "https://sre.google/", note: "Operable docs."}

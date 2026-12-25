@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Roles mapped to groups; accounts created; per-role permissions set"
+  - "Least-privilege sudo per role"
+  - "Access policy and leaver process documented"
+  - "Audit confirms no account exceeds its role; setup committed"
+rubric:
+  - {criterion: "Roles mapped to groups; accounts created; per-role permissions set", weight: 25}
+  - {criterion: "Least-privilege sudo per role", weight: 25}
+  - {criterion: "Access policy and leaver process documented", weight: 25}
+  - {criterion: "Audit confirms no account exceeds its role; setup committed", weight: 25}

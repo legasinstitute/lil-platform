@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone server to a mixed technical-and-leadership audience: a
+    build-and-operations walkthrough, the key decisions (access, storage, backup/recovery,
+    hardening) and why, the reliability and security story (tested recovery, residual risk),
+    honest limits and a roadmap — with robust answers to hard questions.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a delivered or recorded defence, covering
+    the build, operations, decisions, reliability, security, limits and roadmap, with prepared
+    answers to hard questions. Capstone deliverable, part 2.
+questions:
+  - id: audience
+    prompt: {en: "How do you present a server to engineers and leaders together?"}
+    guidance: {en: "Lead with what it does and its reliability/security outcomes in plain terms for leaders; keep the build detail and evidence ready at depth for engineers."}
+  - id: defend
+    prompt: {en: "How do you defend a decision like your backup/recovery design?"}
+    guidance: {en: "With the objectives and evidence — the tested recovery time and RPO/RTO — and the trade-offs, not assertion."}
+  - id: limits
+    prompt: {en: "Why present honest limits like single points of failure?"}
+    guidance: {en: "Owning them and showing a roadmap (e.g. HA) signals maturity and lets the organisation make informed decisions — more credible than claiming perfection."}
+rubric:
+  en:
+    - "Presentation and summary cover build/operations, decisions, reliability, security, limits, roadmap"
+    - "Pitched for a mixed technical-and-leadership audience"
+    - "Robust prepared answers (specific failure recovery, biggest risk, security choices)"
+    - "Honest limits and self-critique; delivered and committed"
+licence: CC-BY-SA-4.0

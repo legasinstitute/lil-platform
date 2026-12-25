@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Take a KFL server to a defensible security standard (hardened, access-controlled, monitored,
+    backed up), audit the posture (tool + checklist), and write a security posture report
+    covering controls, audit results, honest residual risk and prioritised recommendations.
+deliverable:
+  en: >-
+    A committed defensibly-secured server with an audited, honest security posture report
+    (controls, results, residual risk, recommendations). Portfolio piece #30.
+questions:
+  - id: defensible
+    prompt: {en: "What does a 'defensible' security standard mean?"}
+    guidance: {en: "Hardened, access-controlled, monitored and recoverable to a recognised standard — so you can justify the server's security with evidence, not just assert it."}
+  - id: residual
+    prompt: {en: "Why report residual risk rather than claim the server is secure?"}
+    guidance: {en: "No system is perfectly secure; honest residual risk lets the organisation make informed decisions and know what to watch or fix next."}
+  - id: evidence
+    prompt: {en: "Why audit and evidence the posture?"}
+    guidance: {en: "A posture report must rest on evidence (audit results, controls in place), not assertion, to be trustworthy and actionable for a manager or auditor."}
+rubric:
+  en:
+    - "Server hardened, access-controlled, monitored and backed up to a defensible standard"
+    - "Posture audited (tool + checklist)"
+    - "Posture report: controls, audit results, honest residual risk, recommendations"
+    - "Prioritised next-steps; secured config and report committed"
+licence: CC-BY-SA-4.0

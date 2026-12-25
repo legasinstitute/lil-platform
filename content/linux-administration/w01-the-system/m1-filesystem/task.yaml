@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explore and document the Linux filesystem hierarchy, noting what each key directory holds
+    with a real example, and demonstrate finding a config, a log and a binary by knowing where
+    its kind lives — as a reference sheet.
+deliverable:
+  en: >-
+    A committed filesystem-hierarchy reference sheet with real examples, proving you can locate
+    configs, logs and binaries by kind. Portfolio piece #1.
+questions:
+  - id: fhs
+    prompt: {en: "Why does knowing the filesystem hierarchy matter for an admin?"}
+    guidance: {en: "It lets you find any config, log or program by its kind on any Linux system — navigating confidently instead of searching blindly."}
+  - id: dirs
+    prompt: {en: "What do /etc, /var and /usr hold?"}
+    guidance: {en: "/etc system configuration, /var variable data (logs, spools, caches), /usr most installed software — each a predictable home for a kind of file."}
+  - id: everything
+    prompt: {en: "What does 'everything is a file' mean, e.g. /proc?"}
+    guidance: {en: "Devices and running-kernel state are exposed as files (e.g. /proc), so you inspect and even change the system by reading/writing files."}
+rubric:
+  en:
+    - "Filesystem hierarchy explored and documented"
+    - "Each key directory's purpose noted with a real example"
+    - "Finding a config, log and binary by kind demonstrated"
+    - "Reference sheet committed"
+licence: CC-BY-SA-4.0

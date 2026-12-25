@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Schedule a recurring admin task with both cron and a systemd timer (comparing them), make
+    the job log its outcome, and add verification/alerting that it ran and succeeded —
+    demonstrated by detecting a deliberately-induced silent failure.
+deliverable:
+  en: >-
+    A committed reliable scheduling setup (cron and systemd timer) with outcome logging and
+    verification that catches a silent failure. Portfolio piece #20.
+questions:
+  - id: verify
+    prompt: {en: "Why verify that a scheduled job actually ran and succeeded?"}
+    guidance: {en: "A silently failing job (e.g. a backup that stopped running) is worse than none; verification/alerting catches it before you need the result and it's missing."}
+  - id: timers
+    prompt: {en: "What do systemd timers add over cron?"}
+    guidance: {en: "Journal logging, dependencies and catch-up for missed runs — integrating scheduling with systemd's supervision and visibility."}
+  - id: falsesecurity
+    prompt: {en: "Why is scheduling without verification dangerous?"}
+    guidance: {en: "It gives false confidence — you believe the task runs when it may be failing silently — which causes the worst, most surprising outages."}
+rubric:
+  en:
+    - "Task scheduled with cron and a systemd timer; compared"
+    - "Job logs its outcome"
+    - "Verification/alerting that the job ran and succeeded"
+    - "A silent failure deliberately caught; schedules and job committed"
+licence: CC-BY-SA-4.0

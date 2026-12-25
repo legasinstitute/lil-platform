@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "System profiled: identity, resources, users, services, key config"
+  - "Normal state recorded as a baseline"
+  - "Written as an operable document"
+  - "Troubleshooting-first section; baseline committed"
+rubric:
+  - {criterion: "System profiled: identity, resources, users, services, key config", weight: 25}
+  - {criterion: "Normal state recorded as a baseline", weight: 25}
+  - {criterion: "Written as an operable document", weight: 25}
+  - {criterion: "Troubleshooting-first section; baseline committed", weight: 25}

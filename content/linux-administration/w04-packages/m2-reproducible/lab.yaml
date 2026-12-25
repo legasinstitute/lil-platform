@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Installation and configuration scripted (idempotent where possible)"
+  - "Proven to rebuild an identical system on a fresh machine"
+  - "Manifest of installed software and rationale documented"
+  - "Script and manifest committed"
+rubric:
+  - {criterion: "Installation and configuration scripted (idempotent where possible)", weight: 25}
+  - {criterion: "Proven to rebuild an identical system on a fresh machine", weight: 25}
+  - {criterion: "Manifest of installed software and rationale documented", weight: 25}
+  - {criterion: "Script and manifest committed", weight: 25}

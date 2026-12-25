@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Real admin task automated with a robust script"
+  - "Fail-fast, validated input, logging, error handling"
+  - "Safe unattended; idempotent where possible; dry-run mode"
+  - "Success and failure paths tested; script committed"
+rubric:
+  - {criterion: "Real admin task automated with a robust script", weight: 25}
+  - {criterion: "Fail-fast, validated input, logging, error handling", weight: 25}
+  - {criterion: "Safe unattended; idempotent where possible; dry-run mode", weight: 25}
+  - {criterion: "Success and failure paths tested; script committed", weight: 25}

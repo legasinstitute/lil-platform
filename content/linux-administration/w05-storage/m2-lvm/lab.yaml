@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "PV, VG and LV created; volume formatted and mounted"
+  - "Logical volume extended and filesystem grown online (mounted)"
+  - "PV/VG/LV model and flexibility explained"
+  - "Snapshot use noted; commands committed"
+rubric:
+  - {criterion: "PV, VG and LV created; volume formatted and mounted", weight: 25}
+  - {criterion: "Logical volume extended and filesystem grown online (mounted)", weight: 25}
+  - {criterion: "PV/VG/LV model and flexibility explained", weight: 25}
+  - {criterion: "Snapshot use noted; commands committed", weight: 25}

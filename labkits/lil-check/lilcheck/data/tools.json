@@ -164,6 +164,30 @@
     ]
    }
   },
+  "linux-administration": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "linux-cli",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w06": [
+     "wireguard"
+    ],
+    "w08": [
+     "nginx",
+     "postgresql"
+    ],
+    "w10": [
+     "nftables",
+     "fail2ban"
+    ]
+   }
+  },
   "mobile-development": {
    "before_week_1": [
     "labkit-essentials",
@@ -337,6 +361,16 @@
    "version_re": "v([0-9.]+)",
    "winget": "DuckDB.cli"
   },
+  "fail2ban": {
+   "apt": "fail2ban",
+   "brew": "use a Linux VM",
+   "name": "fail2ban (intrusion prevention)",
+   "note": "Watches logs and bans IPs with repeated failed logins. Used in the security-monitoring week.",
+   "purpose": "auto-block brute-force login attempts",
+   "verify": "fail2ban-client --version",
+   "version_re": "v?([0-9.]+)",
+   "winget": "use WSL2 (Ubuntu)"
+  },
   "firefox": {
    "apt": "snap install firefox (preinstalled on Ubuntu)",
    "brew": "--cask firefox",
@@ -452,6 +486,16 @@
    "purpose": "firewall rules, NAT and segmentation",
    "verify": "nft --version",
    "version_re": "nftables v([0-9.]+)",
+   "winget": "use WSL2 (Ubuntu)"
+  },
+  "nginx": {
+   "apt": "nginx",
+   "brew": "nginx",
+   "name": "nginx (web server / reverse proxy)",
+   "note": "Common web server and reverse proxy. Use with Certbot (Let's Encrypt) for free TLS.",
+   "purpose": "serve sites and reverse-proxy apps with TLS",
+   "verify": "nginx -v",
+   "version_re": "nginx/([0-9.]+)",
    "winget": "use WSL2 (Ubuntu)"
   },
   "node": {

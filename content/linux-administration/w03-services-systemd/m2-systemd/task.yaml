@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate systemd service management: start/stop/restart/enable services with systemctl,
+    read status and logs (systemctl status, journalctl -u), and diagnose and fix a failed
+    service using the status+journal workflow — with an explanatory note.
+deliverable:
+  en: >-
+    A committed demonstration of managing services with systemd and fixing a failed service via
+    the status+journal workflow. Portfolio piece #8.
+questions:
+  - id: systemd
+    prompt: {en: "What is systemd and why must an admin know it?"}
+    guidance: {en: "The init system and service manager on modern Linux — it runs, supervises (auto-restarts) and logs every service, so all service management goes through it."}
+  - id: workflow
+    prompt: {en: "What's the first workflow when a service misbehaves?"}
+    guidance: {en: "systemctl status then journalctl -u for that service — status shows state, the journal shows the error — which diagnoses most service problems."}
+  - id: enable
+    prompt: {en: "What's the difference between start and enable?"}
+    guidance: {en: "start runs it now; enable makes it start at boot — so a service can be running now yet not survive a reboot unless enabled."}
+rubric:
+  en:
+    - "systemctl used to start/stop/restart/enable and check services"
+    - "Status and logs read (systemctl status, journalctl -u)"
+    - "A failed service diagnosed and fixed via status+journal"
+    - "Note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run an application as a robust systemd service: write a unit (correct ExecStart, least-
+    privilege user, dependencies), make it resilient (Restart=on-failure, journal logging),
+    enable it at boot, verify it survives a crash and a reboot, and add hardening and a resource
+    limit.
+deliverable:
+  en: >-
+    A committed systemd unit running an app resiliently (auto-restart, journal logging, least-
+    privilege, boot-start, hardening) verified against a crash and a reboot. Portfolio piece #9.
+questions:
+  - id: restart
+    prompt: {en: "Why set Restart=on-failure?"}
+    guidance: {en: "So systemd automatically revives the service if it crashes, turning a fragile manual program into a self-healing supervised service."}
+  - id: user
+    prompt: {en: "Why run a service as a least-privilege user, not root?"}
+    guidance: {en: "To limit damage if the service is compromised or buggy; a root service can harm the whole system, a scoped user can't."}
+  - id: verify
+    prompt: {en: "Why verify against a crash and a reboot?"}
+    guidance: {en: "Robustness is only proven by testing it — that systemd actually restarts the service and that it comes back after a reboot (enabled), not assumed."}
+rubric:
+  en:
+    - "systemd unit written (ExecStart, least-privilege user, dependencies)"
+    - "Resilient: Restart=on-failure, journal logging"
+    - "Enabled at boot; survives crash (auto-restart) and reboot (verified)"
+    - "Hardening directive and resource limit added; unit committed"
+licence: CC-BY-SA-4.0

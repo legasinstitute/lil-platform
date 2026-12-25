@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "CISA — Backups and recovery", url: "https://www.cisa.gov/", note: "Resilience guidance."}
+  - {title: "Google SRE — Reliability", url: "https://sre.google/sre-book/", note: "Provable recoverability."}
+  - {title: "restic/borg", url: "https://restic.net/", note: "Backup automation."}
