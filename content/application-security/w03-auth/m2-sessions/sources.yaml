@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Session Management Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html", note: "Secure sessions."}
+  - {title: "OWASP — Cookie security", url: "https://owasp.org/www-community/controls/SecureCookieAttribute", note: "Cookie flags."}
+  - {title: "OWASP — JWT security", url: "https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_for_Java_Cheat_Sheet.html", note: "Token handling."}

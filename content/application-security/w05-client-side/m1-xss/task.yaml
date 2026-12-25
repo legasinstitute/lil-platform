@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix XSS in your practice app with context-aware output encoding (using the framework's
+    protections correctly), add a Content Security Policy as defence in depth, verify, and
+    explain why encoding must be context-aware and how the layers combine.
+deliverable:
+  en: >-
+    A committed XSS fix using context-aware output encoding plus a CSP, verified, with an
+    explanation of context-aware encoding and layered defence. Portfolio piece #13.
+questions:
+  - id: xss
+    prompt: {en: "What is XSS and why is it dangerous?"}
+    guidance: {en: "Untrusted data rendered without encoding runs as script in victims' browsers — stealing sessions, acting as the user or altering the page."}
+  - id: context
+    prompt: {en: "Why must output encoding be context-aware?"}
+    guidance: {en: "Data inserted into HTML body, an attribute, JavaScript or a URL needs different encoding; encoding for the wrong context leaves the data executable."}
+  - id: layers
+    prompt: {en: "How do encoding, HttpOnly cookies and CSP combine?"}
+    guidance: {en: "Encoding prevents injection, CSP restricts what runs if something slips, and HttpOnly stops a successful XSS stealing the session — defence in depth, no single point."}
+rubric:
+  en:
+    - "XSS identified in the practice app"
+    - "Fixed with context-aware output encoding (framework protections used correctly)"
+    - "CSP added as defence in depth"
+    - "Verified; context-aware encoding and layered defence explained; committed"
+licence: CC-BY-SA-4.0

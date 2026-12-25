@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — SQL Injection Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html", note: "The correct defences."}
+  - {title: "OWASP — Injection", url: "https://owasp.org/Top10/A03_2021-Injection/", note: "Injection class."}
+  - {title: "PortSwigger — SQL injection (defensive)", url: "https://portswigger.net/web-security/sql-injection", note: "Understanding to defend."}

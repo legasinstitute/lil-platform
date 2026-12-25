@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Add security testing to a CI pipeline (SAST, dependency scanning, secret scanning), gate the
+    build on genuinely serious findings while keeping noise non-blocking, prove it blocks a
+    planted vulnerability, and explain the gating balance.
+deliverable:
+  en: >-
+    A committed CI pipeline with SAST, dependency and secret scanning, well-tuned gating that
+    blocks a planted vulnerability, and a note on the signal/noise balance. Portfolio piece #23.
+questions:
+  - id: continuous
+    prompt: {en: "Why run security testing in CI on every change?"}
+    guidance: {en: "So every change is checked and vulnerabilities are caught before merge; one-time testing decays as the code changes, continuous testing keeps it secure."}
+  - id: gate
+    prompt: {en: "Why gate on serious findings but not noise?"}
+    guidance: {en: "Blocking on real vulnerabilities prevents them shipping; blocking on false positives makes developers distrust and disable the gate — so high signal is essential."}
+  - id: balance
+    prompt: {en: "What happens to a noisy security gate?"}
+    guidance: {en: "It gets ignored or turned off, leaving no protection; a well-tuned, trusted gate that catches real issues is far more valuable than a noisy strict one."}
+rubric:
+  en:
+    - "SAST, dependency scanning and secret scanning added to CI"
+    - "Build gated on serious findings; noise kept non-blocking"
+    - "Planted vulnerability blocked (proof)"
+    - "Gating-balance note; pipeline config committed"
+licence: CC-BY-SA-4.0

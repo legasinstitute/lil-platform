@@ -1,0 +1,5 @@
+id: w02-injection
+title: {en: "W2 Injection (weeks 3-4)"}
+missions: [m1-sqli, m2-other-injection, m3-injection-project]
+check: week-check.yaml
+module_proof: true

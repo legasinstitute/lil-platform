@@ -1,0 +1,5 @@
+id: w04-access-control
+title: {en: "W4 Access control (weeks 7-8)"}
+missions: [m1-authz, m2-idor, m3-access-project]
+check: week-check.yaml
+module_proof: true

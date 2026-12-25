@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Code reviewed critically for learned vulnerability classes"
+  - "Vulnerabilities found, especially at trust boundaries/authorization"
+  - "Actionable feedback written (what/why/how to fix)"
+  - "At least one tool-invisible issue found and explained; review committed"
+rubric:
+  - {criterion: "Code reviewed critically for learned vulnerability classes", weight: 25}
+  - {criterion: "Vulnerabilities found, especially at trust boundaries/authorization", weight: 25}
+  - {criterion: "Actionable feedback written (what/why/how to fix)", weight: 25}
+  - {criterion: "At least one tool-invisible issue found and explained; review committed", weight: 25}

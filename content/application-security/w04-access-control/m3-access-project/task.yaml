@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Audit and fix access control across a practice app so every resource and action enforces
+    correct, consistent, server-side, deny-by-default, object-level authorization, and verify by
+    testing as different users that boundaries hold (A cannot reach B's data or admin actions).
+deliverable:
+  en: >-
+    A committed access-control remediation with consistent server-side authorization and cross-
+    user test results proving no user can reach others' data or actions. Portfolio piece #12.
+questions:
+  - id: audit
+    prompt: {en: "Why audit every resource and action?"}
+    guidance: {en: "Access control fails at the one endpoint that forgot the check; a complete audit finds the gaps that leave data exposed."}
+  - id: centralise
+    prompt: {en: "Why centralise authorization checks?"}
+    guidance: {en: "Scattered checks get forgotten on new endpoints; centralising enforces authorization consistently and prevents future access-control bugs."}
+  - id: crossuser
+    prompt: {en: "Why verify by testing as different users?"}
+    guidance: {en: "It's the only way to prove boundaries actually hold — logging in as A and confirming you can't reach B's data catches the leaks that assumptions miss."}
+rubric:
+  en:
+    - "Every resource/action audited for correct authorization"
+    - "Gaps fixed consistently (checks centralised where possible)"
+    - "Verified by cross-user testing (A can't reach B's data/admin)"
+    - "Centralisation note; remediation and test results committed"
+licence: CC-BY-SA-4.0

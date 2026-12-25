@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Review and improve a KFL design against secure-design principles — least privilege, defence
+    in depth, fail securely, secure defaults, minimised attack surface — explaining how each
+    change prevents vulnerabilities by construction, including fixing a 'fail open' behaviour.
+deliverable:
+  en: >-
+    A committed improved design applying secure-design principles, with each change's preventive
+    rationale and a fail-open behaviour redesigned to fail securely. Portfolio piece #26.
+questions:
+  - id: construction
+    prompt: {en: "What does 'secure by construction' mean?"}
+    guidance: {en: "The design prevents vulnerabilities structurally (least privilege, defence in depth, secure defaults) rather than relying on patches to fix flaws after the fact."}
+  - id: failsecure
+    prompt: {en: "What does 'fail securely' mean?"}
+    guidance: {en: "On error, the system denies access rather than granting it; failing open (granting on error) is a classic, dangerous flaw."}
+  - id: insecuredesign
+    prompt: {en: "Why is insecure design its own risk category?"}
+    guidance: {en: "You can't patch your way out of a fundamentally flawed design; security must be designed in from the start, not bolted on later."}
+rubric:
+  en:
+    - "Design reviewed against secure-design principles"
+    - "Improved: least privilege, defence in depth, fail securely, secure defaults, minimised surface"
+    - "Each change's preventive rationale explained"
+    - "A fail-open behaviour redesigned to fail securely; improved design committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix an app's session handling to a secure standard: unguessable session IDs,
+    HttpOnly/Secure/SameSite cookies, expiry, logout invalidation and regeneration on login —
+    explaining which attack each measure defends, verified.
+deliverable:
+  en: >-
+    A committed secure session-handling fix (unguessable IDs, correct cookie flags, expiry,
+    regeneration) with each measure's defended attack explained, verified. Portfolio piece #8.
+questions:
+  - id: session
+    prompt: {en: "Why is the session a prime target after login?"}
+    guidance: {en: "It identifies the user on each request, so stealing or forging it means impersonating the user — bypassing authentication entirely."}
+  - id: flags
+    prompt: {en: "What do HttpOnly, Secure and SameSite each defend?"}
+    guidance: {en: "HttpOnly stops JavaScript (XSS) reading the cookie; Secure keeps it to HTTPS; SameSite defends CSRF — each closes a specific session-theft/forgery path."}
+  - id: regenerate
+    prompt: {en: "Why regenerate the session ID on login?"}
+    guidance: {en: "To defeat session fixation — an attacker who planted a known session ID can't reuse it once it's regenerated at login."}
+rubric:
+  en:
+    - "Session-handling weaknesses identified"
+    - "Fixed: unguessable IDs, HttpOnly/Secure/SameSite, expiry, logout invalidation, regeneration"
+    - "Each measure's defended attack explained"
+    - "Verified; committed"
+licence: CC-BY-SA-4.0

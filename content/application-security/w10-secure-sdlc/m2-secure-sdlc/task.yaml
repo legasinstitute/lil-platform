@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a lightweight secure software development lifecycle for a team like KFL's: map
+    security activities to each phase (requirements, design, implementation, testing,
+    operations), make it practical enough to actually follow, and explain why security at every
+    phase beats an end gate — identifying the highest-return phase for KFL.
+deliverable:
+  en: >-
+    A committed secure-SDLC design mapping security to each phase, practical for a real team,
+    with the end-gate comparison and highest-return phase justified. Portfolio piece #29.
+questions:
+  - id: everyphase
+    prompt: {en: "Why integrate security across the whole SDLC?"}
+    guidance: {en: "Security at each phase is far cheaper and more effective than an end gate; flaws caught in design/requirements cost a fraction of ones found after release."}
+  - id: lightweight
+    prompt: {en: "Why must a secure process be lightweight?"}
+    guidance: {en: "A bureaucratic burden gets skipped under schedule pressure; security built into normal work as lightweight practices is what teams actually follow and sustain."}
+  - id: gate
+    prompt: {en: "Why does a security gate at the end fail?"}
+    guidance: {en: "By then flaws are expensive to fix and the schedule is tight, so issues get waived or shipped; security must be woven in throughout, not bolted on last."}
+rubric:
+  en:
+    - "Security activities mapped to each SDLC phase"
+    - "Lightweight process designed, practical for a real team"
+    - "Why every-phase beats an end gate explained"
+    - "Highest-return phase for KFL justified; secure-SDLC design committed"
+licence: CC-BY-SA-4.0

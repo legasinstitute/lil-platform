@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a secure-development playbook a KFL team could adopt (coding standards, review
+    checklist, testing requirements, secure SDLC), demonstrate it by reviewing and remediating a
+    feature to show it catches and fixes real issues, and include an incremental adoption guide.
+deliverable:
+  en: >-
+    A committed secure-development playbook (standards, checklist, testing, process)
+    demonstrated in a remediation to prove it produces more secure software, with an adoption
+    guide. Portfolio piece #30.
+questions:
+  - id: repeatable
+    prompt: {en: "Why turn security knowledge into a playbook?"}
+    guidance: {en: "Security that depends on one expert doesn't scale or last; a playbook makes secure development a repeatable team standard that survives any individual."}
+  - id: demonstrate
+    prompt: {en: "Why demonstrate the playbook in a real remediation?"}
+    guidance: {en: "To prove it actually produces more secure software — catching and fixing real issues — rather than being a document nobody's verified works."}
+  - id: adoption
+    prompt: {en: "Why an incremental adoption guide?"}
+    guidance: {en: "Teams can't adopt everything at once; a realistic incremental path means the playbook actually gets used rather than shelved as too much to start."}
+rubric:
+  en:
+    - "Secure-development playbook produced (standards, checklist, testing, SDLC)"
+    - "Applied to review and remediate a feature, catching/fixing real issues"
+    - "Shown to produce more secure software than ad hoc"
+    - "Incremental adoption guide; playbook and demonstration committed"
+licence: CC-BY-SA-4.0

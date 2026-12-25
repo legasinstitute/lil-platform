@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix a command/template injection (or similar) in your practice app using safe APIs that
+    separate data from code, add allow-list input validation as defence in depth, verify, and
+    explain the principle that defends the whole injection family.
+deliverable:
+  en: >-
+    A committed injection fix (command/template) using safe APIs plus allow-list validation,
+    verified, with the shared principle explained. Portfolio piece #5.
+questions:
+  - id: family
+    prompt: {en: "Why are different injection types 'one problem'?"}
+    guidance: {en: "All share the root cause of untrusted data becoming code in an interpreter; the same principle — separate data from code — defends them all."}
+  - id: safeapi
+    prompt: {en: "How do you prevent command injection correctly?"}
+    guidance: {en: "Use safe APIs that pass input as arguments/data (not building a shell string), ideally avoiding the shell entirely — so input can't become a command."}
+  - id: validation
+    prompt: {en: "What role does input validation play?"}
+    guidance: {en: "Defence in depth — allow-listing valid input narrows what reaches your code — but it's a second layer, not a substitute for safe APIs."}
+rubric:
+  en:
+    - "Command/template injection identified in the practice app"
+    - "Fixed with safe APIs separating data from code"
+    - "Allow-list input validation added as defence in depth"
+    - "Verified; shared injection principle explained; committed"
+licence: CC-BY-SA-4.0

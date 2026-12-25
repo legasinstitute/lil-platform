@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Microsoft — Security Development Lifecycle", url: "https://www.microsoft.com/en-us/securityengineering/sdl", note: "A secure SDLC."}
+  - {title: "OWASP — SAMM (Software Assurance Maturity Model)", url: "https://owaspsamm.org/", note: "Maturing secure development."}
+  - {title: "NIST — Secure Software Development Framework", url: "https://csrc.nist.gov/projects/ssdf", note: "Secure SDLC framework."}

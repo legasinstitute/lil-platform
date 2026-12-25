@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Secrets Management Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", note: "Managing secrets."}
+  - {title: "gitleaks", url: "https://github.com/gitleaks/gitleaks", note: "Scanning for secrets."}
+  - {title: "OWASP — Hardcoded secrets", url: "https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password", note: "The risk."}

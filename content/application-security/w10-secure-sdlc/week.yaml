@@ -1,0 +1,5 @@
+id: w10-secure-sdlc
+title: {en: "W10 Secure SDLC and code review (weeks 19-20)"}
+missions: [m1-code-review, m2-secure-sdlc, m3-sdlc-project]
+check: week-check.yaml
+module_proof: true

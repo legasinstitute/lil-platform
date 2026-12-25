@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Secure-development playbook produced (standards, checklist, testing, SDLC)"
+  - "Applied to review and remediate a feature, catching/fixing real issues"
+  - "Shown to produce more secure software than ad hoc"
+  - "Incremental adoption guide; playbook and demonstration committed"
+rubric:
+  - {criterion: "Secure-development playbook produced (standards, checklist, testing, SDLC)", weight: 25}
+  - {criterion: "Applied to review and remediate a feature, catching/fixing real issues", weight: 25}
+  - {criterion: "Shown to produce more secure software than ad hoc", weight: 25}
+  - {criterion: "Incremental adoption guide; playbook and demonstration committed", weight: 25}

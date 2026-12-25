@@ -1,0 +1,5 @@
+id: w05-client-side
+title: {en: "W5 Client-side vulnerabilities: XSS and CSRF (weeks 9-10)"}
+missions: [m1-xss, m2-csrf, m3-client-project]
+check: week-check.yaml
+module_proof: true

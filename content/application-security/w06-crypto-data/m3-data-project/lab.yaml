@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Sensitive data mapped; TLS everywhere ensured"
+  - "Sensitive data encrypted at rest with proper key management (keys separate)"
+  - "Secrets managed safely; sensitive data minimised in logs/exposure"
+  - "Data-protection posture documented with residual risk; committed"
+rubric:
+  - {criterion: "Sensitive data mapped; TLS everywhere ensured", weight: 25}
+  - {criterion: "Sensitive data encrypted at rest with proper key management (keys separate)", weight: 25}
+  - {criterion: "Secrets managed safely; sensitive data minimised in logs/exposure", weight: 25}
+  - {criterion: "Data-protection posture documented with residual risk; committed", weight: 25}

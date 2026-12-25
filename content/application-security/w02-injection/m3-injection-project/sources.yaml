@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Injection Prevention Cheat Sheets", url: "https://cheatsheetseries.owasp.org/", note: "Correct defences."}
+  - {title: "OWASP — Secure coding practices", url: "https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/", note: "Preventing reintroduction."}
+  - {title: "MITRE CWE — Injection", url: "https://cwe.mitre.org/data/definitions/74.html", note: "Injection weakness."}

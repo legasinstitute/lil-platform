@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete security testing regime for a practice app: automated testing in CI (SAST,
+    DAST, dependency and secret scanning) plus a manual review checklist for what tools miss
+    (logic, access control, design), with documented coverage and gaps — a regime that keeps the
+    app secure as it changes.
+deliverable:
+  en: >-
+    A committed security testing regime (automated CI testing + manual checklist) with
+    documented coverage and gaps, keeping the app secure over time. Portfolio piece #24.
+questions:
+  - id: regime
+    prompt: {en: "Why a regime rather than a one-off security test?"}
+    guidance: {en: "Apps change constantly; only an ongoing regime (continuous automated testing plus regular manual review) keeps an app secure over time, not a single scan."}
+  - id: manual
+    prompt: {en: "What can manual review catch that tools can't?"}
+    guidance: {en: "Business-logic flaws, access-control gaps and design issues — context-dependent vulnerabilities no scanner understands — so automated and manual testing are complementary."}
+  - id: coverage
+    prompt: {en: "Why document coverage and gaps?"}
+    guidance: {en: "So the team knows the real state of security assurance — what's reliably tested and what still depends on manual review — rather than assuming the tools cover everything."}
+rubric:
+  en:
+    - "Automated regime in CI (SAST, DAST, dependency and secret scanning)"
+    - "Manual review checklist for what tools miss (logic/access/design)"
+    - "Coverage and gaps documented"
+    - "A tool-invisible vulnerability class and its manual coverage named; regime committed"
+licence: CC-BY-SA-4.0

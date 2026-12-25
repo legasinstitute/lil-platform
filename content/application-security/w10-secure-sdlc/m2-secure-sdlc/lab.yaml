@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Security activities mapped to each SDLC phase"
+  - "Lightweight process designed, practical for a real team"
+  - "Why every-phase beats an end gate explained"
+  - "Highest-return phase for KFL justified; secure-SDLC design committed"
+rubric:
+  - {criterion: "Security activities mapped to each SDLC phase", weight: 25}
+  - {criterion: "Lightweight process designed, practical for a real team", weight: 25}
+  - {criterion: "Why every-phase beats an end gate explained", weight: 25}
+  - {criterion: "Highest-return phase for KFL justified; secure-SDLC design committed", weight: 25}

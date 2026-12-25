@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Each OWASP Top 10 category summarised clearly"
+  - "Plain example and impact per category"
+  - "Applicability to a typical web app noted"
+  - "Risk ranking for KFL justified; reference committed"
+rubric:
+  - {criterion: "Each OWASP Top 10 category summarised clearly", weight: 25}
+  - {criterion: "Plain example and impact per category", weight: 25}
+  - {criterion: "Applicability to a typical web app noted", weight: 25}
+  - {criterion: "Risk ranking for KFL justified; reference committed", weight: 25}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Threat model a KFL feature: model its components, data flows and trust boundaries, apply
+    STRIDE to identify threats across the categories, and decide a mitigation (or reasoned risk
+    acceptance) for each — as a documented threat model.
+deliverable:
+  en: >-
+    A committed STRIDE threat model of a KFL feature with identified threats and mitigations,
+    finding security issues at design time. Portfolio piece #25.
+questions:
+  - id: why
+    prompt: {en: "Why threat model at design time?"}
+    guidance: {en: "Design-time flaws are far cheaper to fix than shipped ones; threat modeling prevents whole classes of vulnerability before any code is written."}
+  - id: stride
+    prompt: {en: "What is STRIDE?"}
+    guidance: {en: "A framework of threat categories — Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege — to systematically find what could go wrong."}
+  - id: mitigation
+    prompt: {en: "What's the output of threat modeling?"}
+    guidance: {en: "Identified threats each with a mitigation (or reasoned risk acceptance), driving secure design and focusing security testing."}
+rubric:
+  en:
+    - "Feature modeled (components, data flows, trust boundaries)"
+    - "STRIDE applied across threat categories"
+    - "Each real threat given a mitigation or reasoned acceptance"
+    - "Threat model committed"
+licence: CC-BY-SA-4.0

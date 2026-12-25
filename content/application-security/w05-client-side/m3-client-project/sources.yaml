@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Secure Headers Project", url: "https://owasp.org/www-project-secure-headers/", note: "Header hardening."}
+  - {title: "OWASP — XSS/CSRF Cheat Sheets", url: "https://cheatsheetseries.owasp.org/", note: "Client-side defences."}
+  - {title: "Mozilla Observatory", url: "https://developer.mozilla.org/en-US/observatory", note: "Grading headers."}

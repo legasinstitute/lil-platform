@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "CSRF exposure identified (unprotected state-changing requests)"
+  - "Fixed with anti-CSRF tokens and SameSite cookies"
+  - "Relevant security headers/client-side protections added"
+  - "Verified; attack and defences (incl. GET-safety) explained; committed"
+rubric:
+  - {criterion: "CSRF exposure identified (unprotected state-changing requests)", weight: 25}
+  - {criterion: "Fixed with anti-CSRF tokens and SameSite cookies", weight: 25}
+  - {criterion: "Relevant security headers/client-side protections added", weight: 25}
+  - {criterion: "Verified; attack and defences (incl. GET-safety) explained; committed", weight: 25}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Map the attack surface of a practice KFL app you control: identify where untrusted input
+    enters, the trust boundaries, and for each entry point what an attacker would try and what
+    the defence is — as a trust-boundary / attack-surface map.
+deliverable:
+  en: >-
+    A committed attack-surface and trust-boundary map of a practice app with defensive notes per
+    entry point. Portfolio piece #1.
+questions:
+  - id: root
+    prompt: {en: "What is the common root cause of vulnerabilities?"}
+    guidance: {en: "Trusting input or actors you shouldn't — treating untrusted data or callers as safe; most vulnerabilities trace back to misplaced trust."}
+  - id: boundary
+    prompt: {en: "What is a trust boundary?"}
+    guidance: {en: "A line where data or control passes between parties with different trust (browser/server, user/other users' data, service/service) — where validation and authorization must happen."}
+  - id: defensive
+    prompt: {en: "Why does a defender learn to think like an attacker?"}
+    guidance: {en: "To find and fix weaknesses in their own software before attackers exploit them — anticipating abuse is how you build software that holds up."}
+rubric:
+  en:
+    - "Untrusted-input entry points mapped on a practice app"
+    - "Trust boundaries identified"
+    - "Per entry point: attacker goal and the defence noted"
+    - "Trust-boundary / attack-surface map committed"
+licence: CC-BY-SA-4.0

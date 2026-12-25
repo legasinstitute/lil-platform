@@ -1,0 +1,11 @@
+files: []
+steps:
+  - {en: "Install and check the Lab Kit."}
+  - {en: "Install the course tools for your system."}
+  - {en: "Configure Git, the Linux lab and Python where listed."}
+  - {en: "Pass lil-check setup-check and save the report."}
+seed_rules: []
+expected:
+  - "lil-check setup-check application-security reports PASS for every required tool."
+rubric:
+  - {criterion: "All required tools installed and verified", weight: 100}

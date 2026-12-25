@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", note: "The risk list."}
+  - {title: "OWASP — Application Security Verification Standard", url: "https://owasp.org/www-project-application-security-verification-standard/", note: "Security requirements."}
+  - {title: "MITRE CWE Top 25", url: "https://cwe.mitre.org/top25/", note: "Most dangerous weaknesses."}

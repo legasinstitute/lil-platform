@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "App at no known-vulnerable dependencies; pinned and verified; SBOM present"
+  - "Automated dependency scanning in CI to catch new vulnerabilities"
+  - "Posture and vulnerability-response process documented"
+  - "24-hour response runbook; secured setup committed"
+rubric:
+  - {criterion: "App at no known-vulnerable dependencies; pinned and verified; SBOM present", weight: 25}
+  - {criterion: "Automated dependency scanning in CI to catch new vulnerabilities", weight: 25}
+  - {criterion: "Posture and vulnerability-response process documented", weight: 25}
+  - {criterion: "24-hour response runbook; secured setup committed", weight: 25}

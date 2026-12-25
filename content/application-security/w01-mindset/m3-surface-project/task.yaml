@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Assess a deliberately-vulnerable practice app you control against the OWASP Top 10: identify
+    weaknesses, rate each by severity, and write findings (weakness, impact, remediation) as a
+    security engineer would — with a top-three triage.
+deliverable:
+  en: >-
+    A committed security assessment of a practice app with Top 10 findings, severity ratings,
+    remediation guidance and a triage summary. Portfolio piece #3.
+questions:
+  - id: remediate
+    prompt: {en: "Why is remediation the point of finding a weakness?"}
+    guidance: {en: "Security exists to fix weaknesses before attackers exploit them; a finding without a clear fix doesn't help the team improve the software."}
+  - id: severity
+    prompt: {en: "How do you rate a finding's severity?"}
+    guidance: {en: "By impact × likelihood — how bad it would be and how easily exploited — so the team fixes the most dangerous issues first."}
+  - id: findings
+    prompt: {en: "What makes a good security finding?"}
+    guidance: {en: "A clear statement of the weakness, why it matters (impact), and how to fix it — actionable by the developers who must remediate it."}
+rubric:
+  en:
+    - "Deliberately-vulnerable practice app set up and controlled by the learner"
+    - "Assessed against OWASP Top 10; weaknesses identified"
+    - "Each finding rated by severity with impact and remediation"
+    - "Top-three triage; assessment report committed"
+licence: CC-BY-SA-4.0

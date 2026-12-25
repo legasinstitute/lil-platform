@@ -1,0 +1,5 @@
+id: w07-dependencies
+title: {en: "W7 Secure dependencies and supply chain (weeks 13-14)"}
+missions: [m1-sca, m2-supply-chain, m3-supply-project]
+check: week-check.yaml
+module_proof: true

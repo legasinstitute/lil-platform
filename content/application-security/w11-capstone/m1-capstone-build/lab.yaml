@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "App threat-modeled; vulnerabilities fixed across every class"
+  - "CI security testing regime added; secure-design improvements applied"
+  - "Data and dependencies secured"
+  - "Evidence produced (before/after, test results, posture with residual risk); one extra security feature; committed"
+rubric:
+  - {criterion: "App threat-modeled; vulnerabilities fixed across every class", weight: 25}
+  - {criterion: "CI security testing regime added; secure-design improvements applied", weight: 25}
+  - {criterion: "Data and dependencies secured", weight: 25}
+  - {criterion: "Evidence produced (before/after, test results, posture with residual risk); one extra security feature; committed", weight: 25}

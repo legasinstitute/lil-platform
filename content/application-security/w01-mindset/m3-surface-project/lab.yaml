@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Deliberately-vulnerable practice app set up and controlled by the learner"
+  - "Assessed against OWASP Top 10; weaknesses identified"
+  - "Each finding rated by severity with impact and remediation"
+  - "Top-three triage; assessment report committed"
+rubric:
+  - {criterion: "Deliberately-vulnerable practice app set up and controlled by the learner", weight: 25}
+  - {criterion: "Assessed against OWASP Top 10; weaknesses identified", weight: 25}
+  - {criterion: "Each finding rated by severity with impact and remediation", weight: 25}
+  - {criterion: "Top-three triage; assessment report committed", weight: 25}

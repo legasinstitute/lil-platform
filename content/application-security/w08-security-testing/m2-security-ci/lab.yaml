@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "SAST, dependency scanning and secret scanning added to CI"
+  - "Build gated on serious findings; noise kept non-blocking"
+  - "Planted vulnerability blocked (proof)"
+  - "Gating-balance note; pipeline config committed"
+rubric:
+  - {criterion: "SAST, dependency scanning and secret scanning added to CI", weight: 25}
+  - {criterion: "Build gated on serious findings; noise kept non-blocking", weight: 25}
+  - {criterion: "Planted vulnerability blocked (proof)", weight: 25}
+  - {criterion: "Gating-balance note; pipeline config committed", weight: 25}

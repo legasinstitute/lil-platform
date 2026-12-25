@@ -31,6 +31,30 @@
    "kit": "labkit-essentials",
    "later": {}
   },
+  "application-security": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "node",
+    "docker",
+    "github",
+    "vuln-practice-app"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w06": [
+     "gitleaks"
+    ],
+    "w07": [
+     "dependency-check"
+    ],
+    "w08": [
+     "zap"
+    ]
+   }
+  },
   "cloud-devops": {
    "before_week_1": [
     "labkit-essentials",
@@ -332,6 +356,16 @@
    "purpose": "two-step verification codes",
    "verify": null
   },
+  "dependency-check": {
+   "apt": "see https://owasp.org/www-project-dependency-check/ (download)",
+   "brew": "dependency-check",
+   "name": "OWASP Dependency-Check (SCA)",
+   "note": "Software composition analysis against vulnerability databases. Used in the dependencies week. Dependabot (GitHub) is a hosted alternative.",
+   "purpose": "find known-vulnerable dependencies",
+   "verify": "dependency-check --version",
+   "version_re": "([0-9.]+)",
+   "winget": "use the release zip"
+  },
   "dnsmasq": {
    "apt": "dnsmasq",
    "brew": "dnsmasq",
@@ -405,6 +439,16 @@
    "purpose": "pushing repositories and pull requests",
    "verify": null,
    "web": "Create a free account at github.com, turn on two-factor authentication, then: gh auth login (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key"
+  },
+  "gitleaks": {
+   "apt": "see https://github.com/gitleaks/gitleaks/releases (single binary)",
+   "brew": "gitleaks",
+   "name": "gitleaks (secret scanner)",
+   "note": "Scans code and history for committed secrets. Used in the secrets and testing weeks.",
+   "purpose": "detect secrets in code and git history",
+   "verify": "gitleaks version",
+   "version_re": "([0-9.]+)",
+   "winget": "Gitleaks.Gitleaks"
   },
   "godot": {
    "apt": "see https://godotengine.org/download (single binary, no install needed)",
@@ -654,6 +698,16 @@
    "verify": "codium --version",
    "version_re": "^([0-9.]+)",
    "winget": "VSCodium.VSCodium"
+  },
+  "vuln-practice-app": {
+   "apt": "run via Docker: docker run --rm -p 3000:3000 bkimminich/juice-shop (pin a tag)",
+   "brew": "via Docker",
+   "name": "Deliberately-vulnerable practice app (e.g. OWASP Juice Shop)",
+   "note": "A learning app designed to be vulnerable, run locally and under your control \u2014 the safe target for all find-and-fix work. Never practise on systems you do not own.",
+   "purpose": "a safe target to find and fix vulnerabilities on",
+   "verify": "docker --version",
+   "version_re": "version ([0-9.]+)",
+   "winget": "via Docker Desktop"
   },
   "wazuh-optional": {
    "name": "Wazuh (optional stretch, 8 GB RAM)",

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix IDOR in an app with object-level authorization: on every resource request, verify
+    server-side that the current user may access that exact object (not just that they're logged
+    in, not relying on unguessable IDs), applied consistently — verified.
+deliverable:
+  en: >-
+    A committed IDOR fix enforcing consistent object-level authorization, verified, with an
+    explanation of why unguessable IDs aren't a defence. Portfolio piece #11.
+questions:
+  - id: idor
+    prompt: {en: "What is IDOR?"}
+    guidance: {en: "When a resource is reachable by an identifier without checking the requester is authorized for that specific object — so changing the ID exposes others' data."}
+  - id: objectlevel
+    prompt: {en: "What is object-level authorization?"}
+    guidance: {en: "Verifying, server-side on every request, that the current user may access the exact object requested — not just that they're logged in."}
+  - id: ids
+    prompt: {en: "Why aren't unguessable IDs a defence?"}
+    guidance: {en: "Attackers can obtain or try IDs; access control must verify ownership, not rely on the identifier being hard to guess — obscurity isn't security."}
+rubric:
+  en:
+    - "IDOR identified (resource reachable by ID without ownership check)"
+    - "Fixed with server-side object-level authorization"
+    - "Applied consistently across resource accesses"
+    - "Verified; why unguessable IDs aren't a defence explained; committed"
+licence: CC-BY-SA-4.0

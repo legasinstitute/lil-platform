@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix CSRF in your practice app with anti-CSRF tokens and SameSite cookies, add relevant
+    security headers/client-side protections, verify, and explain why CSRF works and how the
+    defences stop it (including why GET must not change state).
+deliverable:
+  en: >-
+    A committed CSRF fix (anti-CSRF tokens + SameSite) with relevant security headers, verified,
+    and an explanation of the attack and defences. Portfolio piece #14.
+questions:
+  - id: csrf
+    prompt: {en: "Why does CSRF work?"}
+    guidance: {en: "Browsers send cookies automatically, so a malicious page can make the victim's browser send an authenticated request the app then obeys."}
+  - id: token
+    prompt: {en: "How does an anti-CSRF token defend?"}
+    guidance: {en: "A state-changing request requires a secret per-session token the attacker's page can't know, so forged cross-site requests are rejected."}
+  - id: get
+    prompt: {en: "Why must GET requests never change state?"}
+    guidance: {en: "GET is used everywhere (links, images) and is easy to trigger cross-site; state changes must use methods protected by CSRF defences."}
+rubric:
+  en:
+    - "CSRF exposure identified (unprotected state-changing requests)"
+    - "Fixed with anti-CSRF tokens and SameSite cookies"
+    - "Relevant security headers/client-side protections added"
+    - "Verified; attack and defences (incl. GET-safety) explained; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "CISA — Software Bill of Materials (SBOM)", url: "https://www.cisa.gov/sbom", note: "SBOM."}
+  - {title: "SLSA — Supply-chain levels", url: "https://slsa.dev/", note: "Supply-chain integrity."}
+  - {title: "OWASP — Dependency management", url: "https://owasp.org/www-project-dependency-track/", note: "Tracking components."}

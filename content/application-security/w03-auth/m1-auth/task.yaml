@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix an app's authentication to a secure standard: store passwords with a strong slow salted
+    hash (bcrypt/argon2), add brute-force defence (rate limiting/lockout), avoid account-
+    existence leaks, verify, and explain why slow salted hashing is correct.
+deliverable:
+  en: >-
+    A committed authentication fix — strong password hashing, brute-force defence, no account-
+    existence leak — verified, with an explanation of correct password storage. Portfolio piece
+    #7.
+questions:
+  - id: hashing
+    prompt: {en: "Why store passwords with a slow salted hash like argon2/bcrypt?"}
+    guidance: {en: "So that even if the database leaks, passwords resist cracking — slow hashing makes bulk guessing infeasible and salts defeat precomputed tables."}
+  - id: fasthash
+    prompt: {en: "Why is a fast hash (MD5/SHA) wrong for passwords?"}
+    guidance: {en: "Fast hashes can be guessed billions of times per second; passwords need deliberately slow hashing to make cracking infeasible, even with a salt."}
+  - id: bruteforce
+    prompt: {en: "Why add rate limiting and avoid account-existence leaks?"}
+    guidance: {en: "Rate limiting/lockout defeats online brute force; not revealing whether an account exists stops attackers enumerating valid accounts."}
+rubric:
+  en:
+    - "Authentication weakness identified"
+    - "Password storage fixed with a strong slow salted hash"
+    - "Brute-force defence added; account-existence leak avoided"
+    - "Verified; why slow salted hashing is correct explained; committed"
+licence: CC-BY-SA-4.0

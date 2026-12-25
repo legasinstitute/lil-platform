@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Every resource/action audited for correct authorization"
+  - "Gaps fixed consistently (checks centralised where possible)"
+  - "Verified by cross-user testing (A can't reach B's data/admin)"
+  - "Centralisation note; remediation and test results committed"
+rubric:
+  - {criterion: "Every resource/action audited for correct authorization", weight: 25}
+  - {criterion: "Gaps fixed consistently (checks centralised where possible)", weight: 25}
+  - {criterion: "Verified by cross-user testing (A can't reach B's data/admin)", weight: 25}
+  - {criterion: "Centralisation note; remediation and test results committed", weight: 25}
