@@ -1,4 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "The Python Tutorial (official)", url: "https://docs.python.org/3/tutorial/", note: "Python language reference and examples."}
+  - {title: "Python docs — Built-in Types", url: "https://docs.python.org/3/library/stdtypes.html", note: "Numbers, strings, booleans and comparisons."}
 verify:
   - "winget ID Python.Python.3.13; VSCodium availability via winget/apt/snap."

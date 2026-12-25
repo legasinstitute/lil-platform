@@ -1,4 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "Linux man-pages (man7.org)", url: "https://man7.org/linux/man-pages/", note: "Authoritative reference for Linux commands and system calls."}
+  - {title: "Microsoft Learn — Access control (Windows)", url: "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control", note: "Users, groups and permissions on Windows."}
 verify:
   - "icacls grant syntax with (OI)(CI) inheritance; setfacl availability on Ubuntu (acl package)."

@@ -1,2 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "Python docs — csv module", url: "https://docs.python.org/3/library/csv.html", note: "Reading and writing CSV safely."}
+  - {title: "RFC 4180 — Common Format for CSV Files", url: "https://www.rfc-editor.org/rfc/rfc4180", note: "The CSV format and its edge cases."}

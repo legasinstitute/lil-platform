@@ -1,2 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "Pro Git (free book)", url: "https://git-scm.com/book/en/v2", note: "The canonical Git reference."}
+  - {title: "GitHub Docs — About pull requests", url: "https://docs.github.com/en/pull-requests", note: "Branching and the pull-request review workflow."}

@@ -1,2 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing.
+adapted_from: []   # Original LIL writing; concepts and facts checked against the references below.
+references:
+  - {title: "NIST FIPS 199 — Standards for Security Categorization", url: "https://csrc.nist.gov/pubs/fips/199/final", note: "Confidentiality, integrity and availability defined by the standard."}
+  - {title: "NIST SP 800-12 Rev. 1 — An Introduction to Information Security", url: "https://csrc.nist.gov/pubs/sp/800/12/r1/final", note: "The CIA triad and core security principles."}
