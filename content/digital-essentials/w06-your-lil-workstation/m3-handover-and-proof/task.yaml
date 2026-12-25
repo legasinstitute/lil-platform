@@ -1,0 +1,31 @@
+# Hands-on graded task (course capstone). Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Produce the handover pack for your finished LIL Workstation — the proof an employer would accept.
+    Write the complete as-built record: identity (model, serial, OS, owner, date), software (program,
+    version, source), security baseline (each control and state, no secrets), data and backup (where
+    files live, backup method, last tested restore), accounts (which exist and their type), known
+    issues and exceptions, and sign-off (built by / checked by / date). Back up the important data and
+    test a restore. Then record a short (about three-minute) screen demo that SHOWS the machine meeting
+    the record — open the settings, run the check, restore a file.
+deliverable:
+  en: >-
+    The build record (a document) and the demo video, saved in Documents/LIL/W06 as your first
+    portfolio items.
+questions:
+  - id: repeatable
+    prompt: {en: "Could another technician rebuild this machine from your record alone? Point to two places where you gave enough detail (version, source, exact setting) for them to do so."}
+    guidance: {en: "Record is specific and location-independent: exact versions/sources and named settings, not 'installed the usual stuff'. Shows it is genuinely repeatable and auditable."}
+  - id: proof
+    prompt: {en: "Why is a short demo stronger evidence than writing 'encryption is on', and what did you SHOW rather than claim?"}
+    guidance: {en: "Show-don't-tell: a recording of the setting/check/restore is verifiable; a claim is not. Names concrete things demonstrated (encryption status, a check passing, a file restored)."}
+  - id: exceptions
+    prompt: {en: "What (if anything) did not meet the standard, how did you record it, and why is an honest 'known issues' section part of a professional handover?"}
+    guidance: {en: "Any gap is recorded with why and the fix, not hidden; honest exceptions let the next person manage risk and are a sign of a trustworthy as-built/sign-off."}
+rubric:
+  en:
+    - "As-built record is complete (all seven parts) and repeatable by another technician, with no secrets"
+    - "Backup made and a restore actually tested and recorded"
+    - "Demo shows (not tells) the machine meeting the record"
+    - "Sign-off present; known issues/exceptions recorded honestly"
+licence: CC-BY-SA-4.0

@@ -1,4 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Baseline items aligned to CIS Controls v8 IG1 safeguards (concepts only, no text reused).
-verify:
-  - "Windows 11 paths for Device encryption and Firewall; browser setting names for HTTPS-only/secure connections; ufw commands on Ubuntu 24.04."
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "CIS — CIS Benchmarks (secure configuration baselines)", url: "https://www.cisecurity.org/cis-benchmarks", note: "Published hardening baselines for Windows, Linux and more; underpin ISO 27001/PCI DSS/HIPAA."}
+  - {title: "CISA / NSA — Principle of least privilege", url: "https://www.cisa.gov/news-events/news/understanding-patches-and-software-updates", note: "Least privilege and keeping software current as core endpoint protections."}
+  - {title: "Microsoft — Device encryption / BitLocker overview", url: "https://support.microsoft.com/windows/device-encryption-in-windows-ad5dcf4b-dbe0-2331-228f-7925c2a3012d", note: "Full-disk encryption protects data at rest; store the recovery key safely off-device."}
+  - {title: "CISA — Multi-factor authentication", url: "https://www.cisa.gov/MFA", note: "MFA/passkeys stop most account takeovers even when a password leaks."}

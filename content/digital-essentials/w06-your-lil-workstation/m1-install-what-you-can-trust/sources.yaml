@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "winget ID TheDocumentFoundation.LibreOffice and current Windows Settings path for installed apps."
+references:
+  - {title: "Microsoft Learn — Get-FileHash", url: "https://learn.microsoft.com/powershell/module/microsoft.powershell.utility/get-filehash", note: "Compute a SHA-256 hash to verify a download's integrity."}
+  - {title: "CISA — Securing the software supply chain / verifying software", url: "https://www.cisa.gov/resources-tools/resources/securing-software-supply-chain-recommended-practices", note: "Why trusted sources and verification matter against supply-chain attacks."}
+  - {title: "Carnegie Mellon SEI — Safely using package managers", url: "https://www.sei.cmu.edu/blog/safely-using-package-managers/", note: "Package managers verify integrity/authenticity of software you install."}

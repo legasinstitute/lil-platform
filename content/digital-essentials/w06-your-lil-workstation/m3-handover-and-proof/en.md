@@ -21,7 +21,7 @@ Tomorrow the laptop goes to Bo and IT signs it off. They want three things: a bu
 
 ## Concept
 
-**If it is not written down, it did not happen.** A **build record** lets someone else check your work, repeat it on the next machine, and fix problems later. It contains:
+**If it is not written down, it did not happen.** In the trade this is the **as-built record** (or build/handover document), and producing one is part of finishing any professional job — the same discipline as a runbook or a change record. A **build record** lets someone else check your work, repeat it on the next machine, and fix problems later. The final line, **sign-off**, is an acceptance step: the person who built it and the person who checked it both put their name to it, which is how a handover becomes accountable. It contains:
 
 1. **Identity:** device model, serial number (from Week 1), OS and version, owner, date.
 2. **Software:** every installed program with version and source (Mission 1).
@@ -59,6 +59,10 @@ The Kenema depot laptop cannot be encrypted because its Windows edition does not
 ## Check
 
 Answer the questions in this Mission's check, then the course final check.
+
+## Task
+
+Complete the graded task: produce the full as-built record for your LIL Workstation (identity, software, security baseline, data/backup with a tested restore, accounts, known issues, sign-off) and a short recorded demo proving it meets the record — your first portfolio piece.
 
 ## Workplace note
 
