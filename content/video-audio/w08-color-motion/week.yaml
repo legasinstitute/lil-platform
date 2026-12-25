@@ -1,0 +1,5 @@
+id: w08-color-motion
+title: {en: "W8 Colour and motion graphics (weeks 15-16)"}
+missions: [m1-color, m2-motion-graphics, m3-finish-project]
+check: week-check.yaml
+module_proof: true

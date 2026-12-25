@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Visual storytelling planned (shot list or storyboard) to shoot with intent"
+  - "Meaning and emotion conveyed visually (shots, framing, what's shown/withheld, order)"
+  - "'Show, don't tell' applied (images carry story; narration supports)"
+  - "One beat shown visually rather than told; shot list/storyboard and note committed"
+rubric:
+  - {criterion: "Visual storytelling planned (shot list or storyboard) to shoot with intent", weight: 25}
+  - {criterion: "Meaning and emotion conveyed visually (shots, framing, what's shown/withheld, order)", weight: 25}
+  - {criterion: "'Show, don't tell' applied (images carry story; narration supports)", weight: 25}
+  - {criterion: "One beat shown visually rather than told; shot list/storyboard and note committed", weight: 25}

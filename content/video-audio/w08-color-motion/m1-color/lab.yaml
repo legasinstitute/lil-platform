@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Footage colour-corrected (exposure/white balance accurate; shots matched for consistency)"
+  - "Colour-graded for a mood/look (deliberate tone/style, cohesive look)"
+  - "Footage given a finished, intentional look (consistent + styled)"
+  - "Before/after shown; what correction fixed and grade adds explained; footage and note committed"
+rubric:
+  - {criterion: "Footage colour-corrected (exposure/white balance accurate; shots matched for consistency)", weight: 25}
+  - {criterion: "Colour-graded for a mood/look (deliberate tone/style, cohesive look)", weight: 25}
+  - {criterion: "Footage given a finished, intentional look (consistent + styled)", weight: 25}
+  - {criterion: "Before/after shown; what correction fixed and grade adds explained; footage and note committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Short visual sequence planned (storyboard/shot list) telling a small, clear story"
+  - "Shot with deliberate shot language and composition (mix, framing, coverage)"
+  - "Images carry the story and emotion (show, don't tell; minimal/no narration)"
+  - "How a viewer gets the story from images alone explained (specific shots); sequence and plan committed"
+rubric:
+  - {criterion: "Short visual sequence planned (storyboard/shot list) telling a small, clear story", weight: 25}
+  - {criterion: "Shot with deliberate shot language and composition (mix, framing, coverage)", weight: 25}
+  - {criterion: "Images carry the story and emotion (show, don't tell; minimal/no narration)", weight: 25}
+  - {criterion: "How a viewer gets the story from images alone explained (specific shots); sequence and plan committed", weight: 25}

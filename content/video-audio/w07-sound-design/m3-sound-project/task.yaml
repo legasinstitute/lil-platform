@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Finish a piece's sound end to end: apply sound design (purposeful, legally-sourced music;
+    well-placed effects), do the audio post (clean, mix all layers balanced with ducking, master
+    to consistent loudness), and deliver sound that's both right in feel and
+    clean/balanced/consistent (professional, finished) — describing the feel your sound gives
+    the piece and confirming the mix is clean, balanced and consistent.
+deliverable:
+  en: >-
+    A committed piece with finished sound (sound design + audio post) — right in feel, clean,
+    balanced, consistent. Portfolio piece #21.
+questions:
+  - id: endtoend
+    prompt: {en: "What does finishing a piece's sound involve?"}
+    guidance: {en: "Sound design (purposeful, legally-sourced music and well-placed effects for feel) plus audio post (clean, mix all layers balanced with ducking, master to consistent loudness) — the full audio treatment."}
+  - id: feelpolish
+    prompt: {en: "What do the two stages give?"}
+    guidance: {en: "Sound design gives the right feel (mood, energy), and audio post gives polish (clean, balanced, consistent) — together making the piece sound professional and truly finished."}
+  - id: highimpact
+    prompt: {en: "Why is finishing sound high-impact?"}
+    guidance: {en: "Good sound often separates professional work from amateur; a full, clean, intentional soundtrack lifts a piece markedly, so finishing the sound well is a distinguishing, high-impact skill."}
+rubric:
+  en:
+    - "Sound design applied (purposeful, legally-sourced music; well-placed effects)"
+    - "Audio post done (cleaned, mixed balanced with ducking, mastered to consistent loudness)"
+    - "Sound both right in feel and clean/balanced/consistent (professional, finished)"
+    - "Feel described and clean/balanced/consistent mix confirmed; piece with finished sound and note committed"
+licence: CC-BY-SA-4.0

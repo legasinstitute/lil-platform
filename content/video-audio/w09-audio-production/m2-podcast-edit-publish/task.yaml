@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Finish and release an audio piece: edit it (tighten — cut dead air/rambling/mistakes,
+    arrange segments), mix and master it for comfortable listening (balanced, consistent
+    loudness for phones/earbuds), and prepare and publish it (right format — e.g. MP3 —
+    metadata; understand podcast publishing/RSS or platform upload) — explaining how editing
+    tightens a loose recording into an engaging piece and why consistent loudness matters for
+    listeners.
+deliverable:
+  en: >-
+    A committed finished, mastered, publish-ready audio piece with a note on editing, mastering
+    and publishing. Portfolio piece #26.
+questions:
+  - id: edit
+    prompt: {en: "How does editing finish audio?"}
+    guidance: {en: "Tightening — cutting dead air, rambling, mistakes and long pauses, and arranging segments — turns a loose recording into a tight, engaging programme; pacing matters in audio as in video."}
+  - id: master
+    prompt: {en: "Why master to consistent, comfortable loudness?"}
+    guidance: {en: "Listeners hear podcasts on phones/earbuds; audio too quiet or wildly inconsistent is unpleasant, so mastering to a consistent, suitable loudness makes it comfortable and professional to listen to."}
+  - id: publish
+    prompt: {en: "How is audio published?"}
+    guidance: {en: "Exported in the right format (e.g. MP3 at suitable quality) with basic metadata, then released — podcasts via a host and an RSS feed that apps read, or uploaded to a platform — so people can actually hear it."}
+rubric:
+  en:
+    - "Audio edited and tightened (dead air/rambling/mistakes cut; segments arranged)"
+    - "Mixed and mastered for comfortable listening (balanced, consistent loudness)"
+    - "Prepared and published (right format, metadata; publishing/RSS or platform understood)"
+    - "How editing tightens and why consistent loudness matters explained; finished audio and note committed"
+licence: CC-BY-SA-4.0

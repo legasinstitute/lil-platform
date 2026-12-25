@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Piece delivered in multiple platform-ready versions (at least two: e.g. 16:9 and vertical captioned)"
+  - "Each exported correctly and adapted for its platform (ratio, length, captions, hook)"
+  - "Each genuinely publish-ready and optimised for how it's watched"
+  - "Two versions shown with export/adaptation per platform explained; versions and note committed"
+rubric:
+  - {criterion: "Piece delivered in multiple platform-ready versions (at least two: e.g. 16:9 and vertical captioned)", weight: 25}
+  - {criterion: "Each exported correctly and adapted for its platform (ratio, length, captions, hook)", weight: 25}
+  - {criterion: "Each genuinely publish-ready and optimised for how it's watched", weight: 25}
+  - {criterion: "Two versions shown with export/adaptation per platform explained; versions and note committed", weight: 25}

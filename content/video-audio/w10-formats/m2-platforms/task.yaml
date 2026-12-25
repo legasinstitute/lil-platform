@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Adapt a piece for a specific platform (aspect ratio — 16:9/9:16/1:1 — length, captions,
+    hook), meeting the platform's technical specs and conventions and optimising for how it's
+    watched there (sound-off captions, fast-scroll hook, fitting length) — explaining why
+    captions and a strong opening hook matter for social feeds and showing your adaptation.
+deliverable:
+  en: >-
+    A committed platform-adapted version of a piece (right ratio, length, captions, hook) with a
+    note. Portfolio piece #29.
+questions:
+  - id: platforms
+    prompt: {en: "Why adapt content per platform?"}
+    guidance: {en: "Each platform has its own specs and conventions (aspect ratio, length, captions, hook); the same piece often needs reframing, recutting and captioning to fit where and how it's watched."}
+  - id: ratio
+    prompt: {en: "Why does aspect ratio matter?"}
+    guidance: {en: "16:9 suits YouTube/landscape, 9:16 vertical suits phone-first feeds (Stories/Reels/TikTok), 1:1 square suits some feeds; the right ratio is essential so the piece fills the screen where it's watched."}
+  - id: sountoff
+    prompt: {en: "Why captions and a strong hook for social?"}
+    guidance: {en: "Most social video is watched on mute, so on-screen captions are often essential, and viewers scroll fast, so the first seconds must hook them — or the piece is ignored."}
+rubric:
+  en:
+    - "Piece adapted for a specific platform (aspect ratio, length, captions, hook)"
+    - "Platform's technical specs and conventions met"
+    - "Optimised for how it's watched there (sound-off captions, fast-scroll hook, fitting length)"
+    - "Why captions/hook matter for feeds explained and adaptation shown; adapted version and note committed"
+licence: CC-BY-SA-4.0

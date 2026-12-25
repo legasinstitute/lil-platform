@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Lighting a scene", url: "https://www.studiobinder.com/blog/three-point-lighting/", note: "Lighting scenes."}
+  - {title: "Mood + story lighting", url: "https://www.studiobinder.com/blog/high-key-lighting-low-key-lighting/", note: "Intentional mood."}
+  - {title: "Low-budget lighting", url: "https://www.studiobinder.com/blog/natural-lighting-in-film/", note: "Available-light skill."}

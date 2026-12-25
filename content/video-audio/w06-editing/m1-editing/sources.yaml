@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Film editing basics", url: "https://www.studiobinder.com/blog/film-editing-techniques/", note: "Editing fundamentals."}
+  - {title: "Cuts and pacing", url: "https://www.studiobinder.com/blog/types-of-cuts-in-film/", note: "Cuts and pacing."}
+  - {title: "Kdenlive editing", url: "https://docs.kdenlive.org/en/getting_started.html", note: "Editing workflow."}

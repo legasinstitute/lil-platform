@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain the production process (pre-production, production, post-production), describe what
+    happens at each stage and why planning and post matter as much as the shoot, and explain the
+    mindset of making a finished piece rather than just capturing footage — explaining what
+    typically goes wrong if someone skips pre-production or neglects post.
+deliverable:
+  en: >-
+    A committed explainer of the production process and the finished-piece mindset. Portfolio
+    piece #1.
+questions:
+  - id: process
+    prompt: {en: "What are the three production stages?"}
+    guidance: {en: "Pre-production (plan: idea, script, shot/recording plan, logistics), production (capture the video/audio), and post-production (edit, sound, colour, titles, export — where it becomes finished)."}
+  - id: allthree
+    prompt: {en: "Why do all three stages matter?"}
+    guidance: {en: "A good result comes from planning (so the shoot works), capture (good raw material) and post (where most of the work and magic happens) — neglecting planning or post ruins even a good shoot."}
+  - id: mindset
+    prompt: {en: "What's the producer mindset?"}
+    guidance: {en: "Making a finished piece, not just recording moments — thinking through the whole process, so beginners don't over-focus on 'the shoot' and neglect the stages that actually deliver the result."}
+rubric:
+  en:
+    - "Production process explained (pre-production, production, post-production)"
+    - "What each stage involves and why planning/post matter as much as the shoot described"
+    - "Finished-piece mindset (not just capturing footage) explained"
+    - "What goes wrong skipping pre-production or post explained; explainer committed"
+licence: CC-BY-SA-4.0

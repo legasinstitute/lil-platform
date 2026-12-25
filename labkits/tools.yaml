@@ -514,6 +514,24 @@ tools:
     note: "Free, open-source, professional raster/photo editor. Raster is pixels — the right tool for photos and photo-based work."
     verify: gimp --version
     version_re: "GIMP version ([0-9.]+)"
+  kdenlive:
+    name: Kdenlive (video editor)
+    purpose: edit video — import, cut, arrange on a timeline, titles, effects, export (professional, free, open-source)
+    apt: kdenlive
+    brew: --cask kdenlive
+    winget: KDE.Kdenlive
+    note: "Free, open-source, professional video editor — enough for everything from a simple cut to a full production."
+    verify: kdenlive --version
+    version_re: "kdenlive ([0-9.]+)"
+  audacity:
+    name: Audacity (audio editor)
+    purpose: record and edit audio — clean, mix and master voice, podcasts and sound (professional, free, open-source)
+    apt: audacity
+    brew: --cask audacity
+    winget: Audacity.Audacity
+    note: "Free, open-source audio recorder/editor — for clean recording, editing, noise reduction and mastering."
+    verify: audacity --version
+    version_re: "Audacity ([0-9.]+)"
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -855,6 +873,17 @@ courses:
     - labkit-essentials
     - firefox
     - libreoffice
+    - git
+    - github
+    later: {}
+  video-audio:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - kdenlive
+    - audacity
+    - obs
     - git
     - github
     later: {}

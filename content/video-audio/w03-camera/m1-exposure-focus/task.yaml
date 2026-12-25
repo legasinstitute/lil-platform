@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Capture technically good footage: control exposure (avoid too dark / blown-out highlights
+    for a well-exposed image), control focus (keep the subject sharp; understand depth of
+    field), and set frame rate and resolution sensibly, controlling settings deliberately (even
+    on a phone — lock focus/exposure) — showing a well-exposed, sharp shot and explaining the
+    exposure/focus choices behind it versus leaving it on auto.
+deliverable:
+  en: >-
+    A committed piece of well-exposed, sharp footage with a note on the settings you controlled.
+    Portfolio piece #7.
+questions:
+  - id: exposure
+    prompt: {en: "What is exposure and why control it?"}
+    guidance: {en: "How bright the image is (aperture/shutter/ISO, or phone exposure); too dark loses shadow detail, too bright blows out highlights unrecoverably — you control it for a well-exposed image."}
+  - id: focus
+    prompt: {en: "Why control focus?"}
+    guidance: {en: "To keep the subject sharp (and understand depth of field — what's in focus); soft/out-of-focus footage undermines the shot no matter how good the composition."}
+  - id: deliberate
+    prompt: {en: "Why control settings deliberately vs auto?"}
+    guidance: {en: "Even phones let you lock focus/exposure and set frame rate/resolution; deliberate control gives consistent, good footage, while auto mode guesses and often gets exposure or focus wrong."}
+rubric:
+  en:
+    - "Exposure controlled (not too dark / not blown out; well-exposed)"
+    - "Focus controlled (subject sharp; depth of field understood)"
+    - "Frame rate and resolution set sensibly; settings controlled deliberately (even on phone)"
+    - "A well-exposed sharp shot and its exposure/focus choices (vs auto) explained; footage and note committed"
+licence: CC-BY-SA-4.0

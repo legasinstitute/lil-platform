@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Capture and handle audio for video: the layers (dialogue/voice, ambient sound, room tone),
+    recording ambience and room tone deliberately (not just the voice), and set and balance
+    levels (dialogue clear/prominent, ambience underneath, nothing clipping/too quiet) —
+    explaining why you record room tone and ambience and what a scene sounds like without them.
+deliverable:
+  en: >-
+    A committed layered video soundscape (dialogue, ambience, room tone) with balanced levels,
+    and a note. Portfolio piece #14.
+questions:
+  - id: layers
+    prompt: {en: "What are the layers of video audio?"}
+    guidance: {en: "Dialogue/voice (clear, close-miked — the priority), ambient sound/atmosphere (the environment's natural sound — makes a scene feel real), and room tone (the 'sound of silence' recorded separately)."}
+  - id: roomtone
+    prompt: {en: "Why record ambience and room tone?"}
+    guidance: {en: "Ambience makes a scene feel alive (silence feels dead or jarring); room tone fills gaps and smooths cuts in the edit so audio never drops to dead silence — both are recorded deliberately, not just the voice."}
+  - id: levels
+    prompt: {en: "Why set and balance levels?"}
+    guidance: {en: "So the mix is intelligible and pleasant — dialogue clear and prominent, ambience present but underneath, nothing clipping or too quiet; consistent balanced levels are a mark of professional sound."}
+rubric:
+  en:
+    - "Audio layers captured and handled (dialogue, ambience, room tone)"
+    - "Ambience and room tone recorded deliberately (not just the voice)"
+    - "Levels set and balanced (dialogue clear/prominent, ambience under, nothing clipping/too quiet)"
+    - "Why room tone/ambience and the effect of their absence explained; layered audio and note committed"
+licence: CC-BY-SA-4.0

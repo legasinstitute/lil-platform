@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use sound design purposefully: music (matching mood/pace, transforming the feel, not just
+    wall-to-wall), sound effects (realism and impact, well-placed), and audio sourced legally
+    (royalty-free / Creative Commons / licensed / your own — not copyrighted songs) — showing a
+    piece with and without your music/SFX, explaining how the sound changes the feel, and noting
+    where you sourced it.
+deliverable:
+  en: >-
+    A committed piece with purposeful sound design (music + SFX), legally sourced, with a note.
+    Portfolio piece #19.
+questions:
+  - id: music
+    prompt: {en: "How does music shape a piece?"}
+    guidance: {en: "It sets mood and energy and ties the piece together — the right track transforms a piece (energises, calms), the wrong one ruins it; you choose music matching the mood/pace and use it purposefully."}
+  - id: sfx
+    prompt: {en: "What do sound effects add?"}
+    guidance: {en: "Realism and impact — footsteps, a whoosh, a click make actions feel real and punchy; well-placed effects (added/enhanced in post) give a piece polish and presence."}
+  - id: legal
+    prompt: {en: "Why source audio legally?"}
+    guidance: {en: "You can't use any popular song (copyright); you must use royalty-free, Creative Commons, licensed, or your own audio (there are large free libraries) — using copyrighted music gets a piece taken down or worse."}
+rubric:
+  en:
+    - "Music used purposefully (matching mood/pace, transforming feel, not wall-to-wall)"
+    - "Sound effects used for realism and impact (well-placed)"
+    - "Audio sourced legally (royalty-free/CC/licensed/own, not copyrighted songs)"
+    - "With-vs-without shown, feel-change explained, sourcing noted; sound-designed piece and note committed"
+licence: CC-BY-SA-4.0

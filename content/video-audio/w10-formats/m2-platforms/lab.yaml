@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Piece adapted for a specific platform (aspect ratio, length, captions, hook)"
+  - "Platform's technical specs and conventions met"
+  - "Optimised for how it's watched there (sound-off captions, fast-scroll hook, fitting length)"
+  - "Why captions/hook matter for feeds explained and adaptation shown; adapted version and note committed"
+rubric:
+  - {criterion: "Piece adapted for a specific platform (aspect ratio, length, captions, hook)", weight: 25}
+  - {criterion: "Platform's technical specs and conventions met", weight: 25}
+  - {criterion: "Optimised for how it's watched there (sound-off captions, fast-scroll hook, fitting length)", weight: 25}
+  - {criterion: "Why captions/hook matter for feeds explained and adaptation shown; adapted version and note committed", weight: 25}

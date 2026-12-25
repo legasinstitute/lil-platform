@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Editing a piece", url: "https://www.studiobinder.com/blog/film-editing-techniques/", note: "Editing craft."}
+  - {title: "Pacing/rhythm", url: "https://www.studiobinder.com/blog/types-of-cuts-in-film/", note: "Pacing."}
+  - {title: "Kdenlive", url: "https://docs.kdenlive.org/en/getting_started.html", note: "Editing tool."}

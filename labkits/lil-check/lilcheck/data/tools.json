@@ -421,6 +421,19 @@
    "kit": "labkit-essentials",
    "later": {}
   },
+  "video-audio": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "kdenlive",
+    "audacity",
+    "obs",
+    "git",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "visual-communication": {
    "before_week_1": [
     "labkit-essentials",
@@ -468,6 +481,16 @@
    "purpose": "Android SDK, an emulator, and device tools for Flutter",
    "verify": null,
    "winget": "Google.AndroidStudio"
+  },
+  "audacity": {
+   "apt": "audacity",
+   "brew": "--cask audacity",
+   "name": "Audacity (audio editor)",
+   "note": "Free, open-source audio recorder/editor \u2014 for clean recording, editing, noise reduction and mastering.",
+   "purpose": "record and edit audio \u2014 clean, mix and master voice, podcasts and sound (professional, free, open-source)",
+   "verify": "audacity --version",
+   "version_re": "Audacity ([0-9.]+)",
+   "winget": "Audacity.Audacity"
   },
   "authenticator": {
    "name": "Authenticator app (phone)",
@@ -624,6 +647,16 @@
    "verify": "k3d version",
    "version_re": "k3d version v([0-9.]+)",
    "winget": "k3d (see https://k3d.io) ; Kubernetes.kubectl"
+  },
+  "kdenlive": {
+   "apt": "kdenlive",
+   "brew": "--cask kdenlive",
+   "name": "Kdenlive (video editor)",
+   "note": "Free, open-source, professional video editor \u2014 enough for everything from a simple cut to a full production.",
+   "purpose": "edit video \u2014 import, cut, arrange on a timeline, titles, effects, export (professional, free, open-source)",
+   "verify": "kdenlive --version",
+   "version_re": "kdenlive ([0-9.]+)",
+   "winget": "KDE.Kdenlive"
   },
   "keepassxc": {
    "apt": "keepassxc",

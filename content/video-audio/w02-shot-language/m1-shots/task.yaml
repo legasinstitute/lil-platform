@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use the main shot sizes and types (wide/establishing, medium, close-up, etc.) and angles,
+    frame and compose shots well (rule of thirds, headroom, lead room; deliberate framing), and
+    shoot a short sequence where a mix of shots tells a story (coverage) — explaining what a
+    wide, a medium and a close-up each do and why a sequence needs a mix.
+deliverable:
+  en: >-
+    A committed short sequence using shot language (mix of shots telling a story), with a note
+    on shot choices. Portfolio piece #4.
+questions:
+  - id: shots
+    prompt: {en: "What do the main shot sizes do?"}
+    guidance: {en: "Wide/establishing shows the whole scene (where we are), medium plays the action (a person waist-up — the workhorse), close-up conveys emotion or importance (a face or detail); angles and framing add meaning."}
+  - id: composition
+    prompt: {en: "What makes framing deliberate?"}
+    guidance: {en: "Composition choices — rule of thirds, headroom, lead room, what's in and out of frame — made intentionally to guide attention and convey meaning, rather than just centring whatever's there."}
+  - id: sequence
+    prompt: {en: "Why does a sequence tell the story?"}
+    guidance: {en: "Covering a scene with a mix of shots (establish wide, play in mediums, punctuate with close-ups) lets the viewer understand and feel it — this coverage is how shots combine into storytelling and the basis of editing."}
+rubric:
+  en:
+    - "Main shot sizes/types and angles used (wide, medium, close-up, etc.)"
+    - "Shots framed and composed deliberately (thirds, headroom, lead room)"
+    - "A short sequence shot where a mix of shots tells a story (coverage)"
+    - "What each shot does and why a mix is needed explained; sequence and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up free production tools (Kdenlive for video, Audacity for audio, OBS for
+    recording/screen capture), learn the core edit loop (import, timeline, cut/trim, export),
+    and produce a first simple edit (join/trim a couple of clips into a short sequence, export
+    it) — exporting it, confirming it plays, and noting one thing you learned about the editing
+    timeline.
+deliverable:
+  en: >-
+    A committed first simple edit (exported) with a note on the free tools and setup. Portfolio
+    piece #2.
+questions:
+  - id: tools
+    prompt: {en: "What are the free production tools?"}
+    guidance: {en: "Kdenlive (video editing), Audacity (audio editing/recording), and OBS Studio (recording and screen capture) — all free and open-source, and enough for everything this course teaches."}
+  - id: editloop
+    prompt: {en: "What is the core edit loop?"}
+    guidance: {en: "Import clips, place them on the timeline, cut/trim and arrange, and export a finished file — the fundamental cycle of video editing you build everything on."}
+  - id: free
+    prompt: {en: "Why do free tools matter?"}
+    guidance: {en: "They're professional-grade and free, so you can do real video and audio production with no expensive software — accessible and capable enough for the whole course."}
+rubric:
+  en:
+    - "Free tools set up (Kdenlive video, Audacity audio, OBS recording)"
+    - "Core edit loop learned (import, timeline, cut/trim, export)"
+    - "First simple edit produced (clips joined/trimmed into a sequence, exported)"
+    - "Edit exported, confirmed playing, one timeline learning noted; edit and note committed"
+licence: CC-BY-SA-4.0

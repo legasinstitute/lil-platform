@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Simple short piece planned (idea/outline, what to capture)"
+  - "Footage and/or audio captured (phone is fine)"
+  - "Edited into a short finished piece (trim, arrange, title, export) and delivered complete"
+  - "One harder-than-expected reflection; finished piece and note committed"
+rubric:
+  - {criterion: "Simple short piece planned (idea/outline, what to capture)", weight: 25}
+  - {criterion: "Footage and/or audio captured (phone is fine)", weight: 25}
+  - {criterion: "Edited into a short finished piece (trim, arrange, title, export) and delivered complete", weight: 25}
+  - {criterion: "One harder-than-expected reflection; finished piece and note committed", weight: 25}

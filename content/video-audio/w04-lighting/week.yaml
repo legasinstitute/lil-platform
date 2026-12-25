@@ -1,0 +1,5 @@
+id: w04-lighting
+title: {en: "W4 Lighting (weeks 7-8)"}
+missions: [m1-lighting-basics, m2-mood-lighting, m3-lighting-project]
+check: week-check.yaml
+module_proof: true

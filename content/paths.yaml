@@ -65,17 +65,13 @@ paths:
   title: Video and Audio Production
   school: Digital Business and Creative
   entry: foundations
-  status: coming
-  weeks: 12
+  status: open
+  weeks: 24
   summary: Script, film, edit, caption and stream with a phone and free tools.
-  planned:
-  - Storytelling and scripting
-  - Filming with a phone
-  - Editing (Kdenlive)
-  - Audio recording and cleanup (Audacity)
-  - Screen recording and live streaming (OBS)
-  - Captions, translation and accessibility
   capstone: KFL training video with captions.
+  courses:
+  - computing-core
+  - video-audio
 - id: technical-writing
   title: Technical Writing and Documentation
   school: Digital Business and Creative

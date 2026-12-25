@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Audio edited and tightened (dead air/rambling/mistakes cut; segments arranged)"
+  - "Mixed and mastered for comfortable listening (balanced, consistent loudness)"
+  - "Prepared and published (right format, metadata; publishing/RSS or platform understood)"
+  - "How editing tightens and why consistent loudness matters explained; finished audio and note committed"
+rubric:
+  - {criterion: "Audio edited and tightened (dead air/rambling/mistakes cut; segments arranged)", weight: 25}
+  - {criterion: "Mixed and mastered for comfortable listening (balanced, consistent loudness)", weight: 25}
+  - {criterion: "Prepared and published (right format, metadata; publishing/RSS or platform understood)", weight: 25}
+  - {criterion: "How editing tightens and why consistent loudness matters explained; finished audio and note committed", weight: 25}

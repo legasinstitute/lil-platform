@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use lighting for mood and story: set mood (high-key for open/cheerful, low-key for
+    dramatic/moody), match the lighting to the story/message of the piece, and work creatively
+    with available light (shape, block, bounce, position what you have) — showing two different
+    moods achieved with lighting and explaining which story each would suit.
+deliverable:
+  en: >-
+    A committed mood-lit shot/scene with a note on the mood and how you achieved it from
+    available light. Portfolio piece #11.
+questions:
+  - id: mood
+    prompt: {en: "How does lighting set mood?"}
+    guidance: {en: "High-key (bright, low contrast) feels open and cheerful; low-key (dark, high contrast, deep shadows) feels dramatic and moody; quality, colour and direction of light all carry feeling."}
+  - id: match
+    prompt: {en: "Why match lighting to the story?"}
+    guidance: {en: "So the lighting reinforces the message (bright for an upbeat promo, moody for a serious piece) rather than contradicting it — lighting is a storytelling tool, not just illumination."}
+  - id: available
+    prompt: {en: "Why work creatively with available light?"}
+    guidance: {en: "You rarely have ideal gear; shaping, blocking, bouncing and positioning the light you have to get the mood you want is the practical craft of real-world lighting."}
+rubric:
+  en:
+    - "Lighting used to set mood (high-key open/cheerful, low-key dramatic/moody)"
+    - "Lighting matched to the story/message of the piece"
+    - "Worked creatively with available light (shape, block, bounce, position)"
+    - "Two moods shown and which story each suits explained; mood-lit shot and note committed"
+licence: CC-BY-SA-4.0

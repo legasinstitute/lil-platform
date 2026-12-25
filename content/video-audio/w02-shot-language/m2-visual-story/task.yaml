@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Plan visual storytelling for a short piece (shot list or storyboard) so you shoot with
+    intent, convey meaning and emotion visually (shots, framing, what's shown/withheld, order),
+    and apply 'show, don't tell' (images carry the story; narration supports, not replaces) —
+    taking one story beat and showing how you'd convey it visually rather than with narration.
+deliverable:
+  en: >-
+    A committed shot list/storyboard and a plan to tell a story visually, applying 'show, don't
+    tell'. Portfolio piece #5.
+questions:
+  - id: plan
+    prompt: {en: "Why plan with a shot list/storyboard?"}
+    guidance: {en: "So you shoot with intent and capture the shots the story needs — rather than hoping to fix it in the edit; planning is how you get the footage visual storytelling requires."}
+  - id: visual
+    prompt: {en: "How do images convey a story?"}
+    guidance: {en: "Through shots, framing, what's shown and withheld, and the order — all carry meaning and emotion; video is a visual medium where the images, not the narration, do the storytelling."}
+  - id: showdonttell
+    prompt: {en: "What is 'show, don't tell'?"}
+    guidance: {en: "Convey through images rather than words — a worried face shows anxiety better than narration saying 'she was anxious'; narration/dialogue supports the visuals rather than replacing them."}
+rubric:
+  en:
+    - "Visual storytelling planned (shot list or storyboard) to shoot with intent"
+    - "Meaning and emotion conveyed visually (shots, framing, what's shown/withheld, order)"
+    - "'Show, don't tell' applied (images carry story; narration supports)"
+    - "One beat shown visually rather than told; shot list/storyboard and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver a piece in multiple platform-ready versions (at least two — e.g. a 16:9 version and
+    a vertical captioned social cut), exporting each correctly and adapting each for its
+    platform (ratio, length, captions, hook), each genuinely publish-ready and optimised for how
+    it's watched there — showing your two versions and explaining how each is exported and
+    adapted for its platform.
+deliverable:
+  en: >-
+    A committed set of multiple platform-ready versions of a piece (correctly exported,
+    adapted), ready to publish. Portfolio piece #30.
+questions:
+  - id: multipleversions
+    prompt: {en: "Why deliver multiple platform versions?"}
+    guidance: {en: "A single piece almost always goes out in several platform-specific versions (e.g. 16:9 for YouTube, vertical captioned for feeds); real delivery means producing and optimising each."}
+  - id: eachright
+    prompt: {en: "What must each version have?"}
+    guidance: {en: "Correct export (right codec/format/quality/size for the platform) and adaptation (right aspect ratio, fitting length, captions where needed, strong hook) — so it's publish-ready and optimised for its platform."}
+  - id: performs
+    prompt: {en: "Why does getting delivery right matter?"}
+    guidance: {en: "It's the difference between content that performs where it's watched and content that's ignored or broken; export and adaptation are the final step that makes finished work actually land."}
+rubric:
+  en:
+    - "Piece delivered in multiple platform-ready versions (at least two: e.g. 16:9 and vertical captioned)"
+    - "Each exported correctly and adapted for its platform (ratio, length, captions, hook)"
+    - "Each genuinely publish-ready and optimised for how it's watched"
+    - "Two versions shown with export/adaptation per platform explained; versions and note committed"
+licence: CC-BY-SA-4.0

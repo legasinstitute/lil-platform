@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Footage package shot: well-composed (shot language, framing, coverage)"
+  - "Technically good (well-exposed, sharp, stable, purposeful movement)"
+  - "Usable (proper coverage, consistent, an editor could cut a strong piece)"
+  - "Why bad footage can't be fixed in the edit explained via your package; footage and note committed"
+rubric:
+  - {criterion: "Footage package shot: well-composed (shot language, framing, coverage)", weight: 25}
+  - {criterion: "Technically good (well-exposed, sharp, stable, purposeful movement)", weight: 25}
+  - {criterion: "Usable (proper coverage, consistent, an editor could cut a strong piece)", weight: 25}
+  - {criterion: "Why bad footage can't be fixed in the edit explained via your package; footage and note committed", weight: 25}

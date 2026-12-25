@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Finish a piece's look: colour-correct and grade it for a consistent, intentional look, and
+    add clear, well-designed titles/text and any simple motion graphics (supporting, not
+    cluttering), delivering a piece that looks professionally finished (cohesive colour look +
+    polished graphics) — explaining how the colour look and graphics together make the piece
+    look professionally finished.
+deliverable:
+  en: >-
+    A committed finished-look piece (graded + titled) that looks professionally finished.
+    Portfolio piece #24.
+questions:
+  - id: visualfinish
+    prompt: {en: "What is finishing a piece's look?"}
+    guidance: {en: "The visual-finish stage of post — colour correction and grading for a consistent, intentional look, plus clear well-designed titles/text and simple motion graphics — giving the whole piece a finished visual quality."}
+  - id: cohesive
+    prompt: {en: "What makes the look professionally finished?"}
+    guidance: {en: "A cohesive colour look (graded, consistent) and polished, informative graphics (good titles/text, supporting not cluttering) together — giving the piece an intentional, professional visual finish."}
+  - id: takesitthere
+    prompt: {en: "Why does finishing the look matter?"}
+    guidance: {en: "Along with finished sound, colour and graphics take a piece from 'a decent edit' to 'looks professionally made'; the finishing craft is what makes video look truly polished."}
+rubric:
+  en:
+    - "Piece colour-corrected and graded for a consistent, intentional look"
+    - "Clear, well-designed titles/text and simple motion graphics added (supporting, not cluttering)"
+    - "Piece looks professionally finished (cohesive colour look + polished graphics)"
+    - "How colour and graphics together make it look finished explained; finished-look piece and note committed"
+licence: CC-BY-SA-4.0

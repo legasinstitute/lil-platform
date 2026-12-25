@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Kdenlive — getting started", url: "https://docs.kdenlive.org/en/getting_started.html", note: "Video editing."}
+  - {title: "Audacity — manual", url: "https://manual.audacityteam.org/", note: "Audio editing."}
+  - {title: "OBS Studio", url: "https://obsproject.com/help", note: "Recording/screencast."}

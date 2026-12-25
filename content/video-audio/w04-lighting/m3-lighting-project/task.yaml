@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Light and shoot a short scene that's well-lit (fundamentals) with an intentional mood
+    matching the story, combined with good capture (exposed, sharp, stable) and shot language
+    (deliberate, composed shots), achieved with available light / minimal gear — explaining how
+    your lighting and shot choices together make the scene look professional and feel
+    purposeful.
+deliverable:
+  en: >-
+    A committed well-lit scene with intentional mood, combining lighting, capture and shot
+    language. Portfolio piece #12.
+questions:
+  - id: welllit
+    prompt: {en: "What makes the scene well-lit with mood?"}
+    guidance: {en: "The subject is lit well and shaped (not flat/harsh), and the lighting sets an intentional mood (high-key or low-key) matching the story — lighting that's both technically good and expressive."}
+  - id: combine
+    prompt: {en: "Why combine lighting with capture and shot language?"}
+    guidance: {en: "Professional footage needs all together — good lighting, good capture (exposed, sharp, stable) and deliberate shots; the scene looks professional (well-lit/shot) and feels purposeful (mood serves story)."}
+  - id: skill
+    prompt: {en: "Why achieve it with available light?"}
+    guidance: {en: "The point is skill, not equipment; getting a well-lit, intentional-mood scene with minimal gear proves you can make footage look and feel right anywhere — a major step toward professional quality."}
+rubric:
+  en:
+    - "Scene well-lit (fundamentals) with intentional mood matching the story"
+    - "Combined with good capture (exposed, sharp, stable) and shot language (deliberate, composed)"
+    - "Achieved with available light / minimal gear"
+    - "How lighting and shot choices make it professional and purposeful explained; scene and note committed"
+licence: CC-BY-SA-4.0

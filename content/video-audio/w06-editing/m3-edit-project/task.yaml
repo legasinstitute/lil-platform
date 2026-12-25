@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Edit a complete short piece from footage: assembled to tell the story (coherent order,
+    shaped tight), well-paced with continuity and clean cuts (seamless, cut as default), and
+    polished throughout (tight, clean, smooth audio across cuts) — explaining how your edit
+    tells the story and holds attention, pointing to a pacing or cutting choice that does the
+    work.
+deliverable:
+  en: >-
+    A committed complete, polished, well-paced edited short piece that tells its story.
+    Portfolio piece #18.
+questions:
+  - id: edit
+    prompt: {en: "What does editing a complete piece involve?"}
+    guidance: {en: "Assembling footage to tell the story in a coherent, tight order, pacing it to engage, keeping continuity and clean cuts, and polishing throughout — crafting raw material into a real, finished piece."}
+  - id: storytelling
+    prompt: {en: "How does the edit tell the story?"}
+    guidance: {en: "Through the order (establish, develop, punctuate), pacing (rhythm that suits and engages), and tightening (cutting what doesn't serve) — so the piece flows, holds attention and communicates clearly."}
+  - id: core
+    prompt: {en: "Why is a strong edit a core portfolio item?"}
+    guidance: {en: "Editing is the heart of post-production and what people most associate with making video; demonstrating you can turn footage into a coherent, engaging, polished story is a key, visible skill."}
+rubric:
+  en:
+    - "Complete short piece edited from footage (assembled to tell the story, shaped tight)"
+    - "Well-paced with continuity and clean cuts (seamless, cut as default)"
+    - "Polished throughout (tight, clean, smooth audio across cuts)"
+    - "How the edit tells the story/holds attention explained (a pacing/cutting choice); edited piece and note committed"
+licence: CC-BY-SA-4.0

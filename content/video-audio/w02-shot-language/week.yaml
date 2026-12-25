@@ -1,0 +1,5 @@
+id: w02-shot-language
+title: {en: "W2 Visual storytelling and shot language (weeks 3-4)"}
+missions: [m1-shots, m2-visual-story, m3-sequence-project]
+check: week-check.yaml
+module_proof: true

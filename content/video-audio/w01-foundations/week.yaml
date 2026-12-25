@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 Production foundations (weeks 1-2)"}
+missions: [m1-production-process, m1b-tools-setup, m3-first-piece-project]
+check: week-check.yaml
+module_proof: true

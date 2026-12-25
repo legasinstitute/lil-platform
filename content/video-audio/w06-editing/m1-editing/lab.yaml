@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Footage assembled into a coherent story sequence (establish, develop, punctuate)"
+  - "Good cuts (motivated, natural) made; pacing controlled (rhythm/shot length for feel)"
+  - "Story shaped (weak/unneeded cut; tight and flowing)"
+  - "How pacing changes feel explained with a faster-vs-slower example; sequence and note committed"
+rubric:
+  - {criterion: "Footage assembled into a coherent story sequence (establish, develop, punctuate)", weight: 25}
+  - {criterion: "Good cuts (motivated, natural) made; pacing controlled (rhythm/shot length for feel)", weight: 25}
+  - {criterion: "Story shaped (weak/unneeded cut; tight and flowing)", weight: 25}
+  - {criterion: "How pacing changes feel explained with a faster-vs-slower example; sequence and note committed", weight: 25}

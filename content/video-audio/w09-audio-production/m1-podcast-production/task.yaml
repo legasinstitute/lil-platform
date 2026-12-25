@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Plan and record a podcast/audio programme segment: structure it (intro/hook, flow/segments,
+    outro), record it well (clean audio — good mic, close, quiet, clear voice — since nothing
+    visual carries it), and make it engaging without visuals (voice/energy/delivery, pacing, cut
+    dead air/rambling) — explaining why structure and delivery matter even more in audio-only
+    than in video.
+deliverable:
+  en: >-
+    A committed structured, well-recorded, engaging podcast/audio programme segment with a note.
+    Portfolio piece #25.
+questions:
+  - id: structure
+    prompt: {en: "Why does an audio programme need structure?"}
+    guidance: {en: "Spoken content rambles without a plan; an intro/hook, clear flow or segments, and an outro give it shape so listeners can follow and stay engaged."}
+  - id: recording
+    prompt: {en: "Why is clean recording critical in audio-only?"}
+    guidance: {en: "There's nothing visual to carry it — everything rests on the sound; clean audio (good mic, close, quiet, clear voice) is essential, since poor audio has nothing to compensate for it."}
+  - id: engaging
+    prompt: {en: "How do you make audio-only engaging?"}
+    guidance: {en: "Voice, energy and delivery carry it; good pacing (cut dead air and rambling) and a clear, conversational delivery hold listeners with no visuals to lean on."}
+rubric:
+  en:
+    - "Podcast/audio segment planned and structured (intro/hook, flow/segments, outro)"
+    - "Recorded well (clean audio: good mic, close, quiet, clear voice)"
+    - "Engaging without visuals (voice/energy/delivery; pacing; dead air cut)"
+    - "Why structure and delivery matter more in audio-only explained; segment and note committed"
+licence: CC-BY-SA-4.0

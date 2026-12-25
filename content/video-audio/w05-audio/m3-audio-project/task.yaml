@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Record a clean, complete audio piece (narrated segment, interview, or full scene audio):
+    handle voice (clean, clear), ambience/room tone and balanced levels, and ensure it's free of
+    major problems (clipping, echo, noise, inconsistency) — professional quality — pointing to
+    the qualities that make it professional-quality and naming one problem you specifically
+    avoided.
+deliverable:
+  en: >-
+    A committed clean, complete, professional-quality audio piece with a note on ensuring clean
+    sound. Portfolio piece #15.
+questions:
+  - id: clean
+    prompt: {en: "What makes an audio piece professional-quality?"}
+    guidance: {en: "Clean, clear voice (close-miked, intelligible, no clipping/echo/noise), appropriate ambience and room tone, and balanced levels throughout — free of the problems that mark amateur audio."}
+  - id: complete
+    prompt: {en: "Why a complete piece?"}
+    guidance: {en: "Delivering a real, finished audio piece (interview, narration, scene audio) — clean and balanced end to end — proves you can get the audio half right, not just record a clean snippet."}
+  - id: valuable
+    prompt: {en: "Why is reliable clean audio distinguishing?"}
+    guidance: {en: "Bad audio ruins otherwise-good work and good audio is often neglected; being able to reliably deliver clean, professional sound genuinely sets you apart as a producer."}
+rubric:
+  en:
+    - "Clean, complete audio piece recorded (narration, interview, or full scene audio)"
+    - "Voice (clean, clear), ambience/room tone and balanced levels handled"
+    - "Free of major problems (clipping, echo, noise, inconsistency) — professional quality"
+    - "Professional-quality qualities pointed to and one avoided problem named; piece and note committed"
+licence: CC-BY-SA-4.0

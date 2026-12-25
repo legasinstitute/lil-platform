@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Music used purposefully (matching mood/pace, transforming feel, not wall-to-wall)"
+  - "Sound effects used for realism and impact (well-placed)"
+  - "Audio sourced legally (royalty-free/CC/licensed/own, not copyrighted songs)"
+  - "With-vs-without shown, feel-change explained, sourcing noted; sound-designed piece and note committed"
+rubric:
+  - {criterion: "Music used purposefully (matching mood/pace, transforming feel, not wall-to-wall)", weight: 25}
+  - {criterion: "Sound effects used for realism and impact (well-placed)", weight: 25}
+  - {criterion: "Audio sourced legally (royalty-free/CC/licensed/own, not copyrighted songs)", weight: 25}
+  - {criterion: "With-vs-without shown, feel-change explained, sourcing noted; sound-designed piece and note committed", weight: 25}

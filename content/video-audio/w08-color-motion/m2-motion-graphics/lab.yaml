@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clear, well-designed titles/text created (legible, good type, well-placed, readable long enough)"
+  - "Simple, purposeful motion graphics added (clean, subtle animation)"
+  - "Graphics kept supporting the piece (clear, on-brand) — not cluttered/over-animated"
+  - "What makes a title readable/professional and what over-animation signals explained; piece and note committed"
+rubric:
+  - {criterion: "Clear, well-designed titles/text created (legible, good type, well-placed, readable long enough)", weight: 25}
+  - {criterion: "Simple, purposeful motion graphics added (clean, subtle animation)", weight: 25}
+  - {criterion: "Graphics kept supporting the piece (clear, on-brand) — not cluttered/over-animated", weight: 25}
+  - {criterion: "What makes a title readable/professional and what over-animation signals explained; piece and note committed", weight: 25}

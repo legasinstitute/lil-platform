@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Piece exported correctly (resolution, codec, container/format, frame rate)"
+  - "Codec/format chosen sensibly (e.g. H.264 MP4 for web); bitrate set for quality"
+  - "Quality balanced against file size for the purpose (master vs web vs low-bandwidth)"
+  - "Bitrate quality/size trade-off and the web export choice explained; exported file and note committed"
+rubric:
+  - {criterion: "Piece exported correctly (resolution, codec, container/format, frame rate)", weight: 25}
+  - {criterion: "Codec/format chosen sensibly (e.g. H.264 MP4 for web); bitrate set for quality", weight: 25}
+  - {criterion: "Quality balanced against file size for the purpose (master vs web vs low-bandwidth)", weight: 25}
+  - {criterion: "Bitrate quality/size trade-off and the web export choice explained; exported file and note committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Lighting fundamentals applied (three-point: key, fill, back/rim) to light a subject well"
+  - "Natural light used well (window light, good light, avoiding harsh/mixed)"
+  - "Light used to shape and reveal (direction for dimension, soft vs hard for mood)"
+  - "Flat-lit vs well-lit compared and what lighting changed explained; well-lit shot and note committed"
+rubric:
+  - {criterion: "Lighting fundamentals applied (three-point: key, fill, back/rim) to light a subject well", weight: 25}
+  - {criterion: "Natural light used well (window light, good light, avoiding harsh/mixed)", weight: 25}
+  - {criterion: "Light used to shape and reveal (direction for dimension, soft vs hard for mood)", weight: 25}
+  - {criterion: "Flat-lit vs well-lit compared and what lighting changed explained; well-lit shot and note committed", weight: 25}

@@ -1,0 +1,5 @@
+id: w07-sound-design
+title: {en: "W7 Sound design and music (weeks 13-14)"}
+missions: [m1-sound-design, m2-audio-mixing, m3-sound-project]
+check: week-check.yaml
+module_proof: true

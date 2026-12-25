@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete podcast episode produced end to end (planned, recorded, edited, mixed/mastered, publish-ready)"
+  - "Real, listenable, finished programme (engaging, clean, consistent, right format)"
+  - "Taken from plan to publish-ready"
+  - "Structure described; edited tight and mastered to comfortable consistent loudness confirmed; episode and note committed"
+rubric:
+  - {criterion: "Complete podcast episode produced end to end (planned, recorded, edited, mixed/mastered, publish-ready)", weight: 25}
+  - {criterion: "Real, listenable, finished programme (engaging, clean, consistent, right format)", weight: 25}
+  - {criterion: "Taken from plan to publish-ready", weight: 25}
+  - {criterion: "Structure described; edited tight and mastered to comfortable consistent loudness confirmed; episode and note committed", weight: 25}
