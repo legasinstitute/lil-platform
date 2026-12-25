@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Basic analytics/tracking set up or described (visitors, sources, actions, conversions)"
+  - "Right metrics and KPIs chosen for the goals (the few that matter)"
+  - "Meaningful metrics distinguished from vanity metrics"
+  - "A vanity vs meaningful metric for the goal named and explained; setup/plan and KPIs committed"
+rubric:
+  - {criterion: "Basic analytics/tracking set up or described (visitors, sources, actions, conversions)", weight: 25}
+  - {criterion: "Right metrics and KPIs chosen for the goals (the few that matter)", weight: 25}
+  - {criterion: "Meaningful metrics distinguished from vanity metrics", weight: 25}
+  - {criterion: "A vanity vs meaningful metric for the goal named and explained; setup/plan and KPIs committed", weight: 25}

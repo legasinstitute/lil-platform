@@ -1,0 +1,5 @@
+id: w10-strategy-ethics
+title: {en: "W10 Strategy, budget and ethics (weeks 19-20)"}
+missions: [m1-budget-roi, m2-ethics-privacy, m3-strategy-project]
+check: week-check.yaml
+module_proof: true

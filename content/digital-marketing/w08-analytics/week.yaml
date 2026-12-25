@@ -1,0 +1,5 @@
+id: w08-analytics
+title: {en: "W8 Analytics and measurement (weeks 15-16)"}
+missions: [m1-analytics-basics, m2-reading-data, m3-analytics-project]
+check: week-check.yaml
+module_proof: true

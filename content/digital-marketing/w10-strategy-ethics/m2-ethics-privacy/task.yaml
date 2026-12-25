@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Examine marketing ethics and privacy (honesty, manipulation/dark patterns, data/consent,
+    privacy law), apply them by identifying dishonest/manipulative/privacy-violating tactics (in
+    an example or your own effort) and the ethical alternative, and explain how respecting
+    privacy/consent and honesty build trust and work long-term — taking one manipulative or
+    privacy-violating tactic and showing the honest, consent-respecting alternative with the
+    reasoning.
+deliverable:
+  en: >-
+    A committed marketing ethics-and-privacy analysis plus an honest, consent-respecting
+    alternative. Portfolio piece #29.
+questions:
+  - id: honest
+    prompt: {en: "What is honest marketing?"}
+    guidance: {en: "Marketing truthfully — no false/misleading claims, fake urgency, deceptive pricing or undelivered clickbait; honesty builds trust and long-term results, while deception wins once and loses the customer."}
+  - id: privacy
+    prompt: {en: "What do privacy and consent require?"}
+    guidance: {en: "Respecting people's data — permission-based email (opt-in, easy unsubscribe), honest tracking/consent (cookie consent, transparency), and complying with privacy laws (e.g. GDPR-style consent and data rights) where they apply."}
+  - id: trust
+    prompt: {en: "Why is ethical marketing also effective?"}
+    guidance: {en: "Trust compounds — honest, privacy-respecting marketing builds lasting relationships and results, while manipulation and deception erode trust and fail long-term; ethics and effectiveness align."}
+rubric:
+  en:
+    - "Marketing ethics and privacy examined (honesty, manipulation/dark patterns, data/consent, privacy law)"
+    - "Dishonest/manipulative/privacy-violating tactics and ethical alternatives identified"
+    - "How privacy/consent and honesty build trust (and work long-term) explained"
+    - "One tactic's honest, consent-respecting alternative shown with reasoning; analysis committed"
+licence: CC-BY-SA-4.0

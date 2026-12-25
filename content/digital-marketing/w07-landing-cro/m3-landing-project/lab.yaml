@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Real landing page built for the goal (focused, value prop, strong CTA, trust, simple form)"
+  - "Aligned with traffic sources (message match across ads/content/emails)"
+  - "Evidence-based optimisation set out (conversion hypothesis + A/B test)"
+  - "Alignment with one source and first A/B test explained; page and optimisation plan committed"
+rubric:
+  - {criterion: "Real landing page built for the goal (focused, value prop, strong CTA, trust, simple form)", weight: 25}
+  - {criterion: "Aligned with traffic sources (message match across ads/content/emails)", weight: 25}
+  - {criterion: "Evidence-based optimisation set out (conversion hypothesis + A/B test)", weight: 25}
+  - {criterion: "Alignment with one source and first A/B test explained; page and optimisation plan committed", weight: 25}

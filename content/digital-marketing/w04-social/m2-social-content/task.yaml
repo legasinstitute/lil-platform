@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create several pieces of engaging, platform-appropriate social content
+    (value/entertaining/conversation-starting), build a content calendar (what, where, when) for
+    consistency, and balance the mix (mostly value/engagement, promotion as a smaller part) —
+    explaining why a mostly-value feed outperforms an all-promotion one, using your mix as the
+    example.
+deliverable:
+  en: >-
+    A committed set of engaging social content plus a balanced content calendar. Portfolio piece
+    #11.
+questions:
+  - id: engaging
+    prompt: {en: "What makes social content engaging?"}
+    guidance: {en: "It earns a reaction — useful, entertaining, relatable or conversation-starting — fits the platform, and grabs attention fast in a busy feed (strong visual/hook)."}
+  - id: calendar
+    prompt: {en: "Why use a content calendar?"}
+    guidance: {en: "To stay consistent (plan what, where, when) — which social rewards — rather than posting erratically or burning out; consistency builds and holds an audience."}
+  - id: mix
+    prompt: {en: "Why balance value with promotion?"}
+    guidance: {en: "People follow you for value, not ads; a mostly value/engagement feed with promotion as a smaller part (e.g. 80/20) keeps the audience, while an all-promotion feed loses them."}
+rubric:
+  en:
+    - "Engaging, platform-appropriate social content created (value/entertaining/conversation)"
+    - "Content calendar built (what, where, when) for consistency"
+    - "Mix balanced (mostly value/engagement, promotion smaller)"
+    - "Why mostly-value beats all-promotion explained with your mix; content and calendar committed"
+licence: CC-BY-SA-4.0

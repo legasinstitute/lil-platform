@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete paid campaign planned (sandbox, no spend) tied to the goal"
+  - "Objective, platform, targeting, budget, ads and landing-page alignment set"
+  - "Metrics and success criteria defined; realistic and wise (efficient spend)"
+  - "Success metric stated and how targeting/budget aim to hit it explained; plan committed"
+rubric:
+  - {criterion: "Complete paid campaign planned (sandbox, no spend) tied to the goal", weight: 25}
+  - {criterion: "Objective, platform, targeting, budget, ads and landing-page alignment set", weight: 25}
+  - {criterion: "Metrics and success criteria defined; realistic and wise (efficient spend)", weight: 25}
+  - {criterion: "Success metric stated and how targeting/budget aim to hit it explained; plan committed", weight: 25}

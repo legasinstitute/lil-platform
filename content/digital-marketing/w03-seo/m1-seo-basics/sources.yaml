@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "How search engines work", url: "https://developers.google.com/search/docs/fundamentals/how-search-works", note: "Search basics."}
+  - {title: "Keyword research", url: "https://moz.com/beginners-guide-to-seo/keyword-research", note: "Keyword research."}
+  - {title: "Search intent", url: "https://ahrefs.com/blog/search-intent/", note: "Intent."}

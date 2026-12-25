@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "How search works explained (crawl, index, rank by relevance/quality/intent/credibility)"
+  - "Keyword research done for the audience/topic (real phrases, intent considered)"
+  - "Volume vs competition weighed; real searches targeted"
+  - "A real audience keyword differing from your phrasing found and the lesson explained; research and note committed"
+rubric:
+  - {criterion: "How search works explained (crawl, index, rank by relevance/quality/intent/credibility)", weight: 25}
+  - {criterion: "Keyword research done for the audience/topic (real phrases, intent considered)", weight: 25}
+  - {criterion: "Volume vs competition weighed; real searches targeted", weight: 25}
+  - {criterion: "A real audience keyword differing from your phrasing found and the lesson explained; research and note committed", weight: 25}

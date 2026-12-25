@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Marketing ROI", url: "https://blog.hubspot.com/marketing/how-to-calculate-roi", note: "ROI."}
+  - {title: "Marketing budget", url: "https://blog.hubspot.com/marketing/marketing-budget", note: "Budgeting."}
+  - {title: "CAC vs LTV", url: "https://blog.hubspot.com/service/what-does-cac-stand-for", note: "Acquisition cost vs value."}

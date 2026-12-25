@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver a complete integrated campaign across the funnel for your goal: combine your
+    channels (content/SEO, social, email, landing page, planned paid), integrate them across the
+    funnel (awareness to retention), coordinate as a campaign (consistent message, timing), and
+    tie everything to one goal and to measurement (KPIs) — showing how your channels reinforce
+    each other across the funnel toward the goal and how you'd measure the whole campaign.
+deliverable:
+  en: >-
+    A committed complete integrated campaign across the funnel — coordinated, consistent and
+    measured — toward one goal. Portfolio piece #27.
+questions:
+  - id: culmination
+    prompt: {en: "What does the integrated campaign bring together?"}
+    guidance: {en: "All the channel work — content/SEO, social, email, landing page, planned paid — integrated across the funnel and coordinated as one campaign toward a single goal, with measurement."}
+  - id: coherent
+    prompt: {en: "What makes it coherent and consistent?"}
+    guidance: {en: "Channels reinforce each other across awareness→consideration→conversion→retention with one consistent message — a connected, reinforcing experience rather than isolated tactics."}
+  - id: measured
+    prompt: {en: "Why tie it to measurement?"}
+    guidance: {en: "Clear KPIs let you judge and improve the whole campaign against the goal; a campaign without measurement can't be managed or proven — measurement closes the loop."}
+rubric:
+  en:
+    - "Integrated campaign delivered (content/SEO, social, email, landing page, planned paid)"
+    - "Integrated across the funnel (awareness to retention); coordinated (consistent message, timing)"
+    - "Tied to one goal and to measurement (KPIs)"
+    - "Channel reinforcement across the funnel and whole-campaign measurement shown; campaign committed"
+licence: CC-BY-SA-4.0

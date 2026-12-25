@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "List-building offer delivered (ethical opt-in: lead magnet / compelling reason)"
+  - "Broadcast campaign email and automated nurture sequence created"
+  - "All permission-based and valuable; designed to move subscribers toward the goal"
+  - "A subscriber journey (opt-in -> nurture -> goal) traced with value at each step; email effort committed"
+rubric:
+  - {criterion: "List-building offer delivered (ethical opt-in: lead magnet / compelling reason)", weight: 25}
+  - {criterion: "Broadcast campaign email and automated nurture sequence created", weight: 25}
+  - {criterion: "All permission-based and valuable; designed to move subscribers toward the goal", weight: 25}
+  - {criterion: "A subscriber journey (opt-in -> nurture -> goal) traced with value at each step; email effort committed", weight: 25}

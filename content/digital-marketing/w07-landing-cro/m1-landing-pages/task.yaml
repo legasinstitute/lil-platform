@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a landing page focused on one conversion goal (one clear action, distractions
+    removed), with a compelling value proposition above the fold, strong call(s) to action,
+    trust elements, and a simple form (ask only what's needed) — explaining why a single-goal,
+    distraction-free page converts better than a busy multi-purpose one.
+deliverable:
+  en: >-
+    A committed landing page focused on one conversion goal, applying the conversion
+    fundamentals. Portfolio piece #19.
+questions:
+  - id: landing
+    prompt: {en: "What is a landing page for?"}
+    guidance: {en: "A focused page designed for one goal — getting the visitor to take one specific action (sign up, buy, enquire) — where traffic converts or bounces."}
+  - id: focus
+    prompt: {en: "Why one focused goal and no distractions?"}
+    guidance: {en: "A page trying to do everything converts no one; removing distractions (even navigation) so nothing competes with the single call to action is what drives conversion."}
+  - id: fundamentals
+    prompt: {en: "What are the conversion fundamentals?"}
+    guidance: {en: "A clear value proposition above the fold (matching the source), a strong repeated call to action, trust/credibility elements, and a simple form (every extra field loses people)."}
+rubric:
+  en:
+    - "Landing page focused on one conversion goal (one action, distractions removed)"
+    - "Compelling value proposition (above the fold), strong CTA(s), trust elements"
+    - "Form kept simple (asks only what's needed)"
+    - "Why single-goal/distraction-free converts better explained; landing page and note committed"
+licence: CC-BY-SA-4.0

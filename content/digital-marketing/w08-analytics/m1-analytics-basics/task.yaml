@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up / describe basic analytics and tracking (what it tracks: visitors, sources, actions,
+    conversions), choose the right metrics and KPIs for your goals (the few that matter most),
+    and distinguish meaningful metrics from vanity metrics — naming a vanity metric and the
+    meaningful metric you'd track instead for your goal and explaining the difference.
+deliverable:
+  en: >-
+    A committed measurement setup/plan and KPIs tied to goals, with a vanity-vs-meaningful
+    distinction. Portfolio piece #22.
+questions:
+  - id: tracking
+    prompt: {en: "What does analytics tracking give you?"}
+    guidance: {en: "It records what happens — visitors, where they came from, what they did, conversions — so you can measure performance; tracking must be in place to measure anything."}
+  - id: kpis
+    prompt: {en: "What are KPIs?"}
+    guidance: {en: "The few metrics that matter most for your goals (e.g. conversions, cost-per-acquisition) — chosen to reflect real progress, out of the many numbers available."}
+  - id: vanity
+    prompt: {en: "What's the difference between vanity and meaningful metrics?"}
+    guidance: {en: "Vanity metrics look good but don't reflect success (raw followers, impressions, likes alone); meaningful metrics tie to goals (conversions, qualified leads, CPA, revenue) — what actually matters."}
+rubric:
+  en:
+    - "Basic analytics/tracking set up or described (visitors, sources, actions, conversions)"
+    - "Right metrics and KPIs chosen for the goals (the few that matter)"
+    - "Meaningful metrics distinguished from vanity metrics"
+    - "A vanity vs meaningful metric for the goal named and explained; setup/plan and KPIs committed"
+licence: CC-BY-SA-4.0

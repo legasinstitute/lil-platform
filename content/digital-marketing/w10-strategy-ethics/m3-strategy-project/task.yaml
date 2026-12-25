@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a complete marketing strategy document for your effort: the strategy (audience,
+    goals, channels, funnel, campaign approach), a budget with ROI reasoning, measurement/KPIs,
+    and ethics/privacy commitments — coherent (everything connected toward the goals),
+    accountable (budget + measurable KPIs) and responsible (ethical and privacy-respecting) —
+    showing how your strategy is accountable and responsible in one connected view.
+deliverable:
+  en: >-
+    A committed complete, accountable, responsible marketing strategy document a business could
+    act on. Portfolio piece #30.
+questions:
+  - id: complete
+    prompt: {en: "What's in a complete marketing strategy document?"}
+    guidance: {en: "The strategy (audience, goals, channels, funnel, campaign approach), a budget with ROI reasoning, measurement/KPIs, and ethics/privacy commitments — everything connected toward the goals."}
+  - id: accountable
+    prompt: {en: "What makes the strategy accountable?"}
+    guidance: {en: "A budget and measurable KPIs mean it can be judged — you can see what's spent, what's expected in return, and whether it worked; a plan without these can't be held to account."}
+  - id: responsible
+    prompt: {en: "Why include ethics/privacy?"}
+    guidance: {en: "Responsible marketing (honest, privacy-respecting, consent-based) is both right and effective long-term because trust compounds; a complete plan commits to it, not just creative tactics."}
+rubric:
+  en:
+    - "Complete marketing strategy document produced (audience, goals, channels, funnel, campaign approach)"
+    - "Budget with ROI reasoning and measurement/KPIs included"
+    - "Ethics/privacy commitments included; coherent, accountable and responsible"
+    - "Accountability (budget + KPIs) and responsibility (ethics/privacy) shown connected; document committed"
+licence: CC-BY-SA-4.0

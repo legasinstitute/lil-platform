@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google Ads basics", url: "https://support.google.com/google-ads/answer/6146252", note: "Paid search."}
+  - {title: "Meta Ads basics", url: "https://www.facebook.com/business/ads", note: "Paid social."}
+  - {title: "PPC metrics", url: "https://blog.hubspot.com/marketing/ppc", note: "Targeting, bidding, metrics."}

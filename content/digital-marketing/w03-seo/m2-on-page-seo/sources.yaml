@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "On-page SEO", url: "https://moz.com/learn/seo/on-page-factors", note: "On-page fundamentals."}
+  - {title: "Title tags / meta", url: "https://moz.com/learn/seo/title-tag", note: "Titles and meta."}
+  - {title: "Content quality for SEO", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content", note: "Helpful content."}

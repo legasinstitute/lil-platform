@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Effective ad(s) created (compelling copy: benefit + CTA; strong creative)"
+  - "Ad matched to the audience and their intent"
+  - "Ad aligned with its targeting and landing page (message match)"
+  - "Ad, targeting and landing-page promise shown to match; ad(s) and note committed"
+rubric:
+  - {criterion: "Effective ad(s) created (compelling copy: benefit + CTA; strong creative)", weight: 25}
+  - {criterion: "Ad matched to the audience and their intent", weight: 25}
+  - {criterion: "Ad aligned with its targeting and landing page (message match)", weight: 25}
+  - {criterion: "Ad, targeting and landing-page promise shown to match; ad(s) and note committed", weight: 25}

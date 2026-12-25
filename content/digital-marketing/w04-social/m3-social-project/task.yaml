@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Deliver a complete social media campaign for your effort: a social strategy (platform(s) for
+    the audience, approach), a content calendar of engaging, platform-appropriate, on-brand
+    content (balanced mix), and an engagement/community plan, all tied to your goals and
+    genuinely runnable — explaining how your campaign's content and engagement move your
+    audience toward a specific goal.
+deliverable:
+  en: >-
+    A committed complete, runnable social media campaign (strategy, content calendar,
+    engagement) tied to goals. Portfolio piece #12.
+questions:
+  - id: campaign
+    prompt: {en: "What's in a social media campaign?"}
+    guidance: {en: "A strategy (platforms, approach), a content calendar of engaging on-brand content, and an engagement/community plan — a coherent campaign of content and engagement, not a single post."}
+  - id: runnable
+    prompt: {en: "What makes it runnable?"}
+    guidance: {en: "Real, consistent, sustainable content and a concrete engagement plan — something you could actually execute — rather than a vague idea; social rewards consistency."}
+  - id: goals
+    prompt: {en: "Why tie it to goals?"}
+    guidance: {en: "So the campaign's content and engagement move the audience toward objectives (awareness, signups); social activity untethered to goals is busywork that can't be judged."}
+rubric:
+  en:
+    - "Social strategy delivered (platform(s) for audience, approach)"
+    - "Content calendar of engaging, platform-appropriate, on-brand content (balanced mix)"
+    - "Engagement/community plan included; tied to goals; runnable"
+    - "How content/engagement move the audience toward a goal explained; campaign committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain what digital marketing is and the marketing funnel (awareness, consideration,
+    conversion, retention), name the main channels (content, SEO, social, email, paid) and what
+    each does / which funnel stage it serves, and explain why strategy (goals and audience)
+    comes before tactics — mapping one channel to a funnel stage and explaining why it fits.
+deliverable:
+  en: >-
+    A committed explainer of digital marketing, the funnel, the channels and the strategy-first
+    mindset. Portfolio piece #1.
+questions:
+  - id: funnel
+    prompt: {en: "What is the marketing funnel?"}
+    guidance: {en: "The stages a customer moves through — awareness (discover you), consideration (engage/evaluate), conversion (act/buy), retention/loyalty (return, advocate) — the frame marketing is organised around."}
+  - id: channels
+    prompt: {en: "What do the main channels do?"}
+    guidance: {en: "Content/SEO (be found, build trust), social (reach, engage, community), email (nurture, retain — you own the audience), paid (buy reach/conversions fast) — each serving different funnel stages."}
+  - id: strategy
+    prompt: {en: "Why does strategy come before tactics?"}
+    guidance: {en: "You start from goals (what to achieve) and audience (who, where), then choose channels/tactics to serve them; chasing tactics without strategy ('just post more') wastes effort."}
+rubric:
+  en:
+    - "Digital marketing and the funnel explained (awareness to retention)"
+    - "Main channels named with what each does / which stage it serves"
+    - "Why strategy (goals, audience) precedes tactics explained"
+    - "A channel mapped to a funnel stage with reasoning; explainer committed"
+licence: CC-BY-SA-4.0

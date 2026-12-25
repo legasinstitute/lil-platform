@@ -849,3 +849,12 @@ courses:
     - git
     - github
     later: {}
+  digital-marketing:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - libreoffice
+    - git
+    - github
+    later: {}

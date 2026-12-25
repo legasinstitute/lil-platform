@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Platforms chosen strategically (where the audience is, not everywhere)"
+  - "Platform-appropriate content planned (fit formats, tone, best content)"
+  - "Engagement and community-building planned (respond, converse, value — not just broadcast)"
+  - "Platform choice (by audience) and why copy-paste fails explained; strategy committed"
+rubric:
+  - {criterion: "Platforms chosen strategically (where the audience is, not everywhere)", weight: 25}
+  - {criterion: "Platform-appropriate content planned (fit formats, tone, best content)", weight: 25}
+  - {criterion: "Engagement and community-building planned (respond, converse, value — not just broadcast)", weight: 25}
+  - {criterion: "Platform choice (by audience) and why copy-paste fails explained; strategy committed", weight: 25}

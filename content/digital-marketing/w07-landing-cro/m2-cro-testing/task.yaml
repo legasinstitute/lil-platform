@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain CRO and why evidence beats opinion (and why small conversion gains compound), form a
+    conversion hypothesis (a specific change + why you expect it to help), and design an A/B
+    test for it (control vs one change, enough data, one change at a time) explaining how you'd
+    interpret it — stating your hypothesis and test and explaining how the result would tell you
+    whether the change truly helped.
+deliverable:
+  en: >-
+    A committed conversion hypothesis and A/B test design with an evidence-first interpretation.
+    Portfolio piece #20.
+questions:
+  - id: cro
+    prompt: {en: "What is CRO and why does it matter?"}
+    guidance: {en: "Systematically improving the percentage of visitors who convert; small gains compound (doubling conversion doubles results from the same traffic), so it's high-leverage."}
+  - id: evidence
+    prompt: {en: "Why evidence over opinion?"}
+    guidance: {en: "Intuition about what converts is often wrong; forming a hypothesis and testing it lets data decide whether a change actually helped, rather than just that you liked it."}
+  - id: abtest
+    prompt: {en: "How does an A/B test work?"}
+    guidance: {en: "Show the control (A) to half of visitors and one change (B) to the other half and measure which converts better — with enough data to be meaningful and one change at a time so you know what caused the difference."}
+rubric:
+  en:
+    - "CRO explained and why evidence beats opinion (and gains compound)"
+    - "Conversion hypothesis formed (specific change + why it should help)"
+    - "A/B test designed (control vs one change, enough data, one change at a time); interpretation explained"
+    - "Hypothesis/test stated and how the result proves the change helped explained; design and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Measure a marketing effort end to end: define KPIs for your goals, set up (or describe)
+    tracking, analyse the (real or simulated) data soundly (no vanity metrics or misreadings),
+    and produce a clear, honest, actionable report (KPIs vs goals, what the data shows,
+    evidence-based recommendations) — giving one evidence-based recommendation and showing the
+    data behind it.
+deliverable:
+  en: >-
+    A committed complete measurement report (KPIs, analysis, conclusions, evidence-based
+    recommendations). Portfolio piece #24.
+questions:
+  - id: report
+    prompt: {en: "What's in a marketing measurement report?"}
+    guidance: {en: "The KPIs and how they did against goals, what the data shows (sound conclusions), and evidence-based recommendations — clear, honest and actionable for a stakeholder."}
+  - id: honest
+    prompt: {en: "Why be honest, including what didn't work?"}
+    guidance: {en: "A report that hides failures can't guide good decisions; honesty (including underperformance) is what makes the analysis trustworthy and the recommendations sound."}
+  - id: loop
+    prompt: {en: "Why does this close the measurement loop?"}
+    guidance: {en: "It turns tracking and data into clear results and concrete next steps — measure, learn, act, improve — which is the whole point of measurement and exactly what marketers deliver to clients/managers."}
+rubric:
+  en:
+    - "KPIs defined for the goals; tracking set up or described"
+    - "Data analysed soundly (no vanity metrics or misreadings)"
+    - "Clear, honest, actionable report produced (KPIs vs goals, findings, recommendations)"
+    - "One evidence-based recommendation shown with its data; report committed"
+licence: CC-BY-SA-4.0

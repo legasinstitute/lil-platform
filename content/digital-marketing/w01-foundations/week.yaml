@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 Digital marketing foundations (weeks 1-2)"}
+missions: [m1-what-is-dm, m1b-audience-goals, m3-strategy-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Interpret a set of marketing data (real or simulated — what the metrics are telling you,
+    compared to goals/benchmarks), draw sound conclusions avoiding common misreadings
+    (correlation vs cause, noise, vanity, context), and turn the conclusions into concrete
+    decisions/actions — taking one data finding and showing the specific decision it leads to
+    with the reasoning.
+deliverable:
+  en: >-
+    A committed data interpretation and the concrete decisions it leads to, read soundly.
+    Portfolio piece #23.
+questions:
+  - id: interpret
+    prompt: {en: "How do you interpret marketing data?"}
+    guidance: {en: "Look at the metrics that matter, understand what they're telling you (e.g. high traffic + low conversion = page/offer problem), compare to goals/benchmarks, and spot which channels/content drive results."}
+  - id: misread
+    prompt: {en: "What misreadings must you avoid?"}
+    guidance: {en: "Confusing correlation with cause, over-reacting to too little data (noise), being fooled by vanity metrics, and ignoring context — all of which lead to wrong conclusions."}
+  - id: decisions
+    prompt: {en: "Why turn data into decisions?"}
+    guidance: {en: "Data is pointless unless acted on; turning readings into concrete actions (improve the page, shift budget, do more of what works) closes the measure-learn-act-improve loop — the point of measurement."}
+rubric:
+  en:
+    - "Marketing data interpreted (what metrics say; compared to goals/benchmarks)"
+    - "Sound conclusions drawn; common misreadings avoided (correlation/cause, noise, vanity, context)"
+    - "Conclusions turned into concrete decisions/actions"
+    - "One finding's specific decision and reasoning shown; interpretation and decisions committed"
+licence: CC-BY-SA-4.0

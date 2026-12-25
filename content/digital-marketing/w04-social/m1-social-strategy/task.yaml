@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Develop a social media strategy: choose platforms strategically (where your audience
+    actually is, not everywhere), plan platform-appropriate content (fit each platform's
+    formats, tone, best content), and plan engagement and community-building (respond, converse,
+    provide value — not just broadcast) — explaining why you chose your platform(s) based on
+    your audience and why copy-pasting across platforms fails.
+deliverable:
+  en: >-
+    A committed social media strategy (platforms, content approach, engagement/community plan)
+    grounded in the audience. Portfolio piece #10.
+questions:
+  - id: platforms
+    prompt: {en: "How do you choose social platforms?"}
+    guidance: {en: "By where your audience actually is — different platforms have different audiences and norms — not by trying to be everywhere; being on the right platforms focuses effort where it reaches your people."}
+  - id: tailor
+    prompt: {en: "Why tailor content per platform?"}
+    guidance: {en: "Each platform has its own formats, tone and best content; what works on one flops on another, so you tailor rather than copy-paste the same post everywhere."}
+  - id: engage
+    prompt: {en: "Why is engagement/community the point?"}
+    guidance: {en: "Social is social — responding, conversing and building relationships builds community and reach; brands that only broadcast promotions get ignored."}
+rubric:
+  en:
+    - "Platforms chosen strategically (where the audience is, not everywhere)"
+    - "Platform-appropriate content planned (fit formats, tone, best content)"
+    - "Engagement and community-building planned (respond, converse, value — not just broadcast)"
+    - "Platform choice (by audience) and why copy-paste fails explained; strategy committed"
+licence: CC-BY-SA-4.0

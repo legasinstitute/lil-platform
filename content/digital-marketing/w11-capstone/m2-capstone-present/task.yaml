@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone as a marketing lead would to a business: the strategy and
+    goals, the campaign across channels, the budget and expected ROI (the business case), the
+    measurement (KPIs), and the ethics/privacy; defend your decisions under questioning (why
+    this strategy/spend, how you know it works, biggest risk, ROI case) with reasoning, evidence
+    and business sense — presenting your campaign's ROI case as you would to the person funding
+    it and defending one spending decision.
+deliverable:
+  en: >-
+    A committed professional presentation of the capstone plus a delivered or recorded defence,
+    making the business case and answering hard questions. Capstone deliverable, part 2.
+questions:
+  - id: present
+    prompt: {en: "How do you present a campaign to a business?"}
+    guidance: {en: "As a marketing lead: the strategy and goals, the campaign across channels, the budget and expected ROI (the business case), the measurement/KPIs, and the ethics — the whole plan and its justification."}
+  - id: businesscase
+    prompt: {en: "Why is the ROI/business case central?"}
+    guidance: {en: "The business funds marketing and must see what it costs and what it should return; a clear ROI case is what gets a strategy approved and resourced."}
+  - id: defend
+    prompt: {en: "Why defend decisions with reasoning and evidence?"}
+    guidance: {en: "Marketing presentations, pitches and interviews demand justification (why this strategy, why spend here, how you know it works, the risks); a marketer who can plan and make the case is ready to lead."}
+rubric:
+  en:
+    - "Capstone presented to a business (strategy/goals, campaign, budget/ROI, measurement, ethics)"
+    - "Business case made (cost, expected return, how success is judged)"
+    - "Decisions defended under questioning (strategy/spend, how you know, risks, ROI) with reasoning/evidence"
+    - "ROI case presented as to a funder and one spending decision defended; presentation delivered and committed"
+licence: CC-BY-SA-4.0

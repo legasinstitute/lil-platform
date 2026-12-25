@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Budget a marketing effort (how much, allocated across channels/content/tools/paid),
+    calculate and reason about ROI (return vs spend; cost-per-acquisition vs customer value),
+    and allocate resources strategically (more to what works, informed by measurement) — showing
+    an ROI calculation for one channel and the allocation decision it leads to.
+deliverable:
+  en: >-
+    A committed marketing budget, ROI reasoning and strategic allocation. Portfolio piece #28.
+questions:
+  - id: budget
+    prompt: {en: "What does budgeting a marketing effort involve?"}
+    guidance: {en: "Deciding how much to spend and where — across channels, content, tools and paid — within what's available, managing marketing as an investment."}
+  - id: roi
+    prompt: {en: "What is ROI and why reason about it?"}
+    guidance: {en: "Return on investment — what you get back versus what you spent (and cost-per-acquisition vs customer value); it tells you whether marketing pays and where it pays best."}
+  - id: allocate
+    prompt: {en: "Why allocate resources strategically?"}
+    guidance: {en: "To put more into high-ROI channels/content and less into what doesn't work (informed by measurement) — spending where it pays and justifying marketing's value to the business in money terms."}
+rubric:
+  en:
+    - "Marketing effort budgeted (allocated across channels/content/tools/paid)"
+    - "ROI calculated and reasoned about (return vs spend; CPA vs customer value)"
+    - "Resources allocated strategically (more to what works, informed by measurement)"
+    - "An ROI calculation and its allocation decision shown; budget, ROI and allocation committed"
+licence: CC-BY-SA-4.0

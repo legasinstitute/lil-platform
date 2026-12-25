@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create a strong, publishable content piece (valuable, well-crafted) serving your
+    strategy/audience/a funnel stage, and build a content plan (topics tied to needs/goals,
+    formats, a sustainable cadence) that's strategic (moves the audience toward goals) and
+    sustainable (realistic cadence) — explaining how your content plan serves your marketing
+    goals and why a sustainable cadence matters.
+deliverable:
+  en: >-
+    A committed strong content piece plus a strategic, sustainable content plan. Portfolio piece
+    #6.
+questions:
+  - id: piece
+    prompt: {en: "What makes the content piece strong?"}
+    guidance: {en: "Genuinely valuable (tied to audience needs), well-crafted (well-written, scannable, right format), and serving the marketing goals and a funnel stage — publishable quality."}
+  - id: plan
+    prompt: {en: "Why a content plan, not just one piece?"}
+    guidance: {en: "Content marketing works through consistency over time; one article helps little, a steady stream builds an audience and authority — so a plan of topics, formats and cadence is essential."}
+  - id: sustainable
+    prompt: {en: "Why must the cadence be sustainable?"}
+    guidance: {en: "A plan you can't keep fails; a realistic cadence (that you could actually maintain) is what lets content compound into an audience, rather than starting strong and stopping."}
+rubric:
+  en:
+    - "Strong publishable content piece created (valuable, well-crafted, serves strategy/funnel)"
+    - "Content plan built (topics tied to needs/goals, formats, sustainable cadence)"
+    - "Plan strategic (moves audience toward goals) and sustainable (realistic cadence)"
+    - "How the plan serves goals and why cadence matters explained; piece and plan committed"
+licence: CC-BY-SA-4.0

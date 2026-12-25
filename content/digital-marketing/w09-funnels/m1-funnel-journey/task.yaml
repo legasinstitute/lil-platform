@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Map the customer journey across stages (awareness, consideration, conversion, retention),
+    show which channels serve each stage and how they hand off to each other, and integrate them
+    into a coherent funnel (channels reinforcing each other toward the goal, not in silos) —
+    tracing one customer's path across at least three channels and showing how each hands off
+    toward conversion.
+deliverable:
+  en: >-
+    A committed customer journey and integrated funnel showing channels working together toward
+    the goal. Portfolio piece #25.
+questions:
+  - id: journey
+    prompt: {en: "What is the customer journey?"}
+    guidance: {en: "How a person moves from first awareness through consideration to conversion and retention — the path across which different channels serve different stages."}
+  - id: integrate
+    prompt: {en: "What does integrating channels mean?"}
+    guidance: {en: "Channels hand off to each other toward the same goal (e.g. social/SEO → landing page → email capture → nurture → convert → retain), each playing its role in a connected funnel."}
+  - id: silos
+    prompt: {en: "Why avoid silos?"}
+    guidance: {en: "Channels operating alone (social that goes nowhere, paid to a weak page, email with no acquisition) waste their power; integrated, reinforcing channels multiply each other's effect."}
+rubric:
+  en:
+    - "Customer journey mapped (awareness, consideration, conversion, retention)"
+    - "Which channels serve each stage and how they hand off shown"
+    - "Channels integrated into a coherent funnel (reinforcing, not in silos)"
+    - "One customer's path across 3+ channels traced with hand-offs; journey and funnel committed"
+licence: CC-BY-SA-4.0

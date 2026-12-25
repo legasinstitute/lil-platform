@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Marketing ethics and privacy examined (honesty, manipulation/dark patterns, data/consent, privacy law)"
+  - "Dishonest/manipulative/privacy-violating tactics and ethical alternatives identified"
+  - "How privacy/consent and honesty build trust (and work long-term) explained"
+  - "One tactic's honest, consent-respecting alternative shown with reasoning; analysis committed"
+rubric:
+  - {criterion: "Marketing ethics and privacy examined (honesty, manipulation/dark patterns, data/consent, privacy law)", weight: 25}
+  - {criterion: "Dishonest/manipulative/privacy-violating tactics and ethical alternatives identified", weight: 25}
+  - {criterion: "How privacy/consent and honesty build trust (and work long-term) explained", weight: 25}
+  - {criterion: "One tactic's honest, consent-respecting alternative shown with reasoning; analysis committed", weight: 25}

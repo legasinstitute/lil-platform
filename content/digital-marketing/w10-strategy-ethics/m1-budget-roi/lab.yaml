@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Marketing effort budgeted (allocated across channels/content/tools/paid)"
+  - "ROI calculated and reasoned about (return vs spend; CPA vs customer value)"
+  - "Resources allocated strategically (more to what works, informed by measurement)"
+  - "An ROI calculation and its allocation decision shown; budget, ROI and allocation committed"
+rubric:
+  - {criterion: "Marketing effort budgeted (allocated across channels/content/tools/paid)", weight: 25}
+  - {criterion: "ROI calculated and reasoned about (return vs spend; CPA vs customer value)", weight: 25}
+  - {criterion: "Resources allocated strategically (more to what works, informed by measurement)", weight: 25}
+  - {criterion: "An ROI calculation and its allocation decision shown; budget, ROI and allocation committed", weight: 25}

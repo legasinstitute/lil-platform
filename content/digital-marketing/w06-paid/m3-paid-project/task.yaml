@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Plan a complete paid campaign (sandbox/draft, no real spend) tied to your goal: set the
+    objective, platform, targeting, budget, the ads, and landing-page alignment, define the
+    metrics and success criteria, and keep it realistic and wise (would spend efficiently) —
+    stating your success metric (e.g. cost per signup) and explaining how your targeting and
+    budget aim to hit it.
+deliverable:
+  en: >-
+    A committed complete, runnable, measurable paid campaign plan (sandbox) that would spend
+    wisely toward a goal. Portfolio piece #18.
+questions:
+  - id: plan
+    prompt: {en: "What's in a paid campaign plan?"}
+    guidance: {en: "Objective (tied to a goal), platform, targeting, budget, the ads (copy + creative), landing-page alignment, and metrics/success criteria — everything needed to run paid media deliberately."}
+  - id: wise
+    prompt: {en: "What makes a paid plan wise?"}
+    guidance: {en: "Targeting and budget that would spend efficiently toward the goal — reaching the right people, capping spend, aligned to a converting page — rather than burning money on broad, misaligned ads."}
+  - id: measurable
+    prompt: {en: "Why define metrics and success criteria?"}
+    guidance: {en: "So you can judge and optimise the campaign (CPC, conversions, cost-per-acquisition) against what 'working' means — paid media without clear metrics can't be managed or improved."}
+rubric:
+  en:
+    - "Complete paid campaign planned (sandbox, no spend) tied to the goal"
+    - "Objective, platform, targeting, budget, ads and landing-page alignment set"
+    - "Metrics and success criteria defined; realistic and wise (efficient spend)"
+    - "Success metric stated and how targeting/budget aim to hit it explained; plan committed"
+licence: CC-BY-SA-4.0

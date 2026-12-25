@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Planning a PPC campaign", url: "https://blog.hubspot.com/marketing/ppc", note: "Campaign planning."}
+  - {title: "Google Ads / Meta sandbox & drafts", url: "https://support.google.com/google-ads/answer/6146252", note: "Draft campaigns."}
+  - {title: "Campaign metrics/ROI", url: "https://blog.hubspot.com/marketing/how-to-calculate-roi", note: "Measuring paid."}

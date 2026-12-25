@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain how paid advertising works: paid search vs paid social (and when each fits),
+    targeting (keyword/demographic/interest/location) and why it's most of the battle, and
+    bidding/auctions, budgets and the key metrics (CTR, CPC, conversions, CPA) — explaining why
+    good targeting matters more than a clever ad, with an example of wasted spend from bad
+    targeting.
+deliverable:
+  en: >-
+    A committed explainer of how ad platforms work (search/social, targeting, bidding, budgets,
+    metrics). Portfolio piece #16.
+questions:
+  - id: types
+    prompt: {en: "What are paid search and paid social?"}
+    guidance: {en: "Paid search puts ads on search results targeting keyword searches (high intent); paid social puts ads in feeds targeting people by characteristics/interests — each fitting different goals and audiences."}
+  - id: targeting
+    prompt: {en: "Why is targeting most of the battle?"}
+    guidance: {en: "Targeting decides who sees your ad; the right message to the wrong people wastes money, so good targeting (keyword/demographic/interest/location) matters more than a clever ad."}
+  - id: mechanics
+    prompt: {en: "How do bidding, budgets and metrics work?"}
+    guidance: {en: "You bid for placement in an auction (cost depends on competition), set budgets to cap spend, and judge/optimise by metrics (CTR, cost-per-click, conversions, cost-per-acquisition)."}
+rubric:
+  en:
+    - "How paid search and paid social work explained (and when each fits)"
+    - "Targeting explained and why it's most of the battle"
+    - "Bidding/auctions, budgets and key metrics (CTR, CPC, conversions, CPA) explained"
+    - "Why targeting beats a clever ad explained with a wasted-spend example; explainer committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce SEO content that targets real demand: research and target a keyword/topic with real
+    search demand fitting your audience and strategy, create genuinely valuable content fully
+    answering the search intent, and optimise it end to end on-page (title, headings, structure,
+    meta, images, links) — showing the keyword you're targeting (with intent/demand rationale)
+    and how your content and optimisation target it.
+deliverable:
+  en: >-
+    A committed piece of SEO-optimised content targeting real search demand, built to be found
+    and serving the strategy. Portfolio piece #9.
+questions:
+  - id: realdemand
+    prompt: {en: "Why target real search demand?"}
+    guidance: {en: "Content built around a keyword people actually search (with sensible volume/competition and the right intent) can earn free, high-intent traffic; content no one searches for can't be found."}
+  - id: valuequality
+    prompt: {en: "Why must the content be genuinely valuable?"}
+    guidance: {en: "Ranking (and keeping) search traffic requires content that fully satisfies the searcher's intent, better than alternatives; optimisation without quality doesn't sustain results."}
+  - id: compounds
+    prompt: {en: "Why is SEO content valuable long-term?"}
+    guidance: {en: "Well-optimised valuable content targeting real demand earns free, high-intent traffic that compounds over time — unlike paid traffic that stops when you stop paying."}
+rubric:
+  en:
+    - "Keyword/topic with real search demand researched and targeted (fits audience/strategy)"
+    - "Genuinely valuable content created (fully answers the search intent)"
+    - "Optimised end to end on-page (title, headings, structure, meta, images, links)"
+    - "Targeted keyword (intent/demand) and how content/optimisation target it shown; content and notes committed"
+licence: CC-BY-SA-4.0

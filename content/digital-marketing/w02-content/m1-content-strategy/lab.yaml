@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Content marketing explained (valuable content vs interrupting)"
+  - "Content planned around the audience's real needs (questions, problems, interests)"
+  - "A genuinely valuable content piece created (useful, clear, not disguised advertising)"
+  - "Why audience-need content beats self-focused content explained; piece and plan committed"
+rubric:
+  - {criterion: "Content marketing explained (valuable content vs interrupting)", weight: 25}
+  - {criterion: "Content planned around the audience's real needs (questions, problems, interests)", weight: 25}
+  - {criterion: "A genuinely valuable content piece created (useful, clear, not disguised advertising)", weight: 25}
+  - {criterion: "Why audience-need content beats self-focused content explained; piece and plan committed", weight: 25}

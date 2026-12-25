@@ -1,0 +1,5 @@
+id: w06-paid
+title: {en: "W6 Paid advertising (weeks 11-12)"}
+missions: [m1-paid-basics, m2-ad-creation, m3-paid-project]
+check: week-check.yaml
+module_proof: true
