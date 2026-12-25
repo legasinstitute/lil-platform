@@ -1,4 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Service management terms follow common industry usage; no vendor exam material used.
+adapted_from: []   # Original LIL writing (KFL scenario); concepts follow common industry usage and the references below. No vendor exam material reproduced.
 references:
-  - {title: "LIL-written service desk practice, KFL scenario", url: "https://legasinstitute.com/", use: "original"}
+  - {title: "Linux man-pages — ping(8), traceroute(8)", url: "https://man7.org/linux/man-pages/man8/ping.8.html", note: "Standard reachability and path diagnosis tools."}
+  - {title: "Cloudflare Learning — What is DNS?", url: "https://www.cloudflare.com/learning/dns/what-is-dns/", note: "Name resolution and common DNS faults."}

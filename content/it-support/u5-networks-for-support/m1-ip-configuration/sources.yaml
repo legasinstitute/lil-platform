@@ -1,4 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Service management terms follow common industry usage; no vendor exam material used.
+adapted_from: []   # Original LIL writing (KFL scenario); concepts follow common industry usage and the references below. No vendor exam material reproduced.
 references:
-  - {title: "LIL-written service desk practice, KFL scenario", url: "https://legasinstitute.com/", use: "original"}
+  - {title: "RFC 1918 — Private IPv4 ranges", url: "https://www.rfc-editor.org/rfc/rfc1918", note: "Addresses used inside offices."}
+  - {title: "Cloudflare Learning — What is an IP address?", url: "https://www.cloudflare.com/learning/dns/glossary/what-is-my-ip-address/", note: "IP configuration basics."}

@@ -1,4 +1,5 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Service management terms follow common industry usage; no vendor exam material used.
+adapted_from: []   # Original LIL writing (KFL scenario); concepts follow common industry usage and the references below. No vendor exam material reproduced.
 references:
-  - {title: "LIL-written service desk practice, KFL scenario", url: "https://legasinstitute.com/", use: "original"}
+  - {title: "Microsoft Learn — Access control (users, groups, permissions)", url: "https://learn.microsoft.com/en-us/windows/security/identity-protection/access-control/access-control", note: "NTFS and share permissions."}
+  - {title: "Microsoft Learn — Windows", url: "https://learn.microsoft.com/en-us/windows/", note: "Official Windows administration documentation."}
