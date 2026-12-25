@@ -1,11 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from:
-  - title: "SIFT (The Four Moves)"
-    author: "Mike Caulfield"
-    url: "https://hapgood.us/2019/06/19/sift-the-four-moves/"
-    licence: "CC BY 4.0"
-    use: "Method names and sequence adapted; explanations and examples are original LIL writing."
-  - title: "Lateral reading research, Stanford History Education Group (Wineburg and McGrew)"
-    use: "Concept cited, no text reused."
-verify:
-  - "SIFT licence confirmed CC BY 4.0 on source page, 2026-12-17."
+adapted_from: []   # SIFT is by Mike Caulfield, licensed CC BY 4.0; summarised here in original wording.
+references:
+  - {title: "Mike Caulfield — SIFT (The Four Moves)", url: "https://hapgood.us/2019/06/19/sift-the-four-moves/", note: "Origin of the SIFT method (Stop, Investigate, Find better coverage, Trace), CC BY 4.0."}
+  - {title: "Wineburg & McGrew — Lateral Reading (Stanford History Education Group, 2017)", url: "https://purl.stanford.edu/yk133ht8603", note: "Study of historians, fact-checkers and students; fact-checkers read laterally and judged sources faster and better."}
+  - {title: "UCM Library — The SIFT Method", url: "https://libguides.ucmerced.edu/news/evaluation/sift-method", note: "SIFT and lateral reading, with attribution to Caulfield."}
+  - {title: "Google — Reverse image search / Google Lens", url: "https://support.google.com/websearch/answer/1325808", note: "Trace an image to where it first appeared."}

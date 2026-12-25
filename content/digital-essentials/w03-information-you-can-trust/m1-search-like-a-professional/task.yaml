@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Run real supplier due diligence on a company in your city you could legitimately buy from (a bank,
+    phone company or supermarket — not a person). Answer the three due-diligence questions with
+    evidence: does it exist as it claims (official site + a registry/primary source), is it safe to
+    work with (search for complaints with OR, note primary vs secondary), and — as far as public
+    sources show — can it deliver. Use operators (site:, filetype:, quotes, OR). Keep a research log:
+    claim, link, date read, publisher, primary/secondary.
+deliverable:
+  en: >-
+    The completed `research-log.csv` (at least 6 rows, every row with a link and a date) and a 5-line
+    sourced recommendation to Mariama (what is confirmed, what is not, and your call), in Documents/LIL.
+questions:
+  - id: primary
+    prompt: {en: "Which fact in your log is backed by a PRIMARY source, and why is the registry entry (or official notice) stronger evidence than a news story about it?"}
+    guidance: {en: "Identifies an actual primary source (register entry, official notice) vs secondary (news/blog/forum). A primary source is the original record; secondary sources are used to find it, then you cite the primary one."}
+  - id: official
+    prompt: {en: "How did you confirm the website you found is the company's real one and not a look-alike or an ad?"}
+    guidance: {en: "Cross-checked the address against the register or a verified channel; read the URL; did not trust a Sponsored/Ad result or a near-miss domain. Shows look-alike/ad awareness."}
+  - id: payment
+    prompt: {en: "If this supplier later emailed asking you to change their bank details for the next payment, what would you do and why?"}
+    guidance: {en: "Verify the change through a channel you already trust (known phone number/contact), never from the requesting email — this prevents bank-detail-switching / business-email-compromise fraud."}
+rubric:
+  en:
+    - "Official site confirmed against a primary source, not an ad/look-alike"
+    - "At least one registration/primary source captured with its link"
+    - "Complaints search done and labelled primary vs secondary, not repeated as fact"
+    - "Research log is complete (claim, link, date, publisher, source type) and the recommendation is defensible"
+licence: CC-BY-SA-4.0

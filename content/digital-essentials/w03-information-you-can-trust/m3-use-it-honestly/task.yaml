@@ -1,0 +1,31 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Produce the one-page driver safety leaflet (loading + tyre checks) that KFL is legally clear to
+    use and that is factually right. Find two reusable images (one CC0/CC BY, one CC BY-SA) and one
+    you must NOT copy (all rights reserved) — record licence, creator, link and exact credit line for
+    each. Ask an AI assistant for five loading rules WITH sources (no KFL or personal data in the
+    prompt), then check every source it gives you and record exists / does-not-exist / says-something-
+    different. Write the leaflet so every rule traces to a source you verified, with correct image
+    credits and a sources section; export as PDF.
+deliverable:
+  en: >-
+    `YYYY-MM-DD_safety-leaflet_kfl.pdf` plus `image-credits.md` and `ai-source-check.md`, in
+    Documents/LIL.
+questions:
+  - id: licence
+    prompt: {en: "For your two reusable images, state each licence and the exact credit line. Why can you not simply use any photo you find in a Google image search?"}
+    guidance: {en: "Correct CC licence + full credit (creator, licence, source). Everything is copyright by default (Berne); only an open licence or permission allows reuse. Shows CC0/BY/BY-SA understood."}
+  - id: aicheck
+    prompt: {en: "Did the AI invent or misstate any source? Give one example and how you verified it against a primary source."}
+    guidance: {en: "A concrete case of a fabricated or wrong citation caught by checking (AI 'hallucination'); the fix is the manufacturer/official source. Shows 'verify before publish' in action."}
+  - id: responsibility
+    prompt: {en: "If a wrong figure from the AI draft had gone to all 40 drivers, who is responsible — and how does your sources section protect you and KFL?"}
+    guidance: {en: "The publisher is responsible whoever/whatever drafted it; a verifiable sources section and correct licences protect against both safety error and copyright/takedown exposure."}
+rubric:
+  en:
+    - "Every rule traces to a verified primary/official source (no unchecked AI claim)"
+    - "Two images correctly licensed for reuse, with exact credit lines; one all-rights-reserved identified and handled"
+    - "AI source-check table shows real verification (exists / not / differs)"
+    - "Leaflet is correct, usable, and carries a sources section and image credits"
+licence: CC-BY-SA-4.0

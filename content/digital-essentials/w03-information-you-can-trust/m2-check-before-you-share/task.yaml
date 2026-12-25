@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Work the claims pack from your Lab Kit like a fact-checker. For each of the six messages, run the
+    four SIFT moves (one line each) and give a verdict: confirmed, false, missing context, or
+    unconfirmed. Reverse-image-search the three photos and record where and when each first appeared.
+    Read one unfamiliar source LATERALLY (leave the site; find two independent pages describing who
+    runs it). Then write the plain, sourced update Mariama will send the drivers.
+deliverable:
+  en: >-
+    The completed verdict sheet (SIFT lines + verdicts for all six, image origins for all three) and
+    the drivers' update message (one line per claim, a source link wherever one exists), in
+    Documents/LIL.
+questions:
+  - id: lateral
+    prompt: {en: "For the source you investigated, what did reading LATERALLY tell you that reading the site itself would not? Name the two independent pages you used."}
+    guidance: {en: "Shows they left the source and checked what others say (the Stanford fact-checker move), naming real corroborating pages — not judging the site by its own 'About' page."}
+  - id: image
+    prompt: {en: "Which image was 'missing context', and what did the reverse image search reveal about where/when it really came from?"}
+    guidance: {en: "A real reverse-image-search result: the photo is genuine but old or from elsewhere, so the claim misrepresents it. Distinguishes 'false' from 'missing context'."}
+  - id: respond
+    prompt: {en: "For a false claim, why do you give people the correct source rather than just replying 'fake', and why should you never forward an unverified alarm 'just in case'?"}
+    guidance: {en: "Corrections work better with evidence and a trusted source; forwarding an unverified alarm makes you its source and spreads it. Points to the org's single verified channel for real announcements."}
+rubric:
+  en:
+    - "All six messages carry four SIFT lines and a correct verdict"
+    - "All three images traced to an origin (date + where first appeared)"
+    - "Lateral reading demonstrated with two independent corroborating pages"
+    - "Drivers' message is plain, correct, and sourced; no unverified claim passed on"
+licence: CC-BY-SA-4.0

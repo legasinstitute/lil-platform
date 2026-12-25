@@ -1,4 +1,7 @@
 licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Outcomes aligned to DigComp 2.2 (CC BY 4.0) area 1.1 and 1.2.
-verify:
-  - "Operator support (before:/after: in Google; OR and site: in Bing and DuckDuckGo) against current search engine help pages before release."
+adapted_from: []   # Original LIL writing.
+references:
+  - {title: "NZ Government Procurement — Conducting due diligence checks", url: "https://www.procurement.govt.nz/procurement/guide-to-procurement/source-your-suppliers/conducting-due-diligence-checks/", note: "Independently verify a supplier is who they claim, can afford to deliver, and can deliver; document all actions."}
+  - {title: "Thomson Reuters — Vendor due diligence: an overview", url: "https://legal.thomsonreuters.com/blog/what-is-vendor-due-diligence/", note: "Pre-contract review of a third party's risk before paying them."}
+  - {title: "NZ Serious Fraud Office — Fraud risks in poor supplier management", url: "https://www.sfo.govt.nz/counter-fraud/guidance/fraud-and-corruption-risks-in-poor-supplier-management", note: "Bank-account manipulation and why due diligence must be meaningful, not a tick-box."}
+  - {title: "Google — Refine web searches (search operators)", url: "https://support.google.com/websearch/answer/2466433", note: "site:, filetype:, quotes, OR, minus and other operators."}

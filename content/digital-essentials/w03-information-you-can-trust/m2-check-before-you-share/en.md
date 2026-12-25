@@ -23,7 +23,7 @@ Three messages are going round the drivers' WhatsApp group this morning: "Queen 
 
 False information spreads faster than corrections because it is usually more surprising and more emotional. Most of it is not invented: it is real material **taken out of context**, an old photo, a true story from another country, a rumour with an official-looking logo.
 
-**SIFT** is a four-step habit for checking a claim quickly:
+**SIFT** — devised by digital-literacy researcher **Mike Caulfield** — is a four-step habit for checking a claim quickly. Its second move, *lateral reading*, comes from a well-known Stanford study (Wineburg & McGrew, 2017): researchers watched PhD historians, professional fact-checkers and students judge unfamiliar websites. The historians and students read *down* the page, trusting what the site said about itself, and were often fooled; the **fact-checkers left the site almost at once, opened new tabs and checked what others said** — and reached better conclusions in a fraction of the time. The lesson is counter-intuitive: to judge a source, spend less time on it and more time around it.
 
 1. **Stop.** Notice your reaction. If a message makes you angry, scared or excited, slow down. Ask: do I know this source? What do I want to know?
 2. **Investigate the source.** Who is behind it? Do not judge a website by reading the website. Open a new tab and search for what others say about it. This is called **lateral reading**, and it is how professional fact-checkers work.
@@ -66,6 +66,10 @@ Your aunt sends you a voice note saying a new tax will take money directly from 
 ## Check
 
 Answer the questions in this Mission's check.
+
+## Task
+
+Complete the graded task: SIFT the six circulating messages, reverse-image-search the three photos, read one unfamiliar source laterally, and draft the plain, sourced update Mariama will send the drivers.
 
 ## Workplace note
 
