@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Tested the basics (injection, XSS, access control, auth) by hand on own build"
+  - "ZAP baseline scan run; findings verified by hand (false positives discarded)"
+  - "Each real finding has repro, impact and OWASP class"
+  - "Rules of engagement/authorisation stated; committed"
+rubric:
+  - {criterion: "Tested the basics (injection, XSS, access control, auth) by hand on own build", weight: 25}
+  - {criterion: "ZAP baseline scan run; findings verified by hand (false positives discarded)", weight: 25}
+  - {criterion: "Each real finding has repro, impact and OWASP class", weight: 25}
+  - {criterion: "Rules of engagement/authorisation stated; committed", weight: 25}

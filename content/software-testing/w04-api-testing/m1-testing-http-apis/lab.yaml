@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Each endpoint's happy path tested (status + body shape/values)"
+  - "Error paths (400/404/auth) tested; a persistence check included"
+  - "Fixtures for base URL/token; test data reset per run"
+  - "Contract violations reported; runs via pytest; committed"
+rubric:
+  - {criterion: "Each endpoint's happy path tested (status + body shape/values)", weight: 25}
+  - {criterion: "Error paths (400/404/auth) tested; a persistence check included", weight: 25}
+  - {criterion: "Fixtures for base URL/token; test data reset per run", weight: 25}
+  - {criterion: "Contract violations reported; runs via pytest; committed", weight: 25}

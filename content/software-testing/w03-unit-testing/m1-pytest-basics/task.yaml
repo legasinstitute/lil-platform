@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Automate the fee cases with pytest: put the fee logic under test, create a tests/ folder,
+    and write a parametrised test driven by your week-2 decision table plus boundary cases (just
+    below/on/just above each edge) and at least two exception cases using pytest.raises. Run
+    pytest -v, keep genuine passes green, and if a designed case exposes a real bug, report it
+    and keep the failing test as a regression guard.
+deliverable:
+  en: >-
+    A committed pytest suite (tests/) that runs the designed fee cases automatically in seconds
+    — parametrised from the decision table, with boundaries and exception cases — plus any bug
+    it exposed reported. Portfolio project #5.
+questions:
+  - id: parametrise
+    prompt: {en: "Why parametrise one test over the decision table instead of writing 20 separate test functions?"}
+    guidance: {en: "One function with a data table is readable and maintainable, and each row is reported separately; 20 near-duplicate functions are noise."}
+  - id: raises
+    prompt: {en: "How do you test that bad input raises an error, and why test the error paths at all?"}
+    guidance: {en: "with pytest.raises(...): call the code; error paths are where validation bugs hide and must behave correctly, not crash unexpectedly."}
+  - id: regression
+    prompt: {en: "What is a regression test, and how did one here guard a bug you found?"}
+    guidance: {en: "A test encoding a previously-broken behaviour so it stays fixed; a designed boundary case turned red on the real off-by-one and guards it after the fix."}
+rubric:
+  en:
+    - "pytest suite runs the designed cases automatically"
+    - "Parametrised from the decision table; boundary and exception cases included"
+    - "Real failures reported as bugs; regression guard kept"
+    - "Tests structured in tests/ and green where correct; committed"
+licence: CC-BY-SA-4.0

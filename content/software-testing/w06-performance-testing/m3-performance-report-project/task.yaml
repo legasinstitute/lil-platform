@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Produce a decision-ready performance report (PERFORMANCE-REPORT.md) combining your load-test
+    and front-end findings: the question/context (expected peak, target experience), the method,
+    the findings with numbers (throughput, latency percentiles, error rate, Core Web Vitals,
+    saturation point), the bottlenecks ranked by impact, prioritised recommendations with
+    expected effect, and a clear peak-readiness verdict (ready / ready-with-fixes / not-ready)
+    backed by the evidence.
+deliverable:
+  en: >-
+    PERFORMANCE-REPORT.md committed: back-end and front-end performance synthesised into a
+    prioritised, evidence-backed report ending in a clear verdict a manager can act on.
+    Portfolio project #12.
+questions:
+  - id: verdict
+    prompt: {en: "What is your peak-readiness verdict and the single most important piece of evidence behind it?"}
+    guidance: {en: "A clear ready/ready-with-fixes/not-ready tied to a specific number (e.g. saturates at 300 users vs 450 needed). Decision, not data dump."}
+  - id: prioritise
+    prompt: {en: "How did you rank the recommended fixes, and why that order?"}
+    guidance: {en: "By impact vs effort — cheap, high-impact fixes first (e.g. an index, a bundle cut) before expensive scaling. Shows judgement."}
+  - id: method
+    prompt: {en: "Why include your test method in the report?"}
+    guidance: {en: "So results are credible and repeatable, and a reader can trust and re-run them; evidence without method is just assertion."}
+rubric:
+  en:
+    - "Load and front-end findings synthesised with real numbers"
+    - "Bottlenecks ranked by impact; recommendations prioritised with expected effect"
+    - "A clear, evidence-backed peak-readiness verdict"
+    - "Decision-ready and method stated; committed"
+licence: CC-BY-SA-4.0

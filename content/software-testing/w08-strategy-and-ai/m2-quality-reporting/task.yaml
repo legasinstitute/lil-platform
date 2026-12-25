@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Write a quality report for managers (QUALITY-REPORT.md, ~1 page) after a test cycle on the
+    portal: the verdict up front (ship / ship-with-known-issues / do-not-ship), what was and was
+    not tested (scope/coverage), results by area (critical-journey status, performance and
+    security headlines), open bugs by severity (especially any high-severity), risks, and a
+    clear recommendation with conditions — using metrics that inform (not a misleading aggregate
+    pass-rate) and being honest about coverage.
+deliverable:
+  en: >-
+    QUALITY-REPORT.md committed: a one-page, verdict-first, honest quality status a manager can
+    decide from in two minutes, with risk-and-impact metrics rather than a flattering
+    percentage. Portfolio project #15.
+questions:
+  - id: verdict
+    prompt: {en: "Why lead with the verdict and recommendation rather than build up to it?"}
+    guidance: {en: "Decision-makers need the answer first; the evidence supports it. Burying the verdict wastes their time and obscures the decision."}
+  - id: mislead
+    prompt: {en: "Why is '95% of tests pass' potentially misleading, and what do you report instead?"}
+    guidance: {en: "If the failing 5% are payments, the headline hides the risk; report critical-journey and high-severity status by impact, not a flat percentage."}
+  - id: honest
+    prompt: {en: "What is the cost of a quality report that oversells readiness?"}
+    guidance: {en: "It destroys trust the first time production breaks; honest, calibrated reporting is QA's whole value to the business."}
+rubric:
+  en:
+    - "Verdict and recommendation up front with conditions"
+    - "Scope/coverage stated; results by area incl. critical journeys"
+    - "Open bugs by severity (high-severity surfaced, not hidden)"
+    - "Informative (not misleading) metrics; one page; committed"
+licence: CC-BY-SA-4.0

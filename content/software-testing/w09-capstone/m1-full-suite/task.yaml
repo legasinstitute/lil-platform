@@ -1,0 +1,32 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Own the KFL portal's quality end to end against a definition of done: a test plan and
+    requirement-traced cases for the core features; an automated suite across the pyramid
+    (trustworthy unit tests, API tests incl. auth/authorization, a few robust E2E journeys) all
+    green in CI and gating merges; non-functional testing (a load test with a report, a front-
+    end performance check against a budget, a safe security scan with verified findings);
+    exploratory sessions with charters/notes; and all real bugs found and reported clearly.
+    Reuse everything built across the course.
+deliverable:
+  en: >-
+    The complete portal quality effort committed and CI-green: plan + traced cases, an automated
+    pyramid suite gating merges, non-functional reports, exploratory evidence, and honest bug
+    reports — with a README of how to run each suite. The centrepiece of your QA portfolio.
+questions:
+  - id: done
+    prompt: {en: "Which parts of your definition of done for quality are fully met, and what scope did you cut to do the rest well?"}
+    guidance: {en: "Honest per-item status and sensible cuts; a well-done smaller effort beats a broad shallow one."}
+  - id: pyramid
+    prompt: {en: "How is your automated suite balanced across unit/API/UI, and does it run as a quality gate?"}
+    guidance: {en: "Many unit, some API (incl. authz), few E2E, green in CI gating merges; pyramid-shaped, not UI-heavy."}
+  - id: bugs
+    prompt: {en: "What are the most important real bugs you found, and how did you report them?"}
+    guidance: {en: "Named reproducible bugs with severity/priority, traced to requirements; the actual output of the quality effort."}
+rubric:
+  en:
+    - "Test plan + requirement-traced cases for core features"
+    - "Automated unit/API/UI suite green in CI, gating merges"
+    - "Load + front-end-perf (vs budget) + verified security findings; exploratory evidence"
+    - "Real bugs reported clearly; README to run each suite; committed"
+licence: CC-BY-SA-4.0

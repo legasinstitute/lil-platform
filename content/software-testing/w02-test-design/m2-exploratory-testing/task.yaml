@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Run disciplined exploratory testing on the portal: write three time-boxed charters for risky
+    areas (e.g. pay, login/session, track with odd inputs), run each session taking structured
+    session notes (tried / observed / bugs / questions / follow-ups) driven by heuristics (CRUD,
+    boundaries, interrupt the flow, bad data, network), and turn the bugs you find into proper
+    reproducible bug reports.
+deliverable:
+  en: >-
+    Committed charters, session notes and resulting bug reports: evidence of focused, repeatable
+    exploration that found real issues scripted cases would miss. Portfolio project #3.
+questions:
+  - id: charter
+    prompt: {en: "What is a charter, and why does exploratory testing need one rather than just clicking around?"}
+    guidance: {en: "A short, time-boxed mission (explore X with Y to find Z); it focuses the session and makes it purposeful and repeatable rather than random."}
+  - id: notes
+    prompt: {en: "What do your session notes record, and why do they matter?"}
+    guidance: {en: "What you tried, observed, bugs, questions, follow-ups; they make the exploration repeatable and hand-offable, and feed future testing."}
+  - id: value
+    prompt: {en: "What kind of bug does exploratory testing catch that scripted cases and automation cannot?"}
+    guidance: {en: "The unanticipated ones — odd combinations, interrupted flows, surprises — because scripts/automation only check what someone already thought of."}
+rubric:
+  en:
+    - "Three time-boxed charters on risky areas"
+    - "Structured session notes driven by heuristics"
+    - "Bugs turned into proper reproducible reports"
+    - "Exploration is repeatable from the notes; committed"
+licence: CC-BY-SA-4.0

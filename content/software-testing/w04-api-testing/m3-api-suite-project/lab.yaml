@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "All endpoints' happy/error paths, auth, authz and key flows covered"
+  - "Independent and order-robust; traced to the contract"
+  - "CI starts the service+DB, runs the suite, fails on regressions; secrets in CI"
+  - "Honest API-TESTS.md; committed"
+rubric:
+  - {criterion: "All endpoints' happy/error paths, auth, authz and key flows covered", weight: 25}
+  - {criterion: "Independent and order-robust; traced to the contract", weight: 25}
+  - {criterion: "CI starts the service+DB, runs the suite, fails on regressions; secrets in CI", weight: 25}
+  - {criterion: "Honest API-TESTS.md; committed", weight: 25}

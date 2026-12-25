@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Login and track journeys automated with Playwright"
+  - "User-facing locators and auto-retrying expect used; no manual sleeps"
+  - "Runs headed and headless; flakiness avoided"
+  - "Real mismatches reported; committed"
+rubric:
+  - {criterion: "Login and track journeys automated with Playwright", weight: 25}
+  - {criterion: "User-facing locators and auto-retrying expect used; no manual sleeps", weight: 25}
+  - {criterion: "Runs headed and headless; flakiness avoided", weight: 25}
+  - {criterion: "Real mismatches reported; committed", weight: 25}

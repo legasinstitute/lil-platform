@@ -147,6 +147,23 @@
     "wazuh-optional"
    ]
   },
+  "software-testing": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "python",
+    "pip-testing",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w07": [
+     "zap"
+    ]
+   }
+  },
   "web-development": {
    "before_week_1": [
     "labkit-essentials",
@@ -327,6 +344,14 @@
    "verify": "python3 -c \"import duckdb, pandas, matplotlib\"",
    "verify_windows": "py -c \"import duckdb, pandas, matplotlib\""
   },
+  "pip-testing": {
+   "name": "Python testing packages",
+   "note": "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate). After installing, run 'playwright install' to download the test browsers.",
+   "pip": "pytest==9.2.0 requests==2.34.2 playwright==1.57.0 locust==2.42.1",
+   "purpose": "unit, API, UI and load testing",
+   "verify": "python3 -c \"import pytest, requests, playwright, locust\"",
+   "verify_windows": "py -c \"import pytest, requests, playwright, locust\""
+  },
   "postgresql": {
    "apt": "postgresql postgresql-client",
    "brew": "postgresql@17",
@@ -412,6 +437,15 @@
    "ubuntu": "not needed",
    "verify": null,
    "windows": "Administrator PowerShell: wsl --install -d Ubuntu-24.04, restart, create a Linux user"
+  },
+  "zap": {
+   "apt": "snap install zaproxy (or download from zaproxy.org and verify the checksum)",
+   "brew": "--cask zap",
+   "name": "OWASP ZAP (security testing)",
+   "note": "Used only against the practice KFL portal in your own test environment, never a site you do not own.",
+   "purpose": "basic dynamic security testing of a web app",
+   "verify": null,
+   "winget": "ZAP.ZAP"
   },
   "zeek-optional": {
    "name": "Zeek (optional)",

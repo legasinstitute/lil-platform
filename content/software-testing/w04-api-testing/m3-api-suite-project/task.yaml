@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Assemble a full API test suite for the parcels API: every endpoint's happy and error paths,
+    auth, authorization and key stateful flows, organised and independent (fixtures set up/tear
+    down data; passes in any order), running in CI via a workflow that starts the service and
+    its database (e.g. Docker), waits for health, runs pytest and fails the build on any failure
+    (secrets in CI). Write an API-TESTS.md covering endpoints/paths, how to run it, and known
+    gaps.
+deliverable:
+  en: >-
+    The committed full API suite + CI workflow + API-TESTS.md: comprehensive, independent,
+    automated contract testing that fails the build on a regression, with an honest coverage
+    report. Portfolio project #8.
+questions:
+  - id: comprehensive
+    prompt: {en: "How did you decide the suite is comprehensive, and how is it traced to the contract?"}
+    guidance: {en: "Every endpoint's happy + error paths, auth/authz and key flows mapped to the API's documented contract/requirements; gaps stated honestly."}
+  - id: ci
+    prompt: {en: "What does your CI workflow do before running the tests, and why start a fresh service each run?"}
+    guidance: {en: "Starts the API + DB (Docker), waits for health, then runs pytest; a fresh service gives a clean, reproducible state so results are reliable."}
+  - id: value
+    prompt: {en: "Why is an automated API suite higher-leverage than the same checks done through the UI by hand?"}
+    guidance: {en: "It is faster, stable, runs on every push, and catches backend regressions cheaply before they reach the UI or a customer."}
+rubric:
+  en:
+    - "All endpoints' happy/error paths, auth, authz and key flows covered"
+    - "Independent and order-robust; traced to the contract"
+    - "CI starts the service+DB, runs the suite, fails on regressions; secrets in CI"
+    - "Honest API-TESTS.md; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w01-testing-principles
+title: {en: "W1 Testing principles (weeks 1-2)"}
+missions: [m1-what-testing-is, m2-bugs-and-reports, m3-test-plan-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Verdict-first quality report with coverage, results, bugs, risks, recommendation"
+  - "README/presentation: what was tested, strategy, how to run each suite, CI status"
+  - "Prepared, honest defences of five key testing decisions"
+  - "Evidence-backed and honest about gaps; committed"
+rubric:
+  - {criterion: "Verdict-first quality report with coverage, results, bugs, risks, recommendation", weight: 25}
+  - {criterion: "README/presentation: what was tested, strategy, how to run each suite, CI status", weight: 25}
+  - {criterion: "Prepared, honest defences of five key testing decisions", weight: 25}
+  - {criterion: "Evidence-backed and honest about gaps; committed", weight: 25}

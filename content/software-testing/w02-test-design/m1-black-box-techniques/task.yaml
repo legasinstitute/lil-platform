@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Design the fee calculator's test cases with proper black-box techniques (test-cases.md):
+    equivalence classes and boundary values for weight (and any ranged input), a decision table
+    across the combined conditions (city x urgent x weight band) with the expected fee per row,
+    and a state-transition table for parcel status (valid and invalid moves). Note which bug
+    each boundary case guards against — aim for the fewest cases that catch the most bugs.
+deliverable:
+  en: >-
+    test-cases.md committed: equivalence/boundary cases, a decision table and a state-transition
+    table that give strong coverage of the fee and status rules from a small, justified set of
+    cases.
+questions:
+  - id: boundary
+    prompt: {en: "Why test on and around each boundary (4.99, 5, 5.01) rather than just a value in the middle of each band?"}
+    guidance: {en: "Bugs cluster at edges (off-by-one, wrong comparison); middle values miss them. Core boundary-value reasoning."}
+  - id: decision
+    prompt: {en: "What does a decision table catch that testing each input alone would not?"}
+    guidance: {en: "Interactions between conditions (city + urgent + band together); separate single-input tests miss combined-rule bugs."}
+  - id: fewest
+    prompt: {en: "How do these techniques give you confidence without testing every possible input?"}
+    guidance: {en: "Equivalence classes mean one value represents a whole group, so a handful of well-chosen cases covers the input space. The point of test design."}
+rubric:
+  en:
+    - "Equivalence classes and boundary values derived for ranged inputs"
+    - "A decision table covers the combined conditions with expected outputs"
+    - "A state-transition table covers valid and invalid status moves"
+    - "Each boundary tied to the bug it guards; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w03-unit-testing
+title: {en: "W3 Unit testing with pytest (weeks 5-6)"}
+missions: [m1-pytest-basics, m2-fixtures-and-coverage, m3-unit-suite-project]
+check: week-check.yaml
+module_proof: true

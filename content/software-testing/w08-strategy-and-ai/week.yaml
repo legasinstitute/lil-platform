@@ -1,0 +1,5 @@
+id: w08-strategy-and-ai
+title: {en: "W8 Test strategy, reporting and AI (weeks 14-15)"}
+missions: [m1-test-strategy, m2-quality-reporting, m3-ai-test-generation]
+check: week-check.yaml
+module_proof: true

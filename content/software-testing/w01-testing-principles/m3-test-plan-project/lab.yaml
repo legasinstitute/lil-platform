@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Scope and out-of-scope stated with reasons"
+  - "Features ranked by risk; effort follows risk"
+  - "Environment/test data and clear entry/exit criteria"
+  - "Top-ten scenarios listed; ~2 pages; committed"
+rubric:
+  - {criterion: "Scope and out-of-scope stated with reasons", weight: 25}
+  - {criterion: "Features ranked by risk; effort follows risk", weight: 25}
+  - {criterion: "Environment/test data and clear entry/exit criteria", weight: 25}
+  - {criterion: "Top-ten scenarios listed; ~2 pages; committed", weight: 25}

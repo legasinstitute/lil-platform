@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Write and run a load test (Locust) against the portal API in a test environment, modelling
+    realistic user behaviour: ramp virtual users up, record throughput, p50/p95/p99 latency and
+    error rate as load rises, and find the saturation point (where latency spikes and errors
+    climb). Write a LOAD-TEST.md with the setup, the numbers, the breaking point and a
+    hypothesis for the cause. Never load-test production or a shared live system.
+deliverable:
+  en: >-
+    A committed Locust load test and LOAD-TEST.md: the measured throughput/latency-
+    percentiles/error-rate as load rises, the identified breaking point, and a cause hypothesis
+    — run safely against a test environment. Portfolio project #11.
+questions:
+  - id: percentiles
+    prompt: {en: "Why report p95/p99 latency rather than the average, and what does the tail tell you?"}
+    guidance: {en: "Averages hide the slow tail users actually feel; p95/p99 show the worst common experiences and where saturation begins."}
+  - id: saturation
+    prompt: {en: "How did you identify the breaking point, and what were the signs?"}
+    guidance: {en: "The load where throughput plateaus while p95 latency spikes and errors climb; that is saturation. Read from the ramp."}
+  - id: safe
+    prompt: {en: "Why run load tests only against a production-like test environment, never production?"}
+    guidance: {en: "Load tests can degrade or crash the system; doing that to real users/data is harmful. Test environment that resembles production only."}
+rubric:
+  en:
+    - "Locust test models realistic behaviour against a test environment"
+    - "Throughput, p50/p95/p99 latency and error rate recorded as load rises"
+    - "Saturation/breaking point identified with a cause hypothesis"
+    - "Run safely (not production); LOAD-TEST.md committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Explore the KFL portal with purpose (boundaries, empty/odd inputs, navigation, errors, slow
+    network) and find at least five genuine issues, then write each as a proper, reproducible
+    bug report with title, numbered steps to reproduce, expected vs actual, environment,
+    evidence, and a severity and priority (and whether it is intermittent). Reproduce each at
+    least twice before reporting.
+deliverable:
+  en: >-
+    A committed set of bug reports (bugs.md or one per bug): five+ real issues each reproducible
+    by a developer without asking you anything, with correct severity/priority. Portfolio
+    project #1.
+questions:
+  - id: repro
+    prompt: {en: "Why reproduce a bug before reporting it, and what makes steps 'reproducible'?"}
+    guidance: {en: "An un-reproducible bug can't be fixed confidently; steps must start from a known state and list every action and input so anyone reaches the same result."}
+  - id: sevprio
+    prompt: {en: "Give a KFL example where severity and priority differ, and explain why."}
+    guidance: {en: "e.g. a homepage typo = low severity, high priority (visible to all); a rare crash = high severity, maybe lower priority. Shows they distinguish impact from urgency."}
+  - id: expected
+    prompt: {en: "Why are 'expected' and 'actual' the heart of a bug report?"}
+    guidance: {en: "The bug is the gap between them; without both, a developer can't tell what is wrong or whether it's even a bug."}
+rubric:
+  en:
+    - "Five+ genuine issues found through purposeful exploration"
+    - "Each report: title, steps, expected, actual, environment, evidence"
+    - "Severity and priority judged correctly; intermittent ones flagged"
+    - "Each reproduced before reporting; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Core Web Vitals + bundle measured under throttling"
+  - "A sensible performance budget set; pass/fail stated per metric"
+  - "Automated budget check (Lighthouse CI) or clearly described"
+  - "FRONTEND-PERF.md committed"
+rubric:
+  - {criterion: "Core Web Vitals + bundle measured under throttling", weight: 25}
+  - {criterion: "A sensible performance budget set; pass/fail stated per metric", weight: 25}
+  - {criterion: "Automated budget check (Lighthouse CI) or clearly described", weight: 25}
+  - {criterion: "FRONTEND-PERF.md committed", weight: 25}

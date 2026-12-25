@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Make the Playwright suite maintainable and diagnosable: refactor the UI tests to use Page
+    Objects (a class per page/area exposing meaningful actions, so tests read as user intent and
+    a UI change is a one-place fix), manage test data/state cleanly (seed via the API or a
+    fixture, dedicated test account, cleanup, independent tests), and enable trace/screenshot on
+    failure — then cause a failure and use the trace viewer to diagnose it.
+deliverable:
+  en: >-
+    The committed, refactored UI suite: page objects, clean independent test data, and trace-on-
+    failure diagnosis demonstrated — a maintainable, trustworthy end-to-end layer.
+questions:
+  - id: pageobject
+    prompt: {en: "What does the Page Object pattern give you when the UI changes?"}
+    guidance: {en: "Actions/locators live in one class, so a UI change is fixed in one place instead of across every test; tests read as user intent. Maintainability."}
+  - id: data
+    prompt: {en: "How do you keep UI tests independent and repeatable given they share an app?"}
+    guidance: {en: "Seed a known state via API/fixtures, use a test account, clean up, and don't let tests depend on each other's state or order."}
+  - id: trace
+    prompt: {en: "How did tracing help you diagnose a failure, and why enable it only on failure?"}
+    guidance: {en: "The trace viewer replays the exact steps/DOM at failure; retain-on-failure avoids the cost/noise of tracing passing runs."}
+rubric:
+  en:
+    - "UI tests refactored behind page objects; read as user actions"
+    - "Test data/state seeded and cleaned; tests independent"
+    - "Trace/screenshot on failure enabled and used to diagnose a failure"
+    - "Committed"
+licence: CC-BY-SA-4.0

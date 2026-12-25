@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Automate API tests for the KFL parcels API with pytest + requests: for each endpoint test
+    the happy path (correct status and response body shape/values) and the error paths you
+    designed (400 bad input, 404 missing, auth if present), include a test that a change
+    persists (GET after PATCH), use fixtures for the base URL/token and reset test data per run,
+    and report any real contract violation as a bug.
+deliverable:
+  en: >-
+    A committed pytest+requests API suite validating each endpoint's contract (success and error
+    paths) and persistence, with any contract violation reported. Portfolio project #7.
+questions:
+  - id: contract
+    prompt: {en: "What do you assert about a response beyond the status code, and why is the body shape important?"}
+    guidance: {en: "The body's shape/values (required fields, correct types/values); clients depend on the shape, so a right status with a wrong body is still a bug."}
+  - id: errorpaths
+    prompt: {en: "Why test the 400/404/auth paths and not just the happy path?"}
+    guidance: {en: "Most real API bugs are in error handling and validation; a happy-path-only suite misses exactly where things break."}
+  - id: whyapi
+    prompt: {en: "Why test the API directly rather than only through the UI?"}
+    guidance: {en: "API tests are faster and more stable, and isolate whether a bug is in the API or the UI; test the lower, cheaper level first."}
+rubric:
+  en:
+    - "Each endpoint's happy path tested (status + body shape/values)"
+    - "Error paths (400/404/auth) tested; a persistence check included"
+    - "Fixtures for base URL/token; test data reset per run"
+    - "Contract violations reported; runs via pytest; committed"
+licence: CC-BY-SA-4.0

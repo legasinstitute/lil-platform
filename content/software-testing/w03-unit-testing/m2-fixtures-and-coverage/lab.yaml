@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "At least one fixture shares setup; tests are isolated"
+  - "A mock/fake isolates the unit from a dependency at the boundary"
+  - "Coverage measured and used to close a genuine gap"
+  - "Coverage treated as a guide (noted); committed"
+rubric:
+  - {criterion: "At least one fixture shares setup; tests are isolated", weight: 25}
+  - {criterion: "A mock/fake isolates the unit from a dependency at the boundary", weight: 25}
+  - {criterion: "Coverage measured and used to close a genuine gap", weight: 25}
+  - {criterion: "Coverage treated as a guide (noted); committed", weight: 25}

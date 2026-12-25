@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "pytest suite runs the designed cases automatically"
+  - "Parametrised from the decision table; boundary and exception cases included"
+  - "Real failures reported as bugs; regression guard kept"
+  - "Tests structured in tests/ and green where correct; committed"
+rubric:
+  - {criterion: "pytest suite runs the designed cases automatically", weight: 25}
+  - {criterion: "Parametrised from the decision table; boundary and exception cases included", weight: 25}
+  - {criterion: "Real failures reported as bugs; regression guard kept", weight: 25}
+  - {criterion: "Tests structured in tests/ and green where correct; committed", weight: 25}

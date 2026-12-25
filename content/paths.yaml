@@ -102,10 +102,9 @@ paths:
     title: Software Testing and QA
     school: Computing and Software
     entry: core
-    status: coming
-    weeks: 16
+    status: open
     summary: "Design tests, automate them and report on quality."
-    planned: [Testing principles, Test design techniques, Unit testing (pytest), API testing, UI automation (Playwright), Performance testing, Security testing basics, "Test strategy, reporting and AI test generation"]
+    courses: [computing-core, software-testing]
     capstone: "Full test suite and quality report for the KFL portal."
   - id: game-development
     title: Game Development

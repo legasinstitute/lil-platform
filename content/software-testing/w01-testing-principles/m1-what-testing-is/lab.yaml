@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Explains what testing is/is not and why we test (presence not absence, risk-based)"
+  - "All seven principles in own words, each with a KFL example"
+  - "QA vs QC and verification vs validation correct"
+  - "Three realistic missed-bug examples; committed"
+rubric:
+  - {criterion: "Explains what testing is/is not and why we test (presence not absence, risk-based)", weight: 25}
+  - {criterion: "All seven principles in own words, each with a KFL example", weight: 25}
+  - {criterion: "QA vs QC and verification vs validation correct", weight: 25}
+  - {criterion: "Three realistic missed-bug examples; committed", weight: 25}

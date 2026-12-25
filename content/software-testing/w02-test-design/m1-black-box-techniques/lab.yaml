@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Equivalence classes and boundary values derived for ranged inputs"
+  - "A decision table covers the combined conditions with expected outputs"
+  - "A state-transition table covers valid and invalid status moves"
+  - "Each boundary tied to the bug it guards; committed"
+rubric:
+  - {criterion: "Equivalence classes and boundary values derived for ranged inputs", weight: 25}
+  - {criterion: "A decision table covers the combined conditions with expected outputs", weight: 25}
+  - {criterion: "A state-transition table covers valid and invalid status moves", weight: 25}
+  - {criterion: "Each boundary tied to the bug it guards; committed", weight: 25}

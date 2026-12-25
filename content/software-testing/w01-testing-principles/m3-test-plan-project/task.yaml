@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner produces real QA artifacts.
+brief:
+  en: >-
+    Write a short, usable test plan (test-plan.md, ~2 pages) for a KFL portal release (login,
+    track, prices, pay): scope and out-of-scope with reasons, features ranked by risk (impact x
+    likelihood), the test approach per feature, environment and test data (a test build, never
+    production), clear entry and exit criteria (when testing starts and when it is done enough
+    to ship), risks/assumptions, and a list of the top ten scenarios you will cover.
+deliverable:
+  en: >-
+    test-plan.md committed: a concise, risk-ranked plan with explicit entry/exit criteria and a
+    top-ten scenario list a team could actually use to decide whether to ship. Portfolio project
+    #2.
+questions:
+  - id: risk
+    prompt: {en: "How did you rank the features by risk, and which got the most testing effort and why?"}
+    guidance: {en: "By impact x likelihood; money/login highest, cosmetic lowest; effort follows risk. Shows risk-based thinking, not uniform coverage."}
+  - id: exit
+    prompt: {en: "What are your exit criteria, and why does a plan need them?"}
+    guidance: {en: "Concrete done-conditions (e.g. no high-severity bugs open, critical journeys pass); without them 'done' is a guess and releases slip or ship broken."}
+  - id: scope
+    prompt: {en: "Why explicitly write what you will NOT test?"}
+    guidance: {en: "It sets expectations and focuses effort; unstated scope leads to false confidence about what was actually covered."}
+rubric:
+  en:
+    - "Scope and out-of-scope stated with reasons"
+    - "Features ranked by risk; effort follows risk"
+    - "Environment/test data and clear entry/exit criteria"
+    - "Top-ten scenarios listed; ~2 pages; committed"
+licence: CC-BY-SA-4.0

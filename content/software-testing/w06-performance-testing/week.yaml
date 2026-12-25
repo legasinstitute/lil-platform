@@ -1,0 +1,5 @@
+id: w06-performance-testing
+title: {en: "W6 Performance testing (weeks 11-12)"}
+missions: [m1-load-testing, m2-frontend-performance, m3-performance-report-project]
+check: week-check.yaml
+module_proof: true

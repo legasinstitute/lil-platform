@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal QA); facts checked against the references below.
+references:
+  - {title: "Playwright documentation", url: "https://playwright.dev/python/", note: "End-to-end browser testing (Python)."}
+  - {title: "Playwright — Locators", url: "https://playwright.dev/python/docs/locators", note: "Robust, user-facing locators."}
+  - {title: "Playwright — Auto-waiting", url: "https://playwright.dev/python/docs/actionability", note: "Why you rarely need manual waits."}

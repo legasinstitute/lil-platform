@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL portal QA); facts checked against the references below.
+references:
+  - {title: "pytest documentation", url: "https://docs.pytest.org/", note: "The pytest testing framework."}
+  - {title: "pytest — Parametrize", url: "https://docs.pytest.org/en/stable/how-to/parametrize.html", note: "Data-driven tests from a table."}
+  - {title: "pytest — Assertions & raises", url: "https://docs.pytest.org/en/stable/how-to/assert.html", note: "Asserting results and exceptions."}

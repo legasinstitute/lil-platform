@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step, running it and committing to Git as you go."}
+  - {en: "Check it against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found or built."}
+seed_rules: []
+expected:
+  - "Five+ genuine issues found through purposeful exploration"
+  - "Each report: title, steps, expected, actual, environment, evidence"
+  - "Severity and priority judged correctly; intermittent ones flagged"
+  - "Each reproduced before reporting; committed"
+rubric:
+  - {criterion: "Five+ genuine issues found through purposeful exploration", weight: 25}
+  - {criterion: "Each report: title, steps, expected, actual, environment, evidence", weight: 25}
+  - {criterion: "Severity and priority judged correctly; intermittent ones flagged", weight: 25}
+  - {criterion: "Each reproduced before reporting; committed", weight: 25}
