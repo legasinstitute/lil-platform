@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Publish one of your games with a proper page (title, description, screenshots/GIF, controls,
+    playable build), run a structured playtest with real players (watch without explaining), and
+    turn prioritised feedback into concrete improvements.
+deliverable:
+  en: >-
+    A committed, properly-published game with a playtest-and-changes report showing real
+    feedback turned into improvements. Portfolio piece #23.
+questions:
+  - id: page
+    prompt: {en: "What makes a proper game page versus just a link?"}
+    guidance: {en: "Title, compelling description, screenshots/GIF, controls and the playable build — so a stranger understands and wants to play it."}
+  - id: watch
+    prompt: {en: "Why watch playtesters without explaining?"}
+    guidance: {en: "In the wild you won't be there to explain; their unaided confusion reveals exactly what to fix."}
+  - id: prioritise
+    prompt: {en: "How do you act on playtest feedback?"}
+    guidance: {en: "Fix what many players hit (real problems); weigh individual taste carefully — prioritise by impact, don't chase every comment."}
+rubric:
+  en:
+    - "Game published with a proper page (description, media, controls)"
+    - "Structured playtest with real players, watching without explaining"
+    - "Feedback noted, prioritised and acted on"
+    - "Updated build and playtest-and-changes report committed"
+licence: CC-BY-SA-4.0

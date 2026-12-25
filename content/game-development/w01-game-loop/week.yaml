@@ -1,0 +1,5 @@
+id: w01-game-loop
+title: {en: "W1 Game foundations: build a game from scratch (weeks 1-2)"}
+missions: [m1-game-loop, m2-collision-state, m3-first-game]
+check: week-check.yaml
+module_proof: true

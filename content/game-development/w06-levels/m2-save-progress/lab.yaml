@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Progress, score and settings saved and loaded"
+  - "Saved settings applied on start"
+  - "No-save and corrupt-save handled without crashing"
+  - "Clear-save option; system committed and edge cases tested"
+rubric:
+  - {criterion: "Progress, score and settings saved and loaded", weight: 25}
+  - {criterion: "Saved settings applied on start", weight: 25}
+  - {criterion: "No-save and corrupt-save handled without crashing", weight: 25}
+  - {criterion: "Clear-save option; system committed and edge cases tested", weight: 25}

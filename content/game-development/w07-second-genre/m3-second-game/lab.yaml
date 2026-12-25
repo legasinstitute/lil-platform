@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete new-genre game with enemies, progression/waves, UI, juice"
+  - "Clear goal and challenge curve; feels good"
+  - "Published live and playable"
+  - "Standout memorable feature; project committed and link shared"
+rubric:
+  - {criterion: "Complete new-genre game with enemies, progression/waves, UI, juice", weight: 25}
+  - {criterion: "Clear goal and challenge curve; feels good", weight: 25}
+  - {criterion: "Published live and playable", weight: 25}
+  - {criterion: "Standout memorable feature; project committed and link shared", weight: 25}

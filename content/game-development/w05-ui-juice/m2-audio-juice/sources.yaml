@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — AudioStreamPlayer", url: "https://docs.godotengine.org/en/stable/tutorials/audio/audio_streams.html", note: "Sound and music."}
+  - {title: "Godot — Particle systems & Tweens", url: "https://docs.godotengine.org/en/stable/tutorials/2d/particle_systems_2d.html", note: "Particles and tweening."}
+  - {title: "Juice it or lose it (Jonasson & Purho)", url: "https://www.youtube.com/watch?v=Fy0aCDmgnxg", note: "The classic juice talk."}

@@ -1,0 +1,5 @@
+id: w04-platformer
+title: {en: "W4 2D movement, physics and a platformer (weeks 7-8)"}
+missions: [m1-movement-feel, m2-platformer-mechanics, m3-platformer-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "GDScript movement and a rule written"
+  - "Signal connects two nodes cleanly"
+  - "Scene instanced at runtime"
+  - "All three demonstrated; project committed"
+rubric:
+  - {criterion: "GDScript movement and a rule written", weight: 25}
+  - {criterion: "Signal connects two nodes cleanly", weight: 25}
+  - {criterion: "Scene instanced at runtime", weight: 25}
+  - {criterion: "All three demonstrated; project committed", weight: 25}

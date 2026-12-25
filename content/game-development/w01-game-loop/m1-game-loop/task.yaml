@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a game loop from scratch in JavaScript on an HTML canvas: input, update (with delta
+    time), render, running smoothly at a constant speed regardless of frame rate, moving a shape
+    with the keyboard.
+deliverable:
+  en: >-
+    A committed, working from-scratch game loop that moves a shape smoothly with the keyboard at
+    frame-rate-independent speed, with a note explaining input/update/render. Portfolio piece
+    #1.
+questions:
+  - id: loop
+    prompt: {en: "What are the three phases of a game loop and what does each do?"}
+    guidance: {en: "Input (read controls), update (change game state/physics/logic), render (draw the current state) — repeated every frame."}
+  - id: delta
+    prompt: {en: "Why multiply movement by delta time?"}
+    guidance: {en: "So speed is constant across fast and slow machines; without it, movement speed would depend on frame rate."}
+  - id: state
+    prompt: {en: "Why think of a game as state changing over time?"}
+    guidance: {en: "Everything the player sees is the current state drawn each frame; understanding this makes logic and debugging clear."}
+rubric:
+  en:
+    - "Canvas + requestAnimationFrame loop built from scratch"
+    - "Input moves a shape; update uses delta time"
+    - "Speed constant regardless of frame rate"
+    - "Loop committed with input/update/render note"
+licence: CC-BY-SA-4.0

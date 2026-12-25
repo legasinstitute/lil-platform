@@ -1,0 +1,26 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Learn Godot's core model by building and running a simple scene: a node with a GDScript that
+    moves on input, saved as a reusable scene, with a note explaining nodes versus scenes.
+deliverable:
+  en: >-
+    A committed Godot project with a working, scripted, reusable scene and a clear note on the
+    node/scene model. Portfolio piece #7.
+questions:
+  - id: node
+    prompt: {en: "What is a node in Godot and how do nodes make a game?"}
+    guidance: {en: "A node is a single element (sprite, collision shape, camera, script); nodes form trees that compose into game objects and scenes."}
+  - id: scene
+    prompt: {en: "What is a scene and why is it powerful?"}
+    guidance: {en: "A saved, reusable node tree (player, enemy, level); composing games from small reusable scenes keeps them modular and maintainable."}
+  - id: why
+    prompt: {en: "Why move to an engine after hand-coding the fundamentals?"}
+    guidance: {en: "The engine handles plumbing (rendering, input, physics) so you build faster, while your fundamentals let you understand and control what it does."}
+rubric:
+  en:
+    - "Godot installed; editor navigated"
+    - "Scene with a node and a movement GDScript runs"
+    - "Saved as a reusable scene"
+    - "Nodes-vs-scenes note; project committed"
+licence: CC-BY-SA-4.0

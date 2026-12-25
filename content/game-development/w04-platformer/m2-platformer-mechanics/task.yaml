@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build the core mechanics of a platformer in Godot — solid and moving platforms, hazards,
+    collectibles (via signals), a goal, with correct collision layers/masks and checkpoints —
+    assembled into a short, genuinely playable level.
+deliverable:
+  en: >-
+    A committed, playable platformer level with physics-based platforms, hazards, collectibles,
+    a goal and checkpoints. Portfolio piece #11.
+questions:
+  - id: layers
+    prompt: {en: "What do collision layers and masks do, and why do they matter?"}
+    guidance: {en: "They decide what collides with what (player/world/hazards/pickups); getting them right fixes most platformer collision bugs."}
+  - id: respond
+    prompt: {en: "What turns movement into a platformer?"}
+    guidance: {en: "A world that responds — platforms to stand on, hazards that punish, collectibles and a goal — built on the engine's 2D physics."}
+  - id: checkpoint
+    prompt: {en: "Why add checkpoints/respawn?"}
+    guidance: {en: "So a hazard sends the player back to a fair point, not the start; it respects the player's time and keeps the game enjoyable."}
+rubric:
+  en:
+    - "Platforms (solid + moving), hazards, collectibles, goal built"
+    - "Collision layers/masks set correctly"
+    - "Short playable level assembled"
+    - "Checkpoints/respawn added; level committed"
+licence: CC-BY-SA-4.0

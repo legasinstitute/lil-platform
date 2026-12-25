@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — 2D movement", url: "https://docs.godotengine.org/en/stable/tutorials/2d/2d_movement.html", note: "Character movement."}
+  - {title: "Swink — Game Feel", url: "https://www.gamedeveloper.com/design/game-feel-the-secret-ingredient", note: "The feel of control."}
+  - {title: "GMTK — Platformer movement (concept)", url: "https://www.youtube.com/@GMTK", note: "Jump tricks like coyote time."}

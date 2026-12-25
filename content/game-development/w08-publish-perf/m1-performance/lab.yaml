@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "A performance problem identified"
+  - "Profiled to find the real bottleneck (not guessed)"
+  - "Biggest bottleneck fixed; improvement measured"
+  - "Before/after frame data and browser test; committed"
+rubric:
+  - {criterion: "A performance problem identified", weight: 25}
+  - {criterion: "Profiled to find the real bottleneck (not guessed)", weight: 25}
+  - {criterion: "Biggest bottleneck fixed; improvement measured", weight: 25}
+  - {criterion: "Before/after frame data and browser test; committed", weight: 25}

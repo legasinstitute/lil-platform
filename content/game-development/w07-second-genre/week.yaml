@@ -1,0 +1,5 @@
+id: w07-second-genre
+title: {en: "W7 A second genre: top-down game (weeks 13-14)"}
+missions: [m1-topdown, m2-enemy-ai, m3-second-game]
+check: week-check.yaml
+module_proof: true

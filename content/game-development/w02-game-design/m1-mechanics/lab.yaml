@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Core mechanic and core loop identified"
+  - "Feel analysed (feedback, control, pacing, choices)"
+  - "A concrete design lesson extracted"
+  - "Analysis committed"
+rubric:
+  - {criterion: "Core mechanic and core loop identified", weight: 25}
+  - {criterion: "Feel analysed (feedback, control, pacing, choices)", weight: 25}
+  - {criterion: "A concrete design lesson extracted", weight: 25}
+  - {criterion: "Analysis committed", weight: 25}

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Prototype only the core loop of your designed game with placeholder art, playtest it
+    honestly (ideally with another person), and iterate the mechanic until it's fun — or prove
+    it isn't — documenting what you learned and changed.
+deliverable:
+  en: >-
+    A committed core-loop prototype with a playtest-and-iteration note showing you tested the
+    fun early and acted on it. Portfolio piece #6.
+questions:
+  - id: riskiest
+    prompt: {en: "What assumption does a prototype test, and why that one?"}
+    guidance: {en: "'Is this fun?' — the riskiest assumption; if the core isn't fun, no amount of art or content saves it, so test it first and cheaply."}
+  - id: placeholder
+    prompt: {en: "Why prototype with placeholder art?"}
+    guidance: {en: "To test the mechanic, not the art, with the least work; boxes let you find (or miss) the fun fast and change course cheaply."}
+  - id: iterate
+    prompt: {en: "What do you do if the prototype isn't fun?"}
+    guidance: {en: "Change the mechanic now, while it's cheap — before investing in art and levels — or abandon it; that's the whole value of prototyping."}
+rubric:
+  en:
+    - "Core loop prototyped with placeholder art"
+    - "Playtested honestly (ideally with another person)"
+    - "Iterated based on whether it's fun"
+    - "Learnings and changes documented; prototype committed"
+licence: CC-BY-SA-4.0

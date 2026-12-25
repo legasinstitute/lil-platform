@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone game to a showcase/studio audience: a live demo, the design
+    thinking (core loop, fun, scoping, difficulty curve), key technical decisions, playtesting
+    and polish, honest limits and a roadmap — with robust answers to hard questions and a
+    written postmortem.
+deliverable:
+  en: >-
+    A committed presentation and written postmortem, plus a delivered or recorded defence,
+    covering the demo, design, technical decisions, playtesting, limits and roadmap, with
+    prepared answers to hard questions. Capstone deliverable, part 2.
+questions:
+  - id: demo
+    prompt: {en: "Why lead with a live demo?"}
+    guidance: {en: "The game should speak for itself first; a demo shows the fun and craft before you explain the thinking behind it."}
+  - id: defend
+    prompt: {en: "How do you defend a design decision or a cut?"}
+    guidance: {en: "With your reasoning — why it serves the core experience or scope — and evidence from playtesting; owning your choices shows design maturity."}
+  - id: reflect
+    prompt: {en: "Why a postmortem with 'what I'd do differently'?"}
+    guidance: {en: "Honest reflection turns the project into durable learning and signals a developer who grows — valued far beyond the single game."}
+rubric:
+  en:
+    - "Presentation and postmortem cover demo, design, technical decisions, playtesting, limits, roadmap"
+    - "Pitched for a showcase/studio audience"
+    - "Robust prepared answers (design choices, cuts, scaling)"
+    - "Honest limits and self-reflection; delivered and committed"
+licence: CC-BY-SA-4.0

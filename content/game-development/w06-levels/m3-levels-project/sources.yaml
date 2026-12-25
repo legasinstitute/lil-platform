@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — Using TileMaps", url: "https://docs.godotengine.org/en/stable/tutorials/2d/using_tilemaps.html", note: "Building levels."}
+  - {title: "Schell — The Art of Game Design", url: "https://schellgames.com/art-of-game-design", note: "Level pacing."}
+  - {title: "GMTK — Level design (concept)", url: "https://www.youtube.com/@GMTK", note: "Teaching through levels."}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Schell — The Art of Game Design (playtesting)", url: "https://schellgames.com/art-of-game-design", note: "Playtesting well."}
+  - {title: "Godot — Exporting for the web", url: "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html", note: "Publishing the polished build."}
+  - {title: "GDC — Polish talks", url: "https://www.gdcvault.com/", note: "Reaching finished."}

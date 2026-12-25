@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Core loop prototyped with placeholder art"
+  - "Playtested honestly (ideally with another person)"
+  - "Iterated based on whether it's fun"
+  - "Learnings and changes documented; prototype committed"
+rubric:
+  - {criterion: "Core loop prototyped with placeholder art", weight: 25}
+  - {criterion: "Playtested honestly (ideally with another person)", weight: 25}
+  - {criterion: "Iterated based on whether it's fun", weight: 25}
+  - {criterion: "Learnings and changes documented; prototype committed", weight: 25}

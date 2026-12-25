@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a level using Godot tilemaps: create a TileSet with collision and tile properties,
+    paint a TileMap level, and iterate on the layout quickly — with at least one decorative
+    background layer for depth.
+deliverable:
+  en: >-
+    A committed tilemap-based level with collision, built and iterated efficiently, with a
+    background layer. Portfolio piece #16.
+questions:
+  - id: tilemap
+    prompt: {en: "What is a tilemap and why is it the standard for 2D levels?"}
+    guidance: {en: "A grid painted from reusable tiles with baked-in collision/properties; it builds worlds far faster and more flexibly than hand-placing objects."}
+  - id: iterate
+    prompt: {en: "How do tilemaps help level design, not just efficiency?"}
+    guidance: {en: "You can change a layout in minutes, so you can iterate toward a good level — where much of a platformer's quality lives."}
+  - id: layers
+    prompt: {en: "Why use multiple tile layers?"}
+    guidance: {en: "To separate collidable terrain from decoration/background, adding visual depth without affecting gameplay collision."}
+rubric:
+  en:
+    - "TileSet with collision and properties created"
+    - "Level painted with a TileMap"
+    - "Layout iterated to improve it"
+    - "Background/decoration layer added; level committed"
+licence: CC-BY-SA-4.0

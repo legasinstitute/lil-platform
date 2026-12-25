@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — Saving games", url: "https://docs.godotengine.org/en/stable/tutorials/io/saving_games.html", note: "Save/load in Godot."}
+  - {title: "Godot — Data paths (user://)", url: "https://docs.godotengine.org/en/stable/tutorials/io/data_paths.html", note: "Where saves live."}
+  - {title: "MDN — JSON", url: "https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON", note: "Serialising data."}

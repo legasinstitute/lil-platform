@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MDN — Game development", url: "https://developer.mozilla.org/en-US/docs/Games", note: "Web game fundamentals."}
+  - {title: "MDN — requestAnimationFrame", url: "https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame", note: "The frame driver."}
+  - {title: "Nystrom — Game Programming Patterns: Game Loop", url: "https://gameprogrammingpatterns.com/game-loop.html", note: "The loop in depth."}

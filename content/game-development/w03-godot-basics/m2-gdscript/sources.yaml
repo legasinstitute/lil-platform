@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — GDScript basics", url: "https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_basics.html", note: "The language."}
+  - {title: "Godot — Signals", url: "https://docs.godotengine.org/en/stable/getting_started/step_by_step/signals.html", note: "Decoupled communication."}
+  - {title: "Godot — Instancing", url: "https://docs.godotengine.org/en/stable/getting_started/step_by_step/instancing.html", note: "Runtime scenes."}

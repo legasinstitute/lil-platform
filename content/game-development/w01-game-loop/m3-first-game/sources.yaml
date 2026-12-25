@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "itch.io — Uploading HTML5 games", url: "https://itch.io/docs/creators/html5", note: "Publishing web games."}
+  - {title: "MDN — Web Storage (localStorage)", url: "https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API", note: "Persisting a high score."}
+  - {title: "MDN — Publishing games", url: "https://developer.mozilla.org/en-US/docs/Games/Publishing_games", note: "Getting a game out."}

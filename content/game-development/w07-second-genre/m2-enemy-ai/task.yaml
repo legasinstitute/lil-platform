@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Implement a state-machine enemy (patrol, chase, attack, return) with telegraphed, fair
+    attacks, and design a challenging-but-fair encounter around it, with a note on the states
+    and why the encounter is fair.
+deliverable:
+  en: >-
+    A committed enemy with a working state-machine AI and a fair, fun encounter, plus a second
+    enemy type. Portfolio piece #20.
+questions:
+  - id: statemachine
+    prompt: {en: "Why use a state machine for enemy AI?"}
+    guidance: {en: "Clear states (patrol/chase/attack/return) and transitions make enemies feel purposeful and are easy to build and debug — no ML needed."}
+  - id: fair
+    prompt: {en: "What makes an encounter fair?"}
+    guidance: {en: "Telegraphed attacks, reaction time and no cheap deaths — the player can win with skill, which makes victory feel earned."}
+  - id: alive
+    prompt: {en: "Why do enemies matter so much?"}
+    guidance: {en: "They turn a static world into one that fights back; good enemies are where combat games live or die."}
+rubric:
+  en:
+    - "Enemy with a patrol/chase/attack/return state machine"
+    - "Attacks telegraphed and fair to react to"
+    - "A challenging-but-fair encounter designed"
+    - "Second enemy type added; states/fairness note committed"
+licence: CC-BY-SA-4.0

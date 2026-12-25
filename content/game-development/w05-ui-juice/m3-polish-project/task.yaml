@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Polish one of your games to a genuinely finished bar — full UI, audio, juice, no obvious
+    rough edges — then playtest it (watch someone play without helping), fix what the test
+    revealed, and publish the result.
+deliverable:
+  en: >-
+    A committed, playtested, finished-feeling published game with a note on what you polished
+    and what the playtest changed. Portfolio piece #15.
+questions:
+  - id: finished
+    prompt: {en: "What does a 'finished' bar actually mean?"}
+    guidance: {en: "Proper UI, good sound, satisfying feel, no obvious rough edges, and a new player can enjoy it without explanation."}
+  - id: playtest
+    prompt: {en: "Why watch someone play without helping?"}
+    guidance: {en: "Their stumbles reveal what's confusing or rough that you're blind to; helping hides the exact problems you need to fix."}
+  - id: stopat
+    prompt: {en: "Why not stop at 'it works'?"}
+    guidance: {en: "Working isn't finished; polish and playtesting are what make a game enjoyable and portfolio-worthy — and most people skip them."}
+rubric:
+  en:
+    - "Game brought to a finished bar (UI, audio, juice, no rough edges)"
+    - "Playtested by watching someone play without helping"
+    - "Issues the playtest revealed fixed"
+    - "Polished game published; 'what I polished' note committed"
+licence: CC-BY-SA-4.0

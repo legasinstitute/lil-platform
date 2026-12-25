@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a complete game in a new genre (top-down shooter/survival/adventure) with enemies,
+    progression or waves, UI and juice, a clear goal and challenge curve, and publish it live
+    and playable — with one standout memorable feature.
+deliverable:
+  en: >-
+    A committed, finished, live-published second-genre game demonstrating range beyond your
+    platformer, with a standout feature. Portfolio piece #21 — your third shipped game.
+questions:
+  - id: range
+    prompt: {en: "Why build a complete game in a second genre?"}
+    guidance: {en: "It proves your skills are general and transferable — you can build what a game needs, not just repeat one genre — which is real developer range."}
+  - id: bring
+    prompt: {en: "What does this game bring together?"}
+    guidance: {en: "Movement, entity management, enemy AI, UI, audio/juice and saving/scoring — the whole course so far, in a new context."}
+  - id: standout
+    prompt: {en: "Why add a standout feature?"}
+    guidance: {en: "A memorable element (boss, special weapon, twist) gives the game identity and gives players something to talk about — polish beyond the baseline."}
+rubric:
+  en:
+    - "Complete new-genre game with enemies, progression/waves, UI, juice"
+    - "Clear goal and challenge curve; feels good"
+    - "Published live and playable"
+    - "Standout memorable feature; project committed and link shared"
+licence: CC-BY-SA-4.0

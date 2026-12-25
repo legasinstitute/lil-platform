@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Game brought to a finished bar (UI, audio, juice, no rough edges)"
+  - "Playtested by watching someone play without helping"
+  - "Issues the playtest revealed fixed"
+  - "Polished game published; 'what I polished' note committed"
+rubric:
+  - {criterion: "Game brought to a finished bar (UI, audio, juice, no rough edges)", weight: 25}
+  - {criterion: "Playtested by watching someone play without helping", weight: 25}
+  - {criterion: "Issues the playtest revealed fixed", weight: 25}
+  - {criterion: "Polished game published; 'what I polished' note committed", weight: 25}

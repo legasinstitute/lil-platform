@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — Using CharacterBody2D", url: "https://docs.godotengine.org/en/stable/tutorials/physics/using_character_body_2d.html", note: "Platformer physics."}
+  - {title: "Godot — Physics layers and masks", url: "https://docs.godotengine.org/en/stable/tutorials/physics/physics_introduction.html", note: "Collision control."}
+  - {title: "Godot — Your first 2D game", url: "https://docs.godotengine.org/en/stable/getting_started/first_2d_game/", note: "Mechanics end to end."}

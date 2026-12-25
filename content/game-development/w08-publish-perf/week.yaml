@@ -1,0 +1,5 @@
+id: w08-publish-perf
+title: {en: "W8 Publishing, performance and playtesting (weeks 15-16)"}
+missions: [m1-performance, m2-publish-playtest, m3-publish-project]
+check: week-check.yaml
+module_proof: true

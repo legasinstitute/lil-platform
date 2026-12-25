@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build the full UI layer for your game in Godot — title/main menu, in-game HUD, pause menu,
+    win/lose screens — with clean scene transitions, a readable unobtrusive HUD, and UI that
+    scales to different window sizes.
+deliverable:
+  en: >-
+    A committed game with a complete, clean, responsive UI layer (menu, HUD, pause, win/lose)
+    and smooth transitions. Portfolio piece #13.
+questions:
+  - id: hud
+    prompt: {en: "What makes a good in-game HUD?"}
+    guidance: {en: "Shows what the player needs (score/health/lives) clearly but unobtrusively, so it informs without cluttering the screen or distracting from play."}
+  - id: transitions
+    prompt: {en: "Why manage scene transitions carefully?"}
+    guidance: {en: "Clean transitions between menu/play/pause/game-over make the game feel finished; abrupt or broken ones feel like a prototype."}
+  - id: scale
+    prompt: {en: "Why make UI scale with window size?"}
+    guidance: {en: "So it looks right at any size (small window or full-screen), using anchors rather than fixed positions that break on resize."}
+rubric:
+  en:
+    - "Title menu, HUD, pause menu and win/lose screens built"
+    - "Clean transitions between scenes"
+    - "HUD readable and unobtrusive"
+    - "UI scales to window size; game committed"
+licence: CC-BY-SA-4.0

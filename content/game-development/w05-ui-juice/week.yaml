@@ -1,0 +1,5 @@
+id: w05-ui-juice
+title: {en: "W5 Game UI, audio and juice (weeks 9-10)"}
+missions: [m1-ui-menus, m2-audio-juice, m3-polish-project]
+check: week-check.yaml
+module_proof: true

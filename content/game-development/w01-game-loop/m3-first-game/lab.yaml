@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete game with title, scoring, win/lose, restart"
+  - "Polished to feel finished"
+  - "Published live and playable in a browser"
+  - "Persistent high score; source committed and link shared"
+rubric:
+  - {criterion: "Complete game with title, scoring, win/lose, restart", weight: 25}
+  - {criterion: "Polished to feel finished", weight: 25}
+  - {criterion: "Published live and playable in a browser", weight: 25}
+  - {criterion: "Persistent high score; source committed and link shared", weight: 25}

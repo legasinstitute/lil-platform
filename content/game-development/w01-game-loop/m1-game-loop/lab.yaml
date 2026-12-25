@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Canvas + requestAnimationFrame loop built from scratch"
+  - "Input moves a shape; update uses delta time"
+  - "Speed constant regardless of frame rate"
+  - "Loop committed with input/update/render note"
+rubric:
+  - {criterion: "Canvas + requestAnimationFrame loop built from scratch", weight: 25}
+  - {criterion: "Input moves a shape; update uses delta time", weight: 25}
+  - {criterion: "Speed constant regardless of frame rate", weight: 25}
+  - {criterion: "Loop committed with input/update/render note", weight: 25}

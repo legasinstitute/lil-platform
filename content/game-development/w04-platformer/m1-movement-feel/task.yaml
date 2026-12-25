@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build responsive 2D character movement (run and jump) in Godot and tune it to feel great —
+    acceleration/deceleration, a well-shaped jump, coyote time and jump buffering — with a note
+    on what you tuned and why.
+deliverable:
+  en: >-
+    A committed Godot movement demo that feels tight and fair (with coyote time and jump
+    buffering), plus a note on the tuning. Portfolio piece #10.
+questions:
+  - id: feel
+    prompt: {en: "Why is movement feel so important, and is it tunable?"}
+    guidance: {en: "It's the first thing players judge and the core of 'game feel'; it's highly tunable through acceleration, jump shaping and forgiveness tricks."}
+  - id: coyote
+    prompt: {en: "What are coyote time and jump buffering and why add them?"}
+    guidance: {en: "Coyote time lets you jump just after leaving a ledge; buffering fires a jump pressed just before landing — both make controls feel fair and responsive."}
+  - id: tune
+    prompt: {en: "How do you tune movement feel?"}
+    guidance: {en: "By playing it constantly and adjusting values until it feels right — feel is judged by hand, not by numbers alone."}
+rubric:
+  en:
+    - "Responsive run-and-jump movement implemented"
+    - "Acceleration, gravity and jump tuned by feel"
+    - "Coyote time and jump buffering added"
+    - "Tuning note written; demo committed"
+licence: CC-BY-SA-4.0

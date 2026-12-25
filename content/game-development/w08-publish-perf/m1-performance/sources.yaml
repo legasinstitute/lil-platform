@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Godot — Optimization", url: "https://docs.godotengine.org/en/stable/tutorials/performance/index.html", note: "Profiling and optimising."}
+  - {title: "Godot — Using the profiler", url: "https://docs.godotengine.org/en/stable/tutorials/scripting/debug/the_profiler.html", note: "Measuring frame time."}
+  - {title: "Nystrom — Game Programming Patterns: Optimization", url: "https://gameprogrammingpatterns.com/", note: "Perf patterns."}

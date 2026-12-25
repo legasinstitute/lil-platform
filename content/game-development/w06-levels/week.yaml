@@ -1,0 +1,5 @@
+id: w06-levels
+title: {en: "W6 Tilemaps, level design and saving (weeks 11-12)"}
+missions: [m1-tilemaps, m2-save-progress, m3-levels-project]
+check: week-check.yaml
+module_proof: true

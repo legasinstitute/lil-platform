@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete small Godot game (title/play/win-lose/restart)"
+  - "Built from scenes, scripts and signals"
+  - "Exported to HTML5 and published live and playable"
+  - "Persisted setting; project committed and link shared"
+rubric:
+  - {criterion: "Complete small Godot game (title/play/win-lose/restart)", weight: 25}
+  - {criterion: "Built from scenes, scripts and signals", weight: 25}
+  - {criterion: "Exported to HTML5 and published live and playable", weight: 25}
+  - {criterion: "Persisted setting; project committed and link shared", weight: 25}

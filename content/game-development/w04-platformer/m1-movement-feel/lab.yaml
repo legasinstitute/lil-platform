@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Responsive run-and-jump movement implemented"
+  - "Acceleration, gravity and jump tuned by feel"
+  - "Coyote time and jump buffering added"
+  - "Tuning note written; demo committed"
+rubric:
+  - {criterion: "Responsive run-and-jump movement implemented", weight: 25}
+  - {criterion: "Acceleration, gravity and jump tuned by feel", weight: 25}
+  - {criterion: "Coyote time and jump buffering added", weight: 25}
+  - {criterion: "Tuning note written; demo committed", weight: 25}

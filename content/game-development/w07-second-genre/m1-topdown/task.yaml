@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build the core of a top-down game: eight-directional/analog movement, aiming, and runtime
+    spawning and cleanup of many entities (enemies, projectiles), into a basic playable scene —
+    with a note on what transferred from the platformer.
+deliverable:
+  en: >-
+    A committed playable top-down scene with movement, aiming and managed entities, plus a note
+    on transferred vs new skills. Portfolio piece #19.
+questions:
+  - id: transfer
+    prompt: {en: "What transfers from a platformer to a top-down game?"}
+    guidance: {en: "The fundamentals — game loop, input, physics, signals, instancing — rearranged; the genre differs but the core skills are the same."}
+  - id: entities
+    prompt: {en: "Why is managing many entities the new challenge?"}
+    guidance: {en: "Spawning and cleaning up many enemies/projectiles efficiently (on death or off-screen) prevents leaks and slowdown — a key, widely-useful pattern."}
+  - id: prove
+    prompt: {en: "Why does building a second genre matter?"}
+    guidance: {en: "It proves your fundamentals are real and transferable, not a memorised single tutorial — the mark of a genuine developer."}
+rubric:
+  en:
+    - "Top-down movement and aiming built"
+    - "Many entities spawned and cleaned up properly"
+    - "Basic playable top-down scene"
+    - "Transfer note written; committed"
+licence: CC-BY-SA-4.0
