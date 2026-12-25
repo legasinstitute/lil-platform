@@ -1,0 +1,31 @@
+# Hands-on graded task (course project). Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Run a real online-safety check-up for a family or a small business, with their consent. Using the
+    checklist, assess accounts, scams awareness, devices, privacy and recovery. Never ask for or record
+    their passwords or PINs — they type, you guide. Do the high-impact, low-effort fixes on the spot
+    (e.g. WhatsApp two-step verification, a SIM PIN, screen lock). Write an ANONYMISED one-page plan
+    (Family A / Shop B — no names, numbers or addresses) with the gaps ranked by impact and effort and
+    the next three actions. Then deliver a five-minute explainer in plain language, on their own device.
+deliverable:
+  en: >-
+    The anonymised one-page safety plan (assessment + prioritised actions + the three key messages) and
+    a short note of what you fixed on the spot and how the five-minute explainer went. Save in
+    Documents/LIL. This is your Online Safety portfolio piece.
+questions:
+  - id: consent
+    prompt: {en: "How did you handle consent and privacy, and why do you never write down their passwords or PINs?"}
+    guidance: {en: "Asked permission before looking; they type secrets, you guide; plan anonymised. Recording PINs/passwords would itself be a risk and breaks trust/data-protection norms."}
+  - id: prioritise
+    prompt: {en: "Which fixes did you do on the spot and why those first (impact vs effort)?"}
+    guidance: {en: "High-impact, low-effort wins first (WhatsApp 2SV, SIM PIN, screen lock, MFA on email); shows prioritisation, not a 30-item lecture."}
+  - id: explainer
+    prompt: {en: "What were your three plain-language messages, and why three rather than thirty?"}
+    guidance: {en: "Three memorable rules (e.g. 'never share a code', 'check money in the app not the SMS', 'lock your phone'); people follow a short plan, not a long one."}
+rubric:
+  en:
+    - "Assessment covers accounts, scams, devices, privacy, recovery; consent respected; no secrets recorded"
+    - "High-impact low-effort fixes done on the spot"
+    - "Anonymised one-page plan with impact/effort prioritisation and next actions"
+    - "Five-minute explainer is three clear messages, shown on their device"
+licence: CC-BY-SA-4.0

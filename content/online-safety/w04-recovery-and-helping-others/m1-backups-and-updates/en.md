@@ -57,6 +57,10 @@ A shop owner says: "If ransomware hits, I'll just pay." Give him two reasons tha
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: set up a working backup for your phone and laptop (one copy offline), confirm auto-updates everywhere including the router, test a restore, and explain why offline backups + updates defeat ransomware.
+
 ## Workplace note
 
 Organisations protect against ransomware with offline or immutable backups, tested restores, fast patching, MFA on remote access and limited admin rights. Many will not pay ransoms, and paying sanctioned groups can be illegal in some countries.

@@ -59,6 +59,10 @@ The owner says he is too busy for any of this. Write the single 60-second fix yo
 
 Answer the questions in this Mission's check, then the course final check.
 
+## Task
+
+Complete the graded task (course project): with consent, assess a real family or small business against the safety checklist, do the high-impact low-effort fixes on the spot, write an anonymised prioritised safety plan, and deliver the five-minute explainer in plain language.
+
 ## Workplace note
 
 This is how security awareness programmes work in organisations: assess, prioritise, fix the biggest risks, and teach a few clear habits, then measure whether behaviour changed. Being able to explain security simply is a valued skill in every IT and security role.
