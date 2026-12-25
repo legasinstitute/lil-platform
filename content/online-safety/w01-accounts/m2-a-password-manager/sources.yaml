@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "winget ID KeePassXCTeam.KeePassXC; KeePassXC 2.7 menu names; Bitwarden free tier features."
+references:
+  - {title: "KeePassXC — documentation", url: "https://keepassxc.org/docs/", note: "Offline, open-source password manager; the vault is a single encrypted .kdbx file."}
+  - {title: "Bitwarden — help center", url: "https://bitwarden.com/help/", note: "Open-source, end-to-end encrypted manager with sync and organisation (shared) vaults."}
+  - {title: "NCSC (UK) — Password managers: how they help you stay secure", url: "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/password-managers", note: "Why a manager (unique generated passwords, autofill only on the real site) improves security."}

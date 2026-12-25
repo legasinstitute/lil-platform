@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Put a second factor on the accounts that matter. On at least two important accounts (email first),
+    turn on app-based MFA (TOTP via Aegis/2FAS/Authenticator, or your password manager's TOTP) or a
+    PASSKEY where offered — not SMS if a better option exists. Save the recovery codes the way you'd
+    treat your master passphrase. Set a SIM PIN on your phone. Then test it: sign out and back in, and
+    confirm the account asks for the second factor.
+deliverable:
+  en: >-
+    A short record: which accounts now have which second factor (app/passkey), that recovery codes are
+    stored safely (where, not the codes themselves), the SIM PIN is set, and your successful sign-in
+    test. Save in Documents/LIL.
+questions:
+  - id: why
+    prompt: {en: "Why does MFA stop most account takeovers even when your password has leaked, and roughly how big is that effect?"}
+    guidance: {en: "A leaked password is only one factor; the attacker still lacks the phone/passkey. Industry data (Microsoft) shows the large majority of compromised accounts had no MFA and MFA blocks the vast majority of automated attacks."}
+  - id: sms
+    prompt: {en: "Why did you prefer an authenticator app or passkey over SMS, and what is a SIM swap?"}
+    guidance: {en: "SMS can be intercepted or stolen via SIM swap (attacker moves your number to their SIM); app codes/passkeys don't travel over the phone network. Passkeys also can't be phished."}
+  - id: recovery
+    prompt: {en: "What happens if you lose your phone, and how did your recovery-code handling prevent losing the account?"}
+    guidance: {en: "Without recovery codes, a lost phone can mean a lost account; codes stored safely (sealed/offline, like the master passphrase) restore access. Never approve a push you didn't start (MFA fatigue)."}
+rubric:
+  en:
+    - "App-based MFA or a passkey enabled on at least two important accounts"
+    - "Recovery codes stored safely; SIM PIN set"
+    - "Sign-in test confirms the second factor is enforced"
+    - "Answers show why MFA/passkeys work and why SMS is the weakest option"
+licence: CC-BY-SA-4.0
