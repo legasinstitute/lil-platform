@@ -1,0 +1,30 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Make the right connection choices and secure your own hotspot. Set up your phone's hotspot with
+    WPA2/WPA3, a passphrase, and a name that doesn't identify you; turn it off when unused. For a list
+    of tasks (reading news, mobile-money transfer, work email login, streaming), decide whether open
+    public Wi-Fi is acceptable or you'd switch to mobile data / your hotspot, and say why. Explain in
+    plain words what HTTPS protects on public Wi-Fi and what it does not, and how to spot an evil-twin
+    hotspot.
+deliverable:
+  en: >-
+    Your hotspot settings, your task-by-task connection decisions with reasons, and your short
+    'HTTPS protects / does not protect' and 'evil twin signs' notes. Save in Documents/LIL.
+questions:
+  - id: https
+    prompt: {en: "On public Wi-Fi, what can others on the same network see when you use an HTTPS site, and what is still exposed?"}
+    guidance: {en: "They can't read the content of HTTPS traffic; they can still see which sites you visit, and unencrypted sites/old apps and fake login pages remain risky."}
+  - id: eviltwin
+    prompt: {en: "What is an 'evil twin' hotspot, and what's your habit for joining Wi-Fi in a café or hotel?"}
+    guidance: {en: "A fake network named like the real one to harvest logins/push fakes; ask staff for the exact name, don't install anything a login page offers, and use mobile data for sensitive tasks."}
+  - id: vpn
+    prompt: {en: "Your org offers a VPN. What does it do on public Wi-Fi, and what does it NOT make safe?"}
+    guidance: {en: "A VPN hides your traffic from the local network; it does not make a dangerous/phishing website safe. Good for untrusted networks, not a cure-all."}
+rubric:
+  en:
+    - "Hotspot secured (WPA2/WPA3, passphrase, non-identifying name, off when unused)"
+    - "Sensible connection decisions (sensitive tasks off open Wi-Fi) with reasons"
+    - "Accurate account of what HTTPS does/does not protect"
+    - "Can describe an evil twin and a VPN's real (limited) benefit"
+licence: CC-BY-SA-4.0

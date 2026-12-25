@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "Facebook Privacy Check-up step names; boarding pass barcode risk wording."
+references:
+  - {title: "US FTC — Protecting your privacy on social media", url: "https://consumer.ftc.gov/articles/protect-your-personal-information-and-data", note: "Limit what you share; review audience and lookup settings."}
+  - {title: "NCSC (UK) — Social media: how to use it safely", url: "https://www.ncsc.gov.uk/guidance/social-media-how-to-use-it-safely", note: "Privacy settings, oversharing, and how posts fuel targeting."}
+  - {title: "CISA — Secure Our World: your digital footprint", url: "https://www.cisa.gov/secure-our-world", note: "What you post can enable scams and account-recovery attacks."}

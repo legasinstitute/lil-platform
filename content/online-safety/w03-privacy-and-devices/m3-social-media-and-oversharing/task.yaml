@@ -1,0 +1,29 @@
+# Hands-on graded task. Additive: the module keeps check.yaml.
+brief:
+  en: >-
+    Run a real privacy check-up on one of your social accounts. Set future posts to Friends (not
+    Public), limit past posts, restrict who can see your friends list / phone / email / birthday and
+    who can find you by phone or email, turn on tag review, and remove connected apps you no longer use.
+    Then write the short list of things people commonly post that quietly help attackers (scam fuel,
+    account-recovery answers, physical-risk and work information), with a safer alternative for each.
+deliverable:
+  en: >-
+    A before/after of what a stranger can see on your profile, the settings you changed, and your
+    'what not to post (and what to do instead)' list. Save in Documents/LIL.
+questions:
+  - id: recovery
+    prompt: {en: "Which common posts can answer account-recovery security questions, and how does that let someone take over an account?"}
+    guidance: {en: "Mother's maiden name, first school, pet's name, birthday are often public; attackers use them to pass recovery/reset checks. Avoid posting them (and prefer MFA over security questions)."}
+  - id: stranger
+    prompt: {en: "What could a stranger learn from your profile before your check-up, and what disappeared after?"}
+    guidance: {en: "Concrete facts (location, workplace, routine, family names) now hidden; shows the check-up changed real exposure, not just toggles."}
+  - id: timing
+    prompt: {en: "Why post holiday/travel photos after you're home, and what work content should never be posted?"}
+    guidance: {en: "Live 'away' posts signal an empty home/routine; never post screens, badges, documents, delivery schedules or office layout."}
+rubric:
+  en:
+    - "Privacy check-up actually run: audience, lookup, tagging, connected apps tightened"
+    - "Before/after shows reduced exposure to a stranger"
+    - "Oversharing list is correct (scam, recovery, physical, work) with safer alternatives"
+    - "Understands the link between public posts and account takeover / physical risk"
+licence: CC-BY-SA-4.0

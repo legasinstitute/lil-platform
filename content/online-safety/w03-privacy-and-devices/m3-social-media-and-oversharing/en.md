@@ -68,6 +68,10 @@ A colleague wants to post "Off to Dubai for 2 weeks! House is all mine when I'm 
 
 Answer the questions in this Mission's check.
 
+## Task
+
+Complete the graded task: run a real privacy check-up on one social account, show what a stranger can no longer learn, and list the posts/types of information that fuel scams and account-recovery attacks.
+
 ## Workplace note
 
 Many companies have a social media policy: what staff may post about work, who may speak for the company, and what must never be shared (customer data, internal documents, security details). Attackers research staff on LinkedIn and Facebook before targeted phishing; less public detail means harder attacks.

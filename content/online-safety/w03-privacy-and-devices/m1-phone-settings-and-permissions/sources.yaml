@@ -1,4 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing.
-verify:
-  - "Android 14/15 and iOS 18 menu names (Permission manager, Privacy dashboard, Special app access, Safety Check)."
+references:
+  - {title: "Google — Control app permissions on Android", url: "https://support.google.com/android/answer/9431959", note: "Permission manager; grant least access; 'only while using' location."}
+  - {title: "Apple — Control access to information in apps (iPhone)", url: "https://support.apple.com/guide/iphone/control-access-to-information-in-apps-iph251e92810/ios", note: "Review and limit per-app permissions and tracking."}
+  - {title: "CISA — Secure Our World: mobile device security / app permissions", url: "https://www.cisa.gov/secure-our-world", note: "Lock devices, update, install from official stores, review permissions."}
