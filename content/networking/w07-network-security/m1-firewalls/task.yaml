@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a default-deny nftables firewall policy on your virtual network that allows only
+    needed traffic (stateful established/related plus specific services), adds NAT for internal
+    hosts, logs drops, and is tested to confirm permitted traffic flows and everything else is
+    blocked.
+deliverable:
+  en: >-
+    A committed, tested nftables ruleset with default-deny, least-access allows, NAT and drop
+    logging, verified on the virtual network. Portfolio piece #19.
+questions:
+  - id: defaultdeny
+    prompt: {en: "Why is default-deny the right firewall posture?"}
+    guidance: {en: "You can't enumerate all bad traffic, but you can enumerate needed traffic; blocking all and allowing only what's needed is far safer than the reverse."}
+  - id: stateful
+    prompt: {en: "What does stateful filtering do for you?"}
+    guidance: {en: "It tracks connections so replies to allowed traffic are permitted automatically — you allow the connection, not every individual return packet."}
+  - id: nat
+    prompt: {en: "What does NAT achieve?"}
+    guidance: {en: "It lets many private hosts share one public address and hides the internal network, conserving addresses and reducing exposure."}
+rubric:
+  en:
+    - "Default-deny nftables policy written"
+    - "Only needed traffic allowed (stateful + specific services)"
+    - "NAT added for internal hosts; drops logged"
+    - "Tested: permitted flows, rest blocked; ruleset committed"
+licence: CC-BY-SA-4.0

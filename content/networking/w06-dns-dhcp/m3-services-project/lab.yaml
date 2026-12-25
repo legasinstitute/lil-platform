@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "DHCP and DNS delivered across the network (pools, zone, forwarding, reservations)"
+  - "Reliability/redundancy risk stated"
+  - "Operations documented (add host/record/reservation; troubleshoot)"
+  - "Troubleshooting checklist; configs and verification committed"
+rubric:
+  - {criterion: "DHCP and DNS delivered across the network (pools, zone, forwarding, reservations)", weight: 25}
+  - {criterion: "Reliability/redundancy risk stated", weight: 25}
+  - {criterion: "Operations documented (add host/record/reservation; troubleshoot)", weight: 25}
+  - {criterion: "Troubleshooting checklist; configs and verification committed", weight: 25}

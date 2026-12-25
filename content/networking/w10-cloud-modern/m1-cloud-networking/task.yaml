@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain cloud networking building blocks (VPC, subnets, route tables, gateways, security
+    groups), map each to the on-prem concept it mirrors, and design a basic cloud network
+    (public/private subnets, routing, default-deny security groups).
+deliverable:
+  en: >-
+    A committed basic cloud network design with each building block mapped to its on-prem
+    equivalent, plus an ease/risk note. Portfolio piece #28.
+questions:
+  - id: vpc
+    prompt: {en: "What is a VPC and what on-prem concept does it mirror?"}
+    guidance: {en: "A virtual private cloud — your private network in the cloud — mirroring an on-prem network, divided into subnets just the same."}
+  - id: map
+    prompt: {en: "How do cloud building blocks map to what you learned?"}
+    guidance: {en: "Subnets are subnets (addressing), route tables are routing, security groups/NACLs are firewalls (default-deny), gateways are internet/NAT — same ideas, software-defined."}
+  - id: sdn
+    prompt: {en: "What's the key difference in cloud networking?"}
+    guidance: {en: "It's software-defined and managed — configured via API/console, not cables — so it's fast to build but easy to misconfigure (e.g. an exposed security group)."}
+rubric:
+  en:
+    - "Cloud building blocks explained (VPC/subnets/routes/gateways/security groups)"
+    - "Each mapped to its on-prem equivalent"
+    - "Basic cloud network designed (public/private, routing, default-deny)"
+    - "Ease/risk note; design committed"
+licence: CC-BY-SA-4.0

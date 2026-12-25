@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Secure least-privilege remote access designed"
+  - "Built with WireGuard integrated into segmented, firewalled network"
+  - "Tested: legitimate access works and segmentation holds"
+  - "Setup, operations and containment rationale documented; committed"
+rubric:
+  - {criterion: "Secure least-privilege remote access designed", weight: 25}
+  - {criterion: "Built with WireGuard integrated into segmented, firewalled network", weight: 25}
+  - {criterion: "Tested: legitimate access works and segmentation holds", weight: 25}
+  - {criterion: "Setup, operations and containment rationale documented; committed", weight: 25}

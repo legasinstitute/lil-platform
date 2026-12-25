@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Kurose & Ross — Computer Networking (top-down)", url: "https://gaia.cs.umass.edu/kurose_ross/", note: "A standard networking text."}
+  - {title: "Cloudflare — What is the OSI model?", url: "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/", note: "Layered models."}
+  - {title: "IETF RFC 1122 — Host requirements", url: "https://www.rfc-editor.org/rfc/rfc1122", note: "The TCP/IP model."}

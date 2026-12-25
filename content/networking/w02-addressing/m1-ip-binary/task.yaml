@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate bit-level IP fluency: convert IPv4 addresses between decimal and binary by hand,
+    read CIDR prefixes to identify network and host portions, and derive network address,
+    broadcast and host count — checked with ipcalc.
+deliverable:
+  en: >-
+    A committed set of worked examples showing decimal/binary conversion, CIDR interpretation,
+    and derived network/broadcast/host values, verified with a tool. Portfolio piece #4.
+questions:
+  - id: cidr
+    prompt: {en: "What does a CIDR prefix like /24 mean?"}
+    guidance: {en: "The number of leading bits that are the network portion; the remaining bits identify hosts within that network."}
+  - id: binary
+    prompt: {en: "Why must you see addresses in binary to subnet?"}
+    guidance: {en: "The network/host boundary is a bit boundary; working in binary makes network, broadcast and host counts obvious rather than memorised."}
+  - id: derive
+    prompt: {en: "How do you derive the broadcast address and host count from a prefix?"}
+    guidance: {en: "Host bits all 1 = broadcast, all 0 = network; usable hosts = 2^(host bits) minus 2 (network and broadcast)."}
+rubric:
+  en:
+    - "Decimal/binary conversion done by hand"
+    - "Network and host portions identified from CIDR"
+    - "Network, broadcast and host count derived"
+    - "Verified with ipcalc; worked examples committed"
+licence: CC-BY-SA-4.0

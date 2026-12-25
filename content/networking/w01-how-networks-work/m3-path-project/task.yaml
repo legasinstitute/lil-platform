@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Investigate and document how traffic flows from a machine to a service: the local setup
+    (IP/subnet, gateway, DNS), the path across the internet with per-hop latency, and a
+    diagnosis of where latency comes from and whether anything is wrong — written clearly for a
+    colleague.
+deliverable:
+  en: >-
+    A committed, clear network investigation documenting the local picture, the path, and a
+    latency diagnosis understandable by a colleague. Portfolio piece #3.
+questions:
+  - id: local
+    prompt: {en: "What defines a machine's local network picture?"}
+    guidance: {en: "Its IP and subnet, default gateway, and DNS servers — the settings that determine how it reaches anything, revealed by commands like ip and resolvectl."}
+  - id: diagnose
+    prompt: {en: "How do you turn tool output into a diagnosis?"}
+    guidance: {en: "Combine local config and path data to say where latency comes from and whether any segment/hop is faulty — a conclusion, not raw numbers."}
+  - id: communicate
+    prompt: {en: "Why document a network investigation clearly for others?"}
+    guidance: {en: "So a colleague can understand the route and spot problems; an investigation only helps if its findings are legible, not just correct."}
+rubric:
+  en:
+    - "Local picture documented with the revealing commands"
+    - "Path mapped with per-hop latency"
+    - "Latency diagnosed; anomalies noted"
+    - "Written clearly for a colleague; committed"
+licence: CC-BY-SA-4.0

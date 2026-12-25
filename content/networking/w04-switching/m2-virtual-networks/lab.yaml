@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Multiple network namespaces (virtual hosts) created"
+  - "Connected via veth pairs and a bridge; addressed in a subnet"
+  - "Connectivity proven (ping) and traffic captured"
+  - "Reproducible build script and switching-mapping note committed"
+rubric:
+  - {criterion: "Multiple network namespaces (virtual hosts) created", weight: 25}
+  - {criterion: "Connected via veth pairs and a bridge; addressed in a subnet", weight: 25}
+  - {criterion: "Connectivity proven (ping) and traffic captured", weight: 25}
+  - {criterion: "Reproducible build script and switching-mapping note committed", weight: 25}

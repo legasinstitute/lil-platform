@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Tunnelling, encryption and authentication explained"
+  - "Remote-access and site-to-site use cases described"
+  - "What a VPN does and doesn't protect stated clearly"
+  - "Split/full-tunnel note; explainer committed"
+rubric:
+  - {criterion: "Tunnelling, encryption and authentication explained", weight: 25}
+  - {criterion: "Remote-access and site-to-site use cases described", weight: 25}
+  - {criterion: "What a VPN does and doesn't protect stated clearly", weight: 25}
+  - {criterion: "Split/full-tunnel note; explainer committed", weight: 25}

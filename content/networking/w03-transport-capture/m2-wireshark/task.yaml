@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Capture live traffic with Wireshark, filter to find and read a TCP handshake, a DNS
+    query/response and an HTTP request, and relate each packet's layers to the encapsulation
+    model — in an annotated report.
+deliverable:
+  en: >-
+    A committed annotated packet-analysis report capturing and correctly reading a TCP
+    handshake, DNS and HTTP, tied back to the layered model. Portfolio piece #8.
+questions:
+  - id: capture
+    prompt: {en: "Why is packet capture the 'ground truth' of networking?"}
+    guidance: {en: "It shows exactly what crossed the wire; when theory, docs or assumptions disagree, the capture is the authoritative reality."}
+  - id: filter
+    prompt: {en: "Why are filters essential in packet analysis?"}
+    guidance: {en: "Captures contain huge volumes; filtering by protocol/host/port finds the relevant packets instead of drowning in traffic."}
+  - id: layers
+    prompt: {en: "How do captured packets relate to encapsulation?"}
+    guidance: {en: "Each packet shows its nested layers (Ethernet/IP/TCP/app) — the encapsulation from the model made visible and verifiable."}
+rubric:
+  en:
+    - "Live traffic captured with Wireshark"
+    - "TCP handshake, DNS and HTTP found via filters"
+    - "Each packet's layers read and tied to the model"
+    - "Annotated report committed"
+licence: CC-BY-SA-4.0

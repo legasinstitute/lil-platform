@@ -1,0 +1,46 @@
+id: networking
+title: {en: "Networking"}
+entry: core
+weeks: 24
+owner: "Networking authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group's network — offices, warehouses, services — is slow, insecure and nobody fully understands it. Aminata Bangura, KFL's network engineer in Freetown, takes you on to build networking skills that are hands-on and real. Week by week you build and test actual networks — entirely in free software on one machine, using the same mechanisms real infrastructure uses — learning addressing, routing, switching, DNS and DHCP, firewalls and segmentation, VPNs, monitoring and cloud networking, until you design, build, secure, monitor and defend KFL's complete network."
+nice_work_roles: [Network Engineering, Network Operations, Infrastructure]
+welcome:
+  en: |-
+    Networking is the invisible foundation everything else runs on: no application, no cloud, no
+    security works without a network beneath it that is correctly addressed, routed, and
+    secured. This course teaches networking the way it actually has to be learned — hands-on, by
+    building and breaking and fixing real networks — not by memorising diagrams for an exam.
+
+    Over twenty-four weeks you join KFL's network team and build real networks in free software
+    on a single machine, using Linux network namespaces, veth and bridges — the very mechanisms
+    that power modern container networking — so every concept is something you construct and
+    test, not just read about. You start with how networks work and the essential tools, then IP
+    addressing and subnetting, the transport layer and packet analysis with Wireshark, switching
+    and virtual networks, routing, DNS and DHCP you run yourself, firewalls and segmentation
+    with nftables, VPNs with WireGuard, methodical troubleshooting and monitoring, and cloud and
+    modern networking. You finish by designing, building, securing, monitoring and defending
+    KFL's complete network.
+
+    How you learn: gentle at the start, harder each week, always by building and testing — with
+    real tools (ip, Wireshark, nftables, WireGuard, dnsmasq) on networks you construct yourself,
+    verify with captures and tests, and document. By the end you will have built, secured and
+    troubleshot real networks, and you will understand not just how to configure them but why
+    they work — which is what lets you design and fix networks you've never seen before.
+
+    Anyone can plug in a cable. Few can design an addressing scheme, route between networks,
+    segment for security, run the core services, and prove it all works. This course makes you
+    one of them. Let's build.
+outcomes:
+  en:
+    - "Explain how networks work layer by layer and analyse real traffic."
+    - "Design IP addressing schemes and subnet efficiently with VLSM."
+    - "Build and route real multi-subnet networks in software."
+    - "Run core services (DNS, DHCP) and secure networks with firewalls and segmentation."
+    - "Build secure remote access with VPNs."
+    - "Troubleshoot methodically and monitor network health."
+    - "Apply networking fundamentals to cloud and modern architectures."
+    - "Design, build, secure, monitor and defend a complete network."
+award: {en: "LIL Certificate: Networking"}

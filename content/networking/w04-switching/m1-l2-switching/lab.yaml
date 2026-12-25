@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "MAC addresses and switch learning/forwarding explained"
+  - "Broadcast domains and ARP explained"
+  - "L2 switching correctly contrasted with L3 routing"
+  - "ARP example included; explainer committed"
+rubric:
+  - {criterion: "MAC addresses and switch learning/forwarding explained", weight: 25}
+  - {criterion: "Broadcast domains and ARP explained", weight: 25}
+  - {criterion: "L2 switching correctly contrasted with L3 routing", weight: 25}
+  - {criterion: "ARP example included; explainer committed", weight: 25}

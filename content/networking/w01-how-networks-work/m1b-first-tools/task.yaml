@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use ping and traceroute to measure reachability, latency and the path to several
+    destinations, and interpret the results precisely — what's healthy, what indicates a
+    problem, and where the problem is — in a short report.
+deliverable:
+  en: >-
+    A committed diagnostic report using ping and traceroute with correct interpretation of
+    latency, loss and path, backed by raw output. Portfolio piece #2.
+questions:
+  - id: ping
+    prompt: {en: "What does ping tell you and what does latency/loss indicate?"}
+    guidance: {en: "Reachability and round-trip time; steady low latency is healthy, high latency or loss indicates congestion, distance or a failing link."}
+  - id: traceroute
+    prompt: {en: "What does traceroute reveal and how do you read it?"}
+    guidance: {en: "The hops (routers) on the path and latency to each; a spike at one hop that the rest inherit points to a bottleneck there."}
+  - id: localise
+    prompt: {en: "How do these tools help localise a problem?"}
+    guidance: {en: "Where latency rises or packets stop tells you which segment or hop is responsible, narrowing the fault from the whole path to one point."}
+rubric:
+  en:
+    - "ping used to test reachability, latency and loss"
+    - "traceroute used to map and read the path"
+    - "Results interpreted correctly (healthy vs problem, and where)"
+    - "Report with raw output committed"
+licence: CC-BY-SA-4.0

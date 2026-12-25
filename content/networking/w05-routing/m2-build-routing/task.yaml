@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a routed multi-subnet network with router namespaces (IP forwarding), configure routes
+    (including return routes), prove end-to-end reachability across subnets with ping and
+    traceroute, and fix a routing bug — delivered as a reproducible build script and config.
+deliverable:
+  en: >-
+    A committed, reproducible routed multi-subnet network with working cross-subnet
+    reachability, proven by traceroute, and a note on a routing bug fixed. Portfolio piece #14.
+questions:
+  - id: router
+    prompt: {en: "What makes a Linux host act as a router?"}
+    guidance: {en: "Enabling IP forwarding and giving it interfaces on multiple networks, so it forwards packets between them based on its routing table."}
+  - id: returnroute
+    prompt: {en: "Why is a missing return route such a common bug?"}
+    guidance: {en: "The request reaches the far host, but it has no route back to the source, so the reply never returns — connectivity fails in one direction silently."}
+  - id: verify
+    prompt: {en: "How do you verify routing end to end?"}
+    guidance: {en: "Ping across subnets for reachability and traceroute to confirm packets take the intended hops — proving the routes you configured actually work."}
+rubric:
+  en:
+    - "Multi-subnet topology with router namespaces (forwarding on)"
+    - "Routes configured including return routes"
+    - "End-to-end reachability proven (ping + traceroute)"
+    - "Build script/config committed with a fixed-bug note"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Cloudflare — What is load balancing?", url: "https://www.cloudflare.com/learning/performance/what-is-load-balancing/", note: "Load balancing."}
+  - {title: "NIST SP 800-207 — Zero Trust Architecture", url: "https://csrc.nist.gov/pubs/sp/800/207/final", note: "Zero trust."}
+  - {title: "Cloudflare — What is SDN?", url: "https://www.cloudflare.com/learning/network-layer/what-is-sdn/", note: "Software-defined networking."}

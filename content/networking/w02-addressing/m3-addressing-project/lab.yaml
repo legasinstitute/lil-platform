@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete scheme: private space, per-site and per-department VLSM"
+  - "Aggregatable and with room to grow"
+  - "Every subnet documented (purpose/network/range/gateway/broadcast)"
+  - "Correctness verified; structure justified; committed"
+rubric:
+  - {criterion: "Complete scheme: private space, per-site and per-department VLSM", weight: 25}
+  - {criterion: "Aggregatable and with room to grow", weight: 25}
+  - {criterion: "Every subnet documented (purpose/network/range/gateway/broadcast)", weight: 25}
+  - {criterion: "Correctness verified; structure justified; committed", weight: 25}

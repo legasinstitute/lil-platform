@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Diagnose a set of injected network faults at different layers (routing, DNS, firewall,
+    performance) methodically, using the right tool and localising each to a layer, and report
+    each with symptom, evidence, cause and fix — reflecting on which took longest and why.
+deliverable:
+  en: >-
+    A committed troubleshooting report diagnosing varied faults across layers, each with proving
+    evidence and a fix, plus reflection on your method. Portfolio piece #27.
+questions:
+  - id: variety
+    prompt: {en: "Why face faults at different layers?"}
+    guidance: {en: "Different faults (routing/DNS/firewall/performance) look different and need different tools; handling all shows general troubleshooting skill, not one memorised fix."}
+  - id: righttool
+    prompt: {en: "How do you choose the right tool for each fault?"}
+    guidance: {en: "By localising the symptom to a layer first, then using the tool that examines that layer (traceroute for routing, dig for DNS, drop logs for firewall, capture for loss)."}
+  - id: evidence
+    prompt: {en: "Why report evidence for each diagnosis?"}
+    guidance: {en: "Evidence proves the cause rather than asserting it, making the diagnosis trustworthy and the fix correct — the standard of professional troubleshooting."}
+rubric:
+  en:
+    - "Varied faults (routing/DNS/firewall/performance) diagnosed"
+    - "Each localised to a layer with the right tool"
+    - "Each reported with symptom, evidence, cause and fix"
+    - "Reflection on method; full report committed"
+licence: CC-BY-SA-4.0

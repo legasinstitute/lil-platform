@@ -1,0 +1,5 @@
+id: w05-routing
+title: {en: "W5 Routing (weeks 9-10)"}
+missions: [m1-routing-basics, m2-build-routing, m3-routing-project]
+check: week-check.yaml
+module_proof: true

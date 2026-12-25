@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "TCP vs UDP contrasted correctly (reliability/ordering/overhead/uses)"
+  - "Ports and sockets explained with common mappings"
+  - "Per-application protocol choices justified"
+  - "Explainer committed"
+rubric:
+  - {criterion: "TCP vs UDP contrasted correctly (reliability/ordering/overhead/uses)", weight: 25}
+  - {criterion: "Ports and sockets explained with common mappings", weight: 25}
+  - {criterion: "Per-application protocol choices justified", weight: 25}
+  - {criterion: "Explainer committed", weight: 25}

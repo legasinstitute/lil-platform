@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "AWS — VPC design", url: "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-example-scenarios.html", note: "Cloud network patterns."}
+  - {title: "AWS Well-Architected — Security pillar", url: "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html", note: "Secure cloud design."}
+  - {title: "Cloudflare — Load balancing", url: "https://www.cloudflare.com/learning/performance/what-is-load-balancing/", note: "Scaling the public tier."}

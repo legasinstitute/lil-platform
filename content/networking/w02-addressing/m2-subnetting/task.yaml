@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a VLSM addressing plan: carve an address block into subnets sized for a set of real
+    needs (KFL departments), allocating largest-first with no overlaps and minimal waste,
+    documenting each subnet's network, usable range and broadcast, and verifying correctness.
+deliverable:
+  en: >-
+    A committed, correct, efficient VLSM addressing plan with each subnet's
+    network/range/broadcast documented and verified for no overlaps. Portfolio piece #5.
+questions:
+  - id: vlsm
+    prompt: {en: "What is VLSM and why use it?"}
+    guidance: {en: "Variable-length subnet masking sizes each subnet to its need rather than making all equal — using address space efficiently instead of wastefully."}
+  - id: method
+    prompt: {en: "What's the method for allocating VLSM subnets?"}
+    guidance: {en: "Sort required subnets largest-first and give each the smallest block that fits, advancing so blocks don't overlap."}
+  - id: why
+    prompt: {en: "Why must the plan be exactly correct?"}
+    guidance: {en: "Overlaps and errors cause address conflicts and outages that are miserable to debug; addressing mistakes are costly and hard to spot."}
+rubric:
+  en:
+    - "Required subnet sizes allocated with VLSM, largest-first"
+    - "Each subnet's network, usable range and broadcast documented"
+    - "No overlaps; waste minimised and verified"
+    - "Growth note; addressing plan committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Secure your KFL virtual network by applying your zone design and firewall rules, then test
+    it adversarially (confirm blocks hold and allowed paths work, probe for open ports), fix
+    gaps, and write a security posture report with residual risk and monitoring recommendations.
+deliverable:
+  en: >-
+    A committed secured-and-tested KFL network with adversarial test results, fixed gaps, and a
+    posture report covering protections, allowed paths, residual risk and monitoring. Portfolio
+    piece #21.
+questions:
+  - id: test
+    prompt: {en: "Why test security adversarially rather than assume it?"}
+    guidance: {en: "Rules can have gaps; testing from an attacker's position proves the blocks actually block and reveals mistakes before a real attacker does."}
+  - id: both
+    prompt: {en: "Why test both that blocks hold and allowed paths work?"}
+    guidance: {en: "Security must deny the wrong traffic AND permit the needed traffic; testing only one leaves the other unverified and the network broken or exposed."}
+  - id: residual
+    prompt: {en: "Why report residual risk and monitoring?"}
+    guidance: {en: "No network is perfectly secure; honest residual risk and a monitoring plan let the organisation make informed decisions and watch what matters."}
+rubric:
+  en:
+    - "Zone design and firewall rules applied to the network"
+    - "Tested adversarially (blocks hold, allowed paths work, ports probed)"
+    - "Gaps found and fixed"
+    - "Posture report with residual risk and monitoring; committed"
+licence: CC-BY-SA-4.0

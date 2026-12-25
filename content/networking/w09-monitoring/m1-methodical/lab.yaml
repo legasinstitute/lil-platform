@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Structured method written (define/localise/hypothesise/test/verify)"
+  - "Applied to a fault with reasoning at each step"
+  - "Fault localised to a layer before fixing"
+  - "Method and worked diagnosis committed"
+rubric:
+  - {criterion: "Structured method written (define/localise/hypothesise/test/verify)", weight: 25}
+  - {criterion: "Applied to a fault with reasoning at each step", weight: 25}
+  - {criterion: "Fault localised to a layer before fixing", weight: 25}
+  - {criterion: "Method and worked diagnosis committed", weight: 25}

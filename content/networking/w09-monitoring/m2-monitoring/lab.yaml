@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Monitoring of reachability, latency/loss and key services set up"
+  - "Baseline of normal established"
+  - "Deviation-based alerts configured"
+  - "Alert demonstrated firing on an injected fault; setup committed"
+rubric:
+  - {criterion: "Monitoring of reachability, latency/loss and key services set up", weight: 25}
+  - {criterion: "Baseline of normal established", weight: 25}
+  - {criterion: "Deviation-based alerts configured", weight: 25}
+  - {criterion: "Alert demonstrated firing on an injected fault; setup committed", weight: 25}

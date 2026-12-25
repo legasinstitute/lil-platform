@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Cloudflare — Network segmentation", url: "https://www.cloudflare.com/learning/network-layer/what-is-network-segmentation/", note: "Segmentation."}
+  - {title: "IEEE 802.1Q — VLANs", url: "https://en.wikipedia.org/wiki/IEEE_802.1Q", note: "VLAN tagging."}
+  - {title: "NIST — Segmentation guidance", url: "https://www.nist.gov/", note: "Segmentation for security."}

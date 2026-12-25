@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Security zones defined by trust/sensitivity"
+  - "Explicit default-deny inter-zone policy with least-privilege allows"
+  - "Policy mapped to enforceable firewall rules"
+  - "Design, threat rationale and blast-radius analysis documented; committed"
+rubric:
+  - {criterion: "Security zones defined by trust/sensitivity", weight: 25}
+  - {criterion: "Explicit default-deny inter-zone policy with least-privilege allows", weight: 25}
+  - {criterion: "Policy mapped to enforceable firewall rules", weight: 25}
+  - {criterion: "Design, threat rationale and blast-radius analysis documented; committed", weight: 25}

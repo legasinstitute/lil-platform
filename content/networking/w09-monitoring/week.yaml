@@ -1,0 +1,5 @@
+id: w09-monitoring
+title: {en: "W9 Monitoring and troubleshooting (weeks 17-18)"}
+missions: [m1-methodical, m2-monitoring, m3-troubleshooting-project]
+check: week-check.yaml
+module_proof: true

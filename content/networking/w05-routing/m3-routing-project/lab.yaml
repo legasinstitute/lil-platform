@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "KFL network built virtually from the addressing scheme"
+  - "Routing configured; segmentation boundaries respected"
+  - "Thoroughly verified (reachability and isolation)"
+  - "Diagrammed and documented reproducibly; router-failure test; committed"
+rubric:
+  - {criterion: "KFL network built virtually from the addressing scheme", weight: 25}
+  - {criterion: "Routing configured; segmentation boundaries respected", weight: 25}
+  - {criterion: "Thoroughly verified (reachability and isolation)", weight: 25}
+  - {criterion: "Diagrammed and documented reproducibly; router-failure test; committed", weight: 25}

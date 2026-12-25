@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "ping used to test reachability, latency and loss"
+  - "traceroute used to map and read the path"
+  - "Results interpreted correctly (healthy vs problem, and where)"
+  - "Report with raw output committed"
+rubric:
+  - {criterion: "ping used to test reachability, latency and loss", weight: 25}
+  - {criterion: "traceroute used to map and read the path", weight: 25}
+  - {criterion: "Results interpreted correctly (healthy vs problem, and where)", weight: 25}
+  - {criterion: "Report with raw output committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Prometheus + Blackbox exporter", url: "https://github.com/prometheus/blackbox_exporter", note: "Probing network health."}
+  - {title: "Google SRE — Monitoring", url: "https://sre.google/sre-book/monitoring-distributed-systems/", note: "Baselines and alerting."}
+  - {title: "Cloudflare — Network monitoring", url: "https://www.cloudflare.com/learning/", note: "Monitoring concepts."}

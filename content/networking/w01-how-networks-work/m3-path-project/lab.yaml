@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Local picture documented with the revealing commands"
+  - "Path mapped with per-hop latency"
+  - "Latency diagnosed; anomalies noted"
+  - "Written clearly for a colleague; committed"
+rubric:
+  - {criterion: "Local picture documented with the revealing commands", weight: 25}
+  - {criterion: "Path mapped with per-hop latency", weight: 25}
+  - {criterion: "Latency diagnosed; anomalies noted", weight: 25}
+  - {criterion: "Written clearly for a colleague; committed", weight: 25}

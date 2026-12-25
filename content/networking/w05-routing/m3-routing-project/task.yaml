@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build KFL's multi-site routed network virtually, realising your addressing scheme as real
+    subnets connected by routers, with correct reachability and respected segmentation,
+    thoroughly verified, clearly diagrammed and documented so it's reproducible — including a
+    router-failure test.
+deliverable:
+  en: >-
+    A committed, reproducible virtual build of KFL's routed network from your addressing design,
+    verified for reachability and isolation, with a clear diagram and documentation. Portfolio
+    piece #15.
+questions:
+  - id: integrate
+    prompt: {en: "What does this build integrate?"}
+    guidance: {en: "The addressing scheme (realised as subnets), routing (connecting them), and segmentation (isolation boundaries) — design turned into a working, tested network."}
+  - id: verify
+    prompt: {en: "Why verify both reachability and isolation?"}
+    guidance: {en: "A correct network connects what should connect AND blocks what shouldn't; testing only one leaves the other half of the policy unproven."}
+  - id: reproduce
+    prompt: {en: "Why document the build to be reproducible?"}
+    guidance: {en: "So others can rebuild, extend or troubleshoot it; an undocumented network is fragile and depends entirely on its builder."}
+rubric:
+  en:
+    - "KFL network built virtually from the addressing scheme"
+    - "Routing configured; segmentation boundaries respected"
+    - "Thoroughly verified (reachability and isolation)"
+    - "Diagrammed and documented reproducibly; router-failure test; committed"
+licence: CC-BY-SA-4.0

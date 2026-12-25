@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Google SRE — Effective troubleshooting", url: "https://sre.google/sre-book/effective-troubleshooting/", note: "Structured troubleshooting."}
+  - {title: "Kurose & Ross — Networking", url: "https://gaia.cs.umass.edu/kurose_ross/", note: "Layered reasoning."}
+  - {title: "Cloudflare — Network troubleshooting", url: "https://www.cloudflare.com/learning/", note: "Diagnosis basics."}

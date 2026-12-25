@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up network monitoring on your environment (reachability, latency/loss, key services),
+    record metrics to establish a baseline of normal, alert on meaningful deviations, and
+    demonstrate an alert firing when you inject a fault — before any user would notice.
+deliverable:
+  en: >-
+    A committed network-monitoring setup with a baseline, deviation-based alerts, and a
+    demonstrated alert firing on an injected fault. Portfolio piece #26.
+questions:
+  - id: baseline
+    prompt: {en: "Why establish a baseline of normal?"}
+    guidance: {en: "An absolute metric means little without context; knowing normal lets you recognise a real deviation (and avoid false alarms) instead of guessing."}
+  - id: deviation
+    prompt: {en: "Why alert on deviation rather than fixed thresholds alone?"}
+    guidance: {en: "Meaningful change from baseline (latency doubled, service down) catches real problems while avoiding noise from values that are normal for your network."}
+  - id: proactive
+    prompt: {en: "How does monitoring change network operations?"}
+    guidance: {en: "It makes them proactive — you see problems before users report them — and gives data that speeds diagnosis when something breaks."}
+rubric:
+  en:
+    - "Monitoring of reachability, latency/loss and key services set up"
+    - "Baseline of normal established"
+    - "Deviation-based alerts configured"
+    - "Alert demonstrated firing on an injected fault; setup committed"
+licence: CC-BY-SA-4.0

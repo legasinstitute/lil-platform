@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Routing table read and explained (local/default/next-hop)"
+  - "Next-hop forwarding and longest-prefix match explained"
+  - "Packet traced across several networks hop by hop"
+  - "Explainer committed"
+rubric:
+  - {criterion: "Routing table read and explained (local/default/next-hop)", weight: 25}
+  - {criterion: "Next-hop forwarding and longest-prefix match explained", weight: 25}
+  - {criterion: "Packet traced across several networks hop by hop", weight: 25}
+  - {criterion: "Explainer committed", weight: 25}

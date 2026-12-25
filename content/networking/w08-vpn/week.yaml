@@ -1,0 +1,5 @@
+id: w08-vpn
+title: {en: "W8 VPNs and secure remote access (weeks 15-16)"}
+missions: [m1-vpn-concepts, m2-wireguard, m3-remote-access-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design and build secure, least-privilege remote access for KFL with WireGuard integrated
+    into your segmented, firewalled network, so remote workers reach only what their role needs;
+    test that legitimate access works and segmentation holds, and document setup, operations and
+    the compromise-containment rationale.
+deliverable:
+  en: >-
+    A committed secure remote-access solution (WireGuard + firewall + segmentation) that
+    enforces least privilege, tested for both access and containment, with operations docs.
+    Portfolio piece #24.
+questions:
+  - id: leastpriv
+    prompt: {en: "Why apply least privilege to remote access?"}
+    guidance: {en: "So a remote worker (or a compromised remote device) can reach only what their role needs, not the whole network — preventing the VPN from becoming a backdoor."}
+  - id: integrate
+    prompt: {en: "How does the VPN integrate with segmentation?"}
+    guidance: {en: "Remote users land in a controlled zone and firewall rules govern what they can reach, so remote access obeys the same inter-zone policy as everything else."}
+  - id: contain
+    prompt: {en: "How does the design limit damage from a compromised remote device?"}
+    guidance: {en: "Least-privilege reach means the compromised device can only touch its permitted resources, containing the breach instead of exposing the whole network."}
+rubric:
+  en:
+    - "Secure least-privilege remote access designed"
+    - "Built with WireGuard integrated into segmented, firewalled network"
+    - "Tested: legitimate access works and segmentation holds"
+    - "Setup, operations and containment rationale documented; committed"
+licence: CC-BY-SA-4.0

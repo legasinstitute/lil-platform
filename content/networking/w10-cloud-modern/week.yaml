@@ -1,0 +1,5 @@
+id: w10-cloud-modern
+title: {en: "W10 Cloud and modern networking (weeks 19-20)"}
+missions: [m1-cloud-networking, m2-modern-concepts, m3-cloud-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design and build KFL's complete network virtually — addressing, routed topology, segmented
+    zones with default-deny firewalls, DNS/DHCP, WireGuard remote access, and monitoring with
+    baseline and alerts — verified thoroughly (reachability, isolation, services, security,
+    alerting), diagrammed and documented so another engineer could operate it.
+deliverable:
+  en: >-
+    A committed, complete, verified, secured and monitored virtual build of KFL's network with
+    diagram and operations docs. Capstone deliverable, part 1.
+questions:
+  - id: integrate
+    prompt: {en: "What does the capstone network integrate?"}
+    guidance: {en: "Addressing, routing, segmentation, firewalls, DNS/DHCP, VPN remote access and monitoring — the whole course, assembled into one working, secured network."}
+  - id: verifyall
+    prompt: {en: "Why verify reachability, isolation, services AND security together?"}
+    guidance: {en: "A correct network connects what should connect, blocks what shouldn't, runs its services, and holds its security — all must be proven, not assumed, for the build to be real."}
+  - id: operable
+    prompt: {en: "Why diagram and document for another engineer?"}
+    guidance: {en: "Networks are operated by teams; a diagram and operations docs make it maintainable and reproducible rather than one person's fragile creation."}
+rubric:
+  en:
+    - "Complete network built: addressing, routing, segmentation, firewalls, DNS/DHCP, VPN, monitoring"
+    - "Verified: reachability, isolation, services, security, alerting all work"
+    - "Diagrammed and documented for another engineer to operate"
+    - "One resilience element added; full build, diagram and docs committed"
+licence: CC-BY-SA-4.0

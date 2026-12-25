@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "RFC 9293 — TCP", url: "https://www.rfc-editor.org/rfc/rfc9293", note: "TCP specification."}
+  - {title: "RFC 768 — UDP", url: "https://www.rfc-editor.org/rfc/rfc768", note: "UDP specification."}
+  - {title: "Cloudflare — TCP vs UDP", url: "https://www.cloudflare.com/learning/ddos/glossary/user-datagram-protocol-udp/", note: "Transport comparison."}

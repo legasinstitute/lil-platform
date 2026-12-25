@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a clear explainer contrasting TCP and UDP (reliability, ordering, overhead, use
+    cases), explaining ports and sockets with common mappings, and justifying which transport
+    protocol several real applications use and why.
+deliverable:
+  en: >-
+    A committed explainer of TCP vs UDP, ports and sockets, with correct per-application
+    protocol choices justified. Portfolio piece #7.
+questions:
+  - id: tcpudp
+    prompt: {en: "How do TCP and UDP differ and when is each used?"}
+    guidance: {en: "TCP is reliable/ordered with handshake and overhead (web, email, files); UDP is fast fire-and-forget with no guarantees (DNS, voice, video, games)."}
+  - id: ports
+    prompt: {en: "What are ports and sockets?"}
+    guidance: {en: "A port identifies an application on a host; a socket is IP+port — the endpoint of a connection, so one host can run many services."}
+  - id: choice
+    prompt: {en: "Why does a video call use UDP but a web page TCP?"}
+    guidance: {en: "A dropped video frame beats a stalled call (speed > perfect delivery), while a web page must arrive complete and correct (reliability matters)."}
+rubric:
+  en:
+    - "TCP vs UDP contrasted correctly (reliability/ordering/overhead/uses)"
+    - "Ports and sockets explained with common mappings"
+    - "Per-application protocol choices justified"
+    - "Explainer committed"
+licence: CC-BY-SA-4.0

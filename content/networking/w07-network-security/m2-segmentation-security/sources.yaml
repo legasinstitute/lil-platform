@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NIST SP 800-207 — Zero Trust Architecture", url: "https://csrc.nist.gov/pubs/sp/800/207/final", note: "Trust-based design."}
+  - {title: "Cloudflare — Network segmentation", url: "https://www.cloudflare.com/learning/network-layer/what-is-network-segmentation/", note: "Zones and segmentation."}
+  - {title: "NSA — Segment networks guidance", url: "https://www.nsa.gov/", note: "Segmentation for defense."}

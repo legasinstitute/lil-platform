@@ -1,0 +1,5 @@
+id: w07-network-security
+title: {en: "W7 Network security: firewalls and segmentation (weeks 13-14)"}
+missions: [m1-firewalls, m2-segmentation-security, m3-security-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a clear explainer of the TCP/IP model and encapsulation — the layers, what each does,
+    and how a request is wrapped and unwrapped as it travels — with a diagram, for a non-
+    specialist KFL colleague.
+deliverable:
+  en: >-
+    A committed explainer with a diagram covering the TCP/IP layers and encapsulation, using an
+    analogy that holds. Portfolio piece #1.
+questions:
+  - id: layers
+    prompt: {en: "What are the TCP/IP layers and why does layering matter?"}
+    guidance: {en: "Link, internet, transport, application; each does one job and trusts the others, which is what makes the internet modular and debuggable."}
+  - id: encap
+    prompt: {en: "What is encapsulation?"}
+    guidance: {en: "Each layer wraps the data in its own header going down the stack and strips it going up — like nested envelopes for sending and receiving."}
+  - id: localise
+    prompt: {en: "Why is the layered model useful for troubleshooting?"}
+    guidance: {en: "Any problem lives at a specific layer; knowing which layer narrows the search instantly instead of guessing across the whole stack."}
+rubric:
+  en:
+    - "TCP/IP layers explained correctly"
+    - "Encapsulation traced down and up with named headers"
+    - "Analogy holds; diagram included"
+    - "Explainer committed"
+licence: CC-BY-SA-4.0

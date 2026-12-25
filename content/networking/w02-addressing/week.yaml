@@ -1,0 +1,5 @@
+id: w02-addressing
+title: {en: "W2 IP addressing and subnetting (weeks 3-4)"}
+missions: [m1-ip-binary, m2-subnetting, m3-addressing-project]
+check: week-check.yaml
+module_proof: true

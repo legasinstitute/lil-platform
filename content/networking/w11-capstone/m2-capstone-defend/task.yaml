@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone network to a mixed technical-and-leadership audience: a
+    design walkthrough (with diagram), the key decisions (addressing, segmentation, security,
+    remote access, monitoring) and why, verification, honest limits and a roadmap — with robust
+    answers to hard questions about your choices.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a delivered or recorded defence, covering
+    the design, decisions, verification, limits and roadmap, with prepared answers to hard
+    questions. Capstone deliverable, part 2.
+questions:
+  - id: audience
+    prompt: {en: "How do you present a network to engineers and leaders together?"}
+    guidance: {en: "Lead with what it does and its security/reliability outcomes in plain terms for leaders; keep the diagram and technical detail ready at depth for engineers."}
+  - id: defend
+    prompt: {en: "How do you defend a design decision like your segmentation?"}
+    guidance: {en: "With the threat rationale and trade-offs — what it contains, what it costs — and evidence from your verification, not assertion."}
+  - id: limits
+    prompt: {en: "Why present honest limits and resilience gaps?"}
+    guidance: {en: "Owning single points of failure and what you'd add shows maturity and lets the organisation make informed decisions — far more credible than claiming perfection."}
+rubric:
+  en:
+    - "Presentation and summary cover design walkthrough, decisions, verification, limits, roadmap"
+    - "Pitched for a mixed technical-and-leadership audience"
+    - "Robust prepared answers (zone choices, a specific failure, biggest risk)"
+    - "Honest limits and self-critique included; delivered and committed"
+licence: CC-BY-SA-4.0

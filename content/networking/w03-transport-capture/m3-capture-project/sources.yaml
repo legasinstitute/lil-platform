@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Wireshark — Troubleshooting", url: "https://www.wireshark.org/docs/wsug_html_chunked/", note: "Diagnosing with captures."}
+  - {title: "Chappell — Wireshark analysis (concept)", url: "https://www.chappell-university.com/", note: "Analysis technique."}
+  - {title: "RFC 9293 — TCP (resets, retransmission)", url: "https://www.rfc-editor.org/rfc/rfc9293", note: "Interpreting TCP behaviour."}

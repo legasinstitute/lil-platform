@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Cloudflare — What is a MAC address?", url: "https://www.cloudflare.com/learning/network-layer/what-is-a-mac-address/", note: "L2 addressing."}
+  - {title: "RFC 826 — ARP", url: "https://www.rfc-editor.org/rfc/rfc826", note: "Address resolution."}
+  - {title: "Kurose & Ross — Link layer", url: "https://gaia.cs.umass.edu/kurose_ross/", note: "Switching and LANs."}
