@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Playbook covers lifecycle, forensic procedures, roles, communication, readiness"
+  - "Usable under pressure; both effective and evidence-preserving"
+  - "Common incident types covered"
+  - "First-30-minutes quick-reference; playbook committed"
+rubric:
+  - {criterion: "Playbook covers lifecycle, forensic procedures, roles, communication, readiness", weight: 25}
+  - {criterion: "Usable under pressure; both effective and evidence-preserving", weight: 25}
+  - {criterion: "Common incident types covered", weight: 25}
+  - {criterion: "First-30-minutes quick-reference; playbook committed", weight: 25}

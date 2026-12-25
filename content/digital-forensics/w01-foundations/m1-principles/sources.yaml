@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NIST SP 800-86 — Forensic techniques", url: "https://csrc.nist.gov/pubs/sp/800/86/final", note: "Forensics into incident response."}
+  - {title: "SWGDE — Best practices", url: "https://www.swgde.org/", note: "Forensic best practice."}
+  - {title: "ACPO / ISO 27037 — Digital evidence", url: "https://www.iso.org/standard/44381.html", note: "Handling digital evidence."}

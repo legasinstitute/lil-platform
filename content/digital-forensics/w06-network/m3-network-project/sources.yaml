@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Wireshark", url: "https://www.wireshark.org/docs/", note: "End-to-end capture analysis."}
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", note: "Attack techniques across the network."}
+  - {title: "Malware-Traffic-Analysis", url: "https://www.malware-traffic-analysis.net/", note: "Full incident captures."}

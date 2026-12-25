@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Common log types and formats read"
+  - "Relevant events found in a sample log among the noise"
+  - "Entries interpreted correctly (what each proves)"
+  - "Significance of gaps/cleared logs noted; note committed"
+rubric:
+  - {criterion: "Common log types and formats read", weight: 25}
+  - {criterion: "Relevant events found in a sample log among the noise", weight: 25}
+  - {criterion: "Entries interpreted correctly (what each proves)", weight: 25}
+  - {criterion: "Significance of gaps/cleared logs noted; note committed", weight: 25}

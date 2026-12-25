@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a guide to the core principles of digital forensics (integrity, documentation, chain
+    of custody, repeatability), explaining for each what it protects and why findings fail
+    without it, with a concrete KFL-incident example.
+deliverable:
+  en: >-
+    A committed guide to forensic principles with per-principle rationale and a concrete
+    example. Portfolio piece #1.
+questions:
+  - id: integrity
+    prompt: {en: "Why must you preserve evidence integrity and work on copies?"}
+    guidance: {en: "So you can prove you didn't alter the evidence; working on verified copies and never the original keeps findings trustworthy and defensible."}
+  - id: repeat
+    prompt: {en: "Why is repeatability central to forensics?"}
+    guidance: {en: "Another examiner following your documented steps must reach the same result; repeatability is what makes a finding defensible rather than an unprovable claim."}
+  - id: custody
+    prompt: {en: "What is chain of custody and why does it matter?"}
+    guidance: {en: "A record of who had the evidence and when; it makes handling accountable so the evidence can be trusted and, if needed, admitted."}
+rubric:
+  en:
+    - "Core principles explained (integrity, documentation, chain of custody, repeatability)"
+    - "Per principle: what it protects and why findings fail without it"
+    - "Concrete KFL-incident example"
+    - "Guide committed"
+licence: CC-BY-SA-4.0

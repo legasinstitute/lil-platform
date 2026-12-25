@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Wireshark — User's Guide", url: "https://www.wireshark.org/docs/wsug_html_chunked/", note: "Analysing captures."}
+  - {title: "Malware-Traffic-Analysis", url: "https://www.malware-traffic-analysis.net/", note: "Practice pcaps."}
+  - {title: "SANS — Network forensics", url: "https://www.sans.org/", note: "Investigative pcap analysis."}

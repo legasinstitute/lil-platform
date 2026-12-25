@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Bit-for-bit forensic image acquired from sample media"
+  - "Hashed during acquisition and verified against the source"
+  - "Examined read-only; write-blocker role explained"
+  - "Acquisition record, hashes and verification committed"
+rubric:
+  - {criterion: "Bit-for-bit forensic image acquired from sample media", weight: 25}
+  - {criterion: "Hashed during acquisition and verified against the source", weight: 25}
+  - {criterion: "Examined read-only; write-blocker role explained", weight: 25}
+  - {criterion: "Acquisition record, hashes and verification committed", weight: 25}

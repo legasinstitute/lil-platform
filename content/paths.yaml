@@ -298,19 +298,13 @@ paths:
   title: Digital Forensics and Incident Response
   school: Cybersecurity
   entry: core
-  status: coming
+  status: open
   weeks: 20
   summary: Collect and analyse evidence from disks, memory and the cloud, and report it.
-  planned:
-  - Forensic principles and chain of custody
-  - Disk forensics (Autopsy)
-  - Memory forensics (Volatility 3)
-  - Windows artefacts
-  - Linux and cloud artefacts
-  - Live response (Velociraptor)
-  - Malware triage (static only)
-  - Reporting and testimony
   capstone: Investigate a KFL insider-theft case and present findings.
+  courses:
+  - computing-core
+  - digital-forensics
 - id: application-security
   title: Application Security
   school: Cybersecurity

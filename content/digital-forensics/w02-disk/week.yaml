@@ -1,0 +1,5 @@
+id: w02-disk
+title: {en: "W2 Filesystem and disk forensics (weeks 3-4)"}
+missions: [m1-how-data-persists, m2-acquisition, m3-disk-project]
+check: week-check.yaml
+module_proof: true

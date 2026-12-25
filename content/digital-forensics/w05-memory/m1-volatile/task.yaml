@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain volatile memory forensics: what evidence lives in RAM (processes, connections,
+    decrypted data, keys), the order of volatility and why memory is captured before shutdown,
+    and how a memory image is acquired — with an example of evidence that exists only in memory.
+deliverable:
+  en: >-
+    A committed explainer of volatile memory, why it's uniquely valuable, and how it's acquired,
+    with a memory-only evidence example. Portfolio piece #13.
+questions:
+  - id: volatile
+    prompt: {en: "What evidence lives only in memory?"}
+    guidance: {en: "Running processes (including fileless malware), network connections, decrypted data, command history and sometimes keys — all of which vanish on shutdown."}
+  - id: volatility
+    prompt: {en: "What is the order of volatility?"}
+    guidance: {en: "Capture the most fleeting evidence first (memory/live state before disk), because volatile data disappears on power-off while disk persists."}
+  - id: beforeshutdown
+    prompt: {en: "Why capture memory before powering off?"}
+    guidance: {en: "Shutdown destroys RAM contents; evidence like running malware and decryption keys can only be obtained from a live capture."}
+rubric:
+  en:
+    - "What lives in volatile memory explained"
+    - "Order of volatility and capture-before-shutdown explained"
+    - "Memory acquisition described"
+    - "Memory-only evidence example; explainer committed"
+licence: CC-BY-SA-4.0

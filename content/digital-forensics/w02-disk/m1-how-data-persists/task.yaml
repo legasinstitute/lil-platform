@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain how filesystems store, delete and leave traces of data: what deletion actually does,
+    where recoverable data persists (slack space, unallocated space, metadata, journals), and
+    why deleted files are often (but not always) recoverable — with a note on secure wiping.
+deliverable:
+  en: >-
+    A committed explainer of data persistence and where recoverable evidence hides on disk, with
+    the wiping case. Portfolio piece #4.
+questions:
+  - id: deleted
+    prompt: {en: "Why is a 'deleted' file often recoverable?"}
+    guidance: {en: "Deletion usually just frees the space/pointer; the data remains until overwritten, so it can be recovered until something reuses that space."}
+  - id: hides
+    prompt: {en: "Where does recoverable data persist on a disk?"}
+    guidance: {en: "Slack space, unallocated space, filesystem metadata and journals — the disk retains far more than the user interface shows."}
+  - id: wipe
+    prompt: {en: "When is deleted data genuinely gone?"}
+    guidance: {en: "When the space has been overwritten (securely wiped); then the data itself is unrecoverable, though metadata traces may remain."}
+rubric:
+  en:
+    - "How filesystems store and delete data explained"
+    - "Where recoverable data persists described (slack/unallocated/metadata/journals)"
+    - "Why deleted files are usually recoverable, and when not"
+    - "Secure-wiping note; explainer committed"
+licence: CC-BY-SA-4.0

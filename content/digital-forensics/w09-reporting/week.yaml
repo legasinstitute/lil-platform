@@ -1,0 +1,5 @@
+id: w09-reporting
+title: {en: "W9 Reporting, ethics and the legal dimension (weeks 17-18)"}
+missions: [m1-forensic-report, m2-ethics-legal, m3-reporting-project]
+check: week-check.yaml
+module_proof: true

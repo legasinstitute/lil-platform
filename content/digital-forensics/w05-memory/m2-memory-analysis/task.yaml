@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Analyse a practice memory image with Volatility: extract the process list, network
+    connections and other artifacts, and identify suspicious activity (odd processes, unexpected
+    connections, memory-only artifacts) — including something that wouldn't appear in a disk
+    image.
+deliverable:
+  en: >-
+    A committed memory-forensics analysis using Volatility, identifying suspicious activity
+    including memory-only evidence. Portfolio piece #14.
+questions:
+  - id: volatility
+    prompt: {en: "What can you extract from a memory image?"}
+    guidance: {en: "Running processes, network connections, command history, loaded modules and more — the live state of what the system was doing."}
+  - id: compromise
+    prompt: {en: "How does memory reveal a compromise disk analysis misses?"}
+    guidance: {en: "Fileless malware, a process masquerading as a system one, or a live connection to an attacker appear in memory but may leave no disk trace."}
+  - id: critical
+    prompt: {en: "How do you read memory output critically?"}
+    guidance: {en: "Look for anomalies — odd process names, processes with no disk file, connections to unfamiliar addresses — rather than assuming everything running is legitimate."}
+rubric:
+  en:
+    - "Practice memory image analysed with Volatility"
+    - "Process list, connections and artifacts extracted"
+    - "Suspicious activity identified (odd processes/connections/memory-only)"
+    - "Memory-only evidence found and explained; analysis committed"
+licence: CC-BY-SA-4.0

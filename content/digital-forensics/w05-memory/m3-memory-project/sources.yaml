@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Volatility 3", url: "https://volatility3.readthedocs.io/", note: "Investigating memory."}
+  - {title: "Digital Corpora / memory samples", url: "https://digitalcorpora.org/", note: "Practice images."}
+  - {title: "MITRE ATT&CK", url: "https://attack.mitre.org/", note: "Interpreting attacker activity."}

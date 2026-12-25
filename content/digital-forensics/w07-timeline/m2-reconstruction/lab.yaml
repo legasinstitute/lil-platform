@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Disk, memory, network and log evidence combined on one timeline"
+  - "Full incident reconstructed with sources corroborating and completing each other"
+  - "Single coherent narrative (entry/actions/persistence/impact); conflicts/gaps noted"
+  - "Gap-filling and corroboration examples; reconstruction committed"
+rubric:
+  - {criterion: "Disk, memory, network and log evidence combined on one timeline", weight: 25}
+  - {criterion: "Full incident reconstructed with sources corroborating and completing each other", weight: 25}
+  - {criterion: "Single coherent narrative (entry/actions/persistence/impact); conflicts/gaps noted", weight: 25}
+  - {criterion: "Gap-filling and corroboration examples; reconstruction committed", weight: 25}

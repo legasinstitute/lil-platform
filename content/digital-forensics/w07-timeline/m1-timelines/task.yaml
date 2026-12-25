@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a forensic timeline combining timestamps from several evidence sources, normalising
+    time (to UTC) and accounting for clock skew and timestamp types, and flag any timestamp
+    conflicting with corroborating evidence — explaining why conflating
+    created/modified/accessed timestamps misleads.
+deliverable:
+  en: >-
+    A committed forensic timeline combining multiple sources with correct time handling and a
+    flagged possibly-tampered timestamp. Portfolio piece #19.
+questions:
+  - id: timeline
+    prompt: {en: "Why is a timeline the backbone of an investigation?"}
+    guidance: {en: "It orders events from all sources into one sequence — the spine of understanding what happened, in what order, across the incident."}
+  - id: time
+    prompt: {en: "What time pitfalls must you handle?"}
+    guidance: {en: "Time zones (normalise to UTC), clock skew between systems, different timestamp types, and possible tampering — mishandling any produces a wrong sequence."}
+  - id: types
+    prompt: {en: "Why does conflating created/modified/accessed timestamps mislead?"}
+    guidance: {en: "They mean different things; treating them as equivalent produces false conclusions about when and how a file was actually used."}
+rubric:
+  en:
+    - "Timeline built combining timestamps from several sources"
+    - "Time normalised (UTC); clock skew and timestamp types handled"
+    - "A conflicting/possibly-tampered timestamp flagged"
+    - "Created/modified/accessed distinction explained; timeline committed"
+licence: CC-BY-SA-4.0

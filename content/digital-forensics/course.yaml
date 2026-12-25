@@ -1,0 +1,49 @@
+id: digital-forensics
+title: {en: "Digital Forensics"}
+entry: core
+weeks: 24
+owner: "Digital Forensics authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group suffers a security incident — and nobody can say what actually happened, how, or what was taken. Fatmata Koroma, KFL's digital forensics and incident-response lead in Freetown, takes you on to learn to investigate properly. Week by week you work real evidence on practice images and sample data you control — disks, memory, network captures, logs — learning sound evidence handling, filesystem and memory and network forensics, timelines, safe artifact triage, reporting, ethics, and the DFIR process, until you can investigate an incident end to end and produce a defensible report you can stand behind."
+nice_work_roles: [Digital Forensics, Incident Response, DFIR]
+welcome:
+  en: |-
+    Digital forensics is the disciplined art of finding out what really happened from digital
+    evidence — and proving it. When a system is breached, a fraud is suspected, or data goes
+    missing, the forensic investigator reconstructs the truth from disks, memory, network
+    traffic and logs, carefully enough that the findings hold up to scrutiny. This course
+    teaches that craft hands-on, working real evidence on practice material you control, always
+    within the law and ethics the discipline demands.
+
+    Over twenty-four weeks you join KFL's DFIR team under Fatmata. You start with the
+    foundations — what makes evidence trustworthy: integrity, chain of custody, repeatability —
+    then work through the sources: filesystem and disk forensics (including recovering deleted
+    data), file and artifact analysis, log analysis, memory forensics with Volatility, and
+    network forensics. Then the higher-level craft: building forensic timelines and
+    reconstructing incidents across all sources, triaging suspicious artifacts safely, writing
+    defensible reports, the ethical and legal duties of an investigator, and the DFIR process
+    and readiness. You finish by investigating a simulated incident end to end and defending
+    your findings.
+
+    How you learn: gentle at the start, harder each week, always hands-on and always ethical —
+    working practice disk images, memory dumps, captures and logs (from learning datasets made
+    for exactly this) that you examine with sound, integrity-preserving method, on evidence you
+    control. You never investigate anyone else's systems, and you learn the authority, legality
+    and objectivity the work demands as seriously as the technical skills. By the end you will
+    be able to take the evidence from an incident, reconstruct what happened, and produce a
+    report that stands up — the skill every organisation needs when something goes wrong.
+
+    Anyone can guess what happened. A forensic investigator proves it — rigorously, honestly,
+    defensibly. This course makes you one. Let's investigate.
+outcomes:
+  en:
+    - "Handle digital evidence soundly: integrity, chain of custody, repeatability."
+    - "Perform disk, filesystem and file forensics, including recovering deleted data."
+    - "Analyse logs, memory (Volatility) and network captures forensically."
+    - "Build forensic timelines and reconstruct incidents across all sources."
+    - "Triage suspicious artifacts safely and scope threats defensively."
+    - "Write clear, defensible forensic reports within legal and ethical duties."
+    - "Apply the DFIR process and improve forensic readiness."
+    - "Investigate an incident end to end and defend the findings."
+award: {en: "LIL Certificate: Digital Forensics"}

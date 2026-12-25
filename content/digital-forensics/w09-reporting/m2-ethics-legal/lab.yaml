@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Ethical/legal duties explained (authority, privacy/legality, objectivity)"
+  - "Admissibility and legal-standard handling explained"
+  - "Example of acting outside authority/objectivity and its harm"
+  - "Why contradicting evidence must be reported; write-up committed"
+rubric:
+  - {criterion: "Ethical/legal duties explained (authority, privacy/legality, objectivity)", weight: 25}
+  - {criterion: "Admissibility and legal-standard handling explained", weight: 25}
+  - {criterion: "Example of acting outside authority/objectivity and its harm", weight: 25}
+  - {criterion: "Why contradicting evidence must be reported; write-up committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Demonstrate log reading: read common log types (auth, web server, application) and formats,
+    find the relevant events in a sample log among the noise (filtering by time/user/type), and
+    interpret entries correctly (stating exactly what each proves) — noting why a gap or cleared
+    log is itself evidence.
+deliverable:
+  en: >-
+    A committed log-analysis note demonstrating finding and correctly interpreting relevant
+    events, including the significance of gaps. Portfolio piece #10.
+questions:
+  - id: rich
+    prompt: {en: "Why are logs forensically valuable?"}
+    guidance: {en: "They often directly record who did what and when — timestamped events like logins, requests and actions — making them a rich, direct record of what happened."}
+  - id: find
+    prompt: {en: "How do you find relevant events in large logs?"}
+    guidance: {en: "Filter by time window, user and event type (using shell/pipeline skills) to cut the noise down to the entries that bear on the investigation."}
+  - id: gap
+    prompt: {en: "Why is a gap or cleared log evidence?"}
+    guidance: {en: "Missing or deliberately cleared logs can indicate tampering to hide activity; the absence itself is a finding worth noting and investigating."}
+rubric:
+  en:
+    - "Common log types and formats read"
+    - "Relevant events found in a sample log among the noise"
+    - "Entries interpreted correctly (what each proves)"
+    - "Significance of gaps/cleared logs noted; note committed"
+licence: CC-BY-SA-4.0

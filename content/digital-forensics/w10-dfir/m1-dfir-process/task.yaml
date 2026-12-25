@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain the incident response lifecycle (preparation, detection/analysis,
+    containment/eradication/recovery, lessons learned), where forensic investigation fits and
+    serves each phase, and apply the phases to a simulated incident — including when fast
+    containment should take priority over thorough forensics.
+deliverable:
+  en: >-
+    A committed write-up of the DFIR lifecycle with forensics' role in each phase, applied to an
+    incident, with the containment-vs-investigation trade-off. Portfolio piece #28.
+questions:
+  - id: lifecycle
+    prompt: {en: "What are the phases of the incident response lifecycle?"}
+    guidance: {en: "Preparation, detection/analysis, containment/eradication/recovery, and post-incident lessons learned — the full arc of responding to an incident."}
+  - id: role
+    prompt: {en: "Where does forensics fit in the lifecycle?"}
+    guidance: {en: "Centrally in detection/analysis (understanding what happened), informing containment and eradication, and feeding lessons learned — forensics serves the response throughout."}
+  - id: tradeoff
+    prompt: {en: "When does fast containment beat thorough forensics?"}
+    guidance: {en: "When active harm (spreading, exfiltration) must be stopped now; you contain first and investigate after, accepting some evidence may be affected — a deliberate trade-off."}
+rubric:
+  en:
+    - "IR lifecycle phases explained"
+    - "Forensics' role in each phase explained"
+    - "Phases applied to a simulated incident"
+    - "Containment-vs-investigation trade-off explained; write-up committed"
+licence: CC-BY-SA-4.0

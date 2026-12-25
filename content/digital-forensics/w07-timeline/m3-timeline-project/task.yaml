@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a complete, evidence-backed timeline of a simulated KFL incident: every significant
+    event in order, each tied to the specific evidence that establishes it across all sources,
+    with correct time handling and stated confidence, clearly communicated for responders and
+    leadership — with a plain-language summary.
+deliverable:
+  en: >-
+    A committed complete incident timeline: every event ordered and evidence-cited across
+    sources, rigorous and readable, with a leadership summary. Portfolio piece #21.
+questions:
+  - id: useful
+    prompt: {en: "Why is the incident timeline the most useful investigation output?"}
+    guidance: {en: "It tells the organisation exactly what happened and when — the basis for responding, remediating and preventing recurrence."}
+  - id: evidence
+    prompt: {en: "Why tie each event to specific evidence?"}
+    guidance: {en: "So every element of the timeline is defensible and checkable; an unsupported timeline can't be trusted or acted on confidently."}
+  - id: readable
+    prompt: {en: "Why must the timeline be clearly communicated?"}
+    guidance: {en: "Responders and leadership must act on it; a raw tool dump is unusable, while a clear timeline with a plain summary drives correct, fast response."}
+rubric:
+  en:
+    - "Complete timeline: every significant event in order"
+    - "Each event tied to specific evidence across sources; time handled correctly"
+    - "Clearly communicated for responders and leadership; confidence stated"
+    - "Plain-language leadership summary; timeline committed"
+licence: CC-BY-SA-4.0

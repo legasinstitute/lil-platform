@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "How filesystems store and delete data explained"
+  - "Where recoverable data persists described (slack/unallocated/metadata/journals)"
+  - "Why deleted files are usually recoverable, and when not"
+  - "Secure-wiping note; explainer committed"
+rubric:
+  - {criterion: "How filesystems store and delete data explained", weight: 25}
+  - {criterion: "Where recoverable data persists described (slack/unallocated/metadata/journals)", weight: 25}
+  - {criterion: "Why deleted files are usually recoverable, and when not", weight: 25}
+  - {criterion: "Secure-wiping note; explainer committed", weight: 25}

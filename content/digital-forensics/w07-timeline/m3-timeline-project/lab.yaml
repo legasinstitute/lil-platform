@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete timeline: every significant event in order"
+  - "Each event tied to specific evidence across sources; time handled correctly"
+  - "Clearly communicated for responders and leadership; confidence stated"
+  - "Plain-language leadership summary; timeline committed"
+rubric:
+  - {criterion: "Complete timeline: every significant event in order", weight: 25}
+  - {criterion: "Each event tied to specific evidence across sources; time handled correctly", weight: 25}
+  - {criterion: "Clearly communicated for responders and leadership; confidence stated", weight: 25}
+  - {criterion: "Plain-language leadership summary; timeline committed", weight: 25}

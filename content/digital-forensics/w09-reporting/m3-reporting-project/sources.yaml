@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "SWGDE — Reporting standards", url: "https://www.swgde.org/", note: "Professional reporting."}
+  - {title: "NIST SP 800-86", url: "https://csrc.nist.gov/pubs/sp/800/86/final", note: "Reporting and ethics."}
+  - {title: "ISO 27037 / 27043", url: "https://www.iso.org/standard/44407.html", note: "Investigation standards."}

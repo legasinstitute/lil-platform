@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Investigate a practice memory image of a compromised KFL system: determine what was running
+    and doing, what the evidence shows about the compromise (access, actions, persistence), and
+    report findings tied to the memory evidence with appropriate confidence and the limits of
+    memory evidence — noting where you'd corroborate with disk/logs.
+deliverable:
+  en: >-
+    A committed memory investigation of a compromise: evidence-tied findings about the
+    compromise, honest about memory's limits, with corroboration pointers. Portfolio piece #15.
+questions:
+  - id: determine
+    prompt: {en: "What do you determine from a compromised system's memory?"}
+    guidance: {en: "What was running (malicious/masquerading processes), what it was doing (connections, injected code, commands), and what that reveals about access, actions and persistence."}
+  - id: snapshot
+    prompt: {en: "What are the limits of memory evidence?"}
+    guidance: {en: "It's a snapshot of the capture moment, not the full history; some sequence and history must come from disk and logs, so memory findings are corroborated."}
+  - id: fast
+    prompt: {en: "Why is memory forensics often the fastest route to understand a compromise?"}
+    guidance: {en: "Live malicious activity (processes, connections, commands) is directly visible in memory, and memory-resident threats appear nowhere else."}
+rubric:
+  en:
+    - "Practice memory image of a compromise investigated (processes/connections/activity)"
+    - "What the evidence shows about the compromise determined"
+    - "Findings tied to memory evidence; confidence and memory's limits stated"
+    - "Corroboration pointers; investigation report committed"
+licence: CC-BY-SA-4.0

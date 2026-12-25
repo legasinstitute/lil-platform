@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Reconstruct a full incident across all sources: combine disk, memory, network and log
+    evidence onto one timeline, let the sources corroborate and complete each other, and produce
+    a single coherent narrative (entry, actions, persistence, impact) noting conflicts and gaps
+    — showing where sources filled gaps and corroborated.
+deliverable:
+  en: >-
+    A committed full multi-source incident reconstruction: one coherent timeline-based narrative
+    with corroboration and honest gaps. Portfolio piece #20.
+questions:
+  - id: multisource
+    prompt: {en: "Why reconstruct across all sources?"}
+    guidance: {en: "Each source shows only part (disk/memory/network/logs); combining them gives the complete picture no single source can, each corroborating and completing the others."}
+  - id: corroborate
+    prompt: {en: "What does corroboration across sources achieve?"}
+    guidance: {en: "When the log, pcap and memory all point to the same event, the finding is far more defensible than any one source alone."}
+  - id: gaps
+    prompt: {en: "Why note conflicts and gaps in the reconstruction?"}
+    guidance: {en: "Honesty about where sources disagree or evidence is missing keeps the narrative trustworthy and prevents an overconfident, possibly wrong account."}
+rubric:
+  en:
+    - "Disk, memory, network and log evidence combined on one timeline"
+    - "Full incident reconstructed with sources corroborating and completing each other"
+    - "Single coherent narrative (entry/actions/persistence/impact); conflicts/gaps noted"
+    - "Gap-filling and corroboration examples; reconstruction committed"
+licence: CC-BY-SA-4.0

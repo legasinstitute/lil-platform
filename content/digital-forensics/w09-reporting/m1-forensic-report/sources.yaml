@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "SWGDE — Reporting", url: "https://www.swgde.org/", note: "Forensic report standards."}
+  - {title: "NIST SP 800-86", url: "https://csrc.nist.gov/pubs/sp/800/86/final", note: "Reporting findings."}
+  - {title: "SANS — Report writing", url: "https://www.sans.org/", note: "Forensic reporting."}

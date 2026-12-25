@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Autopsy / The Sleuth Kit", url: "https://www.autopsy.com/", note: "Examining a disk image."}
+  - {title: "Digital Corpora", url: "https://digitalcorpora.org/", note: "Practice forensic images."}
+  - {title: "NIST SP 800-86", url: "https://csrc.nist.gov/pubs/sp/800/86/final", note: "Media examination."}

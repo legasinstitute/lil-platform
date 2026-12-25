@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NIST — Computer Forensics Tool Testing", url: "https://www.nist.gov/itl/ssd/software-quality-group/computer-forensics-tool-testing-program-cftt", note: "Verified acquisition."}
+  - {title: "ISO 27037 — Digital evidence", url: "https://www.iso.org/standard/44381.html", note: "Acquisition and custody."}
+  - {title: "The Sleuth Kit", url: "https://www.sleuthkit.org/", note: "Forensic tooling."}

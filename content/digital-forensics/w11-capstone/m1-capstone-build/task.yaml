@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Conduct a complete forensic investigation of a simulated KFL incident: sound evidence
+    handling, disk/memory/network/log forensics, safe artifact triage, a reconstructed cross-
+    source timeline, and a complete defensible report (evidence-backed findings, methodology,
+    confidence, ethical rigour, recommendations) — with an honest 'what I could not determine'
+    section.
+deliverable:
+  en: >-
+    A committed, complete, multi-source, defensible forensic investigation of a simulated
+    incident, from evidence handling to an actionable report with honest limits. Capstone
+    deliverable, part 1.
+questions:
+  - id: endtoend
+    prompt: {en: "What does a complete investigation involve?"}
+    guidance: {en: "Sound evidence handling, investigation across disk/memory/network/logs, safe triage, a cross-source reconstructed timeline, and a complete defensible report — the whole discipline on one incident."}
+  - id: multisource
+    prompt: {en: "Why investigate across all sources?"}
+    guidance: {en: "Each shows part of the incident; combining them (corroborating, filling gaps) on one timeline gives the complete, defensible account no single source can."}
+  - id: standard
+    prompt: {en: "What is the professional standard the report must meet?"}
+    guidance: {en: "Evidence-backed findings, sound documented methodology, appropriate confidence, ethical rigour and clear actionable communication — rigorous, honest and defensible."}
+rubric:
+  en:
+    - "Full investigation across disk/memory/network/logs with sound evidence handling"
+    - "Suspicious artifacts triaged safely; cross-source timeline reconstructed"
+    - "Complete defensible report: evidence-backed findings, methodology, confidence, ethics, recommendations"
+    - "'What I could not determine' section; full investigation committed"
+licence: CC-BY-SA-4.0

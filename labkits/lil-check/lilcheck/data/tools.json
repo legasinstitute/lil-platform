@@ -149,6 +149,29 @@
     ]
    }
   },
+  "digital-forensics": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "linux-cli",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w02": [
+     "sleuthkit",
+     "forensics-tools"
+    ],
+    "w05": [
+     "volatility"
+    ],
+    "w06": [
+     "wireshark"
+    ]
+   }
+  },
   "game-development": {
    "before_week_1": [
     "labkit-essentials",
@@ -424,6 +447,16 @@
    "version_re": "Flutter ([0-9.]+)",
    "winget": "not packaged: download the Flutter SDK zip from docs.flutter.dev, unzip it and add flutter/bin to PATH"
   },
+  "forensics-tools": {
+   "apt": "scalpel foremost libimage-exiftool-perl",
+   "brew": "scalpel exiftool",
+   "name": "Forensics helpers (carving, hashing, exif)",
+   "note": "File carving, hashing and metadata extraction on practice evidence you control.",
+   "purpose": "carving, hashing and metadata for investigations",
+   "verify": "exiftool -ver",
+   "version_re": "([0-9.]+)",
+   "winget": "use WSL2 (Ubuntu)"
+  },
   "git": {
    "apt": "git",
    "brew": "git",
@@ -655,6 +688,16 @@
    "verify": "sigma version",
    "version_re": "([0-9]+\\.[0-9]+\\.[0-9]+)"
   },
+  "sleuthkit": {
+   "apt": "sleuthkit autopsy",
+   "brew": "sleuthkit",
+   "name": "The Sleuth Kit + Autopsy",
+   "note": "Open-source disk forensics. Examine practice images read-only.",
+   "purpose": "disk and filesystem forensics",
+   "verify": "fls -V 2>/dev/null || mmls -V",
+   "version_re": "([0-9.]+)",
+   "winget": "use the Autopsy installer / WSL2"
+  },
   "sqlite": {
    "apt": "sqlite3 sqlitebrowser",
    "brew": "sqlite --cask db-browser-for-sqlite",
@@ -689,6 +732,16 @@
    "purpose": "plays course videos offline",
    "verify": null,
    "winget": "VideoLAN.VLC"
+  },
+  "volatility": {
+   "apt": "pipx install volatility3 (or pip --break-system-packages)",
+   "brew": "pipx install volatility3",
+   "name": "Volatility 3 (memory forensics)",
+   "note": "Standard memory-forensics framework. Analyse practice memory images.",
+   "purpose": "analyse memory images",
+   "verify": "vol --help >/dev/null 2>&1 && echo ok",
+   "version_re": "([0-9.]+)",
+   "winget": "pipx install volatility3"
   },
   "vscodium": {
    "apt": "snap install codium --classic",

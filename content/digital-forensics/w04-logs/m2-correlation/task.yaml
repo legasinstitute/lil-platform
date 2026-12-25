@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Correlate events across multiple sample logs by time and shared identifier
+    (user/IP/session), handling time alignment carefully, to build a sequence of what happened
+    and spot a pattern or anomaly that single logs hide.
+deliverable:
+  en: >-
+    A committed cross-log event sequence correlated by time and identifier, surfacing an anomaly
+    invisible in any single log. Portfolio piece #11.
+questions:
+  - id: correlate
+    prompt: {en: "Why correlate across multiple logs?"}
+    guidance: {en: "Each log shows one view; correlation by time and identifier stitches them into a sequence revealing what happened across the whole system."}
+  - id: time
+    prompt: {en: "Why handle time alignment carefully in correlation?"}
+    guidance: {en: "Time zones and clock skew can misalign events across logs; correct alignment is essential or the reconstructed sequence is wrong."}
+  - id: anomaly
+    prompt: {en: "Why does correlation reveal anomalies single logs miss?"}
+    guidance: {en: "A suspicious pattern (odd login then unusual actions) only shows when events from different logs are joined; one log sees only its slice."}
+rubric:
+  en:
+    - "Events correlated across multiple logs by time and identifier"
+    - "Time alignment handled (zones, skew)"
+    - "Sequence of events built; a pattern/anomaly spotted"
+    - "An anomaly visible only via correlation noted; sequence committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Artifacts found and analysed on a practice system/image"
+  - "Interpreted to reconstruct user activity"
+  - "Findings corroborated across artifacts; conflicts noted"
+  - "Timestamp-corroboration reasoning; reconstruction committed"
+rubric:
+  - {criterion: "Artifacts found and analysed on a practice system/image", weight: 25}
+  - {criterion: "Interpreted to reconstruct user activity", weight: 25}
+  - {criterion: "Findings corroborated across artifacts; conflicts noted", weight: 25}
+  - {criterion: "Timestamp-corroboration reasoning; reconstruction committed", weight: 25}

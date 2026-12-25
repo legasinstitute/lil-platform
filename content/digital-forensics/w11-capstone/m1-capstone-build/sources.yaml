@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NIST SP 800-86", url: "https://csrc.nist.gov/pubs/sp/800/86/final", note: "End-to-end forensic process."}
+  - {title: "SANS — DFIR", url: "https://www.sans.org/", note: "Full investigations."}
+  - {title: "Digital Corpora", url: "https://digitalcorpora.org/", note: "Practice incident scenarios."}

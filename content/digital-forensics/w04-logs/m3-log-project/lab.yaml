@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Relevant events found and correlated into a sequence"
+  - "Sequence interpreted (access, actions, impact)"
+  - "Incident timeline reported with log evidence per step; confidence and gaps stated"
+  - "Logging-improvement recommendations; reconstruction committed"
+rubric:
+  - {criterion: "Relevant events found and correlated into a sequence", weight: 25}
+  - {criterion: "Sequence interpreted (access, actions, impact)", weight: 25}
+  - {criterion: "Incident timeline reported with log evidence per step; confidence and gaps stated", weight: 25}
+  - {criterion: "Logging-improvement recommendations; reconstruction committed", weight: 25}

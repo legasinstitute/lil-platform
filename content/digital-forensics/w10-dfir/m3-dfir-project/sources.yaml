@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "NIST SP 800-61", url: "https://csrc.nist.gov/pubs/sp/800/61/r2/final", note: "IR playbooks."}
+  - {title: "SANS — Incident handler's handbook", url: "https://www.sans.org/", note: "DFIR procedures."}
+  - {title: "CISA — Incident response playbooks", url: "https://www.cisa.gov/", note: "Playbook references."}

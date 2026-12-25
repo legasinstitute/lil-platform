@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Analyse a practice pcap from a simulated incident in Wireshark: reconstruct conversations
+    (follow streams), identify what happened, and extract evidence from the traffic (transferred
+    files, suspicious connections, exfiltration signs) — identifying a sign of data exfiltration
+    and why it's suspicious.
+deliverable:
+  en: >-
+    A committed network-forensics analysis of a pcap: reconstructed activity and extracted
+    evidence, including identified exfiltration. Portfolio piece #16.
+questions:
+  - id: pcap
+    prompt: {en: "Why is a packet capture forensically valuable?"}
+    guidance: {en: "It's a direct record of what actually crossed the wire — which hosts communicated, what protocols, what was transferred — evidence disk and memory only hint at."}
+  - id: reconstruct
+    prompt: {en: "How do you reconstruct activity from a capture?"}
+    guidance: {en: "Follow streams to see exchanges, identify connections and protocols, and extract transferred files — turning raw packets into an account of the communication."}
+  - id: exfil
+    prompt: {en: "What signals possible data exfiltration?"}
+    guidance: {en: "An unusually large outbound transfer, traffic to an unfamiliar/known-bad address, or sensitive data leaving — patterns that suggest data is being taken out."}
+rubric:
+  en:
+    - "Practice pcap analysed in Wireshark"
+    - "Conversations reconstructed; activity identified"
+    - "Evidence extracted (files, suspicious connections, exfiltration signs)"
+    - "An exfiltration sign identified and explained; analysis committed"
+licence: CC-BY-SA-4.0

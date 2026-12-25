@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Timeline built combining timestamps from several sources"
+  - "Time normalised (UTC); clock skew and timestamp types handled"
+  - "A conflicting/possibly-tampered timestamp flagged"
+  - "Created/modified/accessed distinction explained; timeline committed"
+rubric:
+  - {criterion: "Timeline built combining timestamps from several sources", weight: 25}
+  - {criterion: "Time normalised (UTC); clock skew and timestamp types handled", weight: 25}
+  - {criterion: "A conflicting/possibly-tampered timestamp flagged", weight: 25}
+  - {criterion: "Created/modified/accessed distinction explained; timeline committed", weight: 25}

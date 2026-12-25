@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Evidence hashed (cryptographic hash computed)"
+  - "Faithful working copy made and hash-verified against the original"
+  - "Chain-of-custody record maintained"
+  - "Hashes, verification and custody record committed"
+rubric:
+  - {criterion: "Evidence hashed (cryptographic hash computed)", weight: 25}
+  - {criterion: "Faithful working copy made and hash-verified against the original", weight: 25}
+  - {criterion: "Chain-of-custody record maintained", weight: 25}
+  - {criterion: "Hashes, verification and custody record committed", weight: 25}

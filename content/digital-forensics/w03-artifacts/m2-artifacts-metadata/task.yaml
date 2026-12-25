@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Reconstruct user activity from artifacts on a practice system/image: find and interpret
+    artifacts (recent files, history, activity logs, file metadata), corroborate findings across
+    multiple artifacts, note any conflicts, and explain why you corroborate timestamps rather
+    than trusting one.
+deliverable:
+  en: >-
+    A committed activity reconstruction grounded in corroborated artifacts and metadata, with
+    timestamp-corroboration reasoning. Portfolio piece #8.
+questions:
+  - id: artifacts
+    prompt: {en: "What are artifacts and why do they matter?"}
+    guidance: {en: "Traces a system records of activity (history, recent files, logs, metadata); they're how an examiner reconstructs what a user actually did."}
+  - id: corroborate
+    prompt: {en: "Why corroborate findings across multiple artifacts?"}
+    guidance: {en: "A single artifact (especially a timestamp) can be misleading or tampered; corroboration across sources makes the reconstruction reliable."}
+  - id: timestamps
+    prompt: {en: "How can a timestamp mislead?"}
+    guidance: {en: "Time-zone confusion or deliberate tampering can make a timestamp wrong; you verify against other evidence rather than trusting it alone."}
+rubric:
+  en:
+    - "Artifacts found and analysed on a practice system/image"
+    - "Interpreted to reconstruct user activity"
+    - "Findings corroborated across artifacts; conflicts noted"
+    - "Timestamp-corroboration reasoning; reconstruction committed"
+licence: CC-BY-SA-4.0

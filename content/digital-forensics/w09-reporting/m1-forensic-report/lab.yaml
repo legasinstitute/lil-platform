@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Report has executive summary, scope/methodology, findings, conclusions"
+  - "Each finding tied to evidence; confidence stated; no overreach"
+  - "Readable for both technical and non-technical audiences"
+  - "<150-word actionable executive summary; report committed"
+rubric:
+  - {criterion: "Report has executive summary, scope/methodology, findings, conclusions", weight: 25}
+  - {criterion: "Each finding tied to evidence; confidence stated; no overreach", weight: 25}
+  - {criterion: "Readable for both technical and non-technical audiences", weight: 25}
+  - {criterion: "<150-word actionable executive summary; report committed", weight: 25}

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce an evidence-handling plan for KFL covering identify, preserve (including volatile
+    data), acquire, document and store — practical for a non-expert responder under pressure and
+    defensible (hashing, custody, no alteration of originals) — with a first-responder 'what not
+    to do' list.
+deliverable:
+  en: >-
+    A committed evidence-handling plan that is practical and defensible, with a first-responder
+    do-not list. Portfolio piece #3.
+questions:
+  - id: firsthour
+    prompt: {en: "Why is the first hour of an incident so important for evidence?"}
+    guidance: {en: "Panic actions (rebooting, deleting, working on the original) destroy evidence; a plan that guides the first response preserves what the investigation needs."}
+  - id: volatile
+    prompt: {en: "Why capture volatile data before powering off?"}
+    guidance: {en: "Memory and running state vanish on shutdown; if they matter (running processes, network connections, encryption keys), they must be captured live first."}
+  - id: practical
+    prompt: {en: "Why must the plan be usable by a non-expert?"}
+    guidance: {en: "The first responder often isn't a forensics specialist; a plan only protects evidence if it can be followed correctly under pressure by whoever is there."}
+rubric:
+  en:
+    - "Plan covers identify, preserve (incl. volatile), acquire, document, store"
+    - "Practical for a non-expert responder under pressure"
+    - "Produces defensible evidence (hashing, custody, no alteration)"
+    - "First-responder do-not list; plan committed"
+licence: CC-BY-SA-4.0

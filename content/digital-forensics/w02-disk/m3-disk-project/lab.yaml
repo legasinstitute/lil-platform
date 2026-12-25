@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Practice image examined read-only and methodically"
+  - "Deleted/hidden data recovered; relevant metadata read"
+  - "Findings interpreted and tied to the incident"
+  - "Steps and findings documented (repeatable, integrity-preserved); key-events timeline; report committed"
+rubric:
+  - {criterion: "Practice image examined read-only and methodically", weight: 25}
+  - {criterion: "Deleted/hidden data recovered; relevant metadata read", weight: 25}
+  - {criterion: "Findings interpreted and tied to the incident", weight: 25}
+  - {criterion: "Steps and findings documented (repeatable, integrity-preserved); key-events timeline; report committed", weight: 25}

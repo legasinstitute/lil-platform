@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Assess an organisation's forensic readiness (logging, retention, time sync, processes) and
+    recommend improvements that make future incidents investigable, and explain anti-forensics
+    techniques enough to recognise and design against them — including why off-system log
+    storage is a key defence.
+deliverable:
+  en: >-
+    A committed forensic-readiness assessment with improvement recommendations and anti-
+    forensics-aware design (e.g. off-system logging). Portfolio piece #29.
+questions:
+  - id: readiness
+    prompt: {en: "What is forensic readiness and why does it matter?"}
+    guidance: {en: "Preparing before an incident (logging, retention, time sync, processes) so investigations are possible; an unready organisation often can't reconstruct what happened."}
+  - id: antiforensics
+    prompt: {en: "Why learn anti-forensics as a defender?"}
+    guidance: {en: "To recognise its traces (which are themselves evidence) and design against it (tamper-resistant, off-system logging) — not to use it; the point is defence."}
+  - id: offsystem
+    prompt: {en: "Why store logs off the generating system?"}
+    guidance: {en: "Attackers commonly clear local logs to hide; logs stored off-system survive that, preserving the evidence that catches the intrusion."}
+rubric:
+  en:
+    - "Forensic readiness assessed (logging, retention, time sync, processes)"
+    - "Improvements recommended to make incidents investigable"
+    - "Anti-forensics explained enough to recognise and design against"
+    - "Off-system logging rationale; assessment and recommendations committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Examine a practice disk image read-only and methodically for evidence of a simulated
+    incident: explore the filesystem and artifacts, recover deleted/hidden data, read relevant
+    metadata, interpret the findings and tie them to the incident — documenting every step so
+    it's repeatable and integrity-preserved.
+deliverable:
+  en: >-
+    A committed disk-examination report with recovered evidence, interpretation tied to the
+    incident, and fully documented repeatable steps — plus a key-events timeline. Portfolio
+    piece #6.
+questions:
+  - id: methodical
+    prompt: {en: "Why examine a disk methodically rather than hunting randomly?"}
+    guidance: {en: "Systematic coverage (filesystem, deleted data, slack, metadata) finds evidence and ensures nothing is missed; random hunting leaves gaps and isn't repeatable."}
+  - id: recover
+    prompt: {en: "What kinds of evidence do you recover from a disk?"}
+    guidance: {en: "Deleted files, data in unallocated/slack space, and metadata/timestamps — often the evidence a user believed was gone or hidden."}
+  - id: document
+    prompt: {en: "Why document every step as you examine?"}
+    guidance: {en: "So the investigation is repeatable and the findings defensible; undocumented analysis can't be verified or trusted."}
+rubric:
+  en:
+    - "Practice image examined read-only and methodically"
+    - "Deleted/hidden data recovered; relevant metadata read"
+    - "Findings interpreted and tied to the incident"
+    - "Steps and findings documented (repeatable, integrity-preserved); key-events timeline; report committed"
+licence: CC-BY-SA-4.0

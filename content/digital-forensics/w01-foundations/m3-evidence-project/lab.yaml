@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Plan covers identify, preserve (incl. volatile), acquire, document, store"
+  - "Practical for a non-expert responder under pressure"
+  - "Produces defensible evidence (hashing, custody, no alteration)"
+  - "First-responder do-not list; plan committed"
+rubric:
+  - {criterion: "Plan covers identify, preserve (incl. volatile), acquire, document, store", weight: 25}
+  - {criterion: "Practical for a non-expert responder under pressure", weight: 25}
+  - {criterion: "Produces defensible evidence (hashing, custody, no alteration)", weight: 25}
+  - {criterion: "First-responder do-not list; plan committed", weight: 25}

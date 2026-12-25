@@ -1,0 +1,5 @@
+id: w06-network
+title: {en: "W6 Network forensics (weeks 11-12)"}
+missions: [m1-pcap, m2-network-indicators, m3-network-project]
+check: week-check.yaml
+module_proof: true
