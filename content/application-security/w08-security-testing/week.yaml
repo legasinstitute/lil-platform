@@ -1,0 +1,5 @@
+id: w08-security-testing
+title: {en: "W8 Security testing (weeks 15-16)"}
+missions: [m1-sast-dast, m2-security-ci, m3-testing-project]
+check: week-check.yaml
+module_proof: true

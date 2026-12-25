@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — XSS Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html", note: "Correct XSS defences."}
+  - {title: "OWASP — Content Security Policy Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html", note: "CSP."}
+  - {title: "MDN — Cross-site scripting", url: "https://developer.mozilla.org/en-US/docs/Web/Security/Attacks/XSS", note: "XSS explained."}

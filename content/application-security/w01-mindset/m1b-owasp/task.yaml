@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a clear reference summary of the OWASP Top 10: each category explained with a plain
+    example of how it happens and its impact, noting which apply to a typical web app — and rank
+    them by risk to KFL with justification.
+deliverable:
+  en: >-
+    A committed OWASP Top 10 reference summary with examples, impacts and a justified risk
+    ranking for KFL. Portfolio piece #2.
+questions:
+  - id: why
+    prompt: {en: "Why does the OWASP Top 10 matter?"}
+    guidance: {en: "It's the industry consensus on the most critical web risks — where real breaches actually come from — so it maps what to defend and gives a shared vocabulary."}
+  - id: recurring
+    prompt: {en: "Why are the same vulnerability classes seen over and over?"}
+    guidance: {en: "They stem from recurring mistakes (misplaced trust, missing checks); understanding the classes lets you anticipate and prevent them systematically."}
+  - id: prioritise
+    prompt: {en: "Why rank risks for a specific app?"}
+    guidance: {en: "Defences are finite; ranking by actual impact to the app focuses effort on what would hurt most, rather than treating all risks equally."}
+rubric:
+  en:
+    - "Each OWASP Top 10 category summarised clearly"
+    - "Plain example and impact per category"
+    - "Applicability to a typical web app noted"
+    - "Risk ranking for KFL justified; reference committed"
+licence: CC-BY-SA-4.0

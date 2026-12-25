@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Design a KFL feature to be secure from day one: threat model it (STRIDE), apply secure-
+    design principles, specify its security controls (auth, access control, data protection,
+    input handling, client-side), and document a secure design a team could build from — with
+    security acceptance criteria.
+deliverable:
+  en: >-
+    A committed secure design of a KFL feature (threat-modeled, principled, controls specified)
+    that a team could build securely from, with security acceptance criteria. Portfolio piece
+    #27.
+questions:
+  - id: proactive
+    prompt: {en: "Why design security in from the start?"}
+    guidance: {en: "It's cheaper and more effective than fixing vulnerabilities after launch; a secure design means the built feature is secure by default, not patched."}
+  - id: controls
+    prompt: {en: "What security controls must a feature's design specify?"}
+    guidance: {en: "How it authenticates, enforces access control, protects data, handles input, and its client-side protections — the concrete controls that implement the secure design."}
+  - id: criteria
+    prompt: {en: "Why include security acceptance criteria?"}
+    guidance: {en: "So the team can verify the built feature actually meets the secure design — linking design-time security to testable, confirmed outcomes."}
+rubric:
+  en:
+    - "Realistic feature threat-modeled with STRIDE"
+    - "Secure-design principles applied; security controls specified (auth/access/data/input/client)"
+    - "Secure design documented for a team to build from"
+    - "Security acceptance criteria; secure design committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Microsoft — STRIDE threat modeling", url: "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats", note: "STRIDE."}
+  - {title: "OWASP — Threat Modeling", url: "https://owasp.org/www-community/Threat_Modeling", note: "Threat modeling process."}
+  - {title: "Shostack — Threat Modeling (concepts)", url: "https://shostack.org/resources/threat-modeling", note: "Threat modeling in depth."}

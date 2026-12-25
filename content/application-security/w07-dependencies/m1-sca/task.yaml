@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run software composition analysis on a practice app to find known-vulnerable dependencies
+    (direct and transitive), assess which are real risks in context, remediate by updating to
+    fixed versions, verify the app still works, and explain transitive risk.
+deliverable:
+  en: >-
+    A committed dependency remediation (SCA scan, risk assessment, safe updates, verification)
+    with transitive risk explained. Portfolio piece #19.
+questions:
+  - id: sca
+    prompt: {en: "What does software composition analysis do?"}
+    guidance: {en: "Scans your dependency tree against vulnerability databases to flag known-vulnerable versions — surfacing risks in the third-party code that makes up most of your app."}
+  - id: transitive
+    prompt: {en: "What is transitive risk?"}
+    guidance: {en: "A vulnerability in a dependency of a dependency — one you never directly installed — still affects your app, so you must track the whole tree, not just direct deps."}
+  - id: remediate
+    prompt: {en: "How do you remediate a vulnerable dependency safely?"}
+    guidance: {en: "Update to a fixed version and verify nothing broke; assess real risk in context first so effort goes to genuine exposures, not noise."}
+rubric:
+  en:
+    - "SCA run; known-vulnerable dependencies found (direct and transitive)"
+    - "Flagged vulnerabilities assessed for real risk in context"
+    - "Remediated by updating to fixed versions; app verified working"
+    - "Transitive risk explained; remediation committed"
+licence: CC-BY-SA-4.0

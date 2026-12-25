@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Proactive Controls", url: "https://owasp.org/www-project-proactive-controls/", note: "Secure-coding standards."}
+  - {title: "OWASP SAMM", url: "https://owaspsamm.org/", note: "Team security capability."}
+  - {title: "OWASP — Code Review Guide", url: "https://owasp.org/www-project-code-review-guide/", note: "Review checklist."}

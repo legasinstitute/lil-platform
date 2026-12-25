@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Secure a practice app's dependency and supply-chain posture end to end: no known-vulnerable
+    dependencies, pinned and verified versions with an SBOM, automated scanning in CI to catch
+    new vulnerabilities, and documentation including a response runbook for a newly-announced
+    dependency vulnerability.
+deliverable:
+  en: >-
+    A committed, continuously-defended dependency posture (clean, pinned, SBOM, automated
+    scanning) with a vulnerability-response runbook. Portfolio piece #21.
+questions:
+  - id: continuous
+    prompt: {en: "Why must dependency security be continuous and automated?"}
+    guidance: {en: "New vulnerabilities are announced daily; automated scanning catches them as they appear, rather than discovering them in a breach — a one-time clean-up decays immediately."}
+  - id: posture
+    prompt: {en: "What makes a strong dependency posture?"}
+    guidance: {en: "No known-vulnerable deps, pinned and verified versions, an SBOM, and automated scanning — so the largest part of the app is clean, reproducible and continuously watched."}
+  - id: respond
+    prompt: {en: "Why a response runbook for a new dependency vulnerability?"}
+    guidance: {en: "So the team acts fast and correctly when a dependency is announced vulnerable — assess with the SBOM, update, verify — instead of scrambling."}
+rubric:
+  en:
+    - "App at no known-vulnerable dependencies; pinned and verified; SBOM present"
+    - "Automated dependency scanning in CI to catch new vulnerabilities"
+    - "Posture and vulnerability-response process documented"
+    - "24-hour response runbook; secured setup committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your secured application to a mixed technical-and-leadership audience:
+    the threat model, before/after remediation across classes, the testing regime, the security
+    posture with honest residual risk, and a roadmap — with robust answers to hard questions
+    about your fixes and risks.
+deliverable:
+  en: >-
+    A committed presentation and written summary, plus a delivered or recorded defence, covering
+    the threat model, remediation, testing, posture, residual risk and roadmap, with prepared
+    answers to hard questions. Capstone deliverable, part 2.
+questions:
+  - id: audience
+    prompt: {en: "How do you present app security to engineers and leaders together?"}
+    guidance: {en: "Lead with the risk reduced and residual risk in plain terms for leaders; keep the threat model, evidence and technical detail ready at depth for engineers."}
+  - id: verify
+    prompt: {en: "How do you defend that a vulnerability class is really fixed?"}
+    guidance: {en: "With evidence — the remediation applied everywhere, verification/tests that confirm it, and the regime that prevents regression — not just a claim it's fixed."}
+  - id: ongoing
+    prompt: {en: "Why present security as ongoing, never 'done'?"}
+    guidance: {en: "New vulnerabilities and changes arise constantly; honest residual risk and a roadmap show security is a continuous process, which is both true and credible."}
+rubric:
+  en:
+    - "Presentation and summary cover threat model, before/after, testing, posture, residual risk, roadmap"
+    - "Pitched for a mixed technical-and-leadership audience"
+    - "Robust prepared answers (fix verification, biggest risk, new-vulnerability response)"
+    - "Honest residual risk and ongoing-security reflection; delivered and committed"
+licence: CC-BY-SA-4.0

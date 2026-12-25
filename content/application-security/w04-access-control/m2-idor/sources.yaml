@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — IDOR / Broken Access Control", url: "https://owasp.org/Top10/A01_2021-Broken_Access_Control/", note: "IDOR as access control."}
+  - {title: "OWASP — Authorization Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", note: "Object-level checks."}
+  - {title: "OWASP API Security Top 10 — BOLA", url: "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/", note: "Object-level authorization."}

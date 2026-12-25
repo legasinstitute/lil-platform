@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "GitHub — Dependabot", url: "https://docs.github.com/en/code-security/dependabot", note: "Automated dependency scanning."}
+  - {title: "OWASP Dependency-Track", url: "https://owasp.org/www-project-dependency-track/", note: "Continuous SBOM monitoring."}
+  - {title: "CISA — SBOM", url: "https://www.cisa.gov/sbom", note: "Supply-chain management."}

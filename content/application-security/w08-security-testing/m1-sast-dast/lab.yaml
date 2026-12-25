@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "SAST run on code; DAST run against the running app"
+  - "Findings triaged (real confirmed, false positives dismissed with reasoning, prioritised)"
+  - "What each tool can/can't catch explained"
+  - "Triaged findings report committed"
+rubric:
+  - {criterion: "SAST run on code; DAST run against the running app", weight: 25}
+  - {criterion: "Findings triaged (real confirmed, false positives dismissed with reasoning, prioritised)", weight: 25}
+  - {criterion: "What each tool can/can't catch explained", weight: 25}
+  - {criterion: "Triaged findings report committed", weight: 25}

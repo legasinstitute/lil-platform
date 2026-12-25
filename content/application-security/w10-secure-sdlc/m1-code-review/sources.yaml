@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Code Review Guide", url: "https://owasp.org/www-project-code-review-guide/", note: "Security code review."}
+  - {title: "Google — Code review practices", url: "https://google.github.io/eng-practices/review/", note: "Effective review."}
+  - {title: "OWASP — Secure coding practices", url: "https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/", note: "What to look for."}

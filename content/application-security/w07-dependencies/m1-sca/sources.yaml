@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Vulnerable and Outdated Components", url: "https://owasp.org/Top10/A06_2021-Vulnerable_and_Outdated_Components/", note: "The dependency risk."}
+  - {title: "OWASP Dependency-Check", url: "https://owasp.org/www-project-dependency-check/", note: "An SCA tool."}
+  - {title: "GitHub — Dependabot / security advisories", url: "https://docs.github.com/en/code-security", note: "Dependency scanning."}

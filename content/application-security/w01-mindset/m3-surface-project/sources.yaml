@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP Juice Shop", url: "https://owasp.org/www-project-juice-shop/", note: "A learning-vulnerable app."}
+  - {title: "OWASP Top 10", url: "https://owasp.org/www-project-top-ten/", note: "Assessment categories."}
+  - {title: "OWASP — Risk rating methodology", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", note: "Rating severity."}

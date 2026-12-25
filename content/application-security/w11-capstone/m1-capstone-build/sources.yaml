@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP ASVS", url: "https://owasp.org/www-project-application-security-verification-standard/", note: "Security verification standard."}
+  - {title: "OWASP Top 10 + Cheat Sheets", url: "https://owasp.org/www-project-top-ten/", note: "Remediation across classes."}
+  - {title: "OWASP — Web Security Testing Guide", url: "https://owasp.org/www-project-web-security-testing-guide/", note: "Evidence of security."}

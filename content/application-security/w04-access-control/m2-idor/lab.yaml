@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "IDOR identified (resource reachable by ID without ownership check)"
+  - "Fixed with server-side object-level authorization"
+  - "Applied consistently across resource accesses"
+  - "Verified; why unguessable IDs aren't a defence explained; committed"
+rubric:
+  - {criterion: "IDOR identified (resource reachable by ID without ownership check)", weight: 25}
+  - {criterion: "Fixed with server-side object-level authorization", weight: 25}
+  - {criterion: "Applied consistently across resource accesses", weight: 25}
+  - {criterion: "Verified; why unguessable IDs aren't a defence explained; committed", weight: 25}

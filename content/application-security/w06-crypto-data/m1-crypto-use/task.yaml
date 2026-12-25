@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix data protection in an app: enforce TLS for data in transit, encrypt sensitive data at
+    rest with a vetted library used correctly, use the right primitive for each job (hashing vs
+    encryption), verify, and explain the 'never roll your own crypto' rule and a classic misuse
+    you avoided.
+deliverable:
+  en: >-
+    A committed data-protection fix (TLS, correct at-rest encryption, right primitives)
+    verified, with the never-roll-your-own rule and an avoided misuse explained. Portfolio piece
+    #16.
+questions:
+  - id: rollyourown
+    prompt: {en: "Why never roll your own cryptography?"}
+    guidance: {en: "Correct crypto is extremely hard; vetted libraries and standard algorithms are reviewed by experts, while homemade crypto almost always has exploitable flaws."}
+  - id: transit_rest
+    prompt: {en: "What protects data in transit vs at rest?"}
+    guidance: {en: "TLS encrypts data in transit (HTTPS everywhere); vetted encryption with proper key management protects sensitive data at rest."}
+  - id: primitive
+    prompt: {en: "What's the difference between hashing and encryption?"}
+    guidance: {en: "Hashing is one-way (for passwords/integrity, not reversible); encryption is reversible with a key (for data you must recover) — using the wrong one is a classic mistake."}
+rubric:
+  en:
+    - "Data-protection weaknesses identified (HTTP, unencrypted data, weak/misused crypto)"
+    - "TLS enforced; sensitive data encrypted at rest with a vetted library used correctly"
+    - "Right primitive used per job (hashing vs encryption)"
+    - "Verified; never-roll-your-own and an avoided misuse explained; committed"
+licence: CC-BY-SA-4.0

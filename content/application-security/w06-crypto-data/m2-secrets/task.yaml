@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix an app that leaks secrets: move hardcoded/committed secrets (keys, passwords) to safe
+    runtime injection, scrub them from code and logs, apply least privilege, note rotation for
+    exposed secrets, add secret-scanning, and verify no secret remains in code/logs.
+deliverable:
+  en: >-
+    A committed secrets-management fix (secrets out of code, injected at runtime, scrubbed,
+    least-privilege, scanning) verified clean. Portfolio piece #17.
+questions:
+  - id: history
+    prompt: {en: "Why isn't removing a secret from the latest code enough?"}
+    guidance: {en: "It remains in version-control history and may be cloned/cached; an exposed secret must be rotated, because removal doesn't un-expose it."}
+  - id: runtime
+    prompt: {en: "How should application secrets be provided?"}
+    guidance: {en: "Loaded from the environment or a secrets manager at runtime, never in source or committed config, and kept out of logs and error messages."}
+  - id: leastpriv
+    prompt: {en: "Why least privilege and rotation for secrets?"}
+    guidance: {en: "To limit the damage and lifetime of any leak — a scoped, rotatable secret causes far less harm if exposed."}
+rubric:
+  en:
+    - "Hardcoded/leaked secrets identified (code/config/logs)"
+    - "Moved to safe runtime injection; scrubbed from code and logs"
+    - "Least privilege applied; rotation noted for exposed secrets; scanning added"
+    - "No secret remains (verified); committed"
+licence: CC-BY-SA-4.0

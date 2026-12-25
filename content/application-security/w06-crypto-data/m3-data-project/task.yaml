@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Protect sensitive data across a practice app end to end: TLS everywhere, sensitive data
+    encrypted at rest with proper key management (keys separate from data), secrets managed
+    safely, and data minimised in logs/exposure — documented as a data-protection posture with
+    residual risk.
+deliverable:
+  en: >-
+    A committed end-to-end data-protection implementation (TLS, at-rest encryption with key
+    management, safe secrets, data minimisation) documented as a posture with residual risk.
+    Portfolio piece #18.
+questions:
+  - id: endtoend
+    prompt: {en: "Why protect data both in transit and at rest?"}
+    guidance: {en: "Data is exposed on the wire and in storage; protecting only one leaves the other — end-to-end protection covers both so sensitive data stays safe throughout."}
+  - id: keymgmt
+    prompt: {en: "Why keep encryption keys separate from the data they protect?"}
+    guidance: {en: "If keys are stored with (or hardcoded near) the data, a breach exposes both and the encryption is useless; separate key management preserves protection."}
+  - id: minimise
+    prompt: {en: "How does data minimisation reduce breach impact?"}
+    guidance: {en: "The sensitive data you don't collect, log or store can't leak; minimising what you hold directly limits the harm of any breach."}
+rubric:
+  en:
+    - "Sensitive data mapped; TLS everywhere ensured"
+    - "Sensitive data encrypted at rest with proper key management (keys separate)"
+    - "Secrets managed safely; sensitive data minimised in logs/exposure"
+    - "Data-protection posture documented with residual risk; committed"
+licence: CC-BY-SA-4.0

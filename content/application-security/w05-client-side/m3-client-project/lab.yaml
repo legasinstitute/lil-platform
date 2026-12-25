@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "XSS and CSRF fixed throughout with consistent correct defences"
+  - "Strong security-header set and CSP applied"
+  - "Protections verified to hold"
+  - "Client-side posture documented; before/after headers grade; committed"
+rubric:
+  - {criterion: "XSS and CSRF fixed throughout with consistent correct defences", weight: 25}
+  - {criterion: "Strong security-header set and CSP applied", weight: 25}
+  - {criterion: "Protections verified to hold", weight: 25}
+  - {criterion: "Client-side posture documented; before/after headers grade; committed", weight: 25}

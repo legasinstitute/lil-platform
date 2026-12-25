@@ -1,0 +1,5 @@
+id: w09-threat-modeling
+title: {en: "W9 Threat modeling and secure design (weeks 17-18)"}
+missions: [m1-threat-model, m2-secure-design, m3-design-project]
+check: week-check.yaml
+module_proof: true

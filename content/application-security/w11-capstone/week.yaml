@@ -1,0 +1,5 @@
+id: w11-capstone
+title: {en: "W11 Capstone: secure an application end to end (weeks 21-24)"}
+missions: [m1-capstone-build, m2-capstone-defend]
+check: week-check.yaml
+module_proof: true

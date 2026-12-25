@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Authentication weakness identified"
+  - "Password storage fixed with a strong slow salted hash"
+  - "Brute-force defence added; account-existence leak avoided"
+  - "Verified; why slow salted hashing is correct explained; committed"
+rubric:
+  - {criterion: "Authentication weakness identified", weight: 25}
+  - {criterion: "Password storage fixed with a strong slow salted hash", weight: 25}
+  - {criterion: "Brute-force defence added; account-existence leak avoided", weight: 25}
+  - {criterion: "Verified; why slow salted hashing is correct explained; committed", weight: 25}

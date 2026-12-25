@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Supply-chain risks beyond known vulnerabilities explained"
+  - "SBOM produced (complete component/version inventory)"
+  - "Dependencies pinned and integrity-verified"
+  - "SBOM/pinning defences explained; committed"
+rubric:
+  - {criterion: "Supply-chain risks beyond known vulnerabilities explained", weight: 25}
+  - {criterion: "SBOM produced (complete component/version inventory)", weight: 25}
+  - {criterion: "Dependencies pinned and integrity-verified", weight: 25}
+  - {criterion: "SBOM/pinning defences explained; committed", weight: 25}

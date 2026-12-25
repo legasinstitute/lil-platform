@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Command Injection Prevention", url: "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html", note: "Command injection defence."}
+  - {title: "OWASP — Input Validation Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html", note: "Validation as defence in depth."}
+  - {title: "OWASP — Injection", url: "https://owasp.org/Top10/A03_2021-Injection/", note: "The injection class."}

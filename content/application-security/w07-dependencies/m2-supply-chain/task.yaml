@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce an SBOM for a practice app (complete inventory of components and versions), apply
+    pinning and integrity verification of dependencies, explain supply-chain risks beyond known
+    vulnerabilities, and explain how the SBOM and pinning defend the supply chain.
+deliverable:
+  en: >-
+    A committed SBOM for a practice app plus pinned, integrity-verified dependencies, with
+    supply-chain risks and defences explained. Portfolio piece #20.
+questions:
+  - id: supplychain
+    prompt: {en: "What supply-chain risks go beyond known vulnerabilities?"}
+    guidance: {en: "Malicious/compromised packages (typosquatting, hijacked maintainers) and build-pipeline tampering — attacks that inject bad code regardless of known CVEs."}
+  - id: sbom
+    prompt: {en: "What is an SBOM and why does it help?"}
+    guidance: {en: "A complete inventory of what's in your software, so when a vulnerability or compromise is announced you can instantly tell whether you're affected."}
+  - id: pin
+    prompt: {en: "Why pin and verify dependencies?"}
+    guidance: {en: "Pinning exact, integrity-checked versions stops your build silently pulling a changed or tampered package — making builds reproducible and resistant to supply-chain tampering."}
+rubric:
+  en:
+    - "Supply-chain risks beyond known vulnerabilities explained"
+    - "SBOM produced (complete component/version inventory)"
+    - "Dependencies pinned and integrity-verified"
+    - "SBOM/pinning defences explained; committed"
+licence: CC-BY-SA-4.0

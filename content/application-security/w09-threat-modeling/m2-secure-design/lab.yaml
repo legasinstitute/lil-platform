@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Design reviewed against secure-design principles"
+  - "Improved: least privilege, defence in depth, fail securely, secure defaults, minimised surface"
+  - "Each change's preventive rationale explained"
+  - "A fail-open behaviour redesigned to fail securely; improved design committed"
+rubric:
+  - {criterion: "Design reviewed against secure-design principles", weight: 25}
+  - {criterion: "Improved: least privilege, defence in depth, fail securely, secure defaults, minimised surface", weight: 25}
+  - {criterion: "Each change's preventive rationale explained", weight: 25}
+  - {criterion: "A fail-open behaviour redesigned to fail securely; improved design committed", weight: 25}

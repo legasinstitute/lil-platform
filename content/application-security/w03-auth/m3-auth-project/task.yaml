@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Secure a practice app's complete authentication and session layer: registration/login
+    (correct hashing, no enumeration), secure sessions, real logout invalidation, and a secure
+    account-recovery flow — applying correct standards throughout, verified and documented.
+deliverable:
+  en: >-
+    A committed, fully secured identity layer (login, sessions, logout, recovery) to standard,
+    verified and documented, resistant to account takeover. Portfolio piece #9.
+questions:
+  - id: whole
+    prompt: {en: "Why secure the whole identity flow, not just login?"}
+    guidance: {en: "Attackers probe every part — sessions, logout, recovery — and the weakest one lets them in; account recovery especially is a common overlooked weak point."}
+  - id: recovery
+    prompt: {en: "Why is password recovery a common weak point?"}
+    guidance: {en: "Reset flows often use guessable links, non-expiring tokens or security questions; secure single-use expiring reset tokens are needed, or recovery becomes the easy way in."}
+  - id: takeover
+    prompt: {en: "Why is the identity layer the priority to harden?"}
+    guidance: {en: "Compromised identity is the fastest path to a breach; a solid identity layer resists account takeover even if other defences fail."}
+rubric:
+  en:
+    - "Full auth flow secured: registration/login, sessions, logout, recovery"
+    - "Correct standards throughout (hashing, cookies, tokens, no enumeration)"
+    - "Each piece verified; identity-layer security documented"
+    - "Password-reset flow secured and explained; committed"
+licence: CC-BY-SA-4.0

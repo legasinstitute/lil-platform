@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — CSRF Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html", note: "CSRF defences."}
+  - {title: "OWASP — Security Headers", url: "https://owasp.org/www-project-secure-headers/", note: "Protective headers."}
+  - {title: "MDN — CSRF and SameSite", url: "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie/SameSite", note: "SameSite cookies."}

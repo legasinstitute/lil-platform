@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP ZAP", url: "https://www.zaproxy.org/", note: "DAST tool."}
+  - {title: "OWASP — Source Code Analysis Tools", url: "https://owasp.org/www-community/Source_Code_Analysis_Tools", note: "SAST tools."}
+  - {title: "OWASP — Web Security Testing Guide", url: "https://owasp.org/www-project-web-security-testing-guide/", note: "Testing methodology."}

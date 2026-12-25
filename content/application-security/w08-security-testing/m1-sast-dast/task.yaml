@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run SAST on a practice app's code and DAST (e.g. OWASP ZAP) against the running app, triage
+    the findings (confirm real issues, dismiss false positives with reasoning, prioritise by
+    severity), and explain what each can and can't catch — as a triaged findings report.
+deliverable:
+  en: >-
+    A committed triaged security-testing report from SAST and DAST, distinguishing real issues
+    from noise with reasoning and priorities. Portfolio piece #22.
+questions:
+  - id: sastdast
+    prompt: {en: "How do SAST and DAST differ and why use both?"}
+    guidance: {en: "SAST analyses source code for vulnerable patterns; DAST probes the running app from outside — each catches issues the other misses, so both are needed."}
+  - id: triage
+    prompt: {en: "Why is triage the key skill in automated testing?"}
+    guidance: {en: "Both tools produce false positives; confirming which findings are real, prioritising by severity, and dismissing noise with reasoning is what makes the results actionable."}
+  - id: limits
+    prompt: {en: "What can't these tools catch?"}
+    guidance: {en: "SAST misses runtime/logic issues and can't see configuration; DAST misses code it can't reach and deep logic flaws — so they complement manual review, not replace it."}
+rubric:
+  en:
+    - "SAST run on code; DAST run against the running app"
+    - "Findings triaged (real confirmed, false positives dismissed with reasoning, prioritised)"
+    - "What each tool can/can't catch explained"
+    - "Triaged findings report committed"
+licence: CC-BY-SA-4.0

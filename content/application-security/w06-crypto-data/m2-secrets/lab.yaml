@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Hardcoded/leaked secrets identified (code/config/logs)"
+  - "Moved to safe runtime injection; scrubbed from code and logs"
+  - "Least privilege applied; rotation noted for exposed secrets; scanning added"
+  - "No secret remains (verified); committed"
+rubric:
+  - {criterion: "Hardcoded/leaked secrets identified (code/config/logs)", weight: 25}
+  - {criterion: "Moved to safe runtime injection; scrubbed from code and logs", weight: 25}
+  - {criterion: "Least privilege applied; rotation noted for exposed secrets; scanning added", weight: 25}
+  - {criterion: "No secret remains (verified); committed", weight: 25}

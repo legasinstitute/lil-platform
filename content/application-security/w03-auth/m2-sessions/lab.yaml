@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Session-handling weaknesses identified"
+  - "Fixed: unguessable IDs, HttpOnly/Secure/SameSite, expiry, logout invalidation, regeneration"
+  - "Each measure's defended attack explained"
+  - "Verified; committed"
+rubric:
+  - {criterion: "Session-handling weaknesses identified", weight: 25}
+  - {criterion: "Fixed: unguessable IDs, HttpOnly/Secure/SameSite, expiry, logout invalidation, regeneration", weight: 25}
+  - {criterion: "Each measure's defended attack explained", weight: 25}
+  - {criterion: "Verified; committed", weight: 25}

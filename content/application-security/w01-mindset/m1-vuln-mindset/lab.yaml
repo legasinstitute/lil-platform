@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Untrusted-input entry points mapped on a practice app"
+  - "Trust boundaries identified"
+  - "Per entry point: attacker goal and the defence noted"
+  - "Trust-boundary / attack-surface map committed"
+rubric:
+  - {criterion: "Untrusted-input entry points mapped on a practice app", weight: 25}
+  - {criterion: "Trust boundaries identified", weight: 25}
+  - {criterion: "Per entry point: attacker goal and the defence noted", weight: 25}
+  - {criterion: "Trust-boundary / attack-surface map committed", weight: 25}

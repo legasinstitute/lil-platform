@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Automated regime in CI (SAST, DAST, dependency and secret scanning)"
+  - "Manual review checklist for what tools miss (logic/access/design)"
+  - "Coverage and gaps documented"
+  - "A tool-invisible vulnerability class and its manual coverage named; regime committed"
+rubric:
+  - {criterion: "Automated regime in CI (SAST, DAST, dependency and secret scanning)", weight: 25}
+  - {criterion: "Manual review checklist for what tools miss (logic/access/design)", weight: 25}
+  - {criterion: "Coverage and gaps documented", weight: 25}
+  - {criterion: "A tool-invisible vulnerability class and its manual coverage named; regime committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Data-protection weaknesses identified (HTTP, unencrypted data, weak/misused crypto)"
+  - "TLS enforced; sensitive data encrypted at rest with a vetted library used correctly"
+  - "Right primitive used per job (hashing vs encryption)"
+  - "Verified; never-roll-your-own and an avoided misuse explained; committed"
+rubric:
+  - {criterion: "Data-protection weaknesses identified (HTTP, unencrypted data, weak/misused crypto)", weight: 25}
+  - {criterion: "TLS enforced; sensitive data encrypted at rest with a vetted library used correctly", weight: 25}
+  - {criterion: "Right primitive used per job (hashing vs encryption)", weight: 25}
+  - {criterion: "Verified; never-roll-your-own and an avoided misuse explained; committed", weight: 25}

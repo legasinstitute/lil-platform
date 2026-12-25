@@ -1,0 +1,5 @@
+id: w01-mindset
+title: {en: "W1 How software gets attacked (weeks 1-2)"}
+missions: [m1-vuln-mindset, m1b-owasp, m3-surface-project]
+check: week-check.yaml
+module_proof: true

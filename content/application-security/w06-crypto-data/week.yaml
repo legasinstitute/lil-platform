@@ -1,0 +1,5 @@
+id: w06-crypto-data
+title: {en: "W6 Secrets, cryptography and data protection (weeks 11-12)"}
+missions: [m1-crypto-use, m2-secrets, m3-data-project]
+check: week-check.yaml
+module_proof: true

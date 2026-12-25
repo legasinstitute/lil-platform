@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Secure a deliberately-vulnerable practice app end to end: threat model it, find and fix
+    vulnerabilities across every class (injection, auth/sessions, access control, XSS/CSRF,
+    crypto/secrets/data, dependencies), add a CI security testing regime, apply secure-design
+    improvements, and produce evidence (before/after assessment, test results, security posture
+    with residual risk).
+deliverable:
+  en: >-
+    A committed, end-to-end-secured application (threat-modeled, remediated across all classes,
+    tested, secure-designed) with evidence proving it's defensibly secure. Capstone deliverable,
+    part 1.
+questions:
+  - id: endtoend
+    prompt: {en: "What does securing an app 'end to end' involve?"}
+    guidance: {en: "Threat modeling, fixing every vulnerability class, protecting data, securing dependencies, adding a testing regime, and evidencing the result — the whole discipline on one app."}
+  - id: systematic
+    prompt: {en: "Why work systematically across every class?"}
+    guidance: {en: "Attackers need only one hole; securing every class (not a few) and proving it is what makes the app defensibly secure rather than selectively patched."}
+  - id: evidence
+    prompt: {en: "Why produce before/after evidence and a posture with residual risk?"}
+    guidance: {en: "To demonstrate the app is genuinely more secure and to honestly state what risk remains — security claims must rest on evidence, not assertion."}
+rubric:
+  en:
+    - "App threat-modeled; vulnerabilities fixed across every class"
+    - "CI security testing regime added; secure-design improvements applied"
+    - "Data and dependencies secured"
+    - "Evidence produced (before/after, test results, posture with residual risk); one extra security feature; committed"
+licence: CC-BY-SA-4.0

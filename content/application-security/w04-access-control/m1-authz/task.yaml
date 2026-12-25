@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Fix broken access control in an app: enforce authorization server-side, deny-by-default, for
+    the specific resource and action (not just that the user is logged in), and explain why
+    client-side checks are not security — verified.
+deliverable:
+  en: >-
+    A committed broken-access-control fix enforcing authorization server-side and deny-by-
+    default for the specific resource, verified, with client-side-checks-aren't-security
+    explained. Portfolio piece #10.
+questions:
+  - id: authz
+    prompt: {en: "What's the difference between authentication and authorization?"}
+    guidance: {en: "Authentication proves who you are; authorization decides what you may do — under-enforcing authorization is the most common serious web vulnerability."}
+  - id: server
+    prompt: {en: "Why must access control be enforced server-side on every request?"}
+    guidance: {en: "The client is controlled by the user; hiding UI or undocumented APIs isn't security — only server-side checks on every request actually enforce access."}
+  - id: specific
+    prompt: {en: "Why check authorization for the specific resource, not just login?"}
+    guidance: {en: "The classic failure is confirming login but not that this user may access this particular resource — letting users reach others' data/actions."}
+rubric:
+  en:
+    - "Broken access control identified (identity checked, authorization not)"
+    - "Fixed: server-side, deny-by-default, per specific resource and action"
+    - "Why client-side checks aren't security explained"
+    - "Verified; committed"
+licence: CC-BY-SA-4.0

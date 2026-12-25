@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "OWASP — Insecure Design", url: "https://owasp.org/Top10/A04_2021-Insecure_Design/", note: "Design-level security."}
+  - {title: "Saltzer & Schroeder — Design principles", url: "https://web.mit.edu/Saltzer/www/publications/protection/", note: "The classic principles."}
+  - {title: "OWASP — Secure Design Principles", url: "https://owasp.org/www-project-proactive-controls/", note: "Proactive controls."}

@@ -379,6 +379,35 @@ tools:
     note: Watches logs and bans IPs with repeated failed logins. Used in the security-monitoring week.
     verify: fail2ban-client --version
     version_re: v?([0-9.]+)
+  gitleaks:
+    name: gitleaks (secret scanner)
+    purpose: detect secrets in code and git history
+    winget: Gitleaks.Gitleaks
+    apt: see https://github.com/gitleaks/gitleaks/releases (single binary)
+    brew: gitleaks
+    note: Scans code and history for committed secrets. Used in the secrets and testing weeks.
+    verify: gitleaks version
+    version_re: ([0-9.]+)
+  dependency-check:
+    name: OWASP Dependency-Check (SCA)
+    purpose: find known-vulnerable dependencies
+    winget: use the release zip
+    apt: see https://owasp.org/www-project-dependency-check/ (download)
+    brew: dependency-check
+    note: Software composition analysis against vulnerability databases. Used in the dependencies week.
+      Dependabot (GitHub) is a hosted alternative.
+    verify: dependency-check --version
+    version_re: ([0-9.]+)
+  vuln-practice-app:
+    name: Deliberately-vulnerable practice app (e.g. OWASP Juice Shop)
+    purpose: a safe target to find and fix vulnerabilities on
+    apt: 'run via Docker: docker run --rm -p 3000:3000 bkimminich/juice-shop (pin a tag)'
+    winget: via Docker Desktop
+    brew: via Docker
+    note: "A learning app designed to be vulnerable, run locally and under your control \u2014 the safe\
+      \ target for all find-and-fix work. Never practise on systems you do not own."
+    verify: docker --version
+    version_re: version ([0-9.]+)
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -614,3 +643,21 @@ courses:
       w10:
       - nftables
       - fail2ban
+  application-security:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - node
+    - docker
+    - github
+    - vuln-practice-app
+    later:
+      w07:
+      - dependency-check
+      w08:
+      - zap
+      w06:
+      - gitleaks

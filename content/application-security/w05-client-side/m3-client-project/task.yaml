@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Harden a practice app's client-side security: fix XSS and CSRF throughout with consistent
+    correct defences, apply a strong security-header set and CSP, verify the protections hold,
+    and document the client-side security posture — with a before/after security-headers grade.
+deliverable:
+  en: >-
+    A committed, comprehensively hardened client-side surface (consistent XSS/CSRF defences +
+    strong headers/CSP) verified and documented, with a before/after headers grade. Portfolio
+    piece #15.
+questions:
+  - id: consistent
+    prompt: {en: "Why fix XSS/CSRF consistently rather than patch by patch?"}
+    guidance: {en: "Scattered patches miss spots; consistent, correct defences (encoding everywhere, tokens on all state changes) harden the whole surface so attackers can't find the gap."}
+  - id: headers
+    prompt: {en: "What do security headers add?"}
+    guidance: {en: "Defence in depth — CSP restricts what runs, and other headers harden the browser's handling of your app — catching what slips past the primary fixes."}
+  - id: surface
+    prompt: {en: "Why focus on the client-facing surface?"}
+    guidance: {en: "It's where users are attacked directly (their browsers/sessions); hardening it protects users from the common, high-impact client-side attacks."}
+rubric:
+  en:
+    - "XSS and CSRF fixed throughout with consistent correct defences"
+    - "Strong security-header set and CSP applied"
+    - "Protections verified to hold"
+    - "Client-side posture documented; before/after headers grade; committed"
+licence: CC-BY-SA-4.0

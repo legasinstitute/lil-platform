@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Feature modeled (components, data flows, trust boundaries)"
+  - "STRIDE applied across threat categories"
+  - "Each real threat given a mitigation or reasoned acceptance"
+  - "Threat model committed"
+rubric:
+  - {criterion: "Feature modeled (components, data flows, trust boundaries)", weight: 25}
+  - {criterion: "STRIDE applied across threat categories", weight: 25}
+  - {criterion: "Each real threat given a mitigation or reasoned acceptance", weight: 25}
+  - {criterion: "Threat model committed", weight: 25}

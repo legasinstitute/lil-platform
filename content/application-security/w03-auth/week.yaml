@@ -1,0 +1,5 @@
+id: w03-auth
+title: {en: "W3 Authentication and sessions (weeks 5-6)"}
+missions: [m1-auth, m2-sessions, m3-auth-project]
+check: week-check.yaml
+module_proof: true

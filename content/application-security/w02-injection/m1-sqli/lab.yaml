@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "SQLi-vulnerable pattern identified in the practice app"
+  - "Exploitability explained (data becoming code)"
+  - "Fixed with parameterised queries and verified"
+  - "Why parameterisation is correct (vs filtering) explained; committed"
+rubric:
+  - {criterion: "SQLi-vulnerable pattern identified in the practice app", weight: 25}
+  - {criterion: "Exploitability explained (data becoming code)", weight: 25}
+  - {criterion: "Fixed with parameterised queries and verified", weight: 25}
+  - {criterion: "Why parameterisation is correct (vs filtering) explained; committed", weight: 25}

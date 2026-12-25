@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Every injection point found (SQL/command/template/etc.)"
+  - "Each fixed with the correct permanent defence + consistent validation"
+  - "Each fix verified; app still works"
+  - "Remediation and 'how not to reintroduce' documented; committed"
+rubric:
+  - {criterion: "Every injection point found (SQL/command/template/etc.)", weight: 25}
+  - {criterion: "Each fixed with the correct permanent defence + consistent validation", weight: 25}
+  - {criterion: "Each fix verified; app still works", weight: 25}
+  - {criterion: "Remediation and 'how not to reintroduce' documented; committed", weight: 25}

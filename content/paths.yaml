@@ -315,20 +315,13 @@ paths:
   title: Application Security
   school: Cybersecurity
   entry: core
-  status: coming
+  status: open
   weeks: 20
   summary: Find and fix security flaws in web applications and their supply chain.
-  planned:
-  - Web basics for security
-  - OWASP Top 10 hands-on (Juice Shop)
-  - Secure code review
-  - SAST (Semgrep CE)
-  - DAST (ZAP)
-  - Dependency and supply-chain security
-  - Threat modelling
-  - Secure SDLC and ASVS
-  - Securing AI features
   capstone: Security assessment and fixes for the KFL portal.
+  courses:
+  - computing-core
+  - application-security
 - id: offensive-security
   title: Offensive Security
   school: Cybersecurity

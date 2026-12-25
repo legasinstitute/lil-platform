@@ -1,0 +1,27 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    In your practice app, identify the SQL-injection-vulnerable pattern, explain why it's
+    exploitable (data becoming code), fix it with parameterised queries, and verify the fix —
+    explaining why parameterisation is the correct defence over hand-written filtering.
+deliverable:
+  en: >-
+    A committed SQL-injection fix in a practice app using parameterised queries, verified, with
+    an explanation of why it's the correct permanent defence. Portfolio piece #4.
+questions:
+  - id: cause
+    prompt: {en: "What is the root cause of SQL injection?"}
+    guidance: {en: "Mixing user input (data) with the query (code) by concatenation, so crafted input changes the query's meaning."}
+  - id: fix
+    prompt: {en: "Why are parameterised queries the correct fix?"}
+    guidance: {en: "They separate data from code — the query structure is fixed and input is passed as data that can never become code — making injection impossible by construction."}
+  - id: filter
+    prompt: {en: "Why is hand-written filtering/escaping a poor defence?"}
+    guidance: {en: "It's fragile and easy to get wrong; attackers find bypasses, whereas parameterisation removes the vulnerability entirely rather than trying to block bad input."}
+rubric:
+  en:
+    - "SQLi-vulnerable pattern identified in the practice app"
+    - "Exploitability explained (data becoming code)"
+    - "Fixed with parameterised queries and verified"
+    - "Why parameterisation is correct (vs filtering) explained; committed"
+licence: CC-BY-SA-4.0

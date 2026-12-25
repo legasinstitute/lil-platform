@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Perform a security code review of code with planted/suspected vulnerabilities: find them by
+    reading critically (especially at trust boundaries and authorization), focusing on the
+    vulnerability classes you've learned, and write actionable feedback (what's wrong, why, how
+    to fix) — including one tool would likely miss.
+deliverable:
+  en: >-
+    A committed security code review finding vulnerabilities by reading, with actionable
+    feedback, including at least one an automated tool would miss. Portfolio piece #28.
+questions:
+  - id: whatfor
+    prompt: {en: "What does security code review catch that tools miss?"}
+    guidance: {en: "Logic flaws, subtle access-control gaps, misused crypto and context-dependent issues — the thinking errors scanners don't understand."}
+  - id: where
+    prompt: {en: "Where do you focus a security review?"}
+    guidance: {en: "Trust boundaries, input handling, authorization checks and sensitive operations — where vulnerabilities concentrate — reading critically rather than assuming correctness."}
+  - id: feedback
+    prompt: {en: "What makes security review feedback good?"}
+    guidance: {en: "Actionable and constructive: what's wrong, why it matters, and how to fix — so the developer can act on it and learn, not just feel criticised."}
+rubric:
+  en:
+    - "Code reviewed critically for learned vulnerability classes"
+    - "Vulnerabilities found, especially at trust boundaries/authorization"
+    - "Actionable feedback written (what/why/how to fix)"
+    - "At least one tool-invisible issue found and explained; review committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Full auth flow secured: registration/login, sessions, logout, recovery"
+  - "Correct standards throughout (hashing, cookies, tokens, no enumeration)"
+  - "Each piece verified; identity-layer security documented"
+  - "Password-reset flow secured and explained; committed"
+rubric:
+  - {criterion: "Full auth flow secured: registration/login, sessions, logout, recovery", weight: 25}
+  - {criterion: "Correct standards throughout (hashing, cookies, tokens, no enumeration)", weight: 25}
+  - {criterion: "Each piece verified; identity-layer security documented", weight: 25}
+  - {criterion: "Password-reset flow secured and explained; committed", weight: 25}

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Systematically eliminate injection from your practice app: find every injection point, fix
+    each with the correct permanent defence (parameterisation/safe APIs) plus consistent
+    validation, verify each fix, and document the remediation with a 'how not to reintroduce it'
+    coding standard.
+deliverable:
+  en: >-
+    A committed, systematic injection remediation of a practice app — every point found,
+    correctly fixed, verified and documented — making the app injection-proof by construction.
+    Portfolio piece #6.
+questions:
+  - id: systematic
+    prompt: {en: "Why remediate a whole vulnerability class systematically rather than case by case?"}
+    guidance: {en: "Patching instances leaves others; finding and fixing the whole class with the correct defence prevents the vulnerability by construction, not by luck."}
+  - id: verify
+    prompt: {en: "Why verify each fix and that the app still works?"}
+    guidance: {en: "To confirm the vulnerability is actually gone and remediation didn't break functionality — an unverified fix may be incomplete or harmful."}
+  - id: reintroduce
+    prompt: {en: "Why document how not to reintroduce the vulnerability?"}
+    guidance: {en: "So future developers keep the app secure (always parameterise, never build shell strings); remediation that isn't maintained decays."}
+rubric:
+  en:
+    - "Every injection point found (SQL/command/template/etc.)"
+    - "Each fixed with the correct permanent defence + consistent validation"
+    - "Each fix verified; app still works"
+    - "Remediation and 'how not to reintroduce' documented; committed"
+licence: CC-BY-SA-4.0

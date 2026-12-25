@@ -1,0 +1,49 @@
+id: application-security
+title: {en: "Application Security"}
+entry: core
+weeks: 24
+owner: "Application Security authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group's applications hold customer data and money, and they are full of the kinds of vulnerabilities attackers exploit every day. Hawa Jalloh, KFL's application security engineer in Freetown, takes you on to learn to build and defend secure software. Week by week you find and fix real vulnerabilities on practice apps you control — injection, broken authentication and access control, XSS and CSRF, crypto and data-protection failures, vulnerable dependencies — then learn security testing, threat modeling and secure design, until you can take a vulnerable application and make it, and prove it, defensibly secure."
+nice_work_roles: [Application Security, Secure Software Engineering, Security Engineering]
+welcome:
+  en: |-
+    Application security is the craft of building software that holds up against attackers — and
+    of finding and fixing the weaknesses in software that doesn't. It is entirely a defensive
+    discipline: you learn how vulnerabilities work so you can eliminate them, and you practise
+    only on deliberately-vulnerable apps you control, never on anyone else's systems. This
+    course teaches that craft hands-on, by finding and fixing real vulnerabilities and by
+    learning to design and build software that's secure from the start.
+
+    Over twenty-four weeks you join KFL's security team under Hawa. You start with the security
+    mindset and the OWASP Top 10, then work through the major vulnerability classes — injection,
+    authentication and sessions, access control, XSS and CSRF, cryptography and data protection,
+    and vulnerable dependencies and supply chain — learning for each how it happens and, above
+    all, how to fix it correctly and permanently. Then the higher-level skills: automated and
+    manual security testing, threat modeling and secure design, and the secure software
+    development lifecycle and code review. You finish by taking a vulnerable application and
+    securing it end to end, with evidence.
+
+    How you learn: gentle at the start, harder each week, always hands-on and always defensive —
+    finding and fixing vulnerabilities on practice apps you run yourself (like deliberately-
+    vulnerable learning apps built for exactly this), with every fix verified and every defence
+    understood, not just copied. You will remediate whole vulnerability classes, build security
+    testing into pipelines, threat model features, and design security in from the start. By the
+    end you will be able to look at an application, find what's wrong, fix it correctly, and
+    prove it's secure — the skill every organisation holding data or money urgently needs.
+
+    Anyone can write code that works. Few can write code that holds up against people trying to
+    break it — and fewer still can take broken software and make it defensibly secure. This
+    course makes you one of them. Let's build.
+outcomes:
+  en:
+    - "Apply the security mindset and the OWASP Top 10 to assess an application."
+    - "Find and correctly fix injection, authentication, access-control, XSS and CSRF vulnerabilities."
+    - "Protect data with correct cryptography, secrets management and data minimisation."
+    - "Secure dependencies and the software supply chain."
+    - "Run automated and manual security testing, including in CI."
+    - "Threat model systems and design security in from the start."
+    - "Apply a secure SDLC and perform security code review."
+    - "Secure an application end to end and produce evidence of its security."
+award: {en: "LIL Certificate: Application Security"}
