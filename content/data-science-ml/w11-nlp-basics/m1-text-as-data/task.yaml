@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Turn customer messages into features and classify them: preprocess and TF-IDF-vectorise a
+    set of (labelled) messages, train a classifier (logistic regression) to predict the category
+    (complaint/query/other), evaluate honestly (precision/recall per class), inspect the most
+    informative words per class, and find and explain one misclassification that shows a limit
+    of bag-of-words (ignoring order/meaning, e.g. 'not late').
+deliverable:
+  en: >-
+    A committed NLP notebook: a TF-IDF + classifier pipeline that routes messages by category
+    with honest per-class metrics, the informative words per class, and a worked example of
+    where simple text models fail. Portfolio project #16.
+questions:
+  - id: features
+    prompt: {en: "How did you turn text into numbers, and what does TF-IDF weight?"}
+    guidance: {en: "TF-IDF: a message becomes word-presence weighted by how distinctive each word is across messages; distinctive words count more."}
+  - id: limits
+    prompt: {en: "What limit of bag-of-words did your misclassification reveal?"}
+    guidance: {en: "It ignores word order/meaning (e.g. 'not late' looks like 'late'); motivates embeddings/transformers for context."}
+  - id: simple
+    prompt: {en: "Why start with TF-IDF + logistic regression rather than an LLM?"}
+    guidance: {en: "It is fast, explainable and often enough for routing; reach for heavier models only when the task's difficulty justifies the cost."}
+rubric:
+  en:
+    - "Messages preprocessed and TF-IDF-vectorised"
+    - "A classifier predicts the category; honest per-class metrics"
+    - "Most informative words per class inspected"
+    - "A bag-of-words limitation shown via a misclassification; committed"
+licence: CC-BY-SA-4.0

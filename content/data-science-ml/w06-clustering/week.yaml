@@ -1,0 +1,5 @@
+id: w06-clustering
+title: {en: "W6 Clustering and unsupervised learning (weeks 14-15)"}
+missions: [m1-kmeans-clustering, m2-dimensionality-reduction]
+check: week-check.yaml
+module_proof: true

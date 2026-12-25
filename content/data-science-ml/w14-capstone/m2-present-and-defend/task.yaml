@@ -1,0 +1,32 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend the shipment-delay service: finish the report/README (problem, data,
+    model, honest metrics at the operating point, fairness, deployment + monitoring, deploy
+    decision, run instructions), write an architecture note (data → pipeline → model → service →
+    monitoring → retrain loop; where fairness, leakage checks and human oversight sit), record a
+    short demo (clean data → live /predict → monitoring), and prepare honest answers to six
+    likely questions (model/target choice, metric honesty/leakage, fairness, operating point,
+    drift/retrain, misuse/limits).
+deliverable:
+  en: >-
+    The report/README, architecture note, a linked demo, and prepared decision defences
+    committed — an honest, defensible presentation of the ML service that is a portfolio
+    centrepiece and interview material.
+questions:
+  - id: architecture
+    prompt: {en: "Describe your system end to end and where fairness, leakage checks and human oversight sit."}
+    guidance: {en: "data → leakage-safe pipeline → model → served API → monitoring → retrain; fairness at evaluation, leakage checks in split/preprocessing, oversight at use. Full picture."}
+  - id: honest
+    prompt: {en: "Answer now: how do you know the headline metric is honest, and is the model fair?"}
+    guidance: {en: "Leakage-checked, proper split/sealed test, baseline-compared; fairness measured per group and a disparity addressed/documented. The honesty story."}
+  - id: limits
+    prompt: {en: "What would you not use this service for, and what are your top next steps?"}
+    guidance: {en: "Named misuse to avoid (e.g. auto-deprioritising customers) and prioritised next steps; shows maturity and honest limits."}
+rubric:
+  en:
+    - "Report/README: problem, data, honest metrics + operating point, fairness, deployment/monitoring, decision, run instructions"
+    - "Architecture note covering the full pipeline + monitoring/retrain and where fairness/leakage/oversight sit"
+    - "Short demo (data → live prediction → monitoring)"
+    - "Prepared, honest defences of six key decisions incl. limits; committed"
+licence: CC-BY-SA-4.0

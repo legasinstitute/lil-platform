@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "An Introduction to Statistical Learning (free)", url: "https://www.statlearning.com/", note: "The standard accessible ML textbook."}
+  - {title: "Google — Data leakage / ML best practices", url: "https://developers.google.com/machine-learning/guides/rules-of-ml", note: "Avoiding leakage and defining the problem."}
+  - {title: "pandas documentation", url: "https://pandas.pydata.org/docs/", note: "Data loading and manipulation."}

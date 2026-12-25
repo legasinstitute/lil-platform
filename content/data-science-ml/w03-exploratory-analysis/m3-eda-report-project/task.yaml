@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write an EDA report (eda-report.md) for the team: describe the data and its coverage, its
+    quality/limits (missingness, outliers handled), the findings on what drives delay with
+    plots/numbers as evidence and honest caveats (correlation not cause, small samples), a
+    precise target definition (e.g. 'late = delivered >3h past promised'), and a modelling
+    recommendation (regression vs classification, candidate features, the base rate, and risks
+    including any data-leakage). Keep it decision-led and honest.
+deliverable:
+  en: >-
+    eda-report.md and the supporting notebook committed: a decision-led report with a precise
+    target definition, evidenced drivers with caveats, identified leakage/bias risks, and a
+    clear modelling recommendation. Portfolio project #3.
+questions:
+  - id: target
+    prompt: {en: "What exactly will you predict, and why does a vague target definition wreck a model?"}
+    guidance: {en: "A precise definition (e.g. late = >3h past promised); vagueness means the model learns an ambiguous label and evaluation is meaningless."}
+  - id: leakage
+    prompt: {en: "What is data leakage, and name one feature you must not use and why."}
+    guidance: {en: "Using info not available at prediction time (e.g. actual delivery time) makes a model look great in testing but useless live; must be excluded."}
+  - id: recommend
+    prompt: {en: "Regression or classification, and what in the data/business led you there?"}
+    guidance: {en: "A reasoned choice tied to the business need (act on late/not) and the base rate; shows they connect data to approach."}
+rubric:
+  en:
+    - "Data, coverage, quality and limits described"
+    - "Drivers stated with evidence and honest caveats"
+    - "Precise target defined; leakage/bias risks identified"
+    - "Clear modelling recommendation; committed"
+licence: CC-BY-SA-4.0

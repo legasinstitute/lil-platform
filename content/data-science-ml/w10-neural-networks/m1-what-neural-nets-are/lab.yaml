@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "A small neural net trained; loss fall over epochs observed"
+  - "Fair comparison to the best earlier model (performance, speed, explainability)"
+  - "Plain-language explanation of what nets are and when to use them"
+  - "Overfitting shown by varying a knob; committed"
+rubric:
+  - {criterion: "A small neural net trained; loss fall over epochs observed", weight: 25}
+  - {criterion: "Fair comparison to the best earlier model (performance, speed, explainability)", weight: 25}
+  - {criterion: "Plain-language explanation of what nets are and when to use them", weight: 25}
+  - {criterion: "Overfitting shown by varying a knob; committed", weight: 25}

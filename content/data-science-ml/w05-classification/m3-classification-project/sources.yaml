@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}
+  - {title: "scikit-learn — Model selection", url: "https://scikit-learn.org/stable/modules/grid_search.html", note: "Comparing and tuning models without leakage."}
+  - {title: "Google — Model Cards", url: "https://modelcards.withgoogle.com/about", note: "Documenting a classifier honestly."}

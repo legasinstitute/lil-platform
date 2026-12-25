@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use PCA on the shipment features: scale them, fit PCA and report explained_variance_ratio_
+    (deciding how many components keep enough variance), reduce to 2D and plot coloured by
+    cluster or late/not describing what the picture shows, and state what is lost
+    (interpretability, low-variance information) and when you would keep more components. Use
+    t-SNE/UMAP, if at all, only to look, not to measure.
+deliverable:
+  en: >-
+    A committed notebook with a PCA 2D visualisation of the shipment data (coloured by group),
+    the explained-variance reasoning, and an honest account of what reduction discards.
+questions:
+  - id: pca
+    prompt: {en: "What does PCA do, and how did you decide how many components to keep?"}
+    guidance: {en: "Finds axes capturing the most variance; kept enough components to retain a high share of variance (from explained_variance_ratio_). Trade-off of compression vs loss."}
+  - id: lost
+    prompt: {en: "What is lost when you reduce dimensions, and why check explained_variance_ratio_?"}
+    guidance: {en: "Interpretability (components mix features) and low-variance info; the ratio tells you how much variance you kept so the loss is known, not blind."}
+  - id: tsne
+    prompt: {en: "Why use t-SNE/UMAP only to look and not to measure distances?"}
+    guidance: {en: "They distort distances/densities for a nicer picture, so reading quantitative structure off them misleads."}
+rubric:
+  en:
+    - "Features scaled; PCA fitted; explained variance reported and used to choose components"
+    - "2D visualisation coloured by group with a described interpretation"
+    - "What is lost stated; when to keep more components explained"
+    - "Committed"
+licence: CC-BY-SA-4.0

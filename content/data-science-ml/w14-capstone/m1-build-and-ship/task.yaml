@@ -1,0 +1,34 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Integrate the whole course into one shipped shipment-delay prediction service against a
+    definition of done: clean, documented, leakage-checked data; a model (regression or
+    classification) compared fairly to baselines in a leakage-safe pipeline; honest evaluation
+    with truthful metrics at a justified operating point, error analysis and uncertainty; a per-
+    group fairness check with any disparity addressed/documented; the exact pipeline served as a
+    validated, containerised, monitored API (/predict, /health) with prediction logging and a
+    retrain plan; and a model card, responsible-ML review and plain-language explainer. Make the
+    deploy decision from the evidence.
+deliverable:
+  en: >-
+    The complete, deployed, monitored shipment-delay prediction service: honest evaluation +
+    fairness, a containerised prediction API with monitoring, and the model-card/responsible-
+    ML/explainer documentation, with a README and definition-of-done status. The centrepiece of
+    your data-science portfolio.
+questions:
+  - id: done
+    prompt: {en: "Which parts of the ML definition of done are fully met, and what did you cut to do the rest honestly?"}
+    guidance: {en: "Honest per-item status and sensible cuts; a well-done, honestly-evaluated smaller service beats an oversold broad one."}
+  - id: honest
+    prompt: {en: "How do you know your headline metric is not a leak or an artefact?"}
+    guidance: {en: "Leakage-checked, proper split/CV, sealed test, compared to baseline, with error analysis and uncertainty — the week-9 protocol applied."}
+  - id: deploy
+    prompt: {en: "What is your deploy decision and the guardrails around it?"}
+    guidance: {en: "A reasoned deploy/with-conditions tied to performance + fairness, served with human-in-the-loop and monitoring; never auto-acting."}
+rubric:
+  en:
+    - "Clean leakage-checked data → fairly-compared, leakage-safe model"
+    - "Honest evaluation at a justified operating point + per-group fairness"
+    - "Exact pipeline served as a validated, containerised, monitored API"
+    - "Model card + responsible-ML review + plain-language explainer; README + done-status; committed"
+licence: CC-BY-SA-4.0

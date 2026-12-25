@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a message-triage model end to end: define the categories precisely, assemble labelled
+    messages and check class balance, build a TF-IDF + classifier Pipeline (fit on train only),
+    evaluate per class (precision/recall/F1 + confusion matrix on a held-out set — not
+    accuracy), add a low-confidence → human fallback rule, and write a MODEL-CARD.md
+    (categories, per-class metrics, confusions, limits incl. Krio/English mix and sarcasm,
+    intended use: assist with human fallback).
+deliverable:
+  en: >-
+    A committed triage pipeline, notebook and MODEL-CARD.md: an honestly-evaluated text
+    classifier with a human fallback and documented language/context limits, ready to assist
+    routing. Portfolio project #17.
+questions:
+  - id: perclass
+    prompt: {en: "Why evaluate per class with a confusion matrix rather than overall accuracy?"}
+    guidance: {en: "Categories are imbalanced and some confusions matter more; per-class metrics and the confusion matrix show where it actually fails."}
+  - id: fallback
+    prompt: {en: "Why route low-confidence messages to a human, and what does that say about using imperfect ML?"}
+    guidance: {en: "To avoid confident misfiling; an imperfect classifier should assist with a fallback, not silently auto-act on people's messages."}
+  - id: limits
+    prompt: {en: "What language/context limits did you document, and why do they matter here?"}
+    guidance: {en: "Mixed Krio/English and sarcasm trip bag-of-words; documenting them sets correct expectations in a multilingual setting."}
+rubric:
+  en:
+    - "Categories defined precisely; class balance checked"
+    - "TF-IDF + classifier pipeline; per-class metrics + confusion matrix on held-out set"
+    - "Low-confidence → human fallback rule added"
+    - "MODEL-CARD.md with limits and intended use; committed"
+licence: CC-BY-SA-4.0

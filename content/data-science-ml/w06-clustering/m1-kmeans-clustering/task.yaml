@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Segment KFL shipments with k-means: select and scale features, run k-means across a range of
+    k and choose k with the elbow method and silhouette score, fit the chosen model, then
+    profile each cluster by its feature averages and give it a plain-language name — sanity-
+    checking that the clusters make operational sense and noting any fragile ones or where
+    k-means' assumptions may not hold.
+deliverable:
+  en: >-
+    A committed notebook producing scaled, interpretable shipment clusters with a justified k
+    and plain-language profiles the operations team could act on. Portfolio project #9.
+questions:
+  - id: scaling
+    prompt: {en: "Why must you scale features before k-means, and what happens if you don't?"}
+    guidance: {en: "k-means uses distance, so an unscaled large-range feature dominates; scaling makes features count equally. Shown by the unscaled variation."}
+  - id: choosek
+    prompt: {en: "How did you choose k with no labels, and why also check with a domain expert?"}
+    guidance: {en: "Elbow + silhouette suggest k, but the clusters must also make operational sense; method without sense gives arbitrary groups."}
+  - id: interpret
+    prompt: {en: "How did you make the clusters useful rather than just numbered?"}
+    guidance: {en: "Profiled each by feature averages and named it in plain language (e.g. long-rural-urgent); interpretation is the value of clustering."}
+rubric:
+  en:
+    - "Features scaled; k chosen with elbow + silhouette"
+    - "k-means fitted; clusters profiled and named in plain language"
+    - "Clusters sanity-checked for operational sense; fragility/assumptions noted"
+    - "Committed"
+licence: CC-BY-SA-4.0

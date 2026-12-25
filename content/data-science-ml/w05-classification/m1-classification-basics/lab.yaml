@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Binary late/not target built from the definition; train/test split"
+  - "LogisticRegression fitted; probabilities obtained"
+  - "Two thresholds compared with a business-terms trade-off"
+  - "Class balance reported; committed"
+rubric:
+  - {criterion: "Binary late/not target built from the definition; train/test split", weight: 25}
+  - {criterion: "LogisticRegression fitted; probabilities obtained", weight: 25}
+  - {criterion: "Two thresholds compared with a business-terms trade-off", weight: 25}
+  - {criterion: "Class balance reported; committed", weight: 25}

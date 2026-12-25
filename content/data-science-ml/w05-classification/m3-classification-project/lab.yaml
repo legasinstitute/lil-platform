@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Leakage-safe pipeline; ≥2 models compared fairly (cross-validated)"
+  - "Lightly tuned without touching the test set; honest held-out metrics"
+  - "Operating threshold chosen and justified from business cost"
+  - "MODEL-CARD.md with metrics-at-operating-point and intended use; committed"
+rubric:
+  - {criterion: "Leakage-safe pipeline; ≥2 models compared fairly (cross-validated)", weight: 25}
+  - {criterion: "Lightly tuned without touching the test set; honest held-out metrics", weight: 25}
+  - {criterion: "Operating threshold chosen and justified from business cost", weight: 25}
+  - {criterion: "MODEL-CARD.md with metrics-at-operating-point and intended use; committed", weight: 25}

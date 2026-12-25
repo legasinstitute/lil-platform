@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Leakage-safe scikit-learn Pipeline (preprocess + model) fit on train only"
+  - "Cross-validated and final-test metrics vs baseline; residual analysis"
+  - "MODEL-CARD.md documents purpose, metrics, limits and intended use"
+  - "Committed"
+rubric:
+  - {criterion: "Leakage-safe scikit-learn Pipeline (preprocess + model) fit on train only", weight: 25}
+  - {criterion: "Cross-validated and final-test metrics vs baseline; residual analysis", weight: 25}
+  - {criterion: "MODEL-CARD.md documents purpose, metrics, limits and intended use", weight: 25}
+  - {criterion: "Committed", weight: 25}

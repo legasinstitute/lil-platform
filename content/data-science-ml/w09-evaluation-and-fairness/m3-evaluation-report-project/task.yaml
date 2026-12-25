@@ -1,0 +1,32 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write the deploy-decision report (EVALUATION-REPORT.md) for the late-shipment model: honest
+    performance (metrics at the operating point vs baseline, with uncertainty and error
+    analysis), fairness (per-group parity + four-fifths + any disparity and source),
+    robustness/limits (leakage checked, data gaps, under-represented groups), intended use and
+    guardrails (warn not auto-act, human-in-the-loop, monitoring needed), and a clear deploy /
+    deploy-with-conditions / do-not-deploy recommendation with conditions and evidence — leading
+    with the recommendation.
+deliverable:
+  en: >-
+    A committed EVALUATION-REPORT.md and notebook: a go/no-go decision grounded in honest
+    performance, failure modes and fairness, with intended use, guardrails and conditions — the
+    responsible core of the project. Portfolio project #15.
+questions:
+  - id: recommend
+    prompt: {en: "What is your deploy recommendation and the key evidence and conditions behind it?"}
+    guidance: {en: "A clear deploy/with-conditions/do-not-deploy tied to metrics, failure modes and fairness, with concrete conditions (warn-only, rural threshold, monitoring)."}
+  - id: beyond
+    prompt: {en: "Why is headline accuracy not the deploy decision?"}
+    guidance: {en: "Fairness, failure modes, leakage and intended use determine whether a model is safe and useful; a good average can still be unfair or misused."}
+  - id: refuse
+    prompt: {en: "Under what circumstances would your honest answer be do-not-deploy?"}
+    guidance: {en: "An unfixable leak or a serious unmitigated fairness harm; shows willingness to refuse to ship a harmful model."}
+rubric:
+  en:
+    - "Honest performance with uncertainty and error analysis"
+    - "Per-group fairness (parity + four-fifths) and any disparity/source"
+    - "Robustness/limits, intended use and guardrails stated"
+    - "Clear deploy recommendation with conditions, led up front; committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Load the KFL shipments data into a pandas DataFrame, inspect it (head/info/describe) and fix
+    any wrong column types, then answer at least four questions with filtering and
+    groupby/aggregation (e.g. mean delay per route, late share per month, busiest route) and one
+    question that requires merging in a second table (routes or customers). Explain each result.
+deliverable:
+  en: >-
+    A committed notebook answering real shipment questions with pandas grouping/aggregation and
+    a join, with column types corrected and results explained.
+questions:
+  - id: groupby
+    prompt: {en: "Explain what df.groupby('route')['delay_hours'].mean() computes and when you'd use groupby."}
+    guidance: {en: "Splits rows by route, takes the mean delay within each; used to summarise a metric per category. The workhorse of analysis."}
+  - id: types
+    prompt: {en: "Why do column types matter, and what goes wrong if a date is left as text?"}
+    guidance: {en: "Wrong types give silently wrong answers (can't sort/filter dates, numbers compared as strings); parsing types correctly is essential."}
+  - id: join
+    prompt: {en: "What question needed the merge, and what did the join let you answer?"}
+    guidance: {en: "A question combining two tables (e.g. delay vs route distance); joins connect related data as in SQL."}
+rubric:
+  en:
+    - "Data loaded into a DataFrame; types inspected and corrected"
+    - "≥4 questions answered with filtering and groupby/aggregation"
+    - "A merge/join used to answer a cross-table question"
+    - "Results explained; committed"
+licence: CC-BY-SA-4.0

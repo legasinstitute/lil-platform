@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "Matplotlib — documentation", url: "https://matplotlib.org/stable/", note: "Plotting in Python."}
+  - {title: "pandas — Visualization", url: "https://pandas.pydata.org/docs/user_guide/visualization.html", note: "Quick plots from DataFrames."}
+  - {title: "An Introduction to Statistical Learning (free)", url: "https://www.statlearning.com/", note: "The standard accessible ML textbook."}

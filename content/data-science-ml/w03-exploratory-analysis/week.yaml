@@ -1,0 +1,5 @@
+id: w03-exploratory-analysis
+title: {en: "W3 Exploratory data analysis (weeks 5-7)"}
+missions: [m1-visualising-data, m2-relationships-and-outliers, m3-eda-report-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Work with the delays as a time series: put them on a datetime index, resample to daily and
+    weekly and plot a rolling mean to show trend, identify seasonality (weekly/monthly) and show
+    autocorrelation, then make a time-based train/test split (earlier vs later) and explain why
+    a random split would be leakage — and build one lagged (past-only) feature correctly.
+deliverable:
+  en: >-
+    A committed notebook handling time-indexed delays (resampling, trend, seasonality,
+    autocorrelation) with a correct time-based split and a leakage-safe lagged feature,
+    explaining why time order must be respected. Portfolio project #10.
+questions:
+  - id: timeorder
+    prompt: {en: "Why must a time-series train/test split be by time, not random, and what is the consequence of getting it wrong?"}
+    guidance: {en: "Random splitting lets the model see future data to predict the past (leakage), inflating scores and failing live; split earlier-train/later-test."}
+  - id: seasonality
+    prompt: {en: "What seasonality did you find, and how might it matter for predicting delay?"}
+    guidance: {en: "e.g. weekly (Mondays) and rainy-season patterns; a model/feature must capture them to predict well."}
+  - id: lag
+    prompt: {en: "How did you build a lagged feature without leaking the future?"}
+    guidance: {en: "Used only data up to (not including) each point (e.g. previous week's mean); a wrong window would include future information."}
+rubric:
+  en:
+    - "Delays on a datetime index; resampled with a rolling-mean trend"
+    - "Seasonality and autocorrelation identified"
+    - "Time-based train/test split made; random-split leakage explained"
+    - "A leakage-safe lagged feature built; committed"
+licence: CC-BY-SA-4.0

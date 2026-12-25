@@ -49,6 +49,23 @@
     ]
    }
   },
+  "data-science-ml": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "python",
+    "pip-ml",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {
+    "w12": [
+     "docker"
+    ]
+   }
+  },
   "digital-essentials": {
    "before_week_1": [
     "labkit-essentials",
@@ -335,6 +352,14 @@
    "purpose": "data analysis, notebooks and charts",
    "verify": "python3 -c \"import pandas, matplotlib\"",
    "verify_windows": "py -c \"import pandas, matplotlib\""
+  },
+  "pip-ml": {
+   "name": "Python machine-learning packages",
+   "note": "Inside a virtual environment: python3 -m venv ~/lil-venv, then activate it (Windows: ~/lil-venv/Scripts/Activate.ps1; Linux/macOS: source ~/lil-venv/bin/activate). Deep-learning frameworks (PyTorch) are optional and only suggested for the neural-network week; scikit-learn covers the course.",
+   "pip": "numpy==2.3.2 pandas==3.1.2 scikit-learn==1.7.1 matplotlib==3.11.2 jupyterlab==4.7.0 fastapi==0.122.0 uvicorn==0.40.0",
+   "purpose": "data science and ML: arrays, data, models, notebooks, serving",
+   "verify": "python3 -c \"import numpy, pandas, sklearn, matplotlib, fastapi\"",
+   "verify_windows": "py -c \"import numpy, pandas, sklearn, matplotlib, fastapi\""
   },
   "pip-soc": {
    "name": "Python packages for Security Operations",

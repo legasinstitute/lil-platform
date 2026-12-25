@@ -1,0 +1,5 @@
+id: w01-python-for-data-science
+title: {en: "W1 Python and tools for data science (weeks 1-2)"}
+missions: [m1-numpy-and-notebooks, m2-pandas-dataframes, m3-data-project]
+check: week-check.yaml
+module_proof: true

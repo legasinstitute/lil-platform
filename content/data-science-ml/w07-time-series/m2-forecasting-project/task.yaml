@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build and honestly evaluate a weekly delay forecast (per route or overall): at least one
+    baseline (naive/seasonal-naive) and one model (lag+calendar regression, ARIMA or smoothing),
+    evaluated by backtesting (rolling, time-ordered — never a random split) with MAE/RMSE
+    reported against the baseline, plus a prediction interval or residual spread for uncertainty
+    and a statement of where it is unreliable. Summarise in FORECAST.md.
+deliverable:
+  en: >-
+    A committed forecasting notebook and FORECAST.md: a model backtested in time order against
+    naive baselines, reported with uncertainty and honest limits. Portfolio project #11.
+questions:
+  - id: backtest
+    prompt: {en: "What is backtesting and why use it instead of a random split for a forecast?"}
+    guidance: {en: "Train up to a time and predict the next period, rolling forward; it respects time order so the error reflects real forecasting, unlike a leaky random split."}
+  - id: baseline
+    prompt: {en: "Why must you beat a naive/seasonal-naive baseline, and did you?"}
+    guidance: {en: "Many models fail to beat 'same as last week'; if you can't, the model adds nothing. States the comparison honestly."}
+  - id: uncertainty
+    prompt: {en: "Why report a prediction interval, not just a point forecast?"}
+    guidance: {en: "Ops needs the range to plan for; a bare point is false precision and hides the real uncertainty."}
+rubric:
+  en:
+    - "Baseline(s) and a forecasting model built"
+    - "Evaluated by rolling time-ordered backtest; MAE/RMSE vs baseline (no random split)"
+    - "Uncertainty reported; unreliable cases stated"
+    - "FORECAST.md + notebook committed"
+licence: CC-BY-SA-4.0

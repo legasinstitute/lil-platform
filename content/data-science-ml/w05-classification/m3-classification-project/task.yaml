@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build the late-shipment classifier end to end: a leakage-safe Pipeline comparing at least
+    two models fairly (cross-validated PR-AUC/F1), lightly tuned without touching the test set,
+    evaluated on the held-out test set with the honest metrics (confusion matrix,
+    precision/recall/F1, PR-AUC — not accuracy), with the operating threshold chosen and
+    justified from business cost, and a MODEL-CARD.md (purpose, data, features, metrics at the
+    operating point, failures, limits/risks, intended use: warn not auto-cancel).
+deliverable:
+  en: >-
+    A committed pipeline, notebook and MODEL-CARD.md: a fairly-compared, honestly-evaluated
+    late-shipment classifier with a justified operating point, ready to be served in week 12.
+    Portfolio project #8.
+questions:
+  - id: compare
+    prompt: {en: "How did you compare models fairly, and why cross-validated PR-AUC rather than a single accuracy?"}
+    guidance: {en: "Cross-validated PR-AUC on the same folds; it handles imbalance and avoids a lucky-split or accuracy illusion."}
+  - id: operating
+    prompt: {en: "What operating threshold did you choose and what precision/recall does it give, and why is that right for a warning?"}
+    guidance: {en: "A recall-favouring point (e.g. recall 0.72) so most lates are caught; justified because a missed late costs more than a false alarm."}
+  - id: use
+    prompt: {en: "What does your model card say about intended use, and why does that matter?"}
+    guidance: {en: "Warn/support the dispatcher, not auto-cancel; stating intended use prevents harmful misuse of a probabilistic model."}
+rubric:
+  en:
+    - "Leakage-safe pipeline; ≥2 models compared fairly (cross-validated)"
+    - "Lightly tuned without touching the test set; honest held-out metrics"
+    - "Operating threshold chosen and justified from business cost"
+    - "MODEL-CARD.md with metrics-at-operating-point and intended use; committed"
+licence: CC-BY-SA-4.0

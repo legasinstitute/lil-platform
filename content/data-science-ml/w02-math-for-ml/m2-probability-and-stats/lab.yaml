@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Distribution shape described; right summary chosen and justified"
+  - "Correlations computed; a causal-vs-not argument made for one"
+  - "Base-rate/accuracy trap demonstrated on the late share"
+  - "Reasoning reflects uncertainty; committed"
+rubric:
+  - {criterion: "Distribution shape described; right summary chosen and justified", weight: 25}
+  - {criterion: "Correlations computed; a causal-vs-not argument made for one", weight: 25}
+  - {criterion: "Base-rate/accuracy trap demonstrated on the late share", weight: 25}
+  - {criterion: "Reasoning reflects uncertainty; committed", weight: 25}

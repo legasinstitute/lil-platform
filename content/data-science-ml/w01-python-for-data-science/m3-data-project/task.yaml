@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Take the raw KFL shipments data and make it model-ready: combine sources into one tidy table
+    (one row per shipment), clean it (types, missing values decided and justified per column,
+    duplicates, impossible values, inconsistent categories) logging every change, and write a
+    data-dictionary.md (each column's name, type, meaning, units, allowed values) and a cleaning
+    log. Keep the raw data untouched and save the clean dataset.
+deliverable:
+  en: >-
+    A committed clean, tidy, documented dataset with a data dictionary and cleaning log, ready
+    for modelling — raw data preserved, every change justified. Portfolio project #1.
+questions:
+  - id: missing
+    prompt: {en: "How did you decide what to do with missing values, and why justify it per column?"}
+    guidance: {en: "Decided drop/fill/flag per column by what the column means and how much is missing; blanket handling distorts data — the choice must be reasoned."}
+  - id: tidy
+    prompt: {en: "What does 'tidy' mean here and why does it matter for modelling?"}
+    guidance: {en: "One row per observation, one column per variable; models and pandas expect this shape, and messy shapes cause errors or wrong results."}
+  - id: log
+    prompt: {en: "Why keep a cleaning log and leave the raw data untouched?"}
+    guidance: {en: "Reproducibility and trust — anyone can see and re-run what you changed; keeping raw data lets you redo cleaning if a decision was wrong."}
+rubric:
+  en:
+    - "Sources combined into one tidy table (row per shipment)"
+    - "Cleaning decisions made and justified per column; every change logged"
+    - "Data dictionary and cleaning log written"
+    - "Raw data preserved; clean dataset saved; committed"
+licence: CC-BY-SA-4.0

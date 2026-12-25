@@ -1,0 +1,5 @@
+id: w13-ethics-and-governance
+title: {en: "W13 Ethics and governance (weeks 28)"}
+missions: [m1-responsible-ml, m2-communication-project]
+check: week-check.yaml
+module_proof: true

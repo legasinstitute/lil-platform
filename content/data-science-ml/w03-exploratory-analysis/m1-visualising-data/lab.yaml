@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Correct, labelled histogram, scatter and box plots"
+  - "Each plot read critically; outliers/data problems noted"
+  - "Two testable hypotheses formed"
+  - "Committed"
+rubric:
+  - {criterion: "Correct, labelled histogram, scatter and box plots", weight: 25}
+  - {criterion: "Each plot read critically; outliers/data problems noted", weight: 25}
+  - {criterion: "Two testable hypotheses formed", weight: 25}
+  - {criterion: "Committed", weight: 25}

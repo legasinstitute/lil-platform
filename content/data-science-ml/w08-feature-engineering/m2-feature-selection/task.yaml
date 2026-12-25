@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Select and understand the delay model's features: assess importance (permutation importance
+    on the test set preferred), identify and drop noise/redundant features while confirming
+    performance holds (cross-validated) to keep the leanest good set, and for one prediction
+    explain which features drove it (importances or SHAP) in plain language for ops — noting the
+    caveats of importance (correlated features share credit, importance is not causation,
+    training-data importance can reflect overfitting).
+deliverable:
+  en: >-
+    A committed notebook with a reduced, justified feature set (performance held), a plain-
+    language explanation of one prediction, and an honest account of importance caveats.
+questions:
+  - id: why
+    prompt: {en: "Why can fewer features give a better model, and what did dropping features do to your performance?"}
+    guidance: {en: "Less overfitting, faster, more explainable, no reliance on fragile fields; performance held with a leaner set. Simpler is often better."}
+  - id: caveat
+    prompt: {en: "Why prefer permutation importance on the test set, and what can mislead you about importances?"}
+    guidance: {en: "Training importance can reflect overfitting; correlated features share credit and importance isn't causation — read it carefully."}
+  - id: explain
+    prompt: {en: "How did you explain one prediction to ops, and why does that matter?"}
+    guidance: {en: "Showed the top contributing features in plain language; explainability lets people trust and sensibly act on a warning rather than obey a black box."}
+rubric:
+  en:
+    - "Feature importance assessed (permutation on test set)"
+    - "Noise/redundant features dropped; performance confirmed to hold"
+    - "One prediction explained in plain language for ops"
+    - "Importance caveats acknowledged; committed"
+licence: CC-BY-SA-4.0

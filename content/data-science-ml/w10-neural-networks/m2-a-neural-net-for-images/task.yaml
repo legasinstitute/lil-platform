@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Train a small neural network on a simple image classification task (a standard small dataset
+    like digits/Fashion-MNIST, or clear-vs-blurry delivery photos), keeping it runnable on
+    modest hardware, and use transfer learning from a pretrained model if you can (otherwise
+    explain how it would help) — then report accuracy and the compute/time cost and note where
+    this approach fits and where a classical method suffices.
+deliverable:
+  en: >-
+    A committed notebook training a neural net on an image task (ideally with transfer
+    learning), with accuracy, compute cost, and an honest note on where deep learning belongs
+    versus the tabular delay problem.
+questions:
+  - id: unstructured
+    prompt: {en: "Why do neural nets excel on images where they were overkill for tabular shipment data?"}
+    guidance: {en: "Images have no tabular structure; conv nets learn visual features layer by layer, whereas simple tabular data is handled better by trees. Match to data."}
+  - id: transfer
+    prompt: {en: "What is transfer learning and why does it matter on little data/compute?"}
+    guidance: {en: "Reusing/fine-tuning a model pretrained on huge data; it gives strong results from small datasets and modest compute — how it's done in practice."}
+  - id: cost
+    prompt: {en: "What is the compute cost of your approach, and when would you not use deep learning?"}
+    guidance: {en: "Reports time/compute; would avoid it for modest tabular tasks where classical methods win and for scarce compute. Cost awareness."}
+rubric:
+  en:
+    - "A small neural net trained on an image task, runnable on modest hardware"
+    - "Transfer learning used or clearly explained"
+    - "Accuracy and compute/time cost reported"
+    - "Where deep learning fits vs classical methods noted; committed"
+licence: CC-BY-SA-4.0

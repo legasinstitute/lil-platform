@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Correlation heatmap built; strong/near-duplicate relationships noted"
+  - "Grouped summaries locate where delay concentrates"
+  - "Outliers investigated and kept/removed with documented reasons"
+  - "Committed"
+rubric:
+  - {criterion: "Correlation heatmap built; strong/near-duplicate relationships noted", weight: 25}
+  - {criterion: "Grouped summaries locate where delay concentrates", weight: 25}
+  - {criterion: "Outliers investigated and kept/removed with documented reasons", weight: 25}
+  - {criterion: "Committed", weight: 25}

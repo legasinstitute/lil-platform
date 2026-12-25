@@ -1,0 +1,28 @@
+id: data-science-ml
+title: {en: "Data Science and Machine Learning"}
+entry: core
+weeks: 28
+owner: "Data Science authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group loses money and goodwill every time a shipment is late and nobody warned the customer. Achieng Otieno, Head of Data at KFL Group in Nairobi, wants a model that predicts which shipments will be late so the team can act early. She takes you onto the data science team. Week by week you learn to explore data, build and evaluate models, and ship them responsibly; by the end you deploy a shipment-delay prediction service with monitoring."
+nice_work_roles: [Data Science, Machine Learning, Data Analysis]
+welcome:
+  en: |-
+    Machine learning is not magic and it is not only for people with PhDs. It is a craft: take data, build a model that predicts something useful, check honestly whether it actually works, and ship it so people can use it \u2014 without fooling yourself or harming anyone. This course teaches that craft by building, every week, on real KFL shipment data, until you deploy a working prediction service.
+
+    Over twenty-eight weeks you join KFL's data team to answer one question: which shipments will be late? You start with Python for data, the small amount of maths ML really needs, and honest exploratory analysis. Then you build models \u2014 regression, classification, clustering, time series \u2014 learn feature engineering, and, most importantly, how to evaluate models honestly and check them for fairness. Then neural-network and NLP basics, deploying a model as a service, monitoring it in production, and the ethics and governance that keep ML trustworthy. You finish by shipping the shipment-delay predictor with monitoring.
+
+    How you learn: gentle at the start, harder each week, always by doing \u2014 real data, real models, honest evaluation, and code committed to Git. You will build models that look great and learn to distrust them until the evidence holds up. That scepticism is the most valuable thing a data scientist has.
+
+    A model that is wrong but confident is dangerous. This course makes you the person who knows the difference. Let's build.
+outcomes:
+  en:
+    - "Use Python, NumPy and pandas to load, clean and explore data."
+    - "Build regression, classification, clustering and time-series models with scikit-learn."
+    - "Engineer features and evaluate models honestly, including for fairness."
+    - "Explain the basics of neural networks and natural-language processing."
+    - "Deploy a model as a service and monitor it in production."
+    - "Apply ethics and governance so ML systems are trustworthy."
+    - "Ship an end-to-end prediction service on real data."
+award: {en: "LIL Certificate: Data Science and Machine Learning"}

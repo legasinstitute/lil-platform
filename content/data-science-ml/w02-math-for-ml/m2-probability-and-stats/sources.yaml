@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "An Introduction to Statistical Learning (free)", url: "https://www.statlearning.com/", note: "The standard accessible ML textbook."}
+  - {title: "Seeing Theory (interactive probability/stats)", url: "https://seeing-theory.brown.edu/", note: "Visual intuition for distributions and inference."}
+  - {title: "Spurious correlations", url: "https://www.tylervigen.com/spurious-correlations", note: "Why correlation is not causation."}

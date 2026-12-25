@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "Google — People + AI Guidebook", url: "https://pair.withgoogle.com/guidebook/", note: "Explaining AI to users honestly."}
+  - {title: "Google — Model Cards", url: "https://modelcards.withgoogle.com/about", note: "Communicating capability and limits."}
+  - {title: "plainlanguage.gov", url: "https://www.plainlanguage.gov/guidelines/", note: "Writing clearly for non-experts."}

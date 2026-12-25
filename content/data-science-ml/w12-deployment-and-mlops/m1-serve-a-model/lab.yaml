@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Fitted pipeline (preprocess + model) saved and served exactly (no skew)"
+  - "FastAPI /predict returns probability + warn at the operating threshold; /health present"
+  - "Input validated; clean errors; no secrets/personal data logged"
+  - "Tested with curl/auto docs; committed"
+rubric:
+  - {criterion: "Fitted pipeline (preprocess + model) saved and served exactly (no skew)", weight: 25}
+  - {criterion: "FastAPI /predict returns probability + warn at the operating threshold; /health present", weight: 25}
+  - {criterion: "Input validated; clean errors; no secrets/personal data logged", weight: 25}
+  - {criterion: "Tested with curl/auto docs; committed", weight: 25}

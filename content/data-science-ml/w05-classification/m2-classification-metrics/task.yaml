@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Evaluate the late-shipment classifier with metrics that tell the truth: compute the
+    confusion matrix and precision, recall and F1 (contrasting them with misleading accuracy),
+    reason about which error (false alarm vs missed late) costs KFL more and therefore whether
+    to favour precision or recall, choose a threshold reflecting that cost and show the metrics
+    at it vs 0.5, and report PR-AUC. Never judge an imbalanced classifier on accuracy alone.
+deliverable:
+  en: >-
+    A committed notebook evaluating the classifier with a confusion matrix, precision/recall/F1
+    and PR-AUC, a cost-based choice of precision-vs-recall, and a threshold chosen to match —
+    with accuracy exposed as misleading. Portfolio project #7.
+questions:
+  - id: accuracy
+    prompt: {en: "Why is accuracy misleading here, and what does your confusion matrix reveal that accuracy hides?"}
+    guidance: {en: "With few lates, 'always on time' is ~93% accurate but catches none; the confusion matrix shows the missed lates (false negatives) accuracy hides."}
+  - id: tradeoff
+    prompt: {en: "Which error costs KFL more and did you favour precision or recall, and why?"}
+    guidance: {en: "Argues missed late (angry customer) vs false alarm (needless check); favours recall if misses cost more. Business-driven metric choice."}
+  - id: threshold
+    prompt: {en: "How did you choose the threshold, and what happened to precision and recall as you moved it?"}
+    guidance: {en: "Set it to the cost trade-off; lowering it raised recall and lowered precision (more lates caught, more false alarms). Shows the trade-off."}
+rubric:
+  en:
+    - "Confusion matrix + precision/recall/F1 computed and contrasted with accuracy"
+    - "Cost of false-alarm vs missed-late reasoned; precision-vs-recall chosen"
+    - "Threshold chosen to match the cost; metrics shown vs 0.5; PR-AUC reported"
+    - "Accuracy exposed as misleading; committed"
+licence: CC-BY-SA-4.0

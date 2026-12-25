@@ -1,0 +1,5 @@
+id: w05-classification
+title: {en: "W5 Classification (weeks 11-13)"}
+missions: [m1-classification-basics, m2-classification-metrics, m3-classification-project]
+check: week-check.yaml
+module_proof: true

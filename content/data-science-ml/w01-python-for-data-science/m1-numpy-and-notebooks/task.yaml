@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Work in a Jupyter notebook with NumPy: load a set of KFL shipment delay figures into an
+    array and compute mean, median, max, the 90th percentile and the share late — all vectorised
+    (no Python loops) — and use boolean indexing to pull out the late shipments, with markdown
+    notes explaining each result.
+deliverable:
+  en: >-
+    A committed notebook (and .py export) computing shipment-delay summaries with vectorised
+    NumPy and boolean indexing, each result explained.
+questions:
+  - id: vectorise
+    prompt: {en: "Why compute with vectorised array operations instead of a Python for-loop?"}
+    guidance: {en: "Vectorised ops run in optimised C, are far faster and read like maths; loops are slow and verbose. The core NumPy habit."}
+  - id: percentile
+    prompt: {en: "Why might the 90th percentile of delay be more useful to KFL than the mean?"}
+    guidance: {en: "The mean hides the bad tail; the 90th percentile shows how bad the worst-common delays are, which is what hurts customers."}
+  - id: boolean
+    prompt: {en: "How did boolean indexing let you pull out late shipments in one expression?"}
+    guidance: {en: "delays[delays>0] selects elements where the condition is true; concise filtering without a loop."}
+rubric:
+  en:
+    - "Works in a notebook; data loaded into a NumPy array"
+    - "Summary stats computed vectorised (no loops)"
+    - "Boolean indexing used to filter late shipments"
+    - "Results explained in markdown; committed"
+licence: CC-BY-SA-4.0

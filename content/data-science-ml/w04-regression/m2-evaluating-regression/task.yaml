@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Evaluate and improve your delay regression honestly: report MAE, RMSE and R² on the test set
+    (explaining MAE in plain units), compare train vs test error to diagnose
+    underfitting/overfitting, then improve with better features and/or a RandomForestRegressor
+    and confirm the improvement with cross-validation — keeping a final test set untouched. Show
+    before/after metrics and your diagnosis.
+deliverable:
+  en: >-
+    A committed notebook with proper regression metrics, an over/underfitting diagnosis from the
+    train-test gap, a real improvement confirmed by cross-validation, and honest before/after
+    numbers.
+questions:
+  - id: metrics
+    prompt: {en: "What does MAE tell a manager that R² does not, and how did you phrase it?"}
+    guidance: {en: "MAE is the average error in understandable units ('on average 1.8 hours off'); R² is share of variance explained, less intuitive. Explainability matters."}
+  - id: fit
+    prompt: {en: "How do you tell overfitting from underfitting, and which did your model show?"}
+    guidance: {en: "Compare train vs test error: both high = underfit (too simple); train low/test high = overfit (memorised). States which they saw."}
+  - id: cv
+    prompt: {en: "Why use cross-validation rather than trusting one train/test split's improvement?"}
+    guidance: {en: "One split can be lucky/unlucky; CV averages over several splits for a stable, trustworthy estimate."}
+rubric:
+  en:
+    - "MAE/RMSE/R² reported on test set; MAE explained in plain units"
+    - "Over/underfitting diagnosed from the train-test gap"
+    - "A real improvement made and confirmed with cross-validation"
+    - "Final test set kept untouched; before/after shown; committed"
+licence: CC-BY-SA-4.0

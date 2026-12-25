@@ -1,0 +1,5 @@
+id: w08-feature-engineering
+title: {en: "W8 Feature engineering (weeks 18-19)"}
+missions: [m1-building-features, m2-feature-selection]
+check: week-check.yaml
+module_proof: true

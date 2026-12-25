@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Correct train/validation/test protocol; test sealed until the end"
+  - "Cross-validation with the right split type (grouped/time-based)"
+  - "Leakage actively hunted; any leak found and fixed"
+  - "CV mean±spread and sealed-test result vs baseline reported; committed"
+rubric:
+  - {criterion: "Correct train/validation/test protocol; test sealed until the end", weight: 25}
+  - {criterion: "Cross-validation with the right split type (grouped/time-based)", weight: 25}
+  - {criterion: "Leakage actively hunted; any leak found and fixed", weight: 25}
+  - {criterion: "CV mean±spread and sealed-test result vs baseline reported; committed", weight: 25}

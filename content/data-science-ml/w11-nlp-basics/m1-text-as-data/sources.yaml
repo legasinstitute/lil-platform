@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}
+  - {title: "scikit-learn — Working with text data", url: "https://scikit-learn.org/stable/tutorial/text_analytics/working_with_text_data.html", note: "TF-IDF and text classification."}
+  - {title: "Jurafsky & Martin — Speech and Language Processing (free)", url: "https://web.stanford.edu/~jurafsky/slp3/", note: "The standard NLP reference."}

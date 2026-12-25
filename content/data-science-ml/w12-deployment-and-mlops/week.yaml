@@ -1,0 +1,5 @@
+id: w12-deployment-and-mlops
+title: {en: "W12 Deploying and monitoring models (weeks 26-27)"}
+missions: [m1-serve-a-model, m2-monitoring-and-drift, m3-deployment-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,5 @@
+id: w07-time-series
+title: {en: "W7 Time series (weeks 16-17)"}
+missions: [m1-time-series-basics, m2-forecasting-project]
+check: week-check.yaml
+module_proof: true

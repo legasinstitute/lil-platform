@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "scikit-learn documentation", url: "https://scikit-learn.org/stable/", note: "The standard Python machine-learning library."}
+  - {title: "scikit-learn — Neural network models", url: "https://scikit-learn.org/stable/modules/neural_networks_supervised.html", note: "MLP classifiers/regressors."}
+  - {title: "3Blue1Brown — Neural networks", url: "https://www.3blue1brown.com/topics/neural-networks", note: "Visual intuition for how they work."}

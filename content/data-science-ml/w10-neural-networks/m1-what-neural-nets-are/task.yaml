@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Train a small neural network (scikit-learn MLP) on the shipment data, watching the loss fall
+    over epochs, and compare its performance, training time and explainability to your best
+    earlier tree/logistic model on the same split — then write, in plain words, what a neural
+    network is (layered weighted sums with non-linear activations, trained by gradient descent)
+    and when it is and is not the right tool, citing your comparison. Show an overfitting effect
+    by varying one knob.
+deliverable:
+  en: >-
+    A committed notebook training a small neural net, a fair comparison showing whether it beats
+    the simpler model on this tabular data, and a plain-language explanation of what neural nets
+    are and when to use them.
+questions:
+  - id: whatis
+    prompt: {en: "In plain words, what is a neural network and what does training it do?"}
+    guidance: {en: "Layers of weighted sums with non-linear activations; training (gradient descent + backprop) nudges weights over epochs to reduce prediction error."}
+  - id: whennot
+    prompt: {en: "Did the neural net beat your simpler model here, and why are nets often overkill for tabular data?"}
+    guidance: {en: "States the comparison; on modest tabular data boosted trees/logistic usually match or beat nets, train faster and explain better. Match model to data."}
+  - id: overfit
+    prompt: {en: "What happened when you made the network bigger or trained it longer?"}
+    guidance: {en: "Train performance kept improving while test worsened — overfitting; shows they can recognise it."}
+rubric:
+  en:
+    - "A small neural net trained; loss fall over epochs observed"
+    - "Fair comparison to the best earlier model (performance, speed, explainability)"
+    - "Plain-language explanation of what nets are and when to use them"
+    - "Overfitting shown by varying a knob; committed"
+licence: CC-BY-SA-4.0

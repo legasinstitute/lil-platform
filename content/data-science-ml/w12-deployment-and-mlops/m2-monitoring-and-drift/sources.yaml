@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "Google — MLOps / production ML", url: "https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning", note: "Monitoring, drift and retraining."}
+  - {title: "Evidently AI — ML monitoring", url: "https://docs.evidentlyai.com/", note: "Detecting data and concept drift."}
+  - {title: "Google — Rules of ML", url: "https://developers.google.com/machine-learning/guides/rules-of-ml", note: "Training/serving skew and freshness."}

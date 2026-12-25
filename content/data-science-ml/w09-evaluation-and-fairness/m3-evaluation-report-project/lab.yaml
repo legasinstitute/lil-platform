@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Honest performance with uncertainty and error analysis"
+  - "Per-group fairness (parity + four-fifths) and any disparity/source"
+  - "Robustness/limits, intended use and guardrails stated"
+  - "Clear deploy recommendation with conditions, led up front; committed"
+rubric:
+  - {criterion: "Honest performance with uncertainty and error analysis", weight: 25}
+  - {criterion: "Per-group fairness (parity + four-fifths) and any disparity/source", weight: 25}
+  - {criterion: "Robustness/limits, intended use and guardrails stated", weight: 25}
+  - {criterion: "Clear deploy recommendation with conditions, led up front; committed", weight: 25}

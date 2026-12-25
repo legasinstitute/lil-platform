@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Categoricals encoded, date features extracted, ≥2 domain features added"
+  - "All transforms in a ColumnTransformer/Pipeline fit on train only"
+  - "Lift measured by cross-validation; helpful features kept, others dropped"
+  - "No leakage confirmed; before/after shown; committed"
+rubric:
+  - {criterion: "Categoricals encoded, date features extracted, ≥2 domain features added", weight: 25}
+  - {criterion: "All transforms in a ColumnTransformer/Pipeline fit on train only", weight: 25}
+  - {criterion: "Lift measured by cross-validation; helpful features kept, others dropped", weight: 25}
+  - {criterion: "No leakage confirmed; before/after shown; committed", weight: 25}

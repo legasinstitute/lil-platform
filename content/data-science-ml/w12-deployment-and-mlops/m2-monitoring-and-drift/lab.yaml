@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Prediction logging added (no personal data/secrets)"
+  - "A drift signal and live performance tracked over simulated time"
+  - "A retrain trigger defined with a safe re-evaluate+fairness redeploy rule"
+  - "MONITORING.md; committed"
+rubric:
+  - {criterion: "Prediction logging added (no personal data/secrets)", weight: 25}
+  - {criterion: "A drift signal and live performance tracked over simulated time", weight: 25}
+  - {criterion: "A retrain trigger defined with a safe re-evaluate+fairness redeploy rule", weight: 25}
+  - {criterion: "MONITORING.md; committed", weight: 25}

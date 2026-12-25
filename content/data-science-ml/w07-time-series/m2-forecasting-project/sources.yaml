@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing (KFL shipment data); facts checked against the references below.
+references:
+  - {title: "statsmodels — Time series analysis", url: "https://www.statsmodels.org/stable/tsa.html", note: "ARIMA, smoothing, decomposition."}
+  - {title: "scikit-learn — TimeSeriesSplit", url: "https://scikit-learn.org/stable/modules/cross_validation.html#time-series-split", note: "Backtesting / time-ordered CV."}
+  - {title: "Hyndman — Forecasting: Principles and Practice (free)", url: "https://otexts.com/fpp3/", note: "The standard forecasting text."}

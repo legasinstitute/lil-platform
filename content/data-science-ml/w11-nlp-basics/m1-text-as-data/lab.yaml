@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Messages preprocessed and TF-IDF-vectorised"
+  - "A classifier predicts the category; honest per-class metrics"
+  - "Most informative words per class inspected"
+  - "A bag-of-words limitation shown via a misclassification; committed"
+rubric:
+  - {criterion: "Messages preprocessed and TF-IDF-vectorised", weight: 25}
+  - {criterion: "A classifier predicts the category; honest per-class metrics", weight: 25}
+  - {criterion: "Most informative words per class inspected", weight: 25}
+  - {criterion: "A bag-of-words limitation shown via a misclassification; committed", weight: 25}

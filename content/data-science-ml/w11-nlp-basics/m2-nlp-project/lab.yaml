@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you found and any caveat."}
+seed_rules: []
+expected:
+  - "Categories defined precisely; class balance checked"
+  - "TF-IDF + classifier pipeline; per-class metrics + confusion matrix on held-out set"
+  - "Low-confidence → human fallback rule added"
+  - "MODEL-CARD.md with limits and intended use; committed"
+rubric:
+  - {criterion: "Categories defined precisely; class balance checked", weight: 25}
+  - {criterion: "TF-IDF + classifier pipeline; per-class metrics + confusion matrix on held-out set", weight: 25}
+  - {criterion: "Low-confidence → human fallback rule added", weight: 25}
+  - {criterion: "MODEL-CARD.md with limits and intended use; committed", weight: 25}
