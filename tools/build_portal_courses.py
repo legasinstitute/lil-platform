@@ -34,7 +34,7 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("--out", default=str(Path(__file__).resolve().parent.parent / "portal" / "courses.json"))
     a = p.parse_args(argv)
-    keep = ("id", "title", "story", "outcomes", "award", "entry", "requires", "weeks", "level")
+    keep = ("id", "title", "story", "welcome", "outcomes", "award", "entry", "requires", "weeks", "level")
     cs = build_site.courses()
     import build_moodle_bundle as bmb
     tasks = {}

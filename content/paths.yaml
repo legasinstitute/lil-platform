@@ -18,6 +18,12 @@ paths:
     summary: "Everyone starts here. Use a computer with confidence, stay safe online, use AI wisely and produce professional office work."
     courses: [digital-essentials, online-safety, ai-for-everyone, productivity-office]
     capstone: "Each course ends with a KFL task: set up a new hire's laptop, a family safety plan, a checked AI proposal and a monthly operations report."
+    welcome: |-
+      Digital Foundations is the ground floor of everything at LIL — and for many learners, the real start of a career in technology. You begin with no assumptions and finish able to use a computer with confidence, keep yourself and others safe online, work with AI wisely, and produce the professional office work any employer expects.
+
+      Four courses, taken in order, all set in the same Freetown workplace: Digital Essentials (operate and secure a computer, handle files, communicate, work faster), Online Safety (protect accounts, spot scams, help others stay safe), AI for Everyone (use AI tools well and check their work), and Productivity & Office (produce real business documents, spreadsheets and reports). Each course ends with a real deliverable you can show.
+
+      You do not need a tech background, an expensive computer, or fast internet to start — just a few hours a week and the willingness to do the work. This path is where that begins.
 
   # Digital Business and Creative
   - id: digital-marketing
