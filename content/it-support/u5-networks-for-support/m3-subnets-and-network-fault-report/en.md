@@ -39,7 +39,7 @@ Support use: is a PC in the right subnet? Is the gateway inside it? Why can 10.2
 
 **Network fault report** sections: Summary, Symptoms, Tests (with outputs), Cause, Fix, Prevention (for example a backup internet link).
 
-**Visual:** the step-through "Finding the block" works out 192.168.1.130/26.
+**Interactive:** Finding the block. Which network does 192.168.1.130/26 belong to? Four lines of arithmetic.
 
 ## Watch it done
 

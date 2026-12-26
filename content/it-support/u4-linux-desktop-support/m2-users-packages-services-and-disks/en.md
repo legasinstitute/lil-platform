@@ -28,7 +28,7 @@ The Linux workstation in the warehouse has problems: printing fails and somethin
 
 **Disks**: `df -h` shows use per mount point; anything above 90% needs action; `lsblk` shows disks and partitions.
 
-**Visual:** the annotated example "Reading /etc/passwd" labels each field.
+**Interactive:** Reading /etc/passwd, and then the rest. Printing has stopped and nobody can save. Two files and two commands give the reason.
 
 ## Watch it done
 

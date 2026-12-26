@@ -1,8 +1,105 @@
-kind: scale
-budget_kb: 100
+title: Supported, unsupported, misleading
+sub: Six headlines for the same half-year. Three of them would embarrass you.
+learn:
+- How to check a number in a headline
+- How true numbers can deceive
+- Which words to look at
+- How to repair a headline
+unit: ''
+tables:
+  h:
+    title: Headlines
+    cols:
+    - 'No'
+    - Headline
+    - Data says
+    - Verdict
+    rows:
+    - - 1
+      - Revenue rose 43% from January to June
+      - 6,192 to 8,833 USD
+      - supported
+    - - 2
+      - Revenue doubled
+      - x 1.43
+      - unsupported
+    - - 3
+      - Accra is the best office
+      - highest on-time rate only
+      - misleading
+    - - 4
+      - The new app made revenue grow
+      - grew before the app too
+      - misleading
+    - - 5
+      - Nairobi had most deliveries (825)
+      - 825 of 3,000
+      - supported
 steps:
-  - {en: "Supported"}
-  - {en: "Unsupported"}
-  - {en: "Misleading"}
-text_alternative: true
-status: to-build
+- t: Recalculate it
+  b: 8,833 divided by 6,192 is 1.43. So 43 percent more. The number is right, and so are the period and the word rose.
+  ok: 1
+  bars:
+    January: 6192
+    June: 8833
+  bt: Revenue, USD
+  m:
+    Headline 1: supported
+- t: A strong word
+  b: Doubled would be 12,384. Nice, but not true. Look twice at words such as doubled, collapsed, all, never.
+  bad: 2
+  bars:
+    January: 6192
+    June: 8833
+    would be double: 12384
+  bt: Revenue, USD
+  m:
+    Headline 2: unsupported
+- t: Best at what?
+  b: Accra has the highest on-time rate. It also has the fewest deliveries. Best is a verdict that the data does not give. Say what you measured.
+  bad: 3
+  m:
+    Headline 3: misleading
+    Better: Accra had the highest on-time rate
+- t: Made is a big word
+  b: The app came in April. Revenue had already risen in February and March. After it is not because of it.
+  bad: 4
+  bars:
+    Jan: 6192
+    Feb: 6351
+    Mar: 7173
+    Apr: 7275
+    May: 7839
+    Jun: 8833
+  bt: Revenue. App since April
+  m:
+    Headline 4: misleading
+- t: Precise and modest
+  b: 825 deliveries, the most of the four. No verdict and no cause. Anyone can check it.
+  ok: 5
+  m:
+    Headline 5: supported
+- t: The test
+  b: 'Is the number right? Does it cover this period and these parcels? Does the headline claim more than the data: a cause, a verdict, a future?'
+  ok:
+  - 1
+  - 5
+  bad:
+  - 2
+  - 3
+  - 4
+  m:
+    Questions: '3'
+try:
+- q: '''Lagos customers are unhappy.'' You have an average rating of 3.8 from 5. What is the verdict?'
+  a:
+  - Supported
+  - Misleading
+  c: 1
+  w: 3.8 is lower than elsewhere, but not unhappy. Give the number and the comparison.
+- q: How do you repair 'The new app made revenue grow'?
+  a:
+  - Revenue kept growing after the app started in April
+  - The app was a success
+  c: 0
+  w: It says what happened and claims no cause.

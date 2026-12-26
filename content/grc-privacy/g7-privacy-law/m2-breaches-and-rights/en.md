@@ -28,7 +28,7 @@ A **personal data breach** is a security incident leading to loss, destruction, 
 
 **Data subject rights** (common across laws): access, correction, deletion, objection, portability (GDPR), and complaints to the regulator. Respond within the legal deadline (one month under GDPR, extendable in some cases); verify identity first.
 
-**Visual:** the decision diagram "Report or record?" from incident to notification.
+**Interactive:** Report or record?. Three incidents on one Monday. The clock of 72 hours may already be running.
 
 ## Watch it done
 

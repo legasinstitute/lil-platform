@@ -1,9 +1,105 @@
-kind: er-diagram
-budget_kb: 100
+title: The KFL model
+sub: Four entities and three lines. Then ask the model questions it cannot answer yet.
+learn:
+- What each table holds
+- How to read the diagram
+- Which rules the database can enforce
+- How to find a weakness
+nodes:
+  'off': building offices
+  drv: person drivers
+  cus: team customers
+  del: truck deliveries
+links:
+- - 'off'
+  - drv
+- - drv
+  - del
+- - cus
+  - del
+docs:
+  m:
+    title: Mermaid
+    mono: true
+    lines:
+    - erDiagram
+    - '  OFFICE ||--o{ DRIVER : employs'
+    - '  DRIVER ||--o{ DELIVERY : carries'
+    - '  CUSTOMER ||--o{ DELIVERY : places'
 steps:
-  - {en: "CUSTOMER"}
-  - {en: "DELIVERY"}
-  - {en: "DRIVER"}
-  - {en: "OFFICE"}
-text_alternative: true
-status: to-build
+- t: What is one row?
+  b: For each table one sentence. One row in deliveries is one delivery. If you cannot say it, the table holds two things.
+  'on': del
+  m:
+    deliveries: 1 row = 1 delivery
+- t: An office employs drivers
+  b: One office and none or many drivers. The key office_id stands with the driver.
+  go:
+  - 'off'
+  - drv
+  - 1 to many
+  - ok
+  ok:
+  - 'off'
+  - drv
+  - m!2
+  m:
+    Foreign key: drivers.office_id
+- t: A driver carries deliveries
+  b: And a customer places them. deliveries is in the middle with two foreign keys. That is where the facts are.
+  go:
+  - - drv
+    - del
+    - carries
+    - ok
+  - - cus
+    - del
+    - places
+    - ok
+  ok:
+  - del
+  - m!3
+  - m!4
+  m:
+    Foreign keys: driver_id, customer_id
+- t: Rules
+  b: status may only be delivered or returned. weight_kg must be above 0. Every delivery needs a customer. If the database checks it, nobody can forget it.
+  'on': del
+  m:
+    CHECK: status, weight
+    NOT NULL: customer_id
+- t: Where does it wobble?
+  b: Today the office is text in three tables. Freetown, freetown, Fre-town. An own table with a key makes this impossible.
+  bad: 'off'
+  m:
+    Weakness: office as text
+    Fix: a table offices
+- t: Ask it something
+  b: What if two drivers share a delivery? What if a driver changes office in May? The model cannot say. Write it down as a decision or as a gap.
+  bad: del
+  'on': drv
+  m:
+    Not modelled: 2 drivers, changes over time
+- t: Text and drawing together
+  b: Mermaid is text, so it lies in Git beside the code, and everyone can see who changed what.
+  ok:
+  - 'off'
+  - drv
+  - cus
+  - del
+  - m!1
+  m:
+    File: model.md
+try:
+- q: What does ||--o{ say?
+  a:
+  - Exactly one to none or many
+  - Many to many
+  c: 0
+  w: 'Two lines: exactly one. Circle and toes: none or many.'
+- q: Where do you make sure that weight is never negative?
+  a:
+  - In every program
+  - As a CHECK in the table
+  c: 1
+  w: The table is the one place that everybody passes.

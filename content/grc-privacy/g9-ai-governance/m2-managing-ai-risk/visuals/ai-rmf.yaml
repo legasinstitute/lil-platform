@@ -1,9 +1,104 @@
-kind: cycle
-budget_kb: 100
+title: Govern, map, measure, manage
+sub: KFL buys a tool that ranks applicants. Take it through the four functions before it judges anyone.
+learn:
+- What the four functions do
+- Whom you must think of
+- How to measure fairness
+- When you switch it off
+nodes:
+  gov: building Govern
+  map: globe Map
+  mea: chart Measure
+  man: gear Manage
+  hum: person human decides
+  app: team applicants
+links:
+- - gov
+  - map
+- - map
+  - mea
+- - mea
+  - man
+- - man
+  - map
 steps:
-  - {en: "Govern"}
-  - {en: "Map"}
-  - {en: "Measure"}
-  - {en: "Manage"}
-text_alternative: true
-status: to-build
+- t: 'Govern: who answers for it?'
+  b: A name, a rule, a list of all AI systems. If nobody is responsible, everyone says that the computer decided.
+  'on': gov
+  m:
+    Owner: Head of HR
+    In the inventory: 'yes'
+- t: 'Map: whom does it touch?'
+  b: What is it for, what is it not for, who feels the result? 200 applicants who will never know that a machine sorted them.
+  go:
+  - - gov
+    - map
+  - - map
+    - app
+    - 200 people
+  'on': map
+  m:
+    Purpose: first sorting
+    Affected: 200 applicants
+- t: 'Measure: is it right, and for everyone?'
+  b: Freetown 42 percent, provinces 20. The supplier tested it, but in another country. Measure with your own data.
+  go:
+  - map
+  - mea
+  bad: mea
+  bars:
+    Freetown: 42
+    Provinces: 20
+  bt: Shortlisted, %
+  m:
+    Ratio: '0.47'
+    Warning below: '0.80'
+- t: 'Manage: what do we do now?'
+  b: Pause. Two people read every application until the cause is known. The risk is now being treated and not only described.
+  go:
+  - mea
+  - man
+  - pause it
+  'on': man
+  m:
+    Decision: paused
+- t: A human who really decides
+  b: Not somebody who presses yes 200 times. He needs time, the reasons, and the right to say no. And applicants can ask for a second look.
+  go:
+  - - man
+    - hum
+  - - hum
+    - app
+    - an explanation
+    - ok
+  ok: hum
+  m:
+    Oversight: time, reasons, right to refuse
+- t: Never finished
+  b: Data changes and so do people. Measure every quarter, record incidents, and write down when it is switched off for good.
+  go:
+  - man
+  - map
+  - next quarter
+  ok:
+  - gov
+  - map
+  - mea
+  - man
+  - hum
+  m:
+    Next measurement: in 3 months
+try:
+- q: Testing for bias belongs to which function?
+  a:
+  - Map
+  - Measure
+  - Manage
+  c: 1
+  w: Map asks whom it touches. Manage acts on the result.
+- q: A human confirms every suggestion within two seconds. Is that oversight?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: It is only a stamp. Oversight needs time and the freedom to disagree.

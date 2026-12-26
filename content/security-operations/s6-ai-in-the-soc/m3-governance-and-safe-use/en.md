@@ -39,7 +39,7 @@ The pilot showed both value and risk. Before the assistant goes to all analysts,
 - **Logging and accountability**: prompts and outputs used in decisions are kept with the case; the analyst who accepts output owns it.
 - **Exceptions**: who can approve them, and how they are recorded.
 
-**Visual:** the diagram "Human in the loop" shows where the AI drafts and where a human must decide, with the four AI RMF functions around it.
+**Interactive:** The human in the loop. Where may the assistant draft, and where does a person have to decide? Draw the line before the first mistake.
 
 ## Watch it done
 

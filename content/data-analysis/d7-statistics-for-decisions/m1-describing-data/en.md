@@ -28,7 +28,7 @@ Lagos promises 24 hours in the city. Describe how long delivered city parcels ac
 
 For managers: "Half of Lagos city parcels arrive within X hours; 9 in 10 within Y hours."
 
-**Visual:** the histogram "Lagos city delivery times" with mean, median and p90 marked.
+**Interactive:** Mean, median and p90. How long does a parcel take? Three honest answers to one question.
 
 ## Watch it done
 

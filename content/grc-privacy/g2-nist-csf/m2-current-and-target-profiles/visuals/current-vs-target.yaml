@@ -1,9 +1,121 @@
-kind: bar-chart
-budget_kb: 100
+title: Current against target
+sub: Money for three things and gaps in five. Let the scores decide.
+learn:
+- What a profile is
+- How to calculate the gap
+- How importance changes the order
+- Why dependencies come last
+max: 12
+tables:
+  p:
+    title: KFL profile (0 to 4)
+    cols:
+    - Category
+    - Now
+    - Target
+    - Gap
+    - Importance
+    - Score
+    rows:
+    - - PR.AA access
+      - 1
+      - 4
+      - 3
+      - 3
+      - 9
+    - - DE.CM monitoring
+      - 1
+      - 3
+      - 2
+      - 3
+      - 6
+    - - RC.RP recovery
+      - 1
+      - 3
+      - 2
+      - 3
+      - 6
+    - - PR.AT training
+      - 2
+      - 3
+      - 1
+      - 2
+      - 2
+    - - GV.PO policy
+      - 2
+      - 3
+      - 1
+      - 1
+      - 1
 steps:
-  - {en: "Current level"}
-  - {en: "Target level"}
-  - {en: "Gap"}
-  - {en: "Priority score"}
-text_alternative: true
-status: to-build
+- t: Where are we?
+  b: 0 is nothing and 4 is managed and improving. Say it honestly and give evidence for each number. Everyone would like a 3.
+  'on': B
+  m:
+    Current profile: how it is
+- t: Where must we be?
+  b: Not 4 everywhere. The target comes from risks, laws, customers and budget. For policies a 3 is enough for KFL.
+  'on': C
+  m:
+    Target profile: how it should be
+- t: The gap
+  b: 'Target minus now. Access has the largest: from 1 to 4.'
+  'on': D
+  bars:
+    PR.AA: 3
+    DE.CM: 2
+    RC.RP: 2
+    PR.AT: 1
+    GV.PO: 1
+  bt: Gap (target minus now)
+  m:
+    Largest gap: PR.AA, 3
+- t: Times importance
+  b: How much would it hurt KFL? A gap of 1 in policy hardly matters. The same gap in access would.
+  ok: p!F
+  bars:
+    PR.AA: 9
+    DE.CM: 6
+    RC.RP: 6
+    PR.AT: 2
+    GV.PO: 1
+  bt: Score (gap × importance)
+  m:
+    Score: gap × importance
+- t: The first three
+  b: Access 9, monitoring 6, recovery 6. That is where this year's money goes.
+  ok:
+  - 1
+  - 2
+  - 3
+  - PR.AA
+  - DE.CM
+  - RC.RP
+  bars:
+    PR.AA: 9
+    DE.CM: 6
+    RC.RP: 6
+    PR.AT: 2
+    GV.PO: 1
+  bt: Score (gap × importance)
+  m:
+    This year: access, monitoring, recovery
+- t: What depends on what?
+  b: You can only monitor what you know. Without a list of systems, monitoring watches the wrong ones. So a small step from Identify comes first.
+  'on': 2
+  m:
+    Before DE.CM: a list of systems
+try:
+- q: Now 2, target 3, importance 3. What is the score?
+  a:
+  - '3'
+  - '6'
+  - '9'
+  c: 0
+  w: Gap 1 times 3.
+- q: A manager wants target 4 everywhere. What do you say?
+  a:
+  - Good idea
+  - It costs money that is missing elsewhere
+  c: 1
+  w: The target follows the risk and not ambition.

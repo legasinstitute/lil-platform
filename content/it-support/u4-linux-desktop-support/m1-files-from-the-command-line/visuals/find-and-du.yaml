@@ -1,10 +1,90 @@
-kind: step-through
-budget_kb: 100
+title: Answering with find and du
+sub: The share is full. Four short commands tell you what lies there, and none of them changes anything.
+learn:
+- How to find files by name size and age
+- How to add up folders
+- How a pipe counts
+- Why you move and do not delete
+docs:
+  t:
+    title: Terminal
+    mono: true
+    lines:
+    - $ df -h /srv/share
+    - /dev/sdb1  100G   96G  4.0G  96% /srv/share
+    - $ du -sh share/*
+    - 61G share/archive   22G share/photos   13G share/office
+    - $ find share -name '*.pdf' | wc -l
+    - '1284'
+    - $ find share -size +1G
+    - share/archive/old-server.iso
+    - $ find share/archive ! -newermt 2025-01-01 | wc -l
+    - '9120'
 steps:
-  - {en: "find -name"}
-  - {en: "find -size"}
-  - {en: "find ! -newermt"}
-  - {en: "du -sb"}
-  - {en: "record commands"}
-text_alternative: true
-status: to-build
+- t: How full is it?
+  b: df shows the whole disk. 96 percent. Above 90 you must act, because at 100 nobody can save.
+  'on':
+  - 1
+  - 2
+  m:
+    df: free space
+    Full: 96%
+- t: Where is it?
+  b: du adds up each folder. -s gives one line for each, -h makes it readable. More than half lies in archive.
+  'on':
+  - 3
+  - 4
+  bars:
+    archive: 61
+    photos: 22
+    office: 13
+  bt: GB
+  bad: archive
+  m:
+    du: used by folder
+- t: Count something
+  b: 'find lists the names, the pipe | passes them on, wc -l counts lines. Small tools in a row: that is how the shell works.'
+  'on':
+  - 5
+  - 6
+  m:
+    PDF files: 1,284
+- t: Look for the large ones
+  b: +1G means more than one gigabyte. A single old disk image. Often one file is the whole story.
+  'on':
+  - 7
+  - 8
+  m:
+    Found: old-server.iso
+- t: Look for the old ones
+  b: 'The ! turns it round: not changed since 1 January 2025. 9,120 files nobody has touched.'
+  'on':
+  - 9
+  - 10
+  m:
+    Older than 2025: 9,120 files
+- t: Now stop
+  b: rm has no recycle bin. Show the owner the list. Then move to another disk, wait a month, and only then delete.
+  ok:
+  - 2
+  - 4
+  - 8
+  - 10
+  m:
+    First: ask the owner
+    Then: move
+    Later: delete
+try:
+- q: Which command shows how full a disk is?
+  a:
+  - du
+  - df
+  - wc
+  c: 1
+  w: 'df: disk free. du: disk usage of a folder.'
+- q: What does the pipe do?
+  a:
+  - It saves to a file
+  - It gives the output of one command to the next
+  c: 1
+  w: To save it to a file you use >.

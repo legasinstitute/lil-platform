@@ -1,9 +1,93 @@
-kind: decision-diagram
-budget_kb: 100
+title: Four ways to treat a risk
+sub: Reduce, share, stop or accept. Four of KFL's risks, and each needs a different answer.
+learn:
+- What the four options are
+- When stopping is best
+- What insurance does not take over
+- Who may accept a risk
+nodes:
+  risk: flag the risk
+  mit: shield mitigate
+  tra: doc transfer
+  avo: stop avoid
+  acc: person accept
 steps:
-  - {en: "Needed activity? If no: avoid"}
-  - {en: "Within appetite? accept"}
-  - {en: "Insurable or contractable? transfer"}
-  - {en: "Otherwise mitigate"}
-text_alternative: true
-status: to-build
+- t: First ask whether you need it
+  b: KFL collects copies of ID cards. Nobody uses them. Stop collecting and the risk is gone, at no cost.
+  go:
+  - risk
+  - avo
+  - ID copies
+  - ok
+  ok: avo
+  m:
+    Risk: ID scans stolen
+    Treatment: avoid
+- t: 'Reduce it: the usual way'
+  b: Stolen passwords, score 20. MFA costs little and brings likelihood down from 5 to 2. Most risks go this way.
+  go:
+  - risk
+  - mit
+  - stolen passwords
+  - ok
+  ok: mit
+  m:
+    Risk: score 20
+    Treatment: mitigate
+    After: '8'
+- t: Share it
+  b: Trucks are robbed in spite of locks and routes. Insurance pays for the loss.
+  go:
+  - risk
+  - tra
+  - cargo theft
+  - ok
+  ok: tra
+  m:
+    Risk: cargo theft
+    Treatment: transfer
+- t: But not all of it can be shared
+  b: If the cloud host loses customer data, the customers come to KFL. You can share the money, but not the responsibility and not the name.
+  bad: tra
+  m:
+    Shared: the cost
+    Not shared: responsibility, trust
+- t: Live with it
+  b: The printer keeps old jobs, score 2. A new one costs 3,000. Accept, but in writing.
+  go:
+  - risk
+  - acc
+  - printer, score 2
+  - ok
+  ok: acc
+  m:
+    Risk: score 2
+    Treatment: accept
+- t: Who may say that?
+  b: The owner of the risk with enough authority, with reason and date. Accepted by silence is not accepted. It is forgotten.
+  'on': acc
+  m:
+    Accepted by: Head of Operations
+    Look again: in 12 months
+- t: In what order?
+  b: Is it needed? Is it above our appetite? What does a control cost and what does it save? If the control costs more than the loss, think again.
+  ok:
+  - avo
+  - mit
+  - tra
+  - acc
+  m:
+    Order: avoid, reduce, share, accept
+try:
+- q: KFL insures itself against data breaches. Is it still liable to its customers?
+  a:
+  - 'No'
+  - 'Yes'
+  c: 1
+  w: The insurance pays money. The duty stays.
+- q: IT accepts a critical risk because there is no budget. Is that right?
+  a:
+  - 'Yes'
+  - No. The risk owner has to decide that
+  c: 1
+  w: And above the appetite, the board.

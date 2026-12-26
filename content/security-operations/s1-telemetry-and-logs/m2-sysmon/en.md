@@ -45,7 +45,7 @@ An Accra finance laptop opened an "invoice" yesterday. Endpoint alerts are noisy
 - Persistence: `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` values (event 13), scheduled tasks (`schtasks /create`), new services.
 - Network connections from processes that normally do not connect (event 3), DNS queries for unusual domains (event 22).
 
-**Visual:** the linked view "Process tree" draws Excel → cmd → powershell → certutil as a tree; click any node to see its Sysmon events (network, files, registry) in a side panel.
+**Interactive:** The process tree. An invoice in Excel. Four processes later the laptop calls a stranger every minute.
 
 ## Watch it done
 

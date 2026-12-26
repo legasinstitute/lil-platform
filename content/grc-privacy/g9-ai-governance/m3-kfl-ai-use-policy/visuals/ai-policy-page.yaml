@@ -1,12 +1,69 @@
-kind: annotated-example
-budget_kb: 100
+title: The AI use policy
+sub: '''May I paste this into the chatbot?'' One page that a driver and a director can both use.'
+learn:
+- Which seven sections it has
+- How to draw the line for data
+- How to keep humans responsible
+- Why a ban does not work
+docs:
+  p:
+    title: KFL AI use policy, version 1.0
+    lines:
+    - 1 Purpose. Use AI well without harming people or losing data.
+    - 2 Scope. All staff and contractors, all AI tools, free ones too
+    - 3 Allowed. Drafts, summaries of public information, formulas, ideas
+    - 4 Not allowed. Decisions about people without a human. Pretending that AI text is a person.
+    - 5 Data. Never customer data, passwords or unpublished figures in a tool KFL has not approved
+    - 6 Checking. You check it and you answer for it. Say so where it matters.
+    - '7 Approval and review. New tools: Head of Risk. Review every 6 months.'
 steps:
-  - {en: "Purpose"}
-  - {en: "Scope"}
-  - {en: "Allowed"}
-  - {en: "Prohibited"}
-  - {en: "Data rules"}
-  - {en: "Human oversight"}
-  - {en: "Inventory"}
-text_alternative: true
-status: to-build
+- t: Why not simply ban it?
+  b: Then people use it on their private phones and nobody knows. A rule that helps is followed. A ban is walked around.
+  'on': 1
+  m:
+    Section: '1'
+- t: Free tools as well
+  b: The free chatbot in the browser is the most common case. If the scope says only company software, the policy misses it.
+  'on': 2
+  m:
+    Section: '2'
+- t: Say yes first
+  b: Drafts, formulas, ideas. A clear yes takes away fear and makes the no easier to believe.
+  ok: 3
+  m:
+    Section: '3'
+- t: And then the no
+  b: 'Two things that harm people: a decision without a human, and deception. Short enough to remember.'
+  bad: 4
+  m:
+    Section: '4'
+- t: The line for data
+  b: 'One sentence with examples. Customer data, passwords, unpublished figures. When in doubt: do not paste it, ask.'
+  bad: 5
+  m:
+    Section: '5'
+    In doubt: do not paste, ask
+- t: You answer for it
+  b: The AI wrote that is no excuse. Your name is on it, so you check it. In a report to a customer, say that AI helped.
+  'on': 6
+  m:
+    Section: '6'
+- t: Six months and not a year
+  b: Tools change faster than other things. Who approves a new tool, and how quickly? If it takes three months, people will not wait.
+  ok: 7
+  m:
+    Section: '7'
+    Decision on a tool: within 2 weeks
+try:
+- q: May someone summarise a public law with a free chatbot?
+  a:
+  - Yes, and then check it
+  - 'No'
+  c: 0
+  w: Public information and a human check. That is section 3.
+- q: A colleague removes the names and pastes a complaint in. The customer's street and order are still there. Is it allowed?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: The person can still be found, so it is still personal data.

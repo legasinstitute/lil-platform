@@ -34,7 +34,7 @@ LIMIT 5;                                 -- first rows only
 - `COUNT(*)`, `SUM(fee_usd)`, `AVG(...)`, `ROUND(x, 2)`.
 - `IS NULL` for missing values (never `= NULL`).
 
-**Visual:** the annotated example "Anatomy of a query" labels SELECT, FROM, WHERE, ORDER BY, LIMIT.
+**Interactive:** Anatomy of a query. The five highest fees in Lagos. Five lines, and the database does not read them in the order you wrote them.
 
 ## Watch it done
 

@@ -1,10 +1,101 @@
-kind: step-through
-budget_kb: 100
+title: Mail merge
+sub: One letter and one table become eight letters, each with its own name and amount.
+learn:
+- What the two ingredients are
+- How fields work
+- Why you filter first
+- What to check before sending
+nodes:
+  data: sheet customers.ods
+  let: form letter with fields
+  merge: gear merge
+  out: doc 8 letters
+  you: person Mohamed
+tables:
+  c:
+    title: Customers
+    cols:
+    - name
+    - overdue_le
+    rows:
+    - - Aminata Koroma
+      - 12,500
+    - - Bah Trading
+      - 0
+    - - Sorie Kamara
+      - 3,200
+    - - Hawa Conteh
+      - 0
 steps:
-  - {en: "Clean data"}
-  - {en: "Letter with fields"}
-  - {en: "Filter: owe more than 0"}
-  - {en: "Merged letters"}
-  - {en: "Spot-check"}
-text_alternative: true
-status: to-build
+- t: Two ingredients
+  b: A table with a header row and a letter with gaps. What is not clean in the table will be wrong in every letter.
+  go:
+  - - data
+    - merge
+    - rows
+  - - let
+    - merge
+    - text
+  'on':
+  - data
+  - let
+  m:
+    Table: clean
+    Letter: '1'
+- t: Put fields in the gaps
+  b: Dear <name>. Insert the field from the list. Typing <name> by hand is only text and stays that way.
+  'on':
+  - let
+  - A
+  m:
+    Field: <name>
+- t: Filter
+  b: overdue_le greater than 0. Otherwise Bah Trading receives a reminder for Le 0, and that is embarrassing.
+  ok:
+  - c!1
+  - c!3
+  bad:
+  - c!2
+  - c!4
+  m:
+    Condition: overdue_le > 0
+- t: Preview
+  b: Look at three. A short name, a long name, a large amount. Does Le 12,500 stand there or 12500.0000?
+  go:
+  - merge
+  - you
+  - preview
+  'on': you
+  m:
+    Checked: 3 letters
+- t: Merge into one document
+  b: All letters in one file, so you can look through before anything is printed.
+  go:
+  - merge
+  - out
+  - 8 letters
+  - ok
+  ok: out
+  m:
+    Letters: '8'
+- t: Count and compare
+  b: Eight customers owe money and there are eight letters. Compare three amounts with the table. Only then print or send.
+  ok:
+  - out
+  - data
+  m:
+    Overdue: '8'
+    Letters: '8'
+try:
+- q: You get 24 letters but only 8 customers owe money. What did you forget?
+  a:
+  - The filter
+  - The date
+  c: 0
+  w: Without a filter every row gets a letter.
+- q: The letter says Dear AMINATA  KOROMA. Where do you fix it?
+  a:
+  - In the finished letter
+  - In the table
+  c: 1
+  w: At the source. Otherwise it comes back next month.

@@ -28,7 +28,7 @@ The warehouse workstation has SSH open and LibreOffice keeps closing. Read `auth
 
 **Runbook sections**: New user, Software and updates, Services, Disk space, Logs, Remote help (SSH with consent, or screen sharing).
 
-**Visual:** the step-through "Counting attackers" builds the grep, awk, sort and uniq pipeline one step at a time.
+**Interactive:** Counting attackers. 12,000 lines in auth.log. Build one command, piece by piece, until the attacker stands on top.
 
 ## Watch it done
 

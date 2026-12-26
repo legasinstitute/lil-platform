@@ -1,10 +1,99 @@
-kind: annotated-example
-budget_kb: 100
+title: An access review sheet
+sub: Today is 12 April 2027. Five accounts, and only one of them is as it should be.
+learn:
+- What stale means
+- Why shared accounts are a problem
+- How to spot too many rights
+- Who has to confirm
+tables:
+  a:
+    title: Accounts in Accra
+    cols:
+    - Account
+    - Job
+    - Last sign-in
+    - Groups
+    - Enabled
+    rows:
+    - - efua.owusu
+      - Accountant
+      - 11 April
+      - Finance-RW
+      - 'yes'
+    - - yaw.darko
+      - Driver
+      - 2 December
+      - Ops-RW
+      - 'yes'
+    - - reception
+      - '-'
+      - 12 April
+      - Staff
+      - 'yes'
+    - - kojo.asante
+      - Dispatcher
+      - 12 April
+      - Ops-RW, IT-Admins
+      - 'yes'
+    - - temp.audit
+      - '?'
+      - never
+      - Finance-R
+      - 'yes'
 steps:
-  - {en: "Account"}
-  - {en: "Last logon"}
-  - {en: "Groups"}
-  - {en: "Finding"}
-  - {en: "Manager confirms"}
-text_alternative: true
-status: to-build
+- t: Two questions for each line
+  b: Does this account still have to exist? Does it have only what the job needs?
+  'on':
+  - A
+  - D
+  m:
+    Accounts: '5'
+- t: One is fine
+  b: Efua is an accountant, was here yesterday and is in the finance group.
+  ok: 1
+  m:
+    efua.owusu: ok
+- t: 131 days
+  b: Yaw last signed in on 2 December. More than 90 days is stale. Has he left? Ask his manager, then disable it today.
+  bad: a!2
+  m:
+    yaw.darko: stale
+- t: Who is reception?
+  b: Three people use it. If something goes wrong, the log says reception, so nobody. Give each of the three an account.
+  bad: 3
+  m:
+    reception: shared
+- t: A dispatcher with admin rights
+  b: Once he helped with an installation. Whoever steals his password now owns the whole network.
+  bad: a!D4
+  m:
+    kojo.asante: excess_admin
+- t: Never used
+  b: Made for an auditor who never came. It can read finance and nobody would notice if somebody used it.
+  bad: 5
+  m:
+    temp.audit: stale
+- t: The manager signs
+  b: IT prepares the list, but only the manager knows who needs what. Name, date, decision for each line. Repeat every quarter.
+  ok: 1
+  bad:
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Findings: 4 of 5
+    Signed by: the manager
+try:
+- q: A manager signs 60 accounts in one minute. What does that tell you?
+  a:
+  - He knows them well
+  - He did not look
+  c: 1
+  w: Send short lists with a question for each unusual line.
+- q: What replaces the account 'reception'?
+  a:
+  - One account for each person and a shared mailbox
+  - A stronger password
+  c: 0
+  w: They keep the common address and each one signs in as themselves.

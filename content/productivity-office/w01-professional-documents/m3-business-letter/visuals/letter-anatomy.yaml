@@ -1,11 +1,92 @@
-kind: annotated-example
-budget_kb: 100
+title: Anatomy of a letter
+sub: One page to Mr Bah about delivery days. Nine parts, each with a job.
+learn:
+- The nine parts and their order
+- How greeting and closing fit together
+- What each paragraph does
+- When to send a PDF
+docs:
+  l:
+    title: Letter to Bah Trading
+    lines:
+    - KFL Freight and Logistics, 22 Siaka Stevens Street, Freetown
+    - 10 January 2027
+    - Mr Alhaji Bah, Director, Bah Trading, 4 Main Road, Bo
+    - 'Ref: KFL/CS/2027/014'
+    - Dear Mr Bah,
+    - Delivery days from 1 February 2027
+    - I am writing to confirm that deliveries begin on 1 February.
+    - We will deliver every Tuesday and Friday. The rate is Le 38 per kg.
+    - Please send me the name of a contact by 25 January 2027.
+    - Yours sincerely,
+    - '[signature] Mohamed Sesay, Customer Service Lead'
 steps:
-  - {en: "Sender and date"}
-  - {en: "Recipient"}
-  - {en: "Reference"}
-  - {en: "Salutation"}
-  - {en: "Body: why, facts, request"}
-  - {en: "Closing and signature"}
-text_alternative: true
-status: to-build
+- t: Who, when, to whom
+  b: Sender, date and recipient, all from the left margin. Write the month as a word. 10/01 is the first of October to some readers.
+  'on':
+  - 1
+  - 2
+  - 3
+  m:
+    Parts: 1 to 3
+- t: The reference
+  b: In six months somebody calls about KFL/CS/2027/014. Without that line you both search. With it you both find.
+  'on': 4
+  m:
+    Part: '4'
+- t: Greeting and closing are a pair
+  b: Dear Mr Bah goes with Yours sincerely. Dear Sir or Madam goes with Yours faithfully. Find out the name if you can.
+  ok:
+  - 5
+  - 10
+  m:
+    Name known: Yours sincerely
+    Name unknown: Yours faithfully
+- t: Subject and first sentence
+  b: The subject line says what it is about. The first paragraph says why you are writing. No history of the company.
+  'on':
+  - 6
+  - 7
+  m:
+    Parts: 6 and 7
+- t: Facts in the middle
+  b: Days, rate, dates. We will deliver, and not deliveries will be effected. Exact numbers prevent the next letter.
+  'on': 8
+  m:
+    Verb: we will deliver
+- t: Say what you need
+  b: One request with a date. That is the last thing he reads and the first thing he does.
+  ok: 9
+  m:
+    Request: a name, by 25 January
+- t: Send it as a PDF
+  b: It looks the same everywhere and nobody changes the rate by accident. Keep the .odt as your master, and send a .docx only if he must edit it.
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  - 10
+  - 11
+  m:
+    To him: PDF
+    Your master: .odt
+try:
+- q: You begin with Dear Sir or Madam. How do you close?
+  a:
+  - Yours sincerely,
+  - Yours faithfully,
+  - Best,
+  c: 1
+  w: 'Name known: sincerely. Name unknown: faithfully.'
+- q: Which sentence is best?
+  a:
+  - Your goods shall be dispatched in due course
+  - We will deliver your goods on Tuesday 2 February
+  c: 1
+  w: It says who does what and when.

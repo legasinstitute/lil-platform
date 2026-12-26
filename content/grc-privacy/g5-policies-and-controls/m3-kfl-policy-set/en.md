@@ -31,7 +31,7 @@ Write our Access control, Acceptable use and Backup policies using the KFL templ
 
 Write plainly. Every statement should be something an auditor could test (G6).
 
-**Visual:** the annotated example "Policy page" labels each section.
+**Interactive:** A policy page. Read KFL's access policy as an auditor would. Can every sentence be tested?
 
 ## Watch it done
 

@@ -1,9 +1,107 @@
-kind: annotated-example
-budget_kb: 100
+title: Reading icacls
+sub: One command shows who may do what in D:\Shares\Finance. One of the four lines is an open door.
+learn:
+- What the letters mean
+- Why groups and not people
+- Which entries are dangerous
+- How to correct them safely
+docs:
+  a:
+    title: icacls D:\Shares\Finance
+    mono: true
+    lines:
+    - KFL\Finance-RW:(OI)(CI)(M)
+    - KFL\IT-Admins:(OI)(CI)(F)
+    - Everyone:(OI)(CI)(F)
+    - KFL\ama.mensah:(OI)(CI)(M)
+tables:
+  l:
+    title: The letters
+    cols:
+    - Sign
+    - Meaning
+    rows:
+    - - F
+      - full control
+    - - M
+      - change and delete
+    - - RX
+      - read and open
+    - - R
+      - read only
+    - - (OI)(CI)
+      - passes on to files and folders below
 steps:
-  - {en: "Path"}
-  - {en: "Group or user"}
-  - {en: "(OI)(CI) inheritance"}
-  - {en: "Rights: F, M, RX"}
-text_alternative: true
-status: to-build
+- t: One line has three parts
+  b: Who, how far, what. Finance-RW may change files, and this passes down to everything inside.
+  show:
+  - a
+  - l
+  'on':
+  - a!1
+  - l!5
+  - l!2
+  m:
+    Who: Finance-RW
+    What: M
+- t: That is how it should be
+  b: A group and only what it needs. A new accountant is put into the group and is ready. No folder has to be touched.
+  show:
+  - a
+  - l
+  ok: a!1
+  m:
+    Finding: ok
+- t: IT with full control
+  b: Somebody has to be able to repair permissions. A group again, and a small one.
+  show:
+  - a
+  - l
+  ok:
+  - a!1
+  - a!2
+  m:
+    Finding: ok
+- t: 'Everyone: F'
+  b: Every account at KFL can read the payroll, change it and lock you out. The two good lines above do not help at all.
+  show:
+  - a
+  - l
+  bad: a!3
+  'on': l!1
+  m:
+    Finding: everyone_full_control
+- t: A name instead of a group
+  b: Ama helped out in finance for a week. That was two years ago. Nobody looks for single names, so they stay.
+  show:
+  - a
+  - l
+  bad: a!4
+  m:
+    Finding: individual_user_entry
+- t: Correct it
+  b: icacls D:\Shares\Finance /remove Everyone. Save the old list first with /save, and then ask finance to open a file. A closed door that also shuts out the owners is no success.
+  show: a
+  ok:
+  - 1
+  - 2
+  bad:
+  - 3
+  - 4
+  m:
+    First: /save
+    Then: /remove
+    Last: test it
+try:
+- q: Kwame moves from HR to finance. What do you do?
+  a:
+  - Give him rights on every finance folder
+  - Out of HR-RW, into Finance-RW
+  c: 1
+  w: Two changes and all folders are right. Do not forget the first one.
+- q: The share allows Read and NTFS allows Modify. What can he do over the network?
+  a:
+  - Modify
+  - Read
+  c: 1
+  w: Over the network, the stricter of the two applies.

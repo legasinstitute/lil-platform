@@ -1,11 +1,69 @@
-kind: annotated-example
-budget_kb: 100
+title: A charter page
+sub: Two pages that settle who decides what about risk. Six parts, before the first argument begins.
+learn:
+- What the six sections are
+- How to write appetite in plain words
+- Who reports to whom and when
+- What makes a charter valid
+docs:
+  c:
+    title: KFL governance charter, version 1.0
+    lines:
+    - 1 Purpose. Protect customers, staff and deliveries by managing information risk.
+    - 2 Roles. Board, risk committee, CEO, Head of Risk, DPO, managers, all staff
+    - 3 Three lines. Operations own, Risk challenges, Audit assures.
+    - 4 Appetite. Low for customer data and safety. Moderate for faster delivery with controls.
+    - 5 Reporting. Quarterly. Critical incidents within 24 hours.
+    - 6 Review. Every year in January. Approved by the board.
 steps:
-  - {en: "Purpose"}
-  - {en: "Roles"}
-  - {en: "Three lines"}
-  - {en: "Risk appetite"}
-  - {en: "Reporting"}
-  - {en: "Review"}
-text_alternative: true
-status: to-build
+- t: Why does it exist?
+  b: One sentence that a driver would understand too. If the purpose is only to satisfy the auditor, nobody will read on.
+  'on': 1
+  m:
+    Section: 1 of 6
+- t: Names for roles
+  b: 'Roles and not persons, so that it is still right when somebody leaves. Each role has one verb: approves, owns, advises, checks.'
+  'on': 2
+  m:
+    Section: 2 of 6
+- t: Who is which line
+  b: Say it for KFL, not in general. Operations own. Risk challenges. Audit assures.
+  'on': 3
+  m:
+    Section: 3 of 6
+- t: Appetite in words
+  b: Low for customer data, moderate for faster delivery. A manager in Lagos can now decide by himself whether to ask.
+  'on': 4
+  m:
+    Section: 4 of 6
+    Good test: does it help someone decide?
+- t: Reporting
+  b: Every quarter a report. A critical incident within 24 hours, also on a Saturday. Without a time everyone waits.
+  'on': 5
+  m:
+    Section: 5 of 6
+- t: Approved and dated
+  b: Signed by the board, with a date for the review. A charter without approval is only an opinion.
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  m:
+    Section: 6 of 6
+    Approved: by the board
+try:
+- q: Which appetite statement is useful?
+  a:
+  - We take risk seriously
+  - Low for customer data, moderate for new delivery methods with controls
+  c: 1
+  w: Someone can decide something with it.
+- q: The Head of Risk leaves. What must change in the charter?
+  a:
+  - Everything with her name
+  - Nothing, if it names roles
+  c: 1
+  w: That is the reason for writing roles.

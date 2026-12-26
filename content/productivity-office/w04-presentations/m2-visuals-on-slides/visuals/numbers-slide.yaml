@@ -1,7 +1,85 @@
-kind: before-after
-budget_kb: 100
+title: A numbers slide
+sub: Eight figures in a list, or one picture. How long does the audience need?
+learn:
+- When a chart replaces a list
+- How large text has to be
+- What alternative text says
+- Which pictures you may use
+docs:
+  a:
+    title: January figures
+    look: poor
+    lines:
+    - Freetown-Makeni 57,776
+    - Freetown-Bo 52,140
+    - Freetown-Kenema 44,610
+    - Freetown-Port Loko 31,205
+    - Total 257,571
+    - Late 44, on time 196
+  t:
+    title: Alternative text
+    lines:
+    - 'Poor: chart.png'
+    - 'Good: Bar chart. Freetown-Makeni earns the most fees, Le 57,776.'
 steps:
-  - {en: "List of six figures"}
-  - {en: "One chart with a title that states the point"}
-text_alternative: true
-status: to-build
+- t: Six lines of numbers
+  b: The audience reads, compares and calculates. Meanwhile you are talking and nobody is listening.
+  show: a
+  bad:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  m:
+    Time to understand: 30 seconds
+- t: One picture
+  b: The same routes as bars. The longest is on top and in colour. The title says what they should see.
+  bars:
+    Freetown-Makeni: 57.8
+    Freetown-Bo: 52.1
+    Freetown-Kenema: 44.6
+    Freetown-Port Loko: 31.2
+  bt: Freetown-Makeni earns the most (Le thousand)
+  show: t
+  ok: Freetown-Makeni
+  m:
+    Time to understand: 3 seconds
+- t: Read from the last row
+  b: Titles of 32 points or more and text of at least 24. If it does not fit, there is too much of it. Do not make it smaller.
+  show: a
+  m:
+    Title: 32 pt or more
+    Text: 24 pt or more
+- t: Strong contrast
+  b: Dark on light or the other way round. Red on green cannot be told apart by one man in twelve. Never say it with colour alone.
+  show: a
+  m:
+    Good: dark on light
+    Bad: red on green
+- t: Say what the picture shows
+  b: Right-click, Alt Text. Write what a sighted person would learn from it, not the name of the file.
+  show: t
+  bad: t!1
+  ok: t!2
+  m:
+    Describe: the message
+- t: May you use this photo?
+  b: Your own photos, CC0, or CC BY with a credit. A picture from a search result belongs to somebody.
+  show: t
+  m:
+    Safest: your own photo
+try:
+- q: The table has 12 rows and all of them matter. What do you do?
+  a:
+  - Put it on the slide in 10 pt
+  - Show the message as a chart, table in the handout
+  c: 1
+  w: The slide gives the message and the handout gives the detail.
+- q: What is good alternative text for KFL's truck photo on the title slide?
+  a:
+  - photo
+  - KFL truck on the road to Bo
+  c: 1
+  w: Short and concrete. Purely decorative pictures can be marked as such.

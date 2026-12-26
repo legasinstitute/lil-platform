@@ -1,11 +1,108 @@
-kind: pipeline
-budget_kb: 100
+title: From raw files to findings
+sub: Five stations and one command. If a number changes, you run it again and type nothing.
+learn:
+- What happens at each station
+- Where to check
+- How to define the KPIs
+- How to look for reasons
+nodes:
+  raw: folder 3 raw files
+  chk: search check
+  jn: db join
+  kpi: sheet kpis.csv
+  why: brain reasons
+  ch: chart charts
+links:
+- - raw
+  - chk
+- - chk
+  - jn
+- - jn
+  - kpi
+- - jn
+  - why
+- - why
+  - ch
 steps:
-  - {en: "Load"}
-  - {en: "Check"}
-  - {en: "Join"}
-  - {en: "Compute KPIs"}
-  - {en: "Chart"}
-  - {en: "Findings"}
-text_alternative: true
-status: to-build
+- t: Load
+  b: deliveries, customers, drivers. Read only. The script begins at the raw files, so that anyone can repeat the whole way.
+  go:
+  - raw
+  - chk
+  - 3 files
+  'on': raw
+  m:
+    Files: '3'
+    Changed: none
+- t: Check
+  b: Rows, duplicates, spellings, impossible values. If something is not right, the script stops here and says what.
+  'on': chk
+  m:
+    Rows: 3,000
+    Duplicates: '0'
+- t: Join
+  b: Drivers and customers to the deliveries. 3,000 before and 3,000 after. If not, stop.
+  go:
+  - chk
+  - jn
+  - 3000 rows
+  ok: jn
+  m:
+    Before: 3,000
+    After: 3,000
+- t: Five numbers
+  b: deliveries and revenue from all. on_time_rate from delivered only. avg_rating from rated only. returned as a count. Three different denominators, so write them down.
+  go:
+  - jn
+  - kpi
+  - 5 KPIs
+  - ok
+  ok: kpi
+  m:
+    on time: of delivered
+    rating: of rated
+- t: Never by hand
+  b: kpis.csv is written by the code. A number typed once is wrong the first time the data changes.
+  ok: kpi
+  bad: raw
+  m:
+    Typed by hand: '0'
+- t: Why?
+  b: Office, route, driver, month. Test each idea with a number. Write down those that did not hold as well.
+  go:
+  - jn
+  - why
+  - 4 ideas
+  'on': why
+  m:
+    Tested: '4'
+    Held: '2'
+- t: Show it
+  b: Three charts or more. Each answers one question from the plan. Then delete all outputs and run the script once from the beginning.
+  go:
+  - why
+  - ch
+  - '>= 3 charts'
+  - ok
+  ok:
+  - raw
+  - chk
+  - jn
+  - kpi
+  - why
+  - ch
+  m:
+    Last test: from zero
+try:
+- q: The customer finds a mistake in the raw file. What do you do?
+  a:
+  - Correct kpis.csv
+  - Correct the source and run the script again
+  c: 1
+  w: Then all numbers and charts are right together.
+- q: Which denominator belongs to the average rating?
+  a:
+  - All deliveries
+  - Rated deliveries
+  c: 1
+  w: A blank is not a zero.

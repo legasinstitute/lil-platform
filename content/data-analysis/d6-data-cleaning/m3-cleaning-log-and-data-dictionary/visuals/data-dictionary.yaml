@@ -1,9 +1,111 @@
-kind: table
-budget_kb: 100
+title: The log and the dictionary
+sub: Two small documents answer two questions that will certainly come.
+learn:
+- What the log records
+- What the dictionary explains
+- How to write allowed values
+- Who needs them
+tables:
+  d:
+    title: Data dictionary
+    cols:
+    - column
+    - type
+    - description
+    - allowed_values
+    rows:
+    - - office
+      - text
+      - KFL office that handled the delivery
+      - Freetown, Accra, Lagos, Nairobi
+    - - weight_kg
+      - number
+      - weight of all parcels together, in kg
+      - above 0
+    - - actual_hours
+      - number
+      - hours from pickup to delivery
+      - 0 to 200, blank if returned
+    - - rating
+      - whole number
+      - customer's rating
+      - 1 to 5, blank if not rated
+docs:
+  l:
+    title: Cleaning log
+    lines:
+    - 'Source: freetown-export.csv, received 3 July 2027 from Abu'
+    - 'Found: 16 duplicates, 13 spellings, 2 date formats, 11 negative weights'
+    - 'Rules: 1 to 5, in this order (clean.py)'
+    - 'Removed: 16 duplicates, 11 impossible weights'
+    - 'Checks: 416 in, 389 out. Sum of fees before and after compared'
+    - 'Open: 03/02/2027, confirmed by Abu as 3 February'
 steps:
-  - {en: "column"}
-  - {en: "type"}
-  - {en: "description"}
-  - {en: "allowed values"}
-text_alternative: true
-status: to-build
+- t: Why are there only 389?
+  b: Somebody will ask that. The log answers in ten seconds. Without it you spend a morning and still are not sure.
+  show: l
+  'on': 4
+  m:
+    Question 1: what did you change?
+- t: Where is it from?
+  b: File, date, person. If Abu sends a better version next week, you know which one this was.
+  show: l
+  'on': 1
+  m:
+    Received: 3 July
+- t: Found, done, removed
+  b: In this order and with numbers. Name the script as well. The log explains and the script proves.
+  show: l
+  'on':
+  - 2
+  - 3
+  - 4
+  m:
+    Script: clean.py
+- t: Checks and open points
+  b: Rows in, rows out, sum of fees. And what you asked and who answered. Next year nobody remembers.
+  show: l
+  ok:
+  - 5
+  - 6
+  m:
+    In: '416'
+    Out: '389'
+- t: What does actual_hours mean?
+  b: Working hours or all hours? From order or from pickup? One line in the dictionary, and a dozen people calculate the same thing.
+  show: d
+  'on': 3
+  m:
+    Question 2: what does it mean?
+- t: Units and limits
+  b: kg, hours, dollars. And what is allowed. With that you can write a check that raises the alarm by itself next month.
+  show: d
+  ok: d!D
+  m:
+    rating: 1 to 5 or blank
+- t: Lay them beside the data
+  b: Not in an email. Data, log, dictionary and script in one folder. Whoever finds one finds all four.
+  show:
+  - l
+  - d
+  ok:
+  - l!5
+  - d!1
+  - d!2
+  - d!3
+  - d!4
+  m:
+    In the folder: 4 files
+try:
+- q: Which description is good?
+  a:
+  - 'fee: the fee'
+  - 'fee_usd: price the customer paid, in US dollars, without tax'
+  c: 1
+  w: Unit, what exactly, and what is not in it.
+- q: Eleven rows were removed. What must be in the log?
+  a:
+  - The number
+  - The number and the reason
+  c: 1
+  w: Without a reason it looks like hiding something.

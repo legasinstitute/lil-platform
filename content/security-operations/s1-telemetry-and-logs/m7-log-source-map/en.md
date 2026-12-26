@@ -40,7 +40,7 @@ A **log-source map** (or data source inventory) answers, for each source:
 
 **Make it usable**: a one-page overview diagram, then one section per source with example queries (DuckDB and SIEM) and "gotchas" (time zone quirks, proxy IPs, user name formats). Keep it in Git; review quarterly.
 
-**Visual:** the 3D model "KFL across four offices" shows every log source as a beacon on the network map, sized by volume and coloured by retention; click one to open its section in the guide.
+**Interactive:** Every log source as a beacon. Four offices and the cloud. See which ones shine, which are dim and where it is completely dark.
 
 ## Watch it done
 

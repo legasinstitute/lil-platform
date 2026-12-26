@@ -1,10 +1,92 @@
-kind: annotated-example
-budget_kb: 100
+title: A row in the register
+sub: Eleven columns for one risk. Fill them in one by one, and find the mistake in the next row.
+learn:
+- What each column is for
+- Who can be an owner
+- How controls explain the residual score
+- How to keep it alive
+tables:
+  r:
+    title: KFL risk register (shortened)
+    cols:
+    - id
+    - risk
+    - owner
+    - L × I
+    - score
+    - treatment
+    - controls
+    - after
+    rows:
+    - - R1
+      - Ransomware could encrypt the tracker because backups are online, stopping deliveries
+      - Head of IT
+      - 4 × 5
+      - 20
+      - mitigate
+      - offline backup, EDR, MFA
+      - 2 × 4 = 8
+    - - R2
+      - Hackers
+      - IT
+      - 3 × 3
+      - 9
+      - mitigate
+      - ''
+      - 4 × 3 = 12
 steps:
-  - {en: "Risk statement"}
-  - {en: "Owner"}
-  - {en: "Inherent score"}
-  - {en: "Treatment and controls"}
-  - {en: "Residual score"}
-text_alternative: true
-status: to-build
+- t: The risk as a sentence
+  b: Threat, weakness, impact. Someone who was not in the meeting must understand it.
+  ok: r!B1
+  m:
+    Column: risk
+- t: An owner who can decide
+  b: Head of IT. A role with a budget and authority. IT is a department, and departments do not wake up at night.
+  ok: r!C1
+  bad: r!C2
+  m:
+    Column: owner
+- t: The score before
+  b: 4 times 5 is 20. Let the spreadsheet calculate, with a list for the scales, so that nobody types 6.
+  ok:
+  - D1
+  - E1
+  m:
+    Column: inherent score
+    Formula: =D2*E2
+- t: Controls that explain the rest
+  b: Offline backup lowers the impact, MFA and EDR the likelihood. From 20 to 8. Anyone can follow it.
+  ok:
+  - G1
+  - H1
+  m:
+    From: '20'
+    To: '8'
+- t: What is wrong with R2?
+  b: Hackers is no statement. IT is no owner. No controls, but a new score. And the new one is higher than the old one. Four mistakes in one row.
+  bad:
+  - B2
+  - C2
+  - G2
+  - H2
+  m:
+    Mistakes: '4'
+- t: An old register is a dead one
+  b: 'Go through it every quarter, and after every large incident or change. Ask for each row: is this still true?'
+  ok: 1
+  bad: 2
+  m:
+    Review: every quarter
+try:
+- q: Who owns the risk 'delivery stops because of a flood in Bo'?
+  a:
+  - Head of Operations
+  - The risk team
+  c: 0
+  w: The risk team keeps the register. The owner is whoever can act.
+- q: The control is only planned. May it lower the residual score today?
+  a:
+  - 'Yes'
+  - No. Mark it as planned and show both
+  c: 1
+  w: A plan does not stop anybody yet.

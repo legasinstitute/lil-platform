@@ -1,11 +1,103 @@
-kind: labelled-diagram
-budget_kb: 100
+title: Inside a desktop PC
+sub: ACC-02 is slow. Go through its parts and decide whether an upgrade is worth it.
+learn:
+- What each part does
+- How to read its data in Windows and Linux
+- Which upgrade helps most
+- When to replace the whole PC
+nodes:
+  psu: key power supply
+  mb: gear motherboard
+  cpu: cpu processor
+  ram: ram memory
+  ssd: disk storage
+  net: router network
+  gpu: pc graphics
+  fan: clock fans
+links:
+- - psu
+  - mb
+- - mb
+  - cpu
+- - mb
+  - ram
+- - mb
+  - ssd
+- - mb
+  - net
+- - mb
+  - gpu
 steps:
-  - {en: "CPU and cooler"}
-  - {en: "RAM slots"}
-  - {en: "M.2 NVMe slot"}
-  - {en: "SATA ports"}
-  - {en: "Power supply"}
-  - {en: "Fans"}
-text_alternative: true
-status: to-build
+- t: Power
+  b: The supply turns mains into 12, 5 and 3.3 volts. Its watts must be enough for all parts. Never open it. It can hold a dangerous charge even when unplugged.
+  go:
+  - psu
+  - mb
+  - 12 V
+  'on':
+  - psu
+  - mb
+  m:
+    ACC-02: 300 W
+- t: The board connects everything
+  b: Its firmware, UEFI, wakes first and looks for something to start from. The slots on it decide what you can upgrade.
+  'on': mb
+  go:
+  - - mb
+    - cpu
+  - - mb
+    - ram
+  - - mb
+    - ssd
+  m:
+    Free slots: 1 memory, 0 M.2
+- t: Processor
+  b: 'i3-7100: 2 cores that pretend to be 4. Specifications count real cores. Windows 11 does not support this generation.'
+  bad: cpu
+  m:
+    Windows: systeminfo
+    Linux: lscpu
+    ACC-02: 2 cores, 4 threads
+- t: Memory
+  b: 8,192 MB, so 8 GB. Enough for office work. With less, the PC would move everything to the disk and back.
+  ok: ram
+  m:
+    Windows: Task Manager
+    Linux: free -h
+    ACC-02: 8 GB
+- t: Storage
+  b: HDD, 931 GB. A spinning disk. This is what users call slow. An SSD would make starting several times faster.
+  bad: ssd
+  m:
+    Windows: Task Manager
+    Linux: lsblk, ROTA = 1
+    ACC-02: 1 TB HDD
+- t: Is an upgrade worth it?
+  b: An SSD costs little and helps most. But the processor stays too old for supported Windows. So you would pay for one more year.
+  bad:
+  - cpu
+  - ssd
+  ok: ram
+  m:
+    SSD only: faster, still unsupported
+- t: The decision
+  b: 'Replace ACC-02, and write why: cores and storage below the standard, no supported Windows. A number for each reason.'
+  bad:
+  - cpu
+  - ssd
+  m:
+    Decision: replace
+    Reasons: 2, both measured
+try:
+- q: lsblk shows ROTA 0 for a disk. What is it?
+  a:
+  - A spinning disk
+  - An SSD
+  c: 1
+  w: ROTA means rotating. 0 is no.
+- q: A thin laptop has soldered memory and eMMC. What can you upgrade?
+  a:
+  - Memory and storage
+  - Practically nothing
+  c: 1
+  w: That is why you check before buying and not after.

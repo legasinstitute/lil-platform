@@ -38,7 +38,7 @@ Every device on a network needs four settings, usually given by **DHCP** (a serv
 
 Fixes: `ipconfig /release` and `/renew`, set the adapter back to automatic (DHCP), or reserve an address on the DHCP server.
 
-**Visual:** the labelled diagram "Four settings" shows a PC, the switch, the router (gateway) and the DNS server.
+**Interactive:** Four settings. WS-12 has no internet. ipconfig shows four numbers, and one of them gives it away.
 
 ## Watch it done
 

@@ -1,11 +1,73 @@
-kind: annotated-example
-budget_kb: 100
+title: The week report
+sub: One page for a manager who has two minutes. Six parts, and each answers one question.
+learn:
+- Which sentence comes first
+- What the numbers must show
+- How to report a breach honestly
+- What the next person needs
+docs:
+  r:
+    title: Service desk Accra, week 16
+    lines:
+    - SUMMARY  Service was good except for Tuesday's four-hour internet outage, caused by the provider. We propose a backup connection.
+    - 'VOLUME  15 tickets: 11 incidents, 3 requests, 1 change. Most: network (4).'
+    - 'SLA  13 of 15 on time. Late: C14 (provider) and C05 (part not in stock).'
+    - 'ESCALATIONS  Provider: closed. Security: C01, report on Monday.'
+    - 'PROBLEMS  Dispatch PCs restart: third week. Air conditioner, facilities, 15 April.'
+    - 'HANDOVER  C05: toner arrives Monday 10:00. Kojo is waiting for a call.'
 steps:
-  - {en: "Summary"}
-  - {en: "Volume"}
-  - {en: "Priorities and SLA"}
-  - {en: "Escalations"}
-  - {en: "Problems"}
-  - {en: "Improvements"}
-text_alternative: true
-status: to-build
+- t: One sentence for the manager
+  b: How was it, what went wrong, what do you need? If he reads nothing else, he knows enough to decide.
+  'on': 1
+  m:
+    Question: How was the week?
+- t: Numbers with a meaning
+  b: 15 tickets says little. Most of them about the network says where to look.
+  'on': 2
+  m:
+    Question: What came in?
+- t: The late ones
+  b: Two of fifteen, both with a reason. Do not hide them. A report that always says 100 percent is not read by anybody.
+  bad: 3
+  m:
+    Question: Did we keep our promise?
+    On time: 87%
+- t: Who has what?
+  b: For each escalation, to whom and how far. Otherwise they disappear between two teams.
+  'on': 4
+  m:
+    Question: Who has what?
+- t: What keeps coming back?
+  b: The third week with the same restarts. Here the report becomes useful, because it asks for a decision.
+  'on': 5
+  m:
+    Question: What must change?
+- t: For Monday's colleague
+  b: Open tickets with status and next step, and everything you have promised with a time. Kojo expects a call. The next person must know that.
+  ok: 6
+  m:
+    Question: What did we promise?
+- t: Two new KB articles
+  b: 'What will probably come back this month? Outage: who to call. Lost phone: four steps. Then next week costs less.'
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  m:
+    KB updates: '2'
+try:
+- q: Which first sentence is best?
+  a:
+  - This report describes the activities of week 16
+  - Good week except a 4-hour outage on Tuesday. We need a second line
+  c: 1
+  w: It has the result and the request.
+- q: 13 of 15 were on time. What is missing if you write only that?
+  a:
+  - Why two were late
+  - The names of the users
+  c: 0
+  w: The reason shows what has to change.

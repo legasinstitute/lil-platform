@@ -1,9 +1,119 @@
-kind: diagram
-budget_kb: 100
+title: Your first ten minutes as lead
+sub: Nairobi, 3 November, 06:10. Five alarms among the noise, and nobody tells you what happened.
+learn:
+- In which order you work
+- Which files you open first
+- How to find what belongs together
+- What the declaration needs
+nodes:
+  q: bell queue
+  as: sheet assets.csv
+  ch: calendar changes.csv
+  grp: brain one story?
+  dec: flag declaration
+  team: team roles
+links:
+- - q
+  - as
+- - q
+  - ch
+- - as
+  - grp
+- - ch
+  - grp
+- - grp
+  - dec
+- - dec
+  - team
+docs:
+  d:
+    title: Incident declaration
+    lines:
+    - 'Summary: what we know, in three sentences'
+    - 'Severity: SEV-?, and why'
+    - 'Impact: systems, data, people'
+    - 'Initial scope: hosts, accounts, addresses'
+    - 'Roles: commander, handler, scribe, communication'
+    - 'Next actions: who, what, until when'
 steps:
-  - {en: "Internet to nbo-portal01."}
-  - {en: "nbo-portal01, nbo-web02, nbo-web03, nbo-db01, nbo-jump01."}
-  - {en: "AWS bucket kfl-nbo-backups and IAM user portal-backup."}
-  - {en: "Log sources per system."}
-text_alternative: true
-status: to-build
+- t: Read the README first
+  b: Which sources are there, in which time zone is each clock, what is missing? Two minutes now save two hours in the timeline.
+  'on': q
+  m:
+    First file: README.txt
+    Clocks: note each one
+- t: Read all alarms before you decide on one
+  b: Which machine, which account, which address? Write the three down for each. Often the same name appears twice.
+  'on': q
+  m:
+    For each alarm: host, account, address
+- t: What is this machine?
+  b: The same alarm on a static web server and on the customer database are two different things. assets.csv says which is which.
+  go:
+  - q
+  - as
+  - who are you?
+  'on': as
+  m:
+    Gives: importance and owner
+- t: Was it planned?
+  b: changes.csv. Compare the time exactly, and the person, and the machine. A change that ended at 02:00 does not explain anything at 02:40.
+  go:
+  - q
+  - ch
+  - planned?
+  'on': ch
+  m:
+    Watch: end of the window
+- t: Decoys
+  b: Some alarms are only noise and say so in the context files. Close those with evidence. Do not close one because you want the queue to be shorter.
+  go:
+  - - as
+    - grp
+  - - ch
+    - grp
+  'on': grp
+  m:
+    Reason: must name a file or a line
+- t: One story or several?
+  b: Alarms with a common account, address or time belong together. Treat them as one incident until something speaks against it.
+  go:
+  - grp
+  - dec
+  'on':
+  - grp
+  - dec
+  m:
+    Common: account, address, time
+- t: Declare it
+  b: Known and not yet known, kept apart. Severity with a reason. Roles with names. Next actions with a time. One page, before you begin with the investigation.
+  go:
+  - dec
+  - team
+  - roles
+  - ok
+  ok:
+  - dec
+  - team
+  - d!1
+  - d!2
+  - d!3
+  - d!4
+  - d!5
+  - d!6
+  m:
+    Length: 1 page
+    All times: UTC
+try:
+- q: Two alarms share an account and lie 20 minutes apart. What do you assume first?
+  a:
+  - One incident
+  - Two coincidences
+  c: 0
+  w: Assume the link and look for what speaks against it.
+- q: You do not know yet whether data has left. What do you write?
+  a:
+  - Nothing about it
+  - Not yet known. Checked by 08:00
+  c: 1
+  w: An open point with a time is a plan. Silence is a gap.

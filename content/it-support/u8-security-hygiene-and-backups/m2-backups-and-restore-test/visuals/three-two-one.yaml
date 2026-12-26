@@ -1,9 +1,116 @@
-kind: labelled-diagram
-budget_kb: 100
+title: 3-2-1 and the proof
+sub: The log says that all is well most of the time. Is KFL's invoice from March really safe?
+learn:
+- Where the three copies are
+- How to read a job log
+- How to test a restore
+- What the hash proves
+nodes:
+  srv: server office server
+  nas: db NAS in Accra
+  'off': cloud copy in Lagos
+  imm: lock locked copy
+  ama: person Ama
+  test: folder test folder
+links:
+- - srv
+  - nas
+- - nas
+  - 'off'
+- - 'off'
+  - imm
 steps:
-  - {en: "Working copy"}
-  - {en: "Local backup (NAS)"}
-  - {en: "Off-site or cloud copy"}
-  - {en: "Offline or immutable copy"}
-text_alternative: true
-status: to-build
+- t: Three copies on two kinds and one elsewhere
+  b: The server, the NAS next door, the copy in Lagos. A fire in Accra takes two and leaves one.
+  go:
+  - - srv
+    - nas
+    - every night
+    - ok
+  - - nas
+    - 'off'
+    - every night
+    - ok
+  ok:
+  - srv
+  - nas
+  - 'off'
+  m:
+    Copies: '3'
+    Kinds: '2'
+    Elsewhere: '1'
+- t: And one that nobody can change
+  b: Ransomware looks for backups first. A locked copy cannot be overwritten for 30 days, not even by an administrator.
+  go:
+  - 'off'
+  - imm
+  - locked 30 days
+  - ok
+  ok: imm
+  m:
+    Against: ransomware
+- t: Read the log every day
+  b: 'hr-share has failed every night since 9 April: destination full. Nobody noticed, because the email said 11 of 12 successful.'
+  bad: nas
+  go:
+  - srv
+  - nas
+  - destination full
+  m:
+    hr-share: failed 4 nights
+    Priority: P2
+- t: Success is a claim
+  b: 'So Ama fetches a real file: invoices-march.csv. Into a separate folder and never over the original.'
+  go:
+  - nas
+  - test
+  - invoices-march.csv
+  'on':
+  - ama
+  - test
+  m:
+    File: invoices-march.csv
+    Started: '10:02'
+- t: Is it the same?
+  b: 'She opens it and it can be read. Then the hash of the copy and of the original. 64 characters, all equal: not one bit is different.'
+  ok: test
+  go:
+  - test
+  - ama
+  - same SHA-256
+  - ok
+  m:
+    Original: 5c1e…a90f
+    Restored: 5c1e…a90f
+- t: How long did it take?
+  b: Four minutes for one file. And for the whole server? If the answer is two days, the manager must know that now and not on the day.
+  ok:
+  - ama
+  - test
+  m:
+    One file: 4 minutes
+    Whole server: must be measured
+- t: Write it down
+  b: 'What, steps, result with hash, time, problems found. Here two: destination full, and tracker-db is locked every fourth night.'
+  ok:
+  - srv
+  - nas
+  - 'off'
+  - imm
+  - test
+  m:
+    Test: passed
+    Open points: '2'
+try:
+- q: The job has been green for a year. Nobody has ever restored anything. What do you know?
+  a:
+  - The backup is good
+  - That a job runs
+  c: 1
+  w: Only a restore shows whether something usable is in it.
+- q: The hashes differ. What does it mean?
+  a:
+  - The file was changed or damaged
+  - The backup is newer
+  c: 0
+  w: Even one changed character gives a completely different hash.

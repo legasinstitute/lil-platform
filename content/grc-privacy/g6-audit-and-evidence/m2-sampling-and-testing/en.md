@@ -26,7 +26,7 @@ Control: every access request must be approved before access is granted. Here ar
 
 **Exceptions** are failures. Two exceptions out of 15 may mean the control is not operating effectively; auditors then extend testing or report a finding. Never "fix" the evidence during testing; record what you found.
 
-**Visual:** the step-through "Testing a sample" follows three sampled requests.
+**Interactive:** Testing a sample. 60 access requests in the quarter. Test 15 of them. What do four mistakes tell you?
 
 ## Watch it done
 

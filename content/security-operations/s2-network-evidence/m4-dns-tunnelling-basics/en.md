@@ -48,7 +48,7 @@ def entropy(s):
 
 **Defences**: force all DNS through company resolvers, block direct DNS to the internet, log DNS, and alert on the signals above.
 
-**Visual:** the step-through "A file leaving through DNS" splits a small file into chunks, encodes each as a subdomain, and shows the queries arriving at the attacker's name server.
+**Interactive:** A file leaving through DNS. Port 443 is guarded. Nobody guards the telephone directory. Watch a file go out as 12,000 questions.
 
 ## Watch it done
 

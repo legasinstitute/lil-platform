@@ -52,7 +52,7 @@ FROM read_json_auto('conn.log') GROUP BY ALL ORDER BY up DESC LIMIT 20;
 
 **Encrypted traffic** (HTTPS) hides content, but Zeek still sees who, when, how much, and TLS metadata (Mission 5).
 
-**Visual:** the 3D model "KFL Nairobi network with traffic flows" shows the sensor on the uplink and animated flows between laptops, servers and the internet; thickness is bytes, colour is protocol.
+**Interactive:** One flow, four logs. Zeek stands at the exit in Nairobi and writes a diary. Not what was said, but who spoke with whom, when and how much.
 
 ## Watch it done
 

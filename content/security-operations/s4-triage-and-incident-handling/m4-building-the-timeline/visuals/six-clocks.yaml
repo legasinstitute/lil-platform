@@ -1,9 +1,123 @@
-kind: interactive
-budget_kb: 100
+title: Six clocks
+sub: The files left at 03:02. The firewall says 04:02. Did it happen twice?
+learn:
+- Three ways in which clocks lie
+- How to bring everything to UTC
+- How two sources check each other
+- How to cut a long list
+tables:
+  c:
+    title: Sources
+    cols:
+    - Source
+    - As written
+    - Clock
+    - In UTC
+    rows:
+    - - VPN
+      - '2027-08-10T02:25:07Z'
+      - UTC
+      - 02:25:07
+    - - EDR on FNA-FS01
+      - '2027-08-10T03:02:11Z'
+      - UTC
+      - 03:02:11
+    - - Zeek
+      - '1817866935'
+      - Unix seconds
+      - 03:02:15
+    - - Firewall Lagos
+      - 10/08/2027 04:02:15
+      - local, UTC+1
+      - 03:02:15
+    - - MFA log
+      - Aug 10 02:11 to 02:24
+      - UTC
+      - 02:11 to 02:24
+    - - File server
+      - 03:05:12
+      - 3 min fast
+      - 03:02:12
+docs:
+  t:
+    title: Timeline (UTC)
+    lines:
+    - 02:11 to 02:24  23 MFA prompts to m.kamara   T1621
+    - 02:25:07  VPN sign-in as m.kamara   T1078
+    - 03:02:11  rclone starts on FNA-FS01   T1567
+    - 03:02:15  first upload to 203.0.113.140, seen twice
 steps:
-  - {en: "Six sources on one time axis."}
-  - {en: "Firewall rows one hour late (local time)."}
-  - {en: "Toggle: convert to UTC; rows align with Zeek."}
-  - {en: "Key events highlighted in order."}
-text_alternative: true
-status: to-build
+- t: They do not fit
+  b: The program starts at 03:02 and the firewall reports the upload at 04:02. An hour for one connection? Something is wrong with the clocks.
+  show: c
+  'on': 2
+  bad: 4
+  m:
+    Difference: exactly 1 hour
+- t: 'Lie 1: the time zone'
+  b: 'The firewall writes local time in Lagos, UTC+1, and does not say so. Minus one hour: 03:02:15. Now it fits.'
+  show: c
+  ok: c!D4
+  'on': 4
+  m:
+    Lagos: UTC+1
+    Freetown: UTC+0
+    Nairobi: UTC+3
+- t: 'Lie 2: the format'
+  b: Zeek counts seconds since 1970. 10/08 is the tenth of August here, but the eighth of October for some. Convert everything to YYYY-MM-DD HH:MM:SS.
+  show: c
+  'on':
+  - c!B3
+  - c!B4
+  ok: c!D3
+  m:
+    '1817866935': 03:02:15
+- t: 'Lie 3: the clock is wrong'
+  b: The file server is three minutes fast. How do you know? The same connection stands in Zeek and there. The difference is the error.
+  show: c
+  bad: c!C6
+  ok: c!D6
+  m:
+    Correction: minus 3 min
+- t: Two that agree
+  b: 'Zeek and firewall: both 03:02:15. Two independent witnesses. This one event now carries your whole timeline.'
+  show: c
+  ok:
+  - 3
+  - 4
+  m:
+    Confirmed by: 2 sources
+- t: Merge and cut
+  b: '14,000 lines become 25. Repeats become one: 23 MFA prompts from 02:11 to 02:24. Every row with its technique.'
+  show: t
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Lines before: 14,000
+    In the timeline: '25'
+- t: Read it aloud
+  b: Prompts, sign-in, program, upload. Does each cause come before its effect? If something happens before its reason, look at the clock again and not at the attacker.
+  show: t
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Order: makes sense
+try:
+- q: Nairobi log, local time 06:02, no zone given. What is it in UTC?
+  a:
+  - 09:02
+  - 03:02
+  c: 1
+  w: Nairobi is UTC+3, so take three hours off.
+- q: The reply comes 2 seconds before the question. What do you suspect?
+  a:
+  - A very fast server
+  - Two clocks that differ
+  c: 1
+  w: Find an event that both have seen and measure the difference.

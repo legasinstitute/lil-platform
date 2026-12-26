@@ -39,7 +39,7 @@ Keep **facts** (what the data shows) separate from **recommendations** (what we 
 
 These tricks are old and well catalogued — Darrell Huff wrote *How to Lie with Statistics* in 1954 and Edward Tufte calls the core rule *graphical integrity*: the size of the effect shown in the picture must match the size of the effect in the numbers. A truncated axis breaks that rule. At work, a misleading chart is not just bad manners; it leads managers to decisions the data does not support, and your name is on it.
 
-**Visual:** the before-after "Truncated axis" shows the same data with an axis from Le 190,000 and from zero.
+**Interactive:** The truncated axis. Same two numbers, two pictures. In one of them business has doubled.
 
 ## Watch it done
 

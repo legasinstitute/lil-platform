@@ -27,7 +27,7 @@ Bring the modules together:
 
 Laws differ by office: note which apply (G7), and that Sierra Leone's general data protection law is not yet in force as of late 2026.
 
-**Visual:** the map "One baseline, four offices" showing risks, policies and audit scope by office.
+**Interactive:** One baseline, four offices. Freetown, Accra, Lagos, Nairobi. One set of rules, one register, and a different law in each city.
 
 ## Watch it done
 

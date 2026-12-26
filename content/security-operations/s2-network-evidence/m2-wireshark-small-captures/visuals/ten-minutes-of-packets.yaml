@@ -1,10 +1,99 @@
-kind: step-through
-budget_kb: 100
+title: Ten minutes of packets
+sub: 48,000 frames and one of them matters. Narrow it down with four filters.
+learn:
+- Where to begin in a large capture
+- How display filters work
+- What you still see in TLS
+- How to treat a capture as evidence
+max: 48000
+docs:
+  f:
+    title: Display filters
+    mono: true
+    lines:
+    - ip.addr == 10.40.12.33
+    - dns.qry.name && !(dns.qry.name contains "microsoft")
+    - tls.handshake.type == 1
+    - tls.handshake.extensions_server_name == "cloudsync-kfl.example"
 steps:
-  - {en: "48,000 frames."}
-  - {en: "ip.addr == the laptop: 31,000."}
-  - {en: "Exclude Microsoft 365 by SNI: 2,400."}
-  - {en: "tls Client Hello + http.request: 60."}
-  - {en: "The 30 frames that tell the story."}
-text_alternative: true
-status: to-build
+- t: Before you open it
+  b: Copy the file and work on the copy. Write down its SHA-256. If somebody asks in a year whether it was changed, that is your answer.
+  bars:
+    frames: 48000
+  bt: Frames
+  m:
+    SHA-256: noted
+    You work on: a copy
+- t: The overview first
+  b: Statistics, Conversations. Most bytes go to Microsoft 365. One small, steady flow goes to 198.51.100.199. That one is interesting.
+  bars:
+    frames: 48000
+  bt: Frames
+  m:
+    Menu: Statistics, Conversations
+- t: One device
+  b: The first filter keeps the laptop and removes the rest of the office.
+  bars:
+    all: 48000
+    the laptop: 21400
+  bt: Frames
+  'on': 1
+  m:
+    Filter: 1 of 4
+- t: Which names did it ask for?
+  b: DNS without the known ones. Among them cloudsync-kfl.example. It sounds like us. It is not ours.
+  bars:
+    all: 48000
+    the laptop: 21400
+    unknown names: 190
+  bt: Frames
+  'on':
+  - 1
+  - 2
+  bad: unknown names
+  m:
+    Filter: 2 of 4
+    Found: cloudsync-kfl.example
+- t: The greeting is in clear text
+  b: With the first packet of a TLS connection the client says which name it wants. That is the SNI. Everything after it is encrypted.
+  bars:
+    all: 48000
+    unknown names: 190
+    greetings: 412
+  bt: Frames
+  'on': 3
+  m:
+    Filter: 3 of 4
+    TLS: Client Hello
+- t: 30 remain
+  b: The fourth filter keeps only this name. 30 greetings in ten minutes, every 20 seconds. No person clicks like that.
+  bars:
+    all: 48000
+    the laptop: 21400
+    unknown names: 190
+    this name: 30
+  bt: Frames
+  bad:
+  - 4
+  - this name
+  m:
+    Filter: 4 of 4
+    Every: 20 seconds
+- t: Write it so that others can find it
+  b: Filter, frame numbers, time in UTC. Frame 1,204 is evidence. I saw something strange is not.
+  'on': 4
+  m:
+    In the note: filter, frame, time
+try:
+- q: Which filter shows everything from or to 10.0.0.5?
+  a:
+  - ip.src == 10.0.0.5
+  - ip.addr == 10.0.0.5
+  c: 1
+  w: addr looks at both sides and src only at the sender.
+- q: '''frame contains "password"'' finds nothing. Does it mean that no password was sent?'
+  a:
+  - 'Yes'
+  - No, it may be encrypted
+  c: 1
+  w: The filter reads only clear text.

@@ -1,9 +1,110 @@
-kind: labelled-diagram
-budget_kb: 100
+title: Four themes
+sub: 93 controls in four boxes. Put one stolen laptop into all four of them.
+learn:
+- What the four themes are
+- How many controls each has
+- Why you do not need them all
+- What the Statement of Applicability is for
+max: 40
+tables:
+  t:
+    title: One laptop and four themes
+    cols:
+    - Theme
+    - Question
+    - KFL's control
+    rows:
+    - - Organizational
+      - who may take it home?
+      - policy, list of devices
+    - - People
+      - does he know what to do?
+      - training, report within 1 hour
+    - - Physical
+      - was it lying in the car?
+      - cable lock, clear desk
+    - - Technological
+      - can the thief read it?
+      - encryption, remote wipe
 steps:
-  - {en: "Organizational"}
-  - {en: "People"}
-  - {en: "Physical"}
-  - {en: "Technological"}
-text_alternative: true
-status: to-build
+- t: Four boxes
+  b: The 2022 version sorts all controls by who or what carries them out.
+  bars:
+    Organizational: 37
+    Technological: 34
+    Physical: 14
+    People: 8
+  bt: Controls in Annex A (93)
+  m:
+    Together: '93'
+- t: Organizational
+  b: Rules, roles, lists, contracts. The policy says who may take a laptop home. The list says that it exists.
+  bars:
+    Organizational: 37
+    Technological: 34
+    Physical: 14
+    People: 8
+  bt: Controls in Annex A (93)
+  ok: Organizational
+  'on': t!1
+  m:
+    Controls: '37'
+- t: People
+  b: Only 8 and often the most effective. If the driver reports the loss within an hour, there is still time to wipe it.
+  bars:
+    Organizational: 37
+    Technological: 34
+    Physical: 14
+    People: 8
+  bt: Controls in Annex A (93)
+  ok: People
+  'on': t!2
+  m:
+    Controls: '8'
+- t: Physical
+  b: Fences, locks, cables, disposal. A laptop on the back seat is a physical problem.
+  bars:
+    Organizational: 37
+    Technological: 34
+    Physical: 14
+    People: 8
+  bt: Controls in Annex A (93)
+  ok: Physical
+  'on': t!3
+  m:
+    Controls: '14'
+- t: Technological
+  b: Encryption, sign-in, backup, logs, updates. If the other three fail, this one makes the loss an expense and not a data breach.
+  bars:
+    Organizational: 37
+    Technological: 34
+    Physical: 14
+    People: 8
+  bt: Controls in Annex A (93)
+  ok: Technological
+  'on': t!4
+  m:
+    Controls: '34'
+- t: Not all of them are compulsory
+  b: 'You begin with your risks and choose. Then you go through the 93 to see what you have forgotten. For each you write: yes or no, and why.'
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Order: risk first, then Annex A
+    Result: Statement of Applicability
+try:
+- q: Security requirements in supplier contracts. Which theme?
+  a:
+  - Organizational
+  - Technological
+  c: 0
+  w: Contracts and rules are organizational.
+- q: KFL leaves out a control. What is needed?
+  a:
+  - Nothing
+  - A reason in the Statement of Applicability
+  c: 1
+  w: It does not apply because... is a complete answer. An empty field is not.

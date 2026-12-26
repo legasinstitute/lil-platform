@@ -32,7 +32,7 @@ We operate in four countries and serve EU customers too. Decide the lawful basis
 
 **Lawful bases** (GDPR names; African laws are similar): **consent** (freely given, specific, can be withdrawn), **contract** (needed to perform a contract with the person), **legal_obligation**, **vital_interests** (life or death), **public_task**, **legitimate_interests** (balanced against the person's rights).
 
-**Visual:** the table "Six lawful bases" with a KFL example for each.
+**Interactive:** Six lawful bases. Why may KFL use somebody's data? Six reasons, and consent is not always the best one.
 
 ## Watch it done
 

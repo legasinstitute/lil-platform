@@ -36,7 +36,7 @@ Seven PCs came in this week with different complaints. I collected the evidence 
 
 Mains power in many West African offices is unstable: a **UPS** (uninterruptible power supply) and surge protection prevent many "hardware" faults and lost work.
 
-**Visual:** the decision diagram "Which fault?" maps symptoms to the evidence to collect.
+**Interactive:** Which fault?. Five PCs, five symptoms. Collect the evidence before you order a part.
 
 ## Watch it done
 

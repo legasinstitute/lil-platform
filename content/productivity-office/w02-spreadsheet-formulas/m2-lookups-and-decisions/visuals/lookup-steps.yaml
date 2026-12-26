@@ -1,10 +1,116 @@
-kind: step-through
-budget_kb: 100
+title: A lookup, step by step
+sub: Row 2 says Freetown-Bo. Follow VLOOKUP as it fetches the right rate.
+learn:
+- What the four parts of VLOOKUP mean
+- Why you use an exact match
+- What the error N/A tells you
+- How IF decides
+tables:
+  d:
+    title: Data
+    cols:
+    - route
+    - weight_kg
+    - new_rate
+    - new_fee
+    - band
+    rows:
+    - - Freetown-Bo
+      - 48.5
+      - 25
+      - 1,212.50
+      - heavy
+    - - Freetown-Makeni
+      - 22
+      - 18
+      - 396
+      - standard
+    - - Freetown -Kenema
+      - 10
+      - '#N/A'
+      - '#N/A'
+      - standard
+  r:
+    title: Rates
+    cols:
+    - route
+    - rate
+    rows:
+    - - Freetown-Bo
+      - 25
+    - - Freetown-Kenema
+      - 30
+    - - Freetown-Makeni
+      - 18
 steps:
-  - {en: "Route in B2"}
-  - {en: "Search Rates column A"}
-  - {en: "Exact match row"}
-  - {en: "Return column 2"}
-  - {en: "Multiply by weight"}
-text_alternative: true
-status: to-build
+- t: What are we looking for?
+  b: 'The first part is the key: the route in this row. =VLOOKUP(B2; ...) means take what stands in B2.'
+  show:
+  - d
+  - r
+  'on': d!A1
+  m:
+    Part 1: what to look for
+- t: Where?
+  b: The second part is the table. VLOOKUP goes down the first column until it finds the key. The dollar signs keep the table in place when you copy.
+  show:
+  - d
+  - r
+  'on':
+  - d!A1
+  - r!A
+  m:
+    Part 2: $Rates.$A$2:$B$7
+- t: What do you bring back?
+  b: 'Column 2 of that table, so 25. This number is a weak point: insert a column in Rates and it points to the wrong one.'
+  show:
+  - d
+  - r
+  ok:
+  - r!1
+  - d!C1
+  m:
+    Part 3: column 2
+    Result: '25'
+- t: Only an exact match
+  b: The last part must be 0. Without it, VLOOKUP takes the nearest it finds and tells you nothing. A wrong price looks just like a right one.
+  show:
+  - d
+  - r
+  'on': r!A
+  m:
+    Part 4: 0, exact
+- t: N/A is a help
+  b: Row 3 has a space too many in the name. The key was not found. Correct the data, and do not hide the message.
+  show:
+  - d
+  - r
+  bad:
+  - d!3
+  'on': r!2
+  m:
+    Cause: a space in the name
+- t: Calculate and decide
+  b: =E2*H2 gives the fee. =IF(E2>30;"heavy";"standard") asks a question and writes one of two answers. Fill down and 240 rows are done.
+  show: d
+  ok:
+  - D1
+  - E1
+  - D2
+  - E2
+  m:
+    48.5 kg: over 30, so heavy
+    22 kg: standard
+try:
+- q: Newer versions have XLOOKUP. What is its advantage?
+  a:
+  - It needs no column number
+  - It is always faster
+  c: 0
+  w: You name the column to search and the column to return, so inserting a column breaks nothing.
+- q: What does =IF(E2>30;"heavy";"standard") give for exactly 30?
+  a:
+  - heavy
+  - standard
+  c: 1
+  w: 30 is not greater than 30. If 30 should count as heavy, write >=.

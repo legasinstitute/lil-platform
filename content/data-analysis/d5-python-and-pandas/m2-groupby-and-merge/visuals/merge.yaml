@@ -1,9 +1,141 @@
-kind: labelled-diagram
-budget_kb: 100
+title: merge, with a guard
+sub: The performance table knows only D09 and D22. Fetch the names without losing or doubling a driver.
+learn:
+- How to make a flag column
+- What the mean of True and False is
+- What how=left keeps
+- What validate prevents
+tables:
+  p:
+    title: perf
+    cols:
+    - driver_id
+    - n
+    - on_time_rate
+    rows:
+    - - D09
+      - 169
+      - 0.704
+    - - D22
+      - 156
+      - 0.417
+    - - D03
+      - 137
+      - 0.365
+  d:
+    title: drivers
+    cols:
+    - driver_id
+    - name
+    - office
+    rows:
+    - - D03
+      - Musa
+      - Freetown
+    - - D09
+      - Ama
+      - Accra
+    - - D22
+      - Tunde
+      - Lagos
+  r:
+    title: result
+    cols:
+    - driver_id
+    - n
+    - on_time_rate
+    - name
+    rows:
+    - - D09
+      - 169
+      - 0.704
+      - Ama
+    - - D22
+      - 156
+      - 0.417
+      - Tunde
+    - - D03
+      - 137
+      - 0.365
+      - Musa
+docs:
+  c:
+    title: Code
+    mono: true
+    lines:
+    - dl = df[df['status'] == 'delivered'].copy()
+    - dl['on_time'] = dl['actual_hours'] <= dl['promised_hours']
+    - perf = dl.groupby('driver_id').agg(...)
+    - perf.merge(drivers, on='driver_id',
+    - '           how=''left'', validate=''one_to_one'')'
 steps:
-  - {en: "perf by driver_id"}
-  - {en: "drivers table"}
-  - {en: "merge on driver_id"}
-  - {en: "name added"}
-text_alternative: true
-status: to-build
+- t: Only delivered
+  b: First the filter from the plan. copy() makes your own table, so that pandas does not warn and nothing changes behind your back.
+  show: c
+  'on': 1
+  m:
+    Rows: 2,920
+- t: A column of true and false
+  b: The comparison runs for every row at once. No loop.
+  show: c
+  'on': 2
+  m:
+    on_time: True or False
+- t: The mean is the rate
+  b: True counts 1 and False counts 0. So the mean is the share of True. 0.704 means 70.4 percent.
+  show:
+  - c
+  - p
+  ok: p!C
+  m:
+    D09: '0.704'
+- t: Fetch the names
+  b: merge looks for each driver_id in the other table. The order there does not matter.
+  show:
+  - p
+  - d
+  'on':
+  - p!A
+  - d!A
+  m:
+    Key: driver_id
+- t: Keep all on the left
+  b: how='left' keeps every driver in perf, even if he is missing in drivers. Then the name is NaN and you see it.
+  show:
+  - p
+  - r
+  ok:
+  - r!1
+  - r!2
+  - r!3
+  m:
+    Before: 3 rows
+    After: 3 rows
+- t: The guard
+  b: If a driver stood twice in the list, his row would double. validate stops with an error instead. An error today is better than a wrong bonus tomorrow.
+  show:
+  - c
+  - d
+  ok: c!5
+  m:
+    validate: one_to_one
+- t: A thought beyond the table
+  b: Drivers whose number ends in 3 are late more often. Chance, or the same shift? Write it down for later and do not accuse anyone.
+  show: r
+  bad: r!3
+  m:
+    Note: look at shifts and routes
+try:
+- q: What is the mean of True, True, False, True?
+  a:
+  - '0.75'
+  - '3'
+  - An error
+  c: 0
+  w: Three of four are true.
+- q: After merge you have 3 more rows. What should you have used?
+  a:
+  - validate
+  - round
+  c: 0
+  w: It would have stopped you at the duplicate key.

@@ -33,7 +33,7 @@ Our biggest customer prefers suppliers certified to ISO/IEC 27001. Before we dec
 
 This follows **Plan-Do-Check-Act**. Annex A lists reference controls (G3 Mission 2). **ISO/IEC 27002** gives guidance on those controls.
 
-**Visual:** the cycle diagram "Plan-Do-Check-Act" maps clauses 4-10 onto the cycle.
+**Interactive:** Plan, Do, Check, Act. ISO 27001 is a circle and not a checklist. Follow KFL's lost laptops round it once.
 
 ## Watch it done
 

@@ -42,7 +42,7 @@ The assistant drafted triage notes for twelve alerts. Some are good. Review ever
 
 **Checking ATT&CK IDs**: look the ID up on attack.mitre.org. Sub-techniques exist only for some techniques, and numbers are not consecutive across all techniques.
 
-**Visual:** the step-through "Claim by claim" takes note N03 apart: the verdict, the claimed process, the evidence line that contradicts it, and the correct verdict.
+**Interactive:** Claim by claim. Note N03 reads very well. It would have closed a real attack.
 
 ## Watch it done
 

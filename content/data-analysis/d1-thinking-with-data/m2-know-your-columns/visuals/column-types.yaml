@@ -1,11 +1,101 @@
-kind: table
-budget_kb: 100
+title: Column types
+sub: One row, eight columns. With which of them may you calculate?
+learn:
+- What the types are
+- What you may calculate with each
+- Why some numbers are not numbers
+- What a blank means
+tables:
+  r:
+    title: One delivery
+    cols:
+    - Column
+    - Value
+    - Type
+    - Allowed
+    rows:
+    - - delivery_id
+      - K00141
+      - identifier
+      - count only
+    - - office
+      - Accra
+      - nominal
+      - count, share
+    - - rating
+      - 4
+      - ordinal
+      - count, median
+    - - parcels
+      - 2
+      - discrete
+      - add, average
+    - - weight_kg
+      - 19.4
+      - continuous
+      - add, average, spread
+    - - date
+      - '2027-01-01'
+      - datetime
+      - group, duration
 steps:
-  - {en: "Identifier"}
-  - {en: "Nominal"}
-  - {en: "Ordinal"}
-  - {en: "Discrete"}
-  - {en: "Continuous"}
-  - {en: "Datetime"}
-text_alternative: true
-status: to-build
+- t: One row is what?
+  b: One delivery. Know this before you count anything. If a row were one parcel, all your totals would be different.
+  'on': B
+  m:
+    1 row: 1 delivery
+- t: A name with digits
+  b: K00141 identifies the row. A customer number of 4711 would do the same. The average of customer numbers is nonsense, although the spreadsheet will gladly calculate it.
+  'on': 1
+  bad: r!B1
+  m:
+    Type: identifier
+    Average?: 'no'
+- t: Labels without an order
+  b: Accra is not more than Lagos. You can count them, calculate shares, and find the most common.
+  'on': 2
+  m:
+    Type: nominal
+    Average?: 'no'
+- t: Order without equal steps
+  b: 4 is better than 3. But is the step from 1 to 2 as large as from 4 to 5? The median is safe. The average is common, but be careful.
+  'on': 3
+  m:
+    Type: ordinal
+    Average?: with care
+- t: Real numbers
+  b: 'Parcels are counted: 1, 2, 3. Weight is measured: 19.4 or 19.37. Both can be added and averaged.'
+  ok:
+  - 4
+  - 5
+  m:
+    Types: discrete, continuous
+    Average?: 'yes'
+- t: Time
+  b: Import dates as dates. As text, 10 January comes before 2 January. As dates you can group by month and calculate the time between two.
+  'on': 6
+  m:
+    Type: datetime
+- t: The empty cell
+  b: 640 deliveries have no rating. That does not mean zero stars. If you fill in zero, the average falls from 4.1 to 3.2 and somebody gets into trouble for nothing.
+  bad: 3
+  bars:
+    blank stays blank: 4.11
+    blank as zero: 3.24
+  bt: Average rating
+  m:
+    Blank means: not rated
+try:
+- q: Which column can you average?
+  a:
+  - driver_id
+  - fee_usd
+  - route
+  c: 1
+  w: Money is a measured number. The other two are names.
+- q: T-shirt sizes S M L are which type?
+  a:
+  - nominal
+  - ordinal
+  c: 1
+  w: They have an order but no equal distance.

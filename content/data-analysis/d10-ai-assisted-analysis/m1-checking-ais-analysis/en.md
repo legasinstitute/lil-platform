@@ -28,7 +28,7 @@ AI assistants can write code, suggest charts and summarise data, but they make c
 
 **Verify**: recompute each number yourself (SQL, pandas, spreadsheet); read any code the AI wrote before running it; ask it to show its method; never paste personal or confidential data into tools that are not approved (AI for Everyone, GRC G9).
 
-**Visual:** the step-through "Claim, recompute, verdict".
+**Interactive:** Claim, recompute, verdict. The AI answered in four seconds. Take four minutes and see how much of it is true.
 
 ## Watch it done
 

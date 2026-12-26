@@ -1,10 +1,89 @@
-kind: wireframe
-budget_kb: 100
+title: A one-page dashboard
+sub: Draw boxes before you build charts. What does Mariama look at every Monday at 08:00?
+learn:
+- How to choose audience and questions
+- What goes at the top
+- How many charts are enough
+- What the specification says
+docs:
+  w:
+    title: Wireframe
+    lines:
+    - '[ 3,000 deliveries ] [ 52% on time, target 80 ] [ 4.1 stars ] [ 80 returned ]'
+    - '[ On time by office ]        [ Trend by month ]'
+    - '[ How long parcels take ]    [ Five worst routes ]'
+    - Data to 30 June 2027. Updated every Monday, 07:00
+  s:
+    title: Specification
+    lines:
+    - 'Audience: operations manager, Mondays 08:00'
+    - 'Questions: Are we on time? Where not? Is it getting better?'
+    - 'KPI on time: delivered within promise / delivered'
+    - 'Source: kfl.db, table deliveries'
+    - 'Refresh: dashboard.py, every Monday at 07:00, Achieng'
 steps:
-  - {en: "KPI cards"}
-  - {en: "On-time by office"}
-  - {en: "Monthly trend"}
-  - {en: "Distribution"}
-  - {en: "Worst routes"}
-text_alternative: true
-status: to-build
+- t: One person
+  b: Mariama, Monday, 08:00, five minutes. If the page is also for drivers and the bank, it suits none of them.
+  show: s
+  'on': 1
+  m:
+    Audience: '1'
+- t: Three questions
+  b: Are we on time? Where are we not? Is it getting better? Everything that answers none of them stays out.
+  show: s
+  'on': 2
+  m:
+    Questions: '3'
+- t: The answer at the top
+  b: Four numbers in large type. 52 percent alone says nothing. Target 80 makes it a message.
+  show: w
+  'on': 1
+  m:
+    KPI cards: '4'
+    With a target: 'yes'
+- t: The reasons below
+  b: Office, trend, spread, worst routes. Four charts. Each one answers what the number above leaves open.
+  show: w
+  'on':
+  - 2
+  - 3
+  m:
+    Charts: '4'
+- t: How old is this?
+  b: Data to 30 June. If that is missing, somebody makes a decision in August with numbers from June.
+  show: w
+  ok: 4
+  m:
+    As of: 30 June 2027
+- t: Write down what it means
+  b: Definition, source, who updates it and how. If Achieng is on holiday, somebody else must be able to do it.
+  show: s
+  ok:
+  - 3
+  - 4
+  - 5
+  m:
+    Refresh: dashboard.py
+- t: Watch her use it
+  b: Do not explain anything. Where does she look first, where does she stop? The chart she never looks at can go.
+  show: w
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Test: 5 minutes with Mariama
+try:
+- q: Someone asks for 12 more charts. What do you ask?
+  a:
+  - Which colours
+  - Which decision each one supports
+  c: 1
+  w: Every chart takes attention away from the others.
+- q: What does the card '80 returned' lack?
+  a:
+  - A comparison
+  - An icon
+  c: 0
+  w: Is 80 many? Last period or a target makes it useful.

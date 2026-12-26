@@ -1,10 +1,115 @@
-kind: decision-diagram
-budget_kb: 100
+title: Report or record?
+sub: Three incidents on one Monday. The clock of 72 hours may already be running.
+learn:
+- What a personal data breach is
+- When you must report
+- When you tell the people
+- What belongs in the notice
+nodes:
+  inc: flag incident
+  dpo: shield DPO
+  log: book breach register
+  reg: building regulator
+  ppl: team people affected
+links:
+- - inc
+  - dpo
+- - dpo
+  - log
+- - dpo
+  - reg
+- - dpo
+  - ppl
 steps:
-  - {en: "Personal data involved?"}
-  - {en: "Risk to people?"}
-  - {en: "Report within 72 hours"}
-  - {en: "High risk? tell people"}
-  - {en: "Always record"}
-text_alternative: true
-status: to-build
+- t: Is it a breach?
+  b: Personal data was lost, changed, deleted or seen by somebody who should not. An email to the wrong person counts, and so does a server that is gone.
+  'on': inc
+  go:
+  - inc
+  - dpo
+  - reported 09:00
+  m:
+    Lost: 'yes'
+    Seen: 'yes'
+    Unavailable: 'yes'
+- t: Laptop stolen, but encrypted
+  b: 'The key is safe and a copy of the data exists. Nobody can read it. The risk for people is low: write it down and do not report it.'
+  go:
+  - dpo
+  - log
+  - record, with reasons
+  - ok
+  ok: log
+  m:
+    X1: stolen laptop
+    Report?: 'no'
+    Record?: 'yes'
+- t: Salary list to a stranger
+  b: 900 people with bank details, sent to the wrong company. Fraud is possible. That is a risk for people.
+  go:
+  - inc
+  - dpo
+  - 900 people
+  bad: inc
+  m:
+    X2: salary list
+    Report?: 'yes'
+- t: 72 hours
+  b: From the moment KFL knows about it and not from the moment everything is clear. On Saturdays too. If you do not know everything yet, report that and add the rest later.
+  go:
+  - dpo
+  - reg
+  - within 72 h
+  'on': reg
+  m:
+    Known since: Mon 09:00
+    Latest: Thu 09:00
+- t: What the notice says
+  b: What happened and when, how many people and records, what could follow, what you have done, who can be asked.
+  go:
+  - dpo
+  - reg
+  - 5 points
+  - ok
+  ok: reg
+  m:
+    People: about 900
+    Contact: the DPO
+- t: Tell the people too
+  b: The risk is high, so they must hear it, in plain words. Watch your account. Do not answer calls about your salary. This is what we are doing.
+  go:
+  - dpo
+  - ppl
+  - what you can do
+  - ok
+  ok:
+  - reg
+  - ppl
+  m:
+    When: without delay
+- t: Write everything down
+  b: Also the ones not reported, and why. That is the first thing the regulator asks to see.
+  go:
+  - dpo
+  - log
+  - all of them
+  - ok
+  ok:
+  - log
+  - reg
+  - ppl
+  m:
+    In the register: all incidents
+try:
+- q: You learn on Friday at 16:00 of a breach that must be reported. When is the latest?
+  a:
+  - Wednesday
+  - Monday 16:00
+  c: 1
+  w: 72 hours include the weekend.
+- q: A customer asks which data KFL has about her. What applies?
+  a:
+  - You must answer within the legal period
+  - Only a court can demand that
+  c: 0
+  w: Right of access. Under the GDPR one month. Check first that it is really her.

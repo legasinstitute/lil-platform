@@ -35,7 +35,7 @@ The incident is contained. The CFO, the insurer and the post-incident review nee
 
 **Blameless review**: people acted on the information and tools they had. The question is which controls and processes failed, so that they can be fixed.
 
-**Visual:** the annotated example "A good report page" marks where an executive's eyes go, where evidence is cited, and how confirmed and assessed statements are worded differently.
+**Interactive:** A good report page. Three readers: the CEO with two minutes, the lawyer with questions, and yourself in a year.
 
 ## Watch it done
 

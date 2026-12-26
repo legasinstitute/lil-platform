@@ -1,8 +1,118 @@
-kind: diagram
-budget_kb: 100
+title: Incident response inside CSF 2.0
+sub: 03:40 in Freetown. When does an alarm become an incident, and who says so?
+learn:
+- How event alert and incident differ
+- How to choose the severity
+- Who has which role
+- What an update contains
+nodes:
+  gov: building Govern
+  id: search Identify
+  pr: lock Protect
+  de: bell Detect
+  rs: phone Respond
+  rc: disk Recover
+links:
+- - gov
+  - id
+- - id
+  - pr
+- - pr
+  - de
+- - de
+  - rs
+- - rs
+  - rc
+- - rc
+  - id
+docs:
+  u:
+    title: Update 1, 04:15
+    lines:
+    - 'What: an attacker used a colleague''s VPN account and copied finance files.'
+    - 'We are: blocking the account and isolating two computers.'
+    - 'We need: somebody from Finance on the phone from 06:00.'
+    - 'Next update: 05:15'
 steps:
-  - {en: "Ring of six CSF 2.0 functions: Govern, Identify, Protect, Detect, Respond, Recover."}
-  - {en: "Inside Detect/Respond/Recover: detection and analysis, containment, eradication, recovery."}
-  - {en: "Lessons-learned arrow back to Govern and Protect."}
-text_alternative: true
-status: to-build
+- t: Event, alarm, incident
+  b: 'Millions of events. A rule thinks one matters: alarm. A person checks and says that somebody has broken in: incident. From now on other rules apply.'
+  'on': de
+  show: []
+  m:
+    Events: millions
+    Alarms: '40'
+    Incidents: '1'
+- t: How bad?
+  b: 'Files have left the company. SEV-1: round the clock, management within an hour. If you hesitate between two levels, take the higher. Going down is easy.'
+  go:
+  - de
+  - rs
+  - SEV-1
+  bad: rs
+  show: []
+  m:
+    Severity: SEV-1
+    Why: data has left
+- t: Four roles
+  b: One decides, one investigates, one writes, one speaks with the others. In a small team one person has two. But never let the one who investigates also write the updates.
+  'on': rs
+  show: []
+  m:
+    Commander: Wanjiru
+    Handler: you
+    Scribe: Abu
+    Communication: Mariama
+- t: The record begins now
+  b: Known, assumed, decided by whom and when. In three hours nobody remembers why the VPN was switched off at 04:02.
+  'on': rs
+  show: []
+  m:
+    First entry: 03:52
+- t: The first update
+  b: What, what we are doing, what we need, when the next one comes. No jargon, no guesses, no names of guilty people.
+  'on': rs
+  show: u
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Next update: 05:15
+- t: Response is not only Respond
+  b: Good preparation lies in Govern, Identify and Protect. Without the list of systems you would be looking for the owner of FNA-FS01 right now.
+  ok:
+  - gov
+  - id
+  - pr
+  show: []
+  m:
+    Prepared: beforehand
+- t: And back again
+  b: Recover, then lessons that go into Identify and Protect. An incident from which nothing is learned happens twice.
+  go:
+  - - rs
+    - rc
+  - - rc
+    - id
+    - lessons
+    - ok
+  ok:
+  - rc
+  - id
+  show: []
+  m:
+    Afterwards: change something
+try:
+- q: Customer data may have been read. Whom do you involve early?
+  a:
+  - Nobody until it is certain
+  - The DPO
+  c: 1
+  w: The clock of 72 hours may already be running.
+- q: New facts show that nothing left the company. What do you do with SEV-1?
+  a:
+  - Leave it
+  - Lower it and note the reason
+  c: 1
+  w: Severity follows the facts. Write down each change.

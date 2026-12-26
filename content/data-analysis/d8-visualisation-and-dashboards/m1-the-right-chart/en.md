@@ -31,7 +31,7 @@ Our reports use pie charts for everything. For each question in `chart-questions
 
 Design: axis from zero for bars, labelled axes with units, titles that state the point, consistent colours, highlight only what matters, colour-blind-safe palettes, no 3D.
 
-**Visual:** the decision diagram "Which chart?" from question type to chart.
+**Interactive:** Which chart?. Six questions from Achieng's week. For each one name what is being compared.
 
 ## Watch it done
 

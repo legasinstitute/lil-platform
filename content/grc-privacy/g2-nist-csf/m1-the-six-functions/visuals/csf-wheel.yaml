@@ -1,11 +1,103 @@
-kind: labelled-diagram
-budget_kb: 100
+title: The six functions of CSF 2.0
+sub: One stolen password at KFL, seen through six questions.
+learn:
+- What each function asks
+- Why Govern is at the centre
+- Where suppliers belong
+- How to read a category code
+nodes:
+  gv: building Govern
+  id: search Identify
+  pr: lock Protect
+  de: bell Detect
+  rs: phone Respond
+  rc: disk Recover
+links:
+- - gv
+  - id
+- - id
+  - pr
+- - pr
+  - de
+- - de
+  - rs
+- - rs
+  - rc
 steps:
-  - {en: "Govern"}
-  - {en: "Identify"}
-  - {en: "Protect"}
-  - {en: "Detect"}
-  - {en: "Respond"}
-  - {en: "Recover"}
-text_alternative: true
-status: to-build
+- t: 'Govern: who decides?'
+  b: Strategy, roles, policy, suppliers. New in version 2.0, because the other five do not work if nobody is responsible.
+  'on': gv
+  m:
+    Code: GV
+    Example: GV.SC suppliers
+- t: 'Identify: what do we have?'
+  b: Which systems does the stolen account open? Without an inventory the search begins only after the theft.
+  go:
+  - gv
+  - id
+  'on': id
+  m:
+    Code: ID
+    Example: ID.AM assets
+- t: 'Protect: what stops it?'
+  b: MFA would have made the password worthless. Training, encryption and updates belong here too.
+  go:
+  - id
+  - pr
+  'on': pr
+  m:
+    Code: PR
+    Example: PR.AA access
+- t: 'Detect: would we notice?'
+  b: A sign-in from a country without a KFL office at 03:00. If nobody looks at it, the thief has weeks.
+  go:
+  - pr
+  - de
+  'on': de
+  m:
+    Code: DE
+    Example: DE.CM monitoring
+- t: 'Respond: what do we do?'
+  b: Lock the account, tell the DPO, inform customers. Written down and practised, because nobody thinks clearly at 03:00.
+  go:
+  - de
+  - rs
+  'on': rs
+  m:
+    Code: RS
+    Example: RS.MA incidents
+- t: 'Recover: how do we get back?'
+  b: Restore from backup, tell people when it works again, learn from it.
+  go:
+  - rs
+  - rc
+  'on': rc
+  m:
+    Code: RC
+    Example: RC.RP recovery plan
+- t: A map and not a certificate
+  b: You cannot pass CSF. It is free and gives everybody the same six words. KFL sees at once that much is protected and little is detected.
+  ok:
+  - gv
+  - id
+  - pr
+  bad:
+  - de
+  - rc
+  m:
+    KFL is strong in: Protect
+    Weak in: Detect, Recover
+try:
+- q: KFL assesses a cloud provider before signing. Which function?
+  a:
+  - Protect
+  - Govern
+  - Identify
+  c: 1
+  w: Supply chain risk is GV.SC in version 2.0.
+- q: Somebody reads the sign-in log every morning. Which function?
+  a:
+  - Detect
+  - Respond
+  c: 0
+  w: Responding begins when something has been found.

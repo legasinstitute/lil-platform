@@ -46,7 +46,7 @@ tshark -r hr-laptop.pcapng -Y "tls.handshake.type == 1" -T fields -e ip.dst -e t
 
 **Evidence handling**: work on a copy, record the file's SHA-256 before and after, and note frame numbers for everything you report.
 
-**Visual:** the step-through "Ten minutes of packets" narrows 48,000 frames to the 30 that matter with four filters.
+**Interactive:** Ten minutes of packets. 48,000 frames and one of them matters. Narrow it down with four filters.
 
 ## Watch it done
 

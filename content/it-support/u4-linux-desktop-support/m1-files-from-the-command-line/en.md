@@ -30,7 +30,7 @@ Many servers, kiosks and cheap laptops run **Linux**. Support staff need the she
 
 **Careful**: `rm` deletes without a recycle bin. Move to an archive folder first and confirm with the owner. Never run commands from the internet that you do not understand, especially with `sudo`.
 
-**Visual:** the step-through "Answering with find and du" shows each command and its output.
+**Interactive:** Answering with find and du. The share is full. Four short commands tell you what lies there, and none of them changes anything.
 
 ## Watch it done
 

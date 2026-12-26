@@ -1,10 +1,117 @@
-kind: labelled-diagram
-budget_kb: 100
+title: Four settings
+sub: WS-12 has no internet. ipconfig shows four numbers, and one of them gives it away.
+learn:
+- What the four settings do
+- Where they come from
+- What 169.254 means
+- How to see a wrong gateway or DNS
+nodes:
+  pc: pc WS-12
+  sw: switch switch
+  dhcp: server DHCP server
+  gw: router gateway 10.20.0.1
+  dns: book DNS 10.20.0.10
+  net: cloud internet
+links:
+- - pc
+  - sw
+- - sw
+  - dhcp
+- - sw
+  - gw
+- - sw
+  - dns
+- - gw
+  - net
 steps:
-  - {en: "PC: IP and mask"}
-  - {en: "Switch"}
-  - {en: "Router: gateway"}
-  - {en: "DNS server"}
-  - {en: "DHCP lease"}
-text_alternative: true
-status: to-build
+- t: Give me an address
+  b: A PC starts without one and calls into the network. The DHCP server lends it an address for some hours, together with the other three settings.
+  go:
+  - - pc
+    - dhcp
+    - any address free?
+  - - dhcp
+    - pc
+    - 10.20.0.121
+    - ok
+  m:
+    IP address: 10.20.0.121
+- t: The mask
+  b: '255.255.255.0 says: whoever begins with 10.20.0 is a neighbour. I reach them directly through the switch.'
+  go:
+  - pc
+  - sw
+  'on': sw
+  m:
+    IP address: 10.20.0.121
+    Mask: 255.255.255.0
+- t: The gateway
+  b: Everything else goes to the router. Without it you reach the printer but not the internet.
+  go:
+  - - pc
+    - gw
+  - - gw
+    - net
+  'on': gw
+  m:
+    IP address: 10.20.0.121
+    Mask: 255.255.255.0
+    Gateway: 10.20.0.1
+- t: The DNS server
+  b: It turns names into addresses. KFL's own one also knows internal names such as tracker. A public one does not.
+  go:
+  - pc
+  - dns
+  - where is tracker?
+  'on': dns
+  m:
+    IP address: 10.20.0.121
+    Mask: 255.255.255.0
+    Gateway: 10.20.0.1
+    DNS: 10.20.0.10
+- t: 169.254.33.7
+  b: WS-12 has given itself an address, because nobody answered. So do not look at the internet. Look between the PC and the DHCP server.
+  bad:
+  - pc
+  - dhcp
+  go:
+  - pc
+  - dhcp
+  - no answer
+  m:
+    IP address: 169.254.33.7
+    Gateway: empty
+- t: The cable
+  b: The lamp at the socket is off. A new patch cable, ipconfig /renew, and 10.20.0.163 is there.
+  ok:
+  - pc
+  - dhcp
+  go:
+  - dhcp
+  - pc
+  - 10.20.0.163
+  - ok
+  m:
+    IP address: 10.20.0.163
+    Gateway: 10.20.0.1
+- t: Two other faults
+  b: 'Printer works, internet does not: check the gateway. Websites work, tracker does not: check DNS. The symptom names the setting.'
+  'on':
+  - gw
+  - dns
+  m:
+    Only local works: gateway
+    Only names fail: DNS
+try:
+- q: A PC opens websites but not the internal tracker. DNS is 8.8.8.8. What is wrong?
+  a:
+  - The cable
+  - The DNS server
+  c: 1
+  w: Google does not know KFL's internal names.
+- q: Windows reports an address conflict. What is the cause?
+  a:
+  - Two devices have the same address
+  - The router is off
+  c: 0
+  w: Often a printer with a fixed address inside the DHCP range.

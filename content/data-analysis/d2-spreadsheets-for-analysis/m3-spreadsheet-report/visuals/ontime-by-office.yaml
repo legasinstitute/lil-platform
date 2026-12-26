@@ -1,8 +1,90 @@
-kind: bar-chart
-budget_kb: 100
+title: The report, and a fair comparison
+sub: One office is behind the others. Is it slower, or does it just have the harder routes?
+learn:
+- What the four sections are
+- How to sort a chart
+- Why the route mix matters
+- How to write the result
+unit: '%'
+max: 100
+docs:
+  r:
+    title: Report
+    lines:
+    - 'Summary: Lagos has the lowest on-time rate. It is behind on both kinds of route.'
+    - 'Method: delivered parcels only. On time = actual <= promised. SUMIF and COUNTIF'
+    - 'On time by office: table with one decimal place and the number of parcels'
+    - 'Recommendation: compare dispatch in Lagos and Nairobi for two weeks in July.'
 steps:
-  - {en: "Office"}
-  - {en: "On-time rate"}
-  - {en: "Sorted best to worst"}
-text_alternative: true
-status: to-build
+- t: Sort them
+  b: Best at the top, worst at the bottom. Example figures from 2026. The reader sees in a second where the problem is.
+  show: []
+  bars:
+    Accra: 72
+    Nairobi: 70
+    Freetown: 63
+    Lagos: 55
+  bt: On time, 2026 (example)
+  bad: Lagos
+  m:
+    Lowest: Lagos
+- t: Is that fair?
+  b: Offices do not have the same routes. If one has mostly the hard kind, it looks bad even when its people are good.
+  show: []
+  bars:
+    City routes: 60
+    Regional routes: 72
+  bt: On time by route, 2026 (example)
+  m:
+    Harder: city routes
+- t: Compare like with like
+  b: Lagos city against Nairobi city. Lagos regional against Nairobi regional. If the gap stays in both, it is not the routes.
+  show: []
+  bars:
+    Nairobi city: 65
+    Lagos city: 51
+    Nairobi regional: 80
+    Lagos regional: 62
+  bt: On time, 2026 (example)
+  bad:
+  - Lagos city
+  - Lagos regional
+  ok:
+  - Nairobi city
+  - Nairobi regional
+  m:
+    City: Lagos behind
+    Regional: Lagos behind
+- t: Are there enough parcels?
+  b: 100 percent of three parcels means nothing. Several hundred for each office are enough. Put the count in the table.
+  show: r
+  'on': 3
+  m:
+    Per office: several hundred
+- t: Two sentences first
+  b: The result and what it is not. Then the method, so that somebody else can recalculate it.
+  show: r
+  ok: 1
+  'on': 2
+  m:
+    Reader has: 1 minute
+- t: A recommendation is a next step
+  b: 'Not: Lagos must improve. But: compare how both offices dispatch, for two weeks in July. That can be done and gives an answer.'
+  show: r
+  ok: 4
+  m:
+    When: July
+    How long: 2 weeks
+try:
+- q: 'Office A: 90% of 10 parcels. Office B: 85% of 800. Which is better?'
+  a:
+  - A
+  - It cannot be said yet
+  c: 1
+  w: With 10 parcels, one more late one makes 80%.
+- q: What belongs under method?
+  a:
+  - The definition of on time
+  - Your opinion of Lagos
+  c: 0
+  w: Someone else must be able to get the same number.

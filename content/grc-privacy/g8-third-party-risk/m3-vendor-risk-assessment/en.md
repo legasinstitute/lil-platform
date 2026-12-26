@@ -22,7 +22,7 @@ Write the risk assessment for the tracker's cloud host and recommend a decision.
 
 **Sections**: Supplier (service, data, access), Tier (with reasons), Findings (from the questionnaire and evidence), Contract requirements (data processing agreement, breach notice within 24 hours, audit rights, subprocessor approval, data location, exit and data return), Decision (**approve**, **conditional** with conditions and dates, or **reject**), Monitoring (yearly review, certificate expiry, incidents, performance).
 
-**Visual:** the annotated example "Assessment summary" with decision and conditions.
+**Interactive:** The assessment on one page. CloudTrack hosts KFL's tracker. May we sign? Yes, no, or yes if.
 
 ## Watch it done
 

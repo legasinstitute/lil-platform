@@ -1,9 +1,102 @@
-kind: annotated-example
-budget_kb: 100
+title: The prompt log
+sub: 'Four columns: what you asked, what came, how you checked, what you did. It makes AI work something you can defend.'
+learn:
+- Which tasks suit AI
+- Which never do
+- What the log records
+- How to write rules for a team
+tables:
+  l:
+    title: Prompt log
+    cols:
+    - Prompt
+    - Output
+    - How I checked it
+    - Decision
+    rows:
+    - - Explain this pandas error
+      - Key not unique in merge
+      - found the duplicate row
+      - used
+    - - Write a function for the on-time rate
+      - 12 lines of code
+      - read it, tested with 6 rows by hand
+      - used after 1 change
+    - - What is the on-time rate in Lagos?
+      - 49%
+      - 'own query: 39.8%'
+      - rejected
+    - - Draft a summary from these 5 numbers
+      - 4 sentences
+      - each number compared
+      - used, 1 sentence cut
+docs:
+  r:
+    title: Rules for the team
+    lines:
+    - 1 Numbers come from our own code, never from the AI.
+    - 2 No customer data in tools that are not approved.
+    - 3 Read all code before you run it.
+    - 4 Test with rows you have worked out by hand.
+    - 5 Say in the report where AI helped.
 steps:
-  - {en: "Prompt"}
-  - {en: "Output"}
-  - {en: "Check"}
-  - {en: "Decision"}
-text_alternative: true
-status: to-build
+- t: Good for explaining
+  b: An error message you do not understand. If the explanation is wrong, you notice at once, because the error stays.
+  show: l
+  ok: 1
+  m:
+    Suits: explaining, ideas
+- t: Good for drafts of code
+  b: You read it, test it with six rows you know, and find that returned parcels are counted. One change and it is right.
+  show: l
+  ok: 2
+  m:
+    Suits: code that you check
+- t: Not for numbers
+  b: It may never have seen all of the data, and answers all the same. The answer looks like every other.
+  show: l
+  bad: 3
+  m:
+    Does not suit: numbers
+- t: Good for words around your numbers
+  b: You give it five checked numbers and it writes four sentences. One claims a cause. Out.
+  show: l
+  ok: 4
+  m:
+    Suits: first drafts
+- t: The third column matters
+  b: How did you check it? If that is empty, you have not finished. In three months somebody will ask you just that.
+  show: l
+  'on': l!C
+  m:
+    Empty?: not finished
+- t: Rules that can be followed
+  b: 'Not: use AI responsibly. But five sentences, each of which can be broken and so can be checked.'
+  show: r
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Rules: '5'
+- t: No approved tool?
+  b: Then write down how you would do it, with the claims from the last mission. The way of working is what counts and not the tool.
+  show: r
+  'on': 2
+  m:
+    Without AI: possible too
+try:
+- q: Which rule is useful for a team?
+  a:
+  - Be careful with AI
+  - Numbers come from our own code, never from the AI
+  c: 1
+  w: You can see whether it was followed.
+- q: May you paste an error message with a customer's name in it?
+  a:
+  - Yes, it is only an error
+  - Remove the name first
+  c: 1
+  w: Data leaks out through small things like that.

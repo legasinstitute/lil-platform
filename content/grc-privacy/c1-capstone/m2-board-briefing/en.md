@@ -24,7 +24,7 @@ Write the board briefing and prepare to defend it with a tutor in a 15-minute re
 
 Boards want: what could hurt us, how likely, what it costs to fix, what we recommend, and what they must decide. Avoid jargon; one table at most.
 
-**Visual:** the annotated example "Board page" with summary, top risks and decisions.
+**Interactive:** The board page. Nine directors, ten minutes, and one decision about 25,000 dollars.
 
 ## Watch it done
 

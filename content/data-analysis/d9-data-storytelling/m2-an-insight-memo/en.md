@@ -29,7 +29,7 @@ The Chief Operating Officer wants one page: what is the most important thing the
 
 Use the pyramid principle: answer first, then the supporting points. Keep it to one page; attach details separately.
 
-**Visual:** the pyramid "Answer first" with the headline on top and findings below.
+**Interactive:** Answer first. You found it on page nine. Mariama reads only the first two lines. Turn it round.
 
 ## Watch it done
 

@@ -1,9 +1,145 @@
-kind: step-through
-budget_kb: 100
+title: Read, look, group, save
+sub: Twelve lines of Python do what took you an afternoon in the spreadsheet, and they do it again tomorrow.
+learn:
+- How to load a file
+- What to look at first
+- What groupby does
+- How pandas treats blanks
+docs:
+  c:
+    title: summary.py
+    mono: true
+    lines:
+    - import pandas as pd
+    - df = pd.read_csv('deliveries.csv')
+    - df.info()
+    - lagos = df[df['office'] == 'Lagos']
+    - summary = (df.groupby('office')
+    - '  .agg(n=(''delivery_id'', ''count''),'
+    - '       fee=(''fee_usd'', ''sum''),'
+    - '       rating=(''rating'', ''mean'')))'
+    - summary.round(2).to_csv('office_summary.csv')
+tables:
+  d:
+    title: df (5 rows)
+    cols:
+    - office
+    - fee_usd
+    - rating
+    rows:
+    - - Accra
+      - 10.79
+      - 5
+    - - Lagos
+      - 7.71
+      - 4
+    - - Accra
+      - 12.1
+      - NaN
+    - - Lagos
+      - 9.4
+      - 2
+    - - Lagos
+      - 8.0
+      - 3
+  s:
+    title: summary
+    cols:
+    - office
+    - n
+    - fee
+    - rating
+    rows:
+    - - Accra
+      - 2
+      - 22.89
+      - 5
+    - - Lagos
+      - 3
+      - 25.11
+      - 3
 steps:
-  - {en: "read_csv"}
-  - {en: "info and describe"}
-  - {en: "groupby and agg"}
-  - {en: "to_csv"}
-text_alternative: true
-status: to-build
+- t: Read
+  b: One line and the file is in memory as a table, a DataFrame. The file itself is never changed.
+  show:
+  - c
+  - d
+  'on': c!2
+  m:
+    Rows: 3,000
+    Columns: '13'
+- t: Look before you calculate
+  b: info() shows type and number of filled cells for each column. rating has 2,360 of 3,000. Now you know that before it surprises you.
+  show:
+  - c
+  - d
+  'on':
+  - c!3
+  - d!C
+  m:
+    rating: 2,360 filled
+- t: Filter
+  b: The inner part asks each row and gives True or False. The outer part keeps the True ones.
+  show:
+  - c
+  - d
+  ok:
+  - c!4
+  - d!2
+  - d!4
+  - d!5
+  m:
+    Lagos: 3 rows
+- t: Split
+  b: groupby puts the rows into piles, one for each office. Nothing is calculated yet.
+  show:
+  - c
+  - d
+  'on':
+  - c!5
+  - d!A
+  m:
+    Piles: '2'
+- t: Calculate for each pile
+  b: Count, sum, mean. Name, then column, then function. The result has one row for each office.
+  show:
+  - c
+  - s
+  ok:
+  - c!6
+  - c!7
+  - c!8
+  - s!1
+  - s!2
+  m:
+    Accra: 2, 22.89
+- t: The blank rating
+  b: NaN is left out of the mean. Accra has 5.0 from one rating and not 2.5 from two. That is how KFL defines it.
+  show:
+  - d
+  - s
+  bad: d!C3
+  ok: s!D1
+  m:
+    Accra: 5.0 from 1 rating
+- t: Save
+  b: Into a new file. Tomorrow new data comes, you press Run and have it all again, without a single click.
+  show:
+  - c
+  - s
+  ok: c!9
+  m:
+    Written: office_summary.csv
+try:
+- q: df[df['fee_usd'] > 20] gives what?
+  a:
+  - The number of rows above 20
+  - All rows with a fee above 20
+  c: 1
+  w: For the number you put len() around it.
+- q: What do you run first with a new file?
+  a:
+  - groupby
+  - info and head
+  c: 1
+  w: Types and gaps decide what you may calculate.

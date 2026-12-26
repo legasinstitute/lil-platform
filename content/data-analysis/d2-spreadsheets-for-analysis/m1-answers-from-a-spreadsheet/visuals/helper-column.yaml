@@ -1,9 +1,122 @@
-kind: step-through
-budget_kb: 100
+title: A helper column
+sub: On time or not? One extra column with ones and zeros answers it for every row.
+learn:
+- How AND joins two conditions
+- Why ones and zeros help
+- How to get a rate
+- How to check it
+tables:
+  d:
+    title: Six example rows
+    cols:
+    - office
+    - promised
+    - actual
+    - status
+    - on_time
+    rows:
+    - - Accra
+      - 24
+      - 16.9
+      - delivered
+      - 1
+    - - Lagos
+      - 24
+      - 26.2
+      - delivered
+      - 0
+    - - Accra
+      - 72
+      - 70.1
+      - delivered
+      - 1
+    - - Lagos
+      - 24
+      - 23.8
+      - delivered
+      - 1
+    - - Accra
+      - 24
+      - ''
+      - returned
+      - 0
+    - - Lagos
+      - 72
+      - 80.5
+      - delivered
+      - 0
 steps:
-  - {en: "Add column on_time"}
-  - {en: "IF(AND(...))"}
-  - {en: "Fill down"}
-  - {en: "Rate = on time / delivered"}
-text_alternative: true
-status: to-build
+- t: What is the question?
+  b: Which share of delivered parcels came on time? No column says so. You have to make it.
+  'on':
+  - B
+  - C
+  - D
+  m:
+    Question: on-time rate
+- t: Two conditions
+  b: Delivered and not later than promised. =IF(AND(L2="delivered";K2<=J2);1;0). Both must be true.
+  'on': d!E
+  m:
+    Formula: IF(AND(...);1;0)
+- t: Look at three rows
+  b: '16.9 of 24: 1. 26.2 of 24: 0. Returned: 0, because it was never delivered. Check by hand before you fill down.'
+  ok: 1
+  bad:
+  - 2
+  - 5
+  m:
+    Row 1: '1'
+    Row 2: '0'
+    Row 5: '0'
+- t: Why 1 and 0?
+  b: Because now you can add. The sum of the column is the number of parcels on time.
+  ok:
+  - 1
+  - 3
+  - 4
+  m:
+    On time: '3'
+- t: The right denominator
+  b: 3 divided by 5 delivered, not by 6 rows. The returned one is not in it. That is what the plan says.
+  ok:
+  - 1
+  - 3
+  - 4
+  bad: 5
+  bars:
+    3 of 5 delivered: 60
+    3 of 6 rows: 50
+  bt: On-time rate, %
+  m:
+    Rate: 60%
+- t: For one office
+  b: 'COUNTIFS takes several conditions. Accra: 2 of 2. With two parcels that says nothing yet, so always give the count with it.'
+  ok:
+  - 1
+  - 3
+  m:
+    Accra: 2 of 2
+    Lagos: 1 of 3
+- t: A second way
+  b: 'AutoFilter: delivered and on_time = 1. Read the number of rows in the status bar. The same? Then hand it over.'
+  ok:
+  - 1
+  - 3
+  - 4
+  m:
+    Formula: '3'
+    Filter: '3'
+try:
+- q: Your rate is lower than your colleague's. What do you compare first?
+  a:
+  - The denominator
+  - The font
+  c: 0
+  w: Did one of you count the returned parcels?
+- q: MONTH(B2) gives 1 for every row. What is wrong?
+  a:
+  - All parcels are from January
+  - The dates were imported as text
+  c: 1
+  w: Import the column again as a date.

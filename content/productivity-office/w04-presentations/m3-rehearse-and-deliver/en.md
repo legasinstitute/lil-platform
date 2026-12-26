@@ -30,7 +30,7 @@ Before you present, rehearse it properly, time every slide and send me a PDF han
 
 **Delivering**: look at people, not the screen; pause after the key number; use the Presenter Console (notes and timer on your screen, slides on the projector). Online: share only the slide window, turn off notifications, test your microphone.
 
-**Visual:** the step-through "Presenter Console" shows notes, next slide and the timer.
+**Interactive:** The Presenter Console. Mohamed has seven minutes. His first run took 8:40. Watch the clock and what he sees.
 
 ## Watch it done
 

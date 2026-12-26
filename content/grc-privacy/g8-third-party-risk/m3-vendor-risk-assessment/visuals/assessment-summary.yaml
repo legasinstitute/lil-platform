@@ -1,9 +1,74 @@
-kind: annotated-example
-budget_kb: 100
+title: The assessment on one page
+sub: CloudTrack hosts KFL's tracker. May we sign? Yes, no, or yes if.
+learn:
+- What the summary holds
+- How findings become conditions
+- What must be in the contract
+- How to plan the end
+docs:
+  a:
+    title: 'Assessment: CloudTrack'
+    lines:
+    - 'SUPPLIER  Hosts the tracker: customer names, addresses, positions'
+    - TIER  Critical. If it fails, deliveries stop in four countries.
+    - FINDINGS  1. SOC 2 too old  2. Breach notice after 30 days  3. Subprocessors unknown
+    - CONTRACT  Data agreement, breach notice within 24 h, right to audit, list of subprocessors
+    - EXIT  All data back in CSV within 30 days, then deleted with written proof
+    - DECISION  Conditional approval. New SOC 2 and the list within 30 days.
 steps:
-  - {en: "Tier"}
-  - {en: "Key findings"}
-  - {en: "Decision"}
-  - {en: "Conditions and dates"}
-text_alternative: true
-status: to-build
+- t: Who and how important?
+  b: Two lines, and the reader knows why this page is worth reading.
+  'on':
+  - 1
+  - 2
+  m:
+    Tier: critical
+- t: What did we find?
+  b: Three findings from the questionnaire. Only those that matter. The other 37 answers are in the appendix.
+  bad: 3
+  m:
+    Findings: '3'
+- t: Each finding needs an answer
+  b: 'Too late a notice: 24 hours in the contract. Unknown subprocessors: a list, and notice before a new one. No finding stays without a consequence.'
+  'on':
+  - 3
+  - 4
+  m:
+    Finding 2: 24 h in the contract
+    Finding 3: a list
+- t: Before you sign
+  b: Now they want your signature. After it you can only ask politely. So everything that matters goes into the contract today.
+  ok: 4
+  m:
+    Best moment: before signing
+- t: Think about the end
+  b: How do we get out? In which format do we get the data back? If you ask only when leaving, you pay whatever they want.
+  'on': 5
+  m:
+    Exit: 30 days, CSV, proof of deletion
+- t: A clear decision
+  b: 'Not: there are some concerns. But: approved on two conditions by 30 May. Signed by the owner of the risk.'
+  ok: 6
+  m:
+    Decision: conditional
+    Until: 30 May
+- t: And then stay with it
+  b: Set the date in the calendar. No report by 30 May? Then the approval ends. A condition that nobody checks is a gift.
+  ok: 6
+  bad: 3
+  m:
+    Check: 30 May
+    Next review: in 12 months
+try:
+- q: A critical supplier refuses the right to audit but offers a current SOC 2 Type II. What is reasonable?
+  a:
+  - Accept that as evidence and write it into the contract
+  - Always end the talks
+  c: 0
+  w: Large providers often do it this way. Demand the report every year.
+- q: Who signs the approval?
+  a:
+  - The supplier manager
+  - The owner of the risk
+  c: 1
+  w: Whoever bears the consequences decides.

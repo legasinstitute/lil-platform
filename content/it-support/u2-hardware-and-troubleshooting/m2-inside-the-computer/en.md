@@ -36,7 +36,7 @@ Finance is moving to new accounts software. The vendor says each workstation nee
 
 **Upgrades**: RAM and storage are usually the cheapest upgrades on desktops; many thin laptops have soldered RAM and eMMC that cannot be upgraded.
 
-**Visual:** the labelled diagram "Inside a desktop PC" shows CPU, RAM slots, M.2 slot, SATA ports, PSU and fans.
+**Interactive:** Inside a desktop PC. ACC-02 is slow. Go through its parts and decide whether an upgrade is worth it.
 
 ## Watch it done
 

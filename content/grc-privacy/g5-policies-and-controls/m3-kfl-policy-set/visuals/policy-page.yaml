@@ -1,12 +1,77 @@
-kind: annotated-example
-budget_kb: 100
+title: A policy page
+sub: Read KFL's access policy as an auditor would. Can every sentence be tested?
+learn:
+- Which sections a policy needs
+- How to write a testable statement
+- How exceptions work
+- What makes it valid
+docs:
+  p:
+    title: Access control policy
+    lines:
+    - 'Version: 1.0   Owner: Head of Risk   Approved: 12 January 2027'
+    - 'Purpose: lower the risk that people see data they do not need (R4).'
+    - 'Scope: all staff and contractors in all four offices and all systems'
+    - 3.1 Access must be approved by the information owner before it is given.
+    - 3.2 Access must be reviewed every quarter. Unneeded access must be removed within 5 working days.
+    - 3.3 Passwords should be reasonably strong.
+    - 'Roles: owners approve, IT carries out, Risk checks.'
+    - 'Exceptions: in writing to the Head of Risk, for 90 days at most'
+    - 'Review: every January and after a major change'
 steps:
-  - {en: "Version and owner"}
-  - {en: "Purpose"}
-  - {en: "Scope"}
-  - {en: "Policy statements"}
-  - {en: "Roles"}
-  - {en: "Exceptions"}
-  - {en: "Review"}
-text_alternative: true
-status: to-build
+- t: The header
+  b: Which version, who looks after it, since when is it valid. Without approval it is a draft.
+  'on': 1
+  m:
+    Valid?: yes, since 12 January
+- t: Why and for whom
+  b: 'The purpose names the risk. The scope leaves no gap: contractors and all four offices as well.'
+  'on':
+  - 2
+  - 3
+  m:
+    Risk: R4
+- t: Sentences you can test
+  b: Before it is given. Every quarter. Within 5 working days. The auditor compares two dates and has a result.
+  ok:
+  - 4
+  - 5
+  m:
+    Testable: 'yes'
+- t: This one you cannot
+  b: 'Should. Reasonably strong. Two people read it and mean two things. Better: passwords must meet the password standard.'
+  bad: 6
+  m:
+    Testable: 'no'
+- t: Exceptions will come
+  b: 'Then let them come through one door: in writing, with a decision and an end. Otherwise people make their own and tell nobody.'
+  'on': 8
+  m:
+    Exception: 90 days at most
+- t: Who does what and until when
+  b: Three roles with three verbs, and a date for the review. Then read it to a colleague. Where he asks, the text is not clear yet.
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 7
+  - 8
+  - 9
+  bad: 6
+  m:
+    To correct: statement 3.3
+try:
+- q: Which statement can be audited?
+  a:
+  - Backups must be done regularly
+  - Backups must run every night and be test-restored monthly
+  c: 1
+  w: Every night and monthly can be counted.
+- q: A manager needs an exception for a year. What does the policy say?
+  a:
+  - 90 days at most, then ask again
+  - Fine, if she writes it down
+  c: 0
+  w: An exception without an end is a new rule.

@@ -28,7 +28,7 @@ The **EU AI Act** (Regulation 2024/1689), in force since 2024 with obligations p
 
 Other approaches: national AI strategies and data protection rules in African countries; the **African Union Continental AI Strategy** (2024). Check current status before relying on any of these.
 
-**Visual:** the pyramid "AI Act tiers" from prohibited at the top to minimal at the base.
+**Interactive:** The AI Act tiers. Four AI ideas at KFL. The same technology, but the law asks what it does to people.
 
 ## Watch it done
 

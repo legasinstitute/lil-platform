@@ -1,11 +1,86 @@
-kind: table
-budget_kb: 100
+title: Six lawful bases
+sub: Why may KFL use somebody's data? Six reasons, and consent is not always the best one.
+learn:
+- What the six bases are
+- When consent is the wrong choice
+- What a balancing test is
+- Which laws apply where
+tables:
+  b:
+    title: Lawful bases with examples from KFL
+    cols:
+    - Basis
+    - Example
+    - Ask yourself
+    rows:
+    - - contract
+      - Address, to deliver the parcel
+      - can you deliver without it?
+    - - legal obligation
+      - Wage records for the tax office
+      - which law requires it?
+    - - consent
+      - Newsletter
+      - may she say no freely?
+    - - legitimate interests
+      - CCTV in the warehouse
+      - is it fair to the people?
+    - - vital interests
+      - Blood group, after an accident
+      - is a life in danger?
+    - - public task
+      - Rarely for a company
+      - is it an official task?
 steps:
-  - {en: "Consent"}
-  - {en: "Contract"}
-  - {en: "Legal obligation"}
-  - {en: "Vital interests"}
-  - {en: "Public task"}
-  - {en: "Legitimate interests"}
-text_alternative: true
-status: to-build
+- t: Contract
+  b: She orders a delivery and you need the address. No tick box, no consent. But her date of birth is not needed for that.
+  ok: 1
+  m:
+    Basis: contract
+- t: Legal obligation
+  b: The tax office requires wage records. Name the law. We have always done it like that is not one.
+  ok: 2
+  m:
+    Basis: legal_obligation
+- t: Consent
+  b: 'For the newsletter it fits: she can say no and nothing happens. And she can take it back at any time, as easily as she gave it.'
+  ok: 3
+  m:
+    Basis: consent
+    Can be withdrawn: at any time
+- t: When consent is wrong
+  b: KFL asks drivers to consent to GPS. Can a driver say no to his boss? Hardly. Then it is not freely given and does not hold.
+  bad: 3
+  m:
+    Boss and staff: rarely free
+- t: Legitimate interests
+  b: Cameras against theft. KFL's interest against the privacy of the people. Signs, a short time, not in the break room. Write the balancing down.
+  ok: 4
+  m:
+    Basis: legitimate_interests
+    Needed: a balancing test
+- t: The two rare ones
+  b: Vital interests is for emergencies. Public task is for authorities. If you use one of these every day, you have probably chosen wrongly.
+  'on':
+  - 5
+  - 6
+  m:
+    For KFL: the exception
+- t: Which law?
+  b: Nigeria 2023, Ghana 2012, Kenya 2019, and the GDPR for customers in the EU. Sierra Leone's bill passed second reading in November 2026 and is not in force yet. KFL uses one standard everywhere.
+  'on': b!A
+  m:
+    Names differ: the idea is the same
+try:
+- q: KFL wants to use delivery addresses for advertising. Is the contract enough as a basis?
+  a:
+  - Yes, the data is already there
+  - No. That is another purpose
+  c: 1
+  w: Purpose limitation. Advertising needs its own basis.
+- q: Somebody withdraws consent. What about the emails sent before?
+  a:
+  - They were unlawful
+  - They stay lawful
+  c: 1
+  w: The withdrawal works from now on.

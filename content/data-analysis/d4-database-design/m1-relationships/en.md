@@ -25,7 +25,7 @@ Before we design tables we need to agree how things relate. Classify the six sta
 - **one_to_many**: one A has many B; each B has one A (customer and orders). Stored with a **foreign key** in the "many" table (orders.customer_id).
 - **many_to_many**: many A to many B (orders and products). Needs a **junction table** (order_items) with two foreign keys.
 
-**Visual:** the ER sketch "Three relationships" with crow's-foot notation.
+**Interactive:** Three relationships. One driver, one ID card. One customer, many orders. Many orders, many products.
 
 ## Watch it done
 

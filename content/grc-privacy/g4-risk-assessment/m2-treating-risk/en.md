@@ -28,7 +28,7 @@ Four options:
 
 Choose by comparing the score with appetite, the cost and effect of controls, and whether the activity is needed at all.
 
-**Visual:** the decision diagram "Four Ts" from score versus appetite to treatment.
+**Interactive:** Four ways to treat a risk. Reduce, share, stop or accept. Four of KFL's risks, and each needs a different answer.
 
 ## Watch it done
 

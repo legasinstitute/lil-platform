@@ -28,7 +28,7 @@ Annex A of ISO/IEC 27001:2022 lists **93 reference controls** in **four themes**
 
 Controls are **not all compulsory**: you choose those needed to treat your risks, compare with Annex A so nothing important is missed, and justify inclusions and exclusions in the **Statement of Applicability** (SoA).
 
-**Visual:** the four-column diagram "Annex A themes" shows example controls in each theme.
+**Interactive:** Four themes. 93 controls in four boxes. Put one stolen laptop into all four of them.
 
 ## Watch it done
 

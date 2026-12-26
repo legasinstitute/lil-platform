@@ -33,7 +33,7 @@ An **incident** is fixed when the user can work again. A **problem** is the unkn
 
 A **known error** is a problem whose cause and workaround are known: link it in the KB so the desk can handle new incidents quickly.
 
-**Visual:** the step-through "From incidents to root cause" shows filtering the history, then matching restart times with temperatures.
+**Interactive:** From incidents to root cause. Eleven tickets say 'restarted'. Sort them and one cause remains.
 
 ## Watch it done
 

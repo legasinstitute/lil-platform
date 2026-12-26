@@ -1,8 +1,122 @@
-kind: before-after
-budget_kb: 100
+title: Fill down with and without $
+sub: What share of the money went to fuel? One formula is right in the first row and wrong in the second.
+learn:
+- Which way the variance goes
+- Why the total must be fixed
+- How a check cell works
+- How colour warns you
+tables:
+  a:
+    title: =F2/F10 filled down
+    cols:
+    - Category
+    - Budget
+    - Actual
+    - Variance
+    - Share
+    rows:
+    - - Fuel
+      - 40000
+      - 46000
+      - -6000
+      - 46%
+    - - Wages
+      - 45000
+      - 44000
+      - 1000
+      - '#DIV/0!'
+    - - Repairs
+      - 12000
+      - 10000
+      - 2000
+      - '#DIV/0!'
+  b:
+    title: =F2/$F$10 filled down
+    cols:
+    - Category
+    - Budget
+    - Actual
+    - Variance
+    - Share
+    rows:
+    - - Fuel
+      - 40000
+      - 46000
+      - -6000
+      - 46%
+    - - Wages
+      - 45000
+      - 44000
+      - 1000
+      - 44%
+    - - Repairs
+      - 12000
+      - 10000
+      - 2000
+      - 10%
+    - - Total
+      - 97000
+      - 100000
+      - -3000
+      - 100%
 steps:
-  - {en: "=F2/F10 filled down: wrong"}
-  - {en: "=F2/$F$10 filled down: right"}
-  - {en: "Shares add to 100%"}
-text_alternative: true
-status: to-build
+- t: Budget minus actual
+  b: 'Fuel: 40,000 planned and 46,000 spent. The variance is minus 6,000, so too much. Write down which way your sign goes, because other firms do it the other way round.'
+  show: b
+  bad: b!D1
+  m:
+    Minus means: over budget
+- t: Share of the total
+  b: 46,000 of 100,000 is 46 percent. The first row is right, so you fill down without thinking.
+  show: a
+  ok: a!E1
+  m:
+    Formula: =F2/F10
+- t: The total moved away
+  b: One row down it says F3/F11. F11 is empty, and dividing by nothing is an error. You are lucky, because an error can be seen.
+  show: a
+  bad:
+  - a!E2
+  - a!E3
+  m:
+    Row 3 says: =F3/F11
+- t: Fix it
+  b: Put the cursor on F10 and press Shift + F4, or F4 in Excel. $F$10 stays, and F2 moves.
+  show: b
+  ok: b!E
+  m:
+    LibreOffice: Shift + F4
+    Excel: F4
+- t: A cell that watches
+  b: The shares must add up to 100 percent. =IF(ROUND(SUM(H2:H9);4)=1;"OK";"CHECK") says it aloud if one day they do not.
+  show: b
+  ok: b!E4
+  m:
+    Check cell: OK
+- t: Colour does the reading
+  b: 'Conditional formatting: less than 0 turns red. Next month new numbers come in and the red moves to where it belongs.'
+  show: b
+  bad:
+  - b!1
+  - b!D4
+  m:
+    Rule: less than 0, red
+- t: Why so careful?
+  b: In 2020 England missed nearly 16,000 Covid cases because a spreadsheet had run full. Nobody had built in a check.
+  show: b
+  ok: b!4
+  m:
+    A check costs: one cell
+try:
+- q: Which reference stays in the same place when you fill down?
+  a:
+  - F10
+  - $F$10
+  c: 1
+  w: The dollar signs hold the column and the row.
+- q: Your check cell says CHECK. What do you do?
+  a:
+  - Delete the check
+  - Find the row that is missing or counted twice
+  c: 1
+  w: It has done its job. Now do yours.

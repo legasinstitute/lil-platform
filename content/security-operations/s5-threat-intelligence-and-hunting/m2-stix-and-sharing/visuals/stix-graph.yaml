@@ -1,9 +1,113 @@
-kind: diagram
-budget_kb: 100
+title: GRAIN TIDE in STIX
+sub: A PDF can be read by people. STIX can be read by machines. Build the graph object by object.
+learn:
+- Which objects you need
+- How relationships connect them
+- How a pattern is written
+- What a sighting says
+nodes:
+  act: attacker GRAIN TIDE
+  ind1: search indicator domain
+  ind2: search indicator hash
+  ap: gear attack-pattern T1053
+  mal: bug malware loader
+  sig: check sighting KFL
+  tlp: tag TLP:AMBER
+docs:
+  j:
+    title: Indicator
+    mono: true
+    lines:
+    - '{"type": "indicator",'
+    - ' "spec_version": "2.1",'
+    - ' "id": "indicator--0b0f9e6e-6f4a-4b64-9d4e-2a1f6c2b9e11",'
+    - ' "pattern_type": "stix",'
+    - ' "pattern": "[domain-name:value = ''cdn-update.test'']",'
+    - ' "valid_from": "2027-09-28T10:00:00Z"}'
 steps:
-  - {en: "Actor GRAIN TIDE in the centre."}
-  - {en: "Indicators --indicates--> actor."}
-  - {en: "Actor --uses--> attack-patterns (ATT&CK)."}
-  - {en: "KFL sighting of one indicator."}
-text_alternative: true
-status: to-build
+- t: One object for each thing
+  b: Every object has type, id, version and times. The id is the type, two dashes and a random UUID. You never make it up by hand.
+  'on':
+  - act
+  - j!1
+  - j!2
+  - j!3
+  m:
+    id: type--UUID
+- t: An indicator is a search pattern
+  b: 'Not just a domain, but the instruction to look for it: domain-name:value = cdn-update.test. A machine can use it at once.'
+  'on':
+  - ind1
+  - j!4
+  - j!5
+  m:
+    pattern_type: stix
+- t: valid_from
+  b: Domains grow old. With valid_from and valid_until the receiver's tool knows when to stop searching.
+  'on':
+  - ind1
+  - j!6
+  m:
+    Valid from: 28 September
+- t: Now the arrows
+  b: The indicator indicates the actor. The actor uses the technique and the malware. A relationship is an object of its own with source_ref and target_ref.
+  go:
+  - - ind1
+    - act
+    - indicates
+  - - ind2
+    - mal
+    - indicates
+  - - act
+    - ap
+    - uses
+  - - act
+    - mal
+    - uses
+  'on':
+  - act
+  - ap
+  - mal
+  - ind1
+  - ind2
+  m:
+    Relationships: '4'
+- t: The technique by its number
+  b: The attack-pattern refers to ATT&CK T1053.005. So everyone in the world means the same thing.
+  ok: ap
+  m:
+    external_references: T1053.005
+- t: We have seen it
+  b: 'A sighting: this indicator, at KFL, 3 times, from 12 September on. For others that is worth more than ten indicators nobody has ever met.'
+  go:
+  - sig
+  - ind1
+  - seen 3 times
+  - ok
+  ok: sig
+  m:
+    Sighting: 3 times
+- t: Who may read it?
+  b: TLP hangs on every object and not only on the file. Then validate, and send by TAXII or through MISP. And ask first whether KFL's name may be in it.
+  go:
+  - - tlp
+    - ind1
+  - - tlp
+    - sig
+  'on': tlp
+  m:
+    Marked: TLP:AMBER
+    Transport: TAXII, MISP
+try:
+- q: How do you express that GRAIN TIDE works with scheduled tasks?
+  a:
+  - A relationship 'uses' to an attack-pattern
+  - A sentence in the description
+  c: 0
+  w: Machines do not read the sentence.
+- q: What does a sighting add to an indicator?
+  a:
+  - That it was really seen, where and how often
+  - A new pattern
+  c: 0
+  w: It turns a warning into an experience.

@@ -24,7 +24,7 @@ Write the cleaning log and a data dictionary for the deliveries data. This is yo
 
 **Data dictionary**: one row per column: `column, type, description, allowed_values` (for example office: text; KFL office that handled the delivery; Freetown, Accra, Lagos, Nairobi). It is the single place anyone checks what a field means.
 
-**Visual:** the table "Data dictionary" with four example rows.
+**Interactive:** The log and the dictionary. Two small documents answer two questions that will certainly come.
 
 ## Watch it done
 

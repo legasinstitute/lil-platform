@@ -30,7 +30,7 @@ Suppliers handle our data, connect to our systems and run services we depend on;
 
 Depth follows tier: critical = full questionnaire, evidence, contract clauses, yearly review; low = basic due diligence.
 
-**Visual:** the pyramid "Supplier tiers" with assessment depth for each.
+**Interactive:** Supplier tiers. KFL has 140 suppliers and one person to check them. Who gets the time?
 
 ## Watch it done
 

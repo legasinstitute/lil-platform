@@ -33,7 +33,7 @@ SELECT month, ROUND(revenue, 2) FROM monthly ORDER BY month;
 
 **Notes** sections: Questions answered, Findings (in plain words with numbers), Query explanations (one or two sentences each).
 
-**Visual:** the step-through "Window function" shows ranks restarting in each office.
+**Interactive:** Window function: the rank starts again. Who is first in each office? GROUP BY gives one row for each office. A window keeps them all.
 
 ## Watch it done
 

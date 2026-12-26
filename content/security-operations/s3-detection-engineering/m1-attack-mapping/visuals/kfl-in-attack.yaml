@@ -1,9 +1,119 @@
-kind: linked-views
-budget_kb: 100
+title: KFL in ATT&CK
+sub: Take the Lagos incident and place every step in the matrix. Then see where KFL is blind.
+learn:
+- What tactics and techniques are
+- How to map behaviour and not tools
+- How to show coverage
+- What to build next
+tables:
+  m:
+    title: Lagos in ATT&CK
+    cols:
+    - Seen
+    - Tactic
+    - Technique
+    - Evidence
+    - Do we have the data?
+    rows:
+    - - One password, 214 accounts
+      - Credential Access
+      - T1110.003 Password Spraying
+      - '4625'
+      - 'yes'
+    - - Sign-in as t.adeyemi
+      - Initial Access
+      - T1078 Valid Accounts
+      - '4624'
+      - 'yes'
+    - - New account svc-backup2
+      - Persistence
+      - T1136 Create Account
+      - '4720'
+      - 'yes'
+    - - Into the administrators
+      - Persistence
+      - T1098 Account Manipulation
+      - '4732'
+      - 'yes'
+    - - Log emptied
+      - Defense Evasion
+      - T1070.001 Clear Event Logs
+      - '1102'
+      - 'yes'
+    - - Macro starts PowerShell
+      - Execution
+      - T1059.001 PowerShell
+      - Sysmon 1
+      - not in Accra
 steps:
-  - {en: "The ATT&CK matrix."}
-  - {en: "Red: techniques observed at KFL in S1/S2."}
-  - {en: "Green outline: visible with current logs."}
-  - {en: "Click a cell: the KFL evidence."}
-text_alternative: true
-status: to-build
+- t: Goal and way
+  b: 'The tactic is what he wants: to get in, to stay, to hide. The technique is how. The same goal can be reached in many ways.'
+  'on':
+  - B
+  - C
+  m:
+    Tactic: why
+    Technique: how
+- t: Behaviour and not tools
+  b: 'He used a tool with a funny name. Next week it has another. What stays is: one password against many accounts. Map that.'
+  ok: 1
+  m:
+    Do not write: name of the tool
+    Write: what it did
+- t: Row by row
+  b: Each entry needs evidence. 4720 is a line in the log. Without evidence it stays a suspicion, and suspicions are marked as such.
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  'on': m!D
+  m:
+    Mapped: 5 of 5
+    With evidence: 5 of 5
+- t: Choose the most exact one
+  b: T1110 is guessing passwords in general, and .003 is spraying. The dot is worth it, because the detection is different.
+  'on': m!C1
+  m:
+    General: T1110
+    Exact: T1110.003
+- t: Now ask about the data
+  b: Could we have seen it? For five yes. For PowerShell in Accra no, because Sysmon is missing there. A rule without data is a wish.
+  bad: 6
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Blind: Accra
+- t: What do you build first?
+  b: 'Seen at KFL, data exists, great harm. All three: spraying and cleared logs. Not the prettiest technique but the one that hurts.'
+  ok:
+  - 1
+  - 5
+  m:
+    First: T1110.003, T1070.001
+- t: The aim is not a green matrix
+  b: 'Nobody covers everything. One rule for a technique does not mean that every way of doing it is seen. Colour honestly: seen, partly, not at all.'
+  ok:
+  - 1
+  - 5
+  bad: 6
+  m:
+    Better than 100% green: honest
+try:
+- q: An attacker creates a scheduled task to start again after a reboot. Which tactic?
+  a:
+  - Persistence
+  - Exfiltration
+  c: 0
+  w: He wants to stay.
+- q: You have a rule for T1059.001. Does it find every use of PowerShell by attackers?
+  a:
+  - 'Yes'
+  - No, only the pattern you described
+  c: 1
+  w: Coverage has degrees. Write down what the rule does not see.

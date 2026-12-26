@@ -24,7 +24,7 @@ Staff already use AI tools. Write our AI use policy. This is your module proof.
 
 Link to AI for Everyone: everything AI produces is checked before use, and its use is disclosed where it matters.
 
-**Visual:** the annotated example "Policy page" with the seven sections.
+**Interactive:** The AI use policy. 'May I paste this into the chatbot?' One page that a driver and a director can both use.
 
 ## Watch it done
 

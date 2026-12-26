@@ -1,9 +1,107 @@
-kind: swimlane
-budget_kb: 100
+title: Joiner, mover, leaver
+sub: Follow Kofi through four years at KFL. Who tells whom, and what happens to his keys?
+learn:
+- What HR manager and IT each do
+- What is forgotten when people move
+- What happens on the last day
+- What evidence auditors want
+nodes:
+  hr: staff HR
+  man: person manager
+  it: gear IT
+  kofi: person Kofi
+  ops: folder Ops-RW
+  fin: folder Finance-RW
 steps:
-  - {en: "HR: change request"}
-  - {en: "Manager: approve access"}
-  - {en: "IT: create, move or disable"}
-  - {en: "IT: record evidence"}
-text_alternative: true
-status: to-build
+- t: He is coming
+  b: HR sends the start date. His manager approves which access he needs. IT does not decide that alone.
+  go:
+  - - hr
+    - it
+    - starts 1 May
+  - - man
+    - it
+    - Ops-RW please
+    - ok
+  m:
+    Case: joiner
+    Approved by: the manager
+- t: First day
+  b: Account, group, laptop, MFA at the first sign-in. Everything is ready at 08:00. That is IT's first impression.
+  go:
+  - it
+  - kofi
+  - account, laptop, MFA
+  - ok
+  ok:
+  - kofi
+  - ops
+  m:
+    His access: Ops-RW
+- t: He moves to finance
+  b: HR reports the move for 21 April. Everybody thinks of the new access, because Kofi asks for it.
+  go:
+  - - hr
+    - it
+    - moves 21 April
+  - - it
+    - fin
+    - add
+    - ok
+  ok:
+  - fin
+  - ops
+  m:
+    Case: mover
+    His access: Ops-RW, Finance-RW
+- t: And the old access?
+  b: Nobody asks for that to be removed. After three moves he has the keys of three departments. This is called privilege creep.
+  bad: ops
+  go:
+  - it
+  - ops
+  - remove
+  ok: fin
+  m:
+    His access: Finance-RW
+- t: His last day
+  b: Disable the account the same day, close open sessions, remove MFA devices, get the laptop back. His manager takes over mailbox and files.
+  go:
+  - - hr
+    - it
+    - last day today
+  - - it
+    - kofi
+    - account disabled
+  bad: kofi
+  m:
+    Case: leaver
+    His access: none
+- t: Disable and do not delete
+  b: Delete it and his files and the traces in the logs may be gone too. After the agreed period the account is removed.
+  bad: kofi
+  'on': it
+  m:
+    Today: disabled
+    After the agreed period: deleted
+- t: Prove it
+  b: For each case a ticket with HR's message, the approval and the times. An auditor picks five leavers and compares two dates.
+  ok:
+  - hr
+  - man
+  - it
+  m:
+    Evidence: 1 ticket per case
+try:
+- q: Someone is dismissed at 11:00. When is the account disabled?
+  a:
+  - At the end of the day
+  - At once and together with the conversation
+  c: 1
+  w: An angry person with access is a risk. HR and IT agree on the minute.
+- q: Who approves access to the finance folder?
+  a:
+  - IT
+  - The manager responsible
+  c: 1
+  w: IT carries it out. The owner of the data decides.

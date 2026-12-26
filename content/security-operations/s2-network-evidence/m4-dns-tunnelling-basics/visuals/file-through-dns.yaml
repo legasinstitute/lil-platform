@@ -1,10 +1,119 @@
-kind: step-through
-budget_kb: 100
+title: A file leaving through DNS
+sub: Port 443 is guarded. Nobody guards the telephone directory. Watch a file go out as 12,000 questions.
+learn:
+- Why DNS gets through everywhere
+- How data hides in a name
+- Which signs give it away
+- How to close the way
+nodes:
+  pc: laptop NBO-ACC-02
+  file: sheet salaries.xlsx
+  res: book KFL resolver
+  tld: globe internet DNS
+  att: attacker his name server
+links:
+- - file
+  - pc
+- - pc
+  - res
+- - res
+  - tld
+- - tld
+  - att
+docs:
+  q:
+    title: dns.log
+    mono: true
+    lines:
+    - mail.kfl.example   A
+    - 4f6a2b9c1e7d8a...  .t1.datalink-sync.example   TXT
+    - 9b3e77d0c2aa51...  .t1.datalink-sync.example   TXT
+    - e01c5d8842bf9a...  .t1.datalink-sync.example   TXT
 steps:
-  - {en: "A 3 KB file."}
-  - {en: "Split into 30-byte chunks."}
-  - {en: "Each chunk base32-encoded into a subdomain."}
-  - {en: "Queries flow through the company resolver."}
-  - {en: "The attacker's name server reassembles the file."}
-text_alternative: true
-status: to-build
+- t: Everyone may ask
+  b: Without DNS nothing works, so nearly every network lets it out. And the question travels from server to server until it reaches the one who knows the answer.
+  go:
+  - - pc
+    - res
+    - where is mail?
+  - - res
+    - tld
+  'on':
+  - res
+  - q!1
+  m:
+    Normal name: mail.kfl.example
+- t: The answer is known only to him
+  b: He has registered datalink-sync.example and runs its name server. Every question about it, whatever stands in front, ends up with him.
+  go:
+  - tld
+  - att
+  bad: att
+  m:
+    Domain: datalink-sync.example
+- t: Cut the file into pieces
+  b: The first 30 bytes of the salary list, written as letters and digits, go in front of the domain. That is no name. It is data.
+  go:
+  - file
+  - pc
+  - 30 bytes
+  bad:
+  - file
+  - q!2
+  m:
+    Piece: 1 of 11,980
+- t: And ask
+  b: The resolver does its duty and passes it on. The attacker notes the question. He need not even answer.
+  go:
+  - - pc
+    - res
+  - - res
+    - tld
+  - - tld
+    - att
+    - piece 1
+  bad:
+  - q!2
+  - att
+  m:
+    Piece: 1 of 11,980
+- t: Again and again
+  b: Each question different, or the resolver would answer from memory and nothing would arrive. That is exactly what gives him away.
+  bad:
+  - q!2
+  - q!3
+  - q!4
+  - att
+  m:
+    Questions: 12,014
+    Different: 11,980
+- t: Four signs
+  b: 'Many questions from one device, nearly all different, long names around 52 characters, and they look like dice: 4.6 bits per character. TXT 70 percent.'
+  bars:
+    ordinary names: 2.8
+    this domain: 4.6
+  bt: Entropy, bits per character
+  bad: this domain
+  m:
+    Length: '52'
+    TXT: 70%
+- t: Close the way
+  b: 'All DNS through KFL''s resolver, direct questions to outside blocked, an alarm for these four signs. Careful: CDNs and antivirus programs also use long names.'
+  ok: res
+  bad: att
+  m:
+    Allowed: only the resolver
+    Check first: how many devices ask?
+try:
+- q: Why must each question be different?
+  a:
+  - Otherwise the resolver answers from its cache
+  - It looks more natural
+  c: 0
+  w: A repeated question would never reach the attacker.
+- q: 200 devices ask for long names of a known antivirus maker. What is it?
+  a:
+  - Tunnelling
+  - Probably reputation lookups
+  c: 1
+  w: Many devices and a known domain. Note it as an exception.

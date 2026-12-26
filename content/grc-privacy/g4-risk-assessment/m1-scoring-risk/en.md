@@ -30,7 +30,7 @@ Managers rated ten risks (`risks.csv`). Calculate scores and ratings, and draw t
 
 **Inherent** risk is before controls; **residual** risk is after controls. Quantitative methods (expected loss in money, FAIR) are used when data allows; mention them but start qualitative.
 
-**Visual:** the 5 x 5 heat map with ten risks placed.
+**Interactive:** The heat map. Place five risks in the grid. Likelihood times impact, and the colour gives the order.
 
 ## Watch it done
 

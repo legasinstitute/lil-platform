@@ -30,7 +30,7 @@ Add a **Rating** (high, medium, low) and management's response with a due date.
 
 Be factual and fair; do not blame individuals by name.
 
-**Visual:** the annotated example "A finding" labels the five parts.
+**Interactive:** A finding. Five sentences that lead from what is wrong to what will be done. None of them is about guilt.
 
 ## Watch it done
 

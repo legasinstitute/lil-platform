@@ -27,7 +27,7 @@ Our documents mix high-level rules with step-by-step instructions, so nobody upd
 
 Keeping these separate means the board approves short policies once, while specialists update standards and procedures as technology changes. Every document has an owner, version, approval date and review date.
 
-**Visual:** the pyramid "Document hierarchy" with policy at the top and guidelines at the side.
+**Interactive:** The document hierarchy. One rule about access, written at four levels. Each one has another author and another life.
 
 ## Watch it done
 

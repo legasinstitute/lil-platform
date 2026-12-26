@@ -28,7 +28,7 @@ A **governance charter** (or risk management framework summary) says:
 - **Reporting**: what goes to the risk committee and how often (for example a quarterly risk report, immediate reporting of critical incidents).
 - **Review**: when the charter is reviewed and who approves it.
 
-**Visual:** the annotated example "Charter page" shows the six sections.
+**Interactive:** A charter page. Two pages that settle who decides what about risk. Six parts, before the first argument begins.
 
 ## Watch it done
 

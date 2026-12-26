@@ -1,9 +1,122 @@
-kind: linked-views
-budget_kb: 100
+title: A Sigma rule and the events it matches
+sub: On the left the rule grows line by line. On the right you see which of five events it catches.
+learn:
+- What logsource says
+- How selections work
+- What OR and AND look like
+- What makes a rule complete
+docs:
+  r:
+    title: office_spawns_interpreter.yml
+    mono: true
+    lines:
+    - 'logsource: {product: windows, category: process_creation}'
+    - 'selection_parent:'
+    - '  ParentImage|endswith: [''\WINWORD.EXE'', ''\EXCEL.EXE'']'
+    - 'selection_child:'
+    - '  Image|endswith: [''\cmd.exe'', ''\powershell.exe'']'
+    - 'condition: selection_parent and selection_child'
+    - 'tags: [attack.execution, attack.t1204.002]'
+    - 'level: high'
+tables:
+  e:
+    title: Events
+    cols:
+    - 'No'
+    - ParentImage
+    - Image
+    - Match
+    rows:
+    - - 1
+      - '...\EXCEL.EXE'
+      - '...\cmd.exe'
+      - 'yes'
+    - - 2
+      - '...\explorer.exe'
+      - '...\powershell.exe'
+      - 'no'
+    - - 3
+      - '...\WINWORD.EXE'
+      - '...\splwow64.exe'
+      - 'no'
+    - - 4
+      - '...\EXCEL.EXE'
+      - '...\mshta.exe'
+      - missed
+    - - 5
+      - '...\WINWORD.EXE'
+      - '...\powershell.exe'
+      - 'yes'
 steps:
-  - {en: "A Sigma rule beside 20 events."}
-  - {en: "selection_parent alone: 6 matches."}
-  - {en: "Add selection_child: 2 matches."}
-  - {en: "Add a filter for the signed IT script: 1 match."}
-text_alternative: true
-status: to-build
+- t: Where do you look?
+  b: 'logsource says: Windows, process creation. Each SIEM knows for itself which table that is. This is how a rule travels between Splunk, Elastic and others.'
+  'on':
+  - r!1
+  m:
+    Events looked at: '5'
+- t: The parent
+  b: 'endswith, because the path in front differs. Two values in the list mean OR: Word or Excel. Four events are left.'
+  'on':
+  - r!2
+  - r!3
+  - e!1
+  - e!3
+  - e!4
+  - e!5
+  m:
+    Matches so far: '4'
+- t: The child
+  b: And here cmd or PowerShell. Event 3 is Word printing, quite normal.
+  'on':
+  - r!4
+  - r!5
+  ok: e!3
+  m:
+    Printing: is not caught
+- t: The condition
+  b: Parent and child. Event 2 is out, because an administrator opened PowerShell from Explorer. Two are left, and both are what we mean.
+  ok:
+  - r!6
+  - e!1
+  - e!5
+  m:
+    Matches: '2'
+- t: One slipped through
+  b: 'Event 4: Excel starts mshta.exe. The rule is right and incomplete. Add mshta and wscript. How would you have noticed? Only by testing with a bad example.'
+  bad:
+  - e!4
+  - r!5
+  m:
+    Missed: mshta.exe
+- t: For the person at 03:00
+  b: Technique, level, known false alarms, a fixed id. An alarm without these leaves the colleague alone with it.
+  'on':
+  - r!7
+  - r!8
+  m:
+    Metadata: id, tags, level, falsepositives
+- t: Check and translate
+  b: sigma check finds mistakes in the form. sigma convert writes the query for your SIEM. You keep the rule and not the query.
+  ok:
+  - r!1
+  - r!3
+  - r!5
+  - r!6
+  - e!1
+  - e!4
+  - e!5
+  m:
+    Matches now: 3 of 3
+try:
+- q: Two fields inside one selection. How are they joined?
+  a:
+  - OR
+  - AND
+  c: 1
+  w: 'Fields: AND. Values in a list: OR.'
+- q: 'You write Image: ''powershell.exe'' and nothing matches. Why?'
+  a:
+  - The field holds the whole path
+  - PowerShell never runs
+  c: 0
+  w: Use |endswith with a backslash in front.

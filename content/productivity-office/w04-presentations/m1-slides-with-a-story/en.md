@@ -35,7 +35,7 @@ You will brief the managers on January at the next meeting. They are busy: five 
 
 **Speaker notes** (View > Notes) hold what you will say: the detail, the numbers you will mention, the answers to likely questions. Notes are not shown to the audience.
 
-**Visual:** the storyboard "Six-slide briefing" shows the plan as six thumbnails with their titles.
+**Interactive:** The six-slide briefing. Six slides, one decision. Read only the titles and you should already know the story.
 
 **Microsoft Office:** PowerPoint has the same layouts and notes; Home > Layout, View > Notes.
 

@@ -33,7 +33,7 @@ Our control list seems to be all prevention. Classify the twelve controls in `co
 
 A good set **layers** them (defence in depth): if prevention fails, detection notices and correction recovers.
 
-**Visual:** the matrix "Function x category" with example controls in each cell.
+**Interactive:** Function times category. Nine boxes for one warehouse door. See which are empty.
 
 ## Watch it done
 

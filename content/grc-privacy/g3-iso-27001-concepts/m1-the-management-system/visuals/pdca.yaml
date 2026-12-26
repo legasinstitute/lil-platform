@@ -1,9 +1,97 @@
-kind: cycle
-budget_kb: 100
+title: Plan, Do, Check, Act
+sub: ISO 27001 is a circle and not a checklist. Follow KFL's lost laptops round it once.
+learn:
+- What an ISMS is
+- Which clause belongs to which phase
+- Why Check matters most
+- What a certificate says
+nodes:
+  plan: brain Plan 4 to 7
+  do: gear Do 8
+  check: search Check 9
+  act: check Act 10
+links:
+- - plan
+  - do
+- - do
+  - check
+- - check
+  - act
+- - act
+  - plan
 steps:
-  - {en: "Plan: 4, 5, 6"}
-  - {en: "Do: 7, 8"}
-  - {en: "Check: 9"}
-  - {en: "Act: 10"}
-text_alternative: true
-status: to-build
+- t: 'Plan: where do we stand?'
+  b: 'Clause 4: who we are, who expects what, what the system covers. Clause 5: top management stands behind it. Without that it stays IT''s hobby.'
+  'on': plan
+  m:
+    Clause 4: context, scope
+    Clause 5: leadership
+- t: 'Plan: what could happen?'
+  b: 'Clause 6: assess risks, choose treatment, set goals. Lost laptops stand high on the list. Goal: every laptop encrypted by June. Clause 7: people, training, documents.'
+  'on': plan
+  m:
+    Clause 6: risks, goals
+    Clause 7: support
+- t: 'Do: carry it out'
+  b: Clause 8. 140 laptops are encrypted and the keys stored centrally. The plan becomes work, with records.
+  go:
+  - plan
+  - do
+  - encrypt 140 laptops
+  'on': do
+  m:
+    Clause 8: operation
+    Encrypted: 131 of 140
+- t: 'Check: is it true?'
+  b: 'Clause 9: measure, internal audit, management review. The audit finds 9 laptops in Bo that nobody knew about.'
+  go:
+  - do
+  - check
+  - 9 are missing
+  bad: check
+  m:
+    Clause 9: evaluation
+    Found: 9 laptops
+- t: 'Act: why did it happen?'
+  b: Clause 10. Do not just encrypt the nine. Why were they not on the list? Bo buys its own. So the purchasing process changes.
+  go:
+  - check
+  - act
+  - cause
+  ok: act
+  m:
+    Clause 10: improvement
+    Cause: Bo buys its own
+- t: Round again
+  b: Next year begins with what you have learned. That is the difference between a management system and a project.
+  go:
+  - act
+  - plan
+  - next round
+  - ok
+  ok:
+  - plan
+  - do
+  - check
+  - act
+  m:
+    Round: 2
+- t: What does the certificate say?
+  b: An independent body has checked that this circle turns, for this scope. It does not say that KFL cannot be hacked.
+  'on': check
+  m:
+    Valid for: the scope only
+try:
+- q: Internal audit belongs to which clause?
+  a:
+  - '6'
+  - '8'
+  - '9'
+  c: 2
+  w: Clause 9, performance evaluation. That is Check.
+- q: A supplier shows an ISO 27001 certificate. What do you read first?
+  a:
+  - The logo
+  - The scope
+  c: 1
+  w: Perhaps it covers only the head office and not your data centre.

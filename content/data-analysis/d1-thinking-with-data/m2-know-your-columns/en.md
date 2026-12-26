@@ -30,7 +30,7 @@ Someone averaged the delivery IDs last week. Look at the columns in `deliveries.
 
 Also check **units** (kg, hours, USD), **missing values** (blank ratings mean "not rated", not zero) and **granularity** (one row = one delivery).
 
-**Visual:** the table "Column types" with examples and allowed calculations.
+**Interactive:** Column types. One row, eight columns. With which of them may you calculate?
 
 ## Watch it done
 

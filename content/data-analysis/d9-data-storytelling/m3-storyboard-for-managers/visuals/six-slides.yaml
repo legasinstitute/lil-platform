@@ -1,11 +1,99 @@
-kind: storyboard
-budget_kb: 100
+title: Six slides
+sub: 'A message and a picture for each slide. Read only the messages: do they tell the story?'
+learn:
+- How the four parts of the arc work
+- How message and visual belong together
+- How to test the story
+- How to end
+tables:
+  s:
+    title: Storyboard
+    cols:
+    - Slide
+    - Part
+    - Message
+    - Visual
+    rows:
+    - - 1
+      - Situation
+      - We deliver 43% more than in January, by revenue
+      - line by month
+    - - 2
+      - Complication
+      - Only half of our parcels are on time
+      - 'KPI card: 52%, target 80%'
+    - - 3
+      - Complication
+      - Lagos misses its promise on more than half of city parcels
+      - histogram with the 24-hour line
+    - - 4
+      - Resolution
+      - Nairobi's method gained 7 points in a fair trial
+      - two bars
+    - - 5
+      - Resolution
+      - In Lagos it could work the same way
+      - map of the dispatch steps
+    - - 6
+      - Ask
+      - Please approve a four-week trial in July
+      - one sentence, one date
 steps:
-  - {en: "Situation"}
-  - {en: "Complication"}
-  - {en: "Evidence"}
-  - {en: "Resolution"}
-  - {en: "Cost"}
-  - {en: "Ask"}
-text_alternative: true
-status: to-build
+- t: 'Situation: where are we?'
+  b: Begin with something everyone agrees on. We are growing. Heads nod.
+  'on': 1
+  m:
+    Part: situation
+- t: 'Complication: but'
+  b: Growing and late. This is where the tension comes from. Without a but nobody needs a solution.
+  'on': 2
+  m:
+    Part: complication
+    The but: 52%, not 80%
+- t: One step deeper
+  b: 'Not everywhere the same. The histogram with a line at 24 hours shows it at a glance: more than half lie to the right of it.'
+  'on': 3
+  bars:
+    up to 24 h: 184
+    over 24 h: 310
+  bt: Lagos city parcels
+  bad: over 24 h
+  m:
+    Picture: histogram
+- t: 'Resolution: what works'
+  b: Evidence first and then the idea. A trial with lots and two bars. After that the proposal does not sound like a wish.
+  ok:
+  - 4
+  - 5
+  m:
+    Part: resolution
+- t: Message and picture must agree
+  b: 'Cover the text: does the picture say the same? If you need a second picture, it is a second slide.'
+  'on':
+  - C
+  - D
+  m:
+    For each slide: 1 message and 1 picture
+- t: 'Ask: what do you want?'
+  b: Approve four weeks in July. Leave this slide standing. Do not put a thank-you page behind it.
+  ok: 6
+  m:
+    Part: ask
+- t: The test
+  b: Read only the messages from 1 to 6 aloud. If someone who was not there can retell it, the story holds. Then you build the slides.
+  ok: s!C
+  m:
+    Time for the test: 30 seconds
+try:
+- q: 'Message: ''Delivery times''. What is wrong?'
+  a:
+  - It is a topic and not a message
+  - It is too short
+  c: 0
+  w: 'Say what about them: more than half are over 24 hours.'
+- q: Your slides have no complication. What happens?
+  a:
+  - Nobody sees why something should change
+  - The talk gets shorter
+  c: 0
+  w: Without a problem every solution is a cost.

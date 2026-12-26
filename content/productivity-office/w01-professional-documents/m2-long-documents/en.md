@@ -34,7 +34,7 @@ The inspectors want our driver safety policy on A4 with page numbers and a conte
 
 **Table > Convert > Text to Table** turns separated text into a table: choose the separator (here, commas and semicolons need tidying first; it is often quicker to insert a 3 x 4 table and type).
 
-**Visual:** the annotated example "A policy page" labels page style, header, footer field, TOC and table.
+**Interactive:** A policy page. Eight sections and eight pages. Build the parts that look after themselves.
 
 **Microsoft Office:** Layout > Size, Insert > Page Number, References > Table of Contents, Insert > Table.
 

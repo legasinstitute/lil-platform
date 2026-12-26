@@ -31,7 +31,7 @@ From now on you produce the monthly operations report. Here is February's data (
 
 **Month-to-month comparison**: January total fees were Le 257,571.40. Give the change in Le and per cent: (Feb - Jan) / Jan.
 
-**Visual:** the annotated example "One report, three files" shows how the same numbers flow from the workbook into the memo and slides.
+**Interactive:** One report, three files. The same total stands in the workbook, the memo and the slides. Make sure that it is the same.
 
 ## Lab: course project
 

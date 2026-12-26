@@ -33,7 +33,7 @@ Calc charts are fine too (export as PNG). Optional: Metabase (open source) build
 
 **charts.md**: one line per chart: file name, question it answers, the insight.
 
-**Visual:** the annotated example "A good chart" labelling title, axes, units and highlight.
+**Interactive:** What makes a chart good. The same four bars five times. Each line of code removes a question the reader would have.
 
 ## Watch it done
 

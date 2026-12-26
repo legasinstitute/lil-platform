@@ -32,7 +32,7 @@ Steps in LibreOffice Writer:
 
 Mail merge also makes labels, envelopes and certificates. The data must be clean first: that is why Mission 1 came first.
 
-**Visual:** the step-through "Mail merge" shows data, letter with fields and merged letters.
+**Interactive:** Mail merge. One letter and one table become eight letters, each with its own name and amount.
 
 **Microsoft Office:** Mailings > Start Mail Merge > Letters; Select Recipients; Edit Recipient List > Filter; Finish & Merge.
 

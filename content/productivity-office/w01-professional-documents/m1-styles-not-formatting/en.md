@@ -32,7 +32,7 @@ Rules that work everywhere:
 - Use **list styles** for lists, not typed dashes.
 - Never press Enter twice for space; set spacing in the style.
 
-**Visual:** the before-and-after "Styled memo" shows the same memo with manual formatting and with styles, and the Navigator for each.
+**Interactive:** The styled memo. Mohamed's memo looks fine on paper. Press F5 and one version turns out to be empty.
 
 **Microsoft Office:** the same styles exist in Word (Home > Styles). Files keep their styles when saved as .docx.
 

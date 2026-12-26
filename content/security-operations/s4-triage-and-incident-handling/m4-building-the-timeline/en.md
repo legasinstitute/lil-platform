@@ -45,7 +45,7 @@ SELECT to_timestamp(ts) AT TIME ZONE 'UTC' AS utc_time, "id.orig_h", "id.resp_h"
 FROM read_json_auto('SOC/S4/incident/zeek-conn.jsonl') WHERE "id.resp_h" = '203.0.113.140' ORDER BY ts LIMIT 5;
 ```
 
-**Visual:** the interactive "Six clocks" lines up the six sources on one axis; a toggle shows the firewall rows an hour late before conversion and in place after.
+**Interactive:** Six clocks. The files left at 03:02. The firewall says 04:02. Did it happen twice?
 
 ## Watch it done
 

@@ -32,7 +32,7 @@ Watch for the logic:
 
 Before sending a final version, check no tracked changes remain and turn recording off, or send a clean PDF.
 
-**Visual:** the step-through "Manage Changes" shows the list, one accepted insertion and one rejected deletion.
+**Interactive:** Manage changes. Mr Bah sent the contract back with five changes. One of them would cost KFL dearly.
 
 **Microsoft Office:** Review > Track Changes, Accept/Reject, New Comment and Reply.
 

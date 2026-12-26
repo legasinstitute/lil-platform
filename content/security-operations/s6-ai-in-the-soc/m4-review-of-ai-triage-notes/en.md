@@ -31,7 +31,7 @@ The SOC manager has to decide whether the assistant goes to all analysts. Give h
 
 **Writing with numbers**: say what the sample is (twelve notes is small), give counts, and do not claim more than the sample shows.
 
-**Visual:** the chart "Pilot results" shows the twelve notes coloured by error type, with dangerous errors outlined.
+**Interactive:** Pilot results. Twelve notes, five accurate, four dangerous. What do you recommend, and how sure can you be?
 
 ## Watch it done
 

@@ -37,7 +37,7 @@ Stop when a pivot finds nothing new. Record each item with its **evidence**.
 
 **Eradication and recovery**: remove the attacker's tools and persistence; **reset every credential that was exposed** (an LSASS dump exposes anything that logged on to that machine; if domain-admin-equivalent credentials were exposed, plan a double reset of the krbtgt account, done carefully); patch or fix the entry point (MFA push without number matching); restore from known-good backups; monitor closely for return.
 
-**Visual:** the 3D model "Freetown incident path" shows the VPN, FNA-FIN-02, FNA-FS01, FNA-APP01 and the external server, with the attacker's path lit in order and the nightly backup path shown in grey for contrast.
+**Interactive:** The path through Freetown. Begin with one account and follow it. Beside the real path runs a nightly backup that looks nearly the same.
 
 ## Watch it done
 

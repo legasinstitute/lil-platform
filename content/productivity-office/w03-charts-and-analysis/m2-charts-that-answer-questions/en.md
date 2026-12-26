@@ -35,7 +35,7 @@ I want two charts: one that shows which routes bring in the most money, and one 
 
 **Daily totals** first: make a pivot with date as rows and Sum of parcels, then chart that.
 
-**Visual:** the decision diagram "Which chart?" maps questions to chart types.
+**Interactive:** Which chart?. Four questions about the same January. Each one needs a different picture.
 
 **Microsoft Office:** Insert > Recommended Charts; Chart Elements (+) for titles.
 

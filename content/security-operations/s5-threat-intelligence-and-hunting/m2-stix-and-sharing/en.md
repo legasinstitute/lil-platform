@@ -60,7 +60,7 @@ STIX 2.1 publishes fixed IDs for TLP 1.0 markings; TLP 2.0 markings are publishe
 
 **Generating IDs**: `python -c "import uuid; print(uuid.uuid4())"`.
 
-**Visual:** the graph "GRAIN TIDE in STIX" draws the actor in the middle, indicators linked by `indicates`, techniques by `uses`, and a sighting from KFL.
+**Interactive:** GRAIN TIDE in STIX. A PDF can be read by people. STIX can be read by machines. Build the graph object by object.
 
 ## Watch it done
 

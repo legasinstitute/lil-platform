@@ -1,10 +1,131 @@
-kind: step-through
-budget_kb: 100
+title: Four leads, one story?
+sub: A beacon, an upload, a DNS tunnel and a scanner. Which of them belong together, and how do you know?
+learn:
+- What TLS reveals
+- How a fingerprint links two cases
+- How to separate fact from inference
+- When you must not connect
+nodes:
+  bea: clock beacon
+  up: cloud 2.1 GB upload
+  dns: book DNS tunnel
+  scan: search scanner
+  hr: laptop HR laptop
+  acc: laptop NBO-ACC-02
+  los: laptop laptop in Lagos
+links:
+- - hr
+  - bea
+- - hr
+  - up
+- - acc
+  - dns
+- - los
+  - bea
+tables:
+  f:
+    title: Findings
+    cols:
+    - Finding
+    - Fact
+    - Inference
+    - Confidence
+    rows:
+    - - Beacon
+      - every 60 s, 7 nights
+      - HR laptop is infected
+      - high
+    - - Upload
+      - 2.1 GB to the same address
+      - data was stolen
+      - high
+    - - DNS tunnel
+      - 12,014 questions, other device
+      - same attacker
+      - low
+    - - Scanner
+      - port scan from the internet
+      - no connection
+      - high
 steps:
-  - {en: "Lead 1: beacon from HR-03 (high confidence)."}
-  - {en: "Lead 2: 1.9 GB upload to the same server (linked, high)."}
-  - {en: "Lead 3: DNS tunnel from ACC-02 (separate host; link unproven)."}
-  - {en: "Lead 4: scanner = authorised IT scan (not malicious)."}
-  - {en: "One story, with confidence for each link."}
-text_alternative: true
-status: to-build
+- t: What a certificate says
+  b: Issued ten days ago for cloudsync-kfl.example, a name that only looks like ours. Encrypted traffic, but the certificate was shown at the door.
+  'on': bea
+  m:
+    Certificate: 10 days old
+    Name: looks like KFL
+- t: 'Proven: beacon and upload'
+  b: Same laptop, same address, the upload in the middle of a series of beacons. Two findings and one story.
+  go:
+  - - hr
+    - bea
+    - every 60 s
+  - - hr
+    - up
+    - 2.1 GB
+  bad:
+  - hr
+  - bea
+  - up
+  m:
+    Link: device and address
+    Confidence: high
+- t: The same handwriting in Lagos
+  b: JA3 is a fingerprint of how a program greets. The same one appears from a laptop in Lagos, to another address. He can change addresses easily. His program, not so easily.
+  go:
+  - los
+  - bea
+  - same JA3
+  bad:
+  - los
+  - bea
+  m:
+    New lead: 1 laptop in Lagos
+    Confidence: medium
+- t: And the DNS tunnel?
+  b: 'Other device, other domain, another day. It is tempting to say: the same man. There is no evidence for it. Write down that you do not know.'
+  go:
+  - acc
+  - dns
+  - 12,014 questions
+  'on': dns
+  bad: acc
+  m:
+    Link: none proven
+    Confidence: low
+- t: The scanner belongs to nobody
+  b: It scans the whole internet every day. It was there at the time and has nothing to do with it. Say that too, so that nobody follows it.
+  ok: scan
+  m:
+    Scanner: not connected
+- t: Fact and inference in two columns
+  b: The host connects every 60 seconds is a fact. The host is infected is an inference. If you mix them, one wrong guess spoils the whole note.
+  'on':
+  - f!B
+  - f!C
+  m:
+    Fact: can be looked up
+    Inference: needs a confidence level
+- t: The note
+  b: Summary in plain words, sources with gaps, findings, timeline in UTC, indicators, what belongs together and what does not, recommendations, queries. Two to four pages.
+  ok:
+  - f!1
+  - f!2
+  - f!4
+  'on': f!3
+  m:
+    Pages: 2 to 4
+    Reader first: the summary
+try:
+- q: Two events happened in the same night. Is that a link?
+  a:
+  - 'Yes'
+  - No, only a coincidence in time so far
+  c: 1
+  w: 'You need something in common: device, account, address, fingerprint.'
+- q: Confidence low. Should it be in the note?
+  a:
+  - Yes, marked as low
+  - No, leave it out
+  c: 0
+  w: Others may have the missing piece.

@@ -34,7 +34,7 @@ CREATE TABLE orders (
 ```
 In SQLite turn on enforcement with `PRAGMA foreign_keys = ON;`.
 
-**Visual:** the before-after "Flat to normalised" showing one table becoming four.
+**Interactive:** From flat to normalised. Mrs Koroma moves house. In the flat table you must find her in seven places.
 
 ## Watch it done
 

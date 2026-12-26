@@ -1,9 +1,71 @@
-kind: annotated-example
-budget_kb: 100
+title: A good report page
+sub: 'Three readers: the CEO with two minutes, the lawyer with questions, and yourself in a year.'
+learn:
+- What the first half page holds
+- How to word what is certain and what is not
+- How to measure the impact
+- How to write without blame
+docs:
+  p:
+    title: Incident report FNA-2027-08
+    lines:
+    - SUMMARY  On 10 August an attacker used a colleague's account and copied 1.8 GB of finance files. The attack is over. Three things must change.
+    - CONFIRMED  1.8 GB went to 203.0.113.140 between 03:02 and 03:41 (firewall, Zeek).
+    - ASSESSED  The password was probably stolen by phishing. We found no email.
+    - UNKNOWN  Whether the files were passed on
+    - ROOT CAUSE  MFA could be approved with one tap. svc-backup could sign in from any computer. No alarm for rclone.
+    - IMPACT  412 suppliers with bank details, 3 hosts, 9 hours of work lost. DPO informed 05:10.
+    - RECOMMENDATION 1  Number matching for MFA. Head of IT, 2 days. Would have stopped this attack.
 steps:
-  - {en: "Executive summary: plain words, impact, status."}
-  - {en: "Evidence citations next to claims."}
-  - {en: "Confirmed vs assessed wording."}
-  - {en: "Recommendations with owner and effort."}
-text_alternative: true
-status: to-build
+- t: The first half page
+  b: What happened, how bad, is it over, what must change. The CEO reads this and nothing else, so it must stand by itself.
+  ok: 1
+  m:
+    Reader: CEO, 2 minutes
+- t: Confirmed
+  b: With source. Two systems show the same number. You could swear to it.
+  ok: 2
+  m:
+    Word: confirmed
+    Needs: a source
+- t: Assessed
+  b: Probably, and why. Also what is missing. The lawyer will build on this sentence, so do not make it stronger than it is.
+  'on': 3
+  m:
+    Word: assessed
+    Needs: a reason
+- t: Unknown
+  b: Write down what you do not know. It hurts for a minute and saves your credibility for years.
+  'on': 4
+  m:
+    Word: unknown
+- t: Causes and not culprits
+  b: A colleague pressed approve after 23 prompts in the middle of the night. Not she is the cause, but a system that allows 23 prompts and one tap.
+  bad: 5
+  m:
+    Ask: which control failed?
+- t: Measured
+  b: 1.8 GB is the sum of the bytes in the firewall log and not a feeling. 412 suppliers are counted. The numbers decide whom KFL must inform.
+  'on': 6
+  m:
+    Bytes: added up
+    People: 412, counted
+- t: What changes on Monday?
+  b: Each recommendation with owner, effort and what it would have prevented. The quick one with the large effect stands first.
+  ok: 7
+  m:
+    Owner: Head of IT
+    Effort: 2 days
+try:
+- q: '''The attacker obviously wanted to sell the data.'' What is wrong?'
+  a:
+  - Nothing
+  - It is a guess that sounds like a fact
+  c: 1
+  w: Either evidence or the word unknown.
+- q: Which cause can be repaired?
+  a:
+  - An employee was careless
+  - MFA could be approved without entering a number
+  c: 1
+  w: People get tired. Systems can be changed.

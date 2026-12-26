@@ -1,9 +1,108 @@
-kind: board
-budget_kb: 100
+title: A week on the desk
+sub: Ama is in Lagos and fifteen tickets are waiting. Sort first and then work.
+learn:
+- Which tickets cannot wait
+- Who owns what
+- What escalation does not mean
+- How to write an action
+tables:
+  q:
+    title: The queue
+    cols:
+    - Ticket
+    - What happened
+    - Priority
+    - Escalate to
+    rows:
+    - - C07
+      - New mouse for Kojo
+      - P4
+      - none
+    - - C01
+      - Strange email to 40 staff, 3 have clicked
+      - P1
+      - security
+    - - C11
+      - Leaver today
+      - P2
+      - none
+    - - C14
+      - Internet down for the office
+      - P1
+      - isp
+    - - C09
+      - Phone lost on the bus
+      - P1
+      - security
+    - - C05
+      - Printer prints faded
+      - P3
+      - none
 steps:
-  - {en: "P1: C01, C05, C14, C19"}
-  - {en: "P2 next"}
-  - {en: "Escalated: isp, vendor, network, security"}
-  - {en: "Done today"}
-text_alternative: true
-status: to-build
+- t: Not from top to bottom
+  b: The first ticket is a mouse. Whoever begins there finds out after an hour that three people have given away their passwords.
+  bad: q!1
+  m:
+    Order in the queue: by arrival
+- t: Read all of them
+  b: Five minutes for fifteen tickets. Type, impact, urgency. Then the order is different.
+  'on': C
+  m:
+    Time: 5 minutes
+- t: C01 and C09 first
+  b: Security first. Reset three passwords, end the sessions, call the SOC. Lock and wipe the phone. Every minute counts.
+  bad:
+  - 2
+  - 5
+  m:
+    Clock: 08:10
+    Escalated: security
+- t: C14 as well
+  b: You cannot repair the provider's line. Report it with the circuit number, and tell the office when you will write next.
+  bad: 4
+  ok:
+  - 2
+  - 5
+  m:
+    Clock: 08:25
+    Escalated: provider
+- t: Escalated is not finished
+  b: The provider repairs the line and you still answer the people. Updates at 09:00 and 10:00, also if nothing is new.
+  'on': 4
+  ok:
+  - 2
+  - 5
+  m:
+    Repair: provider
+    Users: you
+- t: The leaver is today
+  b: Quiet and easy to forget. The account must be off when he goes at 17:00. Set an alarm.
+  'on': 3
+  ok:
+  - 2
+  - 4
+  - 5
+  m:
+    C11: 17:00 today
+- t: Actions for somebody on a phone
+  b: 'Not: looked at it. But: 3 passwords reset 08:20, sessions ended, SOC ref 551, next check 11:00. Ama can carry on from there.'
+  ok:
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Action: done, when, next step
+try:
+- q: You have passed a ticket to the vendor. Who tells the user?
+  a:
+  - The vendor
+  - You
+  c: 1
+  w: The user knows the desk and not the vendor.
+- q: Two P1s at once. Which first?
+  a:
+  - Three stolen passwords
+  - Slow internet in one office
+  c: 0
+  w: The damage grows by the minute and spreads.

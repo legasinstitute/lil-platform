@@ -1,11 +1,73 @@
-kind: annotated-example
-budget_kb: 100
+title: A plan on one page
+sub: Write six short sections before you open the data. They save you from three arguments later.
+learn:
+- What the six sections are
+- Why definitions come first
+- How to name risks
+- What to agree before starting
+docs:
+  p:
+    title: 'Plan: late deliveries, January to June 2027'
+    lines:
+    - QUESTION  Which offices miss their promise most often, and why?
+    - 'STAKEHOLDERS  Asks: operations. Decides: CEO. Affected: drivers'
+    - DATA  deliveries, customers, drivers. 1 row = 1 delivery. Ratings partly blank
+    - METRICS  On time = delivered and actual_hours <= promised_hours. Rate = on time / delivered. Returned parcels are reported separately.
+    - METHOD  SQL for counts, Python for charts. Compare office, route, driver, month
+    - RISKS  Offices have different routes. Small groups. Customer names stay out.
 steps:
-  - {en: "Question"}
-  - {en: "Stakeholders"}
-  - {en: "Data"}
-  - {en: "Metrics"}
-  - {en: "Method"}
-  - {en: "Risks"}
-text_alternative: true
-status: to-build
+- t: One question
+  b: And two or three smaller ones at most. If you have seven, you have no question yet.
+  'on': 1
+  m:
+    Section: 1 of 6
+- t: Who is behind it?
+  b: The one who asks is not always the one who decides. And the drivers will want to know how they were measured.
+  'on': 2
+  m:
+    Section: 2 of 6
+- t: What is there?
+  b: Tables, period, what a row is, and what is missing. You often find here that the question cannot be answered at all. Good to know today.
+  'on': 3
+  m:
+    Section: 3 of 6
+- t: The most important line
+  b: What does on time mean? Are returned parcels in the denominator? Two people with two definitions get two numbers and argue for an hour.
+  ok: 4
+  m:
+    Section: 4 of 6
+    Agreed with: Mariama
+- t: How?
+  b: Tools and comparisons in short. Another analyst should be able to do it with this.
+  'on': 5
+  m:
+    Section: 5 of 6
+- t: What could mislead us?
+  b: Freetown has more city routes than Accra. If you compare only the total, you blame people for their map. Write it down now and you will think of it later.
+  bad: 6
+  m:
+    Section: 6 of 6
+- t: Let her read it
+  b: Ten minutes with Mariama before you begin. Changing a sentence is cheaper than changing an analysis.
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  m:
+    Changes: 1 definition
+try:
+- q: Which metric is defined well enough?
+  a:
+  - Good delivery rate
+  - Delivered within promised_hours, divided by all delivered
+  c: 1
+  w: Two people would get the same number from it.
+- q: You find on day three that ratings are missing for one office. Where should that have been?
+  a:
+  - Under data
+  - Under stakeholders
+  c: 0
+  w: Known gaps belong there.

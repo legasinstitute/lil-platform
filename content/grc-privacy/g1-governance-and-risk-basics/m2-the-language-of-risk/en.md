@@ -30,7 +30,7 @@ Managers sent risk ideas mixing threats, weaknesses and controls. Classify the s
 
 **Likelihood and impact** are rated later (G4). **Risk appetite** is how much risk the board accepts to reach its goals; **tolerance** is the acceptable variation around it.
 
-**Visual:** the annotated example "A risk statement" labels threat, vulnerability and impact in one sentence.
+**Interactive:** A risk statement. 'Ransomware' is not a risk. Add two parts and it becomes one the board can decide on.
 
 ## Watch it done
 

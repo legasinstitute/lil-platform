@@ -1,10 +1,102 @@
-kind: step-through
-budget_kb: 100
+title: Counting attackers
+sub: 12,000 lines in auth.log. Build one command, piece by piece, until the attacker stands on top.
+learn:
+- What grep filters
+- What awk picks out
+- How sort and uniq count
+- How to respond
+docs:
+  c:
+    title: The command grows
+    mono: true
+    lines:
+    - grep 'Failed password' /var/log/auth.log
+    - '  | awk ''{print $(NF-3)}'''
+    - '  | sort'
+    - '  | uniq -c'
+    - '  | sort -rn | head -3'
+  o:
+    title: Output
+    mono: true
+    lines:
+    - Failed password for invalid user admin from 203.0.113.44 port 50122 ssh2
+    - 203.0.113.44
+    - 198.51.100.7
+    - 203.0.113.44
+    - '   812 203.0.113.44'
+    - '    31 198.51.100.7'
+    - '     4 10.20.0.121'
 steps:
-  - {en: "grep 'Failed password'"}
-  - {en: "awk: take the IP"}
-  - {en: "sort"}
-  - {en: "uniq -c"}
-  - {en: "sort -nr"}
-text_alternative: true
-status: to-build
+- t: Only the failures
+  b: grep keeps the lines with these words. 12,000 become 847. In each there is an address.
+  'on':
+  - c!1
+  - o!1
+  m:
+    Lines: '847'
+- t: Only the address
+  b: awk splits each line into words. NF is the last one. Three before that stands the address.
+  'on':
+  - c!2
+  - o!2
+  - o!3
+  - o!4
+  m:
+    From each line: 1 word
+- t: Put the same ones together
+  b: uniq only sees neighbours. So sort first. If you forget this, your counts are wrong and there is no message.
+  'on': c!3
+  m:
+    Needed for: uniq
+- t: Count
+  b: uniq -c writes how often in front of each address.
+  'on':
+  - c!4
+  - o!5
+  - o!6
+  - o!7
+  m:
+    Addresses: '3'
+- t: The largest on top
+  b: sort -rn sorts by number, backwards. 812 attempts from one address, for a user admin that KFL does not have.
+  bad:
+  - c!5
+  - o!5
+  bars:
+    203.0.113.44: 812
+    198.51.100.7: 31
+    10.20.0.121: 4
+  bt: Failed sign-ins
+  m:
+    Top: 203.0.113.44
+- t: And our own?
+  b: 10.20.0.121 is inside our network, four times. Somebody forgot a password. Not every failure is an attack.
+  ok:
+  - o!7
+  - 10.20.0.121
+  bad: 203.0.113.44
+  bars:
+    203.0.113.44: 812
+    198.51.100.7: 31
+    10.20.0.121: 4
+  bt: Failed sign-ins
+  m:
+    Internal: 4 attempts
+- t: What you do
+  b: Close port 22 to the internet, allow keys instead of passwords, install fail2ban, tell security. And look with 'Accepted' whether one attempt succeeded.
+  ok: c!1
+  m:
+    Most urgent: was any one accepted?
+try:
+- q: What does uniq -c do without sort in front?
+  a:
+  - The same
+  - It counts only neighbours and gives several entries
+  c: 1
+  w: The three addresses in the example would give three lines with 1.
+- q: The log says that the kernel killed soffice.bin. What was missing?
+  a:
+  - Memory
+  - Disk space
+  c: 0
+  w: Out of memory. The kernel ends the largest program to save the rest.

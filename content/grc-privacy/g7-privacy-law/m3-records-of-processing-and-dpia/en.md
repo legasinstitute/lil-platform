@@ -26,7 +26,7 @@ Regulators can ask for our records of processing at any time, and the new driver
 
 The driver-tracking app collects drivers' GPS location during shifts. Think about drivers' privacy outside work hours, who sees the data, how long it is kept, and less intrusive options.
 
-**Visual:** the annotated example "DPIA risk table" with risk, likelihood, severity and measure.
+**Interactive:** The risk table of a DPIA. KFL wants to see its drivers on a map. Before the app starts, ask what it does to the drivers.
 
 ## Watch it done
 

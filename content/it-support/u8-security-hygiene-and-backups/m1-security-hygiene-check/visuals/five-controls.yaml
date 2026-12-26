@@ -1,10 +1,114 @@
-kind: checklist
-budget_kb: 100
+title: Five basic controls
+sub: Four PCs, five checks. Then decide what you fix before lunch.
+learn:
+- Which five controls count
+- How to check them
+- What to fix first
+- When to keep your hands off
+tables:
+  c:
+    title: Hygiene check
+    cols:
+    - PC
+    - Antivirus
+    - Firewall
+    - Last update
+    - User is admin
+    - Encrypted
+    rows:
+    - - ACC-01
+      - 'on'
+      - 'on'
+      - 6 days
+      - 'no'
+      - 'yes'
+    - - ACC-02
+      - 'off'
+      - 'on'
+      - 51 days
+      - 'yes'
+      - 'no'
+    - - ACC-03
+      - 'on'
+      - 'off'
+      - 6 days
+      - 'no'
+      - 'no'
+    - - ACC-04
+      - 'on'
+      - 'on'
+      - 88 days
+      - 'yes'
+      - 'yes'
 steps:
-  - {en: "Antivirus on"}
-  - {en: "Firewall on"}
-  - {en: "Updated in 30 days"}
-  - {en: "No local admin"}
-  - {en: "Disk encrypted"}
-text_alternative: true
-status: to-build
+- t: Antivirus
+  b: Defender comes with Windows and is good enough if it is on. On ACC-02 somebody switched it off because a program asked for it.
+  'on': c!B
+  bad: c!B2
+  m:
+    Check: Windows Security
+    Finding: av_off
+- t: Firewall
+  b: It must be on for all three profiles, also in the office. If one PC is infected, it is the wall that protects its neighbours.
+  'on': c!C
+  bad: c!C3
+  m:
+    Check: Get-NetFirewallProfile
+    Finding: firewall_off
+- t: Updates
+  b: 51 and 88 days. Attacks for these holes can be found on the internet, ready to use.
+  'on': c!D
+  bad:
+  - c!D2
+  - c!D4
+  m:
+    Limit: 30 days
+    Finding: updates_overdue
+- t: Administrator
+  b: If the user may do everything, so may the malware she opens. Take the right away and offer a quick way to have things installed.
+  'on': c!E
+  bad:
+  - c!E2
+  - c!E4
+  m:
+    Check: net localgroup Administrators
+    Finding: local_admin
+- t: Encryption
+  b: It only matters when the device is gone, and then it is too late. Store the recovery key centrally before you switch it on.
+  'on': c!F
+  bad:
+  - c!F2
+  - c!F3
+  m:
+    Check: manage-bde -status
+    Finding: no_encryption
+- t: What comes first?
+  b: What is attacked most and fixed fastest. Antivirus and firewall take a minute. Updates tonight. Then the rights. Encryption needs planning for the keys.
+  bad: 2
+  'on':
+  - 3
+  - 4
+  ok: 1
+  m:
+    Now: antivirus, firewall
+    Tonight: updates
+    This week: rights, encryption
+- t: If something is already wrong
+  b: A pop-up asks for the password, files have strange names. Pull the network cable, leave the PC on, call security. Do not clean it. You would destroy evidence.
+  bad: 2
+  m:
+    Do: isolate, report
+    Do not: clean, switch off
+try:
+- q: You have ten minutes with ACC-02. What do you do?
+  a:
+  - Start encryption
+  - Turn antivirus on and start the updates
+  c: 1
+  w: Both close doors that are used every day.
+- q: Where does the recovery key go?
+  a:
+  - On a note under the laptop
+  - In the management system
+  c: 1
+  w: Under the laptop the thief gets it as well.

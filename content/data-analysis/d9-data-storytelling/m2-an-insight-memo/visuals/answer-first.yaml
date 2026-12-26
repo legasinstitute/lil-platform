@@ -1,10 +1,102 @@
-kind: pyramid
-budget_kb: 100
+title: Answer first
+sub: You found it on page nine. Mariama reads only the first two lines. Turn it round.
+learn:
+- What the pyramid principle is
+- What each section does
+- How many findings are enough
+- How to make a recommendation
+docs:
+  a:
+    title: As you worked
+    look: poor
+    lines:
+    - First I loaded the data and cleaned it.
+    - Then I calculated the rates by month.
+    - After that I looked at routes and drivers.
+    - '...'
+    - It turned out that Lagos is late most often.
+  b:
+    title: As she reads
+    look: good
+    lines:
+    - HEADLINE  Lagos is late on more than half of its deliveries. Nairobi's dispatch method could close much of the gap.
+    - CONTEXT  We promise 80% on time and reach 52%.
+    - FINDING 1  Lagos is behind on city and on regional routes.
+    - FINDING 2  Weight plays no part (r = 0.05).
+    - FINDING 3  The trial in Nairobi gained 7 points.
+    - RECOMMENDATION  Trial in Lagos in July. Head of Operations, by 1 July
+    - NEXT  Weekly on-time rate, A/B test over four weeks
 steps:
-  - {en: "Headline"}
-  - {en: "Finding 1"}
-  - {en: "Finding 2"}
-  - {en: "Finding 3"}
-  - {en: "Recommendation"}
-text_alternative: true
-status: to-build
+- t: The story of your week
+  b: First, then, after that. It is how you lived it. She has to walk the whole way with you and may not arrive.
+  show: a
+  bad:
+  - 1
+  - 2
+  - 3
+  m:
+    The answer is on: page 9
+- t: Turn it round
+  b: The last line becomes the first. If she stops reading now, she knows what matters.
+  show:
+  - a
+  - b
+  ok:
+  - b!1
+  'on': a!5
+  m:
+    The answer is on: line 1
+- t: Why now?
+  b: One sentence. The promise is 80 and the truth is 52. Without this gap the headline is only interesting.
+  show: b
+  'on': 2
+  m:
+    Promise: 80%
+    Reached: 52%
+- t: Three to five reasons
+  b: Each with a number and a comparison. Each holds up the headline. What holds up nothing goes into the appendix.
+  show: b
+  'on':
+  - 3
+  - 4
+  - 5
+  m:
+    Findings: '3'
+- t: Say what was not the cause
+  b: Weight plays no part. That saves the depot a discussion, and shows that you looked at it.
+  show: b
+  ok: 4
+  m:
+    Ruled out: weight
+- t: Who, what, by when
+  b: 'Not: Lagos should improve. A trial, a responsible person, a date.'
+  show: b
+  ok: 6
+  m:
+    Decision by: 1 July
+- t: One page
+  b: 'Details in a separate file. Read only the capitals and the first sentences: is the story complete? Then send it.'
+  show: b
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  m:
+    Length: 1 page
+try:
+- q: What comes first?
+  a:
+  - The method
+  - The main result
+  c: 1
+  w: Those who doubt it read on to the method.
+- q: You have 11 findings. What do you do?
+  a:
+  - List them all
+  - Choose the 3 to 5 that support the headline
+  c: 1
+  w: Eleven findings are none.

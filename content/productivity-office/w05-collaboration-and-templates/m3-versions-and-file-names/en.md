@@ -35,7 +35,7 @@ The shared drive has six copies of the ops report: "FINAL", "final (2)", "FINAL 
 
 **Version history**: LibreOffice can keep versions inside a file (File > Versions) and cloud drives keep history, but a clear name and folder rule still matter when files are emailed.
 
-**Visual:** the before-after "Shared drive" shows the six messy names and the clean folders.
+**Interactive:** The shared drive. Six files are called 'ops report'. Mariama wants the approved one in two minutes.
 
 ## Watch it done
 

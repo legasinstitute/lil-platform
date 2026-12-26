@@ -1,8 +1,118 @@
-kind: interactive
-budget_kb: 100
+title: The Pyramid of Pain
+sub: 'A report about GRAIN TIDE. Six finds: which will still help KFL in three months?'
+learn:
+- How much each kind of indicator hurts the attacker
+- How long it stays useful
+- How to grade a source
+- What TLP allows
+max: 180
+unit: ' days'
+tables:
+  g:
+    title: From the report
+    cols:
+    - Level
+    - GRAIN TIDE
+    - To change it takes him
+    rows:
+    - - Behaviour (TTP)
+      - scheduled task runs rundll32 from AppData
+      - months
+    - - Tool
+      - own DLL loader
+      - weeks
+    - - Trace
+      - folder name ParcelLabel
+      - days
+    - - Domain
+      - cdn-update.test
+      - hours
+    - - IP address
+      - 198.51.100.77
+      - minutes
+    - - Hash
+      - 4be17c...d0
+      - seconds
 steps:
-  - {en: "Six levels: hashes, IPs, domains, artefacts, tools, TTPs."}
-  - {en: "Drag GRAIN TIDE items onto levels."}
-  - {en: "Show typical useful lifetime per level."}
-text_alternative: true
-status: to-build
+- t: Begin at the bottom
+  b: The hash of a file. If he changes a single byte, it is another. Good for a quick search in the past, nearly useless for tomorrow.
+  bad: 6
+  bars:
+    Hash: 1
+  bt: Useful for about
+  m:
+    Costs him: seconds
+- t: Address and domain
+  b: A new server takes minutes, a new domain hours. Search for them now, and give them an expiry date.
+  'on':
+  - 4
+  - 5
+  bars:
+    Hash: 1
+    IP: 7
+    Domain: 30
+  bt: Useful for about
+  m:
+    Costs him: minutes to hours
+- t: Traces and tools
+  b: Folder names, his own loader. He has to reprogram something. That annoys him.
+  'on':
+  - 2
+  - 3
+  bars:
+    Hash: 1
+    IP: 7
+    Domain: 30
+    Trace: 60
+    Tool: 120
+  bt: Useful for about
+  m:
+    Costs him: days to weeks
+- t: At the top is behaviour
+  b: He always starts rundll32 through a scheduled task from AppData. If you detect that, he has to change how he works. It hurts, and few do it.
+  ok: 1
+  bars:
+    Hash: 1
+    IP: 7
+    Domain: 30
+    Trace: 60
+    Tool: 120
+    Behaviour: 180
+  bt: Useful for about
+  m:
+    Costs him: months
+    For KFL: write a rule
+- t: How far do you believe it?
+  b: 'B2: the source is usually reliable (B) and the statement is probably true (2). The letter is about the source and the number about this one piece of news.'
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Source: B
+    Statement: '2'
+- t: The trap
+  b: '192.0.2.150 is marked low: shared hosting. 400 harmless sites live there. Whoever blocks it blocks a hospital as well.'
+  bad: 5
+  m:
+    Block it?: no, only watch
+- t: May you pass it on?
+  b: 'TLP:AMBER: within KFL and to clients who need it. RED: only the people in the room. GREEN: the community. CLEAR: everyone. Look before you forward.'
+  'on': g!B
+  m:
+    TLP: AMBER
+    May go to: KFL, and clients who need it
+try:
+- q: Which detection will still work after GRAIN TIDE has changed servers?
+  a:
+  - Block the IP
+  - A rule for rundll32 from AppData through a task
+  c: 1
+  w: Servers are cheap. Habits are expensive.
+- q: A report is TLP:RED. May you put it into the team's wiki?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: Only the named recipients may have it.

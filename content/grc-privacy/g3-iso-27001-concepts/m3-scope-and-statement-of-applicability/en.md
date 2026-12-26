@@ -26,7 +26,7 @@ If we go for certification, the auditor will start with our scope and SoA. Draft
 
 Write controls in your own words (for example "A.8.13-style: backup of information" is fine as a reference; do not copy the standard's text).
 
-**Visual:** the annotated example "SoA row" labels control, applicable, justification and status.
+**Interactive:** A row in the SoA. Yes, no, why, how far. Four small fields in which auditors find the most.
 
 ## Watch it done
 

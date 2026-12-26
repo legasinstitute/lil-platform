@@ -37,7 +37,7 @@ cv = st.pstdev(iv) / st.mean(iv)          # lower = more regular
 
 **Legitimate periodic traffic**: OS and antivirus updates, NTP, chat and email clients, monitoring agents, cloud sync. Rule them out with an allowlist of known services, the process (from EDR/Sysmon), the domain's age and reputation, and whether many hosts show the same pattern (one host is more suspicious than all hosts).
 
-**Visual:** the linked view "Beacon timing chart" plots connection times for a destination as dots on a timeline and as a histogram of intervals; switch between the HR laptop, Teams, and Windows Update and see their shapes.
+**Interactive:** The beacon timing chart. A person clicks as she likes. A program looks at the clock. Measure the gaps and you can tell them apart.
 
 ## Watch it done
 

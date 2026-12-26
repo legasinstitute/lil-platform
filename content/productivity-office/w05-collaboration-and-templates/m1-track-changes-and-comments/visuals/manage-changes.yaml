@@ -1,10 +1,126 @@
-kind: step-through
-budget_kb: 100
+title: Manage changes
+sub: Mr Bah sent the contract back with five changes. One of them would cost KFL dearly.
+learn:
+- What accept and reject do
+- Why a deletion is the wrong way round
+- When to comment instead
+- What to check before signing
+tables:
+  c:
+    title: Five changes by Alhaji Bah
+    cols:
+    - 'No'
+    - Type
+    - Text
+    - KFL's answer
+    rows:
+    - - 1
+      - inserted
+      - Tuesday and Friday
+      - accept
+    - - 2
+      - deleted
+      - KFL takes no responsibility for loss
+      - accept
+    - - 3
+      - inserted
+      - may cancel without notice
+      - reject
+    - - 4
+      - inserted
+      - payment within 30 days
+      - accept
+    - - 5
+      - deleted
+      - The law of Sierra Leone applies
+      - reject
+docs:
+  k:
+    title: Comment to no 3
+    lines:
+    - 'Mohamed: We plan trucks four weeks ahead. Could we agree on 30 days'' notice?'
+    - 'Alhaji Bah: 30 days is fine.'
 steps:
-  - {en: "Open Manage Changes"}
-  - {en: "Read change and author"}
-  - {en: "Accept insertion"}
-  - {en: "Reject deletion"}
-  - {en: "Reply to comment"}
-text_alternative: true
-status: to-build
+- t: Everything is recorded
+  b: Insertions are underlined and deletions struck through, each with a name and a time. Nothing is final until somebody decides.
+  show: c
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Open: '5'
+- t: Accept an insertion
+  b: The new text becomes part of the contract. Tuesday and Friday suits KFL.
+  show: c
+  ok: 1
+  m:
+    Accept an insertion: text stays
+    Open: '4'
+- t: Now think twice
+  b: If you accept a deletion, the text disappears. If you reject it, the text comes back. Here KFL accepts, because the sentence was unfair to the customer.
+  show: c
+  ok:
+  - 1
+  - 2
+  'on': 2
+  m:
+    Accept a deletion: text goes
+    Open: '3'
+- t: The dangerous one
+  b: May cancel without notice. Four words, and KFL is left with empty trucks. Reject, and explain why.
+  show: c
+  bad: 3
+  ok:
+  - 1
+  - 2
+  m:
+    Reject an insertion: text goes
+    Open: '2'
+- t: Ask in a comment
+  b: A comment changes nothing in the text. Mohamed gives his reason and makes an offer. The answer comes in the same thread.
+  show:
+  - c
+  - k
+  'on': k
+  bad: c!3
+  m:
+    Agreed: 30 days' notice
+- t: Never Accept All
+  b: Number 5 would have removed the law that applies. With one click on Accept All, nobody would have noticed until there was a dispute.
+  show: c
+  bad:
+  - 3
+  - 5
+  ok:
+  - 1
+  - 2
+  - 4
+  m:
+    Accepted: '3'
+    Rejected: '2'
+- t: Before you sign
+  b: Is the list empty? Is recording off? Then send a clean PDF. Otherwise the other side can read your drafts.
+  show: c
+  ok:
+  - 1
+  - 2
+  - 4
+  m:
+    Open: '0'
+    Send as: clean PDF
+try:
+- q: Someone deleted a sentence you need. How do you get it back?
+  a:
+  - Accept the change
+  - Reject the change
+  c: 1
+  w: You reject the deletion and the sentence stays.
+- q: You do not understand a clause. What do you do?
+  a:
+  - Delete it
+  - Add a comment and ask
+  c: 1
+  w: A question does not change the contract.

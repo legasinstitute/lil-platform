@@ -40,7 +40,7 @@ Good articles: a title in the user's words, steps someone else has tested, scree
 - **Escalation**: when and to whom. Functional escalation (to a specialist team, for example network or the system vendor) and hierarchical escalation (to the manager, for P1s or breaches).
 - **Handover**: what to write in a ticket before your shift ends.
 
-**Visual:** the annotated example "A KB article" labels each part of KB-001.
+**Interactive:** A KB article. 'Printer jams on every page' came three times this month. Write it down once and well.
 
 ## Watch it done
 

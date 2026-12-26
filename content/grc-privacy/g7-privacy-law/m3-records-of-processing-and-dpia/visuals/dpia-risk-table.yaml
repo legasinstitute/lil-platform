@@ -1,10 +1,118 @@
-kind: annotated-example
-budget_kb: 100
+title: The risk table of a DPIA
+sub: KFL wants to see its drivers on a map. Before the app starts, ask what it does to the drivers.
+learn:
+- When a DPIA is needed
+- How to test necessity
+- How to describe a risk to people
+- Which measures really help
+tables:
+  r:
+    title: 'DPIA: driver tracking'
+    cols:
+    - Risk to the drivers
+    - Likelihood
+    - Severity
+    - Measure
+    - After
+    rows:
+    - - Followed after work
+      - high
+      - high
+      - switches itself off at the end of the shift
+      - low
+    - - Supervisor looks out of curiosity
+      - medium
+      - medium
+      - only dispatch sees it, and views are logged
+      - low
+    - - Years of movements stored
+      - high
+      - medium
+      - deleted after 30 days
+      - low
+    - - Judged by a map alone
+      - medium
+      - high
+      - a talk before any decision
+      - low
+docs:
+  p:
+    title: Record of processing
+    lines:
+    - 'Purpose: plan routes, help in an emergency'
+    - 'Basis: legitimate interests, balanced in writing'
+    - 'Data: position during the shift'
+    - 'Seen by: dispatch, and the app provider (contract)'
+    - 'Kept: 30 days'
 steps:
-  - {en: "Risk to people"}
-  - {en: "Likelihood"}
-  - {en: "Severity"}
-  - {en: "Measure"}
-  - {en: "Residual"}
-text_alternative: true
-status: to-build
+- t: Do we need one?
+  b: Staff are watched, all the time, with new technology. Three signs of high risk. So the assessment comes first and the app afterwards.
+  show: p
+  'on': 3
+  m:
+    DPIA: required
+- t: The record
+  b: Why, on what basis, which data, who sees it, how long. If you cannot fill in a line, you are not ready.
+  show: p
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Lines: '5'
+- t: Is there a gentler way?
+  b: Must it be every second? For planning, a position every five minutes is enough. The least that serves the purpose.
+  show: p
+  'on': 3
+  m:
+    Every second: not needed
+    Every 5 minutes: enough
+- t: Look with the drivers' eyes
+  b: 'Not: what could happen to KFL. But: what could happen to them. Somebody can see that a driver goes to a clinic, or to a union meeting.'
+  show: r
+  bad:
+  - A1
+  - A2
+  - A3
+  - A4
+  m:
+    Whose risk?: the drivers'
+- t: Measures that work by themselves
+  b: The app switches itself off. That is stronger than a rule not to look. Data deleted after 30 days cannot be misused in year three.
+  show: r
+  ok: r!D
+  m:
+    Best: built in
+- t: What is left?
+  b: Low in all four. If something stays high, KFL must ask the regulator before it begins.
+  show: r
+  ok: r!E
+  m:
+    Still high?: ask the regulator first
+- t: Ask the people
+  b: The drivers wanted to see their own data and to know who had looked. Both are cheap and make the app acceptable. DPO's advice and approval go at the end.
+  show:
+  - p
+  - r
+  ok:
+  - r!1
+  - r!2
+  - r!3
+  - r!4
+  m:
+    Added: drivers see their own data
+try:
+- q: When do you do the DPIA?
+  a:
+  - After the first complaint
+  - Before the processing begins
+  c: 1
+  w: Afterwards the changes cost more and the harm is done.
+- q: Which measure is strongest against tracking after work?
+  a:
+  - A rule for supervisors
+  - The app switches off at the end of the shift
+  c: 1
+  w: What is not collected cannot be misused.

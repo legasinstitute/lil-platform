@@ -1,11 +1,83 @@
-kind: annotated-example
-budget_kb: 100
+title: A KB article
+sub: '''Printer jams on every page'' came three times this month. Write it down once and well.'
+learn:
+- The five parts of an article
+- How to write a title people find
+- How to test the steps
+- Why it needs a date
+docs:
+  k:
+    title: KB-001 Printer jams on every page
+    look: good
+    lines:
+    - 'Symptoms: paper sticks after the first page, light blinks orange'
+    - 'Cause: worn pickup rollers'
+    - Resolution
+    - '  1. Switch the printer off.'
+    - '  2. Open the lower tray and take out the paper.'
+    - '  3. Clean both rollers with a damp cloth.'
+    - '  4. Put in fresh paper and switch it on.'
+    - '  5. Print a test page. If it jams again, open a ticket.'
+    - 'Applies to: finance laser printer, Accra'
+    - 'Last reviewed: 2027-03-15'
 steps:
-  - {en: "Title in user's words"}
-  - {en: "Symptoms"}
-  - {en: "Cause"}
-  - {en: "Numbered resolution"}
-  - {en: "Applies to"}
-  - {en: "Last reviewed"}
-text_alternative: true
-status: to-build
+- t: A title in the user's words
+  b: She types printer jams. An article called Pickup roller maintenance procedure would never be found.
+  'on': k
+  m:
+    Title: what the user would type
+- t: Symptoms
+  b: What you see, so that the reader knows after five seconds whether this is the right page.
+  'on': 1
+  m:
+    Part: 1 of 5
+- t: Cause
+  b: One line. It helps the technician and stops people from trying other things.
+  'on': 2
+  m:
+    Part: 2 of 5
+- t: Steps with one action each
+  b: Clean the rollers and switch on is two steps. Say at the end how you know that it worked, and what to do if not.
+  'on':
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  m:
+    Part: 3 of 5
+- t: Let someone else try it
+  b: Ama asks a colleague to follow the text without a word from her. Wherever the colleague stops, a step is missing.
+  ok:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  m:
+    Tested by: somebody else
+- t: Which devices and how old?
+  b: An article without a date is trusted for ever. After six months somebody checks whether the printer is still there.
+  'on':
+  - 9
+  - 10
+  m:
+    Parts: 4 and 5
+- t: Use it
+  b: Link the article in every ticket it solves. If a title is linked thirty times, the printer should be replaced.
+  ok: k
+  m:
+    Linked: 3 times this month
+try:
+- q: What must not be in the article?
+  a:
+  - A screenshot
+  - The admin password of the printer
+  c: 1
+  w: Many can read the KB. Say where the password is kept.
+- q: A step says 'configure it properly'. What is wrong?
+  a:
+  - It is too long
+  - Nobody knows what to do
+  c: 1
+  w: Name the menu, the setting and the value.

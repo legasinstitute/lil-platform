@@ -44,7 +44,7 @@ You parsed access logs in Computing Core Week 7. In the SOC the question changes
 
 **Error logs** (`/var/log/nginx/error.log`, Apache `error.log`) show what the application did with a request: PHP errors, file-not-found paths, upstream failures. Successful exploitation often leaves an error just before the first success.
 
-**Visual:** the linked view "Attempt or success?" lists 12 suspicious requests; click one to see its status, size, the next requests from the same IP, and the error log lines at that second.
+**Interactive:** Attempt or success?. Five suspicious requests. For each one ask what the server answered and what the visitor did next.
 
 ## Watch it done
 

@@ -1,10 +1,131 @@
-kind: labelled-diagram
-budget_kb: 100
+title: One baseline, four offices
+sub: Freetown, Accra, Lagos, Nairobi. One set of rules, one register, and a different law in each city.
+learn:
+- How register policies and audit fit together
+- Which law applies where
+- Where to begin
+- How to choose what to audit
+nodes:
+  base: book one baseline
+  fna: building Freetown
+  acc: building Accra
+  los: building Lagos
+  nbo: building Nairobi
+  reg: sheet risk register
+  aud: search audit
+links:
+- - base
+  - fna
+- - base
+  - acc
+- - base
+  - los
+- - base
+  - nbo
+- - reg
+  - base
+- - aud
+  - base
+tables:
+  l:
+    title: Data protection law
+    cols:
+    - Office
+    - Law
+    - Regulator
+    rows:
+    - - Freetown
+      - Bill, second reading November 2026, not in force
+      - '-'
+    - - Accra
+      - Data Protection Act 2012
+      - Data Protection Commission
+    - - Lagos
+      - Data Protection Act 2023
+      - NDPC
+    - - Nairobi
+      - Data Protection Act 2019
+      - ODPC
 steps:
-  - {en: "Freetown"}
-  - {en: "Accra"}
-  - {en: "Lagos"}
-  - {en: "Nairobi"}
-  - {en: "Kigali (planned)"}
-text_alternative: true
-status: to-build
+- t: Begin with the register
+  b: What could happen in the four offices? 15 risks or more, each as a full sentence with an owner. Everything else follows from that.
+  'on': reg
+  m:
+    Risks: at least 15
+- t: Four offices and four laws
+  b: In Freetown there is no general law in force yet. In the other three there is, each with its own regulator.
+  'on':
+  - fna
+  - acc
+  - los
+  - nbo
+  - l!B
+  m:
+    In force: 3 of 4
+- t: One baseline for all
+  b: Four sets of rules would be four times the work, and four chances to be wrong. KFL takes the strictest and uses it everywhere, Freetown included.
+  go:
+  - - base
+    - fna
+  - - base
+    - acc
+  - - base
+    - los
+  - - base
+    - nbo
+  ok: base
+  m:
+    Baseline: the strictest rule
+- t: Policies answer the top risks
+  b: Information security, access, privacy. If a policy cannot be linked to a risk in the register, why does it exist?
+  go:
+  - reg
+  - base
+  - top 5 risks
+  'on':
+  - reg
+  - base
+  m:
+    Policies: '3'
+- t: Note what is different
+  b: Who must be told about a breach, and how fast? Must KFL register with the regulator? These lines are kept for each office.
+  'on':
+  - B
+  - C
+  m:
+    Kept per office: regulator, deadlines, registration
+- t: Audit one thing properly
+  b: Not everything a little. Choose the control that carries the largest risk, for example access approvals. Aim, scope, sample, findings.
+  go:
+  - aud
+  - base
+  - 15 of 60 requests
+  'on': aud
+  m:
+    Audit: access approvals
+- t: The circle closes
+  b: The findings go back into the register. If a control does not work, the residual score was too good.
+  go:
+  - aud
+  - reg
+  - findings
+  ok:
+  - reg
+  - base
+  - aud
+  m:
+    R4 before: '6'
+    R4 after the audit: '12'
+try:
+- q: Sierra Leone has no general law in force yet. May KFL do as it likes in Freetown?
+  a:
+  - 'Yes'
+  - No. It uses its own baseline, and the law is coming
+  c: 1
+  w: It is right for the people, and cheaper than changing everything later.
+- q: Which do you write first?
+  a:
+  - The policies
+  - The risk register
+  c: 1
+  w: Policies are answers. The register holds the questions.

@@ -41,7 +41,7 @@ The OWASP Top 10 for LLM Applications (2025 edition) lists **prompt injection** 
 
 **Preparing data**: send only what the task needs. Replace user names, emails and internal IPs with **consistent tokens** (the same value gets the same token everywhere, so the model can still connect events), and keep the mapping in a separate file that never goes to the tool. Never send passwords, keys, TLP:RED intelligence or anything your policy forbids.
 
-**Visual:** the interactive "What the model sees" shows an alert as the analyst sees it and as the model receives it, with the injected sentence highlighted and the tokens replacing names.
+**Interactive:** What the model sees. The same alarm twice: as you see it, and as the model receives it. One line was written by the attacker.
 
 ## Watch it done
 

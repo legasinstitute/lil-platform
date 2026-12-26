@@ -37,7 +37,7 @@ LibreOffice separates function arguments with `;` (it also accepts `,` in Englis
 
 **Check your numbers**: select a column and read the **Sum** and **Count** in the status bar; they must match your formulas.
 
-**Visual:** the step-through "From CSV to summary" shows the import dialog, the Data sheet and the Summary formulas.
+**Interactive:** From CSV to summary. 240 deliveries arrive as plain text. Four formulas turn them into a report.
 
 **Microsoft Office:** Excel opens CSV with Data > From Text/CSV; formulas are the same with `,` and `!`.
 
