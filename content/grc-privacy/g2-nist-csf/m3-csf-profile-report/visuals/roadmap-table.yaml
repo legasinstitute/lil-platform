@@ -1,10 +1,110 @@
-kind: annotated-example
-budget_kb: 100
+title: The roadmap table
+sub: Scores do not repair anything. Turn the three gaps into quarters, owners and money.
+learn:
+- What belongs in the report
+- How to translate a category
+- How to order the work
+- How to link it to a risk
+tables:
+  r:
+    title: Roadmap 2027
+    cols:
+    - Quarter
+    - Action
+    - Owner
+    - Cost
+    - Risk it lowers
+    rows:
+    - - Q1
+      - List of all systems
+      - Head of IT
+      - $0
+      - all of them
+    - - Q1
+      - MFA for email and VPN
+      - Head of IT
+      - $4,000
+      - stolen passwords
+    - - Q2
+      - Log service, watched daily
+      - Security lead
+      - $8,000
+      - attack goes unnoticed
+    - - Q3
+      - Recovery plan and test
+      - Head of IT
+      - $6,000
+      - days without deliveries
+docs:
+  s:
+    title: Summary
+    lines:
+    - KFL protects its data well and is weak in monitoring and recovery.
+    - In 12 months we propose MFA everywhere, a watched log service and a tested recovery plan.
+    - 'Cost: about $18,000. Decision needed: approve the budget.'
 steps:
-  - {en: "Quarter"}
-  - {en: "Action"}
-  - {en: "Owner"}
-  - {en: "Cost"}
-  - {en: "Category"}
-text_alternative: true
-status: to-build
+- t: Three sentences first
+  b: How it is, what we propose, what it costs. Whoever reads only this can still decide.
+  show: s
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Reader: the board
+- t: Translate the codes
+  b: 'Not PR.AA from 1 to 4. But: only the right people get into our systems. The code goes into the appendix.'
+  show: r
+  'on': r!B
+  m:
+    PR.AA: who gets into our systems
+- t: The list comes first
+  b: It costs nothing except time. Without it you will forget a system in the second step.
+  show: r
+  'on': 1
+  m:
+    Q1: list of systems
+- t: The largest effect early
+  b: 'MFA: score 9, 4,000 dollars, done in weeks. An early success makes the next request easier.'
+  show: r
+  ok: 2
+  m:
+    Q1: MFA
+    Cost so far: $4,000
+- t: One owner for each line
+  b: One role and not a team. If three are responsible, everyone waits for the other two.
+  show: r
+  'on': C
+  m:
+    Owner: a single role
+- t: Back to the risk
+  b: 'The last column answers the question that always comes: what do we get for it? Days without deliveries is something everyone understands.'
+  show: r
+  'on': E
+  m:
+    Total: $18,000
+- t: And after that?
+  b: Measure again in a year with the same scale. Access from 1 to 4? Then the board has seen what its money did.
+  show:
+  - s
+  - r
+  ok:
+  - r!1
+  - r!2
+  - r!3
+  - r!4
+  m:
+    Next profile: in 12 months
+try:
+- q: Which line is ready for the roadmap?
+  a:
+  - Improve security, IT, soon
+  - MFA for email and VPN, Head of IT, Q1, $4,000
+  c: 1
+  w: What, who, when, how much.
+- q: Why does the free list of systems come before MFA?
+  a:
+  - Because it is cheap
+  - Because MFA must cover every system, so you have to know them
+  c: 1
+  w: It is a dependency.

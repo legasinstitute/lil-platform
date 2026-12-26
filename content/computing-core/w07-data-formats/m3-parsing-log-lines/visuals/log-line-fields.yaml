@@ -1,10 +1,89 @@
-kind: step-through
-budget_kb: 100
+title: A log line split into fields
+sub: One line from a web server holds six facts. Pull them out, and then use twenty thousand of them.
+learn:
+- What each part of an access log means
+- How a named group captures it
+- How fields become answers
+- How an attack looks in numbers
+docs:
+  l:
+    title: One line of access.log
+    mono: true
+    lines:
+    - 203.0.113.45
+    - '- -'
+    - '[14/Feb/2027:13:05:22 +0000]'
+    - '"POST /login HTTP/1.1"'
+    - '401'
+    - '512'
+  r:
+    title: The pattern that reads it
+    mono: true
+    lines:
+    - (?P<ip>\S+)
+    - \S+ \S+
+    - \[(?P<time>[^\]]+)\]
+    - '"(?P<method>\\S+) (?P<path>\\S+) \\S+"'
+    - (?P<status>\d{3})
+    - (?P<size>\S+)
 steps:
-  - {en: "IP 203.0.113.45"}
-  - {en: "Time [14/Feb/2027:13:05:22 +0000]"}
-  - {en: "Request POST /login"}
-  - {en: "Status 401"}
-  - {en: "Size 512"}
-text_alternative: true
-status: to-build
+- t: Who asked
+  b: The line starts with the address of the visitor. \S+ means one or more characters that are not a space.
+  'on': 1
+  m:
+    ip: 203.0.113.45
+- t: When
+  b: The time stands in square brackets. The pattern takes everything up to the closing one. +0000 is the time zone.
+  'on': 3
+  m:
+    time: 14/Feb/2027:13:05:22 +0000
+- t: What they wanted
+  b: The method and the path. POST to /login means that somebody sent a user name and a password.
+  'on': 4
+  m:
+    method: POST
+    path: /login
+- t: What the server said
+  b: 401 means not accepted. One of these is a typing mistake. Thousands are something else.
+  bad: 5
+  m:
+    status: '401'
+    size: '512'
+- t: From lines to counts
+  b: Kwame parses 20,000 lines and counts by minute. About 40 requests a minute is normal. At 14:02 it jumps to 900.
+  bars:
+    '14:00': 41
+    '14:01': 38
+    '14:02': 900
+    '14:03': 870
+  bt: Requests per minute
+  bad:
+  - '14:02'
+  - '14:03'
+  m:
+    Parsed: 19,994
+    Not parsed: '6'
+- t: From counts to a finding
+  b: One address sent 8,400 requests, and 8,100 were failed logins. That is password guessing. The advice is to limit login attempts and block the address.
+  bars:
+    failed logins: 8100
+    everything else: 300
+  bt: Requests from one address
+  bad: failed logins
+  m:
+    Finding: password guessing
+    Advice: rate limit /login
+try:
+- q: One address asks for /.env and /wp-admin and 300 other pages that do not exist. What is it?
+  a:
+  - A lost customer
+  - An automated scanner
+  - A search engine
+  c: 1
+  w: It tries well-known weak spots and does not mind the 404s.
+- q: 6 lines could not be parsed. Why report them?
+  a:
+  - A format change should not go unnoticed
+  - It fills the page
+  c: 0
+  w: Today it is 6. After an update it may be all of them.

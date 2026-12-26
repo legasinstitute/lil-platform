@@ -32,7 +32,7 @@ Abena was locked out yesterday and the reception printer keeps dying. I exported
 
 **A runbook** is a short, tested set of procedures for routine tasks, so anyone on the desk can do them the same way. KFL's Windows runbook sections: New PC build, Users and groups, Updates, Software, Event logs, Remote support (with the user's consent, using the approved tool).
 
-**Visual:** the step-through "From lockout to cause" filters 4625 and 4740 events for one account.
+**Interactive:** From lockout to cause. Efua is locked out for the third time this week. The log knows why.
 
 ## Watch it done
 

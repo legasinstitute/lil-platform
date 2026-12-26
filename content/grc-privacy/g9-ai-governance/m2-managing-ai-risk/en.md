@@ -30,7 +30,7 @@ Trustworthy AI characteristics include validity and reliability, safety, securit
 
 **Human oversight**: decide who reviews AI outputs before they affect people (loan decisions, hiring), and how people can challenge decisions.
 
-**Visual:** the cycle "Govern, Map, Measure, Manage" with Govern across all.
+**Interactive:** Govern, map, measure, manage. KFL buys a tool that ranks applicants. Take it through the four functions before it judges anyone.
 
 ## Watch it done
 

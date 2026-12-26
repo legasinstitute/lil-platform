@@ -28,7 +28,7 @@ Spreadsheets are still the most used analysis tool. Key functions (LibreOffice; 
 
 **Check twice**: use the status bar, AutoFilter counts, or a pivot table to confirm each number.
 
-**Visual:** the step-through "A helper column" builds the on_time flag and the rate.
+**Interactive:** A helper column. On time or not? One extra column with ones and zeros answers it for every row.
 
 ## Watch it done
 

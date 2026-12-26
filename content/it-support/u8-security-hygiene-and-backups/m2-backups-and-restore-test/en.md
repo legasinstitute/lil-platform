@@ -32,7 +32,7 @@ Hashes: Windows `Get-FileHash file -Algorithm SHA256`; Linux/macOS `sha256sum fi
 
 **Restore record sections**: What was restored, Steps, Result (with the hash), Time taken, Issues found.
 
-**Visual:** the diagram "3-2-1" shows the office copy, the NAS copy and the off-site copy.
+**Interactive:** 3-2-1 and the proof. The log says that all is well most of the time. Is KFL's invoice from March really safe?
 
 ## Watch it done
 

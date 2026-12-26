@@ -1,9 +1,83 @@
-kind: decision-diagram
-budget_kb: 100
+title: Which chart?
+sub: Four questions about the same January. Each one needs a different picture.
+learn:
+- Which chart fits which question
+- Why you sort the bars
+- When a pie is allowed
+- What every chart must have
+max: 60
 steps:
-  - {en: "Compare categories: column or bar"}
-  - {en: "Change over time: line"}
-  - {en: "Few parts of a whole: pie"}
-  - {en: "Two numbers related: scatter"}
-text_alternative: true
-status: to-build
+- t: Which route brings in most?
+  b: You are comparing things that have names. Bars. Sort them, and the answer stands at the top.
+  bars:
+    Freetown-Makeni: 57.8
+    Freetown-Bo: 52.1
+    Freetown-Kenema: 44.6
+    Freetown-Port Loko: 31.2
+  bt: Fees in January, Le thousand
+  ok: Freetown-Makeni
+  m:
+    Question: compare
+    Chart: bars
+- t: Unsorted, the same numbers
+  b: Now the eye has to search. The data is right and the chart is still weak. One click on sort is all it needs.
+  bars:
+    Freetown-Bo: 52.1
+    Freetown-Port Loko: 31.2
+    Freetown-Makeni: 57.8
+    Freetown-Kenema: 44.6
+  bt: Fees in January, Le thousand
+  m:
+    Sorted?: 'no'
+- t: How did it change?
+  b: Days, weeks, months. A line, because it shows direction. Do not draw a line between routes, since nothing lies between Bo and Kenema.
+  bars:
+    Week 1: 41
+    Week 2: 47
+    Week 3: 52
+    Week 4: 58
+  bt: Parcels a day, average
+  m:
+    Question: over time
+    Chart: line
+- t: What part of the whole?
+  b: 'Late or on time: two parts of one whole. A pie is fine here. From six parts on nobody can compare the slices, so take bars.'
+  bars:
+    On time: 82
+    Late: 18
+  bt: Share of deliveries, %
+  bad: Late
+  m:
+    Question: parts of a whole
+    Chart: pie, 2 to 5 parts
+- t: Do two things belong together?
+  b: Weight and fee, a dot for each delivery. If the cloud rises from left to right, heavier parcels cost more. That is a scatter chart.
+  m:
+    Question: relationship
+    Chart: scatter
+- t: Before you show it
+  b: 'A title that says the answer: Freetown-Makeni earns the most. Units on the axes. Bars start at zero. No 3D and no shadows.'
+  bars:
+    Freetown-Makeni: 57.8
+    Freetown-Bo: 52.1
+    Freetown-Kenema: 44.6
+    Freetown-Port Loko: 31.2
+  bt: Freetown-Makeni earns the most (Le thousand)
+  ok: Freetown-Makeni
+  m:
+    Title: the answer
+    Axis: Le thousand, from 0
+try:
+- q: Parcels per day over 31 days. Which chart?
+  a:
+  - Pie
+  - Line
+  - Scatter
+  c: 1
+  w: Time runs in one direction and a line shows it.
+- q: Which title is better?
+  a:
+  - Fees by route
+  - Freetown-Makeni earns the most fees
+  c: 1
+  w: The reader has the message before studying the bars.

@@ -90,6 +90,10 @@ jobs:
           test "$(q "SELECT COUNT(*) FROM mdl_quiz")" = 321
           test "$(q "SELECT COUNT(*) FROM mdl_quiz WHERE sumgrades = 0")" = 0
           echo "29 courses, 881 pages, 321 quizzes, all quizzes have questions"
+          # Every interactive lesson reaches the page a learner reads, and the frame survives Moodle's text filters.
+          want=$(ls ../content/*/*/*/visuals/*.yaml | wc -l)
+          docker compose exec -T -u www-data moodle php -r 'define("CLI_SCRIPT", true); require "/var/www/moodle/config.php"; $n = 0; foreach ($DB->get_records_select("page", $DB->sql_like("content", "?"), ["%lil-explainer%"], "", "id,content,contentformat") as $p) { $n += substr_count(format_text($p->content, $p->contentformat, ["noclean" => true]), "<div class=\"lil-explainer\"><iframe src=\"https://legasinstitute.com/explainers/"); } $h = \core\di::get(\core\hook\manager::class)->get_callbacks_for_hook(\core\hook\output\before_footer_html_generation::class); echo $n, " ", count(array_filter($h, fn($c) => str_contains(json_encode($c["callback"]), "explainer")));' > /tmp/frames.txt
+          cat /tmp/frames.txt; test "$(cat /tmp/frames.txt)" = "$want 1"
       - name: Learner entry points (site home, self enrolment, sign-up redirect)
         working-directory: deploy
         run: |

@@ -1,9 +1,88 @@
-kind: step-through
-budget_kb: 100
+title: What a ZIP does
+sub: Customs wants six files by noon. Find them, pack them, send one.
+learn:
+- How to search by name and date
+- What a ZIP does
+- Why some files hardly shrink
+- Why you extract first
+nodes:
+  inv: doc invoice
+  notes: form 4 delivery notes
+  photo: camera pallet photo
+  zip: box customs-pack.zip
+  mail: mail one email
+  cust: building customs
 steps:
-  - {en: "Three files: 2 MB, 1.5 MB and 0.5 MB.", fr: "Trois fichiers : 2 Mo, 1,5 Mo et 0,5 Mo."}
-  - {en: "Compress: they are packed into one file and repeated patterns are shrunk.", fr: "Compression : ils sont réunis en un fichier et les motifs répétés sont réduits."}
-  - {en: "One ZIP travels as a single attachment.", fr: "Un seul ZIP voyage comme une pièce jointe."}
-  - {en: "Extract: the three original files come back, unchanged.", fr: "Extraction : les trois fichiers d'origine reviennent, intacts."}
-text_alternative: true
-status: to-build
+- t: Search. Do not scroll
+  b: 'In the search box: sierra-cement datemodified:last week. One hit. Because the file has a good name, two words are enough.'
+  'on': inv
+  m:
+    Search: sierra-cement datemodified:last week
+    Found: '1'
+- t: The others
+  b: kissy delivery-note finds four. kind:picture pallet finds the photo. Hold Ctrl and click to select all six.
+  'on':
+  - inv
+  - notes
+  - photo
+  m:
+    Selected: 6 files
+    Size: 9.4 MB
+- t: Pack them
+  b: Right-click, Compress to ZIP. All six go into one file. The originals stay where they are.
+  go:
+  - - inv
+    - zip
+  - - notes
+    - zip
+  - - photo
+    - zip
+  'on': zip
+  m:
+    Files: '1'
+    Size: 7.1 MB
+- t: Why does it shrink?
+  b: Text and tables repeat themselves a lot, and the ZIP writes the repeats down only once. A photo is already packed, so it stays nearly the same size.
+  bars:
+    Text before: 100
+    Text after: 25
+    Photo before: 100
+    Photo after: 98
+  bt: Size, original = 100
+  m:
+    Text: shrinks a lot
+    Photo: hardly
+- t: Send one thing
+  b: 'One attachment cannot be half forgotten. Give the ZIP a proper name too: date, what, who.'
+  go:
+  - - zip
+    - mail
+  - - mail
+    - cust
+    - one attachment
+    - ok
+  ok: cust
+  m:
+    Name: 2027-01-22_customs-pack_kfl.zip
+- t: On the other side
+  b: Extract all first and then open. If you change a file inside the ZIP and close it, your change may be lost.
+  ok:
+  - zip
+  - cust
+  m:
+    First: Extract all
+    Then: open and edit
+try:
+- q: You zip twenty photos and the ZIP is as big as before. Is something broken?
+  a:
+  - 'Yes'
+  - No, photos are already compressed
+  c: 1
+  w: The ZIP is still useful. It makes one file out of twenty.
+- q: Which search finds large files?
+  a:
+  - size:>1mb
+  - kind:big
+  - large files
+  c: 0
+  w: Property, colon, value. That works for size, kind, date and author.

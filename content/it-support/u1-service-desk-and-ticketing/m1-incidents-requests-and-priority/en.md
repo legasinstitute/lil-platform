@@ -40,7 +40,7 @@ Welcome to the team. Twenty tickets came in this morning and they are all marked
 
 Users always feel their own problem is urgent; your job is to judge fairly using the matrix and the facts in the ticket, then explain the priority politely. A user who cannot work at all is high urgency even if they are only one person (impact low): that gives P3, handled within hours.
 
-**Visual:** the decision diagram "Classify and prioritise" walks one ticket through type, impact, urgency and priority.
+**Interactive:** Classify and prioritise. Two tickets arrive at 08:03. Both say URGENT. Only one is a P1.
 
 ## Watch it done
 

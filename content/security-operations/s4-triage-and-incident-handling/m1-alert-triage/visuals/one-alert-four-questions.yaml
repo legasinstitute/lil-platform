@@ -1,9 +1,100 @@
-kind: step-through
-budget_kb: 100
+title: One alert, four questions
+sub: '''Password spray against domain.'' Twelve failures. Three context files give the answer in five minutes.'
+learn:
+- Which four questions you ask
+- Which file answers each
+- How the three verdicts differ
+- What a good reason is
+docs:
+  a:
+    title: Alert
+    lines:
+    - Password spray against domain, FNA-DC01
+    - 12 failed sign-ins in 3 minutes
+    - 'Account: i.sesay   From: 10.20.1.66'
+  k:
+    title: Context
+    lines:
+    - 'users.csv: i.sesay, back from leave today, password expired yesterday'
+    - 'assets.csv: 10.20.1.66 is FNA-OPS-11, her own PC'
+    - 'changes.csv: nothing for this time'
+  v:
+    title: Closed
+    look: good
+    lines:
+    - false_positive, P4
+    - 12 failures for one account from her own PC (assets.csv).
+    - Password expired yesterday (users.csv). No spraying.
+    - 'Rule: count accounts and not failures.'
 steps:
-  - {en: "Real? Did the behaviour happen (raw event)?"}
-  - {en: "Malicious? Assets, users and change calendar."}
-  - {en: "How urgent? Impact and confidence give P1 to P4."}
-  - {en: "What next? Close, tune, ask, or escalate; write the reason."}
-text_alternative: true
-status: to-build
+- t: Read what the alarm says
+  b: Spraying. It means one password against many accounts. Remember that before you look at the events.
+  show: a
+  'on': 1
+  m:
+    The rule claims: many accounts
+- t: 1. Is it real?
+  b: Twelve failures, and all for one account. So what the rule describes did not happen. It counted failures and not accounts.
+  show: a
+  bad: 1
+  'on':
+  - 2
+  - 3
+  m:
+    Accounts: '1'
+    Verdict: false_positive?
+- t: 2. Is it malicious?
+  b: 'It could still be somebody guessing her password. Look at the address: it is her own PC. And her password expired yesterday.'
+  show:
+  - a
+  - k
+  ok:
+  - k!1
+  - k!2
+  m:
+    Source: her own PC
+- t: 3. How urgent?
+  b: One user who mistyped. If it were the domain administrator from abroad, the same twelve lines would be a P1. The asset makes the priority.
+  show:
+  - a
+  - k
+  'on': k!1
+  m:
+    Priority: P4
+- t: 4. What next?
+  b: 'Call her: is it you? Yes. Close it, and ask for the rule to be corrected, or it will come back every Monday.'
+  show: v
+  ok:
+  - 1
+  - 4
+  m:
+    To do: call, close, tune
+- t: Three verdicts
+  b: 'True positive: happened and must not. Benign true positive: happened and was allowed, like the approved scanner. False positive: did not happen at all.'
+  show: v
+  'on': 1
+  m:
+    Scanner scans: benign_true_positive
+    This one: false_positive
+- t: A reason is evidence
+  b: 'Not: looks fine. But: her own PC according to assets.csv, password expired according to users.csv. Anyone can check it.'
+  show: v
+  ok:
+  - 2
+  - 3
+  m:
+    Time: 5 minutes
+try:
+- q: An approved vulnerability scanner sets off 'port scan'. What is the verdict?
+  a:
+  - false_positive
+  - benign_true_positive
+  - true_positive
+  c: 1
+  w: The scan did happen. It was allowed.
+- q: You are not sure and the queue is full. What do you do?
+  a:
+  - Close it
+  - Escalate and write down your doubt
+  c: 1
+  w: A closed attack is the most expensive mistake in this job.

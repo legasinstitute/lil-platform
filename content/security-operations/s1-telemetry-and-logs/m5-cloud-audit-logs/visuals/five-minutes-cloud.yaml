@@ -1,10 +1,117 @@
-kind: step-through
-budget_kb: 100
+title: Five minutes in the cloud console
+sub: An access key was left in a public repository. Every step the thief takes leaves one line in CloudTrail.
+learn:
+- What CloudTrail records
+- Which calls are warning signs
+- How a dormant account shows itself
+- What to do first
+nodes:
+  key: key leaked key
+  att: attacker 203.0.113.201
+  iam: staff IAM
+  s3: db customer bucket
+  net: globe internet
+  ct: form CloudTrail
+links:
+- - key
+  - att
+- - att
+  - iam
+- - att
+  - s3
+- - s3
+  - net
+- - att
+  - ct
 steps:
-  - {en: "GetCallerIdentity with an old leaked key."}
-  - {en: "ListBuckets."}
-  - {en: "PutBucketPolicy: photos bucket public."}
-  - {en: "CreateAccessKey: persistence."}
-  - {en: "StopLogging: AccessDenied by guardrail."}
-text_alternative: true
-status: to-build
+- t: 00:58. Who am I?
+  b: 'GetCallerIdentity. Harmless and typical: the first thing a thief does is to see which account the key opens. build-legacy, unused for 14 months.'
+  go:
+  - - key
+    - att
+  - - att
+    - iam
+    - GetCallerIdentity
+  bad: key
+  m:
+    Event: GetCallerIdentity
+    Account: build-legacy, 14 months silent
+- t: 00:59. What is there?
+  b: ListBuckets, then some AccessDenied. He is trying doors. Many errors in one minute from an old account are a good alarm.
+  go:
+  - att
+  - s3
+  - ListBuckets
+  'on': s3
+  m:
+    Event: ListBuckets
+    Errors: AccessDenied
+- t: 01:00. Open to all
+  b: PutBucketPolicy with Principal *. Now anyone on the internet can read the bucket. This is the actual damage.
+  go:
+  - s3
+  - net
+  - public
+  bad:
+  - s3
+  - net
+  m:
+    Event: PutBucketPolicy
+    Principal: '*'
+- t: 01:02. A second key
+  b: CreateAccessKey. If you now delete the leaked key, he still has another one. So always list all the keys.
+  go:
+  - att
+  - iam
+  - CreateAccessKey
+  bad: iam
+  m:
+    Event: CreateAccessKey
+    Purpose: to stay
+- t: 01:03. Lights out
+  b: StopLogging. From here on you are blind. This call is always urgent, whoever makes it. It is itself still in the log.
+  go:
+  - att
+  - ct
+  - StopLogging
+  bad: ct
+  m:
+    Event: StopLogging
+    Priority: always high
+- t: What you do
+  b: Switch logging on, disable both keys, close the bucket, and find out who read it in those minutes. In this order, because each minute adds to it.
+  go:
+  - - ct
+    - att
+    - logging on
+    - ok
+  ok:
+  - ct
+  - iam
+  - s3
+  m:
+    '1': logging on
+    '2': both keys off
+    '3': bucket closed
+- t: So that it does not happen again
+  b: No keys that live for ever, delete unused accounts after 90 days, an alarm for StopLogging, and scan code for keys before it goes to the repository.
+  ok:
+  - key
+  - iam
+  - s3
+  - ct
+  m:
+    Old key: 14 months too old
+try:
+- q: The same user signs in from Freetown and 20 minutes later from Singapore. What do you call it?
+  a:
+  - A fast flight
+  - Impossible travel
+  c: 1
+  w: Check VPNs first. If there is none, somebody else has the password.
+- q: 'In Microsoft 365 a rule appears: move mails containing ''invoice'' to RSS Feeds. Why is that bad?'
+  a:
+  - It fills the folder
+  - Somebody hides replies about payments from the owner
+  c: 1
+  w: A classic of business email compromise.

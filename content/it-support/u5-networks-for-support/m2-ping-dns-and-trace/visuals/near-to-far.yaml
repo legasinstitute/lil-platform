@@ -1,11 +1,127 @@
-kind: decision-diagram
-budget_kb: 100
+title: Near to far
+sub: '''The tracker does not open.'' Six tests from the cable to the service. Stop at the first one that fails.'
+learn:
+- The order of the tests
+- What each test proves
+- Who is responsible
+- Why a failed ping is no proof
+nodes:
+  pc: pc your PC
+  gw: router gateway
+  isp: building provider
+  net: globe 8.8.8.8
+  dns: book DNS
+  app: server tracker :443
+links:
+- - pc
+  - gw
+- - gw
+  - isp
+- - isp
+  - net
+- - pc
+  - dns
+- - isp
+  - app
 steps:
-  - {en: "Link?"}
-  - {en: "Gateway?"}
-  - {en: "Internet by IP?"}
-  - {en: "DNS?"}
-  - {en: "Path?"}
-  - {en: "Port?"}
-text_alternative: true
-status: to-build
+- t: 1. The link
+  b: Is the lamp on? Does ipconfig say media disconnected? Without a link, every other test is a waste of time.
+  'on': pc
+  m:
+    Test: lamp, ipconfig
+    If it fails: cable or Wi-Fi
+- t: 2. The gateway
+  b: ping 10.20.0.1. It answers, so cable, switch and router are fine.
+  go:
+  - pc
+  - gw
+  - ping
+  - ok
+  ok: gw
+  m:
+    Test: ping 10.20.0.1
+    If it fails: local or network team
+- t: 3. The internet, by number
+  b: ping 8.8.8.8. This leaves DNS out on purpose. If it fails here for everybody, call the provider and have the circuit number ready.
+  go:
+  - pc
+  - net
+  - ping
+  - ok
+  ok:
+  - gw
+  - isp
+  - net
+  m:
+    Test: ping 8.8.8.8
+    If it fails: provider
+- t: 4. The name
+  b: nslookup tracker.kfl-lagos.example. If the number works and the name does not, it is DNS.
+  go:
+  - pc
+  - dns
+  - tracker?
+  - ok
+  ok:
+  - gw
+  - isp
+  - net
+  - dns
+  m:
+    Test: nslookup
+    If it fails: DNS server
+- t: 5. The way
+  b: tracert shows every router on the way. Where the answers end is where the problem begins.
+  go:
+  - - pc
+    - gw
+  - - gw
+    - isp
+  - - isp
+    - app
+  ok:
+  - gw
+  - isp
+  m:
+    Test: tracert
+    Shows: every hop
+- t: 6. The service
+  b: Test-NetConnection tracker -Port 443. The server is there but the port is closed. So it is not the line. It is a firewall rule.
+  go:
+  - pc
+  - app
+  - port 443
+  bad: app
+  ok:
+  - gw
+  - isp
+  - net
+  - dns
+  m:
+    Test: Test-NetConnection
+    Result: port blocked
+- t: Pass it on properly
+  b: Firewall blocks 443 to the tracker since 09:10, steps 1 to 5 are fine, output attached. The security team can begin at once.
+  bad: app
+  ok:
+  - pc
+  - gw
+  - isp
+  - net
+  - dns
+  m:
+    Owner: security team
+try:
+- q: ping 8.8.8.8 works, nslookup fails. What do you check?
+  a:
+  - The cable
+  - The DNS server
+  - The provider
+  c: 1
+  w: The way out is open. Only names are not resolved.
+- q: A server does not answer ping. Is it down?
+  a:
+  - 'Yes'
+  - Not proven. Many ignore ping
+  c: 1
+  w: Test the port of the service.

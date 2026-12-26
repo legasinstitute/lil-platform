@@ -1,7 +1,114 @@
-kind: three-d
-tool: threejs
-budget_kb: 700
-objects: [freetown-office, accra-office, lagos-office, nairobi-soc, aws]
-beacons: log-sources sized by volume, coloured by retention
-text_alternative: true
-status: to-build
+title: Every log source as a beacon
+sub: Four offices and the cloud. See which ones shine, which are dim and where it is completely dark.
+learn:
+- What you record about each source
+- How coverage and gaps are found
+- Why retention matters
+- How to choose the next source
+nodes:
+  los: server Lagos DCs
+  nbo: switch Nairobi Zeek
+  fna: server Freetown
+  acc: laptop Accra laptops
+  aws: cloud AWS
+  siem: db log store
+links:
+- - los
+  - siem
+- - nbo
+  - siem
+- - fna
+  - siem
+- - acc
+  - siem
+- - aws
+  - siem
+max: 400
+unit: ' days'
+steps:
+- t: What do we collect?
+  b: Five places send to the store in Nairobi. But does it reach us, how much, how long do we keep it, and who looks after it?
+  go:
+  - - los
+    - siem
+  - - nbo
+    - siem
+  - - fna
+    - siem
+  - - aws
+    - siem
+  'on': siem
+  m:
+    Sources: '5'
+- t: A card for each
+  b: Records, does not record, format, retention, volume, owner, time zone. The line does not record is the most honest and the most useful.
+  ok: los
+  m:
+    Lagos DCs: 2 million events a day
+    Not recorded: command lines
+- t: For how long?
+  b: Attackers often stay for weeks before somebody notices. With 14 days in Freetown, the beginning is already gone when you look.
+  bars:
+    Lagos: 365
+    AWS: 90
+    Nairobi: 30
+    Freetown: 14
+  bt: Retention
+  bad: Freetown
+  m:
+    Shortest: Freetown, 14 days
+- t: Lay ATT&CK over it
+  b: 'For each technique ask which source would show it. Password spraying: Lagos, yes. A macro starting PowerShell: nobody.'
+  ok:
+  - los
+  - nbo
+  - aws
+  bad: acc
+  m:
+    T1110: seen
+    T1059: not seen
+- t: The dark spot
+  b: Accra has 40 laptops without Sysmon. Everything that begins with an email begins there, and we would only see it when it reaches a server.
+  bad: acc
+  m:
+    Gap: laptops in Accra
+- t: What comes next?
+  b: Not the easiest source but the one that closes the largest gap. Sysmon on 40 laptops, 2 days of work, 5 GB a day. A sentence the manager can say yes to.
+  go:
+  - acc
+  - siem
+  - Sysmon
+  - ok
+  ok:
+  - acc
+  - los
+  - nbo
+  - aws
+  - fna
+  m:
+    Proposal: Sysmon in Accra
+    Cost: 2 days, 5 GB a day
+- t: Make it usable
+  b: One page overview, then a section for each source with three queries that work and the traps. At 03:00 nobody reads a 40-page document.
+  ok:
+  - los
+  - nbo
+  - fna
+  - acc
+  - aws
+  - siem
+  m:
+    Review: every quarter
+try:
+- q: A source is connected but has sent nothing for six days. What do you need?
+  a:
+  - An alarm for silence
+  - More storage
+  c: 0
+  w: A silent source looks just like a quiet day.
+- q: Why note the owner of each source?
+  a:
+  - For the invoice
+  - Because at night you must know whom to call
+  c: 1
+  w: Logs break. Someone has to repair them.

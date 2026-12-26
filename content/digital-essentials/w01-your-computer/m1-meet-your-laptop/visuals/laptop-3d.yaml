@@ -1,13 +1,106 @@
-kind: 3d-model            # Visual Learning Standard, kind 5
-tool: three.js viewer + Blender model
-budget_kb: 2000
-parts:
-  - {id: cpu, en: "Processor (CPU): does the thinking", fr: "Processeur (CPU) : réfléchit"}
-  - {id: ram, en: "Memory (RAM): the desk you work on", fr: "Mémoire vive (RAM) : votre bureau de travail"}
-  - {id: ssd, en: "Storage (SSD): the filing cabinet", fr: "Stockage (SSD) : l'armoire de classement"}
-  - {id: battery, en: "Battery", fr: "Batterie"}
-  - {id: ports, en: "Ports: USB, HDMI, audio, charging", fr: "Ports : USB, HDMI, audio, charge"}
-  - {id: wifi, en: "Wi-Fi and Bluetooth antenna", fr: "Antenne Wi-Fi et Bluetooth"}
-text_alternative: true
-reduced_motion: "static exploded view with labels"
-status: to-build
+title: Meet your laptop
+sub: Open one letter and follow it through the machine. Then you know what each part does.
+learn:
+- What the processor does
+- What memory and storage do
+- Why a small memory feels slow
+- How to read a sticker
+nodes:
+  key: form keyboard
+  cpu: cpu processor
+  ram: ram memory
+  ssd: disk storage
+  scr: pc screen
+  net: router Wi-Fi
+  port: tag ports
+links:
+- - cpu
+  - ram
+- - ram
+  - ssd
+- - cpu
+  - scr
+- - cpu
+  - key
+- - cpu
+  - net
+- - cpu
+  - port
+steps:
+- t: The letter is in storage
+  b: You double-click. Storage is the filing cabinet. It keeps everything when the power is off, but it is slow to work from.
+  'on': ssd
+  m:
+    Part: storage
+    This laptop: 256 GB SSD
+- t: It is laid on the desk
+  b: The letter is copied into memory, the desk where everything open is lying. It is fast, and it is empty when the power goes.
+  go:
+  - ssd
+  - ram
+  - letter.docx
+  'on': ram
+  m:
+    Part: memory
+    This laptop: 8 GB
+- t: The processor does the work
+  b: Every key you press is a small job. Four cores can do four jobs at the same time.
+  go:
+  - - key
+    - cpu
+    - you type a
+  - - cpu
+    - scr
+    - a appears
+  'on': cpu
+  m:
+    Part: processor
+    This laptop: 4 cores, 2.4 GHz
+- t: You press save
+  b: Only now does the change go back into the cabinet. If the power fails before that, your last sentences are gone.
+  go:
+  - ram
+  - ssd
+  - saved
+  - ok
+  ok: ssd
+  m:
+    Safe now?: 'yes'
+- t: Thirty browser tabs
+  b: The desk is full. The laptop moves papers to the cabinet and fetches them again. That is the slowness you feel. More memory helps here, a faster processor hardly does.
+  go:
+  - ram
+  - ssd
+  - back and forth
+  bad: ram
+  m:
+    Memory used: 7.8 of 8 GB
+- t: The way out
+  b: Wi-Fi, USB and HDMI are the doors. Look at which ones a laptop has before you buy a projector cable.
+  'on':
+  - net
+  - port
+  m:
+    Doors: Wi-Fi, USB-C, USB-A, HDMI
+- t: Read the sticker
+  b: Celeron, 2 cores, 2 GB, 64 GB eMMC. Too little memory, slow storage soldered in. LIL needs 8 GB of memory and 20 GB free, so this one does not pass.
+  bad:
+  - cpu
+  - ram
+  - ssd
+  m:
+    Sticker: 2 GB, 64 GB eMMC
+    LIL Workstation: 'no'
+try:
+- q: The power goes off while you are writing. Where was the unsaved text?
+  a:
+  - In storage
+  - In memory
+  c: 1
+  w: Memory is emptied without power. Saving copies it to storage.
+- q: Two laptops have 256 GB. One has eMMC and one NVMe. Are they the same?
+  a:
+  - 'Yes'
+  - No, NVMe is many times faster
+  c: 1
+  w: The number says how much fits in. The type says how fast it comes out.

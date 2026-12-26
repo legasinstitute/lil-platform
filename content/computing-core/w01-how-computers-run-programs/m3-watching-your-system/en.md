@@ -34,7 +34,7 @@ Every time someone says a PC is slow, we have no idea what "normal" looks like f
 
 **A baseline** is a short record of normal values: at idle, and during a typical task, with the date and what was open. Without it, "high" has no meaning.
 
-**Visual:** the linked view "Read the dashboard" shows a Task Manager screen and an htop screen side by side; hover over any number to see what it means and what is normal.
+**Interactive:** Read the dashboard. The same computer at rest and at work. Learn what each number means and what is normal.
 
 ## Watch it done
 

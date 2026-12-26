@@ -24,7 +24,7 @@ Write a short report on on-time performance by office. This is your module proof
 
 **Fair comparison**: offices have different mixes of city and regional routes; note this. Rates need enough deliveries to be meaningful (here several hundred per office, so they are).
 
-**Visual:** the bar chart "On-time rate by office" sorted from best to worst.
+**Interactive:** The report, and a fair comparison. One office is behind the others. Is it slower, or does it just have the harder routes?
 
 ## Watch it done
 

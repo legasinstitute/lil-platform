@@ -1,9 +1,107 @@
-kind: before-after
-budget_kb: 100
+title: The styled memo
+sub: Mohamed's memo looks fine on paper. Press F5 and one version turns out to be empty.
+learn:
+- What a style records
+- What the Navigator shows
+- How one change reaches every heading
+- Which rules hold everywhere
+docs:
+  m:
+    title: By hand
+    look: poor
+    lines:
+    - Driver safety memo  (bold, 18 pt)
+    - Why we need to act  (bold, 14 pt)
+    - Three drivers were hurt in 2026.
+    - '- wear the belt  (typed dash)'
+    - ''
+    - What drivers must do  (bold, 15 pt)
+  s:
+    title: With styles
+    look: good
+    lines:
+    - 'Title: Driver safety memo'
+    - 'Heading 1: Why we need to act'
+    - 'Body Text: Three drivers were hurt in 2026.'
+    - 'List: wear the belt'
+    - 'Heading 1: What drivers must do'
+  n:
+    title: Navigator (F5)
+    lines:
+    - Headings
+    - '   Why we need to act'
+    - '   What drivers must do'
 steps:
-  - {en: "Manual formatting"}
-  - {en: "Navigator: empty"}
-  - {en: "Styles applied"}
-  - {en: "Navigator: four headings"}
-text_alternative: true
-status: to-build
+- t: Two memos
+  b: On paper you would not see a difference, apart from one heading that is a point larger than the other. That is how it begins.
+  show:
+  - m
+  - s
+  bad:
+  - m!6
+  m:
+    By hand: 14 pt, 15 pt
+    With styles: always the same
+- t: Say what it is and not how it looks
+  b: 'Click in the line, open Styles with F11, double-click Heading 1. You tell Writer: this is a main section. How it looks is decided somewhere else.'
+  show: s
+  ok:
+  - 2
+  - 5
+  m:
+    Open styles: F11
+- t: Press F5
+  b: The Navigator lists all headings and you jump there with a double-click. For the memo made by hand the list is empty.
+  show:
+  - s
+  - n
+  ok:
+  - s!2
+  - s!5
+  - n!2
+  - n!3
+  m:
+    By hand: 0 headings
+    With styles: 2 headings
+- t: Change it once
+  b: Right-click Heading 1, Modify, colour teal. Every heading changes, whether there are two or two hundred.
+  show: s
+  ok:
+  - 2
+  - 5
+  m:
+    Changes made: '1'
+    Headings changed: all
+- t: No empty lines and no typed dashes
+  b: An empty line as a gap jumps to the top of the next page at the worst moment. Put the space into the style. Use a list style for lists.
+  show: m
+  bad:
+  - 4
+  - 5
+  m:
+    Space: in the style
+    Lists: list style
+- t: It lives on
+  b: Headings become the table of contents, bookmarks in the PDF and stops for a screen reader. In Word you find the same styles under Home.
+  show:
+  - s
+  - n
+  ok:
+  - s!1
+  - s!2
+  - s!5
+  m:
+    Works in: Writer, Word, PDF
+try:
+- q: You want more space under every heading. What do you do?
+  a:
+  - Press Enter after each one
+  - Change the spacing in Heading 1
+  c: 1
+  w: One change and it stays right on every page.
+- q: After Heading 1, what may come next?
+  a:
+  - Heading 3, because it looks nicer
+  - Heading 2
+  c: 1
+  w: Never skip a level. If you do not like the look, change the style.

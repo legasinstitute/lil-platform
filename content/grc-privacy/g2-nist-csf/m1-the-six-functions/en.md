@@ -32,7 +32,7 @@ The **NIST Cybersecurity Framework (CSF) 2.0**, published by the US National Ins
 
 Each function has **categories** with short codes (for example **PR.AA** Identity Management, Authentication and Access Control; **DE.CM** Continuous Monitoring) and **subcategories** with outcomes. NIST publishes free implementation examples and quick-start guides.
 
-**Visual:** the wheel diagram "CSF 2.0" shows Govern at the centre and the other five functions around it.
+**Interactive:** The six functions of CSF 2.0. One stolen password at KFL, seen through six questions.
 
 ## Watch it done
 

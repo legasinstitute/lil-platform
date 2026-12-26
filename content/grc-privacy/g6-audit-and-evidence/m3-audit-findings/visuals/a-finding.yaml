@@ -1,11 +1,65 @@
-kind: annotated-example
-budget_kb: 100
+title: A finding
+sub: Five sentences that lead from what is wrong to what will be done. None of them is about guilt.
+learn:
+- What the five parts are
+- How to write facts
+- How to find the cause
+- What a useful recommendation is
+docs:
+  f:
+    title: 'Finding 1: access without approval (high)'
+    lines:
+    - CONDITION  2 of 15 requests (AR009, AR041) had no approval. 2 (AR023, AR052) were approved after access was given.
+    - 'CRITERIA  Access policy 3.1: approval before access.'
+    - CAUSE  The ticket system lets IT close a request without an approval.
+    - EFFECT  People could see payroll data without anyone having agreed.
+    - 'RECOMMENDATION  Make the approval field compulsory. Owner: Head of IT, by 31 May.'
+    - RESPONSE  Agreed. Done by 15 May.
 steps:
-  - {en: "Condition"}
-  - {en: "Criteria"}
-  - {en: "Cause"}
-  - {en: "Effect"}
-  - {en: "Recommendation"}
-  - {en: "Rating"}
-text_alternative: true
-status: to-build
+- t: 'Condition: what did you find?'
+  b: Numbers and IDs. Not often or many. Anyone can look up AR009 and see the same as you.
+  'on': 1
+  m:
+    Part: 1 of 5
+- t: 'Criteria: what should it be?'
+  b: Without a rule there is no finding, only an opinion. Name the document and the number.
+  'on': 2
+  m:
+    Part: 2 of 5
+- t: 'Cause: why did it happen?'
+  b: 'Ask why until you come to something you can change. Not: the administrator was careless. But: the system allows it.'
+  'on': 3
+  m:
+    Part: 3 of 5
+    Never: names of people
+- t: 'Effect: so what?'
+  b: What could happen or has happened. It decides whether the board reads on. Say it as it is and do not exaggerate.
+  bad: 4
+  m:
+    Part: 4 of 5
+- t: 'Recommendation: what now?'
+  b: It must remove the cause. More training would be weak here. A compulsory field works also on a stressful Friday.
+  ok: 5
+  m:
+    Part: 5 of 5
+- t: The answer belongs to it
+  b: Management agrees or gives its reasons, with owner and date. In June you check it again. Only then is the finding closed.
+  ok:
+  - 5
+  - 6
+  m:
+    Rating: high
+    Closed: after the re-test
+try:
+- q: Which cause is useful?
+  a:
+  - Mr Conteh forgot it
+  - The form can be sent without an approval
+  c: 1
+  w: You can change a form. And it would happen to the next person too.
+- q: What makes a finding 'high'?
+  a:
+  - The number of pages
+  - The possible effect
+  c: 1
+  w: Payroll data without approval weighs more than a missing signature on the canteen list.

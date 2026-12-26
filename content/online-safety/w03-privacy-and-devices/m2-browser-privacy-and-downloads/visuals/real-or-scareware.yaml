@@ -1,5 +1,107 @@
-kind: h5p-hotspots
-budget_kb: 200
-images: [genuine-defender-alert, genuine-browser-download-warning, fake-call-microsoft, fake-browser-update]
-text_alternative: true
-status: to-build
+title: Real or scareware?
+sub: Four warnings appear on the front-desk PC. Two are real. Which would you trust?
+learn:
+- How a real browser warning looks
+- What scareware wants
+- How to close it safely
+- Where to get software
+docs:
+  a:
+    title: Warning A
+    look: good
+    lines:
+    - Your connection is not private.
+    - The certificate for this site has expired.
+    - 'Button: Go back'
+  b:
+    title: Warning B
+    look: poor
+    lines:
+    - VIRUS FOUND! 5 threats! Do not switch off!
+    - 'Call Microsoft now: +1 800 000 0000'
+    - 'Button: SCAN NOW'
+  c:
+    title: Warning C
+    look: poor
+    lines:
+    - Your browser is out of date.
+    - Download update.exe to continue.
+    - 'On the page: free-films.example'
+  d:
+    title: Warning D
+    look: good
+    lines:
+    - Deceptive site ahead.
+    - Attackers on this site may trick you into sharing passwords.
+    - 'Button: Back to safety'
+steps:
+- t: Warning A is real
+  b: 'The browser itself is speaking. It names a technical reason, stays calm and offers the safe way: back.'
+  show: a
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    From: the browser
+    It wants you to: go back
+- t: Warning B is a lie
+  b: A web page cannot scan your computer. And no real warning from Windows gives you a phone number. Whoever answers wants your card or your screen.
+  show: b
+  bad:
+  - 1
+  - 2
+  - 3
+  m:
+    From: a web page
+    It wants you to: call and pay
+- t: Warning C is a lie
+  b: Browsers update themselves. A film site has no say in that. The file is the virus it pretends to protect you from.
+  show: c
+  bad:
+  - 1
+  - 2
+  - 3
+  m:
+    From: a web page
+    It wants you to: install something
+- t: Warning D is real
+  b: Safe Browsing knows this address. A full red page before the site opens comes from the browser. Do as it says.
+  show: d
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    From: the browser
+    It wants you to: go back
+- t: See the difference
+  b: Real warnings lead you away from danger. False ones lead you to a call, a payment or a download.
+  show:
+  - a
+  - b
+  ok: a!3
+  bad: b!2
+  m:
+    Real: stop, go back
+    'False': call, pay, install
+- t: Get out safely
+  b: Do not press anything inside the page, not even Close. Ctrl + W closes the tab and Alt + F4 closes the window. If it comes back at every start, clear the notifications and extensions.
+  show: b
+  bad: 3
+  m:
+    Tab: Ctrl + W
+    Window: Alt + F4
+try:
+- q: The page blinks and says that the call to Microsoft is free. What do you do?
+  a:
+  - Call
+  - Close it with Alt + F4
+  c: 1
+  w: The number is the trap.
+- q: You browse in a private window. Who can still see which sites you visit?
+  a:
+  - Nobody
+  - Your employer's network and your internet provider
+  c: 1
+  w: Private browsing only stops your own device from remembering.

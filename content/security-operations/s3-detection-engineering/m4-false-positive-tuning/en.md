@@ -43,7 +43,7 @@ Our "suspicious PowerShell" rule produced 400 alerts yesterday. Analysts now ign
 
 **Measure before and after**: alerts per day, precision, and recall on positives.
 
-**Visual:** the step-through "From 400 to 3" shows the noise grouped by parent process, three narrow filters applied one by one, and the recall check at each step.
+**Interactive:** From 400 to 3. One rule brings 400 alarms a day. Three narrow filters, and after each one the question: do we still catch the attack?
 
 ## Watch it done
 

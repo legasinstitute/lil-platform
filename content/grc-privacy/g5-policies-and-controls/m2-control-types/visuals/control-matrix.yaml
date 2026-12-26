@@ -1,9 +1,76 @@
-kind: matrix
-budget_kb: 100
+title: Function times category
+sub: Nine boxes for one warehouse door. See which are empty.
+learn:
+- What preventive detective and corrective mean
+- What the three categories are
+- Why you need all three functions
+- How to find gaps
+tables:
+  c:
+    title: Controls for the warehouse
+    cols:
+    - Category
+    - Preventive
+    - Detective
+    - Corrective
+    rows:
+    - - Administrative
+      - 'rule: never let strangers in'
+      - monthly check of the visitor book
+      - ''
+    - - Technical
+      - card reader at the door
+      - alarm when the door is open for 5 min
+      - card blocked at once
+    - - Physical
+      - steel door and lock
+      - camera
+      - spare lock in the office
 steps:
-  - {en: "Preventive"}
-  - {en: "Detective"}
-  - {en: "Corrective"}
-  - {en: "x Administrative, Technical, Physical"}
-text_alternative: true
-status: to-build
+- t: Before it happens
+  b: Lock, card reader, rule. Preventive controls are the best, because nothing happens at all.
+  'on': B
+  m:
+    Function: preventive
+- t: Notice it
+  b: No door holds for ever. Camera and alarm say that somebody is there. The visitor book says so only at the end of the month.
+  'on': C
+  m:
+    Function: detective
+- t: Limit it
+  b: Block the card, change the lock, restore the backup. What brings you back to normal is corrective.
+  'on': D
+  m:
+    Function: corrective
+- t: Three kinds of tools
+  b: Administrative works through people and rules, technical through systems, physical through things you can touch.
+  'on': A
+  m:
+    Categories: administrative, technical, physical
+- t: The empty box
+  b: What do people do after a break-in? No plan, no list of who to call. You see the gap only when you draw the table.
+  bad: c!D1
+  m:
+    Gap: no incident plan
+- t: In layers
+  b: 'The rule fails because somebody is polite. The camera sees it and the card is blocked. This is defence in depth: three weak controls beat a single strong one.'
+  ok:
+  - B2
+  - C2
+  - D2
+  - C3
+  m:
+    Principle: defence in depth
+try:
+- q: The quarterly access review. Which type?
+  a:
+  - Preventive, technical
+  - Detective, administrative
+  c: 1
+  w: It finds wrong access afterwards and people do it.
+- q: KFL has only preventive controls. What is the danger?
+  a:
+  - None
+  - Nobody notices when one fails
+  c: 1
+  w: Without detection the thief has all the time in the world.

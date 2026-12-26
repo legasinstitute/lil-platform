@@ -44,7 +44,7 @@ Forty alerts came in overnight across all four offices. Most will be noise; a fe
 - Priority depends on the asset: a critical server or a domain controller raises it.
 - A reason is evidence, not opinion: "10.10.5.5 is the authorised scanner (assets.csv)", not "looks fine".
 
-**Visual:** the step-through "One alert, four questions" walks an alert through real?, malicious?, how urgent?, what next?, with the context file that answers each.
+**Interactive:** One alert, four questions. 'Password spray against domain.' Twelve failures. Three context files give the answer in five minutes.
 
 ## Watch it done
 

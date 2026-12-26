@@ -30,7 +30,7 @@ Managers confirm their staff's access; IT records the result and fixes.
 
 **JML procedure sections**: Joiners, Movers, Leavers, Approvals (who approves what), MFA (enrolment and reset), Access review (frequency, who signs).
 
-**Visual:** the annotated example "An access review sheet" marks each finding.
+**Interactive:** An access review sheet. Today is 12 April 2027. Five accounts, and only one of them is as it should be.
 
 ## Watch it done
 

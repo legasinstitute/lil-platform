@@ -35,7 +35,7 @@ Tomorrow the laptop goes to Bo and IT signs it off. They want three things: a bu
 
 **Your portfolio.** Every LIL course ends with proof you can show an employer. This build record and video are your first portfolio items: they show you can set up and document a workplace computer to a standard.
 
-**Visual:** the step-through "From ticket to handover" recaps the course on one timeline: Week 1 hardware record, Week 2 files and backup, Week 3 research log, Week 4 communication, Week 5 documents and data, Week 6 build and security, ending in the handover pack.
+**Interactive:** From ticket to handover. Six weeks of work end in one folder that somebody else can check without asking you.
 
 ## Watch it done
 

@@ -1,9 +1,119 @@
-kind: step-through
-budget_kb: 100
+title: 'Window function: the rank starts again'
+sub: Who is first in each office? GROUP BY gives one row for each office. A window keeps them all.
+learn:
+- What a CTE is for
+- What PARTITION BY does
+- How a window differs from GROUP BY
+- How to keep only rank 1
+docs:
+  q:
+    title: Query
+    mono: true
+    lines:
+    - WITH n AS (
+    - '  SELECT office, driver_id, COUNT(*) AS c'
+    - '  FROM deliveries GROUP BY office, driver_id)'
+    - SELECT *, RANK() OVER (
+    - '  PARTITION BY office ORDER BY c DESC) AS r'
+    - FROM n;
+tables:
+  t:
+    title: Result (example)
+    cols:
+    - office
+    - driver
+    - c
+    - r
+    rows:
+    - - Accra
+      - D09
+      - 169
+      - 1
+    - - Accra
+      - D15
+      - 105
+      - 2
+    - - Accra
+      - D21
+      - 98
+      - 3
+    - - Lagos
+      - D22
+      - 156
+      - 1
+    - - Lagos
+      - D10
+      - 150
+      - 2
+    - - Lagos
+      - D02
+      - 150
+      - 2
+    - - Lagos
+      - D13
+      - 144
+      - 4
 steps:
-  - {en: "Group by office and driver"}
-  - {en: "Count"}
-  - {en: "Rank within office"}
-  - {en: "Keep rank 1"}
-text_alternative: true
-status: to-build
+- t: Give the first step a name
+  b: WITH n AS (...) is a CTE. It counts for each driver. From now on you can use n like a table, and the query reads from top to bottom.
+  'on':
+  - q!1
+  - q!2
+  - q!3
+  m:
+    Step 1: count per driver
+- t: Seven rows
+  b: Office, driver, count. But who is first in each office? Sorting alone mixes the offices.
+  'on':
+  - t!C
+  m:
+    Rows: '7'
+- t: Draw the windows
+  b: PARTITION BY office divides the rows. Accra is one window and Lagos another. Nothing is joined together, and all rows stay.
+  'on':
+  - q!5
+  - t!A
+  m:
+    Windows: '2'
+- t: Count within the window
+  b: ORDER BY c DESC gives the order, RANK gives the number. At Lagos it begins again at 1.
+  ok:
+  - t!D1
+  - t!D4
+  m:
+    Accra begins at: '1'
+    Lagos begins at: '1'
+- t: Two with the same number
+  b: D10 and D02 both have 150, so both are 2, and the next is 4. ROW_NUMBER would simply count on. DENSE_RANK would give 3.
+  'on':
+  - t!5
+  - t!6
+  - t!7
+  m:
+    RANK: 1, 2, 2, 4
+    DENSE_RANK: 1, 2, 2, 3
+- t: Only the first
+  b: WHERE r = 1 does not work in the same query, because the rank is calculated after WHERE. Put it into another CTE and filter there.
+  ok:
+  - t!1
+  - t!4
+  m:
+    Rows: '2'
+- t: Explain it in one sentence
+  b: For each office, count deliveries per driver, rank them, keep the first. If you can say that, others can check your query.
+  ok: q!4
+  m:
+    Notes: 1 sentence per query
+try:
+- q: What stays with a window function and is lost with GROUP BY?
+  a:
+  - The individual rows
+  - The columns
+  c: 0
+  w: The window writes its result beside each row.
+- q: How do you find customers without any delivery?
+  a:
+  - JOIN ... WHERE id = 0
+  - LEFT JOIN ... WHERE delivery_id IS NULL
+  c: 1
+  w: That is an anti-join. What found no partner has NULL.

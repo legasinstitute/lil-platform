@@ -27,7 +27,7 @@ Calc: COUNTBLANK, a pivot of office values, sort by weight, Data > More Filters 
 
 Typical problems: exact duplicate rows, the same label spelled many ways ("Freetown", "freetown", "FREETOWN ", "Fre-town"), dates in different formats (28/01/2027), impossible values (negative weights), missing values that are legitimate (unrated) versus errors.
 
-**Visual:** the checklist "Profile every column".
+**Interactive:** Profile every column. 416 rows from Freetown. Do not repair anything yet. First find out how ill the patient is.
 
 ## Watch it done
 

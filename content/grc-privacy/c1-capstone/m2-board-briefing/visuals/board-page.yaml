@@ -1,9 +1,110 @@
-kind: annotated-example
-budget_kb: 100
+title: The board page
+sub: Nine directors, ten minutes, and one decision about 25,000 dollars.
+learn:
+- What a board wants to know
+- How to show the top risks
+- How to ask for a decision
+- What to leave out
+docs:
+  b:
+    title: Information risk, briefing for the board
+    lines:
+    - SUMMARY  Two risks are critical. Both can be halved this year. New law expected in Sierra Leone.
+    - 'COMPLIANCE  Ghana, Nigeria, Kenya: 3 gaps, closed by June. Sierra Leone: we already follow the draft.'
+    - DECISION 1  Approve $25,000 for MFA, monitoring and a data protection officer in 2027.
+    - 'DECISION 2  Confirm: low appetite for personal data risk.'
+tables:
+  r:
+    title: Top risks
+    cols:
+    - Risk
+    - Now
+    - Trend
+    - With the budget
+    rows:
+    - - Stolen passwords
+      - 20
+      - rising
+      - 8
+    - - Ransomware stops deliveries
+      - 20
+      - steady
+      - 8
+    - - Supplier loses our data
+      - 12
+      - rising
+      - 6
+    - - Access without approval
+      - 12
+      - falling
+      - 4
+    - - Drivers' data misused
+      - 9
+      - new
+      - 4
 steps:
-  - {en: "Summary"}
-  - {en: "Top risks"}
-  - {en: "Compliance"}
-  - {en: "Decisions needed"}
-text_alternative: true
-status: to-build
+- t: Three things first
+  b: How bad is it? Can it be changed? What is coming? A director who has to leave after a minute knows the most important part.
+  show: b
+  'on': 1
+  m:
+    Minute: '1'
+- t: One table
+  b: 'Five risks and not fifteen. In words they know: deliveries stop, and not encryption of the database.'
+  show: r
+  'on': A
+  m:
+    Risks shown: 5 of 17
+- t: The arrow counts
+  b: 20 and rising is not the same as 20 and steady. The trend says whether waiting is expensive.
+  show: r
+  bad:
+  - C1
+  - C3
+  m:
+    Rising: '2'
+- t: What does the money do?
+  b: The last column is the reason for the request. From 20 to 8 is something a board can weigh against 25,000 dollars.
+  show: r
+  ok: D
+  m:
+    Cost: $25,000
+    Effect: 2 critical risks to medium
+- t: The law in two lines
+  b: 'Where are the gaps, and when are they closed? For Sierra Leone: the bill is on its way and we follow it already.'
+  show: b
+  'on': 2
+  m:
+    Gaps: 3, by June
+- t: Say what they should decide
+  b: Approve. Confirm. Two verbs, two decisions. If you write for information, you get a thank you and no money.
+  show: b
+  ok:
+  - 3
+  - 4
+  m:
+    Decisions: '2'
+- t: What stays at home
+  b: 'Codes, product names, the 80 pages behind it. Have them ready for the question: how do you know?'
+  show:
+  - b
+  - r
+  ok:
+  - b!3
+  - b!4
+  m:
+    Pages: '2'
+    In the bag: the evidence
+try:
+- q: Which sentence is right for the board?
+  a:
+  - Approve $25,000 for MFA and monitoring in 2027
+  - Security should be improved
+  c: 0
+  w: A decision needs a sum and a purpose.
+- q: A director asks what happens if they do nothing. What do you answer?
+  a:
+  - That would be irresponsible
+  - Both critical risks stay at 20, and one is rising
+  c: 1
+  w: Facts let the board decide. Blame makes it defend itself.

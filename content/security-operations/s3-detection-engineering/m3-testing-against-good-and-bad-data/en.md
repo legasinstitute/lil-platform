@@ -48,7 +48,7 @@ lil-check sigma-test SOC/S3/rules/office_spawns_interpreter.yml \
 
 It prints matches, TP/FP/FN/TN, precision and recall, and the events that were wrongly matched or missed.
 
-**Visual:** the interactive "Confusion matrix" lets you adjust a rule's selection and watch the four cells, precision and recall change on a labelled dataset.
+**Interactive:** The confusion matrix. 1,000 events, 10 of them attacks. Change the rule and watch four cells move.
 
 ## Watch it done
 

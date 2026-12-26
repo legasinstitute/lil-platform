@@ -36,7 +36,7 @@ Experienced technicians look fast because they follow a method without thinking 
 
 **Safety first**: unplug power before opening a case, use an antistatic strap or touch bare metal, never open a power supply or a monitor (they hold dangerous charge even when unplugged), and lift heavy equipment with help.
 
-**Visual:** the cycle diagram "Seven steps" shows the method with the loop from a failed test back to a new theory.
+**Interactive:** Seven steps. Three PCs in dispatch restart every afternoon. Go round the loop until the theory holds.
 
 ## Watch it done
 

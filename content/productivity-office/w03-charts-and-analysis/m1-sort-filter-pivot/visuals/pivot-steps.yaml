@@ -1,10 +1,116 @@
-kind: step-through
-budget_kb: 100
+title: Building a pivot table
+sub: Which route brings in the most? 240 rows become six in under a minute.
+learn:
+- How sorting can ruin a table
+- What a filter hides
+- How a pivot groups rows
+- How to check the result
+tables:
+  d:
+    title: Data (part)
+    cols:
+    - route
+    - status
+    - fee_le
+    rows:
+    - - Freetown-Bo
+      - late
+      - 1212
+    - - Freetown-Makeni
+      - delivered
+      - 396
+    - - Freetown-Bo
+      - delivered
+      - 800
+    - - Freetown-Kenema
+      - delivered
+      - 950
+    - - Freetown-Makeni
+      - late
+      - 640
+  p:
+    title: Pivot
+    cols:
+    - route
+    - Sum of fee_le
+    - Count
+    rows:
+    - - Freetown-Bo
+      - 2,012
+      - 2
+    - - Freetown-Kenema
+      - 950
+      - 1
+    - - Freetown-Makeni
+      - 1,036
+      - 2
+    - - Total
+      - 3,998
+      - 5
 steps:
-  - {en: "Click in data"}
-  - {en: "Insert > Pivot Table"}
-  - {en: "Route to Row Fields"}
-  - {en: "Fee to Data Fields: Sum and Count"}
-  - {en: "Result and grand total"}
-text_alternative: true
-status: to-build
+- t: Sort the whole table
+  b: Click inside the table and then sort. If you mark only the fee column, the fees move and the routes stay. Every row is then wrong and nothing tells you.
+  show: d
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Mark: one cell and not one column
+- t: A filter hides
+  b: Status = late. Two rows are visible and three are waiting. Nothing has been deleted. But a SUM still counts the hidden ones. SUBTOTAL(109; ...) does not.
+  show: d
+  'on':
+  - 1
+  - 5
+  m:
+    Visible: 2 of 5
+- t: Now the question
+  b: Insert, Pivot Table. Drag route to Row Fields. Every route appears once.
+  show:
+  - d
+  - p
+  'on':
+  - d!A
+  - p!A
+  m:
+    Rows: route
+- t: What do we add up?
+  b: Drag fee_le to Data Fields. The pivot takes both Bo rows, 1,212 and 800, and adds them.
+  show:
+  - d
+  - p
+  ok:
+  - d!1
+  - d!3
+  - p!1
+  m:
+    Data: Sum of fee_le
+- t: Count as well
+  b: Drag route into Data Fields and set it to Count. Now you see whether a route is large because of many deliveries or expensive ones.
+  show: p
+  'on': C
+  m:
+    Kenema: 1 delivery, 950
+- t: Does the total fit?
+  b: 3,998 must be the same as on your Summary. If not, a filter was still on. New data comes in only after a right-click and Refresh.
+  show: p
+  ok: 4
+  m:
+    Pivot: 3,998
+    Summary: 3,998
+try:
+- q: You changed a fee but the pivot shows the old sum. Why?
+  a:
+  - The pivot is broken
+  - It has to be refreshed
+  c: 1
+  w: A pivot is a snapshot until you refresh it.
+- q: You want the average fee for each driver. What goes where?
+  a:
+  - Driver to rows, fee to data as Average
+  - Fee to rows, driver to data
+  c: 0
+  w: What you group by goes to rows. What you calculate goes to data.

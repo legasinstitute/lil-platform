@@ -1,10 +1,82 @@
-kind: step-through
-budget_kb: 100
+title: A file, line by line
+sub: A 2 GB log and a laptop with 4 GB of memory. One way of reading works and the other may not.
+learn:
+- What a file handle is
+- Why with matters
+- How to read a huge file
+- What to do with bad lines
+nodes:
+  f: doc courier.log, 2 GB
+  h: book file handle
+  mem: ram memory
+  out: check report.txt
 steps:
-  - {en: "Open the file: a handle points at line 1."}
-  - {en: "Read line 1; count it."}
-  - {en: "Read line 2; it cannot be decoded: skip and count."}
-  - {en: "Continue to the end; memory stays small."}
-  - {en: "Close: report counts."}
-text_alternative: true
-status: to-build
+- t: Open the file
+  b: 'open returns a handle: a bookmark in the file. No content has been read. with promises to close it, even after an error.'
+  go:
+  - f
+  - h
+  - open
+  m:
+    Code: 'with open(path, encoding="utf-8") as f:'
+    In memory: almost nothing
+- t: Take one line
+  b: The loop asks the handle for the next line. You use it, and then it is replaced by the next one.
+  go:
+  - h
+  - mem
+  - line 1
+  m:
+    Lines read: '1'
+    Errors: '0'
+    In memory: one line
+- t: And the next
+  b: The bookmark moves down the file. Memory use stays flat, however large the file is.
+  go:
+  - h
+  - mem
+  - line 48 210
+  m:
+    Lines read: 48,210
+    Errors: '17'
+    In memory: one line
+- t: The other way
+  b: read_text brings in everything at once. That is fine for a settings file. For 2 GB it fills the memory and the computer starts paging.
+  bad: mem
+  go:
+  - f
+  - mem
+  - all of it
+  m:
+    Code: path.read_text()
+    In memory: more than 2 GB
+- t: A line that does not fit
+  b: 'One line is damaged. Do not crash and do not stay silent: skip it, count it, and say how many in the report.'
+  bad: h
+  m:
+    Lines read: 48,211
+    Skipped: '1'
+- t: Write the result
+  b: Mode w replaces the file. Mode a adds to the end. Create the folder first, and name the encoding so that Windows and Linux agree.
+  go:
+  - mem
+  - out
+  - write
+  - ok
+  ok: out
+  m:
+    Mode: w
+    Report: 17 errors, 1 line skipped
+try:
+- q: Which mode keeps what is already in the file?
+  a:
+  - w
+  - a
+  c: 1
+  w: a appends. w starts again from empty.
+- q: Why use with?
+  a:
+  - It is faster
+  - The file is closed even if an error happens
+  c: 1
+  w: Files left open lose data and block other programs.

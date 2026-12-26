@@ -1,6 +1,109 @@
-kind: linked-views
-budget_kb: 150
-views: [document, navigator, table-of-contents]
-behaviour: {en: "Applying or modifying a style updates all three views at once."}
-text_alternative: true
-status: to-build
+title: Styles in action
+sub: Two handbooks look the same on paper. One of them knows what its headings are.
+learn:
+- What a style is
+- How a contents list builds itself
+- How to change everything at once
+- When to send a PDF
+docs:
+  h:
+    title: Made by hand
+    look: poor
+    lines:
+    - Before you drive   (bold, 16 pt)
+    - Check tyres and lights.
+    - On the road   (bold, 15 pt)
+    - Rest every four hours.
+  s:
+    title: Made with styles
+    look: good
+    lines:
+    - 'Heading 1: Before you drive'
+    - 'Body text: Check tyres and lights.'
+    - 'Heading 1: On the road'
+    - 'Body text: Rest every four hours.'
+  n:
+    title: Contents
+    lines:
+    - Before you drive ........ 2
+    - On the road ............. 5
+steps:
+- t: They look the same
+  b: Bold and large on the left, Heading 1 on the right. Printed out, nobody could tell. But the computer can.
+  show:
+  - h
+  - s
+  'on':
+  - 1
+  - 3
+  m:
+    Reader sees: no difference
+- t: What the computer sees
+  b: 'On the left only big text. On the right it knows: here a chapter begins. All the useful things depend on this.'
+  show:
+  - h
+  - s
+  bad: h!1
+  ok: s!1
+  m:
+    Left: large letters
+    Right: a chapter
+- t: The contents list writes itself
+  b: References, Table of Contents. It collects every heading with its page. Add a chapter, press update, finished.
+  show:
+  - s
+  - n
+  ok:
+  - s!1
+  - s!3
+  - n!1
+  - n!2
+  m:
+    Typed by hand: 0 lines
+- t: Change it once
+  b: The CEO wants the headings in teal. Change the style Heading 1 and all 24 change. On the left somebody spends an hour, and misses two.
+  show:
+  - h
+  - s
+  ok:
+  - s!1
+  - s!3
+  bad:
+  - h!1
+  - h!3
+  m:
+    By hand: 24 changes
+    With styles: 1 change
+- t: Somebody listens to it
+  b: A blind colleague jumps from heading to heading with the screen reader. In the left document there is nothing to jump to. Give pictures a description too.
+  show:
+  - h
+  - s
+  ok: s
+  bad: h
+  m:
+    Screen reader: needs real headings
+- t: Which file do you send?
+  b: 'PDF, if people should read it: it looks the same everywhere. The editable file, if somebody must work on it. Put version, date and owner in the footer.'
+  show: s
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    To read: PDF
+    To edit: .docx or .odt
+try:
+- q: The contents list shows no chapters. What is the likely reason?
+  a:
+  - The program is broken
+  - The headings are only bold and not styled
+  c: 1
+  w: Apply Heading 1 and update the list.
+- q: You send a contract for signing. Which format?
+  a:
+  - .docx
+  - PDF
+  c: 1
+  w: Nobody should change a clause by accident, and it looks the same for both sides.

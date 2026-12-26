@@ -1,9 +1,97 @@
-kind: ladder
-budget_kb: 100
+title: Four kinds of question
+sub: Mariama says 'parcels are late'. Climb four steps from what happened to what we should do.
+learn:
+- What the four kinds are
+- How to turn a wish into a question
+- What each kind needs
+- Where most value lies
+tables:
+  q:
+    title: The ladder
+    cols:
+    - Kind
+    - Question at KFL
+    - What you need
+    rows:
+    - - Descriptive
+      - How many parcels were late in May?
+      - counts, definitions
+    - - Diagnostic
+      - Why more than in April?
+      - breakdowns, comparisons
+    - - Predictive
+      - How many will it be in December?
+      - history, a model
+    - - Prescriptive
+      - Which change lowers it most?
+      - options, costs, a goal
+docs:
+  w:
+    title: A wish becomes a question
+    lines:
+    - 'Wish: insights on late parcels'
+    - 'Who asks: operations manager'
+    - 'Decision: where to send two more drivers in July'
+    - 'Question: which offices missed the 24-hour promise most often, January to June?'
 steps:
-  - {en: "Descriptive: what happened"}
-  - {en: "Diagnostic: why"}
-  - {en: "Predictive: what next"}
-  - {en: "Prescriptive: what to do"}
-text_alternative: true
-status: to-build
+- t: That is not a question yet
+  b: Insights on late parcels. You could work for a month and still not give her what she needs.
+  show: w
+  bad: 1
+  m:
+    Can be answered?: 'no'
+- t: Ask what it is for
+  b: Who will use it, for which decision? Two more drivers in July. Now you know which data, which period and which places matter.
+  show: w
+  'on':
+  - 2
+  - 3
+  ok: 4
+  m:
+    Can be answered?: 'yes'
+- t: Step 1. What happened?
+  b: Count. It sounds simple, but first you must agree on what late means and which parcels count.
+  show: q
+  ok: 1
+  m:
+    Kind: descriptive
+- t: Step 2. Why?
+  b: 'Break it down: by office, route, driver, weekday. Compare with April. You are looking for the place where the difference sits.'
+  show: q
+  ok: 2
+  m:
+    Kind: diagnostic
+- t: Step 3. What will happen?
+  b: Now you say something about days that have not come yet. So always add how uncertain it is.
+  show: q
+  'on': 3
+  m:
+    Kind: predictive
+- t: Step 4. What should we do?
+  b: Options, costs and a goal. If steps 1 and 2 were wrong, this one is a confident mistake.
+  show: q
+  'on': 4
+  m:
+    Kind: prescriptive
+- t: Where the value lies
+  b: Most firms want step 4 and have not finished step 1. Good counting and good asking why solve most problems.
+  show: q
+  ok:
+  - 1
+  - 2
+  m:
+    Do well first: steps 1 and 2
+try:
+- q: '''How many drivers do we need to reach 95 percent on time?'' Which kind?'
+  a:
+  - Descriptive
+  - Predictive
+  - Prescriptive
+  c: 2
+  w: It asks what to do to reach a goal.
+- q: '''Why did ratings fall in May?'' Which kind?'
+  a:
+  - Diagnostic
+  - Prescriptive
+  c: 0
+  w: It looks for the cause of something that has happened.

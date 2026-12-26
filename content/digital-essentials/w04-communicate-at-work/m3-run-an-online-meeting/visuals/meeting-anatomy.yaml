@@ -1,11 +1,95 @@
-kind: step-through
-budget_kb: 100
+title: Anatomy of a 30-minute meeting
+sub: Six people for half an hour cost three hours of work. See what makes it worth that.
+learn:
+- What an invitation needs
+- What the chair does and when
+- How decisions are made visible
+- What minutes contain
+docs:
+  a:
+    title: Invitation
+    lines:
+    - Depot call. Monday 09:00 to 09:30 GMT
+    - Link, and dial-in for weak connections
+    - 1. Deliveries last week (each depot, 3 min)
+    - 2. Problems and fixes (10 min)
+    - 3. Next week's schedule (Mariama, 5 min)
+    - 4. Who does what (5 min)
+  m:
+    title: Minutes
+    look: good
+    lines:
+    - 'Decided: Bo runs move to Tuesday.'
+    - Abu books the tyre at Kissy by 21 January.
+    - Fatmata tells the Bo customers by 20 January.
+    - 'Next call: Monday 27 January, 09:00 GMT'
 steps:
-  - {en: "Invitation sent: purpose, time zone, link, agenda."}
-  - {en: "Five minutes early: test audio, lower video quality."}
-  - {en: "Start on time: purpose and agenda in one sentence."}
-  - {en: "Each item: owner speaks, chair states the decision aloud."}
-  - {en: "Close: read actions back with names and dates."}
-  - {en: "Same day: minutes sent; actions in everyone's list."}
-text_alternative: true
-status: to-build
+- t: Thursday. Invite
+  b: Time with time zone, link, agenda. Every item has a name and minutes. If you cannot write an agenda, you do not need a meeting.
+  show: a
+  'on':
+  - 1
+  - 2
+  m:
+    Clock: 4 days before
+- t: 08:55. Test
+  b: Microphone, camera, connection. Close private windows before you share your screen, and turn off notifications.
+  show: a
+  'on': 2
+  m:
+    Clock: 08:55
+- t: 09:00. Start on time
+  b: Whoever waits for the late ones punishes the punctual. Say the aim and the agenda. Microphones off when you are not speaking.
+  show: a
+  'on': 3
+  m:
+    Clock: 09:00
+- t: 09:10. Problems
+  b: The line is bad? Video off, because the voice matters most. The chair asks each depot by name, so that quiet people speak too.
+  show: a
+  'on': 4
+  m:
+    Clock: 09:10
+    Weak line: video off
+- t: 09:20. Say the decision aloud
+  b: 'So we agree: Bo runs move to Tuesday. Is anyone against it? Until somebody says it aloud, nothing has been decided.'
+  show:
+  - a
+  - m
+  ok: m!1
+  m:
+    Clock: 09:20
+    Decisions: '1'
+- t: 09:25. Who, what, by when
+  b: We should look at the tyre means nobody will. Abu books it by the 21st means Abu will.
+  show: m
+  ok:
+  - 2
+  - 3
+  m:
+    Clock: 09:25
+    Actions: '2'
+- t: 10:00. Send the minutes
+  b: Decisions and actions, half a page. Not who said what. The next call begins by looking at this list.
+  show: m
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Clock: '10:00'
+    Length: half a page
+try:
+- q: You only want to tell people the new opening hours. What do you choose?
+  a:
+  - A meeting
+  - A written message
+  c: 1
+  w: Nothing needs to be decided. A message saves three hours of work.
+- q: What is missing from "We will improve the forms"?
+  a:
+  - A name and a date
+  - A longer explanation
+  c: 0
+  w: Without who and by when it is a wish.

@@ -35,7 +35,7 @@ Yesterday two laptops were left unlocked on desks at lunchtime, and one has not 
 
 **Updates repair security holes that attackers already know about.** This is not housekeeping; it is the single most effective security habit there is — see the next section for why.
 
-**Visual:** the step-through "What happens when you press the power button" shows the machine checking its parts, loading the OS from storage into memory, then asking who you are.
+**Interactive:** What happens when you press the power button. Twenty seconds from the button to your desktop, and what sleep, shut down and restart really do.
 
 ## Why updates matter — the part most people skip
 

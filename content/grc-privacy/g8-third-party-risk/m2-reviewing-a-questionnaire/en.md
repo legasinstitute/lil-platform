@@ -28,7 +28,7 @@ Supplier answers are claims; check them like an auditor (G6).
 
 **Independent assurance**: SOC 2 Type II (controls tested over a period), ISO/IEC 27001 certificate (check scope and validity), penetration test summaries. Read the scope and exceptions, not just the cover page.
 
-**Visual:** the annotated example "Questionnaire answer" marks claim, evidence, date and gap.
+**Interactive:** An answer in the questionnaire. The supplier wrote 'yes' forty times. Read four of the answers like an auditor.
 
 ## Watch it done
 

@@ -38,7 +38,7 @@ Kissy depot reports "no internet" on the delivery tablet and the office PC. Abu 
 
 **Incident note:** what was reported, when; what you tested and the exact results; the cause; the fix; how to prevent it. Short, factual, timestamped.
 
-**Visual:** the decision tree "Where is the fault?" asks for each step's result and points to the layer and likely causes.
+**Interactive:** Where is the fault?. Abu's PC in Bo has no internet. Climb the ladder from the cable to the website and stop where it breaks.
 
 ## Watch it done
 

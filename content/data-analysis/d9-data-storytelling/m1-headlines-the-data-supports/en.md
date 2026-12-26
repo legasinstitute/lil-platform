@@ -27,7 +27,7 @@ A data headline must be **true**, **precise** and **fair**:
 
 Check every number against your own analysis (D2 to D8). Prefer specific statements: "Accra had the highest on-time rate (60.5%)" beats "Accra is the best office".
 
-**Visual:** the scale "Supported, unsupported, misleading" with an example of each.
+**Interactive:** Supported, unsupported, misleading. Six headlines for the same half-year. Three of them would embarrass you.
 
 ## Watch it done
 

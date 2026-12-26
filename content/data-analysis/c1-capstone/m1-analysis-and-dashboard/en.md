@@ -28,7 +28,7 @@ Bring it all together:
 - **Charts** (D8): at least three that answer the questions.
 Keep everything in one script or notebook that runs from the raw files.
 
-**Visual:** the pipeline "Raw files to findings": load, check, join, compute, chart.
+**Interactive:** From raw files to findings. Five stations and one command. If a number changes, you run it again and type nothing.
 
 ## Watch it done
 

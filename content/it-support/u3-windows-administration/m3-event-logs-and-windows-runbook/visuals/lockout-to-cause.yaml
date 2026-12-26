@@ -1,9 +1,104 @@
-kind: step-through
-budget_kb: 100
+title: From lockout to cause
+sub: Efua is locked out for the third time this week. The log knows why.
+learn:
+- Which event numbers matter
+- How to filter for one account
+- How to read the source
+- What goes into the runbook
+tables:
+  e:
+    title: 'Security log, filtered: efua.owusu'
+    cols:
+    - Time
+    - ID
+    - What
+    - From
+    rows:
+    - - 07:58:02
+      - 4625
+      - wrong password
+      - PHONE-EFUA
+    - - 08:03:02
+      - 4625
+      - wrong password
+      - PHONE-EFUA
+    - - 08:08:02
+      - 4625
+      - wrong password
+      - PHONE-EFUA
+    - - 08:13:02
+      - 4625
+      - wrong password
+      - PHONE-EFUA
+    - - 08:18:02
+      - 4625
+      - wrong password
+      - PHONE-EFUA
+    - - 08:18:02
+      - 4740
+      - account locked
+      - DC-01
+    - - 08:20:41
+      - 4625
+      - wrong password
+      - PC-FIN-04
 steps:
-  - {en: "Filter 4625"}
-  - {en: "Group by account"}
-  - {en: "Find the 4740"}
-  - {en: "Ask the user what changed"}
-text_alternative: true
-status: to-build
+- t: 40, 000 lines
+  b: 'Nobody reads a log. You ask it a question: Security, ID 4625 and 4740, this account. Seven lines are left.'
+  'on': B
+  m:
+    '4624': signed in
+    '4625': failed
+    '4740': locked
+- t: The lock
+  b: 08:18:02, event 4740. Now look at what came before it.
+  bad: 6
+  m:
+    Locked at: 08:18:02
+- t: Five failures
+  b: KFL locks after five. They came at 58:02, 03:02, 08:02, 13:02 and 18:02. Exactly five minutes apart. No person types like that.
+  bad:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Distance: 5 min 0 s
+    Typed by: a machine
+- t: From where?
+  b: PHONE-EFUA. Her mail app still has the old password and tries it every five minutes. She changed it on Monday.
+  bad: e!D
+  m:
+    Source: her own phone
+- t: And the last line?
+  b: 08:20, from her PC. That is Efua herself, wondering why it does not work. A person after a lock looks like this.
+  'on': 7
+  m:
+    Source: her PC
+- t: Fix the cause
+  b: Delete the old password on the phone, enter the new one, then unlock. In the other order she is locked out again five minutes later.
+  ok: 7
+  m:
+    First: the phone
+    Then: unlock
+- t: Write it in the runbook
+  b: 'Lockout: filter 4625 and 4740, look at the distance and the source, check phone and saved passwords. The next colleague needs four minutes.'
+  ok:
+  - 1
+  - 6
+  m:
+    Next time: 4 minutes
+try:
+- q: 4625 comes from 60 accounts, once each, from one foreign address. What is it?
+  a:
+  - Many forgetful users
+  - An attack that tries one password on many accounts
+  c: 1
+  w: That is password spraying. Report it to security.
+- q: Event 41 Kernel-Power means what?
+  a:
+  - A clean restart
+  - The PC went off without shutting down
+  c: 1
+  w: Power cut, overheating or somebody held the button.

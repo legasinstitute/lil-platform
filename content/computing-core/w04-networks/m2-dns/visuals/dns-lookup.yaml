@@ -1,10 +1,103 @@
-kind: step-through
-budget_kb: 100
+title: A DNS lookup
+sub: A name becomes an address in four questions. Follow them, and then see what the cache changes.
+learn:
+- Who answers which question
+- What the resolver does for you
+- What a TTL is
+- Why an old answer can stay around
+nodes:
+  pc: laptop your laptop
+  res: server resolver
+  root: globe root server
+  tld: server .example servers
+  auth: db kfl.example servers
 steps:
-  - {en: "Laptop asks the resolver for www.kfl.example."}
-  - {en: "Resolver asks a root server: try the .example servers."}
-  - {en: "TLD servers: try kfl.example's authoritative servers."}
-  - {en: "Authoritative server: 203.0.113.10, TTL 3600."}
-  - {en: "Resolver caches it and answers the laptop."}
-text_alternative: true
-status: to-build
+- t: You type www.kfl.example
+  b: 'The laptop needs a number. It asks one server only: its resolver, which it learned from DHCP.'
+  go:
+  - pc
+  - res
+  - www.kfl.example?
+  m:
+    Resolver's cache: empty
+- t: Question 1 goes to the root
+  b: The root does not know the address. It knows who looks after .example, and it says so.
+  go:
+  - res
+  - root
+  - who has .example?
+  m:
+    Answer: ask the .example servers
+- t: Question 2 goes to the top-level domain
+  b: The .example servers do not know the address either. They know which servers are responsible for kfl.example.
+  go:
+  - res
+  - tld
+  - who has kfl.example?
+  m:
+    Answer: ask the kfl.example servers
+- t: Question 3 goes to the authority
+  b: These servers hold the real records. They return the A record, and a TTL that says how long it may be remembered.
+  go:
+  - auth
+  - res
+  - 203.0.113.10
+  - ok
+  ok: auth
+  m:
+    A record: 203.0.113.10
+    TTL: 300 seconds
+- t: The answer comes home
+  b: The resolver keeps a copy and replies to the laptop. The browser can now connect. All of it usually takes well under a second.
+  go:
+  - res
+  - pc
+  - 203.0.113.10
+  - ok
+  m:
+    Resolver's cache: 203.0.113.10
+    TTL left: 300 s
+- t: Your colleague asks a minute later
+  b: The resolver still has the answer, so it replies at once. No other server is asked. The TTL is counting down.
+  go:
+  - res
+  - pc
+  - from the cache
+  - ok
+  ok: res
+  m:
+    Resolver's cache: 203.0.113.10
+    TTL left: 240 s
+- t: The website moves
+  b: The record changes, but copies live until their TTL ends. Some people see the new server and some the old. Lower the TTL before a move and wait.
+  bad: res
+  go:
+  - auth
+  - res
+  - new address
+  say:
+    res: old copy, 240 s left
+  m:
+    New record: 203.0.113.20
+    Resolver still says: 203.0.113.10
+try:
+- q: Which server holds the real record for kfl.example?
+  a:
+  - The root server
+  - The authoritative server
+  - Your resolver
+  c: 1
+  w: The others pass on directions or keep copies.
+- q: One office sees the old website and everyone else sees the new one. What do you suspect?
+  a:
+  - The web server is down
+  - That office's resolver has an old answer
+  c: 1
+  w: Ask another resolver, such as 1.1.1.1, and compare.
+- q: Mail to kfl.example bounces but the website works. Which record do you check?
+  a:
+  - MX
+  - A
+  - CNAME
+  c: 0
+  w: MX names the servers that accept mail.

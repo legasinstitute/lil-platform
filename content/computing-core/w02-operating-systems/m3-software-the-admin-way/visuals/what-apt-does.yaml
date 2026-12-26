@@ -1,10 +1,81 @@
-kind: step-through
-budget_kb: 100
+title: What apt does
+sub: One short command starts six careful steps. Follow apt install curl from the index to the finished program.
+learn:
+- Where the package list comes from
+- What a dependency is
+- How a download is proved genuine
+- How to update without surprises
+nodes:
+  you: 'person You: apt install curl'
+  index: book package index
+  repo: server Ubuntu repository
+  file: box curl package
+  check: shield signature and hash
+  sys: pc your system
+cols: 3
 steps:
-  - {en: "Look up curl in the package index."}
-  - {en: "Resolve dependencies."}
-  - {en: "Download packages."}
-  - {en: "Check repository signature and package hash."}
-  - {en: "Unpack and configure."}
-text_alternative: true
-status: to-build
+- t: You ask for curl
+  b: 'apt does not search the web. It reads an index: a list of every package, version and checksum that the repository offers. sudo apt update refreshes that list.'
+  go:
+  - you
+  - index
+  - find curl
+  m:
+    Refresh the list: sudo apt update
+    Then: sudo apt install curl
+- t: It works out what else is needed
+  b: curl uses a library called libcurl. apt adds it to the plan and shows you the full list before it starts.
+  'on': index
+  say:
+    index: curl needs libcurl
+  m:
+    You asked for: 1 package
+    Plan: curl and its libraries
+- t: It downloads from the repository
+  b: The files come from a mirror of the official repository and not from an advert or a file-sharing site.
+  go:
+  - repo
+  - file
+  - download
+  m:
+    Source: official mirror
+- t: It proves the files are genuine
+  b: The index is signed with Ubuntu's key, and it holds a hash for every package. If one byte of the download differs, the hash does not match and apt stops.
+  go:
+  - file
+  - check
+  - compare hash
+  ok: check
+  m:
+    Signature proves: who published it
+    Hash proves: nothing changed
+- t: It unpacks and configures
+  b: Files go to their places, such as /usr/bin/curl. Small scripts finish the setup. dpkg records which package owns each file.
+  go:
+  - check
+  - sys
+  - install
+  - ok
+  ok: sys
+  m:
+    Who owns this file?: dpkg -S /usr/bin/curl
+- t: Update like an administrator
+  b: See what will change, test on one machine, choose a quiet hour, record it, and have a way back such as a snapshot. Restart if the kernel changed.
+  'on': sys
+  m:
+    See first: apt list --upgradable
+    Restart needed?: /var/run/reboot-required
+try:
+- q: apt says that a hash does not match. What do you do?
+  a:
+  - Ignore it and continue
+  - Stop. The file is damaged or changed
+  c: 1
+  w: The hash exists for exactly this moment.
+- q: What does apt update do?
+  a:
+  - Installs new versions
+  - Refreshes the list of available versions
+  - Restarts the computer
+  c: 1
+  w: apt upgrade installs them. Two different commands.

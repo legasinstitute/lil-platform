@@ -1,9 +1,90 @@
-kind: step-through
-budget_kb: 100
+title: Testing a sample
+sub: 60 access requests in the quarter. Test 15 of them. What do four mistakes tell you?
+learn:
+- What population and sample mean
+- How to choose fairly
+- How to test one item
+- What exceptions mean for the whole
+tables:
+  s:
+    title: Sample (4 of 15)
+    cols:
+    - Request
+    - Approved on
+    - Access given on
+    - Result
+    rows:
+    - - AR003
+      - 4 Feb
+      - 4 Feb
+      - ok
+    - - AR009
+      - ''
+      - 11 Feb
+      - no_approval
+    - - AR023
+      - 9 March
+      - 6 March
+      - approved_after_grant
+    - - AR031
+      - 1 March
+      - 2 March
+      - ok
 steps:
-  - {en: "Pick sampled ID"}
-  - {en: "Find record"}
-  - {en: "Compare with criteria"}
-  - {en: "Record result"}
-text_alternative: true
-status: to-build
+- t: What are we testing?
+  b: 'The rule: access must be approved before it is given. The population is every request in the quarter, 60 of them. First check that the list is complete.'
+  bars:
+    Population: 60
+  bt: Requests
+  m:
+    Criterion: approved before given
+- t: Choose without choosing
+  b: Every fourth one, or drawn at random. If the IT manager picks 15 for you, you get his 15 best.
+  bars:
+    Population: 60
+    Sample: 15
+  bt: Requests
+  m:
+    Sample: 15, at random
+- t: AR003
+  b: Approved on 4 February, given on 4 February. The same day is not after. Fine.
+  ok: 1
+  m:
+    AR003: ok
+- t: AR009
+  b: Access given and no approval to be found. Ask once. If nothing comes, that is the result.
+  bad: s!B2
+  m:
+    AR009: no_approval
+- t: AR023
+  b: An approval exists, but three days after the access. For three days nobody had agreed. A control that comes afterwards has not worked.
+  bad: 3
+  m:
+    AR023: approved_after_grant
+- t: 4 of 15
+  b: More than a quarter. It is not bad luck. Extend the test or report that the control does not work reliably. In the 45 you did not see there are probably more.
+  bars:
+    ok: 11
+    exceptions: 4
+  bt: Result of the sample
+  bad: exceptions
+  m:
+    Exceptions: 4 of 15, 27%
+- t: Hands off
+  b: Somebody offers to add the approval to AR009 quickly. No. You write down what you found on the day you found it.
+  bad: 2
+  m:
+    Evidence: never repaired
+try:
+- q: Approved at 14:00 and given at 09:00 on the same day. What do you record?
+  a:
+  - ok
+  - approved_after_grant
+  c: 1
+  w: If the time is known, it counts.
+- q: Only 8 requests in the quarter. How large is the sample?
+  a:
+  - '2'
+  - Test all 8
+  c: 1
+  w: With such a small number there is no reason to leave any out.

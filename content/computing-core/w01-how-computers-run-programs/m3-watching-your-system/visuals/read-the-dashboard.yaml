@@ -1,10 +1,99 @@
-kind: linked-views
-budget_kb: 100
+title: Read the dashboard
+sub: The same computer at rest and at work. Learn what each number means and what is normal.
+learn:
+- Which four numbers to read
+- How to judge a load average
+- Why a baseline matters
+- When a number should worry you
+tables:
+  win:
+    title: 'Windows: Task Manager'
+    cols:
+    - Item
+    - At rest
+    - At work
+    rows:
+    - - CPU
+      - 4%
+      - 38%
+    - - Memory
+      - 41%
+      - 68%
+    - - Disk active time
+      - 1%
+      - 12%
+    - - Network
+      - 0.1 Mbps
+      - 4 Mbps
+  lin:
+    title: 'Ubuntu: htop, free and df'
+    cols:
+    - Item
+    - At rest
+    - At work
+    rows:
+    - - Load average, 4 cores
+      - 0.3
+      - 1.8
+    - - Swap in use
+      - 0 B
+      - 0 B
+    - - Disk used
+      - 61%
+      - 61%
+    - - Memory available
+      - 5.1 GB
+      - 2.9 GB
 steps:
-  - {en: "Task Manager Performance tab and htop side by side."}
-  - {en: "CPU and load average."}
-  - {en: "Memory, available and swap."}
-  - {en: "Disk free and active time."}
-  - {en: "Network at idle."}
-text_alternative: true
-status: to-build
+- t: Two systems and the same questions
+  b: Is the processor busy? Is there memory left? Is the disk full or overworked? Is the network quiet when it should be? Every tool answers these four.
+  'on':
+  - win!A
+  - lin!A
+- t: CPU and load
+  b: 'Windows shows a percentage. Linux shows the average number of processes that want to run. Compare it with the number of cores: 1.8 on 4 cores is less than half busy. A load of 8 would mean a queue.'
+  'on':
+  - win!1
+  - lin!1
+- t: Memory and swap
+  b: Used memory is fine while some is available. Swap in use that keeps rising is the warning, because the system is moving memory to the disk.
+  'on':
+  - win!2
+  - lin!2
+  - lin!4
+- t: Disk
+  b: Watch two things. Free space below about 10 percent causes strange faults. High active time while you do little means something is reading or writing all the time.
+  'on':
+  - win!3
+  - lin!3
+- t: Network
+  b: 'At rest it should be nearly silent. Constant upload while nobody is working deserves a look: a backup, an update, or something worse.'
+  'on': win!4
+- t: Save this as the baseline
+  b: Kwame records both columns with the date and what was open. Next month, when somebody says it is slow, he has something to compare with.
+  ok:
+  - win!B
+  - win!C
+  - lin!B
+  - lin!C
+try:
+- q: Load average is 3.9 on a computer with 4 cores. What does it mean?
+  a:
+  - It is almost fully busy
+  - It is broken
+  - It is nearly idle
+  c: 0
+  w: About four processes want to run and there are four cores, so nothing waits long yet.
+- q: Memory used is 80% and swap is 0. Is there a problem?
+  a:
+  - Yes, buy RAM now
+  - Not yet. Memory is being used and nothing is being pushed to disk
+  c: 1
+  w: Unused memory does no work. Rising swap is the sign of pressure.
+- q: What makes the word high meaningful?
+  a:
+  - A baseline from the same computer
+  - A bigger screen
+  - A faster network
+  c: 0
+  w: Normal for one computer may be a fault on another.

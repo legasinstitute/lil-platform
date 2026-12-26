@@ -24,7 +24,7 @@ Turn your profile into a short report for the risk committee with a 12-month roa
 
 Write for non-specialists: say what each category means for KFL ("PR.AA: making sure only the right people get into systems, with MFA"), and link each priority to a business risk (G1 language).
 
-**Visual:** the annotated example "Roadmap table" shows quarters, actions, owners and costs.
+**Interactive:** The roadmap table. Scores do not repair anything. Turn the three gaps into quarters, owners and money.
 
 ## Watch it done
 

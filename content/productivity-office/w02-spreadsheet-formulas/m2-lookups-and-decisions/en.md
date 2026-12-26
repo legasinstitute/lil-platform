@@ -32,7 +32,7 @@ Newer versions (LibreOffice 24.8 and later, Excel 365) also have `=XLOOKUP(B2;$R
 
 **Fill down**: type the formula in row 2, select the cell, double-click the small square at the bottom-right corner (the fill handle). Relative references (B2, E2) move down with each row; absolute references ($A$2) stay fixed. That is why the lookup table range has dollar signs.
 
-**Visual:** the step-through "A lookup, step by step" follows one route through VLOOKUP.
+**Interactive:** A lookup, step by step. Row 2 says Freetown-Bo. Follow VLOOKUP as it fetches the right rate.
 
 **Microsoft Office:** identical functions; use `,` and `!`.
 

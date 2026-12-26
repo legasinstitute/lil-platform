@@ -1,9 +1,89 @@
-kind: pyramid
-budget_kb: 100
+title: The document hierarchy
+sub: One rule about access, written at four levels. Each one has another author and another life.
+learn:
+- What sets the four levels apart
+- Which are mandatory
+- Which change often
+- Who approves what
+tables:
+  d:
+    title: One topic, four documents
+    cols:
+    - Level
+    - Sentence
+    - Mandatory
+    - Approved by
+    - Changes
+    rows:
+    - - Policy
+      - Access must be approved by the information owner.
+      - 'yes'
+      - board
+      - every few years
+    - - Standard
+      - At least 12 characters. MFA on email and VPN.
+      - 'yes'
+      - Head of Risk
+      - every year
+    - - Procedure
+      - 1. Open a ticket. 2. Owner approves. 3. IT adds the group.
+      - 'yes'
+      - Head of IT
+      - when the tool changes
+    - - Guideline
+      - Consider using a password manager.
+      - 'no'
+      - Security team
+      - any time
 steps:
-  - {en: "Policy"}
-  - {en: "Standards"}
-  - {en: "Procedures"}
-  - {en: "Guidelines (advice)"}
-text_alternative: true
-status: to-build
+- t: 'Policy: what we want'
+  b: Short, without technology, approved at the top. It says what must be and not how. In five years it should still be right.
+  'on': 1
+  m:
+    Answers: what and why
+- t: 'Standard: how much'
+  b: 12 characters, MFA. Something you can measure. If the advice changes, you change the standard and leave the board in peace.
+  'on': 2
+  m:
+    Answers: how much, how strong
+- t: 'Procedure: how it is done'
+  b: Step by step, so that a new colleague can do it on Monday. It changes with every new tool.
+  'on': 3
+  m:
+    Answers: who does what, in which order
+- t: 'Guideline: good advice'
+  b: Consider, recommended, should. Nobody can be blamed for not following it. So do not put anything important here.
+  'on': 4
+  m:
+    Mandatory: 'no'
+- t: Why keep them apart?
+  b: If the password length stands in the policy, the board has to meet for every number. If the wish stands in the procedure, nobody knows the reason.
+  bad: d!B2
+  'on':
+  - 1
+  - 2
+  m:
+    Common mistake: details in the policy
+- t: Each has its card
+  b: Owner, version, approval date, review date. A document without these is a text that somebody once wrote.
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    On each: owner, version, two dates
+try:
+- q: '''Laptops must be encrypted with AES-256.'' Which level?'
+  a:
+  - Policy
+  - Standard
+  - Guideline
+  c: 1
+  w: It is mandatory and measurable.
+- q: What does the word 'should' tell you in a policy?
+  a:
+  - It is polite
+  - It is advice, and cannot be audited
+  c: 1
+  w: Write must for whatever must be.

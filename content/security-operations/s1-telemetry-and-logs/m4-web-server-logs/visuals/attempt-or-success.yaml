@@ -1,10 +1,104 @@
-kind: linked-views
-budget_kb: 100
+title: Attempt or success?
+sub: Five suspicious requests. For each one ask what the server answered and what the visitor did next.
+learn:
+- What status and size tell you
+- How to decode an address
+- What a web shell looks like
+- Why the next request decides
+tables:
+  r:
+    title: access.log
+    cols:
+    - 'No'
+    - Request
+    - Status
+    - Bytes
+    - What the same address did next
+    rows:
+    - - 1
+      - GET /wp-admin
+      - 404
+      - 153
+      - 2,000 more 404s
+    - - 2
+      - GET /item?id=1%27%20OR%201%3D1
+      - 400
+      - 88
+      - stopped
+    - - 3
+      - GET /../../etc/passwd
+      - 403
+      - 146
+      - stopped
+    - - 4
+      - POST /upload  invoice-scan.php
+      - 200
+      - 412
+      - GET /uploads/invoice-scan.php
+    - - 5
+      - GET /uploads/invoice-scan.php?cmd=id
+      - 200
+      - 54
+      - cmd=cat+../config.php
 steps:
-  - {en: "12 suspicious requests."}
-  - {en: "Status and size for each."}
-  - {en: "Next requests from the same client."}
-  - {en: "Error log lines at that second."}
-  - {en: "Verdict: attempt or success."}
-text_alternative: true
-status: to-build
+- t: 40, 000 hits on the firewall
+  b: 38,900 were 404 or 403. They knocked and nobody opened. Do not count attacks. Ask which one succeeded.
+  'on': r!C
+  m:
+    Hits: 40,000
+    404 or 403: 38,900
+- t: 1. A scan
+  b: /wp-admin on a page without WordPress. 404, 153 bytes, 2,000 times the same. A robot. Write it down and go on.
+  ok: 1
+  m:
+    Verdict: attempt
+- t: 2. Decode first
+  b: '%27 is an apostrophe and %3D is an equals sign: id=1'' OR 1=1. SQL injection. The app answered 400: it checks the number. Attempt.'
+  ok: 2
+  m:
+    Decoded: 1' OR 1=1
+    Verdict: attempt
+- t: 3. Up the folders
+  b: ../../etc/passwd. 403 and 146 bytes. The real file would have been much larger. Status and size fit together.
+  ok: 3
+  m:
+    Verdict: attempt
+- t: 4. It said 200
+  b: A PHP file was accepted as an invoice. That alone could be a mistake by a customer. But look at what comes next.
+  bad: 4
+  m:
+    Status: '200'
+    Verdict: open
+- t: 5. The next request decides
+  b: 'The same address calls the file with cmd=id, and the server answers with 54 bytes: uid=33(www-data). That is a web shell. He runs commands.'
+  bad:
+  - 4
+  - 5
+  m:
+    Verdict: success
+    Priority: P1
+- t: What now?
+  b: Do not simply delete the file. Save it, take the server off the network, look at every request from this address. And read error.log at the same second.
+  bad:
+  - 4
+  - 5
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Attempts: '3'
+    Success: '1'
+try:
+- q: All requests come from one address, 172.64.0.9. The site is behind Cloudflare. Who is it?
+  a:
+  - The attacker
+  - Cloudflare. Look at CF-Connecting-IP
+  c: 1
+  w: Otherwise you block your own protection.
+- q: 200 instead of 400, and the answer is 48,000 bytes instead of 2,100. What do you suspect?
+  a:
+  - A slow server
+  - That data went out
+  c: 1
+  w: An unusually large answer is the second clue after the status.

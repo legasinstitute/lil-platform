@@ -35,7 +35,7 @@ A computer should adapt to the person, not the other way round. Four groups of s
 
 **Power.** On battery, a balanced or power-saving mode lasts longer; turning the screen off after a few minutes saves the most. Sleep after 15–30 minutes is a safe default — your work stays in memory.
 
-**Visual:** in "Scale vs resolution", drag the two sliders on the same paragraph — scale keeps it sharp, a wrong resolution blurs it.
+**Interactive:** Scale or resolution?. Fatmata cannot read the small text. There are two ways to make it bigger, and one of them blurs the whole screen.
 
 ## Scale vs resolution — what is actually happening
 

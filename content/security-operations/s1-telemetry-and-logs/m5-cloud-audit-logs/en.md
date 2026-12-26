@@ -42,7 +42,7 @@ Events to watch: `ConsoleLogin` (check `additionalEventData.MFAUsed`), `CreateAc
 - **Keys created for dormant users**, then used from a new IP.
 - **Logging turned off**: always high severity.
 
-**Visual:** the step-through "Five minutes in the cloud console" shows an attacker using a leaked key: list buckets, change a policy to public, create a new key, stop logging, each with its CloudTrail event.
+**Interactive:** Five minutes in the cloud console. An access key was left in a public repository. Every step the thief takes leaves one line in CloudTrail.
 
 ## Watch it done
 

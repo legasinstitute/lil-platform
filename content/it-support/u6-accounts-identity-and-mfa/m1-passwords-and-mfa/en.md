@@ -35,7 +35,7 @@ Kofi's account needs a new password. He suggested ten options (`candidate-passwo
 
 **Password resets**: verify identity before resetting (call back on the number in HR records, or a manager's confirmation); never reset based on an email or a caller alone. Give a temporary password through a separate channel and require a change at next sign-in. Never ask for or write down a user's current password.
 
-**Visual:** the ranking diagram "MFA strength" shows each method and how it can be attacked.
+**Interactive:** MFA strength. Five ways to sign in and three kinds of attack. See which one still stands at the end.
 
 ## Watch it done
 

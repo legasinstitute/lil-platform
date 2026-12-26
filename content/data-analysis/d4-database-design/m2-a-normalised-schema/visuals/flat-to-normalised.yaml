@@ -1,10 +1,181 @@
-kind: before-after
-budget_kb: 100
+title: From flat to normalised
+sub: Mrs Koroma moves house. In the flat table you must find her in seven places.
+learn:
+- What goes wrong in a flat table
+- What each table is about
+- How keys connect them
+- When you have gone far enough
+tables:
+  f:
+    title: orders-flat
+    cols:
+    - order_id
+    - customer
+    - city
+    - product
+    - qty
+    - price
+    rows:
+    - - O1
+      - A. Koroma
+      - Bo
+      - Rice 25kg
+      - 2
+      - 18
+    - - O1
+      - A. Koroma
+      - Bo
+      - Oil 5l
+      - 1
+      - 9
+    - - O2
+      - A. Koroma
+      - Kenema
+      - Rice 25kg
+      - 1
+      - 18
+    - - O3
+      - S. Bah
+      - Lagos
+      - Oil 5l
+      - 4
+      - 9
+  c:
+    title: customers
+    cols:
+    - customer_id
+    - name
+    - city
+    rows:
+    - - C1
+      - A. Koroma
+      - Kenema
+    - - C2
+      - S. Bah
+      - Lagos
+  p:
+    title: products
+    cols:
+    - product_id
+    - name
+    - price
+    rows:
+    - - P1
+      - Rice 25kg
+      - 18
+    - - P2
+      - Oil 5l
+      - 9
+  o:
+    title: orders
+    cols:
+    - order_id
+    - customer_id
+    rows:
+    - - O1
+      - C1
+    - - O2
+      - C1
+    - - O3
+      - C2
+  i:
+    title: order_items
+    cols:
+    - order_id
+    - product_id
+    - qty
+    rows:
+    - - O1
+      - P1
+      - 2
+    - - O1
+      - P2
+      - 1
+    - - O2
+      - P1
+      - 1
+    - - O3
+      - P2
+      - 4
 steps:
-  - {en: "Flat orders sheet"}
-  - {en: "customers"}
-  - {en: "products"}
-  - {en: "orders"}
-  - {en: "order_items"}
-text_alternative: true
-status: to-build
+- t: Everything in one table
+  b: Practical at first. But the name stands there three times, and each time is a chance to write it differently.
+  show: f
+  'on': f!B
+  m:
+    A. Koroma: 3 times
+- t: She moves
+  b: Somebody corrected one row and forgot two. Where does she live now? The table contradicts itself. This is an update anomaly.
+  show: f
+  bad:
+  - f!C1
+  - f!C2
+  - f!C3
+  m:
+    City: Bo and Kenema
+- t: Two more traps
+  b: A new product cannot be entered until somebody orders it. And if you delete order O3, Mr Bah disappears too.
+  show: f
+  bad: 4
+  m:
+    Insert: not possible
+    Delete: loses a customer
+- t: One thing in each table
+  b: Customers become a table. One row for each, one place for the city. Moving house is now one change.
+  show:
+  - f
+  - c
+  ok:
+  - c!1
+  m:
+    City of C1: Kenema
+- t: Products too
+  b: 'Name and price belong to the product and not to the order. Careful: if prices change, keep the price at the time of sale with the order item.'
+  show:
+  - c
+  - p
+  ok:
+  - p!1
+  - p!2
+  m:
+    Price: in one place
+- t: The rest is keys
+  b: orders says who. order_items says what and how many. Four small tables, each about one thing.
+  show:
+  - o
+  - i
+  ok:
+  - o!A
+  - o!B
+  - i!A
+  - i!B
+  m:
+    Tables: '4'
+- t: The rule
+  b: 'Every column depends on the key, the whole key and nothing but the key. And let the database watch over it: PRAGMA foreign_keys = ON.'
+  show:
+  - c
+  - p
+  - o
+  - i
+  ok:
+  - c!A
+  - p!A
+  - o!A
+  - i!A
+  m:
+    Third normal form: reached
+try:
+- q: Where does the customer's phone number go?
+  a:
+  - orders
+  - customers
+  - order_items
+  c: 1
+  w: It depends on the customer and on nothing else.
+- q: customer_city stands in orders. Which rule is broken?
+  a:
+  - It depends on the customer and not on the order
+  - None
+  c: 0
+  w: It is not a fact about the order.

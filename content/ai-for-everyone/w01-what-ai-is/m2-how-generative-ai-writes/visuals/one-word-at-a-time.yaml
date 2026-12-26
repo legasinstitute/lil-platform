@@ -1,9 +1,91 @@
-kind: step-through
-budget_kb: 100
+title: One word at a time
+sub: Watch a tiny language model write a sentence about KFL. It is fluent, and it does not know what is true.
+learn:
+- How a model picks the next word
+- Why it sounds so sure
+- What temperature changes
+- Why it can be wrong
+docs:
+  o:
+    title: The sentence so far
+    lines:
+    - the
+    - the customer
+    - the customer signs
+    - the customer signs for the
+    - the customer signs for the parcel
+    - the customer signs for the customer
 steps:
-  - {en: "Start word: 'the'."}
-  - {en: "Counts of next words."}
-  - {en: "Pick one; repeat."}
-  - {en: "Real model: same idea, far more context."}
-text_alternative: true
-status: to-build
+- t: It has read sixteen sentences
+  b: This tiny model counted which word follows which. After the word the, it has seen customer, parcel, driver and truck. That is all it knows.
+  'on': 1
+  bars:
+    customer: 9
+    parcel: 7
+    driver: 5
+    truck: 4
+  bt: Seen after 'the'
+  m:
+    Trained on: 16 sentences
+- t: It picks a likely word
+  b: customer came most often, so it is the likeliest choice. The model does not ask whether it is right. It asks what usually comes next.
+  'on': 2
+  bars:
+    pays: 5
+    signs: 4
+    calls: 2
+  bt: Seen after 'customer'
+  m:
+    Rule: likely next word
+- t: And again
+  b: Now it chooses after customer. Each new word is added, and then the next is chosen. The whole answer is made like this, one piece at a time.
+  'on': 3
+  bars:
+    for: 6
+    the: 2
+  bt: Seen after 'signs'
+  m:
+    Pieces are called: tokens
+- t: A good sentence
+  b: The customer signs for the parcel. It sounds right and it is right, but only by luck.
+  ok: 5
+  m:
+    Sounds right: 'yes'
+    Is it true?: this time
+- t: A sentence that is nonsense
+  b: After the, it could just as well pick customer again. The grammar is perfect and the meaning is wrong. In a large model this is called a hallucination.
+  bad: 6
+  m:
+    Sounds right: 'yes'
+    Is it true?: 'no'
+- t: Turn up the temperature
+  b: 'Low temperature takes the likeliest word nearly every time: safe and dull. High temperature often takes rarer ones: more surprising, and more often wrong.'
+  bars:
+    customer: 30
+    parcel: 27
+    driver: 23
+    truck: 20
+  bt: Chance after 'the', high temperature (%)
+  m:
+    Low: safe and repetitive
+    High: varied and risky
+- t: A real model
+  b: 'It looks at thousands of words and not only at one, and has billions of settings. The idea is the same: predict the next piece. There is still no place in it that checks for truth.'
+  'on': 5
+  m:
+    Context: thousands of words
+    Checks facts?: no, you do
+try:
+- q: Why can AI give a false answer in perfect English?
+  a:
+  - It is trying to trick you
+  - It is built to write likely text and not to check truth
+  - Its English is too good
+  c: 1
+  w: Fluent and true are two different things.
+- q: You want the same safe wording every time. Which temperature?
+  a:
+  - Low
+  - High
+  c: 0
+  w: Low temperature keeps to the likeliest words.

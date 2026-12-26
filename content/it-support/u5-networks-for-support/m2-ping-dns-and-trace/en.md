@@ -38,7 +38,7 @@ Six network complaints came in today. I ran the tests; results are in `ITS/M5/ca
 
 Note: some servers ignore ping; a failed ping alone does not prove a host is down.
 
-**Visual:** the decision diagram "Near to far" stops at the first failing test.
+**Interactive:** Near to far. 'The tracker does not open.' Six tests from the cable to the service. Stop at the first one that fails.
 
 ## Watch it done
 

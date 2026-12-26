@@ -31,7 +31,7 @@ The KFL SOC wants every endpoint to pass five basic checks before next month's a
 
 **Report suspicious things** (strange emails, pop-ups asking for passwords, unknown USB sticks) to security; do not investigate malware yourself on a live machine. Isolate (unplug network) if asked by the SOC.
 
-**Visual:** the checklist diagram "Five basic controls" shows each check and how to verify it on Windows, macOS and Linux.
+**Interactive:** Five basic controls. Four PCs, five checks. Then decide what you fix before lunch.
 
 ## Watch it done
 

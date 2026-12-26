@@ -1,10 +1,87 @@
-kind: step-through
-budget_kb: 100
+title: From five sources to one page
+sub: Before eight every morning, one program collects from five places and gives Mariama one page.
+learn:
+- Where each part of the report comes from
+- How to survive a missing source
+- Where secrets belong
+- How to build it piece by piece
+nodes:
+  db: db kfl.db
+  logs: doc courier logs
+  api: cloud tracking API
+  net: globe health checks
+  disk: disk disk space
+  prog: gear kfl-daily
+  page: chart daily report
+cols: 5
 steps:
-  - {en: "Database: shipments and payments."}
-  - {en: "Logs: errors and failed logins."}
-  - {en: "API JSON: missing scans."}
-  - {en: "Network: DNS, HTTPS, certificate days."}
-  - {en: "Disk: free space. All combined into one page."}
-text_alternative: true
-status: to-build
+- t: Operations from the database
+  b: SQL gives yesterday's shipments by route, the revenue and what is unpaid for more than 30 days.
+  go:
+  - db
+  - prog
+  - SQL
+  m:
+    Section: 1 of 5
+    Skill from: week 8
+- t: Errors from the logs
+  b: Parse each line, count errors and failed logins, and name the top address.
+  go:
+  - logs
+  - prog
+  - parse
+  m:
+    Section: 2 of 5
+    Skill from: weeks 3 and 7
+- t: Late parcels from the API
+  b: Read the JSON and find shipments with no scan for 48 hours. The token comes from an environment variable and never from the code.
+  go:
+  - api
+  - prog
+  - JSON
+  m:
+    Section: 3 of 5
+    Secret in: environment
+- t: Health checks and disk
+  b: Do names resolve? Does HTTPS answer 200? How many days has each certificate left? Is the disk filling up?
+  go:
+  - - net
+    - prog
+    - DNS and HTTPS
+  - - disk
+    - prog
+    - free space
+  m:
+    Section: 4 and 5 of 5
+- t: One source is missing
+  b: The API does not answer today. The program writes unavailable in that section and finishes the other four. Half a report at eight is better than none.
+  bad: api
+  go:
+  - prog
+  - page
+  - four sections
+  - ok
+  say:
+    api: timeout
+  m:
+    Section 3: unavailable
+    Exit code: shows a warning
+- t: Build it one section at a time
+  b: Each section is one branch, one pull request and its own tests. The program works after every step, so you always have something to show.
+  ok: page
+  m:
+    Order: one section, tests, merge
+    Repeat: 5 times
+try:
+- q: The log folder is empty. What should the program do?
+  a:
+  - Crash with an error
+  - Write unavailable and go on
+  c: 1
+  w: Mariama still gets the other four sections, and can see what is missing.
+- q: What do you build first?
+  a:
+  - All five sections at once
+  - One section from start to finish
+  c: 1
+  w: You learn how the whole path works while it is still small.

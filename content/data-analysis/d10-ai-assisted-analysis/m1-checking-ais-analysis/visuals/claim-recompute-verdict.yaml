@@ -1,9 +1,92 @@
-kind: step-through
-budget_kb: 100
+title: Claim, recompute, verdict
+sub: The AI answered in four seconds. Take four minutes and see how much of it is true.
+learn:
+- Which mistakes are typical
+- How to recompute a claim
+- How to spot a wrong filter
+- When cause is claimed
+unit: '%'
+max: 60
+tables:
+  a:
+    title: Claims by the AI
+    cols:
+    - 'No'
+    - Claim
+    - Recomputed
+    - Verdict
+    rows:
+    - - 1
+      - There are 3,000 deliveries
+      - 3,000
+      - correct
+    - - 2
+      - 'Lagos: 49% on time'
+      - 39.8%
+      - incorrect
+    - - 3
+      - The average rating is 3.24
+      - '4.11'
+      - incorrect
+    - - 4
+      - Heavy parcels cause the delays
+      - r = 0.05
+      - incorrect
 steps:
-  - {en: "Read claim"}
-  - {en: "Recompute"}
-  - {en: "Compare"}
-  - {en: "Verdict"}
-text_alternative: true
-status: to-build
+- t: Begin with the count
+  b: 3,000. Right. If the first number were wrong, the AI would have seen only part of the file.
+  ok: 1
+  m:
+    Claim 1: correct
+- t: Recompute it yourself
+  b: Your own query with KFL's definition. 39.8 percent and not 49. Nine points is the difference between a problem and a crisis.
+  bad: 2
+  bars:
+    AI says: 49
+    recomputed: 39.8
+  bt: Lagos, on time
+  ok: recomputed
+  m:
+    Claim 2: 9 points too high
+- t: Why is it wrong?
+  b: 'Read its code, if it shows any. Often it is the filter: another period, other routes or returned parcels mixed in. Ask it to show its steps, but do not take its explanation as proof.'
+  bad: 2
+  m:
+    Look at: filter, period, denominator
+- t: A silent assumption
+  b: '3.24 instead of 4.11. It counted 640 blank ratings as zero. It did not say so. Always ask: what did you do with the blanks?'
+  bad: 3
+  m:
+    Claim 3: blanks counted as 0
+- t: A cause out of nowhere
+  b: Heavy parcels cause the delays. It sounds reasonable, and r is 0.05. Language models love a because.
+  bad: 4
+  m:
+    Claim 4: no connection found
+- t: The score
+  b: One of four. All four sounded equally sure. The tone tells you nothing.
+  ok: 1
+  bad:
+  - 2
+  - 3
+  - 4
+  m:
+    Correct: 1 of 4
+- t: And the data?
+  b: Customer names and addresses do not go into a tool that KFL has not approved. Give it the column names and an invented example. It can still write the code.
+  ok: 1
+  m:
+    Give it: columns and made-up rows
+try:
+- q: The AI's number is the same as yours. Were you right to check?
+  a:
+  - No, wasted time
+  - Yes. You only know now
+  c: 1
+  w: A number in a report must come from somebody who can prove it.
+- q: The AI gives you code that deletes rows with blanks. What do you do?
+  a:
+  - Run it
+  - Ask which rows and whether that fits the plan
+  c: 1
+  w: Dropping rows is a decision and not a detail.

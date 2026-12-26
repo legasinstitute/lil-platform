@@ -1,9 +1,79 @@
-kind: sorting
-budget_kb: 100
+title: OK, remove first, never
+sub: Everything you paste leaves the building. Sort KFL's documents before you do.
+learn:
+- Where your text goes
+- What is safe to paste
+- What must be removed
+- What must never be pasted
+nodes:
+  you: person you
+  ok: check OK
+  red: search remove first
+  'no': stop never
+  ai: cloud AI provider
 steps:
-  - {en: "OK"}
-  - {en: "Remove first"}
-  - {en: "Never"}
-  - {en: "Twelve KFL items to sort"}
-text_alternative: true
-status: to-build
+- t: Where does it go?
+  b: When you press send, the text travels to the provider's computers. It may be stored, read by staff, or used to train. You cannot take it back.
+  go:
+  - you
+  - ai
+  - your text
+  m:
+    Can you delete it?: not for certain
+- t: 'Public information: OK'
+  b: KFL's opening hours are on the website. A draft of your own with no names in it is fine too.
+  ok: ok
+  go:
+  - you
+  - ok
+  - opening hours
+  - ok
+  m:
+    Item: opening hours
+    Decision: OK
+- t: 'A complaint: remove first'
+  b: 'The complaint is useful, but it has a name, an address and a phone number. Replace them with [CUSTOMER] and keep what the task needs: parcel, dates, problem.'
+  'on': red
+  go:
+  - you
+  - red
+  - complaint email
+  m:
+    Before: Mrs Kamara, 076..., parcel wet
+    After: '[CUSTOMER], parcel KFL-88213, wet'
+- t: Read it again
+  b: The manager of our only shop in Kabala has no name in it, and everyone still knows who it is. Look for details that point to one person.
+  'on': red
+  m:
+    Hidden identity: only shop, one town, a job title
+- t: 'A PIN: never'
+  b: Passwords, PINs, card and account numbers, health information and disciplinary cases. No placeholder makes these fit for an AI tool.
+  bad: 'no'
+  go:
+  - you
+  - 'no'
+  - mobile money PIN
+  m:
+    Item: a PIN
+    Decision: never
+- t: If you are not sure
+  b: Ask before you paste. Use the tool that KFL has approved, because its contract says what the provider may do. A private free account has no such contract.
+  'on':
+  - red
+  - 'no'
+  m:
+    Not sure?: treat it as never, and ask
+try:
+- q: You want help with a sick-leave letter that names an illness. What do you do?
+  a:
+  - Paste it
+  - Remove the name and paste it
+  - Do not paste it
+  c: 2
+  w: Health information about a colleague is in the never group.
+- q: What do you keep when you remove personal data?
+  a:
+  - Parcel number, dates and what went wrong
+  - The customer's initials and street
+  c: 0
+  w: The task needs the facts of the case. It does not need the person.

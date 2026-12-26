@@ -1,10 +1,126 @@
-kind: scale
-budget_kb: 100
+title: Evidence strength
+sub: Are all laptops at KFL encrypted? Five answers, from 'yes, sure' to proof.
+learn:
+- What makes evidence relevant
+- Why systems beat statements
+- What complete means
+- How to ask for better
+max: 5
+tables:
+  e:
+    title: 'Claim: all 140 laptops are encrypted'
+    cols:
+    - Evidence
+    - Relevant
+    - Reliable
+    - Complete
+    - In the period
+    rows:
+    - - The IT manager says so
+      - 'yes'
+      - 'no'
+      - 'no'
+      - '?'
+    - - Slides from the training
+      - 'no'
+      - 'yes'
+      - 'no'
+      - 'yes'
+    - - Screenshot of one laptop
+      - 'yes'
+      - partly
+      - 'no'
+      - 'yes'
+    - - Export of 131 devices, March
+      - 'yes'
+      - 'yes'
+      - 'no'
+      - 'yes'
+    - - Export of 140, compared with the asset list
+      - 'yes'
+      - 'yes'
+      - 'yes'
+      - 'yes'
 steps:
-  - {en: "Statement"}
-  - {en: "Email"}
-  - {en: "Screenshot"}
-  - {en: "Signed record"}
-  - {en: "System export for the period"}
-text_alternative: true
-status: to-build
+- t: '''Yes, sure'''
+  b: He probably means it. But he may be wrong and he has an interest. A statement is a reason to ask and not an answer.
+  bad: 1
+  bars:
+    Statement: 1
+  bt: Strength
+  m:
+    Statement: weak
+- t: Beside the point
+  b: The slides prove that somebody trained people. They say nothing about whether the laptops are encrypted.
+  bad: e!B2
+  bars:
+    Statement: 1
+    Slides: 0.5
+  bt: Strength
+  m:
+    Test 1: is it about this control?
+- t: One is not all
+  b: A screenshot shows one laptop on one day. Which one did he choose? Surely not the one that has problems.
+  bad: e!D3
+  bars:
+    Statement: 1
+    Slides: 0.5
+    Screenshot: 2
+  bt: Strength
+  m:
+    Test 2: is it all of them, or a fair sample?
+- t: From the system
+  b: The device management wrote this list, not a person. Good. But it has 131 rows, and KFL has bought 140 laptops.
+  'on': 4
+  bad: e!D4
+  bars:
+    Statement: 1
+    Slides: 0.5
+    Screenshot: 2
+    Export: 4
+  bt: Strength
+  m:
+    In the export: '131'
+    Bought: '140'
+- t: Two lists that do not know each other
+  b: Compare the export with finance's asset list. The nine missing ones are in Bo. Only this comparison could find them.
+  ok: 5
+  bars:
+    Statement: 1
+    Slides: 0.5
+    Screenshot: 2
+    Export: 4
+    Two sources compared: 5
+  bt: Strength
+  m:
+    Test 3: two independent sources
+- t: From the right time
+  b: If you audit January to March, a list from last August is no use. Date and origin belong on every piece of evidence.
+  'on': e!E
+  bars:
+    Statement: 1
+    Slides: 0.5
+    Screenshot: 2
+    Export: 4
+    Two sources compared: 5
+  bt: Strength
+  m:
+    Test 4: from the period, with a date
+- t: Ask precisely
+  b: 'Not: do you have proof? But: please export all devices with encryption status on 31 March, with a time stamp. Then you get what you need.'
+  ok: 5
+  m:
+    Request: what, for when, in which form
+try:
+- q: Which is the strongest proof that leavers were disabled?
+  a:
+  - 'An email from HR: all done'
+  - HR's list of leavers compared with the account export
+  c: 1
+  w: Two sources that are kept separately.
+- q: You get an empty form 'restore test'. What does it prove?
+  a:
+  - That tests are done
+  - That there is a form
+  c: 1
+  w: Ask for the filled-in ones for each month.

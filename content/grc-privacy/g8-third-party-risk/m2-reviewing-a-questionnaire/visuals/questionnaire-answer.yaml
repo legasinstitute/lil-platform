@@ -1,9 +1,83 @@
-kind: annotated-example
-budget_kb: 100
+title: An answer in the questionnaire
+sub: The supplier wrote 'yes' forty times. Read four of the answers like an auditor.
+learn:
+- Why an answer is only a claim
+- How to check the age of evidence
+- When a promise is too weak
+- What a SOC 2 report shows
+tables:
+  q:
+    title: Answers from CloudTrack
+    cols:
+    - Question
+    - Answer
+    - Evidence
+    - Finding
+    rows:
+    - - Q1 Is data encrypted?
+      - 'Yes'
+      - available on request
+      - missing_evidence
+    - - Q2 Independent audit?
+      - SOC 2 Type II
+      - period ended June 2025
+      - outdated_evidence
+    - - Q3 When do you report a breach?
+      - Within 30 days
+      - contract draft
+      - weak_commitment
+    - - Q4 MFA for administrators?
+      - Yes, security keys
+      - SOC 2, page 41, and settings export
+      - ok
 steps:
-  - {en: "Claim"}
-  - {en: "Evidence"}
-  - {en: "Date and scope"}
-  - {en: "Gap"}
-text_alternative: true
-status: to-build
+- t: Yes is not evidence
+  b: Available on request. Then request it. Until it is here, the field stays empty for you.
+  bad: 1
+  m:
+    Q1: missing_evidence
+- t: Look at the date
+  b: A SOC 2 Type II report tests over a period. This one ended in June 2025. Today is April 2027. Nobody has looked for 22 months.
+  bad: q!C2
+  m:
+    Q2: outdated_evidence
+    Limit: about 12 months
+- t: Read what is inside
+  b: Is the service you use in the scope? Which exceptions did the auditor find? The cover page looks good in every report.
+  'on': 2
+  m:
+    Read: scope, period, exceptions
+- t: A promise that is too weak
+  b: 30 days. KFL itself must report within 72 hours. The supplier would tell us four weeks too late. We need 24 hours.
+  bad: q!B3
+  m:
+    Q3: weak_commitment
+    KFL needs: 24 hours
+- t: A good answer
+  b: Clear, with a page number and a recent export. This is what you would like to see everywhere.
+  ok: 4
+  m:
+    Q4: ok
+- t: What do you do with it?
+  b: Three questions back, with a date. Whoever answers quickly and openly also tells you something about the day when something goes wrong.
+  bad:
+  - 1
+  - 2
+  - 3
+  ok: 4
+  m:
+    Open: '3'
+    Answer by: 30 April
+try:
+- q: The supplier sends an ISO 27001 certificate that is valid. The scope is 'office in Dublin'. Your data is in Lagos. Is that enough?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: It says nothing about the place where your data is.
+- q: What does Type II tell you that Type I does not?
+  a:
+  - That controls worked over a period
+  - That there are more controls
+  c: 0
+  w: Type I looks at one day. Type II looks at months.

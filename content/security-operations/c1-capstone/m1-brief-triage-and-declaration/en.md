@@ -34,6 +34,8 @@ Rules: Work alone. You may use course notes, documentation and your own earlier 
 
 **What good looks like**: every claim backed by a log line; decoys recognised; times in UTC; impact measured; clear writing for two audiences.
 
+**Interactive:** Your first ten minutes as lead. Nairobi, 3 November, 06:10. Five alarms among the noise, and nobody tells you what happened.
+
 ## Lab
 
 1. Run `lil-check seed soc-cap`. Read `SOC/CAP/evidence/README.txt`, `assets.csv` and `changes.csv`.

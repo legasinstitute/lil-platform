@@ -40,7 +40,7 @@ A backup you have never restored from is a hope, not a backup. **Test a restore*
 - **Who:** specific people (best), anyone in the organisation, or anyone with the link (only for public material).
 - **What they can do:** **viewer** (read), **commenter**, or **editor** (change and delete). Give the least access that does the job.
 
-**Visual:** the interactive "3-2-1 board" lets you place copies on laptop, USB drive and cloud, then throws events at them (theft, fire, ransomware, a deleted file) and shows which copies survive.
+**Interactive:** The 3-2-1 board. Three copies in three places. Now throw a theft, a mistake, ransomware and a fire at them.
 
 ## Watch it done
 

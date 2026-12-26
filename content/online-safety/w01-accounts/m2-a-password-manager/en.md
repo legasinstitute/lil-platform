@@ -33,7 +33,7 @@ A **password manager** is an encrypted vault for passwords. You remember one str
 
 **Back up the vault.** KeePassXC: copy the `.kdbx` file to a second place (Week 4 covers backups). Bitwarden: export an encrypted backup occasionally.
 
-**Visual:** the step-through "What the manager does when you log in" shows the vault unlocking, matching the website address, filling the password, and refusing to fill on a look-alike address.
+**Interactive:** What the manager does when you log in. It remembers, it types, and it refuses to be fooled by a copy of the page.
 
 ## Watch it done
 

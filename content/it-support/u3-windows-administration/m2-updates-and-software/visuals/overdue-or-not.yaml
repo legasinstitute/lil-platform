@@ -1,9 +1,102 @@
-kind: decision-diagram
-budget_kb: 100
+title: Overdue or not?
+sub: Today is 12 April. Four PCs report their last update. Which ones need you today?
+learn:
+- Why a published fix is urgent
+- How to count the days
+- How updates are rolled out
+- What to do about unapproved software
+max: 90
+unit: ' days'
+tables:
+  p:
+    title: Four PCs
+    cols:
+    - PC
+    - Last update
+    - Not approved
+    rows:
+    - - ACC-01
+      - 6 April
+      - '-'
+    - - ACC-02
+      - 20 February
+      - uTorrent
+    - - ACC-03
+      - 28 March
+      - '-'
+    - - ACC-04
+      - 14 January
+      - AnyDesk
 steps:
-  - {en: "Last update date"}
-  - {en: "Days to today"}
-  - {en: "More than 30? overdue"}
-  - {en: "Schedule update"}
-text_alternative: true
-status: to-build
+- t: What date is today?
+  b: 12 April. Count the days since the last update. KFL's limit is 30.
+  bars:
+    ACC-01: 6
+    ACC-03: 15
+    ACC-02: 51
+    ACC-04: 88
+  bt: Days since the last update (limit 30)
+  m:
+    Limit: 30 days
+- t: Two are fine
+  b: 6 and 15 days. Patch Tuesday in April is the 13th, tomorrow, so nothing newer could have been installed.
+  bars:
+    ACC-01: 6
+    ACC-03: 15
+    ACC-02: 51
+    ACC-04: 88
+  bt: Days since the last update (limit 30)
+  ok:
+  - ACC-01
+  - ACC-03
+  m:
+    OK: '2'
+- t: Two are open
+  b: 51 and 88 days. In this time attackers have published tools for holes that these PCs still have.
+  bars:
+    ACC-01: 6
+    ACC-03: 15
+    ACC-02: 51
+    ACC-04: 88
+  bt: Days since the last update (limit 30)
+  bad:
+  - ACC-02
+  - ACC-04
+  m:
+    Overdue: '2'
+- t: Not all at once
+  b: First a few test PCs, a day of waiting, then everyone, with the restart in the evening. A bad update that stops one PC is a ticket. One that stops 60 is a P1.
+  bars:
+    Test group: 3
+    Accra: 24
+    Everyone: 60
+  bt: PCs reached, day by day
+  m:
+    Order: test, one office, all
+- t: And what is this?
+  b: uTorrent and AnyDesk. The first brings licence trouble and malware. The second lets somebody in from outside. Ask who needs it and why.
+  bad:
+  - p!2
+  - p!4
+  m:
+    Rule: only approved software
+- t: Remove it and offer something
+  b: Tell the user before you uninstall. If there is a real need, find an approved tool. Otherwise it is back next week.
+  ok:
+  - p!1
+  - p!3
+  m:
+    In the ticket: what, why, replacement
+try:
+- q: A PC was last updated 29 days ago. Is it overdue?
+  a:
+  - 'Yes'
+  - Not yet
+  c: 1
+  w: The limit is 30. But the next Patch Tuesday is close.
+- q: An update has broken printing on the test group. What do you do?
+  a:
+  - Stop the roll-out and report it
+  - Continue. Security comes first
+  c: 0
+  w: This is what the test group is for. Then decide with the security team.

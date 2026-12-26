@@ -41,7 +41,7 @@ Parameters for dates make the same report reusable every month.
 
 **Medians in SQL** are awkward in SQLite; compute them in Python with `statistics.median`, or use DuckDB which has `median()`.
 
-**Visual:** the step-through "From question to answer" takes Mariama's question through definitions, five queries, a sanity check and the final one-page summary.
+**Interactive:** From question to answer. Mariama asks: should we keep our small customers? See how a vague question becomes one page she can act on.
 
 ## Watch it done
 

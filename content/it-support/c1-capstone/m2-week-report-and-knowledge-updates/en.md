@@ -26,7 +26,7 @@ Send me the week report, add at least two KB articles from what you learned, and
 
 **Handover**: open tickets with ticket numbers, status, next step and owner; anything promised to users with times; risks for the coming days.
 
-**Visual:** the annotated example "Week report" labels each section with an example sentence.
+**Interactive:** The week report. One page for a manager who has two minutes. Six parts, and each answers one question.
 
 ## Watch it done
 

@@ -47,7 +47,7 @@ From next Monday we will hold a 30-minute video call with the Kissy, Bo and Kene
 
 **Accessibility:** speak one at a time, describe what you share ("the table on screen shows…"), and send materials in advance for people with slow connections.
 
-**Visual:** the step-through "Anatomy of a 30-minute meeting" shows a timeline from invitation to minutes, with what the chair does at each point.
+**Interactive:** Anatomy of a 30-minute meeting. Six people for half an hour cost three hours of work. See what makes it worth that.
 
 ## Watch it done
 

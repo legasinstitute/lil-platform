@@ -1,10 +1,84 @@
-kind: step-through
-budget_kb: 100
+title: Three areas
+sub: A change passes through three places before it becomes history. See what each command moves.
+learn:
+- What the three areas are
+- What add and commit really do
+- How to undo safely
+- What must never be committed
+nodes:
+  work: folder working tree
+  stage: box staging area
+  repo: book repository
 steps:
-  - {en: "Edit report.sh: working tree changed."}
-  - {en: "git add: change staged."}
-  - {en: "git commit: snapshot 3f9a2c1 recorded."}
-  - {en: "git restore discards unstaged edits."}
-  - {en: "git revert adds a commit undoing an old one."}
-text_alternative: true
-status: to-build
+- t: You edit report.sh
+  b: The change is only in your folder. Git sees that the file differs, but has saved nothing. git diff shows what changed.
+  'on': work
+  say:
+    work: 'report.sh: modified'
+  m:
+    git status: modified
+    Saved in history?: 'no'
+- t: git add chooses
+  b: 'Staging says: this change goes into the next commit. You can stage one file and leave another out, so each commit tells one story.'
+  go:
+  - work
+  - stage
+  - git add
+  'on': stage
+  m:
+    git status: to be committed
+    See it with: git diff --staged
+- t: git commit records
+  b: Everything staged becomes a snapshot with an author, a date, a message and a hash. From now on it can be found again.
+  go:
+  - stage
+  - repo
+  - git commit
+  - ok
+  ok: repo
+  set:
+    repo: 3f9a2c1 Add morning report
+  m:
+    Hash: 3f9a2c1
+    Message: Add morning report
+- t: You break the file and have not committed
+  b: git restore brings back the last committed version. Your unsaved edits are gone for good, so read the diff first.
+  go:
+  - repo
+  - work
+  - git restore
+  bad: work
+  m:
+    Use for: unwanted edits
+    Careful: the edits are lost
+- t: You committed the mistake
+  b: git revert makes a new commit that does the opposite. Nothing is erased. That is why it is safe when others already have your history.
+  'on': repo
+  set:
+    repo: 8b1d0e4 Revert
+  m:
+    History: add, mistake, revert
+    Safe to share: 'yes'
+- t: The file that must never go in
+  b: A password in one commit stays in history even after you delete the file. Put .env in .gitignore. If a secret was pushed, change the secret.
+  bad: work
+  say:
+    work: .env with a token
+  m:
+    Prevent: .gitignore
+    If it happened: change the secret
+try:
+- q: You edited two files but want only one in this commit. What do you do?
+  a:
+  - git add that one file
+  - git commit both and hope
+  - Delete the other
+  c: 0
+  w: The staging area exists so that you can choose.
+- q: A bad commit is already on the shared repository. Which command?
+  a:
+  - git restore
+  - git revert
+  - Delete the folder
+  c: 1
+  w: It adds a commit that undoes the bad one and leaves the shared history intact.

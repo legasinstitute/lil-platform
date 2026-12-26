@@ -39,7 +39,7 @@ ORDER BY n DESC;
 ```
 `JOIN` keeps only matches; `LEFT JOIN` keeps all rows from the left table. Joining on the wrong key, or a key that is not unique, multiplies rows: always check counts before and after.
 
-**Visual:** the diagram "JOIN" shows deliveries matched to drivers by driver_id.
+**Interactive:** JOIN, and a count that must not change. Who delivered the most? The names are in one table and the deliveries in another.
 
 ## Watch it done
 

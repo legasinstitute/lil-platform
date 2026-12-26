@@ -1,11 +1,89 @@
-kind: step-through
-budget_kb: 120
+title: From ticket to handover
+sub: Six weeks of work end in one folder that somebody else can check without asking you.
+learn:
+- What belongs in a build record
+- What must never be in it
+- How to report an exception
+- How a demo proves it
+docs:
+  r:
+    title: Build record
+    lines:
+    - '1 Machine: model, serial number, OS and version, owner'
+    - '2 Software: name, version, source'
+    - '3 Security: firewall on, encryption on, updates automatic'
+    - '4 Backup: USB on Fridays, last restore 21 January'
+    - '5 Accounts: 1 administrator, 1 standard'
+    - '6 Exception: battery 61%, replace by June'
+    - 7 Built by, checked by, date
+  x:
+    title: A weak record
+    look: poor
+    lines:
+    - 'Antivirus: yes'
+    - 'Recovery key: 482913-...'
+    - 'Backup: ok'
 steps:
-  - {en: "Week 1: hardware record and settings."}
-  - {en: "Week 2: files organised, backed up, shared safely."}
-  - {en: "Week 3: facts checked and sourced."}
-  - {en: "Week 4: clear emails, messages and meetings."}
-  - {en: "Week 5: fast hands, professional documents, correct numbers."}
-  - {en: "Week 6: trusted software, locked-down device, build record, demo."}
-text_alternative: true
-status: to-build
+- t: Week 1 gives the machine
+  b: Model, serial number, memory, storage. Without the serial number nobody knows which laptop this paper is about.
+  show: r
+  'on': 1
+  m:
+    From: week 1
+- t: Weeks 2 to 5 give the contents
+  b: Files in order, backup tested, documents with styles. Write which backup and when you last restored from it.
+  show: r
+  'on': 4
+  m:
+    From: weeks 2 to 5
+- t: Week 6 gives the protection
+  b: Every program with version and source, every setting with its state. That is a record of what is, and not of what should be.
+  show: r
+  'on':
+  - 2
+  - 3
+  - 5
+  m:
+    From: week 6
+- t: Be honest about gaps
+  b: The battery is at 61 percent. Write it down with a plan and a date. A record without a single exception makes an auditor curious.
+  show: r
+  'on': 6
+  m:
+    Exception: what, why, by when
+- t: Three mistakes in a weak record
+  b: 'Antivirus yes: which one? Backup ok: how do you know? And the recovery key must never be here. It has to be replaced now, and reported.'
+  show: x
+  bad:
+  - 1
+  - 2
+  - 3
+  m:
+    Secrets: never in the record
+- t: Show it
+  b: 'Three minutes of screen recording: open the settings, delete a test file, bring it back. Then somebody else checks and signs.'
+  show: r
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  m:
+    Video: 3 minutes
+    Signed by: two people
+try:
+- q: Which line is the best evidence?
+  a:
+  - 'Backup: ok'
+  - 'Backup: USB, last restore tested 21 January'
+  c: 1
+  w: It names a method and a test that somebody can repeat.
+- q: You find a password in an old record. What do you do?
+  a:
+  - Delete the line
+  - Delete it, change the password and report it
+  c: 1
+  w: Somebody may have read it already.

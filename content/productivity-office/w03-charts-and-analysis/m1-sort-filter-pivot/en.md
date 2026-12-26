@@ -28,7 +28,7 @@ For each route I want the number of deliveries and total fees in January. And I 
 
 **Read it carefully**: check the grand total matches your Summary from week 2. If it does not, something was filtered or excluded.
 
-**Visual:** the step-through "Building a pivot table" shows the dialog and the result.
+**Interactive:** Building a pivot table. Which route brings in the most? 240 rows become six in under a minute.
 
 **Microsoft Office:** Insert > PivotTable; Data > Filter; the field areas are called Rows and Values.
 

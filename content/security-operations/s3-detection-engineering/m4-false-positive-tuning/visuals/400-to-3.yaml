@@ -1,10 +1,108 @@
-kind: step-through
-budget_kb: 100
+title: From 400 to 3
+sub: 'One rule brings 400 alarms a day. Three narrow filters, and after each one the question: do we still catch the attack?'
+learn:
+- How to group false alarms
+- What makes a filter narrow
+- How to look for the blind spot
+- How to prove that nothing was lost
+max: 400
+docs:
+  f:
+    title: Filters
+    mono: true
+    lines:
+    - 'BAD   User: ''svc-*'''
+    - '1     User: svc-deploy  AND  ParentImage: C:\Program Files\KFL\deploy\agent.exe'
+    - '2     CommandLine: D:\monitoring\health.ps1  AND  signed by KFL'
+    - '3     Host: FNA-IT-01  AND  task: ''KFL Inventory'''
 steps:
-  - {en: "400 alerts per day."}
-  - {en: "Group by parent: IT agent 310, monitoring 60, SOC jump host 25, other 5."}
-  - {en: "Narrow filter on the signed IT agent: 90."}
-  - {en: "Narrow filter on the monitoring script: 30."}
-  - {en: "Route jump host to dashboard: 5 alerts, recall unchanged."}
-text_alternative: true
-status: to-build
+- t: 400 a day
+  b: Encoded PowerShell. The rule is right, and nobody reads it. The real one would lie at number 283.
+  bars:
+    alarms a day: 400
+  bt: Alarms
+  bad: alarms a day
+  m:
+    Read: about 20
+- t: Group first
+  b: By user, parent process and computer. 310 come from the deployment agent, 60 from a monitoring script, 27 from the inventory. Only 3 are left over.
+  bars:
+    deployment: 310
+    monitoring: 60
+    inventory: 27
+    rest: 3
+  bt: Alarms
+  ok: rest
+  m:
+    Groups: '3'
+    Rest: '3'
+- t: The convenient filter
+  b: 'Leave out all accounts called svc-. 399 fewer alarms, and an invitation: whoever steals a service account becomes invisible.'
+  bad: 1
+  bars:
+    alarms a day: 1
+  bt: Alarms
+  m:
+    Attack still caught?: 'no'
+- t: 'Filter 1: exact'
+  b: This account and this program at this path. Users cannot write to that folder, so nobody can put something of his own there.
+  ok: 2
+  bars:
+    before: 400
+    now: 90
+  bt: Alarms
+  m:
+    Alarms: '90'
+    Attack still caught?: 'yes'
+- t: 'Filter 2: signed'
+  b: The path alone would not be enough, since many can write to D:. So the signature as well. A changed script raises the alarm.
+  ok:
+  - 2
+  - 3
+  bars:
+    before: 400
+    now: 30
+  bt: Alarms
+  m:
+    Alarms: '30'
+    Attack still caught?: 'yes'
+- t: 'Filter 3: one computer, one task'
+  b: Not the whole computer. Only this scheduled task on it.
+  ok:
+  - 2
+  - 3
+  - 4
+  bars:
+    before: 400
+    now: 3
+  bt: Alarms
+  m:
+    Alarms: '3'
+    Attack still caught?: 'yes'
+- t: Write it down
+  b: 'For each filter: why, whose, until when. In six months somebody asks whether the deployment agent still exists. If not, the hole goes too.'
+  ok:
+  - 2
+  - 3
+  - 4
+  bars:
+    before: 400
+    now: 3
+  bt: Alarms
+  m:
+    Owner: IT Lagos
+    Look again: in 6 months
+try:
+- q: Filter on a folder that every user can write to. What is wrong?
+  a:
+  - Nothing
+  - The attacker puts his file there and is invisible
+  c: 1
+  w: Always ask how you would get past it yourself.
+- q: What do you run after each filter?
+  a:
+  - The test with the attack samples
+  - Nothing
+  - The report
+  c: 0
+  w: Fewer alarms are only a success if recall stays.

@@ -28,7 +28,7 @@ Auditors test whether a control is **designed** well and **operates** as describ
 
 Weak evidence: verbal assurances, old emails, empty templates, a photo of a blank log. Strong: exports from systems, signed and dated review records, reconciliations of two independent sources (HR leaver list versus account disable dates).
 
-**Visual:** the scale "Evidence strength" from statements to system exports.
+**Interactive:** Evidence strength. Are all laptops at KFL encrypted? Five answers, from 'yes, sure' to proof.
 
 ## Watch it done
 

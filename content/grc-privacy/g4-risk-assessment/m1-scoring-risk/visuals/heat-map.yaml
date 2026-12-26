@@ -1,9 +1,140 @@
-kind: grid
-budget_kb: 100
+title: The heat map
+sub: Place five risks in the grid. Likelihood times impact, and the colour gives the order.
+learn:
+- What the scales mean
+- How to calculate the score
+- What inherent and residual mean
+- What a score cannot say
+tables:
+  h:
+    title: Likelihood (rows) × impact (columns)
+    cols:
+    - ''
+    - '1'
+    - '2'
+    - '3'
+    - '4'
+    - '5'
+    rows:
+    - - '5'
+      - 5
+      - 10
+      - 15
+      - R8  20
+      - 25
+    - - '4'
+      - 4
+      - 8
+      - R4  12
+      - 16
+      - R1  20
+    - - '3'
+      - 3
+      - 6
+      - 9
+      - R2  12
+      - 15
+    - - '2'
+      - 2
+      - 4
+      - 6
+      - 8
+      - 10
+    - - '1'
+      - 1
+      - R9  2
+      - 3
+      - 4
+      - 5
+max: 25
 steps:
-  - {en: "Impact 1-5 across"}
-  - {en: "Likelihood 1-5 down"}
-  - {en: "Cells coloured by rating"}
-  - {en: "Risk IDs placed"}
-text_alternative: true
-status: to-build
+- t: What does a 4 mean?
+  b: 'Agree first. Likelihood 4: expected within a year. Impact 4: more than 100,000 dollars or people hurt. Otherwise everyone scores by feeling.'
+  'on': h!2
+  m:
+    Likelihood 4: within a year
+- t: R8. Phishing
+  b: 'Happens almost every week: 5. A stolen password opens a lot: 4. 5 times 4 is 20.'
+  bad: h!E1
+  bars:
+    R8 phishing: 20
+  bt: Score
+  m:
+    R8: 5 × 4 = 20
+    Rating: critical
+- t: R1. Ransomware
+  b: 'Within a year: 4. Deliveries stop for days: 5. Also 20, but a different kind: rarer and worse.'
+  bad:
+  - E1
+  - F2
+  bars:
+    R8 phishing: 20
+    R1 ransomware: 20
+  bt: Score
+  m:
+    R1: 4 × 5 = 20
+    Rating: critical
+- t: R9. Old printouts
+  b: The printer keeps old jobs. Rare and hardly harmful. 1 times 2 is 2. Write it down and leave it.
+  ok: h!C5
+  bars:
+    R8 phishing: 20
+    R1 ransomware: 20
+    R9 printer: 2
+  bt: Score
+  m:
+    R9: 1 × 2 = 2
+    Rating: low
+- t: The whole map
+  b: Low up to 4, medium up to 9, high up to 16, critical from 20. Top right is where the money goes.
+  bad:
+  - E1
+  - F2
+  'on':
+  - D2
+  - E3
+  ok: C5
+  bars:
+    R8 phishing: 20
+    R1 ransomware: 20
+    R4 access: 12
+    R2 theft: 12
+    R9 printer: 2
+  bt: Score
+  m:
+    Critical: '2'
+    High: '2'
+    Low: '1'
+- t: Before and after
+  b: '20 is the risk without controls: inherent. With offline backup and MFA the likelihood falls to 2 and the impact to 4. The residual risk is 8.'
+  bad: F2
+  ok: E4
+  bars:
+    R1 before: 20
+    R1 after: 8
+  bt: Score
+  m:
+    Inherent: '20'
+    Residual: '8'
+- t: What the number does not say
+  b: 20 is not twice as bad as 10. The scale sorts and does not measure. For large decisions, estimate the money.
+  bad:
+  - E1
+  - F2
+  m:
+    Good for: an order
+    Not for: arithmetic
+try:
+- q: Likelihood 3, impact 5. What is the rating?
+  a:
+  - medium
+  - high
+  - critical
+  c: 1
+  w: 15, and high goes from 10 to 16.
+- q: The residual score is higher than the inherent one. What does it mean?
+  a:
+  - The control makes it worse
+  - A mistake in the register
+  c: 1
+  w: Controls lower the risk or leave it as it is.

@@ -26,7 +26,7 @@ KFL rates each category's maturity from 0 (nothing) to 4 (managed and improving)
 
 **Prioritising**: gap = target - current; priority score = gap x importance (1 to 3, from the business impact of that area). The highest scores go first, but always check dependencies (you cannot monitor well without an asset inventory) and quick wins.
 
-**Visual:** the bar chart "Current versus target" shows each category's two levels and the gap.
+**Interactive:** Current against target. Money for three things and gaps in five. Let the scores decide.
 
 ## Watch it done
 

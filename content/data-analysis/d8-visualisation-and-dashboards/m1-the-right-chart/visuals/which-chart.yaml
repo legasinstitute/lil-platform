@@ -1,11 +1,108 @@
-kind: decision-diagram
-budget_kb: 100
+title: Which chart?
+sub: Six questions from Achieng's week. For each one name what is being compared.
+learn:
+- How the question picks the chart
+- When a line is allowed
+- What a box plot shows
+- When one number is enough
+unit: ''
+tables:
+  t:
+    title: Question and chart
+    cols:
+    - Question
+    - You compare
+    - Chart
+    rows:
+    - - Which office is on time most often?
+      - categories
+      - bar, sorted
+    - - Does revenue grow?
+      - time
+      - line
+    - - Do heavy parcels take longer?
+      - two numbers
+      - scatter
+    - - How are delivery times spread?
+      - one number
+      - histogram
+    - - Where is the spread largest?
+      - spread between groups
+      - box plot
+    - - Which office in which month?
+      - two categories
+      - heatmap
+    - - How are we doing right now?
+      - one number with a target
+      - KPI card
 steps:
-  - {en: "Compare"}
-  - {en: "Over time"}
-  - {en: "Relationship"}
-  - {en: "Distribution"}
-  - {en: "Part of whole"}
-  - {en: "Headline"}
-text_alternative: true
-status: to-build
+- t: Categories
+  b: Bars, sorted, starting at zero. The eye compares lengths better than anything else.
+  'on': 1
+  bars:
+    Accra: 72
+    Nairobi: 70
+    Freetown: 63
+    Lagos: 55
+  bt: On time, %, 2026 (example)
+  m:
+    Chart: bar
+- t: Time
+  b: 'A line. It says: between these points something continues. Between Accra and Lagos nothing does, so no line there.'
+  'on': 2
+  bars:
+    Jan: 6.2
+    Feb: 6.4
+    Mar: 7.2
+    Apr: 7.3
+    May: 7.8
+    Jun: 8.8
+  bt: Revenue, thousand USD (think of it as a line)
+  m:
+    Chart: line
+- t: Two numbers
+  b: A dot for each parcel. The shape of the cloud is the answer.
+  'on': 3
+  m:
+    Chart: scatter
+- t: One number, many values
+  b: How many parcels took 18 to 24 hours, how many 24 to 30? A histogram shows two humps where the mean shows only one number.
+  'on': 4
+  bars:
+    12-18: 34
+    18-24: 150
+    24-30: 155
+    30-36: 145
+    36-48: 10
+  bt: Lagos city parcels by hours
+  m:
+    Chart: histogram
+- t: Spread between groups
+  b: 'The box holds the middle half, the line in it is the median, dots outside are the unusual ones. Four boxes side by side: who is reliable and who is not?'
+  'on': 5
+  m:
+    Chart: box plot
+- t: Two categories
+  b: Office down, month across, colour for the value. Six times four numbers, and the dark spot catches the eye.
+  'on': 6
+  m:
+    Chart: heatmap
+- t: Sometimes no chart
+  b: Boss wants to know how it stands. 52 percent, target 80, up 3 on last month. One number with a target is worth more than a picture.
+  'on': 7
+  m:
+    Chart: KPI card
+try:
+- q: Compare how delivery times vary between four offices. Which chart?
+  a:
+  - Pie
+  - Box plot
+  - Line
+  c: 1
+  w: It shows median and spread side by side.
+- q: A heatmap uses red and green. What is the problem?
+  a:
+  - None
+  - Many people cannot tell them apart
+  c: 1
+  w: Use light to dark in one colour.

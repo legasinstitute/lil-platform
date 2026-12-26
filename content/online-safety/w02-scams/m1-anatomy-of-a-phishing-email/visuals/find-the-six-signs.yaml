@@ -1,6 +1,72 @@
-kind: h5p-hotspots
-budget_kb: 200
-image: "fake KFL 'mailbox full' email, invented"
-hotspots: [sender-address, urgency, link-destination, credential-request, attachment, generic-greeting]
-text_alternative: true
-status: to-build
+title: Find the six signs
+sub: This email reached KFL on Monday. Go through it the way Ibrahim does.
+learn:
+- The six warning signs
+- How to read a web address
+- How to check safely
+- How to report
+docs:
+  m:
+    title: Your mailbox is full
+    look: poor
+    lines:
+    - 'From: KFL Mail Admin <mail-admin@kfl-office365.example>'
+    - Dear user,
+    - Your mailbox is full. All messages will be deleted within 12 hours.
+    - Click KEEP MY MESSAGES and sign in with your password.
+    - 'Link: https://kfl.example.mailbox-verify.example/login'
+    - 'Attached: storage-report.html'
+steps:
+- t: Who really sent it?
+  b: The name says KFL Mail Admin. Anyone can write any name. The address after the @ is kfl-office365.example, and KFL's is kfl.example.
+  bad: 1
+  m:
+    Sign: 1 of 6
+- t: A greeting to nobody
+  b: Your own IT team knows your name. This is the weakest sign, because good fakes use names and perfect English.
+  bad: 2
+  m:
+    Sign: 2 of 6
+- t: Why the hurry?
+  b: Within 12 hours. Fear and hurry are there to stop you from thinking. The more it pushes, the slower you go.
+  bad: 3
+  m:
+    Sign: 3 of 6
+- t: It wants your password
+  b: Real support never asks for it. Not by email, not by phone, not to save your messages.
+  bad: 4
+  m:
+    Sign: 4 of 6
+- t: Read the link from the right
+  b: Find the first single slash after https:// and go back from there. The site is mailbox-verify.example. Everything in front of that is decoration.
+  bad: 5
+  m:
+    Sign: 5 of 6
+    Real site: mailbox-verify.example
+- t: An attachment you did not expect
+  b: An .html file opens a sign-in page from your own disk, so no address looks wrong. Be careful with .zip and .iso files and documents with macros as well.
+  bad: 6
+  m:
+    Sign: 6 of 6
+- t: Stop and report
+  b: One sign is enough. Use the Report button. Check by typing the address yourself or by calling a number you already have, never one from the message.
+  ok:
+  - 1
+  - 5
+  m:
+    Do: report
+    Do not: click, reply or forward
+try:
+- q: Which address really belongs to kfl.example?
+  a:
+  - https://kfl.example.secure-login.example/
+  - https://mail.kfl.example/
+  - https://kfl-example.net/
+  c: 1
+  w: Just before the first single slash it ends in kfl.example.
+- q: The email has only one sign. What do you do?
+  a:
+  - Click carefully
+  - Stop and check another way
+  c: 1
+  w: You lose two minutes by checking. You may lose the account by clicking.

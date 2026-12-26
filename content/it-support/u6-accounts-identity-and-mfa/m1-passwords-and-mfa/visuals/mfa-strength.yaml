@@ -1,9 +1,96 @@
-kind: ranking
-budget_kb: 100
+title: MFA strength
+sub: Five ways to sign in and three kinds of attack. See which one still stands at the end.
+learn:
+- Which passwords KFL accepts
+- How each method is attacked
+- Why passkeys are strongest
+- How to reset a password safely
+tables:
+  m:
+    title: Method against attack
+    cols:
+    - Method
+    - Password list
+    - SIM swap
+    - Fake page
+    rows:
+    - - Password only
+      - falls
+      - '-'
+      - falls
+    - - Email code
+      - holds
+      - holds
+      - falls
+    - - SMS code
+      - holds
+      - falls
+      - falls
+    - - Authenticator app
+      - holds
+      - holds
+      - falls
+    - - Passkey or key
+      - holds
+      - holds
+      - holds
 steps:
-  - {en: "Passkey or security key"}
-  - {en: "Authenticator app"}
-  - {en: "SMS code"}
-  - {en: "Email code"}
-text_alternative: true
-status: to-build
+- t: First the password
+  b: 'At least 12 characters, not on a list of known ones, no name and no kfl in it. green mango lorry sings: yes. Kofi.Boateng#2027: no, it is his name.'
+  m:
+    green mango lorry sings: accepted
+    Kofi.Boateng#2027: rejected
+- t: Attack 1. A list of stolen passwords
+  b: A bot tries millions of pairs from other break-ins. Password alone falls. Everything with a second step stops it.
+  'on': m!B
+  bad: m!B1
+  ok:
+  - m!B2
+  - m!B3
+  - m!B4
+  - m!B5
+  m:
+    Attack: stolen list
+- t: Attack 2. SIM swap
+  b: A criminal talks a phone shop into giving him your number. Now your SMS codes arrive at his phone.
+  'on': m!C
+  bad: m!C3
+  ok:
+  - m!C4
+  - m!C5
+  m:
+    Attack: SIM swap
+- t: Attack 3. A fake page
+  b: It looks like the real one and passes on whatever you type within seconds. A code from the app is also only something you type.
+  'on': m!D
+  bad:
+  - m!D1
+  - m!D2
+  - m!D3
+  - m!D4
+  m:
+    Attack: phishing page
+- t: What remains
+  b: The passkey checks the address itself. On a false page it stays silent. That is why administrators at KFL use nothing else.
+  ok: 5
+  m:
+    Strongest: passkey or security key
+- t: The way round everything
+  b: 'Someone calls: I am Kofi, I have a new phone, please reset my MFA. The best method is worth nothing if the desk opens the door. Call back on the number that HR has.'
+  bad: 1
+  ok: 5
+  m:
+    Before a reset: call back
+try:
+- q: An email from the manager's private address asks for a reset. What do you do?
+  a:
+  - Reset it. He is the manager
+  - Call him on the number in the HR record
+  c: 1
+  w: This is the most common way round MFA.
+- q: Should KFL make everyone change passwords every 60 days?
+  a:
+  - 'Yes'
+  - No, only if there is a suspicion
+  c: 1
+  w: Forced changes lead to Summer2027 and Autumn2027.

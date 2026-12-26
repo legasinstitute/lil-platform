@@ -1,9 +1,97 @@
-kind: annotated-example
-budget_kb: 100
+title: A row in the SoA
+sub: Yes, no, why, how far. Four small fields in which auditors find the most.
+learn:
+- How to draw the scope
+- What an SoA row holds
+- How to leave something out properly
+- What auditors check
+docs:
+  s:
+    title: Scope
+    lines:
+    - 'Included: parcel delivery and tracking, offices in Freetown, Accra, Lagos and Nairobi'
+    - 'Interfaces: cloud host, payment gateway'
+    - 'Not included: canteen in Freetown (no information is processed)'
+tables:
+  a:
+    title: Statement of Applicability
+    cols:
+    - Control (own words)
+    - Applies
+    - Why
+    - Status
+    rows:
+    - - Backup of information
+      - 'yes'
+      - Risk R1, ransomware
+      - implemented
+    - - Access rights reviewed
+      - 'yes'
+      - Risk R4, and the law
+      - partly
+    - - Secure development
+      - 'no'
+      - KFL buys its software and develops none
+      - '-'
+    - - Supplier contracts
+      - 'yes'
+      - ''
+      - planned
 steps:
-  - {en: "Control"}
-  - {en: "Applicable"}
-  - {en: "Justification"}
-  - {en: "Status"}
-text_alternative: true
-status: to-build
+- t: Where does it begin and end?
+  b: 'Offices, services, systems, people. Name the interfaces: the cloud host is not ours, but our data is there.'
+  show: s
+  'on':
+  - 1
+  - 2
+  m:
+    Scope: 4 offices
+- t: You may leave something out
+  b: If it holds no risk. Leaving out the office in Lagos because things are difficult there would be noticed on the first day.
+  show: s
+  ok: 3
+  m:
+    Exclusion: must be explained
+- t: A good row
+  b: Backup, yes, because of risk R1, implemented. The auditor can follow the thread from the risk to the proof.
+  show: a
+  ok: 1
+  m:
+    Thread: risk, control, proof
+- t: Honest is better than green
+  b: Partly. That is allowed, if there is a plan with a date. Implemented without proof is a finding.
+  show: a
+  'on': 2
+  m:
+    Status: partly, done by September
+- t: A good no
+  b: KFL develops no software. A sentence that anyone can check. Look at it again every year, since things change.
+  show: a
+  ok: 3
+  m:
+    Applies: no, with a reason
+- t: An empty field
+  b: Yes, but why? Without a reason nobody knows what this control is for, and it is the first to be cut.
+  show: a
+  bad: a!C4
+  m:
+    Missing: the reason
+- t: Your own words
+  b: You may name the number of the control. Do not copy the text of the standard. It is protected, and your own sentence shows that you understood it.
+  show: a
+  'on': A
+  m:
+    Allowed: number and own words
+try:
+- q: Which reason for 'does not apply' holds?
+  a:
+  - Too expensive
+  - We have no server rooms. Everything is in the cloud
+  c: 1
+  w: Cost is a reason to accept a risk. It does not make the control inapplicable.
+- q: The status says implemented. What will the auditor ask?
+  a:
+  - Who wrote it
+  - Show me
+  c: 1
+  w: Have the proof ready for every implemented.

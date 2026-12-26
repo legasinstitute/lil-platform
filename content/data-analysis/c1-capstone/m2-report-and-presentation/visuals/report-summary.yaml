@@ -1,9 +1,91 @@
-kind: annotated-example
-budget_kb: 100
+title: The summary and the hard questions
+sub: One headline, three numbers, and four questions you should have an answer to before you stand up.
+learn:
+- What the summary holds
+- How to state limits
+- Which questions will come
+- How to answer when you are not sure
+docs:
+  s:
+    title: Report summary
+    lines:
+    - Lagos is late on more than half of its deliveries and pulls the whole group down.
+    - 3,000 deliveries   |   52% on time (target 80)   |   4.1 stars
+    - 'Definition: delivered within the promised hours, returned parcels not counted'
+    - 'Recommendation: trial of Nairobi''s method in Lagos, July, Head of Operations'
+    - 'Limits: half a year. The trial ran in one city only.'
+tables:
+  q:
+    title: Questions that will come
+    cols:
+    - Question
+    - Your answer
+    rows:
+    - - How do you define on time?
+      - Within promise. Returned parcels are separate
+    - - Is it not just the routes?
+      - No. Lagos is behind on city and regional
+    - - How sure are you?
+      - 'Several hundred parcels per office. Trial: p below 0.05'
+    - - What if it does not work in Lagos?
+      - Four weeks, then we stop. Cost is limited
 steps:
-  - {en: "Headline"}
-  - {en: "Three numbers"}
-  - {en: "Recommendation"}
-  - {en: "Decision"}
-text_alternative: true
-status: to-build
+- t: One sentence
+  b: The result and why it matters. If they remember one thing, let it be this.
+  show: s
+  'on': 1
+  m:
+    Headline: 1 sentence
+- t: Three numbers
+  b: Not eleven. How large, how good, compared with what. The target stands beside it.
+  show: s
+  'on': 2
+  m:
+    Numbers: '3'
+- t: The definition in the open
+  b: In the summary and not in the appendix. It takes one line and saves the first argument.
+  show: s
+  ok: 3
+  m:
+    Definition: visible
+- t: Limits make you credible
+  b: What does this not say? Half a year, one city. If you say it, it is care. If they find it, it is a hole.
+  show: s
+  ok: 5
+  m:
+    Limits: '2'
+- t: Practise the questions
+  b: These four nearly always come. Two sentences for each, with the chart ready behind it.
+  show: q
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Prepared: '4'
+- t: I do not know
+  b: Say it, and say when you will. A number invented on the spot costs you the other thirty that were right.
+  show: q
+  'on': q!B
+  m:
+    Sentence: I will check and write by Friday
+- t: The last slide
+  b: 'Decision needed: approve the trial in Lagos for July, with a weekly on-time rate. Then stop talking and wait.'
+  show: s
+  ok: 4
+  m:
+    Decision: 1 trial in July
+try:
+- q: Somebody says your number is wrong because he has another one. What do you ask?
+  a:
+  - Who gave you that?
+  - How do you define on time?
+  c: 1
+  w: Usually both are right with two different definitions.
+- q: Where do limitations belong?
+  a:
+  - In the report where everyone sees them
+  - Nowhere. They weaken it
+  c: 0
+  w: They tell people how far they may go with your result.

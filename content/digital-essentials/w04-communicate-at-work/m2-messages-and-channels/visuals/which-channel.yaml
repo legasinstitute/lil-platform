@@ -1,6 +1,100 @@
-kind: interactive
-budget_kb: 100
-cards: 10
-bins: [chat, email, call, meeting, ticket]
-text_alternative: true
-status: to-build
+title: Which channel?
+sub: Six things happen at KFL before lunch. Where does each one belong?
+learn:
+- What each channel is good for
+- When you need an answer now
+- How to write one complete message
+- What never belongs in a chat
+nodes:
+  you: person you
+  chat: chat chat
+  mail: mail email
+  call: phone call
+  meet: team meeting
+  tick: form ticket
+steps:
+- t: Is truck 4 back yet?
+  b: Quick, for the team, today. Chat. In the right topic, so that the answer can be found again.
+  go:
+  - you
+  - chat
+  - '#bo-route, truck 4'
+  - ok
+  ok: chat
+  m:
+    Channel: chat
+    Answer: today
+- t: A customer wants the price in writing
+  b: Outside the company, and it may matter in a year. Email. It is on record and she can forward it.
+  go:
+  - you
+  - mail
+  - quotation attached
+  - ok
+  ok: mail
+  m:
+    Channel: email
+    Answer: within a day
+- t: There was an accident
+  b: Call. Now. Nobody looks at a chat while driving. Write down afterwards what was said and when.
+  go:
+  - you
+  - call
+  - now
+  - ok
+  ok: call
+  m:
+    Channel: call
+    Answer: this minute
+- t: Should we change the Bo route?
+  b: Four people must decide together. A short meeting with an agenda. To only inform them, a written message would do.
+  go:
+  - you
+  - meet
+  - a decision, 30 min
+  - ok
+  ok: meet
+  m:
+    Channel: meeting
+    Result: a decision
+- t: The printer is broken again
+  b: A ticket. IT sees that it is the third time, and it does not disappear in somebody's chat.
+  go:
+  - you
+  - tick
+  - printer fault
+  - ok
+  ok: tick
+  m:
+    Channel: ticket
+    Benefit: it is counted
+- t: Say it all at once
+  b: 'Not hi, then are you there, then about the truck. One message: who, what, by when, and how to answer.'
+  say:
+    you: '@Abu truck 4 needs a front tyre before Thursday. Book Kissy for tomorrow and reply here.'
+  ok: chat
+  m:
+    Messages: 1 and not 5
+- t: Never in a chat
+  b: Copies of ID cards, passwords, bank details. On private phones KFL cannot delete them, not even when someone leaves.
+  go:
+  - you
+  - chat
+  - ID card photo
+  bad: chat
+  m:
+    Personal data: not here
+try:
+- q: You must tell a colleague that her contract will not be renewed. Which channel?
+  a:
+  - Chat
+  - Email
+  - Talk to her
+  c: 2
+  w: Sensitive news needs a voice and time for questions. A letter follows.
+- q: Why are voice notes bad for addresses?
+  a:
+  - They are too short
+  - They cannot be searched or copied
+  c: 1
+  w: The driver has to listen three times. Text he can tap.

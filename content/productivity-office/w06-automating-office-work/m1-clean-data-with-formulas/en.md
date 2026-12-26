@@ -37,7 +37,7 @@ For phones: keep only digits, take the last eight (the local number without 0 or
 
 **Duplicates**: after cleaning (so "078220931" and "+232 78 220 931" look the same), use **Data > More Filters > Standard Filter > Options > No duplications** and copy results to Clean, or sort by phone and inspect.
 
-**Visual:** the step-through "From messy to clean" follows one customer through TRIM, PROPER, REGEX and the rebuild.
+**Interactive:** From messy to clean. Follow one customer through four formulas until the phone number can be dialled.
 
 **Microsoft Office:** TRIM, PROPER, SUBSTITUTE and RIGHT are the same; Data > Remove Duplicates; REGEX is available in Excel 365 as REGEXREPLACE.
 

@@ -29,7 +29,7 @@ Clean the Freetown export so it matches our standard format.
 
 Never overwrite the original file: write a new one, and keep the code.
 
-**Visual:** the before-after "Five rules" with counts removed at each step.
+**Interactive:** Five rules, 416 to 389. Each rule is written down first and then run. Watch the number of rows after every step.
 
 ## Watch it done
 

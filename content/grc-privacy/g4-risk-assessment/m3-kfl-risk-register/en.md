@@ -30,7 +30,7 @@ Build KFL's information risk register: at least ten risks across our offices, wi
 
 Spreadsheet tips: use LibreOffice Calc, formulas for scores, data validation lists for treatment, conditional formatting for ratings; export as CSV for the check.
 
-**Visual:** the annotated example "Register row" labels each column.
+**Interactive:** A row in the register. Eleven columns for one risk. Fill them in one by one, and find the mistake in the next row.
 
 ## Watch it done
 

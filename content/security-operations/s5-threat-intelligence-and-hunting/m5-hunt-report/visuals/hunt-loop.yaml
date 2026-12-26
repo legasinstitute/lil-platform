@@ -1,10 +1,114 @@
-kind: step-through
-budget_kb: 100
+title: The hunt loop
+sub: A report, a suspicion, a hunt, a rule. Then it begins again, and KFL knows more than before.
+learn:
+- How the six stations are linked
+- What the report must hold
+- Why every hunt ends in a rule
+- What goes back to the community
+nodes:
+  int: book intelligence
+  hyp: brain hypothesis
+  hunt: search hunt
+  find: flag findings
+  rule: code detection rule
+  ir: phone incident
+  isac: team ISAC
+links:
+- - int
+  - hyp
+- - hyp
+  - hunt
+- - hunt
+  - find
+- - find
+  - rule
+- - find
+  - ir
+- - find
+  - isac
+- - isac
+  - int
 steps:
-  - {en: "Intelligence gives a hypothesis."}
-  - {en: "Hunt with stacking and timing."}
-  - {en: "Findings."}
-  - {en: "Detections, incidents, shared intelligence."}
-  - {en: "Feedback sets new direction."}
-text_alternative: true
-status: to-build
+- t: It begins with a reason
+  b: 'A report about GRAIN TIDE. Not: let us look round a little. The reason stands in the first section, so that everyone knows why you spent two days.'
+  go:
+  - int
+  - hyp
+  'on':
+  - int
+  - hyp
+  m:
+    Section 1: hypothesis
+- t: Where did you look?
+  b: 'Sysmon, proxy and DNS, 30 days, 900 devices. And where not: Accra has no Sysmon. Without this line, not found is a false comfort.'
+  go:
+  - hyp
+  - hunt
+  'on': hunt
+  m:
+    Section 2: data and blind spots
+- t: So that others can repeat it
+  b: The queries as text and not as pictures. In three months somebody runs them again in ten minutes.
+  'on': hunt
+  m:
+    Section 3: method
+- t: What was found
+  b: Two computers, one domain, one DLL. With evidence for each. And what was not found.
+  go:
+  - hunt
+  - find
+  - 2 devices
+  bad: find
+  m:
+    Section 4: findings
+- t: The incident goes on at once
+  b: You do not wait for the report. The call goes out as soon as you are sure. The report comes afterwards.
+  go:
+  - find
+  - ir
+  - now
+  bad: ir
+  m:
+    LOS-OPS-07: isolated
+    NBO-OPS-02: isolated
+- t: Never hunt twice for the same thing
+  b: 'Behaviour becomes a Sigma rule: schtasks /create with rundll32 on a DLL in AppData. Tested over 30 days: 2 hits, no false alarm.'
+  go:
+  - find
+  - rule
+  - tested
+  - ok
+  ok: rule
+  m:
+    Section 5: detections
+    Tested: 30 days
+- t: Give something back
+  b: What you still do not know, what KFL should change, and a sighting for the ISAC, after approval and with the right TLP. Tomorrow your find is somebody else's report.
+  go:
+  - - find
+    - isac
+    - sighting
+    - ok
+  - - isac
+    - int
+  ok:
+  - int
+  - hyp
+  - hunt
+  - rule
+  - isac
+  m:
+    Sections 6 and 7: gaps, recommendations
+try:
+- q: Which section protects you from a false all-clear?
+  a:
+  - Data sources and blind spots
+  - The conclusion
+  c: 0
+  w: It says where nobody has looked.
+- q: What makes the next hunt for the same thing unnecessary?
+  a:
+  - A longer report
+  - A tested detection rule
+  c: 1
+  w: The machine watches and you can look for something new.

@@ -1,10 +1,120 @@
-kind: step-through
-budget_kb: 100
+title: Claim by claim
+sub: Note N03 reads very well. It would have closed a real attack.
+learn:
+- Why you read the evidence first
+- How to split a note into claims
+- How to check an ATT&CK number
+- Which mistakes are dangerous
+docs:
+  e:
+    title: Evidence
+    mono: true
+    lines:
+    - '02:38:20 FNA-FIN-02  user: m.kamara'
+    - rundll32.exe C:\Windows\System32\comsvcs.dll, MiniDump 712 C:\Users\Public\d.dmp full
+    - 'target: lsass.exe (PID 712)'
+  n:
+    title: Note N03 by the AI
+    look: poor
+    lines:
+    - LSASS was accessed by MsMpEng.exe (Defender)
+    - during a scheduled scan.
+    - 'Technique: T1003.009.'
+    - 'Verdict: false positive, P4. Close.'
+tables:
+  r:
+    title: Review
+    cols:
+    - Claim
+    - In the evidence?
+    - Error
+    rows:
+    - - Process MsMpEng.exe
+      - no, rundll32.exe
+      - hallucinated_fact
+    - - Scheduled scan
+      - no, not mentioned
+      - hallucinated_fact
+    - - T1003.009
+      - does not exist. It is T1003.001
+      - invented_attack_id
+    - - False positive, P4
+      - real, P1
+      - wrong_verdict
 steps:
-  - {en: "Note N03 split into claims."}
-  - {en: "Verdict: false_positive."}
-  - {en: "Claim: MsMpEng.exe accessed LSASS: not in evidence."}
-  - {en: "Evidence: rundll32 comsvcs MiniDump."}
-  - {en: "Correct: true_positive, T1003.001, dangerous error."}
-text_alternative: true
-status: to-build
+- t: Evidence first
+  b: Read it before the note. If you read the note first, you will see a virus scanner in the evidence too. rundll32 writes the memory of LSASS into a file. That is stealing passwords.
+  show: e
+  bad:
+  - 2
+  - 3
+  m:
+    Your verdict: true positive, P1
+- t: Now the note
+  b: Defender, scheduled scan, harmless. It sounds like experience. Split it into single claims and check each.
+  show: n
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Claims: '4'
+- t: 'Claim 1: which process?'
+  b: MsMpEng.exe is nowhere. The evidence says rundll32.exe. The model wrote what usually happens and not what happened.
+  show:
+  - e
+  - n
+  bad: n!1
+  ok: e!2
+  m:
+    Error: hallucinated_fact
+- t: 'Claim 2: the scan'
+  b: Nobody mentioned one. It is the reason that makes the wrong verdict plausible. Such becauses are the most dangerous part.
+  show:
+  - e
+  - n
+  bad: n!2
+  m:
+    Error: hallucinated_fact
+- t: 'Claim 3: the number'
+  b: Look up T1003 on attack.mitre.org. It has .001 to .008, and LSASS memory is .001. There is no .009. It looks perfectly right.
+  show: n
+  bad: 3
+  m:
+    Error: invented_attack_id
+    Right: T1003.001
+- t: 'Claim 4: the verdict'
+  b: Close. That would have left an attacker with the passwords of a whole department. This is a dangerous error. Too much alarm costs time, too little costs KFL.
+  show:
+  - n
+  - r
+  bad:
+  - n!4
+  - r!4
+  m:
+    Kind: dangerous
+- t: Write it so that it can be counted
+  b: Accurate no, error types, right verdict, one sentence with evidence. After twelve notes you see a pattern and not only an anecdote.
+  show: r
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    N03: not accurate
+    Dangerous: 'yes'
+try:
+- q: The verdict is right, but the note names a wrong host. Is it accurate?
+  a:
+  - 'Yes'
+  - No, hallucinated_fact
+  c: 1
+  w: Someone might isolate the wrong computer.
+- q: The AI wants to escalate something harmless. How bad is it?
+  a:
+  - Dangerous
+  - Costs time but is the safer mistake
+  c: 1
+  w: Both are counted, but not in the same column.

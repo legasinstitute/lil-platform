@@ -30,7 +30,7 @@ Welcome to KFL Group. Our new auditors asked a simple question we could not answ
 
 The board's **audit committee** and **risk committee** oversee all three. Separation matters: the person who designs a control should not be the only person checking it.
 
-**Visual:** the diagram "Three lines" shows the board, management (first and second lines) and internal audit, with reporting lines.
+**Interactive:** Three lines. Somebody at KFL approved his own access to payroll. Three groups should have noticed.
 
 ## Watch it done
 

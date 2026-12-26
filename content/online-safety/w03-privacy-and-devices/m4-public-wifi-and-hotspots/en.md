@@ -44,7 +44,7 @@ Drivers on overnight runs use hotel and café Wi-Fi to send delivery photos and 
 - A name that does not identify you or your phone model.
 - Turn the hotspot off when not in use.
 
-**Visual:** the step-through "Two networks, one name" shows a traveller joining an evil twin, a fake login page, and what HTTPS and a careful habit each prevent.
+**Interactive:** The café and its evil twin. Two networks have the same name. Ibrahim wants to check his email. What can go wrong and what cannot?
 
 ## Watch it done
 

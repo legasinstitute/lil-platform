@@ -31,7 +31,7 @@ A **template** (.ott in LibreOffice, .dotx in Word) is a starting document. Open
 
 **Save as template**: File > Templates > Save as Template (and set as default if wanted), or File > Save As, type **ODF Text Document Template (.ott)**.
 
-**Visual:** the annotated example "KFL letter template" labels styles, header, fields and placeholders.
+**Interactive:** KFL's letter template. Eleven people write letters at KFL and all of them look different. One file changes that.
 
 **Microsoft Office:** File > Save As > Word Template (.dotx); styles and fields work the same.
 

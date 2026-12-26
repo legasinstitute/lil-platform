@@ -39,7 +39,7 @@ Mobile money is safe when its few rules are followed. Fraud almost always works 
 
 **If it happens: report fast.** Call the provider's official number immediately with the transaction ID; quick reports give the best chance of freezing the receiving wallet. Then report to the police (many countries have a cybercrime unit) and keep screenshots.
 
-**Visual:** the step-through "The wrong-transfer trick" shows the fake SMS, the real balance in the app (unchanged), and the moment the victim sends real money.
+**Interactive:** The wrong-transfer trick. An SMS says that you received 1,500 leones. Compare it with what your wallet says.
 
 ## Watch it done
 

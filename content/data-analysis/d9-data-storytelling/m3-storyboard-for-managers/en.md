@@ -24,7 +24,7 @@ Before building slides, storyboard the 10-minute presentation to managers. This 
 
 Narrative arc: **Situation** (where we are), **Complication** (what is wrong or changing), **Resolution** (what we recommend), **Ask** (the decision needed). Read only the Message lines in order: they should tell the whole story.
 
-**Visual:** the storyboard "Six slides" with message and visual on each.
+**Interactive:** Six slides. A message and a picture for each slide. Read only the messages: do they tell the story?
 
 ## Watch it done
 

@@ -1,6 +1,113 @@
-kind: three-d
-budget_kb: 600
-tool: threejs
-objects: [internet, router-firewall, switch, staff-vlan, printer-vlan, camera-vlan, guest-vlan]
-text_alternative: true
-status: to-build
+title: The KFL office network
+sub: Four kinds of device, four subnets. Visit each one and see why guests must not sit beside the accounts.
+learn:
+- How to read an address and its prefix
+- What a gateway does
+- Why offices separate devices
+- How to choose a subnet size
+nodes:
+  net: globe Internet
+  fw: router router and firewall
+  sw: switch switch
+  staff: laptop staff /26
+  print: printer printers /28
+  cam: camera cameras /27
+  guest: phone guests /25
+cols: 4
+links:
+- - net
+  - fw
+- - fw
+  - sw
+- - sw
+  - staff
+- - sw
+  - print
+- - sw
+  - cam
+- - sw
+  - guest
+steps:
+- t: One switch but four networks
+  b: All devices plug into the same switch or Wi-Fi. VLANs split it into separate networks, each with its own range of addresses.
+  'on':
+  - sw
+  - staff
+  - print
+  - cam
+  - guest
+  m:
+    Address size: 32 bits
+    Private range: 192.168.0.0/16
+- t: The staff subnet
+  b: 192.168.10.0/26 has 64 addresses. The first names the network and the last is the broadcast. That leaves 62 for devices.
+  'on': staff
+  m:
+    Subnet: 192.168.10.0/26
+    Gateway: 192.168.10.1
+    Usable: '62'
+- t: The cameras
+  b: 20 cameras need 20 addresses. A /28 has only 14, so a /27 with 30 is the smallest that fits. Cameras get fixed addresses.
+  'on': cam
+  m:
+    Subnet: 192.168.30.0/27
+    Broadcast: 192.168.30.31
+    Usable: '30'
+- t: The guests
+  b: 'Drivers and visitors come and go. They get the largest range, and only one permission: the internet.'
+  'on': guest
+  go:
+  - guest
+  - net
+  - web
+  - ok
+  m:
+    Subnet: 192.168.40.0/25
+    May reach: internet only
+- t: A guest tries the staff network
+  b: The packet must go to the gateway, because the address is in another subnet. The firewall reads its rules and drops it.
+  bad: guest
+  go:
+  - guest
+  - fw
+  - to 192.168.10.25
+  ok: staff
+  m:
+    From: 192.168.40.12
+    To: 192.168.10.25
+    Result: dropped
+- t: Leaving the building
+  b: Private addresses do not work on the internet. The router replaces the inside address with its one public address and remembers who asked. This is NAT.
+  go:
+  - - staff
+    - fw
+    - 192.168.10.25
+  - - fw
+    - net
+    - public address
+  'on': fw
+  m:
+    Inside: 192.168.10.25
+    Outside: one public address
+try:
+- q: How many devices fit in a /26?
+  a:
+  - '64'
+  - '62'
+  - '26'
+  c: 1
+  w: 64 addresses less the network address and the broadcast.
+- q: A laptop wants to reach another subnet. Where does it send the packet first?
+  a:
+  - To the DNS server
+  - To its default gateway
+  - To every device
+  c: 1
+  w: The gateway is the way out of the subnet.
+- q: Makeni needs 12 laptops on one subnet with room for 10 more. What is the smallest that fits?
+  a:
+  - /28 with 14
+  - /27 with 30
+  - /24 with 254
+  c: 1
+  w: 22 devices do not fit in 14. They fit in 30.

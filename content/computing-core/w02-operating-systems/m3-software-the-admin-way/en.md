@@ -55,7 +55,7 @@ winget export -o apps.json      # save the list; winget import -i apps.json on a
 
 **Unattended updates** (`unattended-upgrades` on Ubuntu, Windows Update for Business) apply security fixes automatically; most organisations turn them on for security updates at least.
 
-**Visual:** the step-through "What apt does" follows `apt install curl`: index lookup, dependency resolution, download, signature and hash check, unpack, configure.
+**Interactive:** What apt does. One short command starts six careful steps. Follow apt install curl from the index to the finished program.
 
 ## Watch it done
 

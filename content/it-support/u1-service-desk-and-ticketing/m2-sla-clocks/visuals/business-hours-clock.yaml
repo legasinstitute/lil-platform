@@ -1,10 +1,102 @@
-kind: step-through
-budget_kb: 100
+title: The business hours clock
+sub: A P2 arrives on Monday at 16:45. You have 30 minutes. It is due on Tuesday at 08:15. Why?
+learn:
+- What the two clocks measure
+- When the clock stands still
+- How to work out the due time
+- What a breach tells you
+tables:
+  s:
+    title: KFL's promise
+    cols:
+    - Priority
+    - Response
+    - Resolution
+    - Clock runs
+    rows:
+    - - P1
+      - 15 min
+      - 4 h
+      - day and night
+    - - P2
+      - 30 min
+      - 8 h
+      - Mon to Fri, 08 to 17
+    - - P3
+      - 4 h
+      - 27 h
+      - Mon to Fri, 08 to 17
+    - - P4
+      - 8 h
+      - 45 h
+      - Mon to Fri, 08 to 17
+unit: ' min'
 steps:
-  - {en: "Opened Monday 16:45"}
-  - {en: "15 minutes left Monday"}
-  - {en: "Clock stops at 17:00"}
-  - {en: "Restarts Tuesday 08:00"}
-  - {en: "Due Tuesday 08:15"}
-text_alternative: true
-status: to-build
+- t: Two promises
+  b: 'Response: a person has taken it and written to you. An automatic email does not count. Resolution: it works again.'
+  'on': 2
+  m:
+    Response: 30 minutes
+    Resolution: 8 hours
+- t: Monday 16:45
+  b: The office closes at 17:00. Only 15 minutes are left on Monday's clock.
+  bars:
+    Monday: 15
+  bt: Response time used
+  'on': 2
+  m:
+    Opened: Mon 16:45
+    Used: 15 of 30 min
+- t: The clock stands still
+  b: From 17:00 to 08:00 nothing runs for a P2. Fifteen hours go by and cost no time at all.
+  bars:
+    Monday: 15
+    Night: 0
+  bt: Response time used
+  'on': s!D2
+  m:
+    Used: 15 of 30 min
+- t: Tuesday 08:15
+  b: The other 15 minutes run from 08:00. By 08:15 somebody must have answered.
+  bars:
+    Monday: 15
+    Night: 0
+    Tuesday: 15
+  bt: Response time used
+  ok: Tuesday
+  m:
+    Response due: Tue 08:15
+- t: And the eight hours?
+  b: 15 minutes on Monday. 7 hours 45 minutes remain, from Tuesday 08:00. That is 15:45.
+  bars:
+    Monday: 15
+    Tuesday: 465
+  bt: Resolution time used
+  ok: Tuesday
+  m:
+    Resolution due: Tue 15:45
+- t: A P1 does not sleep
+  b: The same ticket as a P1 would be due at 17:00 and solved by 20:45. That is why P1 is given rarely and with care.
+  bad: 1
+  m:
+    Response as P1: Mon 17:00
+    Resolution as P1: Mon 20:45
+- t: Too late
+  b: A breach blames nobody. It shows where people, knowledge or parts are missing. Good desks warn at 75 percent of the time.
+  'on': s!C
+  m:
+    Warn at: 75% of the time
+try:
+- q: A P3 is opened on Friday at 15:00. Response is due after 4 business hours. When?
+  a:
+  - Friday 19:00
+  - Monday 10:00
+  - Saturday 10:00
+  c: 1
+  w: Two hours on Friday until 17:00 and two on Monday from 08:00.
+- q: The system sends 'we have received your ticket' at once. Is the response promise kept?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: A person has to take it on.

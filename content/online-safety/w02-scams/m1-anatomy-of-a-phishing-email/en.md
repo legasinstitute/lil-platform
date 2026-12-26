@@ -35,7 +35,7 @@ This morning eight people got an email saying "Your KFL mailbox is full, click h
 
 **Report, do not forward.** Use the **Report phishing** button if your email has one, or send it as an attachment to IT if that is your organisation's process. Forwarding it to colleagues "as a warning" spreads the dangerous link.
 
-**Visual:** the H5P hotspot exercise "Find the six signs" shows a convincing fake KFL email; click each warning sign to reveal why it matters.
+**Interactive:** Find the six signs. This email reached KFL on Monday. Go through it the way Ibrahim does.
 
 ## Watch it done
 

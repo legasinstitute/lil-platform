@@ -32,7 +32,7 @@ Your numbers slide is a list of figures. Put the route chart from week 3 on it, 
 
 **Alternative text** (right-click the image > **Description** in LibreOffice; **Alt Text** in PowerPoint) describes what the image shows for people who cannot see it. Write what matters: "Column chart: Freetown-Makeni earns the most fees", not "chart.png". Decorative images can be marked as decorative.
 
-**Visual:** the before-after "A numbers slide" shows a bullet list of figures and the same slide as one chart.
+**Interactive:** A numbers slide. Eight figures in a list, or one picture. How long does the audience need?
 
 **Microsoft Office:** paste charts from Excel the same way; Alt Text from the right-click menu.
 

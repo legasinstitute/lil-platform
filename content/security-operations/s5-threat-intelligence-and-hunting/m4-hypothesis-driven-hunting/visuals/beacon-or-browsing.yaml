@@ -1,9 +1,107 @@
-kind: interactive
-budget_kb: 100
+title: Beacon or browsing?
+sub: No alarm has sounded. Wanjiru has a suspicion, and a sentence that can turn out to be wrong.
+learn:
+- What a good hypothesis is
+- How stacking finds the rare
+- How gaps give a beacon away
+- What a hunt leaves behind
+docs:
+  y:
+    title: Hypothesis
+    lines:
+    - 'Weak: maybe there is malware somewhere.'
+    - 'Strong: if GRAIN TIDE is at KFL, we will see schtasks /create running rundll32 on a DLL under AppData, followed by regular calls to a rare domain.'
+tables:
+  s:
+    title: Scheduled tasks on 900 devices
+    cols:
+    - Task
+    - Hosts
+    rows:
+    - - GoogleUpdate
+      - 884
+    - - OneDrive
+      - 871
+    - - KFL Inventory
+      - 902
+    - - ParcelLabelPrinter
+      - 1
+    - - ParcelLabelSync
+      - 1
 steps:
-  - {en: "Histogram of gaps for a user browsing: wide."}
-  - {en: "Histogram for a beacon at 300 s: narrow."}
-  - {en: "Slider adds jitter 0 to 50%."}
-  - {en: "Rare domain plus narrow gaps = investigate."}
-text_alternative: true
-status: to-build
+- t: A sentence that can fail
+  b: Maybe there is malware can never be disproved. The strong one says what you will see and where. If you do not see it, you have learned something too.
+  show: y
+  bad: 1
+  ok: 2
+  m:
+    Can be tested: 'yes'
+- t: 'Stacking: count everything'
+  b: All scheduled tasks on all devices, grouped and counted. What is on 884 machines is normal at KFL.
+  show: s
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Different tasks: 5 of 60 shown
+- t: Look at the end of the list
+  b: 'Two tasks on one computer each. ParcelLabelPrinter: it sounds like us, but nobody in IT knows it. The rare one is not guilty. It is where you look.'
+  show: s
+  bad:
+  - 4
+  - 5
+  m:
+    Rare: 2 hosts
+- t: What do they call?
+  b: 'Now the second half of the sentence. Gaps between connections: a person has 3 seconds, 4 minutes, half an hour. This computer has 300, 301, 299.'
+  show: s
+  bad: 4
+  bars:
+    a person: 1.6
+    ParcelLabelPrinter: 0.01
+  bt: Spread of the gaps (cv)
+  m:
+    Every: 300 s
+    cv: '0.01'
+- t: And with jitter?
+  b: 'He could add 20 percent chance: 240 to 360 seconds. On a time line it looks untidy. In the histogram it is still one narrow hill. People make a desert.'
+  show: s
+  bars:
+    a person: 1.6
+    with 20% jitter: 0.12
+    without: 0.01
+  bt: Spread of the gaps (cv)
+  bad:
+  - with 20% jitter
+  - without
+  m:
+    Limit for a closer look: below 0.2
+- t: From one to the next
+  b: The domain leads to the second computer. Its task leads to the DLL and that to its hash. Pivot until nothing new comes.
+  show: s
+  bad:
+  - 4
+  - 5
+  m:
+    Devices: '2'
+    New indicators: '3'
+- t: What stays
+  b: 'An incident, new indicators, and above all a rule, so that nobody has to hunt this by hand again. And if you had found nothing: proof that you could have seen it.'
+  show: y
+  ok: 2
+  m:
+    Result: 1 incident, 1 rule
+try:
+- q: Which hypothesis can be tested?
+  a:
+  - Attackers are getting better
+  - If somebody uses LSASS dumps, Sysmon event 10 shows access by an unusual process
+  c: 1
+  w: It names the behaviour, the source and the field.
+- q: Your hunt found nothing. Was it wasted?
+  a:
+  - 'Yes'
+  - No, if you checked that the data was complete
+  c: 1
+  w: Not found, in these sources, on these days, is a result.

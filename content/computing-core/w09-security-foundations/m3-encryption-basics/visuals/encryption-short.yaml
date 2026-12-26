@@ -1,11 +1,95 @@
-kind: animated-short
-tool: manim
-length_seconds: 150
-budget_kb: 4000
-beats:
-  - {en: 'Hashing: fingerprints that change completely with one letter.'}
-  - {en: 'Symmetric: one key locks and unlocks the box (AES).'}
-  - {en: 'Asymmetric: a public slot anyone can post into; only the private key opens it.'}
-  - {en: 'Signatures: a seal made with the private key, checked with the public key.'}
-captions: true
-status: to-build
+title: How encryption and hashing work
+sub: Send the payroll file to the accountant so that only she can read it and she can tell that it is yours.
+learn:
+- What a hash is good for
+- How one shared key works
+- How a key pair solves the sharing problem
+- What a signature proves
+nodes:
+  k: staff Kwame
+  file: sheet payroll.xlsx
+  spy: attacker someone on the path
+  pub: key her public key
+  priv: lock her private key
+  acc: person the accountant
+cols: 3
+steps:
+- t: Take a fingerprint
+  b: SHA-256 turns any file into 64 characters. Change one letter and the whole result is different. You cannot go back from the fingerprint to the file.
+  go:
+  - k
+  - file
+  - sha256sum
+  m:
+    payroll v1: 9f2c...a1
+    one digit changed: 47be...03
+- t: One key for both of you
+  b: Symmetric encryption, such as AES, uses the same key to lock and to open. It is fast. But how do you send her the key when somebody is listening?
+  bad: spy
+  go:
+  - k
+  - acc
+  - the key?
+  m:
+    Type: symmetric
+    Used for: disks and most of HTTPS
+    Problem: sharing the key
+- t: Two keys
+  b: The accountant makes a pair. The public key can go to anyone. The private key never leaves her computer.
+  go:
+  - pub
+  - k
+  - take it
+  ok: priv
+  m:
+    Public key: locks
+    Private key: opens
+- t: Lock it with her public key
+  b: Now only her private key opens it. The person on the path has the public key too, and it does not help.
+  go:
+  - k
+  - acc
+  - payroll.age
+  - ok
+  bad: spy
+  say:
+    spy: unreadable
+  m:
+    Tool: age
+    Type: public key
+- t: But is it really from Kwame?
+  b: Anyone can lock a file with a public key. Kwame signs the fingerprint with his own private key. She checks it with his public key.
+  go:
+  - k
+  - acc
+  - file and signature
+  - ok
+  m:
+    Signature proves: who sent it, and that it is unchanged
+- t: Passwords are a special case
+  b: A system stores a slow, salted hash and never the password. The salt is random for each user, so two people with one password have different hashes.
+  'on': file
+  m:
+    Good: Argon2, bcrypt, scrypt
+    Not enough: plain SHA-256
+    Never: your own invention
+try:
+- q: Which key do you use to send Aminata a secret file?
+  a:
+  - Your private key
+  - Her public key
+  - Her private key
+  c: 1
+  w: Only her private key can open what her public key has locked.
+- q: You download a program and its hash from the same page. The page was hacked. Does the hash protect you?
+  a:
+  - 'Yes'
+  - No, the attacker can change both
+  c: 1
+  w: The hash must reach you another way or be signed.
+- q: Can you decrypt a SHA-256 hash?
+  a:
+  - Yes, with the key
+  - No. Hashing is one-way
+  c: 1
+  w: There is no key. You can only hash guesses and compare.

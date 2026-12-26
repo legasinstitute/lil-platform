@@ -1,8 +1,90 @@
-kind: annotated-example
-budget_kb: 100
+title: A risk statement
+sub: '''Ransomware'' is not a risk. Add two parts and it becomes one the board can decide on.'
+learn:
+- What threat vulnerability and impact mean
+- How to join them in one sentence
+- What a control does
+- What appetite means
+docs:
+  r:
+    title: Risk statement
+    lines:
+    - THREAT  Ransomware
+    - could encrypt the tracker database
+    - WEAKNESS  because the backups are online and can be overwritten,
+    - IMPACT  which would stop deliveries in four countries for days.
+  c:
+    title: Controls
+    lines:
+    - Offline backup every night, tested monthly
+    - MFA on all remote access
 steps:
-  - {en: "Threat"}
-  - {en: "because Vulnerability"}
-  - {en: "leading to Impact"}
-text_alternative: true
-status: to-build
+- t: One word on a list
+  b: Ransomware. Everyone nods and nothing happens. What should the board decide? How much does it matter to KFL?
+  show: r
+  'on': 1
+  m:
+    Says: who could do harm
+    Missing: why us, and so what
+- t: The threat
+  b: 'Something that could do harm: criminals, a flood, a tired colleague. You can hardly influence it.'
+  show: r
+  'on':
+  - 1
+  - 2
+  m:
+    Can KFL change it?: hardly
+- t: The weakness
+  b: Because the backups are online and can be overwritten. This is ours. Here KFL can do something.
+  show: r
+  bad: 3
+  m:
+    Can KFL change it?: yes, here
+- t: The impact
+  b: Deliveries stop in four countries for days. Now the board understands, because it is about money, customers and people and not about technology.
+  show: r
+  'on': 4
+  m:
+    For the board: this part
+- t: One sentence
+  b: Threat could do something, because weakness, which would lead to impact. Say each risk like this and you can compare them.
+  show: r
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Parts: 3 of 3
+- t: A control is not a risk
+  b: 'Offline backup is what you do about it. On many lists you find: risk, no backup. That is a missing control and only half the story.'
+  show:
+  - r
+  - c
+  ok:
+  - c!1
+  - c!2
+  'on': r!3
+  m:
+    Control: works on the weakness
+- t: How much are we ready to bear?
+  b: 'Appetite: the board accepts little when it comes to customer data, and more when trying out new routes. That decides what must be treated.'
+  show: r
+  'on': 4
+  m:
+    Customer data: low appetite
+    New routes: moderate appetite
+try:
+- q: '''No MFA on the VPN.'' What is that?'
+  a:
+  - A threat
+  - A weakness
+  - An impact
+  c: 1
+  w: Attackers are the threat. Stolen data is the impact.
+- q: Which is a complete risk?
+  a:
+  - Hackers
+  - Thieves could steal parcels because the gate is open at night, and customers lose goods and trust
+  c: 1
+  w: It has all three parts.

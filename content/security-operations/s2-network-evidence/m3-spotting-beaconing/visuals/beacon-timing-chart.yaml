@@ -1,9 +1,113 @@
-kind: linked-views
-budget_kb: 100
+title: The beacon timing chart
+sub: A person clicks as she likes. A program looks at the clock. Measure the gaps and you can tell them apart.
+learn:
+- What a beacon is
+- How to measure regularity
+- What jitter changes
+- How to rule out harmless ones
+tables:
+  g:
+    title: Gaps between connections, in seconds
+    cols:
+    - Destination
+    - Gaps
+    - Mean
+    - Spread
+    - cv
+    rows:
+    - - news site
+      - 4, 190, 12, 861, 33
+      - 220
+      - 326
+      - 1.48
+    - - 198.51.100.199
+      - 61, 58, 60, 62, 59
+      - 60
+      - 1.4
+      - 0.02
+    - - Windows Update
+      - 3600, 3601, 3599, 3600
+      - 3600
+      - 0.7
+      - 0.0002
 steps:
-  - {en: "HR laptop: dots every 60 s all night; tight histogram."}
-  - {en: "Teams: frequent, irregular, many hosts."}
-  - {en: "Windows Update: regular but on every host and allowlisted."}
-  - {en: "Add ±50% jitter: histogram widens, persistence remains."}
-text_alternative: true
-status: to-build
+- t: What is a beacon?
+  b: 'Malware asks its master at fixed times: is there anything to do? Small, regular, all night. That is its weakness.'
+  m:
+    Sends: a few hundred bytes
+    When: always
+- t: Do not look at the times. Look at the gaps
+  b: 'Sort by time and subtract each from the next. A person: 4 seconds, 3 minutes, 12 seconds, 14 minutes.'
+  'on': 1
+  bars:
+    gap 1: 4
+    gap 2: 190
+    gap 3: 12
+    gap 4: 861
+    gap 5: 33
+  bt: News site, seconds
+  m:
+    Person: no pattern
+- t: And this one?
+  b: 61, 58, 60, 62, 59. Nobody clicks like that. Not even during the day, and certainly not at 03:00.
+  bad: 2
+  bars:
+    gap 1: 61
+    gap 2: 58
+    gap 3: 60
+    gap 4: 62
+    gap 5: 59
+  bt: 198.51.100.199, seconds
+  m:
+    Program: every 60 s
+- t: One number for it
+  b: Spread divided by mean is the coefficient of variation, cv. Person 1.48. Beacon 0.02. The smaller, the more regular.
+  'on': g!E
+  bars:
+    news site: 1.48
+    198.51.100.199: 0.02
+  bt: cv
+  bad: 198.51.100.199
+  m:
+    cv: spread / mean
+- t: He knows that too
+  b: 'Clever malware adds chance: 60 seconds plus or minus 20 percent. The cv rises to about 0.12. Still ten times more regular than any person.'
+  bars:
+    person: 1.48
+    beacon, 20% jitter: 0.12
+    beacon: 0.02
+  bt: cv
+  bad:
+  - beacon, 20% jitter
+  - beacon
+  m:
+    Jitter: 20%
+    cv: about 0.12
+- t: Regular is not the same as bad
+  b: 'Windows Update is even more regular. So ask: how many devices do this, is the name known, which process is it? One device and an unknown name is another matter.'
+  ok: 3
+  bad: 2
+  m:
+    Windows Update: all devices
+    This one: 1 device
+- t: Together they are a score
+  b: Regular, small, all night, rare, many connections. Sort by all of them, and the top three are your work for today.
+  bad: 2
+  ok:
+  - 1
+  - 3
+  m:
+    Connections needed: at least 50
+try:
+- q: You have only 6 connections with even gaps. What do you say?
+  a:
+  - Beacon
+  - Too few to judge
+  c: 1
+  w: Six can be even by chance.
+- q: cv 0.01, 140 devices, name of the antivirus maker. What is it?
+  a:
+  - A beacon
+  - Normal. Put it on the list of known ones
+  c: 1
+  w: Note why it is on the list and check it from time to time.

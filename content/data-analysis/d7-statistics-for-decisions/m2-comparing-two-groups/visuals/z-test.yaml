@@ -1,10 +1,107 @@
-kind: step-through
-budget_kb: 100
+title: The z test, step by step
+sub: 'The new method: 88 percent on time. The old one: 80. A real improvement, or luck?'
+learn:
+- Why you assign at random
+- What the pooled rate is
+- What z and p say
+- Why significant is not important
+unit: '%'
+max: 100
+tables:
+  t:
+    title: Trial (example)
+    cols:
+    - Group
+    - Parcels
+    - On time
+    - Rate
+    rows:
+    - - A old method
+      - 250
+      - 200
+      - 80%
+    - - B new method
+      - 250
+      - 220
+      - 88%
+    - - Together
+      - 500
+      - 420
+      - 84%
 steps:
-  - {en: "Rates pA, pB"}
-  - {en: "Pooled p"}
-  - {en: "Standard error"}
-  - {en: "z"}
-  - {en: "p-value"}
-text_alternative: true
-status: to-build
+- t: Draw lots
+  b: 'For each parcel chance decides: A or B. If the drivers chose, B would get the easy routes, and you would have measured the routes.'
+  'on':
+  - 1
+  - 2
+  m:
+    A: '250'
+    B: '250'
+- t: The difference
+  b: 8 percentage points. But even with the same method, two groups would not be exactly equal. How large is the difference that chance alone makes?
+  bars:
+    A: 80
+    B: 88
+  bt: On time
+  m:
+    B - A: 8 points
+- t: Suppose there is no difference
+  b: 'Then both groups are one: 420 of 500, 84 percent. This is the pooled rate p. We now test how strange our result would be in that world.'
+  bars:
+    A: 80
+    together: 84
+    B: 88
+  bt: On time
+  'on': 3
+  m:
+    Pooled p: '0.84'
+- t: What chance does
+  b: The standard error is sqrt(0.84 × 0.16 × (1/250 + 1/250)) = 0.033. So differences of 3 points are quite normal. Ours is 8.
+  bars:
+    by chance: 3.3
+    our difference: 8
+  bt: Percentage points
+  ok: our difference
+  m:
+    Standard error: '0.033'
+- t: z = 2.44
+  b: 0.08 divided by 0.033. Our difference is 2.44 times as large as the usual noise. Above 1.96 it gets interesting.
+  bars:
+    by chance: 3.3
+    our difference: 8
+  bt: Percentage points
+  ok: our difference
+  m:
+    z: '2.44'
+    Limit at 5%: '1.96'
+- t: p = 0.015
+  b: If there were no difference, a result like this would come up about 1.5 times in 100. We call that statistically significant. It is not a proof and not the chance that we are right.
+  ok:
+  - 1
+  - 2
+  m:
+    p: '0.015'
+    Limit: '0.05'
+- t: Is it worth it?
+  b: 'Significant only says: probably not chance. Whether 8 points are worth the cost is your decision. With a million parcels, 0.1 point is significant and still unimportant.'
+  bars:
+    A: 80
+    B: 88
+  bt: On time
+  ok: B
+  m:
+    Significant: 'yes'
+    Important: '8 points: yes'
+try:
+- q: p = 0.40. What do you say?
+  a:
+  - The methods are equally good
+  - This trial shows no clear difference
+  c: 1
+  w: No proof of a difference is not a proof that there is none.
+- q: You run 20 tests and report the one with p below 0.05. What is wrong?
+  a:
+  - Nothing
+  - One in 20 comes up by chance alone
+  c: 1
+  w: Say how many tests you ran.

@@ -37,7 +37,7 @@ summary.to_csv("office_summary.csv", index=False)
 ```
 Blank cells become `NaN` (missing) and `mean()` ignores them, which matches KFL's rating definition.
 
-**Visual:** the step-through "read, look, group, save".
+**Interactive:** Read, look, group, save. Twelve lines of Python do what took you an afternoon in the spreadsheet, and they do it again tomorrow.
 
 ## Watch it done
 

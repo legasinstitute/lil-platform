@@ -1,9 +1,121 @@
-kind: before-after
-budget_kb: 100
+title: Five rules, 416 to 389
+sub: Each rule is written down first and then run. Watch the number of rows after every step.
+learn:
+- In which order you clean
+- How to join spellings
+- What to do with impossible values
+- What you never do
+max: 420
+docs:
+  r:
+    title: Rules
+    lines:
+    - 1 Remove exact duplicates
+    - 2 One spelling for each office
+    - 3 Dates as YYYY-MM-DD, day first
+    - 4 Remove rows with weight below 0, and count them
+    - 5 Blank ratings stay blank
 steps:
-  - {en: "416 rows"}
-  - {en: "- 16 duplicates"}
-  - {en: "- 11 invalid"}
-  - {en: "389 clean rows"}
-text_alternative: true
-status: to-build
+- t: Write the rules first
+  b: And let Freetown read them. If you decide while you code, nobody can say afterwards why row 212 is missing.
+  bars:
+    start: 416
+  bt: Rows
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Rows: '416'
+- t: Duplicates
+  b: Only rows that are the same in every column. Two parcels for the same customer on the same day are not a duplicate.
+  bars:
+    start: 416
+    no duplicates: 400
+  bt: Rows
+  ok: 1
+  m:
+    Rows: '400'
+    Removed: '16'
+- t: One name for each office
+  b: 'strip removes spaces, title sets capitals, and a small table takes care of the rest: Fre-Town, Nrb. 13 become 4. Not one row is lost.'
+  bars:
+    start: 416
+    no duplicates: 400
+    offices joined: 400
+  bt: Rows
+  ok:
+  - 1
+  - 2
+  m:
+    Rows: '400'
+    Offices: '4'
+- t: Dates
+  b: dayfirst=True, because Freetown writes the day first. Without it, 3 February becomes 2 March and nobody is told. Check five by hand.
+  bars:
+    start: 416
+    no duplicates: 400
+    offices joined: 400
+    dates: 400
+  bt: Rows
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Rows: '400'
+    Checked by hand: '5'
+- t: Impossible values
+  b: A weight below zero. Is minus 8.2 really 8.2? Perhaps. You do not know, so do not invent it. Remove the row, count it, report it.
+  bars:
+    start: 416
+    no duplicates: 400
+    below zero: 389
+  bt: Rows
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Rows: '389'
+    Removed: '11'
+- t: Leave this alone
+  b: Blank ratings stay blank. The hardest part of cleaning is stopping in time.
+  bars:
+    start: 416
+    no duplicates: 400
+    below zero: 389
+  bt: Rows
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Rows: '389'
+- t: Does it add up?
+  b: 416 minus 16 minus 11 is 389. Write into a new file. The original stays as it came.
+  bars:
+    start: 416
+    end: 389
+  bt: Rows
+  ok: end
+  m:
+    Check: 416 - 16 - 11 = 389
+try:
+- q: You find 'Kenema' in the office column. No such office is known. What do you do?
+  a:
+  - Change it to Freetown
+  - Ask, and mark it until then
+  c: 1
+  w: Guessing makes the data look clean and be wrong.
+- q: What do you never do?
+  a:
+  - Write over the original file
+  - Keep the code
+  c: 0
+  w: If a rule was wrong, you need the beginning again.

@@ -1,6 +1,118 @@
-kind: interactive
-budget_kb: 150
-toggles: [screen-lock, strong-password, disk-encryption, mfa, standard-account]
-scenario: {en: "Laptop stolen from a bus; thief tries screen, drive, email and saved browser passwords."}
-text_alternative: true
-status: to-build
+title: Stolen laptop
+sub: A laptop is taken from a KFL car. Switch on one protection after another and see what the thief still gets.
+learn:
+- What a password alone does not stop
+- What encryption does
+- Why the second factor matters
+- Which settings make a baseline
+nodes:
+  thief: attacker thief
+  lap: laptop laptop
+  disk: disk its drive
+  files: folder 4,000 files
+  mail: mail email
+  bank: money KFL bank
+links:
+- - lap
+  - disk
+- - disk
+  - files
+- - lap
+  - mail
+- - mail
+  - bank
+steps:
+- t: Nothing switched on
+  b: He opens the lid. Files, email, and with the email a new password for the bank. Ten minutes.
+  go:
+  - - thief
+    - lap
+    - opens it
+  - - lap
+    - files
+  - - lap
+    - mail
+  - - mail
+    - bank
+  bad:
+  - lap
+  - files
+  - mail
+  - bank
+  m:
+    Protection: none
+    He has: everything
+- t: A lock screen and a good password
+  b: Now he cannot sign in. But he takes out the drive and connects it to his own computer. Your password was only a door in front of an open window.
+  go:
+  - thief
+  - disk
+  - takes the drive out
+  bad:
+  - disk
+  - files
+  ok: lap
+  m:
+    Protection: password
+    He has: all files
+- t: Encryption
+  b: The drive is now noise without the key. Even in his own computer. Keep the recovery key with IT and not on the laptop.
+  go:
+  - thief
+  - disk
+  - unreadable
+  ok:
+  - lap
+  - disk
+  - files
+  m:
+    Protection: disk encryption
+    He has: a used laptop
+- t: If he knows the password
+  b: Perhaps it was on a note in the bag. A passkey or an authenticator app on your phone stops him at the email all the same.
+  go:
+  - thief
+  - mail
+  - password only
+  ok:
+  - mail
+  - bank
+  - disk
+  - files
+  m:
+    Protection: second factor
+- t: If something still runs
+  b: In a standard account malware cannot change the system. Administrator is for installing and not for reading email.
+  ok:
+  - lap
+  - disk
+  - files
+  - mail
+  - bank
+  m:
+    Daily work: standard account
+- t: The baseline
+  b: Updates, firewall, antivirus, encryption, screen lock after five minutes, password manager. Professionals call this hardening and follow a published list such as the CIS Benchmarks.
+  ok:
+  - lap
+  - disk
+  - files
+  - mail
+  - bank
+  m:
+    Settings: 6 of 6
+    Loss: one laptop and no data
+try:
+- q: Which protection makes a removed drive useless to a thief?
+  a:
+  - A strong password
+  - Disk encryption
+  - The firewall
+  c: 1
+  w: The others work only while your own system is running.
+- q: Where do you keep the BitLocker recovery key?
+  a:
+  - In a file on the laptop
+  - In KFL's IT record
+  c: 1
+  w: On the encrypted laptop you could not reach it when you need it.

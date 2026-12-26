@@ -1,10 +1,93 @@
-kind: step-through
-budget_kb: 100
+title: Branches as a timeline
+sub: Two people change the same line on the same day. Follow both branches to the conflict and out again.
+learn:
+- What a branch is
+- Why main stays safe
+- How a conflict looks
+- What a pull request adds
+nodes:
+  m1: 'check main: v1'
+  k: 'person Kwame: new section'
+  f: 'staff Fatmata: add makeni'
+  pr: chat pull request
+  m2: 'check main: v2'
+  fin: 'flag main: v3'
+cols: 3
 steps:
-  - {en: "main with three commits."}
-  - {en: "Two branches start from main."}
-  - {en: "Fatmata's branch merges first."}
-  - {en: "Kwame's branch conflicts on one line."}
-  - {en: "Conflict resolved; merge into main."}
-text_alternative: true
-status: to-build
+- t: Everyone starts from main
+  b: main holds the reviewed, working version. A branch is a pointer to a line of commits. Making one costs nothing.
+  'on': m1
+  m:
+    main: works
+    Branches: '0'
+- t: Two branches
+  b: Kwame and Fatmata each branch off and work without disturbing the other. Both happen to edit the line with the loop.
+  go:
+  - - m1
+    - k
+    - git switch -c
+  - - m1
+    - f
+    - git switch -c
+  m:
+    Branches: '2'
+    main: unchanged
+- t: Fatmata asks for review
+  b: She pushes and opens a pull request. A colleague reads the difference, tests run, and only then is it merged.
+  go:
+  - - f
+    - pr
+    - push
+  - - pr
+    - m2
+    - approved
+    - ok
+  ok: m2
+  m:
+    main now has: makeni in the loop
+- t: Kwame brings main into his branch
+  b: Git joins most changes by itself. For the loop line it finds two different versions and cannot know which is right. It stops.
+  go:
+  - m2
+  - k
+  - merge main
+  bad: k
+  say:
+    k: CONFLICT in report.sh
+  m:
+    Yours: api sync labels auth db
+    Theirs: api sync labels auth db makeni
+- t: A person decides
+  b: Kwame reads both sides, keeps makeni and keeps his new section. He deletes the three marker lines, adds the file and commits. If he were unsure he would ask Fatmata.
+  ok: k
+  m:
+    Remove: <<<<<<< ======= >>>>>>>
+    Then: git add, git commit
+- t: The same road back
+  b: His pull request is reviewed by Fatmata and merged. main has both changes and it was never broken.
+  go:
+  - - k
+    - pr
+    - push
+  - - pr
+    - fin
+    - approved
+    - ok
+  ok: fin
+  m:
+    main: v3 with both changes
+try:
+- q: When does Git report a conflict?
+  a:
+  - When two people use one repository
+  - When both sides changed the same lines
+  - When a branch is old
+  c: 1
+  w: Changes in different places are joined without help.
+- q: Why protect main?
+  a:
+  - So that changes arrive only through review
+  - To hide the code
+  - To make Git faster
+  c: 0
+  w: Everyone can then trust that main works.

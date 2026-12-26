@@ -1,7 +1,97 @@
-kind: interactive
-budget_kb: 120
-modes: [windows, ubuntu]
-items: 20
-challenge_seconds: 60
-text_alternative: true
-status: to-build
+title: The keyboard against the mouse
+sub: Mariama enters the same delivery twice. Follow the keys and the seconds.
+learn:
+- Where the seconds go
+- Which keys save most
+- How to take a useful screenshot
+- How to learn them
+tables:
+  k:
+    title: One booking
+    cols:
+    - Task
+    - Mouse
+    - Keys
+    - Shortcut
+    rows:
+    - - Go to the address bar
+      - 4 s
+      - 1 s
+      - Ctrl + L
+    - - Next field (8 times)
+      - 24 s
+      - 4 s
+      - Tab
+    - - Paste the reference
+      - 5 s
+      - 1 s
+      - Ctrl + V
+    - - Send the form
+      - 3 s
+      - 1 s
+      - Enter
+    - - Print
+      - 6 s
+      - 2 s
+      - Ctrl + P
+max: 45
+unit: ' s'
+steps:
+- t: With the mouse
+  b: Hand off the keys, find the pointer, aim, click, hand back. Each trip is short, but there are twelve in one booking.
+  'on': k!B
+  bars:
+    Mouse: 42
+  bt: Seconds, without typing
+  m:
+    Hand movements: '12'
+- t: Straight to the address
+  b: Ctrl + L marks the address bar and you can type at once.
+  ok: k!1
+  m:
+    Shortcut: Ctrl + L
+- t: From field to field
+  b: Tab goes forward, Shift + Tab goes back. This saves the most here because it happens eight times.
+  ok: k!2
+  m:
+    Shortcut: Tab
+    Saved: 20 seconds
+- t: The rest
+  b: Paste, Enter, print. Nothing special, but together the booking goes from 42 seconds to 9.
+  ok:
+  - 3
+  - 4
+  - 5
+  bars:
+    Mouse: 42
+    Keys: 9
+  bt: Seconds, without typing
+  m:
+    Saved per booking: 33 seconds
+- t: In a year
+  b: 20 bookings a day, 220 days. 33 seconds become 40 hours. That is a week of work.
+  ok: k!C
+  m:
+    Saved a year: about 40 hours
+- t: When something goes wrong
+  b: Windows + Shift + S, or Print Screen on Ubuntu. Show the whole window with the message and the time, mark the problem, cover customer data.
+  m:
+    Screenshot: Windows + Shift + S
+- t: Three a day
+  b: Write three on a note next to the screen and use only them today. Tomorrow three new ones. In a week you know the twenty that matter.
+  m:
+    Today: Ctrl + L, Tab, Alt + Tab
+try:
+- q: You closed a browser tab by mistake. Which keys bring it back?
+  a:
+  - Ctrl + Z
+  - Ctrl + Shift + T
+  - Alt + F4
+  c: 1
+  w: It reopens the last closed tab. Press again for the one before.
+- q: Which screenshot helps IT most?
+  a:
+  - Only the red error text
+  - The whole window with error and time, private data covered
+  c: 1
+  w: The window shows what you were doing and the time leads to the log.

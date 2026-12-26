@@ -1,10 +1,81 @@
-kind: linked-views
-budget_kb: 100
+title: Same task, two systems
+sub: Windows and Linux solve the same problems with different words. Match them one task at a time.
+learn:
+- What every operating system does
+- How the file systems differ
+- Which command does the same job
+- How WSL gives you both
+docs:
+  win:
+    title: Windows PowerShell
+    mono: true
+    lines:
+    - PS> Get-ChildItem C:\Users\kwame
+    - PS> Get-Process
+    - PS> winget install 7zip.7zip
+    - PS> Get-WinEvent -LogName System
+    - PS> ipconfig
+    - PS> wsl --install
+  lin:
+    title: Ubuntu bash
+    mono: true
+    lines:
+    - $ ls /home/kwame
+    - $ ps aux
+    - $ sudo apt install p7zip-full
+    - $ journalctl
+    - $ ip addr
+    - $ cat /etc/os-release
 steps:
-  - {en: "List files: dir / Get-ChildItem vs ls."}
-  - {en: "Current folder: Get-Location vs pwd."}
-  - {en: "Processes: Get-Process vs ps aux."}
-  - {en: "Network: ipconfig vs ip a."}
-  - {en: "Install: winget vs apt."}
-text_alternative: true
-status: to-build
+- t: One job and two accents
+  b: Both systems schedule processes, manage memory, organise files, control access and talk to devices. The core that does this is the kernel. What you type is different.
+  m:
+    Shared job: manage the hardware
+    Core part: the kernel
+- t: Look inside a home folder
+  b: Windows starts from a drive letter and uses backslashes. Linux has one tree from / and uses forward slashes. In Linux, Report.txt and report.txt are two files.
+  'on': 1
+  m:
+    Windows home: C:\Users\name
+    Linux home: /home/name
+- t: See what is running
+  b: Both show the processes with their numbers. Windows returns objects that you can sort by property. Linux returns text that you can filter.
+  'on': 2
+  m:
+    Windows: Task Manager
+    Linux: top or htop
+- t: Install software
+  b: Both have package managers that download from a known source and check the file. On Linux you need sudo, because software changes the whole system.
+  'on': 3
+  m:
+    Windows admin: UAC prompt
+    Linux admin: sudo
+- t: Read the logs
+  b: Windows keeps events in the Event Viewer. Linux uses the journal and text files under /var/log. When something fails, start here on either system.
+  'on': 4
+  m:
+    Windows: Event Viewer
+    Linux: /var/log and journalctl
+- t: Check the network
+  b: 'Both answer the same question: what is my address, and what is my gateway? On Linux, ip route shows the gateway.'
+  'on': 5
+- t: Get both on one laptop
+  b: wsl --install gives you a real Ubuntu beside Windows. Restart, choose a Linux user name, and check it with cat /etc/os-release.
+  ok: 6
+  m:
+    Needs: administrator and a restart
+    Gives: a real Ubuntu shell
+try:
+- q: Where do most Linux settings live?
+  a:
+  - In the Registry
+  - In text files under /etc
+  - 'On drive C:'
+  c: 1
+  w: Text files can be read, copied and kept in Git.
+- q: On Linux you save Report.txt and then open report.txt. What happens?
+  a:
+  - The same file opens
+  - The file is not found
+  c: 1
+  w: Linux treats capital and small letters as different.

@@ -1,10 +1,90 @@
-kind: annotated-example
-budget_kb: 100
+title: KFL's letter template
+sub: Eleven people write letters at KFL and all of them look different. One file changes that.
+learn:
+- How a template differs from a document
+- What belongs in it
+- How placeholders help
+- How to update it for everyone
+docs:
+  t:
+    title: kfl-letter.ott
+    lines:
+    - 'Header: KFL Freight and Logistics'
+    - 'Field: today''s date'
+    - 'KFL Address: [Recipient name], [Address]'
+    - 'Ref: [Reference]'
+    - 'KFL Body: Dear [Name],'
+    - 'KFL Body: [Text]'
+    - 'Footer: 22 Siaka Stevens Street, Freetown'
+nodes:
+  tpl: form template .ott
+  a: doc Letter 1
+  b: doc Letter 2
+  c: doc Letter 3
 steps:
-  - {en: "Header: company"}
-  - {en: "KFL Address style"}
-  - {en: "Date field"}
-  - {en: "[Placeholders]"}
-  - {en: "Footer: address"}
-text_alternative: true
-status: to-build
+- t: Open it and you get a copy
+  b: A template never opens itself. It creates a new document without a name. Nobody can spoil the original by accident.
+  go:
+  - - tpl
+    - a
+    - new copy
+    - ok
+  - - tpl
+    - b
+    - new copy
+    - ok
+  ok: tpl
+  m:
+    Type: .ott, in Word .dotx
+- t: What never changes
+  b: Header, address, page size and margins. Set once. Nobody has to know the phone number any more.
+  'on':
+  - t!1
+  - t!7
+  m:
+    Set once: header, footer, A4
+- t: Styles with your own names
+  b: KFL Address and KFL Body. The name says what it is for. If the font changes, you change it in two places and not in every paragraph.
+  'on':
+  - t!3
+  - t!5
+  - t!6
+  m:
+    Styles: KFL Address, KFL Body
+- t: The date writes itself
+  b: Insert a date field that updates. But the finished letter must keep its date, so it is sent as a PDF.
+  'on': t!2
+  m:
+    Field: today's date
+- t: Placeholders shout
+  b: '[Recipient name] in coral. Anyone who forgets it will see it before sending. An empty line is easy to miss.'
+  bad:
+  - t!3
+  - t!4
+  m:
+    Placeholders: 5, in colour
+- t: The address changes
+  b: Correct the template and put it in the shared folder. New letters are right from then on. Old letters stay as they were, and so they should.
+  go:
+  - tpl
+  - c
+  - new address
+  - ok
+  ok:
+  - tpl
+  - t!7
+  m:
+    Changed: 1 file
+try:
+- q: Why not simply copy the last letter?
+  a:
+  - It is slower
+  - Old names, dates and amounts stay in it
+  c: 1
+  w: Dear Mr Bah in a letter to Mrs Kamara comes from exactly that.
+- q: Where should the template be?
+  a:
+  - On Mohamed's laptop
+  - In a shared folder where only he can edit
+  c: 1
+  w: Everyone uses the same one and it stays as it should be.

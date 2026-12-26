@@ -1,10 +1,105 @@
-kind: step-through
-budget_kb: 100
+title: Finding the block
+sub: Which network does 192.168.1.130/26 belong to? Four lines of arithmetic.
+learn:
+- What the number after the slash says
+- How to find the block size
+- How to find network and broadcast
+- How to use it in support
+tables:
+  b:
+    title: Blocks of 64
+    cols:
+    - Network
+    - First host
+    - Last host
+    - Broadcast
+    rows:
+    - - 192.168.1.0
+      - '.1'
+      - '.62'
+      - '.63'
+    - - 192.168.1.64
+      - '.65'
+      - '.126'
+      - '.127'
+    - - 192.168.1.128
+      - '.129'
+      - '.190'
+      - '.191'
+    - - 192.168.1.192
+      - '.193'
+      - '.254'
+      - '.255'
 steps:
-  - {en: "/26: block 64"}
-  - {en: "130 is in 128-191"}
-  - {en: "Network .128"}
-  - {en: "Broadcast .191"}
-  - {en: "62 usable"}
-text_alternative: true
-status: to-build
+- t: What does /26 say?
+  b: An address has 32 bits. The first 26 name the network. 6 are left for devices.
+  show: []
+  m:
+    Network bits: '26'
+    Host bits: '6'
+  bars:
+    network: 26
+    hosts: 6
+  bt: The 32 bits
+- t: How large is a block?
+  b: '6 bits give 2 to the power of 6, which is 64 addresses. Shortcut: 256 minus the last number of the mask, 192, is 64.'
+  show: []
+  m:
+    Block size: '64'
+    Mask: 255.255.255.192
+  bars:
+    network: 26
+    hosts: 6
+  bt: The 32 bits
+- t: Count in 64s
+  b: 0, 64, 128, 192. Which is the largest one that is not greater than 130? 128.
+  show: b
+  ok: 3
+  m:
+    Address: '.130'
+    Network: 192.168.1.128
+- t: The last one in the block
+  b: The next block begins at 192. So this one ends at 191. That is the broadcast address, which reaches everyone in the block.
+  show: b
+  'on': b!D3
+  ok: b!A3
+  m:
+    Network: '.128'
+    Broadcast: '.191'
+- t: How many devices?
+  b: 64 minus network minus broadcast is 62, from .129 to .190.
+  show: b
+  ok:
+  - B3
+  - C3
+  m:
+    Usable: '62'
+- t: What is it good for?
+  b: A PC has .130/26 and the gateway is .1. Is it in the same block? No. That is why it has no internet, although every number looks fine.
+  show: b
+  bad: b!1
+  'on': b!3
+  m:
+    PC: block .128
+    Gateway .1: block .0
+- t: In the fault report
+  b: 'Summary, symptoms, tests with output, cause, fix, prevention. The cause is one sentence: the gateway is outside the subnet.'
+  show: b
+  bad: 1
+  'on': 3
+  m:
+    Cause: gateway outside the subnet
+try:
+- q: 172.16.5.9/28. Which network?
+  a:
+  - 172.16.5.0
+  - 172.16.5.8
+  - 172.16.5.16
+  c: 0
+  w: '/28 has blocks of 16: 0, 16, 32. 9 lies in the first.'
+- q: How many usable addresses does a /30 have?
+  a:
+  - '4'
+  - '2'
+  c: 1
+  w: Four minus network and broadcast. Just right for a link between two routers.

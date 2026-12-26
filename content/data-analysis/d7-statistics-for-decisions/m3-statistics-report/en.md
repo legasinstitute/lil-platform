@@ -26,7 +26,7 @@ Managers think heavy parcels cause late deliveries. Check the correlation betwee
 
 **Report sections**: Question, Data (filters, counts), Method, Results (numbers with plain explanations), Limitations (confounders, data quality, sample size), Recommendation.
 
-**Visual:** the scatter plot "Weight versus hours" with the trend line.
+**Interactive:** Weight against hours. Do heavy parcels take longer? Everyone in the depot thinks so. Look at the numbers.
 
 ## Watch it done
 

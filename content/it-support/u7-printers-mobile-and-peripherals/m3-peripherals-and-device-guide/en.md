@@ -30,7 +30,7 @@ Six peripheral tickets (`peripheral-tickets.csv`) and no guide for any of it. Di
 
 **Guide sections**: Printers, Mobile devices, Audio and video, Docks and monitors, When to escalate (vendor warranty, hardware faults).
 
-**Visual:** the step-through "Meeting in two minutes" checks input, display mode and audio device in order.
+**Interactive:** Meeting in two minutes. 14:58. Projector dark, no sound, camera black. Three checks in the right order.
 
 ## Watch it done
 

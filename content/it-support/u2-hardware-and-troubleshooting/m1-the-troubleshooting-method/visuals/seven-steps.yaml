@@ -1,12 +1,110 @@
-kind: cycle
-budget_kb: 100
+title: Seven steps
+sub: Three PCs in dispatch restart every afternoon. Go round the loop until the theory holds.
+learn:
+- The order of the seven steps
+- How to test a theory
+- What to do when a test fails
+- What the log entry says
+nodes:
+  id: search 1 identify
+  th: brain 2 theory
+  te: gear 3 test
+  pl: form 4 plan
+  fi: check 5 fix
+  ve: person 6 verify
+  do: book 7 document
+links:
+- - id
+  - th
+- - th
+  - te
+- - te
+  - pl
+- - pl
+  - fi
+- - fi
+  - ve
+- - ve
+  - do
 steps:
-  - {en: "Identify"}
-  - {en: "Theory"}
-  - {en: "Test (fail: new theory or escalate)"}
-  - {en: "Plan"}
-  - {en: "Implement"}
-  - {en: "Verify and prevent"}
-  - {en: "Document"}
-text_alternative: true
-status: to-build
+- t: Identify
+  b: What happens exactly? Since when? What has changed? Three PCs, one room, always after 14:00, for two weeks. Since the air conditioner broke.
+  'on': id
+  m:
+    Symptom: restarts, 14:00 to 17:00
+- t: Theory
+  b: Begin with the simple and the common. Ama's first idea is a bad power strip, because all three share it.
+  go:
+  - id
+  - th
+  'on': th
+  m:
+    Theory 1: the power strip
+- t: Test
+  b: She moves one PC to another socket. The next day it restarts again at 15:10. The theory was wrong, and that is a result.
+  go:
+  - th
+  - te
+  bad: te
+  m:
+    Theory 1: the power strip
+    Result: wrong
+- t: Back to the theory
+  b: 'Do not begin to fix things at random. A new idea: heat. And only one change at a time, or you will not know what helped.'
+  go:
+  - te
+  - th
+  - not confirmed
+  'on': th
+  m:
+    Theory 2: overheating
+- t: Test again
+  b: The sensor shows 96 degrees at 15:00 and 61 in the morning. That fits the time, the room and the date.
+  go:
+  - th
+  - te
+  - 96 °C
+  - ok
+  ok: te
+  m:
+    Theory 2: overheating
+    Result: confirmed
+- t: Plan and fix
+  b: Cleaning the fans takes ten minutes for each PC. Do it at noon, when dispatch is at lunch. The air conditioner needs approval.
+  go:
+  - - te
+    - pl
+  - - pl
+    - fi
+    - at 12:30
+    - ok
+  ok:
+  - pl
+  - fi
+  m:
+    Risk: work stops for 10 min each
+- t: Verify and write it down
+  b: 'Two afternoons without a restart, and the users agree. Then the entry: symptom, theory, test, result, fix, verified. With the wrong theory too.'
+  go:
+  - - fi
+    - ve
+  - - ve
+    - do
+  ok:
+  - ve
+  - do
+  m:
+    Closed: after 2 quiet afternoons
+try:
+- q: Your test fails. What next?
+  a:
+  - Replace a part anyway
+  - Form a new theory or escalate
+  c: 1
+  w: The loop goes back to the theory. Parts bought on a guess are expensive.
+- q: The PC works again. Can you close the ticket?
+  a:
+  - 'Yes'
+  - Not until the user confirms it
+  c: 1
+  w: You see that it starts. The user sees whether the work can go on.

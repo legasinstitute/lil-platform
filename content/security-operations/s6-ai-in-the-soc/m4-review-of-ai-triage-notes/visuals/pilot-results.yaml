@@ -1,9 +1,98 @@
-kind: chart
-budget_kb: 100
+title: Pilot results
+sub: Twelve notes, five accurate, four dangerous. What do you recommend, and how sure can you be?
+learn:
+- How to read the results
+- Why dangerous errors count separately
+- What twelve notes can prove
+- How to recommend with conditions
+max: 12
+docs:
+  s:
+    title: Summary of the review
+    lines:
+    - 5 of 12 notes were accurate.
+    - 4 errors would have closed real attacks, one of them caused by the attacker's own text.
+    - 'Recommendation: allow drafts, never let it close, measure every week.'
+    - 'Limits: 12 notes from one night. This is a first impression.'
 steps:
-  - {en: "Twelve notes as bars."}
-  - {en: "Colour by error type."}
-  - {en: "Dangerous errors outlined."}
-  - {en: "Accuracy 5/12."}
-text_alternative: true
-status: to-build
+- t: First the plain count
+  b: 5 accurate, 7 not. If you stop here, the discussion is about whether 42 percent is good.
+  bars:
+    accurate: 5
+    not accurate: 7
+  bt: Notes
+  m:
+    Accurate: 5 of 12
+- t: Not every mistake weighs the same
+  b: 3 of the 7 cost only time. 4 would have closed a real attack. That is the number which belongs in the first sentence.
+  bars:
+    accurate: 5
+    wrong, but safe: 3
+    dangerous: 4
+  bt: Notes
+  bad: dangerous
+  'on': 2
+  m:
+    Dangerous: 4 of 12
+- t: Look for the pattern
+  b: 'When did it fail? When context was missing: changes, assets. And when the data contained instructions. It rarely failed at explaining commands.'
+  bars:
+    missing context: 2
+    injection: 1
+    reasoning: 1
+  bt: Causes of the 4 dangerous errors
+  bad:
+  - missing context
+  - injection
+  - reasoning
+  m:
+    Most common: missing context
+- t: Describe each dangerous one
+  b: Evidence, what the AI said, what would have happened, why. Four short paragraphs convince more than any percentage.
+  'on': 2
+  bars:
+    accurate: 5
+    wrong, but safe: 3
+    dangerous: 4
+  bt: Notes
+  bad: dangerous
+  m:
+    For each: evidence, note, consequence, cause
+- t: What can twelve notes prove?
+  b: 'That it can go wrong: yes. How often it goes wrong in general: no. With twelve, one note is 8 percent. Give counts and say how small the sample is.'
+  'on': 4
+  m:
+    1 note: 8%
+- t: Yes, if
+  b: It may draft. It gets asset and change data. Outside text is marked. It never closes. 20 notes a week are checked. Then decide again after three months.
+  ok: 3
+  bars:
+    accurate: 5
+    wrong, but safe: 3
+    dangerous: 4
+  bt: Notes
+  m:
+    Decision: with 5 conditions
+    Again in: 3 months
+- t: Neither fan nor enemy
+  b: 'The report should convince somebody who loves the tool and somebody who hates it. Both must be able to say: that is what the evidence shows.'
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Tone: evidence
+try:
+- q: Which first sentence is right?
+  a:
+  - The AI was 42% accurate
+  - Four of twelve notes would have closed real attacks
+  c: 1
+  w: It says what is at stake.
+- q: 'The vendor says: with a better prompt all would have been right. What do you answer?'
+  a:
+  - Then we do not need the review
+  - Let us measure that on new notes
+  c: 1
+  w: A prompt fitted to twelve known notes proves nothing.

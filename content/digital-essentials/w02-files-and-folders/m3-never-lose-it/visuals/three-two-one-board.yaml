@@ -1,10 +1,103 @@
-kind: interactive
-budget_kb: 150
-places: [laptop, usb-drive, cloud-synced, cloud-versioned, other-office]
-events:
-  - {id: theft, en: "Laptop stolen", fr: "Ordinateur volé", destroys: [laptop]}
-  - {id: fire, en: "Office fire", fr: "Incendie au bureau", destroys: [laptop, usb-drive]}
-  - {id: ransomware, en: "Ransomware", fr: "Rançongiciel", destroys: [laptop, usb-drive-if-plugged, cloud-synced]}
-  - {id: deleted, en: "File deleted by mistake", fr: "Fichier supprimé par erreur", destroys: [laptop, cloud-synced]}
-text_alternative: true
-status: to-build
+title: The 3-2-1 board
+sub: Three copies in three places. Now throw a theft, a mistake, ransomware and a fire at them.
+learn:
+- What 3-2-1 means
+- Why sync is not a backup
+- Which copy survives what
+- How to test a backup
+nodes:
+  lap: laptop laptop
+  usb: disk USB drive
+  cloud: cloud cloud, with versions
+cols: 3
+steps:
+- t: Three copies on two kinds of storage and one elsewhere
+  b: The original on the laptop, a copy on a USB drive in the cupboard, and one in the cloud. That is 3-2-1.
+  ok:
+  - lap
+  - usb
+  - cloud
+  go:
+  - - lap
+    - usb
+    - Friday's copy
+    - ok
+  - - lap
+    - cloud
+    - every change
+    - ok
+  m:
+    Copies: '3'
+    Kinds: '2'
+    Elsewhere: '1'
+- t: The laptop is stolen
+  b: Annoying and expensive, but no file is lost. Copy them back to a new laptop.
+  bad: lap
+  ok:
+  - usb
+  - cloud
+  m:
+    Event: theft
+    Copies left: '2'
+- t: You delete a folder by mistake
+  b: Sync deletes it in the cloud at once. That is why sync alone is no backup. Version history brings it back, and so does the drive.
+  go:
+  - lap
+  - cloud
+  - deletes it there too
+  bad: lap
+  ok:
+  - usb
+  - cloud
+  m:
+    Event: mistake
+    Saved by: version history, drive
+- t: Ransomware
+  b: It scrambles the laptop and everything the laptop can reach. The drive in the cupboard is not connected, and so it survives.
+  bad: lap
+  'on': cloud
+  ok: usb
+  m:
+    Event: ransomware
+    Saved by: the unplugged drive
+- t: Fire in the office
+  b: Laptop and drive were in the same room. Only the copy in another place is left.
+  bad:
+  - lap
+  - usb
+  ok: cloud
+  m:
+    Event: fire
+    Copies left: '1'
+- t: Hope is not a backup
+  b: 'Once a month: delete a test copy, bring it back, open it. Then write the date in the log.'
+  go:
+  - usb
+  - lap
+  - restore
+  - ok
+  ok:
+  - lap
+  - usb
+  - cloud
+  m:
+    Last restore: tested today
+- t: Sharing is something else
+  b: Give a named person the right to view. Anyone with the link means anyone, also in two years' time.
+  'on': cloud
+  m:
+    Who: a named person
+    May: view
+try:
+- q: You have the laptop and a USB drive in the same bag. What is missing?
+  a:
+  - A copy in another place
+  - Nothing
+  c: 0
+  w: One theft or one rain shower takes both.
+- q: Everything syncs to the cloud, without version history. Is it a backup?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: A deleted or scrambled file is copied just as faithfully.

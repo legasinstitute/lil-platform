@@ -1,11 +1,117 @@
-kind: step-through
-budget_kb: 100
+title: A print job's journey
+sub: Efua presses Print and nothing comes. Follow the job and see where it can get stuck.
+learn:
+- Which stations a job passes
+- Which symptom belongs to which station
+- How to clear the spooler
+- Which question comes first
+nodes:
+  app: window Word
+  drv: gear driver
+  q: form queue
+  sp: server spooler
+  net: switch network
+  pr: printer printer
+links:
+- - app
+  - drv
+- - drv
+  - q
+- - q
+  - sp
+- - sp
+  - net
+- - net
+  - pr
 steps:
-  - {en: "App"}
-  - {en: "Queue"}
-  - {en: "Spooler"}
-  - {en: "Driver"}
-  - {en: "Network"}
-  - {en: "Printer"}
-text_alternative: true
-status: to-build
+- t: One user or everyone?
+  b: 'Ask this before anything else. One: look at the PC. Everyone: look at the printer or the network.'
+  'on':
+  - app
+  - pr
+  m:
+    Only Efua: her PC
+    Everyone: printer, network
+- t: The right printer?
+  b: Word sends to the default printer. Windows likes to change it to the last one used. The pages may be lying in the other office.
+  go:
+  - app
+  - drv
+  bad: app
+  m:
+    Cause: wrong_default_printer
+- t: The translator
+  b: The driver turns the page into the printer's language. If strange characters come out since the last update, a general driver has taken over. Install the maker's.
+  go:
+  - drv
+  - q
+  bad: drv
+  m:
+    Symptom: garbage on paper
+    Cause: driver
+- t: The queue does not move
+  b: One damaged job blocks all behind it. Stop the spooler, empty the folder PRINTERS, start it again.
+  go:
+  - q
+  - sp
+  bad:
+  - q
+  - sp
+  m:
+    Symptom: jobs are stuck
+    Fix: net stop spooler, clear, net start spooler
+- t: The address has changed
+  b: Since the new router, every PC says offline. The printer has 10.20.0.187, but the PCs still send to .30. Reserve .30 for it.
+  go:
+  - net
+  - pr
+  - to 10.20.0.30
+  bad: pr
+  set:
+    pr: printer 10.20.0.187
+  m:
+    Symptom: offline for all
+    Cause: ip_changed
+- t: At the printer
+  b: 'Faded: toner. Jam: open the doors in the order shown and pull in the direction of travel, never backwards.'
+  'on': pr
+  m:
+    Faded: toner_low
+    Stuck paper: paper_jam
+- t: Out it comes
+  b: Print a test page and let Efua print her own document. Only then close the ticket.
+  go:
+  - - app
+    - drv
+  - - drv
+    - q
+  - - q
+    - sp
+  - - sp
+    - net
+  - - net
+    - pr
+    - page 1
+    - ok
+  ok:
+  - app
+  - drv
+  - q
+  - sp
+  - net
+  - pr
+  m:
+    Closed: when her page is out
+try:
+- q: All PCs show the printer as offline after a power cut. What do you check?
+  a:
+  - The Word settings
+  - The printer's address
+  c: 1
+  w: It has probably received a new one from DHCP.
+- q: Only one PC cannot print and its queue is full. What do you do?
+  a:
+  - Restart the printer
+  - Clear the spooler on this PC
+  c: 1
+  w: Others can print. So it is not the printer.

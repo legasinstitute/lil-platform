@@ -1,10 +1,109 @@
-kind: decision-diagram
-budget_kb: 100
+title: Compliant or not?
+sub: Five phones want KFL's email. Five questions in a fixed order decide.
+learn:
+- What MDM does
+- Which five rules apply
+- Why rooted phones are refused
+- What to do when one is lost
+tables:
+  p:
+    title: Phones
+    cols:
+    - Phone
+    - System
+    - Lock
+    - Encrypted
+    - Rooted
+    - Last sync
+    rows:
+    - - M1
+      - Android 14
+      - 'yes'
+      - 'yes'
+      - 'no'
+      - 2 days
+    - - M2
+      - Android 10
+      - 'yes'
+      - 'yes'
+      - 'no'
+      - 1 day
+    - - M3
+      - iOS 17
+      - 'no'
+      - 'yes'
+      - 'no'
+      - 3 days
+    - - M4
+      - Android 13
+      - 'yes'
+      - 'yes'
+      - 'yes'
+      - 1 day
+    - - M5
+      - iOS 16
+      - 'yes'
+      - 'yes'
+      - 'no'
+      - 61 days
 steps:
-  - {en: "OS version"}
-  - {en: "Screen lock"}
-  - {en: "Encrypted"}
-  - {en: "Rooted?"}
-  - {en: "Synced in 30 days"}
-text_alternative: true
-status: to-build
+- t: What does MDM do?
+  b: It checks the rules, brings email and apps, and can delete company data. On a private phone it sees only the work part, not photos and not messages. Tell people so.
+  m:
+    Company data: managed
+    Private data: not touched
+- t: 1. Is the system new enough?
+  b: Android 12 or iOS 16 and later. M2 has Android 10 and gets no more security updates.
+  'on': p!B
+  bad: p!B2
+  m:
+    M2: old_os
+- t: 2 and 3. Lock and encryption
+  b: M3 has no screen lock. Whoever finds it reads KFL's email on the bus.
+  'on':
+  - p!C
+  - p!D
+  bad: p!C3
+  m:
+    M2: old_os
+    M3: no_screen_lock
+- t: 4. Is it rooted?
+  b: 'M4 looks perfect: new, locked, encrypted. But the owner has removed the maker''s protection. Any app can now read any other. The other answers can no longer be trusted.'
+  'on': p!E
+  bad: p!E4
+  m:
+    M4: rooted
+- t: 5. When was it last here?
+  b: M5 has not reported for 61 days. All its good answers are two months old.
+  'on': p!F
+  bad: p!F5
+  m:
+    M5: not_synced
+- t: The result
+  b: M1 gets email. The others get a message that says exactly what is missing and how to put it right.
+  ok: 1
+  bad:
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Allowed: 1 of 5
+- t: M1 is stolen
+  b: Lock, delete company data, end all sessions, new password. Within minutes, at night as well. Then record it as a security incident.
+  bad: 1
+  m:
+    Order: lock, wipe, sessions, password
+try:
+- q: A private phone with KFL email is lost. What do you delete?
+  a:
+  - Everything
+  - Only the company data
+  c: 1
+  w: The photos belong to her. If she agrees she can erase the whole phone herself.
+- q: Email stopped on one phone the day after a password change. What is likely?
+  a:
+  - The phone has the old password
+  - The server is down
+  c: 0
+  w: One phone and one date. Look at what changed.

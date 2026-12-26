@@ -1,10 +1,80 @@
-kind: step-through
-budget_kb: 100
+title: From question to answer
+sub: 'Mariama asks: should we keep our small customers? See how a vague question becomes one page she can act on.'
+learn:
+- Why definitions come first
+- How to split a question into queries
+- How to check your numbers
+- How to present the result
+nodes:
+  q: question Are small customers worth it?
+  d: book definition
+  s: db five queries
+  c: search sanity check
+  p: doc one page
 steps:
-  - {en: "Vague question."}
-  - {en: "Agreed definitions."}
-  - {en: "Five queries."}
-  - {en: "Sanity check against accounts."}
-  - {en: "One-page answer with caveats."}
-text_alternative: true
-status: to-build
+- t: The question is not ready
+  b: What is small? Worth in what way? Two people would answer two different questions.
+  'on': q
+  say:
+    q: small = ?
+  m:
+    Ready for SQL?: 'no'
+- t: Agree what the words mean
+  b: Small means fewer than 5 shipments a month on average over the last three months. Write it down and have Mariama say yes.
+  go:
+  - q
+  - d
+  - define
+  ok: d
+  m:
+    Small customer: under 5 shipments a month
+    Period: February to April
+- t: Break it into things you can count
+  b: How many are there? What share of revenue? Average fee? Days until they pay? What do they still owe? One query each.
+  go:
+  - d
+  - s
+  - five parts
+  'on': s
+  m:
+    Queries: '5'
+- t: Compare with something you know
+  b: Add up the revenue of both groups. It must equal the figure in the accounts. If not, a join is losing or doubling rows.
+  go:
+  - s
+  - c
+  - total
+  ok: c
+  m:
+    Your total: equals the accounts
+- t: Look for traps
+  b: Someone who joined last month looks small. One huge delivery pulls an average up. Use the median as well, and set new customers aside.
+  bad: c
+  m:
+    New customers: set aside
+    Average: compare with the median
+- t: Answer first
+  b: 'Keep them. 15 small customers bring 18.7% of revenue. Then the evidence, the limits and one recommendation: offer a prepaid bundle and look again in three months.'
+  go:
+  - c
+  - p
+  - write
+  - ok
+  ok: p
+  m:
+    Customers: '15'
+    Share of revenue: 18.7%
+    Advice: keep them
+try:
+- q: Your total is 8% higher than the accounts. What do you do first?
+  a:
+  - Mention it at the end
+  - Find out why before you go on
+  c: 1
+  w: A join that doubles rows makes every later number wrong.
+- q: What does the first sentence of the page say?
+  a:
+  - How you wrote the SQL
+  - The answer to her question
+  c: 1
+  w: She asked for a decision. The method belongs below it.

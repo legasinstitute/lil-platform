@@ -55,7 +55,7 @@ FROM read_json_auto('cloudtrail.jsonl');
 
 **Pitfalls**: time zones (convert everything to UTC), IPs stored as text vs numbers, user names in different formats (`KFL\t.adeyemi`, `t.adeyemi@kfl.example`): normalise with `lower()` and string functions.
 
-**Visual:** the linked view "Five sources, one table" shows raw events from each source and the normalised rows they become.
+**Interactive:** Five sources, one table. Windows says TargetUserName, AWS says userIdentity.userName. Give them one form, and one query finds the thief in all of them.
 
 ## Watch it done
 

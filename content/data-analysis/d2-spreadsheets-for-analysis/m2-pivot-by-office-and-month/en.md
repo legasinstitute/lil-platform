@@ -26,7 +26,7 @@ Calc pivot tables can **group** dates: right-click a date in the pivot > Group >
 
 **Export**: copy the pivot result, paste as values into a new sheet, tidy headers, then File > Save As CSV for that sheet.
 
-**Visual:** the annotated example "Two-way pivot" with rows, columns and values.
+**Interactive:** A two-way pivot. 3,000 rows become a table of four offices and six months. Read it in both directions.
 
 ## Watch it done
 

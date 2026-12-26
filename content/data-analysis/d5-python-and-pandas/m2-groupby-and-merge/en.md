@@ -33,7 +33,7 @@ perf["on_time_rate"] = perf["on_time_rate"].round(3)
 ```
 `merge(..., validate=...)` raises an error if keys are not unique, catching join mistakes early (D3). Check `len()` before and after.
 
-**Visual:** the diagram "merge" joining performance to driver names.
+**Interactive:** merge, with a guard. The performance table knows only D09 and D22. Fetch the names without losing or doubling a driver.
 
 ## Watch it done
 

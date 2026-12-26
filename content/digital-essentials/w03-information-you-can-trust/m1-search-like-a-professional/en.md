@@ -42,7 +42,7 @@ A company called "Atlantic Tyre & Parts" has offered us a contract. Before I sig
 
 **Keep a research log.** For every fact, write the claim, the link, the date you read it, and who published it. If you cannot show where a fact came from, your manager cannot rely on it.
 
-**Visual:** the step-through "Same question, four searches" shows the results page change as each operator is added, from 2 million vague results to 6 relevant ones.
+**Interactive:** Same question, four searches. Is Atlantic Tyre & Parts a real company? Make the search a little sharper each time.
 
 ## Watch it done
 

@@ -1,9 +1,92 @@
-kind: step-through
-budget_kb: 100
+title: The café and its evil twin
+sub: Two networks have the same name. Ibrahim wants to check his email. What can go wrong and what cannot?
+learn:
+- What the padlock protects
+- How a fake hotspot works
+- What a VPN does
+- Which habit is safest
+nodes:
+  lap: laptop Ibrahim
+  cafe: router Cafe_WiFi
+  twin: router Cafe_WiFi (fake)
+  att: attacker next table
+  web: server email server
+  mob: phone own hotspot
 steps:
-  - {en: "Two networks with almost the same name."}
-  - {en: "The traveller joins the attacker's copy."}
-  - {en: "A fake login page asks for an email password."}
-  - {en: "With the habit: she asks reception, joins the real network, uses mobile data for money."}
-text_alternative: true
-status: to-build
+- t: Two networks and one name
+  b: Anyone can call his hotspot what he likes. The laptop joins the stronger one, and that may be the one at the next table.
+  go:
+  - lap
+  - twin
+  - joins
+  bad: twin
+  m:
+    You see: Cafe_WiFi twice
+- t: What he cannot read
+  b: The email site uses HTTPS. The attacker sees that Ibrahim visits it, but not the password and not the messages. This protection is real.
+  go:
+  - - lap
+    - twin
+    - encrypted
+  - - twin
+    - web
+    - encrypted
+  ok: web
+  m:
+    Site: HTTPS
+    Attacker reads: nothing
+- t: What he can do
+  b: 'His hotspot shows a page: sign in with your email to use the Wi-Fi. That page is his own, and whatever you type goes to him.'
+  go:
+  - twin
+  - lap
+  - Sign in to use Wi-Fi
+  bad:
+  - twin
+  - att
+  m:
+    Trap: false sign-in page
+- t: Three red flags
+  b: It asks for your email password. It wants you to install something. Or the browser says the certificate is wrong. In all three cases, disconnect.
+  bad: twin
+  m:
+    Certificate warning: disconnect
+- t: Ask for the name
+  b: Ask the staff for the exact name. Choose public network in Windows, so that nobody sees your shared folders. Switch off automatic joining.
+  go:
+  - lap
+  - cafe
+  - public network
+  - ok
+  ok: cafe
+  m:
+    Windows profile: public
+- t: Use your own for money
+  b: For mobile money, banking and work, use mobile data or your own hotspot. Your employer's VPN is good too. It hides your traffic from the café, but it does not make a false site true.
+  go:
+  - - lap
+    - mob
+    - own hotspot
+    - ok
+  - - mob
+    - web
+    - encrypted
+    - ok
+  ok:
+  - mob
+  - web
+  m:
+    Safest: your own connection
+try:
+- q: Hotel Wi-Fi asks for your room number and surname. Is that normal?
+  a:
+  - Yes, usually
+  - No, never
+  c: 0
+  w: They use it to see whether you are a guest. Your email password is another matter.
+- q: You use a VPN and open a fake bank page. Are you protected?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: The VPN carries you safely to the wrong place.

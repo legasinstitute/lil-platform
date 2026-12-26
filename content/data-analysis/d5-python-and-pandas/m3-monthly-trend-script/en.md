@@ -31,7 +31,7 @@ trend = (df.groupby("month")
 
 **README** sections: Purpose, How to run (commands), Inputs, Outputs.
 
-**Visual:** the annotated example "A tidy script" with settings, steps and outputs.
+**Interactive:** A tidy script. In July somebody else has to run it. See what makes the difference between a script and a pile of cells.
 
 ## Watch it done
 

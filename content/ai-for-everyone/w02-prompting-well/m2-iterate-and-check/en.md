@@ -28,7 +28,7 @@ Marketing used AI to draft a notice about our improved delivery times. It reads 
 |---|---|---|---|
 | Freetown parcels within 12 hours | facts sheet: within 24 hours | incorrect | "within 24 hours" |
 
-**Visual:** the step-through "Draft, check, fix" takes the notice through three turns: claims highlighted, checked, corrected.
+**Interactive:** Draft, check, fix. An AI wrote a customer notice with six facts in it. Three of them are wrong.
 
 ## Watch it done
 

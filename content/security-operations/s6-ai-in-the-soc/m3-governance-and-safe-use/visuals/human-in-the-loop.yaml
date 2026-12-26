@@ -1,8 +1,115 @@
-kind: diagram
-budget_kb: 100
+title: The human in the loop
+sub: Where may the assistant draft, and where does a person have to decide? Draw the line before the first mistake.
+learn:
+- What the AI may do
+- What only people decide
+- How the four functions surround it
+- When you switch it off
+nodes:
+  al: bell alarm
+  red: shield redact
+  ai: brain assistant
+  an: person analyst
+  act: stop close or contain
+  mea: chart weekly sample
+links:
+- - al
+  - red
+- - red
+  - ai
+- - ai
+  - an
+- - an
+  - act
+- - an
+  - mea
+- - mea
+  - ai
 steps:
-  - {en: "AI drafts: summaries, notes, queries."}
-  - {en: "Human decides: verdict, close, contain, communicate."}
-  - {en: "Around it: Govern, Map, Measure, Manage."}
-text_alternative: true
-status: to-build
+- t: Before it goes in
+  b: Names, emails and internal addresses become tokens. Passwords, keys and TLP:RED never go in. That is done by a script and not by good will.
+  go:
+  - al
+  - red
+  - 20 alarms
+  ok: red
+  m:
+    Never: passwords, keys, TLP:RED
+- t: It drafts
+  b: Summary, suggestion, possible queries. Only in the approved tool, whose contract says that nothing is kept or used for training.
+  go:
+  - - red
+    - ai
+  - - ai
+    - an
+    - draft
+  'on': ai
+  m:
+    May: draft, explain, suggest
+- t: A person decides
+  b: Every close, every isolation, every message to outside. With name and reason. The AI said so is not a reason.
+  go:
+  - an
+  - act
+  - decision
+  - ok
+  ok: an
+  m:
+    Decides: the analyst
+    Signs: with a name
+- t: Why not automatically?
+  b: The log contains text from the attacker. If the assistant could close alarms, he could close them too. Rights are the difference between a wrong sentence and a wrong deed.
+  go:
+  - ai
+  - act
+  - not allowed
+  bad: act
+  m:
+    Rights of the assistant: read only
+- t: Measure
+  b: Every week 20 notes at random, checked claim by claim. How many were wrong, and how many of those were dangerous?
+  go:
+  - an
+  - mea
+  - 20 a week
+  'on': mea
+  bars:
+    accurate: 14
+    wrong, safe: 5
+    dangerous: 1
+  bt: Sample of 20 notes (example)
+  bad: dangerous
+  m:
+    Dangerous: 1 of 20
+- t: Act on it
+  b: 'Better context, other instructions, fewer tasks. And a line agreed beforehand: with two dangerous errors in a month it pauses.'
+  go:
+  - mea
+  - ai
+  - change or pause
+  'on': ai
+  m:
+    Pause at: 2 dangerous errors a month
+- t: Around it all
+  b: 'Govern: who is responsible, which tools. Map: what for, and what not. Measure: the sample. Manage: change or stop. Four words, two pages.'
+  ok:
+  - red
+  - ai
+  - an
+  - mea
+  m:
+    Policy: 2 pages
+    Owner: SOC lead
+try:
+- q: The assistant is right in 97% of cases. May it close alarms by itself?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: With 400 alarms a day, 12 would be wrong, and an attacker can aim for them.
+- q: A colleague pastes a session token into the chat to have it explained. What now?
+  a:
+  - Nothing. It was the approved tool
+  - Revoke the token and report it
+  c: 1
+  w: Secrets never go in. If one did, it is no longer a secret.

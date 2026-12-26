@@ -45,7 +45,7 @@ The letters after the last dot are the **extension**. They tell the computer whi
 
 **Delete is not gone.** Deleted files go to the **Recycle Bin** (Windows) or **Trash** (Ubuntu) until it is emptied. That saves you from mistakes, and it also means "deleted" confidential files can still be read by the next user.
 
-**Visual:** the interactive "Folder tree" shows the same folder as a tree and as a path; click any folder and its path builds up step by step.
+**Interactive:** From the folder tree to the path. Every file has an address. Walk to one invoice and watch its address grow.
 
 ## Watch it done
 

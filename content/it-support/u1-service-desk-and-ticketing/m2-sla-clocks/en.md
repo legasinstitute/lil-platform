@@ -39,7 +39,7 @@ Example: a P2 opened Monday 16:45. Response due: 15 minutes are left on Monday, 
 
 A ticket **breaches** if the response or the resolution happened after its due time. Breaches are not about blame: they show where the desk needs staff, skills or better processes. Good desks warn before a breach (most tools show a timer) and escalate.
 
-**Visual:** the step-through "Business hours clock" shows the Monday 16:45 example on a timeline.
+**Interactive:** The business hours clock. A P2 arrives on Monday at 16:45. You have 30 minutes. It is due on Tuesday at 08:15. Why?
 
 ## Watch it done
 

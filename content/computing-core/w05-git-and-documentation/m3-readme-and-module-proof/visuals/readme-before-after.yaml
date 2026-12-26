@@ -1,10 +1,111 @@
-kind: linked-views
-budget_kb: 100
+title: README before and after
+sub: The same script with a one-line README and with a complete one. Which one could you use at 6 in the morning?
+learn:
+- Which questions a README answers
+- In what order
+- What must never be in it
+- How to test your own
+docs:
+  a:
+    title: README.md, before
+    look: poor
+    mono: true
+    lines:
+    - '# report'
+    - script for logs. run it.
+  b:
+    title: README.md, after
+    look: good
+    mono: true
+    lines:
+    - '# Courier log report'
+    - Counts yesterday's errors in KFL courier logs.
+    - ''
+    - '## Requirements'
+    - bash 5, grep. Tested on Ubuntu 22.04.
+    - ''
+    - '## Usage'
+    - ./report.sh 2027-02-14
+    - 'ERROR lines on 2027-02-14: 17'
+    - ''
+    - '## Configuration'
+    - LOG_DIR  folder with the logs
+    - ''
+    - '## Safety'
+    - Read-only. It never changes a log.
+    - ''
+    - '## Troubleshooting'
+    - 'exit 2: the date is not YYYY-MM-DD'
+    - ''
+    - 'MIT licence. Owner: Kwame Mensah'
 steps:
-  - {en: "A one-line README."}
-  - {en: "Add purpose and requirements."}
-  - {en: "Add install and usage with examples."}
-  - {en: "Add configuration, safety and troubleshooting."}
-  - {en: "Add contributing and licence."}
-text_alternative: true
-status: to-build
+- t: Could you run this?
+  b: Which logs? Which system? What does it print? The author knows, and is on holiday.
+  show: a
+  bad: script for logs
+  m:
+    Questions answered: 0 of 7
+- t: What is it?
+  b: One sentence says what it does and for what. A reader decides in five seconds whether this is the right place.
+  'on':
+  - 1
+  - 2
+  show: b
+  m:
+    Answers: What is it?
+- t: What do I need?
+  b: Name versions. Works on my machine is not a requirement.
+  'on':
+  - 4
+  - 5
+  show: b
+  m:
+    Answers: Will it run here?
+- t: How do I use it?
+  b: A real command and its real output. The reader copies the first and compares the second.
+  ok:
+  - 7
+  - 8
+  - 9
+  show: b
+  m:
+    Answers: What do I type and what will I see?
+- t: What can I change?
+  b: List the names of settings and what they mean. Never the secret values.
+  'on':
+  - 11
+  - 12
+  show: b
+  m:
+    Answers: How do I fit it to my system?
+- t: Can it hurt me?
+  b: Say what it changes and what it never touches. This one line decides whether an administrator will run it.
+  'on':
+  - 14
+  - 15
+  show: b
+  m:
+    Answers: Is it safe?
+- t: What if it fails
+  b: List the errors that people really meet. End with the licence and an owner. Then ask someone else to follow it while you stay silent.
+  'on':
+  - 17
+  - 18
+  - 20
+  show: b
+  m:
+    Questions answered: 7 of 7
+    Final test: a stranger can use it
+try:
+- q: Your tool needs an API token. What goes in the README?
+  a:
+  - The token
+  - The name of the variable that holds it
+  c: 1
+  w: A README is public by nature. Names yes, values never.
+- q: What is the best test of a README?
+  a:
+  - It is long
+  - Someone else follows it without your help
+  c: 1
+  w: You cannot see what you forgot to write.

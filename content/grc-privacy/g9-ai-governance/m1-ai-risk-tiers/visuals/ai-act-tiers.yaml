@@ -1,9 +1,81 @@
-kind: pyramid
-budget_kb: 100
+title: The AI Act tiers
+sub: Four AI ideas at KFL. The same technology, but the law asks what it does to people.
+learn:
+- What the four tiers are
+- What puts a use in the high tier
+- What a chatbot must say
+- When the law applies to KFL
+tables:
+  t:
+    title: Tiers of the EU AI Act
+    cols:
+    - Tier
+    - KFL idea
+    - What the law asks
+    rows:
+    - - Prohibited
+      - Score customers by their behaviour on social media
+      - do not do it
+    - - High risk
+      - Rank applicants from their CVs
+      - risk management, good data, human oversight, records
+    - - Limited
+      - Chatbot on the website
+      - say that it is AI
+    - - Minimal
+      - Plan truck routes
+      - nothing extra
 steps:
-  - {en: "Prohibited"}
-  - {en: "High risk"}
-  - {en: "Limited risk: transparency"}
-  - {en: "Minimal risk"}
-text_alternative: true
-status: to-build
+- t: Ask about the use
+  b: Not how clever the model is, but what happens to somebody when it is wrong.
+  'on': B
+  m:
+    Question: who could be harmed, and how?
+- t: Minimal
+  b: 'The route is a little longer than it had to be. Nobody is harmed. Most AI is here: spam filters, spelling, routes.'
+  ok: 4
+  m:
+    Tier: minimal
+- t: Limited
+  b: People must know that they are talking to a machine. And pictures or voices made by AI must be marked. One sentence is enough.
+  'on': 3
+  m:
+    Tier: limited
+    Duty: say that it is AI
+- t: High risk
+  b: 'Somebody does not get a job. Work, credit, education, vital services: here you must show how you test, with which data, and which human can overrule it.'
+  bad: 2
+  m:
+    Tier: high
+    Duty: oversight, tests, records
+- t: Prohibited
+  b: Judging people by unrelated behaviour and treating them worse for it. No control makes that acceptable.
+  bad: 1
+  m:
+    Tier: prohibited
+- t: Does it apply to KFL?
+  b: If the system or its result is used in the EU, yes, also from Freetown. The duties start in stages, and dates have been changed. Read the current text before you decide.
+  'on': 2
+  m:
+    Applies when: used in the EU
+- t: A good habit anyway
+  b: KFL keeps a list of all its AI uses with the tier. African countries are writing their own rules, and most of them ask similar questions.
+  ok:
+  - 3
+  - 4
+  'on': 2
+  m:
+    Inventory: 4 uses
+try:
+- q: An AI decides who gets a small loan. Which tier?
+  a:
+  - Limited
+  - High risk
+  c: 1
+  w: Access to credit changes lives. It is named in the law.
+- q: The chatbot calls itself Fatmata and says nothing else. What is missing?
+  a:
+  - Nothing
+  - That it is AI
+  c: 1
+  w: People must be able to know.

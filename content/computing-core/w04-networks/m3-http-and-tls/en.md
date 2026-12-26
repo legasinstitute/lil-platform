@@ -54,7 +54,7 @@ openssl s_client -connect portal.kfl.example:443 -servername portal.kfl.example 
 
 **Wireshark** captures packets on the network. With TLS you see the handshake (including the server name, SNI) but not the encrypted content.
 
-**Visual:** the step-through "A packet from Freetown to Rotterdam" follows a tracking request from a KFL laptop through DNS, TCP and TLS handshakes, across routers and undersea cables, to a courier server in the Netherlands and back.
+**Interactive:** A packet from Freetown to Rotterdam. Track one KFL shipment. See what happens before the first word of the request is sent, and who can read it.
 
 ## Watch it done
 

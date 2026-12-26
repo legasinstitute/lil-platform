@@ -52,7 +52,7 @@ LibreOffice uses `;` between arguments by default in many locales; Excel uses `,
 
 **Check your numbers — this is not optional.** Total by route should add up to the grand total; spot-check three rows by hand; make sure a lookup returned the value you expected, not `#N/A`. A wrong number presented confidently is worse than no number — and spreadsheet mistakes are not harmless. A single Excel error in a famous 2010 economics paper (Reinhart and Rogoff) reversed its conclusions once corrected, after it had been cited to justify national austerity policy. JP Morgan's "London Whale" loss ran through risk spreadsheets filled in by manual copy-paste, with formula errors that understated the danger. In 2020, Public Health England **lost nearly 16,000 COVID-19 cases** because an old Excel format silently dropped rows, delaying contact tracing. The group that studies these (EuSpRIG) has catalogued errors totalling billions. The lesson the professionals draw is blunt: people are **overconfident** about spreadsheets because they rarely test them — so build the checks in, and have someone else look.
 
-**Visual:** the interactive "Copy the formula" shows `=E2*K1` and `=E2*$K$1` being filled down ten rows side by side, highlighting which cells each copy points to.
+**Interactive:** Copy the formula. Fuel for each trip is distance times price. One formula, copied down. In one column it breaks.
 
 ## Watch it done
 

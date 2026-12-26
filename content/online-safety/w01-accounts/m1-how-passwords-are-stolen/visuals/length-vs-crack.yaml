@@ -1,6 +1,90 @@
-kind: linked-views
-budget_kb: 120
-views: [password-input, crack-time-chart]
-assumptions: {en: "Offline attack at 10 billion guesses per second; common-pattern dictionary for name+year forms; random-word passphrases from a 7,776-word list."}
-text_alternative: true
-status: to-build
+title: Length against time
+sub: Four passwords, one attacker with a stolen list. Watch how long each one lasts.
+learn:
+- The four ways passwords are stolen
+- Why length beats symbols
+- Why one password per account matters
+- What a breach check tells you
+nodes:
+  att: attacker criminal
+  site: db leaked shop list
+  mail: mail your email
+  wallet: phone mobile money
+  you: person you
+links:
+- - att
+  - site
+- - att
+  - mail
+- - att
+  - wallet
+- - you
+  - mail
+steps:
+- t: Where the attacker starts
+  b: A shopping site was broken into. The list holds scrambled passwords called hashes. At home the attacker can guess against that list as fast as his computer allows, with nothing to lock him out.
+  go:
+  - site
+  - att
+  - stolen hashes
+  bad: site
+  m:
+    Speed: 10 billion guesses a second
+- t: Kfl2026! lasts moments
+  b: It has a capital, a number and a symbol. But name, year and exclamation mark is the first pattern every cracking tool tries.
+  bad: att
+  m:
+    Password: Kfl2026!
+    Time: under a second
+- t: 8 random characters
+  b: Truly random, with symbols. There are about 6.6 million billion combinations, and at this speed they run out in about a week.
+  m:
+    Password: x7#Qp2!m
+    Time: about 8 days
+- t: Four random words
+  b: river-candle-mango-ladder. Chosen at random from a list of 7,776 words, there are 3.7 million billion combinations. About as strong as the last one, and you can remember it. A well-run site also slows each guess down thousands of times.
+  m:
+    Password: 4 random words
+    Time: about 4 days
+- t: Add two words
+  b: Each word multiplies the work by 7,776. Six words need about 700,000 years at the same speed. Length wins, and it wins quickly.
+  ok: you
+  m:
+    Password: 6 random words
+    Time: about 700,000 years
+- t: Reuse opens every door
+  b: The shop's password is now known. The attacker tries it on your email and your wallet. If it is the same, its length does not matter any more.
+  go:
+  - - att
+    - mail
+    - same password
+  - - att
+    - wallet
+    - same password
+  bad:
+  - mail
+  - wallet
+  m:
+    Attack: credential stuffing
+- t: What you do
+  b: A different long password for every account, kept in a password manager. Check your address on Have I Been Pwned, and change what was leaked, beginning with your email.
+  ok:
+  - you
+  - mail
+  - wallet
+  m:
+    Rule: long, random, different
+try:
+- q: Which is strongest?
+  a:
+  - Freetown2026!
+  - P@ssw0rd
+  - harbour-mango-pencil-drum-kettle-stone
+  c: 2
+  w: Six random words. The first two follow patterns that attackers try first.
+- q: A site you use was breached. You have the same password on your email. What do you change first?
+  a:
+  - The site
+  - The email
+  c: 1
+  w: Whoever holds your email can reset all your other passwords.

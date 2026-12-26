@@ -1,9 +1,111 @@
-kind: decision-diagram
-budget_kb: 100
+title: Classify and prioritise
+sub: Two tickets arrive at 08:03. Both say URGENT. Only one is a P1.
+learn:
+- How to tell an incident from a request
+- What impact and urgency mean
+- How the matrix gives the priority
+- How to explain it to a user
+docs:
+  a:
+    title: T01, Accra office
+    lines:
+    - Nobody can open the shared drive.
+    - Dispatch cannot print today's delivery sheets.
+  b:
+    title: T09, Kojo
+    lines:
+    - URGENT!!! I need a new headset.
+    - The old one still works but it is uncomfortable.
+tables:
+  m:
+    title: Impact × urgency
+    cols:
+    - Impact
+    - Urgency high
+    - Urgency medium
+    - Urgency low
+    rows:
+    - - High
+      - P1
+      - P2
+      - P3
+    - - Medium
+      - P2
+      - P3
+      - P4
+    - - Low
+      - P3
+      - P4
+      - P4
 steps:
-  - {en: "Did something stop working? Incident"}
-  - {en: "Is it a catalogue request? Service request"}
-  - {en: "Planned system change? Change"}
-  - {en: "Impact x urgency = priority"}
-text_alternative: true
-status: to-build
+- t: Has something stopped working?
+  b: 'The drive worked yesterday and does not today. That is an incident: restore it fast. The headset is something new. That is a request: deliver it as agreed.'
+  show:
+  - a
+  - b
+  'on':
+  - a!1
+  - b!1
+  m:
+    T01: incident
+    T09: request
+- t: How many are affected?
+  b: Impact is about the business and not about how loud somebody shouts. A whole office is high. One person is low.
+  show:
+  - a
+  - m
+  'on':
+  - a!1
+  - m!1
+  m:
+    T01 impact: high
+- t: How soon does it hurt?
+  b: The trucks leave at 9 and nobody has a delivery sheet. Work has stopped, so urgency is high.
+  show:
+  - a
+  - m
+  'on':
+  - a!2
+  - m!B
+  m:
+    T01 impact: high
+    T01 urgency: high
+- t: Read the priority from the matrix
+  b: High row, high column. P1. Somebody starts now and everything else waits.
+  show:
+  - a
+  - m
+  bad: m!B1
+  m:
+    T01: P1
+- t: The loud ticket
+  b: One person and a headset that still works. Low and low. P4, with three exclamation marks.
+  show:
+  - b
+  - m
+  ok: m!D3
+  m:
+    T01: P1
+    T09: P4
+- t: Say it kindly
+  b: 'Hello Kojo, your headset is ordered and will arrive by Friday. This morning we are restoring the drive for the whole office. That sounds better than: your ticket is a P4.'
+  show:
+  - b
+  - m
+  ok: m!D3
+  m:
+    Tell him: what and when
+try:
+- q: One accountant is locked out on payday and cannot pay the salaries. What is the urgency?
+  a:
+  - Low. It is one person
+  - High
+  c: 1
+  w: Work has stopped and the deadline is today. Impact can be more than one person as well.
+- q: Install updates on all PCs on Saturday. What is it?
+  a:
+  - An incident
+  - A request
+  - A change
+  c: 2
+  w: It touches many systems, so it is planned and approved.

@@ -1,10 +1,154 @@
-kind: linked-views
-budget_kb: 100
+title: Five sources, one table
+sub: Windows says TargetUserName, AWS says userIdentity.userName. Give them one form, and one query finds the thief in all of them.
+learn:
+- Why you normalise
+- How a view maps the fields
+- How to join with indicators
+- Which traps lie in time and names
+tables:
+  w:
+    title: Windows event
+    cols:
+    - TimeCreated
+    - EventID
+    - TargetUserName
+    - IpAddress
+    rows:
+    - - '2027-05-14 01:24:51'
+      - 4624
+      - KFL\t.adeyemi
+      - 198.51.100.23
+  a:
+    title: CloudTrail
+    cols:
+    - eventTime
+    - eventName
+    - userName
+    - sourceIPAddress
+    rows:
+    - - '2027-05-14T01:02:11Z'
+      - CreateAccessKey
+      - build-legacy
+      - 203.0.113.201
+  v:
+    title: VPN (Lagos time)
+    cols:
+    - when
+    - result
+    - login
+    - from
+    rows:
+    - - 12/05/2027 22:40
+      - OK
+      - S.Okafor@kfl.example
+      - 198.51.100.23
+  n:
+    title: View auth
+    cols:
+    - ts
+    - source
+    - user
+    - src_ip
+    - outcome
+    rows:
+    - - 2027-05-12 21:40
+      - vpn
+      - s.okafor
+      - 198.51.100.23
+      - success
+    - - 2027-05-14 01:02
+      - aws
+      - build-legacy
+      - 203.0.113.201
+      - success
+    - - 2027-05-14 01:24
+      - windows
+      - t.adeyemi
+      - 198.51.100.23
+      - success
 steps:
-  - {en: "Windows 4624 JSON."}
-  - {en: "Linux sshd line."}
-  - {en: "VPN CSV row."}
-  - {en: "CloudTrail JSON."}
-  - {en: "All four as rows of ts, source, host, user, src_ip, action, outcome."}
-text_alternative: true
-status: to-build
+- t: Three languages
+  b: The same question, who signed in from where, but other names, other times, other spellings. By hand you would search three times.
+  show:
+  - w
+  - a
+  - v
+  'on':
+  - w!C
+  - a!C
+  - v!C
+  m:
+    Names for user: '3'
+- t: Agree on one form
+  b: ts, source, user, src_ip, outcome. Few columns that every source can fill.
+  show: n
+  'on':
+  - A
+  - B
+  - C
+  - D
+  - E
+  m:
+    Common columns: '5'
+- t: Windows
+  b: 4624 becomes success and 4625 failure. The domain in front of the name is cut off and everything is in small letters.
+  show:
+  - w
+  - n
+  ok:
+  - w!1
+  - n!3
+  m:
+    KFL\t.adeyemi: t.adeyemi
+- t: AWS
+  b: No error code means success. The time is already in UTC, as the Z at the end says.
+  show:
+  - a
+  - n
+  ok:
+  - a!1
+  - n!2
+  m:
+    Z: means UTC
+- t: The VPN trap
+  b: Lagos time, day first. 22:40 there is 21:40 UTC. If you miss that, the order of events is wrong and so is the story.
+  show:
+  - v
+  - n
+  bad: v!A1
+  ok: n!1
+  m:
+    Lagos: UTC+1
+    '22:40': 21:40 UTC
+- t: UNION ALL
+  b: Put them under one another in a view. DuckDB reads the files directly, without a server and without importing.
+  show: n
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Sources: 3 of 5 shown
+- t: One question to all
+  b: 'Join with the list of bad addresses. Three hits. Two we knew. The third is new: s.okafor through the VPN, two days before the attack. In ten seconds.'
+  show: n
+  bad: 1
+  'on':
+  - 2
+  - 3
+  m:
+    Hits: '3'
+    New: s.okafor
+try:
+- q: Two sources show the same sign-in one hour apart. What do you check first?
+  a:
+  - Whether there were two
+  - The time zones
+  c: 1
+  w: Exactly one hour is nearly always a time zone.
+- q: Why lower() on user names?
+  a:
+  - Because S.Okafor and s.okafor would otherwise be two people
+  - It is faster
+  c: 0
+  w: For a join every letter counts.

@@ -1,9 +1,89 @@
-kind: scatter
-budget_kb: 100
+title: Weight against hours
+sub: Do heavy parcels take longer? Everyone in the depot thinks so. Look at the numbers.
+learn:
+- What r measures
+- How to judge its size
+- How a third thing can deceive you
+- How to write limits
+unit: ''
+max: 1
+docs:
+  r:
+    title: Report
+    lines:
+    - 'Question: do heavier parcels take longer?'
+    - 'Data: delivered parcels, returned ones left out'
+    - 'Result: r = 0.05. Weight explains almost nothing.'
+    - 'By route: city and regional looked at separately, the same picture'
+    - 'Limits: one half-year. Weight is typed in by hand.'
+    - 'Recommendation: do not plan by weight. Look at the route and the office.'
 steps:
-  - {en: "Weight"}
-  - {en: "Hours"}
-  - {en: "Trend line"}
-  - {en: "r"}
-text_alternative: true
-status: to-build
+- t: Draw a dot for each parcel
+  b: Weight to the right, hours upwards. If the cloud rises, both grow together. Here it lies flat.
+  show: r
+  'on': 1
+  m:
+    Shape: a flat cloud
+- t: One number for it
+  b: r goes from -1 to +1. 0 means no straight-line connection. 0.05 is as good as none.
+  show: r
+  bars:
+    weight and hours: 0.05
+    weak from: 0.1
+    moderate from: 0.3
+    strong from: 0.5
+  bt: r
+  bad: weight and hours
+  m:
+    r: '0.05'
+- t: r sees only straight lines
+  b: A curve such as a U can give r = 0 although everything hangs together. So always look at the picture as well.
+  show: r
+  'on': 3
+  m:
+    r alone: is not enough
+- t: The trap with the third thing
+  b: Suppose regional parcels are heavier and take longer. Then weight and hours rise together, and the cause is the route. This is called confounding.
+  show: r
+  'on': 4
+  m:
+    Hidden cause: the route
+- t: So look inside the groups
+  b: Only city parcels, then only regional ones. If the connection disappears within the groups, it was the route.
+  show: r
+  ok: 4
+  bars:
+    all: 0.05
+    city only: 0.02
+    regional only: 0.01
+  bt: r (example)
+  m:
+    Within the groups: nothing
+- t: And if r were 0.8?
+  b: Even then you would not know which causes which. Umbrellas and wet streets go together, but no umbrella makes it rain. Only a trial with lots can show a cause.
+  show: r
+  bad: 3
+  m:
+    Correlation: is not a cause
+- t: Write what you do not know
+  b: 'One half-year, weight typed by hand. A report with limits is trusted more than one without. And a finding of nothing is a finding: the depot can stop sorting by weight.'
+  show: r
+  ok:
+  - 3
+  - 5
+  - 6
+  m:
+    Useful: yes, although r is near 0
+try:
+- q: r = -0.7 between a driver's age and complaints. What is it?
+  a:
+  - No connection
+  - Strong. Older drivers have fewer complaints
+  c: 1
+  w: The minus shows the direction. 0.7 shows the strength.
+- q: Ice cream sales and drowning rise together. Why?
+  a:
+  - Ice cream is dangerous
+  - Both rise with the heat
+  c: 1
+  w: The heat is the third thing.

@@ -67,7 +67,7 @@ level: high
 
 **Licences**: SigmaHQ's public rules are released under the Detection Rule License (DRL); reuse them with attribution as the licence requires.
 
-**Visual:** the linked view "A Sigma rule and the events it matches" shows a rule on the left and a list of events on the right; edit a selection or modifier and watch matches appear and disappear.
+**Interactive:** A Sigma rule and the events it matches. On the left the rule grows line by line. On the right you see which of five events it catches.
 
 ## Watch it done
 

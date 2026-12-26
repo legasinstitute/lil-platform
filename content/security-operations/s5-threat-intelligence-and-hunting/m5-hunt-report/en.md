@@ -32,7 +32,7 @@ Write up the hunt so that another analyst could repeat it next quarter, the inci
 
 **Closing the loop**: the hunt's results go back into the intelligence cycle (new indicators, a sighting back to the ISAC with approval and TLP), into detection engineering (rules), and into incident response (new incidents).
 
-**Visual:** the step-through "Hunt loop" shows intelligence → hypothesis → hunt → findings → detections, incidents and shared intelligence → new direction.
+**Interactive:** The hunt loop. A report, a suspicion, a hunt, a rule. Then it begins again, and KFL knows more than before.
 
 ## Watch it done
 

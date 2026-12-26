@@ -26,7 +26,7 @@ Good uses: drafting code to review, explaining errors, suggesting chart types, w
 
 If you have no approved AI assistant, use the practice claims from Mission 1 and describe how you would work.
 
-**Visual:** the annotated example "Prompt log" with prompt, output, check, decision.
+**Interactive:** The prompt log. Four columns: what you asked, what came, how you checked, what you did. It makes AI work something you can defend.
 
 ## Watch it done
 

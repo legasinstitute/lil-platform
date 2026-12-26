@@ -1,9 +1,100 @@
-kind: step-through
-budget_kb: 100
+title: The Presenter Console
+sub: Mohamed has seven minutes. His first run took 8:40. Watch the clock and what he sees.
+learn:
+- How to use rehearsal timings
+- What to cut
+- Which questions will come
+- What to do in the last five minutes
+tables:
+  r:
+    title: Rehearsal timings
+    cols:
+    - Slide
+    - Run 1
+    - Run 2
+    rows:
+    - - 1 Title
+      - 0:30
+      - 0:20
+    - - 2 What happened
+      - '1:50'
+      - '1:20'
+    - - 3 Why it matters
+      - '1:20'
+      - '1:10'
+    - - 4 Background
+      - '1:30'
+      - cut
+    - - 5 Proposal
+      - '1:20'
+      - '1:30'
+    - - 6 Cost
+      - '1:40'
+      - '1:10'
+    - - 7 Decision
+      - 0:30
+      - 0:40
+docs:
+  p:
+    title: On his own screen
+    lines:
+    - 'This slide: 2 What happened'
+    - 'Next slide: 3 Why it matters'
+    - 'Notes: 31 of the 44 were on long routes.'
+    - 'Timer: 1:12'
 steps:
-  - {en: "Current slide"}
-  - {en: "Next slide"}
-  - {en: "Notes"}
-  - {en: "Timer"}
-text_alternative: true
-status: to-build
+- t: Out loud and standing
+  b: Slide Show, Rehearse Timings. In your head it always takes five minutes. Aloud it takes 8:40.
+  show: r
+  bad: r!B
+  m:
+    Allowed: '7:00'
+    Run 1: '8:40'
+- t: Cut something. Do not speak faster
+  b: Slide 4 tells the history and nobody needs it to decide. Out. What stays can breathe.
+  show: r
+  bad: r!4
+  m:
+    Cut: slide 4
+- t: Second run
+  b: 6:10. That leaves almost a minute for a pause after the important number and for the first question.
+  show: r
+  ok: r!C
+  m:
+    Allowed: '7:00'
+    Run 2: '6:10'
+- t: What they will ask
+  b: 'What does it cost? What if it fails? What if we do nothing? Prepare two sentences for each. For the rest: I will find out by tomorrow.'
+  show: p
+  'on': 3
+  m:
+    Prepared: 3 answers
+- t: Two screens
+  b: The room sees only the slide. You see your notes, the next slide and the clock. So you can look at people instead of the wall.
+  show: p
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Audience sees: the slide only
+- t: The last five minutes
+  b: 'Notifications off. Water. First slide showing. Online: share only the slide window and test the microphone. Send the handout afterwards, or they will read it while you talk.'
+  show: p
+  'on': 1
+  m:
+    Handout: afterwards
+try:
+- q: You are a minute over. What do you do?
+  a:
+  - Speak faster
+  - Cut a slide
+  c: 1
+  w: Nobody has ever complained that a talk was too short.
+- q: Someone asks for a number you do not know. What do you say?
+  a:
+  - A guess
+  - I do not have it. You will get it by tomorrow
+  c: 1
+  w: A wrong number costs more trust than a missing one.

@@ -31,7 +31,7 @@ AI tools can help with data: suggesting what to look at, writing formulas, expla
 
 **Late deliveries** at KFL: Freetown city over 24 hours, up-country over 72 hours (from the facts sheet). For a two-part rule like this, add a helper column: `=IF(OR(AND(C2="Freetown city";F2>24);AND(C2<>"Freetown city";F2>72));1;0)` and sum it. (LibreOffice uses `;` between arguments in many regions; Excel and some settings use `,`.)
 
-**Visual:** the step-through "Check the number" goes from the AI claim to the formula, to the rows behind it, to the verdict.
+**Interactive:** Check the number. The AI looked at KFL's deliveries and says that the busiest route was Bo. Prove it or correct it.
 
 ## Watch it done
 

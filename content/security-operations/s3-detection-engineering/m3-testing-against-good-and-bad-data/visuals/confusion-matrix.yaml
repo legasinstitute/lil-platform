@@ -1,9 +1,119 @@
-kind: interactive
-budget_kb: 100
+title: The confusion matrix
+sub: 1,000 events, 10 of them attacks. Change the rule and watch four cells move.
+learn:
+- What the four cells mean
+- How to read precision and recall
+- Why you need near misses
+- Which mistakes tests find
+max: 100
+unit: '%'
+tables:
+  c:
+    title: Rule 1. Any new administrator
+    cols:
+    - ''
+    - Rule fires
+    - Rule silent
+    rows:
+    - - Attack
+      - TP 10
+      - FN 0
+    - - Harmless
+      - FP 46
+      - TN 944
+  d:
+    title: Rule 2. Not by the IT group
+    cols:
+    - ''
+    - Rule fires
+    - Rule silent
+    rows:
+    - - Attack
+      - TP 9
+      - FN 1
+    - - Harmless
+      - FP 3
+      - TN 987
 steps:
-  - {en: "Labelled dataset: 20 attacks, 2,000 benign."}
-  - {en: "Broad rule: TP 20, FP 300."}
-  - {en: "Add a filter: TP 19, FP 4."}
-  - {en: "Precision and recall update live."}
-text_alternative: true
-status: to-build
+- t: Two kinds of samples
+  b: 'Attacks from the Lagos case. And harmless events, above all near misses: IT makes a new laptop user an administrator. If you test only with attacks, every rule is perfect.'
+  show: c
+  'on': c!A
+  m:
+    Attacks: '10'
+    Harmless: '990'
+- t: Rule 1 fires
+  b: 'It catches all ten. That is top left, true positives. Nobody got past: false negatives 0.'
+  show: c
+  ok:
+  - c!B1
+  - c!C1
+  m:
+    Caught: 10 of 10
+- t: But 46 times for nothing
+  b: Every new laptop is an alarm. Bottom left, false positives.
+  show: c
+  bad: c!B2
+  bars:
+    Recall: 100
+    Precision: 18
+  bt: Rule 1
+  m:
+    False alarms: '46'
+- t: Two questions
+  b: 'Recall: how many attacks did we catch? 10 of 10. Precision: how many alarms were real? 10 of 56. After the twentieth false alarm nobody looks any more.'
+  show: c
+  bad: Precision
+  ok: Recall
+  bars:
+    Recall: 100
+    Precision: 18
+  bt: Rule 1
+  m:
+    Recall: 10 / 10
+    Precision: 10 / 56
+- t: Rule 2 is narrower
+  b: Leave out changes made by the IT group from their own computers. 3 false alarms instead of 46.
+  show: d
+  ok: d!B2
+  bars:
+    Recall: 90
+    Precision: 75
+  bt: Rule 2
+  m:
+    Precision: 9 / 12
+- t: The price
+  b: 'One attack is missed: the thief had an IT account. So a second rule is needed that watches the IT group itself. Every filter has a blind spot. Write it down.'
+  show: d
+  bad: d!C1
+  bars:
+    Recall: 90
+    Precision: 75
+  bt: Rule 2
+  m:
+    Missed: '1'
+    Blind spot: IT accounts
+- t: Mistakes in the rule
+  b: A test also finds wrong field names, forgotten backslashes, small and capital letters. Such a rule never fires, and in the daily business silence looks like peace.
+  show:
+  - c
+  - d
+  'on':
+  - c!B1
+  - d!B1
+  m:
+    Before every release: run both samples
+try:
+- q: A rule has not fired for a year. What do you do?
+  a:
+  - Be glad
+  - Test it with a real attack sample
+  c: 1
+  w: Perhaps it is broken.
+- q: 40 alarms and 4 are real. What is the precision?
+  a:
+  - 10%
+  - 90%
+  - 4%
+  c: 0
+  w: 4 divided by 40.

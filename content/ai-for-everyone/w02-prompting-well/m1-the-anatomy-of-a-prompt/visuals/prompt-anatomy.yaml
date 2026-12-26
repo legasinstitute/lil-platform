@@ -1,10 +1,74 @@
-kind: annotated-example
-budget_kb: 100
+title: From two words to a working prompt
+sub: '''write email'' gives you something useless. Add five parts, one at a time.'
+learn:
+- What the five parts are
+- What goes wrong without each
+- How to set limits
+- What to leave out
+docs:
+  p:
+    title: The prompt
+    lines:
+    - write email
+    - ROLE  You are an assistant in KFL's Freetown office.
+    - TASK  Draft an email to the Kenema depot staff about the new 06:00 departure.
+    - CONTEXT  From Monday 7 April the truck leaves Freetown at 06:00, not 08:00. Parcels must be at the depot by 17:00 the day before.
+    - FORMAT  A subject line, then three short paragraphs.
+    - LIMITS  Under 120 words. Plain English. Add no rules that are not here.
 steps:
-  - {en: "Role"}
-  - {en: "Task"}
-  - {en: "Context"}
-  - {en: "Format"}
-  - {en: "Constraints"}
-text_alternative: true
-status: to-build
+- t: Two words
+  b: To whom? About what? How long? The AI has to guess everything, so it writes a polite letter about nothing.
+  bad: 1
+  m:
+    The AI must guess: everything
+- t: 'Role: who is speaking'
+  b: This sets the voice and the level. An assistant in an office writes in another way than a lawyer.
+  'on': 2
+  m:
+    Answers: Who are you?
+- t: 'Task: what to do'
+  b: One clear verb and one clear result. Draft an email, and for whom.
+  'on': 3
+  m:
+    Answers: What do you want?
+- t: 'Context: the facts'
+  b: This is where most prompts fail. The AI does not know KFL's timetable. If you leave a fact out, it will invent one.
+  'on': 4
+  m:
+    Answers: What must be true?
+- t: 'Format: the shape'
+  b: Say how long and in what form. Otherwise you get five paragraphs when you wanted three lines.
+  'on': 5
+  m:
+    Answers: What should it look like?
+- t: 'Limits: what it must not do'
+  b: Add no rules that are not here is the most useful line. It reduces invention, but does not end it. You still read every word.
+  'on': 6
+  m:
+    Answers: Where must it stop?
+- t: Before you press send
+  b: Look once more for names, phone numbers and anything private. The depot manager's name can be added after the draft comes back.
+  ok:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  m:
+    Parts: 5 of 5
+    Personal data: none
+try:
+- q: The AI wrote that parcels are due at 16:00. You never gave a time. Which part was weak?
+  a:
+  - Role
+  - Context
+  - Format
+  c: 1
+  w: It filled the gap. Give the fact, or tell it to say when a fact is missing.
+- q: Which line belongs under limits?
+  a:
+  - You are a friendly assistant
+  - Do not promise a refund
+  - The parcel is late
+  c: 1
+  w: It says what the AI must not do. The others are role and context.

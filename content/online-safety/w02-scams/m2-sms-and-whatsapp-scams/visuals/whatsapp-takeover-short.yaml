@@ -1,11 +1,89 @@
-kind: animated-short
-tool: manim
-length_seconds: 90
-budget_kb: 3000
-beats:
-  - {en: "A message: 'I sent you a code by mistake.'"}
-  - {en: "The code is forwarded; the attacker registers the account."}
-  - {en: "Contacts receive urgent money requests from the trusted name."}
-  - {en: "Rewind: two-step verification PIN blocks the takeover."}
-captions: true
-status: to-build
+title: From the first message to stolen money
+sub: A friend asks for a code. Follow what happens next and see where it could have stopped.
+learn:
+- Why a code is a key
+- How one account leads to the next
+- How to check a friend
+- Which setting blocks it
+nodes:
+  thief: attacker thief
+  you: person you
+  code: key 6-digit code
+  acc: chat your WhatsApp
+  mum: person your mother
+  old: phone the old number
+steps:
+- t: Hi. I sent you a code by mistake
+  b: It comes from a friend's account. The thief already has that one. At the same moment he types your number into WhatsApp on his phone.
+  go:
+  - thief
+  - you
+  - please send it back
+  say:
+    thief: Sorry, wrong number!
+  m:
+    What it seems: a small favour
+- t: The code is yours
+  b: WhatsApp sends the code to you, because it is the key to your account. Nobody ever sends such a code by mistake.
+  'on': code
+  go:
+  - code
+  - you
+  - 6 digits
+  m:
+    What it is: the key to your account
+- t: You send it
+  b: Within seconds your WhatsApp opens on his phone and closes on yours.
+  go:
+  - - you
+    - thief
+    - 6 digits
+  - - thief
+    - acc
+    - signs in
+  bad: acc
+  m:
+    Account: his
+- t: He writes as you
+  b: Mum, I have a new number and a problem. Please send 800 leones. She sees your photo and your name. Why should she doubt it?
+  go:
+  - acc
+  - mum
+  - send 800 leones
+  bad:
+  - acc
+  - mum
+  m:
+    Next victims: all your contacts
+- t: Stop it at the first message
+  b: 'Do not answer in the chat. Call your friend on the number you have always used. The friend will say: my account was stolen yesterday.'
+  go:
+  - you
+  - old
+  - call
+  - ok
+  ok:
+  - you
+  - old
+  m:
+    Check: another way
+- t: Make the code worthless
+  b: Turn on two-step verification in WhatsApp. Then the thief also needs a PIN that is only in your head.
+  ok:
+  - acc
+  - you
+  m:
+    Settings, Account: Two-step verification
+try:
+- q: Somebody from WhatsApp support asks for your code. Do you give it?
+  a:
+  - Yes, it is their code
+  - No, never to anyone
+  c: 1
+  w: Real support never needs it.
+- q: Hi Dad, my phone broke. This is my new number. What do you do?
+  a:
+  - Ask in this chat if it is really her
+  - Call the old number
+  c: 1
+  w: The thief answers in the chat. Only the old number can prove anything.

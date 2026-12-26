@@ -1,8 +1,114 @@
-kind: er-diagram
-budget_kb: 100
+title: Three relationships
+sub: One driver, one ID card. One customer, many orders. Many orders, many products.
+learn:
+- How to ask in both directions
+- Where the foreign key goes
+- Why many to many needs a third table
+- How to read crow's feet
+nodes:
+  drv: person driver
+  card: tag ID card
+  cus: person customer
+  ord: form order
+  pro: box product
+  itm: sheet order_items
+cols: 3
 steps:
-  - {en: "one-to-one"}
-  - {en: "one-to-many"}
-  - {en: "many-to-many with junction"}
-text_alternative: true
-status: to-build
+- t: Always ask twice
+  b: How many cards has a driver? One. How many drivers has a card? One. Only both answers together give the relationship.
+  go:
+  - drv
+  - card
+  - 1 to 1
+  'on':
+  - drv
+  - card
+  m:
+    Driver to card: one
+    Card to driver: one
+- t: One to one
+  b: Rare. Often one table is enough. Two make sense when one part is secret, such as the salary beside the staff list.
+  go:
+  - drv
+  - card
+  - one to one
+  - ok
+  ok:
+  - drv
+  - card
+  m:
+    Stored as: 1 table or 2 with the same key
+- t: One to many
+  b: A customer has many orders. An order has one customer. The commonest of all.
+  go:
+  - cus
+  - ord
+  - one to many
+  - ok
+  ok:
+  - cus
+  - ord
+  m:
+    Customer to orders: many
+    Order to customers: one
+- t: Where does the key go?
+  b: On the side of the many. Each order carries its customer_id. In the other direction, the customer would need a column for each order, and how many would that be?
+  go:
+  - cus
+  - ord
+  - customer_id
+  'on': ord
+  m:
+    Foreign key: in orders
+- t: Many to many
+  b: An order has several products, and a product is in many orders. Now neither side can carry the key.
+  go:
+  - ord
+  - pro
+  - '?'
+  bad:
+  - ord
+  - pro
+  m:
+    Order to products: many
+    Product to orders: many
+- t: A table in between
+  b: 'order_items holds one row for each product in each order: two foreign keys and the quantity. One many-to-many becomes two one-to-many.'
+  go:
+  - - ord
+    - itm
+    - order_id
+    - ok
+  - - pro
+    - itm
+    - product_id
+    - ok
+  ok:
+  - ord
+  - pro
+  - itm
+  m:
+    Junction table: order_items
+    It also holds: quantity
+- t: Read the drawing
+  b: 'In the diagram, the end with three toes is the many side. A single line is the one side. A circle means: may also be none.'
+  ok:
+  - cus
+  - ord
+  - itm
+  - pro
+  m:
+    '||--o{': one to none or many
+try:
+- q: A driver has one vehicle at a time and a vehicle has many drivers over the week. What is it?
+  a:
+  - One to one
+  - One vehicle to many drivers
+  c: 1
+  w: The key vehicle_id stands with the driver.
+- q: Students and courses. What do you need?
+  a:
+  - A junction table enrolments
+  - course_id in students
+  c: 0
+  w: A student takes several courses and a course has many students.

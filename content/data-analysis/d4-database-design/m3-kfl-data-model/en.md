@@ -31,7 +31,7 @@ erDiagram
 
 **Data model document** sections: Entities (what each table holds, one row = ?), Keys (primary and foreign), Relationships, Constraints (NOT NULL, allowed values such as status in delivered/returned, ranges such as rating 1-5), Decisions (why, and what you would change: for example an offices table instead of text).
 
-**Visual:** the ER diagram "KFL deliveries" with four entities.
+**Interactive:** The KFL model. Four entities and three lines. Then ask the model questions it cannot answer yet.
 
 ## Watch it done
 

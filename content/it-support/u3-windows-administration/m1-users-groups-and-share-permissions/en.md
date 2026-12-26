@@ -34,7 +34,7 @@ Audit found that anyone in the office can change files on the Finance share. Che
 
 **Commands** (PowerShell as administrator): `icacls D:\Shares\Finance` shows entries; `icacls D:\Shares\Finance /remove Everyone` removes one; `icacls D:\Shares\HR /grant "KFL\HR-RW:(OI)(CI)M"` grants modify to a group; `Add-ADGroupMember -Identity HR-RW -Members kofi.boateng` adds a person to a group. Always test with the user, and record changes in the ticket.
 
-**Visual:** the annotated example "Reading icacls" labels each part of one ACL line.
+**Interactive:** Reading icacls. One command shows who may do what in D:\Shares\Finance. One of the four lines is an open door.
 
 ## Watch it done
 

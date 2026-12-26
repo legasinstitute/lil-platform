@@ -30,7 +30,7 @@ Head office wants to know which Accra PCs are behind on updates and which have s
 
 **Installing approved software**: `winget install --id 7zip.7zip -e`, or the company software portal. Record it in the ticket.
 
-**Visual:** the decision diagram "Overdue or not?" counts days from the last update to today.
+**Interactive:** Overdue or not?. Today is 12 April. Four PCs report their last update. Which ones need you today?
 
 ## Watch it done
 

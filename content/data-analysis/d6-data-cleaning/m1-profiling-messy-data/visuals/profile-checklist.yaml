@@ -1,10 +1,95 @@
-kind: checklist
-budget_kb: 100
+title: Profile every column
+sub: 416 rows from Freetown. Do not repair anything yet. First find out how ill the patient is.
+learn:
+- Which questions to ask each column
+- Which commands answer them
+- Which problems are typical
+- Why you count before you clean
+tables:
+  p:
+    title: Profile
+    cols:
+    - Column
+    - Question
+    - Answer
+    - Problem
+    rows:
+    - - all
+      - How many exact copies?
+      - 16
+      - duplicate rows
+    - - office
+      - How many spellings?
+      - 13
+      - 4 offices, 13 names
+    - - date
+      - Which formats?
+      - 2
+      - 28/01/2027 and 2027-01-28
+    - - weight_kg
+      - Smallest value?
+      - -8.2
+      - negative weights
+    - - rating
+      - How many blanks?
+      - 88
+      - none. Not rated
 steps:
-  - {en: "Shape"}
-  - {en: "Duplicates"}
-  - {en: "Blanks"}
-  - {en: "Distinct labels"}
-  - {en: "Ranges"}
-text_alternative: true
-status: to-build
+- t: How large is it?
+  b: df.shape says 416 rows and 9 columns. Freetown said about 390. So something is there twice.
+  'on': 1
+  m:
+    Rows: '416'
+    Expected: about 390
+- t: Exact copies
+  b: df.duplicated().sum() gives 16. The same row twice, because somebody exported twice.
+  bad: 1
+  m:
+    Command: df.duplicated().sum()
+    Found: '16'
+- t: How many names has an office?
+  b: value_counts() lists each spelling. freetown, FREETOWN with a space behind it, Fre-town. Four offices, thirteen names.
+  bad: 2
+  m:
+    Command: value_counts()
+    Found: 13 for 4
+- t: Two kinds of date
+  b: 28/01/2027 is clear, since there is no month 28. But 03/02/2027? Ask Freetown and do not guess.
+  bad: 3
+  m:
+    Unclear: 03/02/2027
+- t: The smallest and the largest
+  b: describe() shows minimum and maximum. A parcel of minus 8.2 kilograms. The maximum catches the other end, such as 9,999.
+  bad: p!C4
+  m:
+    Command: describe()
+    Minimum: '-8.2'
+- t: Not every gap is a mistake
+  b: 88 have no rating. Those customers did not rate. That is a fact and stays as it is.
+  ok: 5
+  m:
+    Blank ratings: 88, correct
+- t: Write down the numbers
+  b: This table is the before. Without it you cannot show later what you have changed.
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  ok: 5
+  m:
+    Problems: '4'
+    Changed so far: nothing
+try:
+- q: Why do you not simply start cleaning?
+  a:
+  - You would not know what you changed
+  - It is forbidden
+  c: 0
+  w: First count, then decide on the rules, then clean.
+- q: value_counts() leaves out blanks. How do you see them?
+  a:
+  - value_counts(dropna=False)
+  - describe()
+  c: 0
+  w: Gaps are counted only if you ask for it.

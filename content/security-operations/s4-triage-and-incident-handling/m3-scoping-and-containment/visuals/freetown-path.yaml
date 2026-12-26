@@ -1,10 +1,131 @@
-kind: 3d-model
-budget_kb: 400
+title: The path through Freetown
+sub: Begin with one account and follow it. Beside the real path runs a nightly backup that looks nearly the same.
+learn:
+- How to pivot from find to find
+- How to tell a decoy
+- When you stop searching
+- In which order you contain
+nodes:
+  vpn: globe VPN 10.20.8.55
+  fin: pc FNA-FIN-02
+  fs: folder FNA-FS01
+  app: server FNA-APP01
+  ext: attacker 203.0.113.140
+  bkp: disk backup server
+links:
+- - vpn
+  - fin
+- - fin
+  - fs
+- - fin
+  - app
+- - fs
+  - ext
+- - bkp
+  - fs
 steps:
-  - {en: "VPN gateway to FNA-FIN-02 (RDP)."}
-  - {en: "FNA-FIN-02 LSASS dump; svc-backup used to FNA-FS01."}
-  - {en: "FNA-FS01 upload to 203.0.113.140."}
-  - {en: "FNA-FS01 to FNA-APP01; blocked shadow copy deletion."}
-  - {en: "Grey path: normal 01:00 backups from FNA-FS02."}
-text_alternative: true
-status: to-build
+- t: 'Pivot 1: the account'
+  b: m.kamara over the VPN at 02:25, after 23 MFA prompts. Where did this address go next? Exactly one remote desktop session, to FNA-FIN-02.
+  go:
+  - vpn
+  - fin
+  - RDP 02:25
+  bad:
+  - vpn
+  - fin
+  m:
+    From: the account
+    Found: FNA-FIN-02
+- t: 'Pivot 2: the computer'
+  b: Commands to look around, then a memory dump of LSASS. That holds the passwords of everyone who was signed in here. Who was? svc-backup as well.
+  bad: fin
+  m:
+    Stolen: svc-backup
+- t: 'Pivot 3: the stolen account'
+  b: Where was svc-backup used after 02:40? On FNA-FS01 and on FNA-APP01. Now it is two more machines.
+  go:
+  - - fin
+    - fs
+    - svc-backup
+  - - fin
+    - app
+    - svc-backup
+  bad:
+  - fin
+  - fs
+  - app
+  m:
+    From: svc-backup
+    Found: 2 servers
+- t: Careful, a decoy
+  b: At 01:00 svc-backup also signs in to the file server. It does so every night, from the backup server. Do not ask whether, but from where.
+  go:
+  - bkp
+  - fs
+  - 01:00, every night
+  - ok
+  ok: bkp
+  bad:
+  - fin
+  - fs
+  - app
+  m:
+    From the backup server: normal
+    From FNA-FIN-02: attack
+- t: 'Pivot 4: outwards'
+  b: FNA-FS01 sends files to 203.0.113.140. Who else talked to this address? Nobody. No new find, so the search ends here.
+  go:
+  - fs
+  - ext
+  - 03:02 upload
+  bad:
+  - vpn
+  - fin
+  - fs
+  - app
+  - ext
+  m:
+    New finds: '0'
+    Scope: 3 hosts, 2 accounts
+- t: Evidence before you act
+  b: Copy the memory first. Switch off the computer and it is gone. So isolate and do not switch off. It stays on and talks to nobody.
+  'on':
+  - fin
+  - fs
+  - app
+  m:
+    First: memory
+    Then: isolate
+- t: All at once
+  b: Block the address, disable both accounts, isolate three machines, in the same minute. If you do it one by one, he sees it and takes another way.
+  ok:
+  - vpn
+  - fin
+  - fs
+  - app
+  bad: ext
+  m:
+    At 04:20: 5 actions together
+- t: Then clean up
+  b: Every password that was in that memory gets changed, not only the two. New installation instead of cleaning. And watch for a month whether he comes back.
+  ok:
+  - vpn
+  - fin
+  - fs
+  - app
+  - bkp
+  m:
+    Reset: all accounts on FNA-FIN-02
+try:
+- q: When do you stop scoping?
+  a:
+  - After three machines
+  - When a pivot brings nothing new
+  c: 1
+  w: Write down what you checked and found clean.
+- q: Management wants the infected PC switched off at once. What do you suggest?
+  a:
+  - Switch it off
+  - Isolate it and save the memory first
+  c: 1
+  w: It can harm nobody, and the evidence stays.

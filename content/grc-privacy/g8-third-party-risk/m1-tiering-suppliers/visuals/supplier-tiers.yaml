@@ -1,9 +1,113 @@
-kind: pyramid
-budget_kb: 100
+title: Supplier tiers
+sub: KFL has 140 suppliers and one person to check them. Who gets the time?
+learn:
+- Which two questions give the tier
+- What the four tiers mean
+- How deep each one is checked
+- Why size does not matter
+tables:
+  s:
+    title: Five suppliers
+    cols:
+    - Supplier
+    - Our data?
+    - If it fails?
+    - Tier
+    rows:
+    - - Mobile money gateway
+      - all payments
+      - no payments at all
+      - critical
+    - - Payroll firm
+      - salaries, bank details
+      - wages late
+      - high
+    - - IT contractor
+      - admin rights
+      - repairs wait
+      - high
+    - - Marketing agency
+      - email addresses
+      - no newsletter
+      - medium
+    - - Cleaning firm
+      - none
+      - dusty
+      - low
+docs:
+  d:
+    title: How deep
+    lines:
+    - 'critical: full questionnaire, evidence, contract, every year'
+    - 'high: questionnaire, evidence, contract, every 2 years'
+    - 'medium: short questionnaire, data agreement'
+    - 'low: basic check of the firm'
 steps:
-  - {en: "Critical: full assessment"}
-  - {en: "High: questionnaire and evidence"}
-  - {en: "Medium: short questionnaire"}
-  - {en: "Low: basic checks"}
-text_alternative: true
-status: to-build
+- t: Two questions
+  b: 'What do they have of ours? What happens if they are gone tomorrow? Not: how much do we pay them?'
+  show: s
+  'on':
+  - B
+  - C
+  m:
+    Price: does not count
+- t: Critical
+  b: Every payment runs through the gateway. If it stops, KFL stops. There are perhaps five suppliers like this.
+  show: s
+  bad: 1
+  m:
+    Tier: critical
+    At KFL: about 5
+- t: High
+  b: The payroll firm has 900 bank accounts. The IT contractor has no data but admin rights, so he can get at everything. Access counts as much as data.
+  show: s
+  bad:
+  - 2
+  - 3
+  m:
+    Tier: high
+- t: Medium
+  b: Email addresses are personal data, but few and of limited harm. A short check and an agreement.
+  show: s
+  'on': 4
+  m:
+    Tier: medium
+- t: Low
+  b: Cleaners see no data and are accompanied in the server room. If they went there alone at night, the answer would be different.
+  show: s
+  ok: 5
+  m:
+    Tier: low
+    On condition that: they are accompanied
+- t: The effort follows the tier
+  b: A stationery shop with a questionnaire of 80 questions wastes two people's time. That time is missing for the gateway.
+  show: d
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Suppliers: '140'
+    Checked in depth: about 20
+- t: Again when something changes
+  b: The marketing agency now also gets phone numbers and order history. Then it moves up. Ask at each new contract.
+  show:
+  - s
+  - d
+  'on': s!4
+  m:
+    New data: new tier
+try:
+- q: The most expensive supplier delivers trucks and sees no data. If it fails you buy elsewhere. Which tier?
+  a:
+  - critical
+  - low
+  c: 1
+  w: Price does not decide. Data and dependence do.
+- q: A small firm has remote access to all servers. Which tier?
+  a:
+  - low. It is only two people
+  - high
+  c: 1
+  w: Admin rights are the keys to everything.

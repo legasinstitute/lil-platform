@@ -1,12 +1,85 @@
-kind: annotated-example
-budget_kb: 100
+title: Reading /etc/passwd, and then the rest
+sub: Printing has stopped and nobody can save. Two files and two commands give the reason.
+learn:
+- What the seven fields mean
+- Which accounts are people
+- How to check a service
+- How the two faults connect
+docs:
+  p:
+    title: /etc/passwd
+    mono: true
+    lines:
+    - root:x:0:0:root:/root:/bin/bash
+    - lp:x:7:7:lp:/var/spool/lpd:/usr/sbin/nologin
+    - akosua:x:1001:1001:Akosua Addo:/home/akosua:/bin/bash
+  s:
+    title: Services and disks
+    mono: true
+    lines:
+    - $ systemctl --failed
+    - cups.service   failed
+    - $ journalctl -u cups -n 1
+    - 'cupsd: No space left on device'
+    - $ df -h /srv/share
+    - /dev/sdb1  100G  100G  0  100% /srv/share
 steps:
-  - {en: "name"}
-  - {en: "x (password in shadow)"}
-  - {en: "UID"}
-  - {en: "GID"}
-  - {en: "full name"}
-  - {en: "home"}
-  - {en: "shell"}
-text_alternative: true
-status: to-build
+- t: One line for each account
+  b: 'Seven fields with a colon between them: name, x, user number, group number, full name, home folder, shell.'
+  show: p
+  'on': 3
+  m:
+    Name: akosua
+    UID: '1001'
+- t: Person or service?
+  b: From 1000 upwards they are people. lp has number 7 and the shell nologin. Nobody can sign in with it, and that is right.
+  show: p
+  ok: 3
+  'on': 2
+  m:
+    People: UID 1000 and up
+- t: Zero is special
+  b: UID 0 may do everything. If you ever see a second account with 0, call security. The x only means that the password is kept elsewhere, in /etc/shadow.
+  show: p
+  bad: 1
+  m:
+    UID 0: may do everything
+- t: What has failed?
+  b: cups.service. CUPS is printing in Linux. So the printer is probably fine.
+  show: s
+  bad: 2
+  m:
+    Command: systemctl --failed
+- t: Why?
+  b: 'Ask before you restart. journalctl -u cups says: no space left on device. A restart would have helped for two minutes.'
+  show: s
+  bad: 4
+  m:
+    Command: journalctl -u cups
+- t: One cause and two complaints
+  b: The disk is at 100 percent. So nobody can save and CUPS cannot store its jobs. Make space, then sudo systemctl restart cups.
+  show: s
+  bad: 6
+  ok: 2
+  m:
+    Cause: full disk
+    First: space, then restart
+- t: Updates as well
+  b: apt list --upgradable. Lines with -security are urgent. sudo apt update only fetches the list, and sudo apt upgrade installs.
+  show: s
+  m:
+    Fetch the list: apt update
+    Install: apt upgrade
+try:
+- q: An account has the shell /usr/sbin/nologin. What does it mean?
+  a:
+  - It is broken
+  - Nobody can sign in with it
+  c: 1
+  w: Right for services. A leaver's account can be set like this too.
+- q: A service has failed. What do you do first?
+  a:
+  - Restart it
+  - Read its log
+  c: 1
+  w: The log gives the reason. A restart can hide it.

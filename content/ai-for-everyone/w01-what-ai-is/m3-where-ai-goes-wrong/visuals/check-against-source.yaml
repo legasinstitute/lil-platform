@@ -1,9 +1,77 @@
-kind: interactive
-budget_kb: 100
+title: Check it against the source
+sub: KFL's chatbot answered four customers. Put each answer beside the facts sheet.
+learn:
+- How to spot a made-up fact
+- How right numbers give a wrong answer
+- What to do when the source is silent
+- What to write as evidence
+docs:
+  a:
+    title: What the chatbot said
+    lines:
+    - A1 Freetown parcels arrive within 24 hours.
+    - A2 You can also visit our Kono office.
+    - A3 You have 14 days from the date you sent the parcel.
+    - A4 Our chief executive is Mr James Cole.
+  s:
+    title: The facts sheet
+    lines:
+    - 'Freetown city: within 24 hours.'
+    - 'Up-country: within 72 hours.'
+    - 'Offices: Freetown, Bo, Kenema and Makeni.'
+    - 'Claims: within 14 days of the expected delivery date.'
 steps:
-  - {en: "AI answer on the left."}
-  - {en: "Facts sheet on the right."}
-  - {en: "Matching lines green, contradictions coral."}
-  - {en: "Verdict and error type."}
-text_alternative: true
-status: to-build
+- t: Read the source first
+  b: Before you judge an answer, know what is true. The facts sheet is the source. The AI is never a source, however sure it sounds.
+  'on':
+  - Freetown city
+  - Up-country
+  - Offices
+  - Claims
+- t: Answer 1 agrees
+  b: Within 24 hours in both. Write accurate, and copy the line from the facts sheet as your evidence.
+  ok:
+  - A1
+  - Freetown city
+  m:
+    Verdict: accurate
+- t: Answer 2 is made up
+  b: The sheet lists four offices and Kono is not one of them. A customer could travel for a day to an office that does not exist.
+  bad: A2
+  'on': Offices
+  m:
+    Verdict: made-up fact
+- t: 'Answer 3: right number, wrong start'
+  b: 14 days is correct. But the count starts from the expected delivery date and not from the sending date. A customer could lose a claim.
+  bad: A3
+  'on': Claims
+  m:
+    Verdict: wrong reasoning
+- t: Answer 4 is not in the sources
+  b: 'The sheet names no chief executive. You may think you know, but do not guess either. The right answer was: I do not have that information.'
+  bad: A4
+  m:
+    Verdict: not in the sources
+- t: What you hand over
+  b: One accurate, one made up, one wrongly reasoned and one without a source. Three of four would have harmed a customer.
+  ok: A1
+  bad:
+  - A2
+  - A3
+  - A4
+  m:
+    Accurate: 1 of 4
+try:
+- q: The answer sounds professional and very sure. What does that tell you?
+  a:
+  - It is probably right
+  - Nothing about whether it is true
+  c: 1
+  w: The model writes false sentences in the same tone.
+- q: The source does not mention the topic. What do you write?
+  a:
+  - Accurate
+  - Not in the sources
+  - Your best guess
+  c: 1
+  w: A gap that you can see is safer than a guess that nobody can see.

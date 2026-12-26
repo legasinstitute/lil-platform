@@ -56,7 +56,7 @@ ipconfig /displaydns   # local cache;  ipconfig /flushdns  to clear it
 
 **Common problems:** wrong or slow resolver, stale cache after a change (wait for TTL or flush), a typo in a record, an expired domain, missing or wrong MX records (mail bounces), and DNS hijacking on a compromised router (check which resolver you are using).
 
-**Visual:** the step-through "A DNS lookup" animates the four questions from laptop to authoritative server and back, with the TTL counting down in the cache.
+**Interactive:** A DNS lookup. A name becomes an address in four questions. Follow them, and then see what the cache changes.
 
 ## Watch it done
 

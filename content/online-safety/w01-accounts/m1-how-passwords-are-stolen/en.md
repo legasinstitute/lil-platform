@@ -39,7 +39,7 @@ Nobody can remember dozens of unique passphrases. That is what a password manage
 
 **Breach checks.** The free service Have I Been Pwned (haveibeenpwned.com) shows whether an email address appears in a known breach. If yours does, change the password on that site and anywhere you reused it.
 
-**Visual:** the linked view "Length vs time to crack" lets you add characters or words to a password and watch the estimated offline cracking time grow, with the assumptions stated (guess rate, character set).
+**Interactive:** Length against time. Four passwords, one attacker with a stolen list. Watch how long each one lasts.
 
 ## Watch it done
 
@@ -47,7 +47,7 @@ Ibrahim checks his own accounts:
 
 1. He enters his work email on Have I Been Pwned. It appears in two old breaches from shopping sites.
 2. He remembers he used the same password on one of those shops and on his email. He changes the email password first, then the shop.
-3. He tries the linked view: `Ibrahim1990` falls in seconds to a common-pattern attack; `harbour-mango-pencil-drum` would take far longer than any attacker will spend.
+3. He steps through the picture above: `Ibrahim1990` follows a common pattern and falls in seconds. Four random words such as `harbour-mango-pencil-drum` hold far longer, and six hold for longer than any attacker will wait.
 
 ## Lab
 

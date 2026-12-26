@@ -49,7 +49,7 @@ rows = con.execute("SELECT name, phone FROM customers WHERE name = ?", (name,)).
 
 **Ethics:** you test only systems you own or have written permission to test. The practice app runs only on your own computer (Week 10 covers the law).
 
-**Visual:** the step-through "Kill chain at KFL" follows a phishing email to ransomware across seven steps and shows which control from this course would have stopped each one.
+**Interactive:** The kill chain at KFL. One email on Monday, encrypted files on Friday. At every step something could have stopped it.
 
 ## Watch it done
 

@@ -1,6 +1,124 @@
-kind: interactive
-budget_kb: 100
-compare: ["=E2*K1", "=E2*$K$1"]
-rows: 10
-text_alternative: true
-status: to-build
+title: Copy the formula
+sub: Fuel for each trip is distance times price. One formula, copied down. In one column it breaks.
+learn:
+- What happens when you copy a formula
+- What the dollar signs do
+- How to press F4
+- How to check a total
+tables:
+  a:
+    title: =B2*D1 copied down
+    cols:
+    - Trip
+    - km
+    - Copied formula
+    - 'Price in D1: 2'
+    rows:
+    - - Bo
+      - 240
+      - =B2*D1 gives 480
+      - ''
+    - - Kenema
+      - 300
+      - =B3*D2 gives 0
+      - ''
+    - - Makeni
+      - 180
+      - =B4*D3 gives 0
+      - ''
+  b:
+    title: =B2*$D$1 copied down
+    cols:
+    - Trip
+    - km
+    - Copied formula
+    - 'Price in D1: 2'
+    rows:
+    - - Bo
+      - 240
+      - =B2*$D$1 gives 480
+      - ''
+    - - Kenema
+      - 300
+      - =B3*$D$1 gives 600
+      - ''
+    - - Makeni
+      - 180
+      - =B4*$D$1 gives 360
+      - ''
+steps:
+- t: The first one is right
+  b: 240 kilometres at 2 leones a kilometre are 480. You pull the formula down to fill the rest.
+  show: a
+  ok: 1
+  m:
+    Formula: =B2*D1
+- t: Every reference moves along
+  b: One row down, B2 becomes B3. That is what you want. This is called a relative reference.
+  show: a
+  'on': a!B
+  m:
+    B2 becomes: B3, B4
+- t: But the price moves too
+  b: D1 becomes D2, and D2 is empty. 300 times nothing is nothing. No error message, just a wrong number.
+  show: a
+  bad:
+  - 2
+  - 3
+  m:
+    D1 becomes: D2, D3
+    Total: '480'
+- t: Nail it down
+  b: 'Click on D1 in the formula and press F4. Now it says $D$1. The dollar signs mean: do not move. This is an absolute reference.'
+  show: b
+  ok: 1
+  m:
+    Key: F4
+    Formula: =B2*$D$1
+- t: Pull it down again
+  b: The distance moves, the price stays. 480, 600, 360.
+  show: b
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Total: 1,440
+- t: Compare both
+  b: 480 against 1,440. Anyone who only looked at the first row would have reported a third of the cost.
+  show:
+  - a
+  - b
+  bad:
+  - a!2
+  - a!3
+  ok:
+  - b!1
+  - b!2
+  - b!3
+  m:
+    Wrong: '480'
+    Right: 1,440
+- t: Always check a total
+  b: 720 kilometres times 2 is 1,440. One calculation in your head confirms the whole column. And if the price changes, you change one cell.
+  show: b
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Check: 720 × 2 = 1,440
+try:
+- q: You copy =C5*$F$1 one row down. What do you get?
+  a:
+  - =C6*$F$1
+  - =C6*$F$2
+  - =C5*$F$1
+  c: 0
+  w: C5 moves along and $F$1 stays.
+- q: A colleague types 'bo ' with a space and COUNTIF misses the row. How do you prevent it?
+  a:
+  - Tell everyone to be careful
+  - A drop-down list with data validation
+  c: 1
+  w: Then only Bo, Kenema and Kissy can be entered.

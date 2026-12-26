@@ -1,7 +1,88 @@
-kind: interactive
-budget_kb: 150
-messages: [c1, c2, c3]
-moves: [stop, investigate, find, trace]
-verdicts: [confirmed, false, missing-context, unconfirmed]
-text_alternative: true
-status: to-build
+title: SIFT a message
+sub: FUEL UP 40% FROM MIDNIGHT. FILL EVERY TRUCK TONIGHT. Four moves before you forward it.
+learn:
+- What the four moves of SIFT are
+- Why you leave the page to check it
+- How to trace a picture or text
+- How to answer in the group
+docs:
+  m:
+    title: Message in the drivers' group
+    look: poor
+    lines:
+    - FUEL UP 40% FROM MIDNIGHT!!
+    - Fill every truck tonight!
+    - '[logo of the ministry]'
+    - Forward before it is deleted.
+  r:
+    title: Mariama's answer
+    look: good
+    lines:
+    - Not confirmed. The regulator's page shows no change today.
+    - 'Link: regulator''s own notice page.'
+    - Keep to normal fuelling. I will write if that changes.
+steps:
+- t: S. Stop
+  b: Your heart beats faster. That is what it was written for. No source, a deadline, please forward. Three reasons to put the phone down.
+  show: m
+  bad:
+  - 1
+  - 2
+  - 4
+  m:
+    Move: 1 of 4
+- t: I. Investigate the source
+  b: Anyone can copy a logo. Do not study the message. Leave it and type the ministry's address yourself. Fact-checkers do this first.
+  show: m
+  bad: 3
+  m:
+    Move: 2 of 4
+    Found: nothing on the ministry's site
+- t: F. Find better coverage
+  b: A rise of 40 percent would be on every front page. Two national newspapers and the regulator say nothing.
+  show: m
+  bad: 1
+  m:
+    Move: 3 of 4
+    Found: nobody reports it
+- t: T. Trace it back
+  b: Search for the exact sentence in quotation marks. The same text went round two years ago, about another country. For a picture, use reverse image search.
+  show: m
+  bad:
+  - 1
+  - 2
+  m:
+    Move: 4 of 4
+    First seen: two years ago
+- t: Say what is known
+  b: Do not just write fake. Say what you checked, give the link, say what to do now. The group can calm down and check for itself.
+  show: r
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Verdict: not confirmed
+- t: Two minutes
+  b: If KFL had filled every truck, thousands of leones would have been tied up for nothing. Checking took two minutes.
+  show:
+  - m
+  - r
+  ok: r!1
+  bad: m!2
+  m:
+    Time: 2 minutes
+try:
+- q: A photo shows a collapsed bridge 'today'. How do you check it?
+  a:
+  - Zoom in
+  - Reverse image search
+  c: 1
+  w: It shows where and when the picture appeared before.
+- q: The story is true but three years old. What is the right verdict?
+  a:
+  - Confirmed
+  - 'False'
+  - Missing context
+  c: 2
+  w: True facts at the wrong time still mislead.

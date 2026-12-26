@@ -1,10 +1,116 @@
-kind: step-through
-budget_kb: 150
+title: One login, five log sources
+sub: Ama signs in at 08:01. Two computers write it down in five events. Then read the same events at 01:12, when it is not Ama.
+learn:
+- Which machine writes which event
+- What the logon types mean
+- What failure codes tell you
+- How a story appears from numbers
+nodes:
+  ama: person Ama
+  pc: laptop her laptop
+  dc: server domain controller
+  fs: folder file server
+  att: attacker 198.51.100.23
+links:
+- - ama
+  - pc
+- - pc
+  - dc
+- - pc
+  - fs
+- - att
+  - dc
 steps:
-  - {en: "Ama logs on in Accra: 4768 and 4769 on the domain controller."}
-  - {en: "Her laptop: 4624 logon type 2 and Sysmon process events."}
-  - {en: "She opens the file share: 4624 type 3 on the file server."}
-  - {en: "VPN gateway log: session from her home IP."}
-  - {en: "All five lined up on one timeline."}
-text_alternative: true
-status: to-build
+- t: 08:01. She types her password
+  b: 'The laptop asks the domain controller for a ticket. The controller writes 4768: Ama asked for a ticket, from this address.'
+  go:
+  - pc
+  - dc
+  - 4768 ticket request
+  'on': dc
+  m:
+    Event: '4768'
+    Written by: domain controller
+- t: The laptop opens
+  b: 'Now the laptop itself writes 4624, type 2: someone is sitting at the keyboard. If you collect only from the controller, you never see this one.'
+  go:
+  - ama
+  - pc
+  - 4624 type 2
+  - ok
+  ok: pc
+  m:
+    Event: 4624 type 2
+    Written by: the laptop
+- t: She opens the file share
+  b: 'First a ticket for the server: 4769 on the controller. Then 4624 type 3, over the network, on the file server. Four events so far on three machines.'
+  go:
+  - - pc
+    - dc
+    - '4769'
+  - - pc
+    - fs
+    - 4624 type 3
+    - ok
+  ok: fs
+  m:
+    Type 2: keyboard
+    Type 3: network
+    Type 10: remote desktop
+- t: If she were an administrator
+  b: '4672 follows at once: special privileges. For Ama from finance it must never appear. Learn what is normal for each account.'
+  'on': pc
+  m:
+    Event: '4672'
+    For Ama: a warning sign
+- t: 01:12. Somebody else
+  b: '1,340 times 4625 from one address, 1,200 different names. Code 0xC0000064: this user does not exist. He is guessing names.'
+  go:
+  - att
+  - dc
+  - 1,340 × 4625
+  bad: dc
+  m:
+    SubStatus: '0xC0000064'
+    Means: no such user
+- t: 01:21. Now real names
+  b: '214 names, one try each, code 0xC000006A: wrong password. One password against many accounts is spraying. No account is locked, because each fails only once.'
+  go:
+  - att
+  - dc
+  - 214 × 4625
+  bad: dc
+  m:
+    SubStatus: '0xC000006A'
+    Means: wrong password
+- t: 01:24:51. One fits
+  b: '4624 for t.adeyemi from the same address. Then 4720: a new account. 4732: into the administrators. 1102: log cleared. The last one is written even while the log is being emptied.'
+  go:
+  - att
+  - dc
+  - 4624, 4720, 4732, 1102
+  bad:
+  - dc
+  - fs
+  m:
+    Verdict: P1
+    Sequence: in, stay, rise, hide
+try:
+- q: You see 4624 type 10 at 03:00 for an accountant. What is it?
+  a:
+  - She unlocked her laptop
+  - Somebody signed in by remote desktop
+  c: 1
+  w: Type 10 is RemoteInteractive. Look at the source address.
+- q: Which machine do you ask whether somebody sat at a laptop's keyboard?
+  a:
+  - The domain controller
+  - The laptop
+  c: 1
+  w: 4624 type 2 is written where the logon happens.
+- q: 50 failures for a single account in one minute. Is that spraying?
+  a:
+  - 'Yes'
+  - No, brute force against one account
+  c: 1
+  w: Spraying is many accounts with few tries each.

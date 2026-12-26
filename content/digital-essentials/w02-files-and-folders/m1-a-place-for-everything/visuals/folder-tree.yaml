@@ -1,8 +1,107 @@
-kind: linked-views
-budget_kb: 120
-views:
-  - {id: tree, en: "Folder tree", fr: "Arborescence"}
-  - {id: path, en: "Path bar (Windows and Ubuntu)", fr: "Barre de chemin (Windows et Ubuntu)"}
-behaviour: {en: "Clicking a folder in the tree builds its path one segment at a time in both styles; typing a path highlights the folder.", fr: "Cliquer sur un dossier construit son chemin segment par segment dans les deux styles ; saisir un chemin surligne le dossier."}
-text_alternative: true
-status: to-build
+title: From the folder tree to the path
+sub: Every file has an address. Walk to one invoice and watch its address grow.
+learn:
+- What a path is
+- How Windows and Linux write it
+- Which names sort themselves
+- What delete really does
+cols: 3
+nodes:
+  c: 'disk C:'
+  users: folder Users
+  ami: folder aminata
+  docs: folder Documents
+  kfl: folder KFL
+  inv: folder Invoices
+  file: doc the invoice
+  bin: box Recycle Bin
+links:
+- - c
+  - users
+- - users
+  - ami
+- - ami
+  - docs
+- - docs
+  - kfl
+- - kfl
+  - inv
+- - inv
+  - file
+steps:
+- t: Begin at the top
+  b: 'C: is the drive. Inside it is a folder for users, and in there one for each person.'
+  'on':
+  - c
+  - users
+  go:
+  - c
+  - users
+  m:
+    Path: C:\Users
+- t: Into your own space
+  b: aminata is the account, and Documents belongs to her. Other people on this laptop cannot see it.
+  'on':
+  - ami
+  - docs
+  go:
+  - - users
+    - ami
+  - - ami
+    - docs
+  m:
+    Path: C:\Users\aminata\Documents
+- t: Folders that say what is inside
+  b: KFL, then Invoices. Two or three levels are enough. Deeper than that, nobody looks.
+  'on':
+  - kfl
+  - inv
+  go:
+  - - docs
+    - kfl
+  - - kfl
+    - inv
+  m:
+    Path: '...\Documents\KFL\Invoices'
+- t: The file
+  b: The path now names exactly one file in the whole computer. You can paste it into File Explorer or send it to a colleague.
+  ok: file
+  go:
+  - inv
+  - file
+  m:
+    File: 2027-01-14_invoice_sierra-cement.pdf
+- t: The same in Linux
+  b: No drive letter, and the slash leans the other way, as it does on the web. The idea is the same.
+  ok: file
+  m:
+    Path: /home/aminata/Documents/KFL/Invoices
+- t: A name that sorts itself
+  b: Date first, as year-month-day. Then what, then who. Small letters, no spaces, no 'final-new-2'. A list of 500 invoices is now in order by itself.
+  'on': file
+  m:
+    Rule: date_what_who.ext
+    Extension: .pdf
+- t: Deleted?
+  b: It is lying in the Recycle Bin and anyone can bring it back. Good after a mistake, bad for a file with salaries on a shared computer.
+  go:
+  - file
+  - bin
+  - delete
+  bad: bin
+  m:
+    Gone?: not until the bin is emptied
+try:
+- q: Which name sorts correctly by date?
+  a:
+  - 14-01-2027 invoice.pdf
+  - 2027-01-14_invoice.pdf
+  - invoice Jan 14.pdf
+  c: 1
+  w: 'Year, month, day: alphabetical order is then also the order in time.'
+- q: A file is called invoice.pdf.exe. What is it?
+  a:
+  - A PDF
+  - A program
+  c: 1
+  w: Only the last part counts. Show file extensions, or you will only see invoice.pdf.

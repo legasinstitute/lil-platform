@@ -29,7 +29,7 @@ Use everything from U1 to U8:
 
 Security first: a suspicious email reaching many staff is a P1 security incident for the SOC; a lost phone needs a lock and wipe at once (U7); a leaver's account is disabled today (U6).
 
-**Visual:** the board "A week on the desk" shows the queue sorted by priority with owners and escalations.
+**Interactive:** A week on the desk. Ama is in Lagos and fifteen tickets are waiting. Sort first and then work.
 
 ## Watch it done
 

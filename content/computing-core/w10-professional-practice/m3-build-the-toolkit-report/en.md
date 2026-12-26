@@ -41,7 +41,7 @@ Write `kfl-daily` (Python, run by cron or Task Scheduler) that, for a given date
 
 **Work in increments**: one section per pull request. Commit early and often.
 
-**Visual:** the step-through "From five sources to one page" shows the data flowing from database, logs, API, network checks and disk into the single report.
+**Interactive:** From five sources to one page. Before eight every morning, one program collects from five places and gives Mariama one page.
 
 ## Watch it done
 

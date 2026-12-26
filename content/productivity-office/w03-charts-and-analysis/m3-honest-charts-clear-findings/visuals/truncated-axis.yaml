@@ -1,8 +1,80 @@
-kind: before-after
-budget_kb: 100
+title: The truncated axis
+sub: Same two numbers, two pictures. In one of them business has doubled.
+learn:
+- How a cut-off axis exaggerates
+- Which other tricks to recognise
+- What a finding needs
+- How to keep facts and advice apart
+docs:
+  f:
+    title: Findings
+    lines:
+    - 'Weak: Fees were good.'
+    - 'Strong: Freetown-Makeni earned Le 57,776, 22% of all fees and the most of any route.'
+    - 'Recommendation: add a second truck on Fridays.'
 steps:
-  - {en: "Axis from Le 190,000: huge rise"}
-  - {en: "Axis from zero: small rise"}
-  - {en: "Same data"}
-text_alternative: true
-status: to-build
+- t: Business is booming?
+  b: The February bar is twice as long as the January one. Somebody will order trucks because of this picture.
+  bars:
+    January: 7.6
+    February: 15.2
+  bt: Fees. The axis starts at Le 250,000
+  bad: February
+  m:
+    You see: +100%
+- t: Look at the axis
+  b: It starts at 250,000. You see only the tops of the bars. The real numbers are 257,600 and 265,200.
+  bars:
+    January: 7.6
+    February: 15.2
+  bt: Fees. The axis starts at Le 250,000
+  bad:
+  - January
+  - February
+  m:
+    January: 257,600
+    February: 265,200
+- t: From zero
+  b: Now the length of the bar is the size of the number. An increase of 3 percent. Good, but no reason to buy trucks.
+  bars:
+    January: 257.6
+    February: 265.2
+  bt: Fees, Le thousand, from 0
+  ok:
+  - January
+  - February
+  m:
+    You see: +3%
+    'True': +3%
+- t: Other tricks
+  b: 3D makes the front slice larger. Two axes in one chart can prove anything. And a chart that begins in the best month hides the year.
+  m:
+    Ask: which axis, which period, which scale?
+- t: Write a finding
+  b: 'A number, a comparison and what it means. Fees were good says nothing. Freetown-Makeni, 57,776, 22 percent, the most of any route: that can be checked.'
+  show: f
+  bad: 1
+  ok: 2
+  m:
+    Needs: number, comparison, meaning
+- t: Fact and advice
+  b: What the data shows and what you think should be done stand in separate places. Then people can accept the first and argue about the second.
+  show: f
+  ok: 2
+  'on': 3
+  m:
+    Fact: line 2
+    Advice: line 3
+try:
+- q: May a line chart start above zero?
+  a:
+  - Never
+  - Yes, if the axis is clearly labelled
+  c: 1
+  w: In a line you read the slope and not the length. Say plainly where the axis starts.
+- q: Which finding is strongest?
+  a:
+  - Many deliveries were late
+  - 44 of 240 deliveries were late, 18%
+  c: 1
+  w: It has the count and the share.

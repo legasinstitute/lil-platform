@@ -1,10 +1,130 @@
-kind: step-through
-budget_kb: 100
+title: From incidents to root cause
+sub: Eleven tickets say 'restarted'. Sort them and one cause remains.
+learn:
+- How a problem differs from an incident
+- How to find the pattern
+- How to prove a cause
+- What goes into the record
+tables:
+  i:
+    title: Restarts in March
+    cols:
+    - Date
+    - PC
+    - Model
+    - Room
+    - Time
+    rows:
+    - - 3 Mar
+      - DSP-01
+      - DT300
+      - Dispatch
+      - '15:10'
+    - - 4 Mar
+      - DSP-03
+      - DT300
+      - Dispatch
+      - '14:40'
+    - - 9 Mar
+      - DSP-02
+      - DT300
+      - Dispatch
+      - '16:20'
+    - - 11 Mar
+      - DSP-01
+      - DT300
+      - Dispatch
+      - '15:35'
+    - - '...'
+      - 7 more
+      - DT300
+      - Dispatch
+      - 14:00 to 16:59
+docs:
+  p:
+    title: Problem record
+    lines:
+    - 'Summary: DT300 PCs in Dispatch restart in the afternoon.'
+    - 'Affected: 3 PCs, 11 incidents since 1 March'
+    - 'Root cause: overheating. Air conditioner broken since 26 February.'
+    - 'Workaround: side panels cleaned, two fans in the room'
+    - 'Permanent fix: repair the air conditioner. Owner: facilities, by 15 April'
 steps:
-  - {en: "Filter 'restarted'"}
-  - {en: "All KFL-DT300, Dispatch"}
-  - {en: "Times: 14:00-17:00"}
-  - {en: "Temperatures rise to 93 C"}
-  - {en: "Root cause: heat"}
-text_alternative: true
-status: to-build
+- t: Eleven repairs
+  b: Each time somebody restarted the PC and closed the ticket. Eleven incidents solved and nothing solved.
+  show: i
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Incidents: '11'
+    Problems recorded: '0'
+- t: What do they share?
+  b: Sort by each column in turn. One model, one room, never before 14:00. What is the same in every row is a clue.
+  show: i
+  'on':
+  - C
+  - D
+  - E
+  m:
+    Same model: 11 of 11
+    Same room: 11 of 11
+- t: Compare with other data
+  b: The room thermometer. As the day gets warmer, so does the processor. Above 90 degrees the PCs switch off to protect themselves.
+  show: i
+  'on': E
+  bars:
+    08:00: 61
+    '12:00': 79
+    '16:00': 93
+  bt: CPU temperature, °C
+  bad: '16:00'
+  m:
+    Limit: about 90 °C
+- t: Is it really the cause?
+  b: The same model in the Accra front office has no restarts, and it is cool there. So it is the room and not the model. That comparison is worth more than ten more tickets.
+  show: i
+  'on': D
+  bars:
+    Dispatch: 11
+    Front office, same model: 0
+  bt: Restarts in March
+  ok: Front office, same model
+  bad: Dispatch
+  m:
+    Cause: heat in the room
+- t: Write the record
+  b: Cause with evidence, a workaround for today, a permanent fix with owner and date. Repeat until the date has passed and check.
+  show: p
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Problem: recorded, with an owner
+- t: Now a known error
+  b: Cause and workaround are known. Link it in the KB. The next ticket takes two minutes and is counted with the others.
+  show: p
+  ok:
+  - 3
+  - 4
+  m:
+    Next incident: 2 minutes
+try:
+- q: The user can work again. Which one is over?
+  a:
+  - The incident
+  - The problem
+  c: 0
+  w: The problem ends when it no longer comes back.
+- q: Which is a permanent fix?
+  a:
+  - Restart the PC at noon
+  - Repair the air conditioner
+  c: 1
+  w: The first only makes it easier to live with. That is a workaround.

@@ -45,7 +45,7 @@ Windows writes security-relevant actions to the **Security** event log when audi
 
 **Think in stories:** who (account), from where (IP, workstation), how (logon type, process), what next (privileges, new accounts, group changes, log clearing).
 
-**Visual:** the step-through "One login, five log sources" follows Ama Owusu logging on to her laptop in Accra and opening the file share: you see the 4768/4769 on the domain controller, 4624 type 2 on the laptop, 4624 type 3 on the file server, the Sysmon process events, and the VPN log, side by side.
+**Interactive:** One login, five log sources. Ama signs in at 08:01. Two computers write it down in five events. Then read the same events at 01:12, when it is not Ama.
 
 ## Watch it done
 

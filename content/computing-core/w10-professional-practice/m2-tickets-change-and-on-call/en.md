@@ -43,7 +43,7 @@ Standard, low-risk changes can be pre-approved; emergency changes are recorded a
 5. **Escalate** when beyond your knowledge or authority, or when time limits pass.
 6. **Close** with a **blameless post-incident review**: timeline, cause, what went well, what to improve, actions with owners.
 
-**Visual:** the step-through "2 am: the sync fails" follows an incident from alert to review with the messages sent at each stage.
+**Interactive:** 2 am: the sync fails. You are on call and the phone rings. Follow the night from alert to review.
 
 ## Watch it done
 

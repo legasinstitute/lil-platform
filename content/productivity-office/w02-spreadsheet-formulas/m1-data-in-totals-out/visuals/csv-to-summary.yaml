@@ -1,10 +1,121 @@
-kind: step-through
-budget_kb: 100
+title: From CSV to summary
+sub: 240 deliveries arrive as plain text. Four formulas turn them into a report.
+learn:
+- What a CSV file is
+- What to check when you import
+- Why data and results are kept apart
+- How to check a formula
+docs:
+  c:
+    title: deliveries-jan.csv
+    mono: true
+    lines:
+    - date,route,driver,parcels,weight_kg,fee_le,status
+    - 2027-01-02,Freetown-Bo,I. Jalloh,12,48.5,1212.50,late
+    - 2027-01-02,Freetown-Makeni,A. Kargbo,8,22.0,396.00,delivered
+    - '... 238 more rows'
+tables:
+  d:
+    title: Sheet Data
+    cols:
+    - date
+    - parcels
+    - fee_le
+    - status
+    rows:
+    - - '2027-01-02'
+      - 12
+      - 1212.5
+      - late
+    - - '2027-01-02'
+      - 8
+      - 396
+      - delivered
+    - - '...'
+      - '...'
+      - '...'
+      - '...'
+  s:
+    title: Sheet Summary
+    cols:
+    - What
+    - Formula
+    - Result
+    rows:
+    - - Deliveries
+      - =COUNT(Data.D2:D241)
+      - 240
+    - - Total fees
+      - =SUM(Data.F2:F241)
+      - 257,571.40
+    - - Late
+      - =COUNTIF(Data.G2:G241;"late")
+      - 44
 steps:
-  - {en: "Text Import: comma, UTF-8"}
-  - {en: "Data sheet: 240 rows"}
-  - {en: "Summary labels"}
-  - {en: "Formulas"}
-  - {en: "Status bar check"}
-text_alternative: true
-status: to-build
+- t: Plain text
+  b: Each line is a row and commas separate the columns. Every system can write this and every spreadsheet can read it.
+  show: c
+  'on': 1
+  m:
+    Rows: 240 and a header
+- t: Look at the preview
+  b: Choose comma and UTF-8. If all is in one column, the separator is wrong. If letters look strange, it is the character set.
+  show:
+  - c
+  - d
+  'on': d!A
+  m:
+    Separator: comma
+    Characters: UTF-8
+- t: Do not touch the data
+  b: One row for each delivery, one column for each fact, no blank rows and no totals in between. Name the sheet Data and never type in it again.
+  show: d
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Sheet: Data
+- t: Results on their own sheet
+  b: Summary refers to Data. New data in February? Replace the rows and the results follow.
+  show:
+  - d
+  - s
+  'on':
+  - s!B
+  m:
+    LibreOffice: Data.F2
+    Excel: Data!F2
+- t: Count with a condition
+  b: COUNTIF goes through the status column and counts each late. The text stands in quotation marks. The separator is ; here and usually , in Excel.
+  show:
+  - d
+  - s
+  ok:
+  - s!3
+  - d!1
+  m:
+    Late: 44 of 240
+- t: Trust it only after a check
+  b: Click on the column header F and read Sum in the status bar. The same number? Then your range has not left out the last row.
+  show: s
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Status bar: 257,571.40
+    Formula: 257,571.40
+try:
+- q: Your SUM is smaller than the sum in the status bar. What is likely?
+  a:
+  - The range ends too early
+  - The status bar is wrong
+  c: 0
+  w: F2:F240 instead of F241 loses one delivery and no message appears.
+- q: Where do you put the total?
+  a:
+  - In a row below the data
+  - On the Summary sheet
+  c: 1
+  w: A total inside the data is counted as another delivery later on.

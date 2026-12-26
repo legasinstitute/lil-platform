@@ -1,7 +1,142 @@
-kind: three-d
-tool: threejs
-budget_kb: 700
-objects: [uplink, zeek-sensor, laptops, servers, internet]
-flows: animated, thickness=bytes, colour=protocol
-text_alternative: true
-status: to-build
+title: One flow, four logs
+sub: Zeek stands at the exit in Nairobi and writes a diary. Not what was said, but who spoke with whom, when and how much.
+learn:
+- Where the sensor stands
+- How the uid connects the logs
+- What the bytes tell you
+- Which questions Zeek answers well
+nodes:
+  lap: laptop 10.40.12.33
+  srv: server file server
+  zeek: search Zeek sensor
+  fw: shield firewall
+  m365: cloud Microsoft 365
+  odd: globe 198.51.100.199
+links:
+- - lap
+  - srv
+- - lap
+  - zeek
+- - zeek
+  - fw
+- - fw
+  - m365
+- - fw
+  - odd
+tables:
+  c:
+    title: conn.log
+    cols:
+    - uid
+    - id.orig_h
+    - id.resp_h
+    - port
+    - service
+    - orig_bytes
+    - resp_bytes
+    - state
+    rows:
+    - - CaX1
+      - 10.40.12.33
+      - m365
+      - 443
+      - ssl
+      - 12 KB
+      - 840 KB
+      - SF
+    - - CbY2
+      - 10.40.12.33
+      - 198.51.100.199
+      - 443
+      - ssl
+      - 2.1 GB
+      - 3 MB
+      - SF
+    - - CcZ3
+      - 10.40.9.8
+      - 10.40.1.5
+      - 445
+      - '-'
+      - 0
+      - 0
+      - S0
+steps:
+- t: It listens and changes nothing
+  b: A copy of the traffic at the exit goes to the sensor. What stays inside the building it does not see. Laptop to file server is invisible here.
+  go:
+  - lap
+  - srv
+  - not seen
+  'on': zeek
+  bad: srv
+  m:
+    Sees: traffic to outside
+    Does not see: inside
+- t: One connection is one line
+  b: Who called (orig), who answered (resp), port, service, bytes each way, and how it ended. 410,000 lines on one day.
+  go:
+  - - lap
+    - zeek
+  - - zeek
+    - fw
+  - - fw
+    - m365
+  ok: c!1
+  m:
+    Lines a day: 410,000
+- t: The uid is the thread
+  b: CaX1 stands in conn.log, in dns.log and in ssl.log. With it you collect everything about one connection.
+  'on': c!A
+  m:
+    uid: CaX1
+    Also in: ssl.log, http.log
+- t: Read the direction of the bytes
+  b: 'Normally we download: little out and much in. In the second line 2.1 gigabytes go out and 3 megabytes come in.'
+  go:
+  - - lap
+    - zeek
+  - - zeek
+    - fw
+  - - fw
+    - odd
+    - 2.1 GB out
+  bad:
+  - odd
+  - c!2
+  m:
+    Out: 2.1 GB
+    In: 3 MB
+- t: How did it end?
+  b: 'SF: normal. S0: asked and got no answer. Many S0 from one device to many addresses is somebody going from door to door.'
+  'on': c!3
+  m:
+    SF: normal
+    S0: no answer
+    REJ: refused
+- t: Look for the rare ones
+  b: Destinations that only one device in the whole office talks to. 37 out of 410,000 lines. Now a person can read them.
+  bad:
+  - odd
+  - c!2
+  m:
+    Rare destinations: '37'
+- t: Encrypted, and still useful
+  b: Zeek does not see the content. But who, when, how often, how much and to which name is usually enough to know where to look next.
+  ok: zeek
+  bad: odd
+  m:
+    Hidden: content
+    Visible: who, when, how much
+try:
+- q: A server that never talks to the internet sends 40 GB at 02:00. Which field shows it?
+  a:
+  - conn_state
+  - orig_bytes
+  c: 1
+  w: Bytes from the one who opened the connection.
+- q: Does Zeek see a laptop that infects its neighbour in the same office?
+  a:
+  - Always
+  - Only if the sensor stands on the way
+  c: 1
+  w: Know what your sensor cannot see.

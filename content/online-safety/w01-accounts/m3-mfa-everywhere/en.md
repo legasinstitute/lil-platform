@@ -39,7 +39,7 @@ A stolen password alone is then not enough. This is the single highest-value thi
 
 **Your phone number is also an account.** Ask your mobile operator to add a SIM PIN or port-out protection where available, and set a SIM PIN on the phone itself.
 
-**Visual:** the step-through "Password stolen: with and without MFA" shows the same phishing attack succeed against password-only and fail against an authenticator app and a passkey.
+**Interactive:** Password stolen: with and without a second factor. The same theft, four times. Only the second step changes.
 
 ## Watch it done
 

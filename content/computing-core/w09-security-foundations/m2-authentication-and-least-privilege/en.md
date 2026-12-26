@@ -54,7 +54,7 @@ Get-LocalGroupMember Administrators
 Disable-LocalUser -Name temp
 ```
 
-**Visual:** the interactive "Roles matrix" lets you assign permissions to roles and people to roles, then highlights anyone who can both create and approve payments.
+**Interactive:** The roles matrix. Permissions go to roles and people go into roles. Find the person who can pay themselves.
 
 ## Watch it done
 

@@ -35,7 +35,7 @@ Avoid: text-speak ("ur", "bc"), blame ("don't do it again"), unexplained jargon 
 
 **Outage updates** (many users): short, regular, honest. "Internet is slow for the whole office. We are working with the provider. Next update at 10:30." Then give that update even if nothing changed.
 
-**Visual:** the before-after "A reply that works" shows R1 rewritten with the six parts labelled.
+**Interactive:** A reply that works. The printer in finance is broken. Rewrite the answer until Efua can work again.
 
 ## Watch it done
 

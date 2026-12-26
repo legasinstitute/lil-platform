@@ -48,7 +48,7 @@ Keep the **raw file untouched**; write a clean file and a **cleaning log** of ev
 
 **pandas** is the standard data-analysis library and is worth learning later; the `csv` module teaches you what is really in the file and needs no installation.
 
-**Visual:** the step-through "Ten messy rows" shows each cleaning rule applied to a small sample, with the changed cells highlighted.
+**Interactive:** Messy rows become clean rows. Six real rows from an export. Apply one rule at a time and write down what you changed.
 
 ## Watch it done
 

@@ -1,10 +1,98 @@
-kind: step-through
-budget_kb: 100
+title: '2 am: the sync fails'
+sub: You are on call and the phone rings. Follow the night from alert to review.
+learn:
+- What to do in the first five minutes
+- How to write a status message
+- Why you restore before you explain
+- What a blameless review contains
+nodes:
+  al: bell alert
+  you: person you, on call
+  sync: server courier sync
+  team: team people affected
+  lead: staff Kwame
+  rev: doc review
+cols: 3
 steps:
-  - {en: "02:05 alert: courier sync failing."}
-  - {en: "02:08 acknowledged; triage: deliveries not updating."}
-  - {en: "02:12 status message to Kwame and dispatch."}
-  - {en: "02:30 mitigated: restarted with previous token."}
-  - {en: "Next day: blameless review, actions owned."}
-text_alternative: true
-status: to-build
+- t: 02:07 Acknowledge
+  b: Press the button that says I have it. Otherwise the system calls the next person, or two people work against each other.
+  go:
+  - al
+  - you
+  - sync failed
+  m:
+    Time: 02:07
+    Status: acknowledged
+- t: 02:12 Triage
+  b: What is broken, for whom, and is it getting worse? No new scans since 01:50. Labels for the 06:00 trucks depend on it.
+  go:
+  - you
+  - sync
+  - look
+  bad: sync
+  m:
+    Affected: morning labels
+    Deadline: 06:00
+    Priority: P2
+- t: 02:15 Tell people
+  b: Say what you know, what you do and when you write again. Investigating courier sync failure since 01:50. Labels may be late. Next update 02:45.
+  go:
+  - you
+  - team
+  - next update 02:45
+  - ok
+  m:
+    Contains: impact, action, next time
+    Leaves out: guesses and blame
+- t: 02:30 Restore first
+  b: The log shows a full disk. You move old logs to another drive and restart the service. Scans flow again. Why the disk filled can wait until morning.
+  ok: sync
+  go:
+  - you
+  - sync
+  - free space, restart
+  - ok
+  m:
+    Fix now: free the disk
+    Find out later: why it filled
+- t: When to call for help
+  b: 'Decide this before you need it: after 30 minutes without progress, or for anything outside your authority. Waking Kwame is not a failure.'
+  go:
+  - you
+  - lead
+  - I need help
+  m:
+    Escalate after: 30 minutes
+    Or when: it needs his approval
+- t: 02:50 Close
+  b: 'Test it as a user would: print one label. Tell everyone that it works, and write down the times while you remember them.'
+  ok:
+  - sync
+  - team
+  go:
+  - you
+  - team
+  - resolved
+  - ok
+  m:
+    Down for: 60 minutes
+    Checked by: printing a label
+- t: The next day
+  b: 'The review asks what let this happen and not who did it. Log rotation was never set up. Action: turn it on, and warn at 80% disk. Each action has a name and a date.'
+  'on': rev
+  m:
+    Cause: no log rotation
+    Action: warn at 80%, by Friday
+try:
+- q: You have no idea of the cause yet. Do you send a message?
+  a:
+  - No, wait until you know
+  - 'Yes: the impact and when you will write again'
+  c: 1
+  w: People can plan around bad news. They cannot plan around silence.
+- q: A restart fixes it. What is lost if you do it too early?
+  a:
+  - Nothing
+  - Evidence of the cause
+  c: 1
+  w: Save the log and the disk usage first. It takes one minute.

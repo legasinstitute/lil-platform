@@ -37,7 +37,7 @@ Unix tools each do one job well; a **pipe** `|` sends one command's output into 
 
 **Regular expressions** in brief: `.` any character, `*` repeat, `[0-9]+` one or more digits (with `-E`), `^` start of line, `$` end.
 
-**Visual:** the step-through "How a pipe passes data" shows 8 log lines flowing through `grep`, `cut`, `sort` and `uniq -c`, with the data shrinking at each stage.
+**Interactive:** How a pipe passes data. Eight log lines go in and one answer comes out. Watch the data shrink at every stage.
 
 ## Watch it done
 

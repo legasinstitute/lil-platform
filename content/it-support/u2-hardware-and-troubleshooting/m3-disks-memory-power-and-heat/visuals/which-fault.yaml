@@ -1,12 +1,85 @@
-kind: decision-diagram
-budget_kb: 100
+title: Which fault?
+sub: Five PCs, five symptoms. Collect the evidence before you order a part.
+learn:
+- Which symptom points where
+- What evidence proves it
+- What comes first with a dying disk
+- Which cause is checked first
+tables:
+  f:
+    title: Symptom and evidence
+    cols:
+    - What the user says
+    - Suspect
+    - Evidence
+    - First action
+    rows:
+    - - It freezes when I save, and it clicks
+      - disk
+      - 'SMART: 1,520 reallocated sectors'
+      - copy the data today
+    - - Different programs crash at random
+      - memory
+      - 'MemTest86: errors'
+      - test one module at a time
+    - - It goes off when I plug in the scanner
+      - power supply
+      - 340 W load on 300 W
+      - a larger supply
+    - - It gets slow every afternoon
+      - heat
+      - CPU at 96 °C, fan stopped
+      - clean and replace the fan
+    - - The screen flickers since Tuesday
+      - driver
+      - Event 4101 since the update
+      - roll the driver back
 steps:
-  - {en: "Slow and freezing: SMART"}
-  - {en: "Random crashes: memory test"}
-  - {en: "Off under load: PSU watts"}
-  - {en: "Off after time: temperatures"}
-  - {en: "After update: driver history"}
-  - {en: "Cannot save: disk space"}
-  - {en: "No signal: cables"}
-text_alternative: true
-status: to-build
+- t: Look at the cables first
+  b: Is it plugged in, is it firmly in, does the lamp glow? It takes ten seconds and is the answer surprisingly often.
+  m:
+    Always first: cables and power
+- t: Clicks and freezes
+  b: 'SMART is the diary of the disk. 1,520 reallocated sectors: it is running out of spare places. Copy the data today. Every test costs it time.'
+  bad: 1
+  m:
+    Suspect: disk
+    First: save the data
+- t: Never the same crash twice
+  b: 'If Word, the browser and Windows take turns at crashing, they have one thing in common: memory. Take out one module and test the other.'
+  'on': 2
+  m:
+    Suspect: memory
+- t: It dies under load
+  b: Add up what the parts need. 340 watts from a supply of 300 does not work. A UPS also protects from the power cuts we all know.
+  'on': 3
+  m:
+    Suspect: power supply
+- t: It depends on the time of day
+  b: Fast in the morning, slow at 15:00. Read the temperature. Above 90 degrees the processor slows itself down.
+  'on': 4
+  m:
+    Suspect: heat
+- t: It began on a certain day
+  b: Tuesday. What was installed on Tuesday? Update history and event log give the answer. Go back to the old driver.
+  'on': 5
+  m:
+    Suspect: driver
+- t: Evidence before parts
+  b: Without the third column you are guessing. With it you can explain to Mariama why this part is worth the money.
+  ok: C
+  m:
+    Rule: no order without evidence
+try:
+- q: SMART says FAILING_NOW. The user wants to finish a report first. What do you do?
+  a:
+  - Let him finish
+  - Copy the data now
+  c: 1
+  w: The next hour may be its last.
+- q: A new PC crashes in different programs each time. What do you test?
+  a:
+  - The screen
+  - The memory
+  c: 1
+  w: Random crashes in changing places point to memory.

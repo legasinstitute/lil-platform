@@ -1,10 +1,93 @@
-kind: annotated-example
-budget_kb: 100
+title: Anatomy of a query
+sub: The five highest fees in Lagos. Five lines, and the database does not read them in the order you wrote them.
+learn:
+- What each clause does
+- In which order they run
+- How to write text and dates
+- How to find missing values
+docs:
+  s:
+    title: Query
+    mono: true
+    lines:
+    - SELECT delivery_id, office, fee_usd
+    - FROM deliveries
+    - WHERE office = 'Lagos' AND status = 'delivered'
+    - ORDER BY fee_usd DESC, delivery_id
+    - LIMIT 5;
+max: 3000
 steps:
-  - {en: "SELECT"}
-  - {en: "FROM"}
-  - {en: "WHERE"}
-  - {en: "ORDER BY"}
-  - {en: "LIMIT"}
-text_alternative: true
-status: to-build
+- t: 'FROM: which table?'
+  b: The database begins here, though it is your second line. 3,000 rows with all their columns.
+  'on': 2
+  bars:
+    FROM: 3000
+  bt: Rows left
+  m:
+    Runs: 1st
+- t: 'WHERE: which rows?'
+  b: 'Each row is asked: is the office Lagos and was it delivered? Text stands in single quotes. 736 say yes.'
+  'on': 3
+  bars:
+    FROM: 3000
+    WHERE: 736
+  bt: Rows left
+  m:
+    Runs: 2nd
+- t: 'SELECT: which columns?'
+  b: Three of 13. Because this comes later, WHERE may also use columns that you do not show.
+  'on': 1
+  bars:
+    FROM: 3000
+    WHERE: 736
+    SELECT: 736
+  bt: Rows left
+  m:
+    Runs: 3rd
+- t: 'ORDER BY: in which order?'
+  b: Highest fee first. The second column decides when two are equal. Without it, the result may be different tomorrow.
+  'on': 4
+  bars:
+    FROM: 3000
+    WHERE: 736
+    SELECT: 736
+    ORDER BY: 736
+  bt: Rows left
+  m:
+    Runs: 4th
+- t: 'LIMIT: how many?'
+  b: The first five. Without ORDER BY these would be any five and not the highest.
+  ok: 5
+  bars:
+    FROM: 3000
+    WHERE: 736
+    ORDER BY: 736
+    LIMIT: 5
+  bt: Rows left
+  m:
+    Runs: last
+- t: Dates
+  b: date BETWEEN '2027-03-01' AND '2027-03-31'. This works because year, month and day stand in this order. 31/03/2027 would be sorted wrongly.
+  'on': 3
+  m:
+    Format: YYYY-MM-DD
+- t: Nothing is not equal to anything
+  b: rating = NULL never finds a row, not even one that is empty. Write rating IS NULL. No error tells you.
+  bad: 3
+  m:
+    Wrong: = NULL
+    Right: IS NULL
+try:
+- q: You want the 10 cheapest. What do you write?
+  a:
+  - LIMIT 10
+  - ORDER BY fee_usd LIMIT 10
+  - ORDER BY fee_usd DESC LIMIT 10
+  c: 1
+  w: Ascending is the default, so the smallest come first.
+- q: WHERE office = Lagos gives an error. Why?
+  a:
+  - The quotes are missing
+  - Lagos is not in the table
+  c: 0
+  w: Without quotes the database looks for a column called Lagos.

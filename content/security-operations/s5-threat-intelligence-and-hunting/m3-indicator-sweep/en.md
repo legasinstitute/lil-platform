@@ -37,7 +37,7 @@ FROM read_json_auto('SOC/S5/fleet/proxy.jsonl') p JOIN ioc ON p.domain = ioc.v G
 
 **Shared infrastructure**: an IP that hosts many sites will appear in normal traffic. Look at the **domain** requested: if it is an ordinary site, the hit is benign. This is why the report gave it low confidence.
 
-**Visual:** the chart "30 days of GRAIN TIDE hits" plots each indicator hit per host per day; the shared-hosting IP lights up everywhere, the real hits are two short lines and one long one.
+**Interactive:** 30 days of GRAIN TIDE hits. Four indicators against a month of logs. One lights up everywhere and means nothing. One appears twice and means everything.
 
 ## Watch it done
 

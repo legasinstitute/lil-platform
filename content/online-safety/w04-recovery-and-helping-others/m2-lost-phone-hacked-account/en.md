@@ -43,7 +43,7 @@ Musa's phone was stolen at the market. It had WhatsApp, mobile money, his email 
 - Warn contacts from another channel that messages from the account are not you.
 - After recovery: new password, MFA on, check recovery details, forwarding rules, connected apps (Week 2, Mission 4).
 
-**Visual:** the H5P branching scenario "A colleague's account is hacked: what next?" lets you choose actions and see the consequences, with the best path explained at the end.
+**Interactive:** Lost phone, in the right order. Ibrahim's phone is gone from the taxi. He borrows another. What does he do first, second and third?
 
 ## Watch it done
 

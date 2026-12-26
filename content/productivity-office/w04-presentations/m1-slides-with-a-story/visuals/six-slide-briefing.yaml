@@ -1,11 +1,84 @@
-kind: storyboard
-budget_kb: 100
+title: The six-slide briefing
+sub: Six slides, one decision. Read only the titles and you should already know the story.
+learn:
+- Which sentence you write first
+- What each slide has to do
+- Why titles are statements
+- Where the detail goes
+docs:
+  s:
+    title: The titles
+    lines:
+    - '1  Late deliveries: a proposal for March'
+    - 2  44 of 240 deliveries were late in January
+    - 3  Late deliveries cost us repeat customers
+    - 4  Dispatch by area instead of by driver
+    - 5  The trial costs Le 6,000 and needs one planner
+    - 6  Please approve a trial for March
+  n:
+    title: Notes to slide 2
+    lines:
+    - 'Most were on the long routes: 31 of 44.'
+    - 'Source: deliveries-jan.csv'
+    - 'If asked about rain: 9 of the 44.'
 steps:
-  - {en: "Title"}
-  - {en: "What happened"}
-  - {en: "Why it matters"}
-  - {en: "Recommendation"}
-  - {en: "Cost and risk"}
-  - {en: "Decision needed"}
-text_alternative: true
-status: to-build
+- t: One sentence before anything else
+  b: Late deliveries on the long routes cost us customers. A trial in March could fix it. If you cannot write that sentence, do not open Impress yet.
+  show: s
+  'on': 1
+  m:
+    To remember: 1 sentence
+- t: What happened
+  b: The number and its size. Not late deliveries but 44 of 240 were late. A title that states something can be remembered.
+  show: s
+  'on': 2
+  m:
+    Title: a statement
+- t: Why should they care?
+  b: Lateness is no harm in itself. Losing customers is. Connect the number with money, customers or safety.
+  show: s
+  'on': 3
+  m:
+    Answers: so what?
+- t: One proposal
+  b: Not five options. One, and why. The others are in your notes in case somebody asks.
+  show: s
+  'on': 4
+  m:
+    Answers: what do we do?
+- t: Say the cost yourself
+  b: They will ask anyway. If it comes from you, you look prepared. If it comes from them, you look caught.
+  show: s
+  'on': 5
+  m:
+    Answers: what does it cost?
+- t: Ask for the decision
+  b: Do not end with Thank you or Questions. End with the sentence you need a yes to, and leave it standing there.
+  show: s
+  ok: 6
+  m:
+    Last slide: the request
+- t: The rest goes in the notes
+  b: At most 40 words on a slide, because people read or listen, but not both. What you want to say goes in the notes, which only you can see.
+  show:
+  - s
+  - n
+  ok:
+  - n!1
+  - n!2
+  - n!3
+  m:
+    On the slide: 40 words at most
+try:
+- q: Which slide title is better?
+  a:
+  - Costs
+  - The trial costs Le 6,000
+  c: 1
+  w: It is a statement and it is remembered.
+- q: You have a long table with details. Where does it go?
+  a:
+  - On the slide in small print
+  - In the handout or notes
+  c: 1
+  w: Nobody reads 9 points on a wall.

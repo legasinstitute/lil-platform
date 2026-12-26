@@ -1,9 +1,88 @@
-kind: diagram
-budget_kb: 100
+title: Three kinds of smart software
+sub: A form, a spam filter and a chatbot all look clever. See how each one really decides.
+learn:
+- How rule-based software decides
+- What machine learning learns from
+- What generative AI adds
+- Where a person must stay in charge
+nodes:
+  rule: form a rule
+  past: sheet past examples
+  model: brain a trained model
+  form: check phone number rejected
+  spam: mail marked as spam
+  chat: chat a new reply
+  you: person Fatmata decides
+cols: 4
 steps:
-  - {en: "Rules written by people: if/then."}
-  - {en: "Patterns learned from many examples."}
-  - {en: "New content generated from learned patterns."}
-  - {en: "One KFL example under each."}
-text_alternative: true
-status: to-build
+- t: Somebody wrote the rule
+  b: 'KFL''s order form refuses a phone number that contains letters. A person wrote: if there is a letter, reject. It never learns and never surprises you.'
+  go:
+  - rule
+  - form
+  - if letters then stop
+  m:
+    Kind: rule-based
+    Who decided?: the person who wrote the rule
+- t: The machine found the pattern
+  b: Nobody can write rules for every spam email. So the filter was shown millions of examples, marked spam or not spam, and found the pattern itself.
+  go:
+  - - past
+    - model
+    - millions of emails
+  - - model
+    - spam
+    - 97% spam
+  m:
+    Kind: machine learning
+    Who decided?: a pattern in past data
+- t: The machine writes something new
+  b: Generative AI is also trained on examples, but it produces new text, images or sound. Ask it for a reply and it writes one that never existed.
+  go:
+  - model
+  - chat
+  - new text
+  m:
+    Kind: generative AI
+    Who decided?: likely words
+- t: What it does well
+  b: First drafts, summaries, other ways to say something, ideas, and patterns in large amounts of data. It saves you the empty page.
+  ok: chat
+  m:
+    Good at: drafts, summaries, ideas
+- t: What it does badly
+  b: It cannot be sure of facts. It does not know last week's news or your private information. And it cannot be responsible for anything.
+  bad: chat
+  m:
+    Bad at: facts, recent news, responsibility
+- t: It drafts and you decide
+  b: The more a mistake would cost, the more you check. Whether to dismiss a driver after a complaint is never the machine's decision.
+  ok: you
+  go:
+  - chat
+  - you
+  - a suggestion
+  m:
+    AI: drafts and suggests
+    A person: checks and decides
+try:
+- q: A bank blocks a card after three wrong PINs. Which kind is it?
+  a:
+  - Rule-based
+  - Machine learning
+  - Generative AI
+  c: 0
+  w: A person wrote the rule. Nothing was learned from examples.
+- q: A tool predicts late deliveries from two years of trips. Which kind is it?
+  a:
+  - Rule-based
+  - Machine learning
+  - Generative AI
+  c: 1
+  w: It found patterns in past data and predicts a number. It does not write anything new.
+- q: Which job should never be left to AI alone?
+  a:
+  - A first draft of a notice
+  - Choosing who loses their job
+  c: 1
+  w: It changes a person's life, so a person must decide and be able to explain.

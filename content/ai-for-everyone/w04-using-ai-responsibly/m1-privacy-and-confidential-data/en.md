@@ -36,7 +36,7 @@ When you type into an AI tool, the text is **sent to the provider's computers**.
 
 **Age note**: some AI services require users to be 18 or older. If you are 17, use a service whose terms allow your age, or work only with the course's practice outputs.
 
-**Visual:** the sorting board "OK, remove first, never" places twelve KFL items in the three columns.
+**Interactive:** OK, remove first, never. Everything you paste leaves the building. Sort KFL's documents before you do.
 
 ## Watch it done
 

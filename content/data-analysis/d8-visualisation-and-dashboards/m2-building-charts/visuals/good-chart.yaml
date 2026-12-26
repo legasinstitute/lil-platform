@@ -1,9 +1,130 @@
-kind: annotated-example
-budget_kb: 100
+title: What makes a chart good
+sub: The same four bars five times. Each line of code removes a question the reader would have.
+learn:
+- How to sort and scale
+- Which title works
+- How to use colour
+- How to save it
+unit: '%'
+max: 100
+docs:
+  c:
+    title: Code
+    mono: true
+    lines:
+    - rate = dl.groupby('office')['on_time'].mean() * 100
+    - rate = rate.sort_values()
+    - ax.barh(rate.index, rate.values, color='#1F7A78')
+    - ax.set_xlim(0, 100)
+    - ax.set_xlabel('On-time rate (%)')
+    - ax.set_title('Lagos is on time least often (2026)')
+    - fig.savefig('ontime_by_office.png', dpi=150)
 steps:
-  - {en: "Title states the point"}
-  - {en: "Axis labels and units"}
-  - {en: "Sorted bars"}
-  - {en: "One highlight colour"}
-text_alternative: true
-status: to-build
+- t: What you get for free
+  b: 'In alphabetical order, no unit, no title. The reader has to ask: what is this, and is more better?'
+  show: c
+  'on': 1
+  bars:
+    Accra: 72
+    Freetown: 63
+    Lagos: 55
+    Nairobi: 70
+  bt: on_time
+  m:
+    Open questions: '4'
+- t: Sort
+  b: One line and the order says something.
+  show: c
+  ok: 2
+  bars:
+    Accra: 72
+    Nairobi: 70
+    Freetown: 63
+    Lagos: 55
+  bt: on_time
+  m:
+    Open questions: '3'
+- t: From 0 to 100
+  b: matplotlib often begins bars at 0, but sets the end where it likes. For a percentage show the whole width. Then you see how much is missing.
+  show: c
+  ok:
+  - 2
+  - 4
+  bars:
+    Accra: 72
+    Nairobi: 70
+    Freetown: 63
+    Lagos: 55
+  bt: on_time
+  m:
+    Axis: 0 to 100
+- t: Say what it is
+  b: On-time rate (%). Without the unit, 55 could be hours, parcels or dollars.
+  show: c
+  ok:
+  - 2
+  - 4
+  - 5
+  bars:
+    Accra: 72
+    Nairobi: 70
+    Freetown: 63
+    Lagos: 55
+  bt: On-time rate (%)
+  m:
+    Open questions: '1'
+- t: The title gives the answer
+  b: 'Not: on-time rate by office. That stands on the axis already. But: Lagos is on time least often. With the period.'
+  show: c
+  ok:
+  - 2
+  - 4
+  - 5
+  - 6
+  bars:
+    Accra: 72
+    Nairobi: 70
+    Freetown: 63
+    Lagos: 55
+  bt: Lagos is on time least often (2026, example)
+  m:
+    Open questions: '0'
+- t: One colour and one exception
+  b: Teal for all and coral for the one they must see. Four colours would say that four things are different.
+  show: c
+  ok: 3
+  bars:
+    Accra: 72
+    Nairobi: 70
+    Freetown: 63
+    Lagos: 55
+  bt: Lagos is on time least often (2026, example)
+  bad: Lagos
+  m:
+    Colours: '2'
+- t: Save it and describe it
+  b: 'From code, so that it can be made again. In charts.md one line: file, question, what you see. Close the window and the picture is still there.'
+  show: c
+  ok: 7
+  bars:
+    Accra: 72
+    Nairobi: 70
+    Freetown: 63
+    Lagos: 55
+  bt: Lagos is on time least often (2026, example)
+  bad: Lagos
+  m:
+    File: ontime_by_office.png
+try:
+- q: Long names for the categories. Vertical or horizontal bars?
+  a:
+  - Vertical
+  - Horizontal
+  c: 1
+  w: The names can be read without turning your head.
+- q: How do you point to one bar among ten?
+  a:
+  - Ten colours
+  - One other colour for this bar
+  c: 1
+  w: Colour is a finger. Use it only where you want to point.

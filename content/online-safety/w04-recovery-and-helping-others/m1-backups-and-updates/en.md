@@ -35,7 +35,7 @@ Our clearing agent's office was hit by ransomware: every file encrypted, a deman
 - **Router**: often forgotten. Log in to its admin page (address on the label), update the firmware if offered, change the default admin password, and replace routers that no longer receive updates.
 - Anything **end-of-life** (no more security updates, such as old Windows versions or old phones) should be replaced or kept away from sensitive tasks.
 
-**Visual:** the interactive "Ransomware day" lets you choose backup and update settings, then runs an attack and shows which files survive.
+**Interactive:** Ransomware day. A small tailoring shop has four copies of its files. An attack begins at 14:05. Which copies survive?
 
 ## Watch it done
 

@@ -28,7 +28,7 @@ We are enforcing the mobile policy next month. Check the seven devices in `mobil
 
 **Common mobile tickets**: email not syncing (password changed, MDM certificate expired), storage full, app updates, Wi-Fi certificates.
 
-**Visual:** the decision diagram "Compliant or not?" checks the five rules in order.
+**Interactive:** Compliant or not?. Five phones want KFL's email. Five questions in a fixed order decide.
 
 ## Watch it done
 

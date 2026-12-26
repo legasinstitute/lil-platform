@@ -1,10 +1,106 @@
-kind: step-through
-budget_kb: 100
+title: From messy to clean
+sub: Follow one customer through four formulas until the phone number can be dialled.
+learn:
+- What TRIM and PROPER do
+- How to pull out digits only
+- Why you paste values
+- When to look for duplicates
+tables:
+  c:
+    title: One customer
+    cols:
+    - Step
+    - Name
+    - Phone
+    rows:
+    - - Raw
+      - '''  aminata   KOROMA '''
+      - 078-220 931
+    - - TRIM
+      - aminata KOROMA
+      - 078-220 931
+    - - PROPER
+      - Aminata Koroma
+      - 078-220 931
+    - - Digits only
+      - Aminata Koroma
+      - 078220931
+    - - Last 8
+      - Aminata Koroma
+      - '78220931'
+    - - Rebuilt
+      - Aminata Koroma
+      - +232 78 220 931
+  d:
+    title: Two rows
+    cols:
+    - Name
+    - Phone before
+    - Phone after
+    rows:
+    - - Aminata Koroma
+      - 078-220 931
+      - +232 78 220 931
+    - - Aminata Koroma
+      - +232 78 220931
+      - +232 78 220 931
 steps:
-  - {en: "'  AMINATA  KOROMA '"}
-  - {en: "TRIM and PROPER"}
-  - {en: "Phone: digits only"}
-  - {en: "Last 8 digits"}
-  - {en: "+232 76 123 456"}
-text_alternative: true
-status: to-build
+- t: What came in
+  b: Spaces in front and in the middle, capitals wherever somebody liked, and a phone number with a dash. And 400 more like it.
+  show: c
+  bad: 1
+  m:
+    Rows: '400'
+- t: TRIM
+  b: Takes away all spaces at the ends and leaves one between the words. You cannot see spaces, but a lookup trips over them.
+  show: c
+  'on': 2
+  m:
+    Formula: =TRIM(A2)
+- t: PROPER
+  b: Every word begins with a capital. Check names like McDonald by eye, because it writes Mcdonald.
+  show: c
+  'on': 3
+  m:
+    Formula: =PROPER(TRIM(A2))
+- t: Only digits
+  b: 'REGEX replaces everything that is not a digit with nothing. [^0-9] reads: any character that is not 0 to 9.'
+  show: c
+  'on': 4
+  m:
+    Formula: =REGEX(B2;"[^0-9]";"";"g")
+- t: The last eight
+  b: Some wrote 0 in front and others 232. The last eight digits are the same in both cases. Then put +232 and the spaces back.
+  show: c
+  'on': 5
+  ok: 6
+  m:
+    Formula: =RIGHT(C2;8)
+- t: Now duplicates can be found
+  b: Before, these two were different customers. After cleaning they are equal. So clean first and then look for duplicates.
+  show: d
+  ok:
+  - 1
+  - 2
+  m:
+    Customers: 1, not 2
+- t: Paste as values
+  b: Ctrl + Shift + V into the sheet Clean. It then no longer depends on Raw. And Raw stays as it came, in case you were wrong.
+  show: c
+  ok: 6
+  m:
+    Raw: never changed
+    Clean: values only
+try:
+- q: Why do you keep the sheet Raw?
+  a:
+  - It looks tidy
+  - So that you can go back when a formula was wrong
+  c: 1
+  w: A cleaning mistake is only harmless while the original exists.
+- q: RIGHT("23276123456";8) gives?
+  a:
+  - '76123456'
+  - '23276123'
+  c: 0
+  w: Eight characters counted from the right.

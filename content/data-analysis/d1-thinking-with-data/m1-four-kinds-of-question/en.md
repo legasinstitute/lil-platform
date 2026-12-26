@@ -30,7 +30,7 @@ Analytics questions come in four kinds, from easiest to hardest:
 
 Most business value comes from doing descriptive and diagnostic work well; predictive and prescriptive need more data and care.
 
-**Visual:** the ladder "Four kinds of question" from what happened to what should we do.
+**Interactive:** Four kinds of question. Mariama says 'parcels are late'. Climb four steps from what happened to what we should do.
 
 ## Watch it done
 

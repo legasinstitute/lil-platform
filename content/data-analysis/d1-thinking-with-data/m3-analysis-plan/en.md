@@ -28,7 +28,7 @@ The managers want to know whether delivery service is improving. Write the analy
 - **Method**: steps and tools (spreadsheet, SQL, Python), comparisons (by office, month, route, driver).
 - **Risks**: data quality, small groups, privacy (customer names), misleading conclusions.
 
-**Visual:** the annotated example "Plan page" with the six sections.
+**Interactive:** A plan on one page. Write six short sections before you open the data. They save you from three arguments later.
 
 ## Watch it done
 

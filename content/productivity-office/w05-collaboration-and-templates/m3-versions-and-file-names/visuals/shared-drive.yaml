@@ -1,9 +1,103 @@
-kind: before-after
-budget_kb: 100
+title: The shared drive
+sub: Six files are called 'ops report'. Mariama wants the approved one in two minutes.
+learn:
+- Why file names mislead
+- Which facts settle it
+- How to name files
+- What you may delete
+tables:
+  f:
+    title: Before
+    cols:
+    - File name
+    - Version inside
+    - Status
+    rows:
+    - - ops report FINAL really.odt
+      - '1.3'
+      - Draft
+    - - ops report final (2).odt
+      - '1.2'
+      - Approved
+    - - ops report FINAL.odt
+      - '1.1'
+      - Draft
+    - - Copy of ops report.odt
+      - '1.1'
+      - Draft
+    - - ops report new.odt
+      - '1.0'
+      - Draft
+docs:
+  a:
+    title: After
+    look: good
+    lines:
+    - current/
+    - '   2027-02-14_ops-report_v1-2.odt'
+    - archive/
+    - '   2027-02-20_ops-report_v1-3-draft.odt'
+    - '   2027-02-10_ops-report_v1-1.odt'
+    - '   2027-02-03_ops-report_v1-0.odt'
 steps:
-  - {en: "Six messy names"}
-  - {en: "clean/: one approved file"}
-  - {en: "archive/: four versions"}
-  - {en: "versions.csv log"}
-text_alternative: true
-status: to-build
+- t: Which one is final?
+  b: Three of them say so. FINAL really was changed last. Most people would take that one.
+  show: f
+  bad:
+  - 1
+  - 3
+  'on': 2
+  m:
+    Say final: '3'
+- t: Open them
+  b: 'The truth is inside: version, status, date. FINAL really is a draft that nobody has approved. The approved one is called final (2).'
+  show: f
+  ok: 2
+  bad: 1
+  m:
+    Approved: '1.2'
+- t: The newest is not the approved
+  b: Version 1.3 is newer, but only an idea so far. If you send it to the client, you promise something nobody has decided.
+  show: f
+  bad: 1
+  ok: 2
+  m:
+    Newest: '1.3'
+    Valid: '1.2'
+- t: A name that says everything
+  b: Date, topic, version. Small letters, no spaces, no final. Files then sort themselves by date.
+  show: a
+  ok: 2
+  m:
+    Rule: date_topic_version
+- t: Two folders
+  b: In current there is exactly one file. Everything else goes to archive. Nobody has to ask any more.
+  show: a
+  ok:
+  - 1
+  - 2
+  'on': 3
+  m:
+    In current: 1 file
+- t: What may go?
+  b: Copy of ops report has the same content as FINAL, compared and not guessed. Delete one and write it down. All others stay.
+  show:
+  - f
+  - a
+  bad: f!4
+  ok: a!2
+  m:
+    Deleted: 1 exact copy
+try:
+- q: You correct a spelling mistake in version 1.2. What is the new number?
+  a:
+  - '2.0'
+  - '1.3'
+  c: 1
+  w: Small change, small number. 2.0 is the next approved large version.
+- q: Which name follows the rule?
+  a:
+  - 2027-03-01_ops-report_v1-4.odt
+  - Ops Report March final.odt
+  c: 0
+  w: Date, topic, version, without spaces and without final.

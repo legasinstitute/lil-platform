@@ -43,7 +43,7 @@ Severity can go **up or down** as facts change; record each change and why.
 
 **Legal and regulatory duties**: personal data leaving the company may trigger notification duties under data protection law in the countries affected, and computer misuse can be reported to the police. The communications lead and legal decide; the handler gives them facts early.
 
-**Visual:** the diagram "Incident response inside CSF 2.0" shows the six functions as a ring with the response phases inside Detect, Respond and Recover, and the lessons-learned arrow feeding Govern.
+**Interactive:** Incident response inside CSF 2.0. 03:40 in Freetown. When does an alarm become an incident, and who says so?
 
 ## Watch it done
 

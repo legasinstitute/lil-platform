@@ -37,7 +37,7 @@ Our sector sharing group (ISAC) sent a report on a group they call GRAIN TIDE th
 
 **Handling: Traffic Light Protocol (TLP 2.0)** from FIRST: **TLP:RED** (named recipients only), **TLP:AMBER+STRICT** (the recipient's organisation only), **TLP:AMBER** (the organisation and its clients who need to know to protect themselves), **TLP:GREEN** (the community, not public), **TLP:CLEAR** (no limit). Everything derived from a report keeps its label.
 
-**Visual:** the interactive "Pyramid of Pain" lets you drop each GRAIN TIDE indicator and behaviour onto its level and shows how long each typically stays useful.
+**Interactive:** The Pyramid of Pain. A report about GRAIN TIDE. Six finds: which will still help KFL in three months?
 
 ## Watch it done
 

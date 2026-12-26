@@ -1,10 +1,124 @@
-kind: step-through
-budget_kb: 100
+title: From idea to production rule
+sub: '''CloudTrail logging disabled.'' Follow one rule through review and tests until it watches at night.'
+learn:
+- What belongs to every rule
+- What CI checks
+- Why a second person reviews
+- How a rule grows up
+nodes:
+  idea: brain idea
+  br: code branch
+  ci: gear CI checks
+  rev: person reviewer
+  main: book main
+  siem: bell SIEM
+links:
+- - idea
+  - br
+- - br
+  - ci
+- - ci
+  - rev
+- - rev
+  - main
+- - main
+  - siem
+docs:
+  f:
+    title: Pull request
+    mono: true
+    lines:
+    - rules/defense_evasion/cloudtrail_disabled.yml
+    - tests/cloudtrail_disabled/positive.jsonl
+    - tests/cloudtrail_disabled/negative.jsonl
+    - docs/cloudtrail_disabled.md
 steps:
-  - {en: "Idea from a priority technique."}
-  - {en: "Branch, Sigma rule, tests, runbook."}
-  - {en: "Pull request; CI runs check, tests, conversion."}
-  - {en: "Review and fixes."}
-  - {en: "Merge; deployment; status experimental -> test -> stable."}
-text_alternative: true
-status: to-build
+- t: Four files and not one
+  b: The rule, an attack sample, a harmless sample, and a page for the person on duty. If one is missing, it does not go further.
+  go:
+  - idea
+  - br
+  'on':
+  - f!1
+  - f!2
+  - f!3
+  - f!4
+  m:
+    Files: '4'
+- t: CI runs
+  b: Is the form right? Is the id unique? Does it fire on the attack? Is it silent on the rest? Then it is translated for the SIEM.
+  go:
+  - br
+  - ci
+  - pull request
+  'on': ci
+  m:
+    Checks: '4'
+- t: Red
+  b: It fires on a harmless event. Last month logging was stopped for ten minutes during an approved move. The test found it and not the colleague at 03:00.
+  go:
+  - ci
+  - br
+  - 1 false alarm
+  bad:
+  - ci
+  - f!3
+  m:
+    Result: failed
+- t: Repair it narrowly
+  b: 'Leave out this one role during this one change. Not every StopLogging by administrators. Test again: green.'
+  go:
+  - br
+  - ci
+  - fixed
+  - ok
+  ok: ci
+  m:
+    Result: passed
+- t: A second pair of eyes
+  b: 'Wanjiru asks: what if he deletes the trail instead of stopping it? DeleteTrail goes in as well. A machine would never have asked that.'
+  go:
+  - ci
+  - rev
+  - approved
+  - ok
+  ok: rev
+  m:
+    Added: DeleteTrail
+- t: Into production
+  b: Merge, and the pipeline brings it to the SIEM. Nobody types rules there by hand. If something goes wrong, you go back one version.
+  go:
+  - - rev
+    - main
+    - merge
+    - ok
+  - - main
+    - siem
+    - deploy
+    - ok
+  ok:
+  - main
+  - siem
+  m:
+    Typed by hand: '0'
+- t: It has to prove itself
+  b: experimental, test, stable. After a month without false alarms it moves up. And the page says what the person on duty checks first.
+  ok:
+  - main
+  - siem
+  - f!4
+  m:
+    Status: experimental, then test, then stable
+try:
+- q: Somebody changes a rule directly in the SIEM because it is urgent. What is the problem?
+  a:
+  - It disappears at the next deployment
+  - None
+  c: 0
+  w: Also nobody knows why it was changed.
+- q: What does the page for each rule say?
+  a:
+  - The history of the technique
+  - What to check first and what is harmless
+  c: 1
+  w: It is written for somebody who has just been woken up.

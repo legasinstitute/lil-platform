@@ -31,7 +31,7 @@ Nairobi trialled a new dispatch method on randomly chosen parcels (group B) agai
 
 Significance is not importance: also judge the **size** of the difference (7 percentage points is large for operations) and cost. Do not run many tests and report only the significant one.
 
-**Visual:** the step-through "z test" from counts to p-value.
+**Interactive:** The z test, step by step. The new method: 88 percent on time. The old one: 80. A real improvement, or luck?
 
 ## Watch it done
 

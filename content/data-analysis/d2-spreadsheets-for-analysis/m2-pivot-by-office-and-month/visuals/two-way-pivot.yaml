@@ -1,9 +1,102 @@
-kind: annotated-example
-budget_kb: 100
+title: A two-way pivot
+sub: 3,000 rows become a table of four offices and six months. Read it in both directions.
+learn:
+- What goes into rows and columns
+- How to get the month
+- How to check the total
+- What you read from it
+tables:
+  p:
+    title: Deliveries by office and month (first 3 months)
+    cols:
+    - office
+    - '1'
+    - '2'
+    - '3'
+    - Total
+    rows:
+    - - Accra
+      - 91
+      - 99
+      - 98
+      - 288
+    - - Freetown
+      - 99
+      - 112
+      - 114
+      - 325
+    - - Lagos
+      - 112
+      - 98
+      - 132
+      - 342
+    - - Nairobi
+      - 117
+      - 127
+      - 139
+      - 383
+    - - Total
+      - 419
+      - 436
+      - 483
+      - 1,338
 steps:
-  - {en: "Rows: office"}
-  - {en: "Columns: month"}
-  - {en: "Values: count"}
-  - {en: "Grand total 3,000"}
-text_alternative: true
-status: to-build
+- t: First a month
+  b: The data has only dates. A helper column =MONTH(B2) gives 1 to 6. The same works in every program.
+  m:
+    Helper column: =MONTH(B2)
+  'on':
+  - B
+  - C
+  - D
+- t: What goes where?
+  b: office into rows, month into columns, delivery_id into the middle and set to Count. Sum of numbers with a K would be nonsense.
+  'on': p!A
+  m:
+    Rows: office
+    Columns: month
+    Values: Count
+- t: One cell
+  b: 'Lagos and month 2: 98. That means 98 rows in which the office is Lagos and the month is February.'
+  ok: p!C3
+  m:
+    Lagos in February: '98'
+- t: Read along the row
+  b: 'Lagos: 112, 98, 132. A dip in February. February is short, but the other offices rose. Ask why.'
+  'on': 3
+  bad: p!C3
+  m:
+    Lagos: 112, 98, 132
+- t: Read down the column
+  b: In March Nairobi has the most and Accra the fewest. The same table answers another question.
+  'on': D
+  m:
+    March: Nairobi is first
+- t: Does it add up?
+  b: The bottom right must be the number of rows in the data. For six months 3,000, here for three 1,338. If not, there are blanks or a filter.
+  ok: p!E5
+  m:
+    Three months: 1,338
+    Six months: 3,000
+- t: Take it with you
+  b: Copy, paste as values into a new sheet, tidy the header, save as CSV. The pivot itself changes when somebody touches it.
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    File: pivot.csv
+try:
+- q: Your pivot has a row called 'empty'. What does it say?
+  a:
+  - Some rows have no office
+  - The pivot is broken
+  c: 0
+  w: Find those rows before you go on.
+- q: You want revenue instead of counts. What do you change?
+  a:
+  - Values to Sum of fee_usd
+  - Rows to fee_usd
+  c: 0
+  w: Rows and columns stay. Only the middle changes.

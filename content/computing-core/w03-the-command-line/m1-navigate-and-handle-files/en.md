@@ -43,7 +43,7 @@ I have copied a month of logs from the courier integration server into a folder 
 
 **Safety:** `rm` does not use the Trash. Before deleting with a wildcard, run the same pattern with `ls` first. Never run `rm -rf` on a path you have not read twice. Quote names with spaces: `"Delivery notes"`.
 
-**Visual:** the step-through "Paths as a map" shows the same file reached by an absolute path, a relative path, and `..` steps, with the current directory highlighted.
+**Interactive:** Paths as a map. One log file, three ways to reach it. See where each path begins.
 
 ## Watch it done
 

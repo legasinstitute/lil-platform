@@ -28,7 +28,7 @@ HR sent four changes (`hr-changes.csv`). Work out the account actions for each, 
 
 **Evidence**: every action is a ticket that links to the HR request and the approval. Auditors check that leavers were disabled on time.
 
-**Visual:** the swimlane diagram "JML" shows HR, manager and IT steps for each case.
+**Interactive:** Joiner, mover, leaver. Follow Kofi through four years at KFL. Who tells whom, and what happens to his keys?
 
 ## Watch it done
 

@@ -15,6 +15,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_explainers  # noqa: E402
 from course_layout import mission_title, week_dirs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -254,6 +255,7 @@ def build(out):
 <p>LIL certificates show what you have done at LIL. They are not government-accredited degrees or diplomas.</p>
 """
     (out / "setup.html").write_text(page("Set up your computer", setup_page(cs), "setup.html"), encoding="utf-8")
+    (out / "interactive.html").write_text(page("Interactive lessons", interactive_page(cs), "library.html"), encoding="utf-8")
     (out / "library.html").write_text(page("Library", library_page(cs, paths(cs)), "library.html"), encoding="utf-8")
     (out / "verify.html").write_text(page("Verify a certificate", verify, ""), encoding="utf-8")
     (out / "404.html").write_text(page("Page not found", "<h1>Page not found</h1><p><a href=\"index.html\">Go to the home page</a></p>", ""), encoding="utf-8")
@@ -265,11 +267,13 @@ def check(out):
     errors = []
     for p in out.rglob("*.html"):
         t = p.read_text(encoding="utf-8")
+        t = re.sub(r'(<script type="application/json"[^>]*>).*?</script>', r"\1</script>", t, flags=re.S)  # lesson data is not markup
         if t.count("<h1") != 1 or '<html lang="en">' not in t:
             errors.append(f"{p.relative_to(out)}: needs exactly one h1 and lang=en")
         for ref in re.findall(r'(?:href|src)="([^"#]+)"', t):
             if ref.startswith(("http", "mailto:", "downloads/", "../downloads/")):  # downloads/ is published separately by the deploy
                 continue
+            ref = ref.split("?")[0]
             if not (p.parent / ref).resolve().is_file():
                 errors.append(f"{p.relative_to(out)}: broken link {ref}")
     for ref in re.findall(r"url\(([^)]+)\)", (out / "styles.css").read_text()):
@@ -313,7 +317,8 @@ def library_page(cs, ps):
     lib = library()
     body = ('<h1>Library</h1><p class="lead">Free books, guides and project kits for every course and path. Read them offline, print them, share them.</p>'
             '<p>The course book holds every lesson. The project kit holds an editable workbook, a progress tracker, portfolio templates and the programs used in the lessons. '
-            'All are licensed CC BY-SA 4.0.</p>')
+            'All are licensed CC BY-SA 4.0.</p>'
+            '<p>New: <a href="interactive.html">interactive lessons</a> you can step through in the browser.</p>')
     if not lib:
         return body + "<p>The library is being prepared.</p>"
     body += f'<p class="meta">Edition of {E(lib["edition"])}. <a href="downloads/library/SHA256SUMS">File checksums</a></p><h2>Path guides</h2><p>Start here: one guide per path, with the plan and the portfolio checklist.</p><div class="grid">'
@@ -321,6 +326,18 @@ def library_page(cs, ps):
     body += '</div><h2>Course books and project kits</h2><div class="grid">'
     body += "".join(f'<article class="card"><h3><a href="courses/{c["id"]}.html">{E(c["title"])}</a></h3><ul>{library_links(("book", "epub", "kit"), c["id"])}</ul></article>' for c in cs)
     return body + "</div>"
+
+
+def interactive_page(cs):
+    cat = build_explainers.catalogue()
+    n = sum(len(v) for v in cat.values())
+    body = (f'<h1>Interactive lessons</h1><p class="lead">{n} small pictures you can step through. Each one explains a single idea with a real case, and ends with questions.</p>'
+            '<p>They are part of the lessons in each course. You can also open them here, without an account.</p>')
+    for c in cs:
+        if c["id"] in cat:
+            body += (f'<h2 id="{c["id"]}">{E(c["title"])}</h2><ul>'
+                     + "".join(f'<li><a href="explainers/{c["id"]}/{name}.html">{E(t)}</a></li>' for name, t, _ in cat[c["id"]]) + "</ul>")
+    return body
 
 
 def setup_page(cs):
@@ -368,10 +385,12 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out = Path(a.out)
     cs = build(out)
-    errs = check(out)
+    errs = []
+    n = build_explainers.build(out / "explainers", errs)
+    errs += check(out)
     for e in errs:
         print("ERROR", e)
-    print(f"site built: {len(list(out.rglob('*.html')))} pages, {len(cs)} courses, {len(paths(cs))} paths, {len(errs)} error(s)")
+    print(f"site built: {len(list(out.rglob('*.html')))} pages, {len(cs)} courses, {len(paths(cs))} paths, {n} interactive lessons, {len(errs)} error(s)")
     return 1 if errs else 0
 
 

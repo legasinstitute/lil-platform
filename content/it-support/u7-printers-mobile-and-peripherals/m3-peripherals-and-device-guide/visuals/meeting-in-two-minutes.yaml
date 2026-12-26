@@ -1,10 +1,121 @@
-kind: step-through
-budget_kb: 100
+title: Meeting in two minutes
+sub: 14:58. Projector dark, no sound, camera black. Three checks in the right order.
+learn:
+- Where to look first
+- How the picture gets to the wall
+- How to choose the right audio device
+- When to use plan B
+nodes:
+  lap: laptop laptop
+  cab: tag HDMI cable
+  dock: box dock
+  proj: window projector
+  snd: bell headset
+  app: team meeting app
+links:
+- - lap
+  - cab
+- - cab
+  - proj
+- - lap
+  - dock
+- - lap
+  - snd
+- - lap
+  - app
 steps:
-  - {en: "Projector input"}
-  - {en: "Windows+P"}
-  - {en: "Sound output"}
-  - {en: "Microphone"}
-  - {en: "Test call"}
-text_alternative: true
-status: to-build
+- t: 14:58. The cable
+  b: Is it in, at both ends? Bent pins? Have a second cable in the room. Changing it is quicker than thinking.
+  go:
+  - lap
+  - cab
+  'on': cab
+  m:
+    Clock: '14:58'
+    Check: cable
+- t: The right input
+  b: The projector is waiting on VGA. Press Source until HDMI appears. This is the most common one.
+  go:
+  - cab
+  - proj
+  - HDMI 1
+  - ok
+  ok: proj
+  m:
+    Clock: '14:58'
+    Check: projector input
+- t: Windows + P
+  b: Duplicate shows the same on both. Extend leaves your notes on the laptop. Set to PC screen only, the wall stays dark.
+  go:
+  - lap
+  - proj
+  - Extend
+  - ok
+  ok:
+  - cab
+  - proj
+  m:
+    Clock: '14:59'
+    Keys: Windows + P
+- t: Sound from the wrong place
+  b: Windows has two places to choose the device and the meeting app has a third. Check in the app as well. It has its own opinion.
+  go:
+  - - lap
+    - snd
+    - output
+  - - app
+    - snd
+    - output
+    - ok
+  ok: snd
+  m:
+    Clock: '14:59'
+    Check: sound in the app
+- t: It flickers through the dock
+  b: 'Now go round it: cable straight into the laptop. Later, update the firmware of the dock and its drivers. Not now.'
+  go:
+  - lap
+  - cab
+  - without the dock
+  - ok
+  bad: dock
+  ok:
+  - proj
+  - snd
+  m:
+    Clock: '15:00'
+    Later: dock firmware
+- t: Plan B
+  b: If it does not work after two minutes, send the slides to everyone and start. The meeting is more important than the projector.
+  go:
+  - lap
+  - app
+  - slides to all
+  - ok
+  ok: app
+  m:
+    Clock: '15:00'
+    Decision: start
+- t: Afterwards
+  b: 'Put a card on the table: Source, Windows + P, sound in the app. With it, four of five calls never come.'
+  ok:
+  - lap
+  - cab
+  - proj
+  - snd
+  - app
+  m:
+    Guide: 1 card per room
+try:
+- q: The keyboard drops out whenever the scanner starts. Both are on a small USB hub. Why?
+  a:
+  - The keyboard is broken
+  - The hub does not give enough power
+  c: 1
+  w: Use a hub with its own supply or plug it in directly.
+- q: The wireless mouse works on the old PC but not on the new one. What is missing?
+  a:
+  - A battery
+  - Pairing with the new PC
+  c: 1
+  w: It still belongs to the old one.

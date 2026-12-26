@@ -32,7 +32,7 @@ We have found a lot in S1 and S2, and we have alerts for almost none of it. Befo
 
 **Prioritising**: high where (a) the technique has been seen at KFL or is common for relevant threat groups, (b) we have the data to detect it (S1 log-source map), and (c) the impact is high. Low visibility techniques become **data collection** recommendations instead.
 
-**Visual:** the linked view "KFL in ATT&CK" shows the Navigator matrix with techniques seen in S1/S2 in red, detectable-with-current-logs in green outline, and clicking a cell shows the KFL evidence.
+**Interactive:** KFL in ATT&CK. Take the Lagos incident and place every step in the matrix. Then see where KFL is blind.
 
 ## Watch it done
 

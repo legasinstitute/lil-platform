@@ -37,7 +37,7 @@ Please write the contract confirmation letter in the brief. They want a PDF by e
 
 **Word copies**: File > Save As > Word 2007-365 (.docx). Keep your original .odt as the master; check the .docx once in case layout moved. LibreOffice can open and save Microsoft formats, so you can work with any partner.
 
-**Visual:** the annotated example "Anatomy of a letter" labels the nine parts.
+**Interactive:** Anatomy of a letter. One page to Mr Bah about delivery days. Nine parts, each with a job.
 
 **Microsoft Office:** File > Save As > PDF; the closing rules are the same.
 

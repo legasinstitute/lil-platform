@@ -1,10 +1,106 @@
-kind: annotated-example
-budget_kb: 100
+title: A tidy script
+sub: In July somebody else has to run it. See what makes the difference between a script and a pile of cells.
+learn:
+- What stands at the top
+- Why paths do not belong in code
+- What to print at the end
+- What the README says
+docs:
+  s:
+    title: monthly_trend.py
+    mono: true
+    lines:
+    - INPUT = 'deliveries.csv'
+    - OUTPUT = 'monthly_trend.csv'
+    - ''
+    - df = pd.read_csv(INPUT)
+    - df['date'] = pd.to_datetime(df['date'])
+    - df['month'] = df['date'].dt.strftime('%Y-%m')
+    - trend = df.groupby('month').agg(n=('delivery_id','count'), revenue=('fee_usd','sum'))
+    - trend.round(2).to_csv(OUTPUT)
+    - print(len(trend), 'months,', len(df), 'deliveries')
+  r:
+    title: README.md
+    lines:
+    - 'Purpose: deliveries and revenue per month'
+    - 'Run: python monthly_trend.py'
+    - 'In: deliveries.csv    Out: monthly_trend.csv'
 steps:
-  - {en: "Settings"}
-  - {en: "Load"}
-  - {en: "Transform"}
-  - {en: "Save"}
-  - {en: "Summary print"}
-text_alternative: true
-status: to-build
+- t: Settings at the top
+  b: What changes stands in the first lines. In July you change one name and nothing else.
+  show: s
+  'on':
+  - 1
+  - 2
+  m:
+    To change: 1 line
+- t: 'Not: C:\Users\Achieng\Desktop'
+  b: On another computer that folder does not exist. File names without a path, and the script runs wherever the file lies beside it.
+  show: s
+  ok: 1
+  m:
+    Personal paths: none
+- t: Text becomes a date
+  b: to_datetime. If a date is broken, it stops here and says which one. Good, because later you would only see a strange month.
+  show: s
+  'on':
+  - 5
+  - 6
+  m:
+    Month: 2027-01
+- t: Group and round
+  b: Round only at the end. If you round in between, small errors add up.
+  show: s
+  'on':
+  - 7
+  - 8
+  bars:
+    2027-01: 6192
+    2027-02: 6351
+    2027-03: 7173
+    2027-04: 7275
+    2027-05: 7839
+    2027-06: 8833
+  bt: Revenue per month, USD
+  m:
+    January to June: +43%
+- t: The last line
+  b: 6 months, 3,000 deliveries. If 2,950 stands there one day, you know that something was lost before anyone uses the chart.
+  show: s
+  ok: 9
+  m:
+    Printed: 6 months, 3000 deliveries
+- t: Restart and run all
+  b: A notebook in which you ran the cells in any order may only work for you. Restart, run from top to bottom. The same result? Then it is finished.
+  show: s
+  ok:
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 9
+  m:
+    Test: from a fresh start
+- t: Four lines for the next person
+  b: What it is for, how to run it, what goes in, what comes out. Then into Git.
+  show: r
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    README: 4 parts
+try:
+- q: The script writes over deliveries.csv. What is wrong with that?
+  a:
+  - Nothing
+  - The raw data is lost
+  c: 1
+  w: Raw data is only ever read.
+- q: Why do you print the number of rows?
+  a:
+  - It looks professional
+  - You notice at once when rows are missing
+  c: 1
+  w: A cheap check that runs every time.

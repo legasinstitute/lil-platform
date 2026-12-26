@@ -1,11 +1,101 @@
-kind: before-after
-budget_kb: 100
+title: A reply that works
+sub: The printer in finance is broken. Rewrite the answer until Efua can work again.
+learn:
+- The six parts of a good reply
+- Which words push people away
+- When you promise the next message
+- What belongs in an internal note
+docs:
+  a:
+    title: Before
+    look: poor
+    lines:
+    - hi
+    - its the PSU or the fuser or maybe DNS
+    - dont overload it again
+    - will look at it asap
+  b:
+    title: After
+    look: good
+    lines:
+    - Hello Efua,
+    - Thank you for ticket T07.
+    - The finance printer has a worn part and a technician will replace it today.
+    - 'Until then: 1. Open Print. 2. Choose Printer-Floor-2.'
+    - I will write again by 14:00.
+    - Kind regards, Ama, IT service desk
+  n:
+    title: Internal note
+    lines:
+    - Fuser error 50.4, page count 212,000
+    - Part ordered, vendor ref 88213
 steps:
-  - {en: "'ur acct was locked…'"}
-  - {en: "Greeting and ticket number"}
-  - {en: "What happened"}
-  - {en: "What to do"}
-  - {en: "Next update"}
-  - {en: "Polite close"}
-text_alternative: true
-status: to-build
+- t: Name and number
+  b: Her name shows that a person has read it. The ticket number lets both of you find it again.
+  show:
+  - a
+  - b
+  bad: a!1
+  ok:
+  - b!1
+  - b!2
+  m:
+    Parts: 1 and 2
+- t: What is wrong, in her words
+  b: 'PSU, fuser and DNS mean nothing to Efua, and three guesses sound helpless. A worn part, replaced today: that she can work with.'
+  show:
+  - a
+  - b
+  bad: a!2
+  ok: b!3
+  m:
+    Part: '3'
+- t: What can she do now?
+  b: Numbered steps with one action in each. She does not have to wait for the repair to go on working.
+  show:
+  - a
+  - b
+  ok: b!4
+  m:
+    Part: '4'
+- t: No blame
+  b: Do not overload it again. Even if it were true, next time she will not tell you what she did, and then you search for longer.
+  show:
+  - a
+  - b
+  bad: a!3
+  m:
+    Remove: blame, jokes, abbreviations
+- t: A time and not ASAP
+  b: By 14:00. And then write at 14:00, even if there is nothing new. Silence brings the next phone call.
+  show:
+  - a
+  - b
+  bad: a!4
+  ok: b!5
+  m:
+    Parts: 5 and 6
+- t: The rest is internal
+  b: Error code, part number, what you tried. For the next technician. No passwords, and nothing about Efua you would not say to her.
+  show:
+  - b
+  - n
+  ok:
+  - n!1
+  - n!2
+  m:
+    For her: the reply
+    For IT: the note
+try:
+- q: The internet is down for everyone and you know nothing yet. What do you write?
+  a:
+  - Nothing until you know more
+  - We are working on it with the provider. Next update at 10:30
+  c: 1
+  w: People can plan with a time even if there is no solution.
+- q: Which sentence is better?
+  a:
+  - Your DHCP lease was invalid
+  - Your computer had lost its network address. It has a new one now
+  c: 1
+  w: It says the same in words she uses.

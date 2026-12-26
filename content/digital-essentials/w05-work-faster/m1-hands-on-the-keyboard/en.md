@@ -52,7 +52,7 @@ Every trip from keyboard to mouse costs about a second or two. A hundred trips a
 
 **A useful screenshot** shows the whole window including the error message and the time, marks the problem with an arrow or box, and hides anything private (passwords, customer data). Paste it into the IT ticket or email with one line: what you were doing, what you expected, what happened.
 
-**Visual:** the interactive "Shortcut trainer" shows a task ("close this tab and reopen it"); press the right keys to score, with Windows and Ubuntu modes and a 60-second challenge.
+**Interactive:** The keyboard against the mouse. Mariama enters the same delivery twice. Follow the keys and the seconds.
 
 ## Watch it done
 

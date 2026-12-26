@@ -26,7 +26,7 @@ Build it as one PNG (matplotlib subplots), an HTML page (pandas plus matplotlib 
 
 **Specification** sections: Audience, Questions, KPIs (with definitions and current values), Charts, Data source, Refresh (how and how often).
 
-**Visual:** the wireframe "One-page dashboard" with KPI cards and four charts.
+**Interactive:** A one-page dashboard. Draw boxes before you build charts. What does Mariama look at every Monday at 08:00?
 
 ## Watch it done
 

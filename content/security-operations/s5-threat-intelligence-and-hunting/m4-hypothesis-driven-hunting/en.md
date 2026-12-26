@@ -47,7 +47,7 @@ FROM x WHERE gap IS NOT NULL GROUP BY 1, 2 HAVING n > 200 ORDER BY cv LIMIT 10;
 
 **Outcomes**: a hunt ends with findings (or a documented "not found"), new indicators, new detections, and data gaps. A hunt that finds nothing but proves visibility is still valuable.
 
-**Visual:** the interactive "Beacon or browsing?" plots time gaps for a real user browsing and for a beacon; a jitter slider shows how 20% jitter still forms a tight cluster.
+**Interactive:** Beacon or browsing?. No alarm has sounded. Wanjiru has a suspicion, and a sentence that can turn out to be wrong.
 
 ## Watch it done
 

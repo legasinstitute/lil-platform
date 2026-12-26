@@ -1,10 +1,98 @@
-kind: annotated-example
-budget_kb: 100
+title: A policy page
+sub: Eight sections and eight pages. Build the parts that look after themselves.
+learn:
+- Where you set the paper
+- Why page numbers are fields
+- How a contents list is made
+- What makes a table readable
+docs:
+  p:
+    title: Driver safety policy
+    lines:
+    - 'Page style: A4, margins 2 cm'
+    - 'Contents: 1 Purpose ... 2   2 Rules ... 3'
+    - 2 Rules  (Heading 1)
+    - The table repeats its header on every page.
+    - 'Footer: Driver safety policy, version 1.0 | Page 3 of 8'
+tables:
+  t:
+    title: Table 1. Speed limits
+    cols:
+    - Road
+    - Loaded km/h
+    - Empty km/h
+    rows:
+    - - Town
+      - 40
+      - 50
+    - - Highway
+      - 70
+      - 80
+    - - Unpaved
+      - 40
+      - 50
 steps:
-  - {en: "Page style: A4"}
-  - {en: "Title and TOC"}
-  - {en: "Heading 1 sections"}
-  - {en: "Checks table"}
-  - {en: "Footer field: page number"}
-text_alternative: true
-status: to-build
+- t: Paper first
+  b: Format, Page Style. A4 is used here and in most of the world. US Letter is a little shorter and wider, and then the last line of each page moves.
+  show: p
+  'on': 1
+  m:
+    A4: 210 × 297 mm
+- t: A footer that counts by itself
+  b: Do not type 3. Insert, Field, Page Number. Move a page and every number is still right. Page Count works the same way.
+  show: p
+  'on': 5
+  m:
+    Typed: wrong after one change
+    Field: always right
+- t: The contents list
+  b: Writer collects the headings with their page numbers. It does not update itself. Right-click, Update Index, always as the last thing you do.
+  show: p
+  ok:
+  - 2
+  - 3
+  m:
+    Built from: Heading 1 and 2
+- t: A header row
+  b: Each column says what it holds, with the unit. In a long table, let the header repeat on every page.
+  show:
+  - p
+  - t
+  'on':
+  - p!4
+  - t!A
+  m:
+    Header row: road, loaded, empty
+- t: Numbers to the right
+  b: Then tens stand under tens and you see at once which is larger. One fact in each cell, and no whole sentences.
+  show: t
+  ok:
+  - B
+  - C
+  m:
+    Numbers: right
+    Words: left
+- t: Before it goes out
+  b: Update the contents, look through all pages, check that no heading stands alone at the foot of a page. Then export the PDF.
+  show: p
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Last step: Update Index
+try:
+- q: The contents list says page 4 but the chapter begins on page 5. Why?
+  a:
+  - Writer made a mistake
+  - The list was not updated after the last change
+  c: 1
+  w: Right-click, Update Index.
+- q: The contents list is empty. What is missing?
+  a:
+  - Heading styles
+  - Page numbers
+  c: 0
+  w: No headings, no list.

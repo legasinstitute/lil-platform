@@ -61,7 +61,7 @@ WHERE p.payment_id IS NULL;
 
 **Run queries** in the `sqlite3` shell (`.headers on`, `.mode column`), in DB Browser for SQLite (free), in DuckDB, or from Python with `sqlite3`. From Python, always use **parameters** (`WHERE route_id = ?`), never string formatting: that prevents SQL injection (Week 9).
 
-**Visual:** the linked view "A query and its rows" shows a query beside the tables; edit the WHERE or JOIN and watch which rows light up and which disappear.
+**Interactive:** A query and its rows. Watch rows light up and disappear as a query grows one clause at a time.
 
 ## Watch it done
 

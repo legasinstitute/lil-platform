@@ -1,10 +1,101 @@
-kind: labelled-diagram
-budget_kb: 100
+title: Three lines
+sub: Somebody at KFL approved his own access to payroll. Three groups should have noticed.
+learn:
+- What the board does
+- Who is in each line
+- Why the lines are separate
+- Who audits the auditors' reports
+nodes:
+  board: building board
+  l1: truck 1st line dispatch
+  l2: shield 2nd line risk team
+  l3: search 3rd line audit
+  reg: globe regulator
+links:
+- - board
+  - l1
+- - board
+  - l2
+- - board
+  - l3
+- - l3
+  - reg
 steps:
-  - {en: "Board and committees"}
-  - {en: "First line: management and operations"}
-  - {en: "Second line: risk, compliance, security"}
-  - {en: "Third line: internal audit"}
-  - {en: "External assurance"}
-text_alternative: true
-status: to-build
+- t: The board sets the direction
+  b: It decides how much risk KFL will take, approves the policies and asks questions. It does not run the warehouse.
+  'on': board
+  go:
+  - - board
+    - l1
+    - direction
+  - - board
+    - l2
+    - direction
+  m:
+    Board: governs, does not operate
+- t: First line. Those who do the work
+  b: The dispatch supervisor approves access and checks the list every morning. The risk belongs to her, because she can do something about it.
+  'on': l1
+  m:
+    1st line: owns the risk
+- t: Second line. Those who help and question
+  b: 'Risk, compliance, information security, data protection. They write the method and ask: how do you know that this works?'
+  go:
+  - l2
+  - l1
+  - how do you know?
+  'on': l2
+  m:
+    2nd line: advises and challenges
+- t: Third line. Those who are independent
+  b: Internal audit takes a sample and looks. It reports to the audit committee and not to the manager it has just examined.
+  go:
+  - - l3
+    - l1
+    - takes a sample
+  - - l3
+    - board
+    - reports
+  'on': l3
+  m:
+    3rd line: gives assurance
+- t: Where it broke
+  b: The IT administrator gave himself access and also checked the list. One person was first and second line. Nobody can see his own mistake.
+  bad:
+  - l1
+  - l2
+  m:
+    Fault: he checked himself
+- t: Put it right
+  b: The owner of payroll approves, IT carries it out, risk looks at the list every quarter, audit tests a sample once a year. Four people instead of one.
+  ok:
+  - l1
+  - l2
+  - l3
+  - board
+  m:
+    Approves: the owner
+    Carries out: IT
+    Checks: others
+- t: From outside
+  b: Regulator and external auditor are not one of the lines. But they ask first for what the third line has written.
+  go:
+  - l3
+  - reg
+  - reports on request
+  'on': reg
+  m:
+    Outside: regulator and external audit
+try:
+- q: The information security team also runs the firewall every day. What is the problem?
+  a:
+  - None
+  - It is supervising its own work
+  c: 1
+  w: Running it is the first line. Somebody else has to check it.
+- q: To whom does internal audit report?
+  a:
+  - To the head of IT
+  - To the board's audit committee
+  c: 1
+  w: Otherwise the person examined decides what is in the report.

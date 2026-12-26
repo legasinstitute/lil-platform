@@ -26,7 +26,7 @@ Write the report and storyboard, then present in 10 minutes to a tutor acting as
 
 Expect questions: "How do you define on time?", "Could it be the route mix?", "How sure are you?".
 
-**Visual:** the annotated example "Report summary" with headline and three numbers.
+**Interactive:** The summary and the hard questions. One headline, three numbers, and four questions you should have an answer to before you stand up.
 
 ## Watch it done
 

@@ -40,7 +40,7 @@ You have found a beacon, a DNS tunnel, a scanner and an odd TLS service. Some ar
 
 **Separate facts from inferences**: "the host connected to X every 60 s" is a fact; "the host is infected" is an inference with a confidence level.
 
-**Visual:** the step-through "Four leads, one story" connects the beacon, the exfiltration upload, the DNS tunnel and the scanner on a timeline, and shows which links are proven and which are not.
+**Interactive:** Four leads, one story?. A beacon, an upload, a DNS tunnel and a scanner. Which of them belong together, and how do you know?
 
 ## Watch it done
 

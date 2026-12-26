@@ -45,7 +45,7 @@ kfl-detections/
 
 **Review**: a second analyst reviews logic, tests and runbook before merge (as in Computing Core Week 5).
 
-**Visual:** the step-through "From idea to production rule" follows one detection through branch, rule, tests, runbook, PR, CI, review, merge and deployment.
+**Interactive:** From idea to production rule. 'CloudTrail logging disabled.' Follow one rule through review and tests until it watches at night.
 
 ## Watch it done
 

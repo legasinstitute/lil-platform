@@ -32,7 +32,7 @@ Six printer tickets this week (`printer-tickets.csv`). Find the cause of each so
 
 First questions: one user or everyone? one printer or all? since when, and what changed?
 
-**Visual:** the step-through "A print job's journey" follows a job from app to queue to spooler to printer.
+**Interactive:** A print job's journey. Efua presses Print and nothing comes. Follow the job and see where it can get stuck.
 
 ## Watch it done
 

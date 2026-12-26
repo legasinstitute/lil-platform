@@ -1,9 +1,100 @@
-kind: step-through
-budget_kb: 100
+title: Check the number
+sub: The AI looked at KFL's deliveries and says that the busiest route was Bo. Prove it or correct it.
+learn:
+- Why AI can miscount
+- Which formula checks a claim
+- How to look behind a number
+- What to write as a verdict
+tables:
+  d:
+    title: Part of the deliveries
+    cols:
+    - id
+    - route
+    - hours
+    rows:
+    - - D1
+      - Freetown city
+      - 20
+    - - D2
+      - Bo
+      - 61
+    - - D3
+      - Freetown city
+      - 31
+    - - D4
+      - Kenema
+      - 80
+    - - D5
+      - Freetown city
+      - 18
+    - - D6
+      - Bo
+      - 74
 steps:
-  - {en: "AI claim"}
-  - {en: "Formula or pivot"}
-  - {en: "Rows behind the number"}
-  - {en: "Verdict"}
-text_alternative: true
-status: to-build
+- t: The claim
+  b: The busiest route was Bo. Somebody will plan trucks with this sentence, so somebody must count.
+  'on':
+  - 2
+  - 6
+  m:
+    AI says: Bo is busiest
+    Checked: not yet
+- t: Choose a method others can repeat
+  b: Count the rows for each route with COUNTIF or a pivot table. A method that a colleague can repeat is worth more than a feeling.
+  'on': B
+  m:
+    Formula: =COUNTIF(B:B;"Bo")
+- t: Count
+  b: Freetown city has the most. The AI was wrong, although it said so without any doubt.
+  bars:
+    Freetown city: 3
+    Bo: 2
+    Kenema: 1
+  bt: Deliveries by route
+  ok:
+  - Freetown city
+  - 1
+  - 3
+  - 5
+  m:
+    AI says: Bo
+    Count says: Freetown city
+- t: A harder claim
+  b: 'The AI also says: one delivery was late. In Freetown late means over 24 hours. Up-country it means over 72. One rule is not enough.'
+  'on': C
+  m:
+    Freetown city: over 24 h
+    Up-country: over 72 h
+- t: Look at the rows behind it
+  b: D3 took 31 hours in the city. D4 took 80 and D6 took 74 up-country. That is three and not one.
+  bad:
+  - 3
+  - 4
+  - 6
+  m:
+    AI says: 1 late
+    Rows say: 3 late
+- t: Write the verdict
+  b: Claim, your number, your method, verdict. Some claims will be right. Write those down as well, so that people know they were checked.
+  ok:
+  - 1
+  - 2
+  - 5
+  m:
+    Busiest route: AI wrong
+    Late deliveries: AI wrong
+    Method: COUNTIF and a helper column
+try:
+- q: The AI's average matches yours. What do you write?
+  a:
+  - Nothing, it was right
+  - Checked and correct, with your formula
+  c: 1
+  w: The next reader wants to know that it was checked and how.
+- q: Which number needs a person to recompute it?
+  a:
+  - Any number used for a decision
+  - None if the AI is a paid one
+  c: 0
+  w: Paid tools miscount too.

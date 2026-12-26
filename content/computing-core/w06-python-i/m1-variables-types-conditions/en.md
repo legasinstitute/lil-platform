@@ -64,7 +64,7 @@ except ValueError:
 
 Check membership with `in`: `if route not in base_fee: ...`
 
-**Visual:** the linked view "Code and variables" steps through the fee program line by line with a panel showing every variable's current value and type.
+**Interactive:** Code and variables. Step through KFL's delivery fee. Kenema, 30 kilograms, urgent. What will it cost?
 
 ## Watch it done
 

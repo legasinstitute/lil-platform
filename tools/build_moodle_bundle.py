@@ -23,6 +23,19 @@ from export_moodle import _add  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 WEEK_DRAW = 10
+SITE = "https://legasinstitute.com/explainers"
+
+
+def with_explainer(md, course, name):
+    """Put the interactive picture right after the lesson's **Interactive:** line, with a link for people who cannot see the frame."""
+    line = re.search(r"(?m)^\*\*Interactive:\*\* (.+?)$", md)
+    if not line:
+        return md
+    title = re.sub(r"[*`_]", "", line[1].split(". ")[0]).strip().replace('"', "&quot;")
+    url = f"{SITE}/{course}/{name}.html"
+    frame = (f'\n\n<div class="lil-explainer"><iframe src="{url}" title="Interactive: {title}" loading="lazy" allowfullscreen></iframe></div>\n\n'
+             f'[Open this picture on its own page]({url})\n')
+    return md[:line.end()] + frame + md[line.end():]
 
 
 def _y(p):
@@ -89,7 +102,8 @@ def bundle(course_dir, errors):
                 errors.append(f"{m}: missing en.md")
                 continue
             title = mission_title(m / "en.md", mid)
-            acts.append({"kind": "page", "idnumber": f"{cid}-{week.name}-{mid}", "name": title, "markdown": body(md)})
+            acts.append({"kind": "page", "idnumber": f"{cid}-{week.name}-{mid}", "name": title,
+                         "markdown": with_explainer(body(md), course_dir.name, f"{week.name}-{mid}")})
             if (m / "lab.yaml").is_file() and not mid.startswith("m0"):
                 chk = task_for(md)
                 acts.append({"kind": "task", "idnumber": f"{cid}-{week.name}-{mid}-task", "name": f"Task: {title}",

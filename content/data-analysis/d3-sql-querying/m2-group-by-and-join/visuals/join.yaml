@@ -1,9 +1,140 @@
-kind: labelled-diagram
-budget_kb: 100
+title: JOIN, and a count that must not change
+sub: Who delivered the most? The names are in one table and the deliveries in another.
+learn:
+- How a key joins two tables
+- What GROUP BY does
+- How a bad key multiplies rows
+- How to check a join
+tables:
+  x:
+    title: deliveries
+    cols:
+    - delivery_id
+    - driver_id
+    - office
+    rows:
+    - - K1
+      - D09
+      - Accra
+    - - K2
+      - D22
+      - Lagos
+    - - K3
+      - D09
+      - Accra
+    - - K4
+      - D31
+      - Lagos
+  d:
+    title: drivers
+    cols:
+    - driver_id
+    - name
+    rows:
+    - - D09
+      - Ama
+    - - D22
+      - Tunde
+    - - D40
+      - Grace
+  r:
+    title: result
+    cols:
+    - name
+    - n
+    rows:
+    - - Ama
+      - 2
+    - - Tunde
+      - 1
 steps:
-  - {en: "deliveries.driver_id"}
-  - {en: "drivers.driver_id"}
-  - {en: "Matched rows"}
-  - {en: "Group and count"}
-text_alternative: true
-status: to-build
+- t: Two tables and one key
+  b: driver_id is in both. In drivers it is unique, and in deliveries it may appear often.
+  show:
+  - x
+  - d
+  'on':
+  - x!B
+  - d!A
+  m:
+    Key: driver_id
+- t: Put them side by side
+  b: For each delivery the database looks for the driver with the same number. K1 finds Ama. K2 finds Tunde. K3 finds Ama again.
+  show:
+  - x
+  - d
+  ok:
+  - x!1
+  - x!3
+  - d!1
+  m:
+    K1: Ama
+    K3: Ama
+- t: What about K4?
+  b: D31 is not in drivers. An ordinary JOIN drops the row without a word. LEFT JOIN keeps it, with an empty name.
+  show:
+  - x
+  - d
+  bad: x!4
+  m:
+    JOIN: 3 rows
+    LEFT JOIN: 4 rows
+- t: GROUP BY
+  b: All rows with the same driver become one, and COUNT(*) says how many they were. Group by driver_id, because two people can have the same name.
+  show:
+  - x
+  - d
+  - r
+  ok:
+  - r!1
+  - r!2
+  m:
+    Groups: '2'
+- t: WHERE or HAVING?
+  b: 'WHERE sorts out rows before grouping. HAVING sorts out groups afterwards: HAVING COUNT(*) > 100.'
+  show: r
+  'on': r!B
+  m:
+    Before: WHERE
+    After: HAVING
+- t: When the key is not unique
+  b: If Ama were in drivers twice, each of her deliveries would appear twice. Revenue rises by itself and everyone is pleased.
+  show:
+  - x
+  - d
+  bad: d!1
+  bars:
+    before: 3000
+    after a bad join: 3169
+  bt: Rows
+  m:
+    Before: 3,000
+    After: 3,169
+- t: So count
+  b: Rows before, rows after. 3,000 and 3,000. This one line saves more analyses than any other.
+  show:
+  - x
+  - d
+  ok:
+  - x!B
+  - d!A
+  bars:
+    before: 3000
+    after: 3000
+  bt: Rows
+  m:
+    Before: 3,000
+    After: 3,000
+try:
+- q: You need every driver and also those with no deliveries. Which join?
+  a:
+  - drivers JOIN deliveries
+  - drivers LEFT JOIN deliveries
+  c: 1
+  w: LEFT JOIN keeps all rows of the table on the left.
+- q: After the join you have more rows than before. What is the reason?
+  a:
+  - The key appears several times in the second table
+  - SQL has found new data
+  c: 0
+  w: Look for duplicates in the key.

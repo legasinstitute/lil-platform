@@ -1,9 +1,106 @@
-kind: chart
-budget_kb: 100
+title: 30 days of GRAIN TIDE hits
+sub: Four indicators against a month of logs. One lights up everywhere and means nothing. One appears twice and means everything.
+learn:
+- How to normalise indicators
+- How to read a hit
+- What shared hosting does
+- Why no hits is a result
+tables:
+  h:
+    title: Hits
+    cols:
+    - Indicator
+    - Hosts
+    - First
+    - Count
+    - Action
+    - Assessment
+    rows:
+    - - 192.0.2.150
+      - 61
+      - 1 Sep
+      - 4,210
+      - allowed
+      - benign, shared hosting
+    - - parcel-status.example
+      - 2
+      - 12 Sep
+      - 3
+      - 1 allowed, 2 blocked
+      - 'LOS-OPS-07: look closer'
+    - - cdn-update.test
+      - 1
+      - 12 Sep
+      - 8,640
+      - allowed
+      - beacon, compromised
+    - - kfl-portal-login.example
+      - 0
+      - '-'
+      - 0
+      - '-'
+      - not seen, 1 to 30 Sep
 steps:
-  - {en: "Rows: hosts; columns: days."}
-  - {en: "Shared IP hits scattered across hosts."}
-  - {en: "LOS-OPS-07: one hit then continuous line."}
-  - {en: "ACC-FIN-03: one blocked hit."}
-text_alternative: true
-status: to-build
+- t: Tidy them first
+  b: CDN-Update.test. with a dot at the end finds nothing. Small letters, no dot, no space. Otherwise you report all clear and are wrong.
+  'on': h!A
+  m:
+    CDN-Update.test.: cdn-update.test
+- t: One lights up everywhere
+  b: '61 hosts and 4,210 hits. Before you run: which site did they ask for? Quite ordinary ones. Many sites share this address.'
+  ok: 1
+  bars:
+    192.0.2.150: 61
+    cdn-update.test: 1
+    parcel-status: 2
+  bt: Hosts
+  m:
+    Hosts: '61'
+    Verdict: benign
+- t: Two hosts
+  b: 'parcel-status.example. On one the proxy blocked it twice: attempted. On LOS-OPS-07 it was allowed, and afterwards came a request for label.dll.'
+  bad: 2
+  m:
+    Blocked: attempted
+    Allowed: what came next?
+- t: And then?
+  b: From the same computer 8,640 requests to cdn-update.test, every five minutes, for a month. This is no longer an indicator. This is an incident.
+  bad:
+  - 2
+  - 3
+  bars:
+    192.0.2.150: 61
+    cdn-update.test: 1
+    parcel-status: 2
+  bt: Hosts
+  m:
+    LOS-OPS-07: compromised
+    Since: 12 September
+- t: Nothing is something too
+  b: 'kfl-portal-login.example: no hit in DNS, proxy and mail from 1 to 30 September. Write down which logs and which days. Then it is a result.'
+  ok: 4
+  m:
+    Not seen: 3 sources, 30 days
+- t: Few hits weigh more
+  b: 'Count does not mean danger. What counts is: allowed, followed by something, on one device. The loudest line in the picture was the harmless one.'
+  ok:
+  - 1
+  - 4
+  bad:
+  - 2
+  - 3
+  m:
+    To the incident team: LOS-OPS-07
+try:
+- q: An indicator is found on 300 devices. What is the first thought?
+  a:
+  - KFL is completely lost
+  - It is probably something ordinary
+  c: 1
+  w: Check it quickly, but attackers are rarely everywhere.
+- q: The proxy blocked the request. Is the case closed?
+  a:
+  - 'Yes'
+  - No. Who clicked, and did something else get through?
+  c: 1
+  w: The email may lie in 20 other mailboxes.

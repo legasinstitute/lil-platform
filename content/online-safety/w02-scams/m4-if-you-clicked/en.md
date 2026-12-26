@@ -38,7 +38,7 @@ Anyone can be fooled, including security professionals. What matters is what hap
 - Review recent **sent messages** and warn contacts who may have received scams from you.
 - Keep evidence: screenshots, the message, times. Do not delete the phishing email before IT has seen it.
 
-**Visual:** the decision tree "I clicked: now what?" asks what happened and gives the right steps in order.
+**Interactive:** I clicked: now what?. Fatmata typed her password into a fake page at 09:12. The next thirty minutes decide how bad it gets.
 
 ## Watch it done
 

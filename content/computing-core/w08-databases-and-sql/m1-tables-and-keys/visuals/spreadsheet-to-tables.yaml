@@ -1,10 +1,140 @@
-kind: linked-views
-budget_kb: 100
+title: From spreadsheet to tables
+sub: One customer, three shipments and three different phone numbers. Split the sheet and the problem disappears.
+learn:
+- Why repeated facts go wrong
+- What a primary key is
+- What a foreign key is
+- How the database protects you
+tables:
+  s:
+    title: The spreadsheet
+    cols:
+    - shipment
+    - customer
+    - phone
+    - city
+    - kg
+    rows:
+    - - K1
+      - Sesay Traders
+      - 076 111
+      - Bo
+      - 120
+    - - K2
+      - Sesay Traders
+      - 076 999
+      - Bo
+      - 40
+    - - K3
+      - Sesay Trader
+      - 076 111
+      - Bo
+      - 75
+    - - K4
+      - Koroma Ltd
+      - 078 222
+      - Kenema
+      - 300
+  c:
+    title: customers
+    cols:
+    - customer_id PK
+    - name
+    - phone
+    - city
+    rows:
+    - - 1
+      - Sesay Traders
+      - 076 999
+      - Bo
+    - - 2
+      - Koroma Ltd
+      - 078 222
+      - Kenema
+  h:
+    title: shipments
+    cols:
+    - shipment_id PK
+    - customer_id FK
+    - kg
+    rows:
+    - - K1
+      - 1
+      - 120
+    - - K2
+      - 1
+      - 40
+    - - K3
+      - 1
+      - 75
+    - - K4
+      - 2
+      - 300
 steps:
-  - {en: "One sheet: customer details repeated on every row."}
-  - {en: "Split customers into their own table."}
-  - {en: "Shipments keep only customer_id."}
-  - {en: "Add routes and payments with keys."}
-  - {en: "Arrows show foreign keys."}
-text_alternative: true
-status: to-build
+- t: Which number is right?
+  b: The same customer is written three times, with two phone numbers and one spelling mistake. Nobody can say how many customers there are.
+  show: s
+  bad:
+  - B3
+  - C2
+  m:
+    Customers: 2 or 3?
+    Correct phone: unknown
+- t: Store each fact once
+  b: A customer is one thing and gets one row in a table of their own. Splitting tables like this is called normalisation.
+  show:
+  - s
+  - c
+  ok:
+  - c!1
+  - c!2
+  m:
+    Customers: '2'
+- t: Give each row a name that never changes
+  b: The primary key identifies one row. Names change and repeat, so use a number that means nothing else.
+  show: c
+  'on': c!A
+  m:
+    Primary key: customer_id
+- t: Point instead of copying
+  b: A shipment holds only the number of its customer. This is a foreign key. Three shipments point to one row.
+  show:
+  - c
+  - h
+  'on':
+  - h!B
+  - c!1
+  m:
+    Foreign key: shipments.customer_id
+- t: Change it in one place
+  b: The phone number is changed once, and every shipment sees it.
+  show:
+  - c
+  - h
+  ok: c!C1
+  m:
+    Rows to change: '1'
+    Before: '3'
+- t: The database says no
+  b: Somebody enters a shipment for customer 999. There is no such row, so the database refuses. In SQLite you must first turn this on.
+  show:
+  - c
+  - h
+  bad: h!B
+  m:
+    Error: FOREIGN KEY constraint failed
+    SQLite needs: PRAGMA foreign_keys = ON
+try:
+- q: Which column makes the best primary key for customers?
+  a:
+  - name
+  - customer_id
+  - city
+  c: 1
+  w: It is unique and never needs to change.
+- q: Where do you store the distance of a route?
+  a:
+  - In every shipment
+  - Once in the routes table
+  c: 1
+  w: It is a fact about the route and not about a shipment.

@@ -34,7 +34,7 @@ A **prompt** is the instruction and information you give an AI tool. The AI only
 
 **Ask it to show uncertainty**: "If the information is not in the text I gave you, say so." This reduces made-up answers but does not remove them: you still check.
 
-**Visual:** the annotated example "From two words to a working prompt" colours the five parts in a rewritten KFL prompt.
+**Interactive:** From two words to a working prompt. 'write email' gives you something useless. Add five parts, one at a time.
 
 ## Watch it done
 
