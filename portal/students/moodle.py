@@ -61,6 +61,59 @@ def enrol(email: str, course_idnumber: str) -> bool:
         return False
 
 
+class WorkRefused(Exception):
+    """Moodle did not do it. The message says why, in words for a tutor."""
+
+
+def _work_request(path="", body=None):
+    """Our own endpoint in Moodle (deploy/moodle/lil_work.php), over the private Docker network. Moodle only answers
+    to its public name, so the request carries that name."""
+    if not (settings.MOODLE_INTERNAL_URL and settings.INTERNAL_KEY):
+        raise WorkRefused("The portal is not linked to Moodle.")
+    req = urllib.request.Request(settings.MOODLE_INTERNAL_URL.rstrip("/") + "/lil/work.php" + path,
+                                 data=_json.dumps(body).encode() if body is not None else None,
+                                 headers={"X-LIL-Key": settings.INTERNAL_KEY, "Content-Type": "application/json",
+                                          "Host": urllib.parse.urlsplit(settings.MOODLE_WWWROOT).netloc})
+    try:
+        return _no_redirect.open(req, timeout=6)
+    except urllib.error.HTTPError as e:
+        try:
+            reason = _json.loads(e.read() or b"{}").get("error")
+        except (ValueError, AttributeError, OSError):
+            reason = None
+        log.warning("moodle work %s: HTTP %s %s", path or "grade", e.code, reason or "")
+        raise WorkRefused(reason or f"Moodle answered with an error (HTTP {e.code}).") from e
+    except (urllib.error.URLError, OSError) as e:
+        log.warning("moodle work %s: %s", path or "grade", e)
+        raise WorkRefused("Moodle cannot be reached right now. Nothing was changed; try again in a few minutes.") from e
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None  # a redirect means a wrong address: never carry the key anywhere else
+
+
+_no_redirect = urllib.request.build_opener(urllib.request.ProxyHandler({}), _NoRedirect)
+
+
+def grade_work(moodle_id: int, result: str, feedback: str) -> None:
+    with _work_request(body={"submission": moodle_id, "result": result, "feedback": feedback}) as r:
+        try:
+            ok = _json.loads(r.read() or b"{}").get("ok")
+        except (ValueError, AttributeError):
+            ok = False
+    if not ok:
+        raise WorkRefused("Moodle gave an unclear answer. Open the work again to see whether the mark is there.")
+
+
+def work_file(moodle_id: int, file_id: int, limit: int) -> bytes:
+    with _work_request(f"?submission={int(moodle_id)}&file={int(file_id)}") as r:
+        data = r.read(limit + 1)
+    if len(data) > limit:
+        raise WorkRefused("This file is too large to open here.")
+    return data
+
+
 def _flatten(params, prefix=""):
     out = {}
     if isinstance(params, dict):

@@ -437,21 +437,23 @@ class OutboxEmail(models.Model):
 
 
 class TaskSubmission(models.Model):
-    """A learner's submission for a hands-on graded task (see content task.yaml). A tutor grades it
-    pass or revise; a pass is what completes the module's assessment."""
+    """One attempt at an evidence task, handed in on Moodle. Moodle reports it (/internal/work); a tutor marks it in
+    the Console, and the mark goes back to Moodle. The files stay in Moodle."""
 
     STATUS = [("submitted", "Submitted"), ("passed", "Passed"), ("revise", "Needs revision")]
 
     student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="submissions")
     course_id = models.CharField(max_length=60)
-    module_id = models.CharField(max_length=80)
-    deliverable_url = models.URLField(blank=True)
-    notes = models.TextField(blank=True, help_text="The learner's notes about their work.")
-    answers = models.JSONField(default=dict, blank=True, help_text="Answers to the task's questions.")
+    module_id = models.CharField(max_length=160, help_text="The Moodle idnumber of the task")
+    title = models.CharField(max_length=255, blank=True)
+    moodle_id = models.PositiveBigIntegerField(unique=True, null=True, blank=True, help_text="Moodle's number for this attempt")
+    attempt = models.PositiveSmallIntegerField(default=1)
+    notes = models.TextField(blank=True, help_text="The learner's write-up, as plain text")
+    files = models.JSONField(default=list, blank=True, help_text="Name, size and Moodle number of each file")
     status = models.CharField(max_length=10, choices=STATUS, default="submitted")
     grade_notes = models.TextField(blank=True)
     graded_by = models.CharField(max_length=254, blank=True)
-    submitted_at = models.DateTimeField(auto_now_add=True)
+    submitted_at = models.DateTimeField(default=timezone.now)
     graded_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

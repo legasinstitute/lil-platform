@@ -1,12 +1,13 @@
 """Console views (Increment 1 — access core): dashboard, people, grants, roles, audit, action queue."""
 from __future__ import annotations
 
+import io
 from datetime import date, datetime, time
 
 from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from django.http import Http404, HttpResponse
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
@@ -71,6 +72,7 @@ def dashboard(request):
         except portal_client.PortalUnavailable:
             overview_offline = True
     return render(request, "console/dashboard.html", {"unresolved": unresolved,
+        "sees_all_work": perms.courses_for(p, "learners.view") is None,
         "overview": overview, "overview_offline": overview_offline})
 
 
@@ -345,7 +347,9 @@ def learners_list(request):
         page = 1
     limit, offline, data = 50, False, {}
     try:
-        data = portal_client.learners(q=q, limit=limit, offset=(page - 1) * limit)
+        allowed = perms.courses_for(request.person, "learners.view")
+        if allowed is None or allowed:
+            data = portal_client.learners(q=q, limit=limit, offset=(page - 1) * limit, courses=",".join(sorted(allowed or [])))
     except portal_client.PortalUnavailable:
         offline = True
     total = data.get("total", 0)
@@ -355,6 +359,12 @@ def learners_list(request):
         "may_exempt": perms.has_perm(request.person, "learners.exempt")})
 
 
+def _in_reach(request, learner, perm):
+    """A person whose permission is limited to some courses only reaches the learners of those courses."""
+    allowed = perms.courses_for(request.person, perm)
+    return allowed is None or any(e.get("course") in allowed for e in learner.get("enrolments", []))
+
+
 @perms.require("learners.view")
 @require_GET
 def learner_detail(request, number):
@@ -362,7 +372,7 @@ def learner_detail(request, number):
         data = portal_client.learner(number)
     except portal_client.PortalUnavailable:
         return render(request, "console/learner.html", {"offline": True, "number": number})
-    if not data.get("found"):
+    if not data.get("found") or not _in_reach(request, data, "learners.view"):
         raise Http404
     audit.record(request.person.email, "learners.view", number, {}, _ip(request))
     return render(request, "console/learner.html", {
@@ -376,6 +386,8 @@ def learner_detail(request, number):
 @require_POST
 def learner_exempt(request, number):
     on = request.POST.get("exempt") == "1"
+    if perms.courses_for(request.person, "learners.exempt") is not None:
+        raise Http404  # the exemption opens every path, so it needs the permission for everything
     cr = changes.apply_change(request.person.email, "learners", "set_exempt", "portal",
                               target=number, after={"number": number, "exempt": on,
                               "by": request.person.email}, ip=_ip(request))
@@ -462,6 +474,10 @@ def tutor_assign(request):
     if not after["scope_id"]:
         messages.error(request, "Pick a course or path.")
         return redirect("tutors")
+    allowed = perms.courses_for(request.person, "tutors.manage")
+    if allowed is not None and not (after["scope"] == "course" and after["scope_id"] in allowed):
+        messages.error(request, "You can only assign tutors to the courses you manage.")
+        return redirect("tutors")
     cr = changes.apply_change(request.person.email, "tutors", "tutor_assign", "portal",
                               target=f"{after['tutor_id']}:{after['scope_id']}", after=after, ip=_ip(request))
     messages.success(request, "Assignment saved.") if cr.status == "applied" else \
@@ -515,7 +531,8 @@ def learner_moodle(request, number):
     except portal_client.PortalUnavailable:
         messages.error(request, "The learning-system link is offline; can't resolve the learner right now.")
         return redirect("learner_detail", number=number)
-    if not L.get("found"):
+    allowed = perms.courses_for(request.person, "moodle.enrol")
+    if not L.get("found") or (allowed is not None and course not in allowed):
         raise Http404
     cr = changes.apply_change(request.person.email, "moodle", action, "moodle",
                               target=f"{number}:{course}",
@@ -744,33 +761,97 @@ def setting_delete(request, key):
     return redirect("settings")
 
 
-# --- Grading queue: tutors grade hands-on task submissions (ADR 0004) ---
+# --- Marking: a tutor reads the work a learner handed in on Moodle, and passes it or asks for more (ADR 0004) ---
+WORK_STATES = [("submitted", "To mark"), ("revise", "More work needed"), ("passed", "Passed")]
+WORK_PAGE = 50
+
+
 @perms.require("learners.view")
 @require_GET
 def grading_queue(request):
     audit.record(request.person.email, "learners.view", "grading", {}, _ip(request))
     status = request.GET.get("status", "submitted")
-    try:
-        subs = portal_client.submissions(status=status).get("submissions", [])
-        offline = False
-    except portal_client.PortalUnavailable:
-        subs, offline = [], True
+    status = status if status in dict(WORK_STATES) else "submitted"
+    page = max(1, int(request.GET["page"])) if request.GET.get("page", "").isdigit() and len(request.GET["page"]) < 6 else 1
+    allowed = perms.courses_for(request.person, "learners.view")
+    data, offline = {}, False
+    if allowed is None or allowed:
+        try:
+            data = portal_client.submissions(status=status, courses=",".join(sorted(allowed or [])), limit=WORK_PAGE, offset=(page - 1) * WORK_PAGE)
+        except portal_client.PortalUnavailable:
+            offline = True
+    total = data.get("total", len(data.get("submissions", [])))
     return render(request, "console/grading.html", {
-        "subs": subs, "status": status, "offline": offline,
-        "may_grade": perms.has_perm(request.person, "learners.edit")})
+        "subs": data.get("submissions", []), "status": status, "states": WORK_STATES, "offline": offline, "total": total,
+        "page": page, "has_prev": page > 1, "has_next": page * WORK_PAGE < total})
+
+
+def _work(request, sub_id, perm):
+    """One piece of work this person may see, or 404. A tutor for one course cannot open another course's work by its number."""
+    try:
+        sub = portal_client.submission(sub_id)
+    except portal_client.PortalRefused as exc:
+        raise Http404 from exc
+    allowed = perms.courses_for(request.person, perm)
+    if allowed is not None and sub.get("course") not in allowed:
+        raise Http404
+    return sub
+
+
+@perms.require("learners.view")
+@require_GET
+def grading_detail(request, sub_id):
+    try:
+        sub = _work(request, sub_id, "learners.view")
+    except portal_client.PortalUnavailable:
+        messages.error(request, "The live link to the learning system is not reachable right now.")
+        return redirect("grading")
+    audit.record(request.person.email, "learners.view", f"work:{sub_id}", {"learner": sub.get("student_number")}, _ip(request))
+    return _work_page(request, sub)
+
+
+def _work_page(request, sub, typed="", status=200):
+    may = perms.courses_for(request.person, "learners.edit") if perms.has_perm(request.person, "learners.edit") else set()
+    return render(request, "console/grading_detail.html", status=status, context={
+        "s": sub, "typed": typed, "may_grade": sub.get("status") == "submitted" and (may is None or sub.get("course") in may)})
+
+
+@perms.require("learners.view")
+@require_GET
+def grading_file(request, sub_id, file_id):
+    """A learner's file, always as a download: it is never shown inside the Console."""
+    try:
+        sub = _work(request, sub_id, "learners.view")
+        f = next((f for f in sub.get("files", []) if f.get("id") == file_id), None)
+        if not f:
+            raise Http404
+        data = portal_client.submission_file(sub_id, file_id)
+    except portal_client.PortalUnavailable as exc:
+        messages.error(request, f"The file could not be fetched: {exc}")
+        return redirect("grading_detail", sub_id=sub_id)
+    audit.record(request.person.email, "learners.work_file", f"work:{sub_id}", {"file": f["name"]}, _ip(request))
+    resp = FileResponse(io.BytesIO(data), as_attachment=True, filename=f["name"], content_type="application/octet-stream")
+    resp["Content-Security-Policy"] = "default-src 'none'; sandbox"
+    return resp
 
 
 @perms.require("learners.edit")
 @require_POST
 def grade_submission(request, sub_id):
-    result = request.POST.get("result")
-    if result not in ("passed", "revise"):
-        messages.error(request, "Pick pass or revise.")
+    result, notes = request.POST.get("result"), (request.POST.get("notes") or "").strip()
+    try:
+        sub = _work(request, sub_id, "learners.edit")
+    except portal_client.PortalUnavailable:
+        messages.error(request, "The live link to the learning system is not reachable right now. Nothing was marked.")
         return redirect("grading")
-    cr = changes.apply_change(request.person.email, "learners", "submission_grade", "portal",
-                              target=str(sub_id),
-                              after={"id": sub_id, "result": result, "notes": request.POST.get("notes", ""),
-                                     "by": request.person.email}, ip=_ip(request))
-    messages.success(request, f"Marked {result}.") if cr.status == "applied" else \
-        messages.error(request, f"Grading failed: {cr.error or cr.status}")
+    if result not in ("passed", "revise") or (result == "revise" and not notes):
+        messages.error(request, "Write what the learner should improve, so they know what to do next." if result == "revise"
+                       else "Choose Pass or Ask for more work.")
+        return _work_page(request, sub, notes, 400)
+    cr = changes.apply_change(request.person.email, "learners", "submission_grade", "portal", target=str(sub_id),
+                              after={"id": sub_id, "result": result, "notes": notes, "by": request.person.email}, ip=_ip(request))
+    if cr.status != "applied":
+        messages.error(request, f"Not marked: {cr.error or cr.status}")
+        return _work_page(request, sub, notes, 409)
+    messages.success(request, "Passed. The learner gets an email." if result == "passed" else "Sent back with your feedback. The learner gets an email.")
     return redirect("grading")

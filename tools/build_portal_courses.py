@@ -37,13 +37,15 @@ def main(argv=None):
     keep = ("id", "title", "story", "welcome", "outcomes", "award", "entry", "requires", "weeks", "level")
     cs = build_site.courses()
     import build_moodle_bundle as bmb
-    tasks = {}
+    tasks, work = {}, {}
     for course in sorted(p for p in bmb.CONTENT.iterdir() if (p / "course.yaml").is_file()):
         for sec in bmb.bundle(course, [])["sections"]:
             tasks.update({a["idnumber"]: a["check"] for a in sec["activities"] if a["kind"] == "task" and a["check"]})
-    data = {"courses": [dict({k: c[k] for k in keep}, setup=setup_for(c["id"])) for c in cs], "paths": build_site.paths(cs), "tasks": tasks}
+            work.update({a["idnumber"]: dict(a["work"] or {}, title=a["name"].removeprefix("Task: "), week=sec["name"])
+                         for a in sec["activities"] if a["kind"] == "task" and not a["check"]})
+    data = {"courses": [dict({k: c[k] for k in keep}, setup=setup_for(c["id"])) for c in cs], "paths": build_site.paths(cs), "tasks": tasks, "work": work}
     Path(a.out).write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"portal catalogue: {len(data['courses'])} courses, {len(data['paths'])} paths, {len(data['tasks'])} checked tasks -> {a.out}")
+    print(f"portal catalogue: {len(data['courses'])} courses, {len(data['paths'])} paths, {len(tasks)} checked tasks, {len(work)} marked by tutors -> {a.out}")
 
 
 if __name__ == "__main__":

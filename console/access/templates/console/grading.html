@@ -1,28 +1,19 @@
 {% extends "console/base.html" %}
-{% block title %}Grading{% endblock %}
+{% load console_dates %}
+{% block title %}Marking{% endblock %}
 {% block content %}
-<h1>Grading queue</h1>
-{% if offline %}<p class="lead">The live link to the learning system is not reachable right now.</p>
-{% else %}
-<p class="lead">
-  <a class="btn ghost small" href="?status=submitted">To grade</a>
-  <a class="btn ghost small" href="?status=revise">Revising</a>
-  <a class="btn ghost small" href="?status=passed">Passed</a>
-</p>
-<table class="data"><thead><tr><th>Learner</th><th>Course / module</th><th>Work</th><th>Notes</th>{% if may_grade %}<th>Grade</th>{% endif %}</tr></thead><tbody>
+<h1>Marking</h1>
+<p class="lead">Work that learners handed in. What waits longest comes first.</p>
+<p class="row">{% for key, label in states %}<a class="btn small{% if key != status %} ghost{% endif %}" href="?status={{ key }}"{% if key == status %} aria-current="page"{% endif %}>{{ label }}</a> {% endfor %}</p>
+{% if offline %}<p class="note">The live link to the learning system is not reachable right now.</p>
+{% elif subs %}
+<table class="data"><thead><tr><th>Work</th><th>Learner</th><th>Course</th><th>Handed in</th><th>Files</th>{% if status != 'submitted' %}<th>Marked by</th>{% endif %}</tr></thead><tbody>
 {% for s in subs %}<tr>
+  <td><a href="{% url 'grading_detail' s.id %}">{{ s.title|default:s.module }}</a>{% if s.attempt > 1 %} <span class="tag">Attempt {{ s.attempt }}</span>{% endif %}</td>
   <td>{{ s.student }} <span class="meta">{{ s.student_number }}</span></td>
-  <td class="meta">{{ s.course }} / {{ s.module }}</td>
-  <td>{% if s.deliverable_url %}<a href="{{ s.deliverable_url }}" rel="noopener noreferrer" target="_blank">Open work</a>{% else %}—{% endif %}</td>
-  <td class="meta">{{ s.notes|truncatechars:80 }}</td>
-  {% if may_grade %}<td>
-    <form method="post" action="{% url 'grade_submission' s.id %}" class="row">{% csrf_token %}
-      <input name="notes" placeholder="feedback" aria-label="Feedback for {{ s.student }}">
-      <button class="btn ghost small" name="result" value="passed">Pass</button>
-      <button class="btn ghost small" name="result" value="revise">Revise</button>
-    </form>
-  </td>{% endif %}
-</tr>{% empty %}<tr><td colspan="5" class="meta">Nothing here.</td></tr>{% endfor %}
-</tbody></table>
-{% endif %}
+  <td class="meta">{{ s.course_title|default:s.course }}</td><td class="meta">{{ s.submitted_at|when }}</td><td class="meta">{{ s.files|default:"—" }}</td>
+  {% if status != 'submitted' %}<td class="meta">{{ s.graded_by }}</td>{% endif %}
+</tr>{% endfor %}</tbody></table>
+<p class="pager">{% if has_prev %}<a href="?status={{ status }}&amp;page={{ page|add:-1 }}">Previous</a>{% endif %} <span class="meta">{{ total }} in all</span> {% if has_next %}<a href="?status={{ status }}&amp;page={{ page|add:1 }}">Next</a>{% endif %}</p>
+{% else %}<p class="note">{% if status == 'submitted' %}Nothing waits for a mark.{% else %}Nothing here yet.{% endif %}</p>{% endif %}
 {% endblock %}

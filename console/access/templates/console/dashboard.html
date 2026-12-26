@@ -6,6 +6,7 @@
 {% if unresolved %}<p class="flash error"><a href="{% url 'queue' %}">{{ unresolved }} change(s) need attention in the action queue.</a></p>{% endif %}
 {% if overview %}
 <div class="cards overview">
+  {% if sees_all_work %}<div class="card"><h2>Work to mark</h2><p class="big">{{ overview.to_mark|default:0 }}</p><p class="meta"><a href="{% url 'grading' %}">Open marking</a></p></div>{% endif %}
   <div class="card"><h2>Learners</h2><p class="big">{{ overview.learners }}</p><p class="meta">{{ overview.onboarded }} onboarded</p></div>
   <div class="card"><h2>Enrolments</h2><p class="big">{{ overview.enrolments }}</p><p class="meta">{{ overview.completions }} complete</p></div>
   <div class="card"><h2>Certificates</h2><p class="big">{{ overview.certificates }}</p></div>

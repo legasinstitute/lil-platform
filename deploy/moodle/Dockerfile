@@ -28,6 +28,7 @@ COPY deploy/moodle/lil_site.php /var/www/moodle/admin/cli/lil_site.php
 COPY deploy/moodle/lil_task_selftest.php /var/www/moodle/admin/cli/lil_task_selftest.php
 COPY deploy/moodle/lil_start.php /var/www/moodle/public/lil/start.php
 COPY deploy/moodle/lil_enrol.php /var/www/moodle/public/lil/enrol.php
+COPY deploy/moodle/lil_work.php /var/www/moodle/public/lil/work.php
 COPY deploy/moodle/lil_logout.php /var/www/moodle/public/lil/logout.php
 COPY deploy/moodle/apache-moodle.conf /etc/apache2/sites-available/000-default.conf
 COPY deploy/moodle/php-moodle.ini /usr/local/etc/php/conf.d/zz-moodle.ini

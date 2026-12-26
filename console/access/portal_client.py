@@ -29,7 +29,7 @@ def configured() -> bool:
     return bool(settings.PORTAL_INTERNAL_URL and settings.PORTAL_INTERNAL_KEY)
 
 
-def _call(path: str, params: dict | None = None, *, method: str = "GET", body: dict | None = None):
+def _call(path: str, params: dict | None = None, *, method: str = "GET", body: dict | None = None, raw: bool = False):
     if not configured():
         raise PortalUnavailable("portal link not configured")
     url = settings.PORTAL_INTERNAL_URL.rstrip("/") + "/internal/console/" + path
@@ -41,9 +41,13 @@ def _call(path: str, params: dict | None = None, *, method: str = "GET", body: d
         **({"Content-Type": "application/json"} if data else {})})
     try:
         with urllib.request.urlopen(req, timeout=settings.PORTAL_INTERNAL_TIMEOUT) as r:
+            if raw:
+                return r.read()
             out = json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
-        if e.code == 404 and path == "learner":
+        if e.code == 404 and path in ("learner", "submission", "submission/file"):
+            if path != "learner":
+                raise PortalRefused("not found") from e
             return {"found": False}
         try:
             reason = json.loads(e.read() or b"{}").get("error")
@@ -69,8 +73,16 @@ def analytics() -> dict:
     return _call("analytics")
 
 
-def submissions(status: str = "") -> dict:
-    return _call("submissions", {"status": status} if status else None)
+def submissions(status: str = "", courses: str = "", limit: int = 50, offset: int = 0) -> dict:
+    return _call("submissions", {"status": status, "courses": courses, "limit": limit, "offset": offset})
+
+
+def submission(sub_id) -> dict:
+    return _call("submission", {"id": sub_id})
+
+
+def submission_file(sub_id, file_id) -> bytes:
+    return _call("submission/file", {"id": sub_id, "file": file_id}, raw=True)
 
 
 def submission_grade(sub_id, result: str, notes: str, by: str) -> dict:
@@ -78,8 +90,8 @@ def submission_grade(sub_id, result: str, notes: str, by: str) -> dict:
                  body={"id": sub_id, "result": result, "notes": notes, "by": by})
 
 
-def learners(q: str = "", limit: int = 50, offset: int = 0) -> dict:
-    return _call("learners", {"q": q, "limit": limit, "offset": offset})
+def learners(q: str = "", limit: int = 50, offset: int = 0, courses: str = "") -> dict:
+    return _call("learners", {"q": q, "limit": limit, "offset": offset, "courses": courses})
 
 
 def learner(number: str) -> dict:

@@ -41,6 +41,24 @@ def has_perm(person, perm: str, scope_type: str = "", scope_id: str = "") -> boo
     return False
 
 
+def courses_for(person, perm: str):
+    """None when the person holds `perm` everywhere, or the set of course ids it is limited to."""
+    if has_perm(person, perm) and (person.is_owner or any(g.permission == perm and not g.scope_type for g in effective_grants(person))):
+        return None
+    if person is None or not person.active:
+        return set()
+    from . import academics
+    out = set()
+    for g in effective_grants(person):
+        if g.permission != perm:
+            continue
+        if g.scope_type == "course":
+            out.add(g.scope_id)
+        elif g.scope_type == "path":
+            out |= set(academics.path_courses(g.scope_id))
+    return out
+
+
 def may_give(person, perm: str, scope_type: str = "", scope_id: str = "") -> bool:
     """True if this person may give `perm` to someone. Only an Owner gives Owner; everyone else can only pass on
     what they hold, at the same reach or less. Without this, "grant permissions" would mean "take any permission"."""

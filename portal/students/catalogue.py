@@ -27,6 +27,11 @@ def task_check(task_idnumber):
     return _data().get("tasks", {}).get(task_idnumber)
 
 
+def work(task_idnumber):
+    """The brief, questions (with guidance for tutors) and rubric of an evidence task, or {}."""
+    return _data().get("work", {}).get(task_idnumber, {})
+
+
 def all_paths():
     return _data()["paths"]
 

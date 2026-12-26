@@ -28,6 +28,11 @@ class observer {
         if (!$cm || substr((string) $cm->idnumber, -5) !== '-task') {
             return;
         }
+        $assign = new \assign(\context_module::instance($cm->id), $cm, get_course($cm->course));
+        if (self::for_tutors($assign)) {
+            self::queue_work((int) $event->objectid);
+            return;
+        }
         // Guard re-entrancy: grading below re-saves the submission, which can re-fire these events.
         static $grading = [];
         if (!empty($grading[$event->objectid])) {
@@ -46,8 +51,6 @@ class observer {
         if (!$res || !array_key_exists('check', $res) && empty($res['ok'])) {
             return; // evidence task, or portal unreachable: leave for a tutor
         }
-        $course = get_course($cm->course);
-        $assign = new \assign(\context_module::instance($cm->id), $cm, $course);
         $data = (object)['grade' => !empty($res['ok']) ? 100 : 0, 'attemptnumber' => -1,
             'assignfeedbackcomments_editor' => ['text' => !empty($res['ok']) ? 'Task code confirmed. The questions about your work are open.'
                 : ($code === '' ? 'Paste the task code that lil-check printed (TASK-XXXXX-XXXXX), then submit again.' : $res['reason']),
@@ -63,5 +66,37 @@ class observer {
         } finally {
             \core\session\manager::set_user($realuser);
         }
+    }
+
+    /** Work was marked, in the Console or here in Moodle: the portal keeps the same answer. */
+    public static function work_graded(\core\event\base $event): void {
+        global $DB, $CFG;
+        require_once($CFG->dirroot . '/mod/assign/locallib.php');
+        $cm = get_coursemodule_from_id('assign', $event->contextinstanceid, 0, false, IGNORE_MISSING);
+        if (!$cm || substr((string) $cm->idnumber, -5) !== '-task') {
+            return;
+        }
+        $grade = $DB->get_record('assign_grades', ['id' => $event->objectid]);
+        if (!$grade || !self::for_tutors(new \assign(\context_module::instance($cm->id), $cm, get_course($cm->course)))) {
+            return;
+        }
+        $id = $DB->get_field('assign_submission', 'id', ['assignment' => $grade->assignment, 'userid' => $grade->userid,
+            'groupid' => 0, 'attemptnumber' => $grade->attemptnumber]);
+        if ($id) {
+            self::queue_work((int) $id);
+        }
+    }
+
+    /** Evidence tasks take files, and a tutor marks them. Checked tasks take only a task code. */
+    public static function for_tutors(\assign $assign): bool {
+        $files = $assign->get_submission_plugin_by_type('file');
+        return $files && $files->is_enabled();
+    }
+
+    /** Send from cron, not from the learner's request: Moodle tries again by itself while the portal is away. */
+    public static function queue_work(int $submissionid): void {
+        $task = new \local_lil\task\send_work();
+        $task->set_custom_data(['submission' => $submissionid]);
+        \core\task\manager::queue_adhoc_task($task, true);
     }
 }

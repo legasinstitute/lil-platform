@@ -5,7 +5,7 @@ from . import perms
 NAV = [
     ("people.view", "people", "People", "Who may use the Console, and what they may do."),
     ("learners.view", "learners", "Learners", "Find a learner, see progress and enrolments."),
-    ("learners.view", "grading", "Grading", "Work that learners have handed in."),
+    ("learners.view", "grading", "Marking", "Work that learners have handed in."),
     ("academics.view", "academics", "Academics", "Schools, paths and courses."),
     ("tutors.view", "tutors", "Tutors", "Tutors and the courses they cover."),
     ("cohorts.view", "cohorts", "Cohorts", "Groups that study together."),
