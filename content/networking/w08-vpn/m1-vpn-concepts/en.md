@@ -9,7 +9,7 @@ outcomes:
   - "Calculate overhead and MTU, and diagnose the \"small works, large hangs\" fault."
   - "State what a VPN does not protect against."
 kit: "lil-networking@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

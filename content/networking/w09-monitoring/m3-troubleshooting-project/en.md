@@ -9,7 +9,7 @@ outcomes:
   - "Write a blameless review that leads to change."
   - "Turn each fault into a test or an alarm."
 kit: "lil-networking@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 
