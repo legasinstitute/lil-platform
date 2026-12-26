@@ -24,10 +24,6 @@
 <p class="meta">{% if e.completed_at %}Completed on {{ e.completed_at|date:"j F Y" }}{% else %}{{ e.percent }}% complete{% endif %}</p>
 <form method="post" action="{% url 'start_course' c.id %}">{% csrf_token %}<button class="btn" type="submit">{% if e.completed_at %}Review the course{% else %}Continue the course{% endif %}</button></form>
 <details class="setup-again"><summary>Set up another computer for this course</summary>{% include "students/_setup.html" %}</details>
-{% if handed_in %}<h2>Your handed-in work</h2>
-<ul class="work-list">{% for w in handed_in %}<li><strong>{{ w.title|default:w.module_id }}</strong>
-<span class="meta">Attempt {{ w.attempt }} · {{ w.submitted_at|date:"j M Y" }} · {% if w.status == 'passed' %}Passed{% elif w.status == 'revise' %}More work needed{% else %}Waiting for a tutor{% endif %}</span>
-{% if w.grade_notes %}<blockquote>{{ w.grade_notes|linebreaksbr }}</blockquote>{% endif %}</li>{% endfor %}</ul>{% endif %}
 {% elif not allowed %}
 <div class="note lock"><p><strong>🔒 Not unlocked yet.</strong> {{ why }}</p><p>{% for p in in_paths %}<a class="btn ghost small" href="{% url 'path_detail' p.id %}">Open {{ p.title }}</a> {% endfor %}</p></div>
 {% else %}
@@ -39,4 +35,8 @@
 <button class="btn" type="submit">Start {{ c.title }}</button>
 </form>
 {% endif %}
+{% if handed_in %}<h2>Your handed-in work</h2>
+<ul class="work-list">{% for w in handed_in %}<li><strong>{{ w.title|default:w.module_id }}</strong>
+<span class="meta">Attempt {{ w.attempt }} · {{ w.submitted_at|date:"j M Y" }} · {% if w.status == 'passed' %}Passed{% elif w.status == 'revise' %}More work needed{% else %}Waiting for a tutor{% endif %}</span>
+{% if w.grade_notes %}<blockquote>{{ w.grade_notes|linebreaksbr }}</blockquote>{% endif %}</li>{% endfor %}</ul>{% endif %}
 {% endblock %}

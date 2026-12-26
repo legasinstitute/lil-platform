@@ -12,6 +12,12 @@
 {% if s.files %}<ul class="files">{% for f in s.files %}<li><a href="{% url 'grading_file' s.id f.id %}">{{ f.name }}</a> <span class="meta">{{ f.size|filesizeformat }}</span></li>{% endfor %}</ul>
 <p class="meta">Files come from a learner's computer. Open them only on a machine with virus protection.</p>{% endif %}
 {% if s.text %}<div class="writeup">{{ s.text|urlize|linebreaks }}</div>{% elif not s.files %}<p class="note">No write-up and no files.</p>{% endif %}
+{% if may_grade %}<h2>Your mark</h2>
+<form method="post" action="{% url 'grade_submission' s.id %}" class="stack">{% csrf_token %}
+<label>Feedback for the learner<textarea name="notes" rows="6" maxlength="10000" aria-describedby="fb-help">{{ typed }}</textarea></label>
+<p class="meta" id="fb-help">Say what is good, then what to improve, and point to the point on the list that it belongs to. Needed when you ask for more work.</p>
+<div class="row"><button class="btn" name="result" value="passed">Pass</button> <button class="btn ghost" name="result" value="revise">Ask for more work</button></div>
+</form>{% endif %}
 </section>
 <aside aria-labelledby="brief-h"><h2 id="brief-h">What was asked</h2>
 {% if s.work.brief %}<p>{{ s.work.brief }}</p><h3>Hand in</h3><p>{{ s.work.deliverable }}</p>
@@ -19,12 +25,6 @@
 <h3>It passes when</h3><ul>{% for r in s.work.rubric %}<li>{{ r }}</li>{% endfor %}</ul>
 {% else %}<p>Evidence of the lab in this lesson.</p>{% endif %}
 </aside></div>
-{% if may_grade %}<section aria-labelledby="mark-h"><h2 id="mark-h">Your mark</h2>
-<form method="post" action="{% url 'grade_submission' s.id %}" class="stack">{% csrf_token %}
-<label>Feedback for the learner<textarea name="notes" rows="6" maxlength="10000" aria-describedby="fb-help">{{ typed }}</textarea></label>
-<p class="meta" id="fb-help">Say what is good, then what to improve, and point to the line above that it belongs to. Needed when you ask for more work.</p>
-<div class="row"><button class="btn" name="result" value="passed">Pass</button> <button class="btn ghost" name="result" value="revise">Ask for more work</button></div>
-</form></section>{% endif %}
 {% if s.others %}<h2>Other attempts at this task</h2>
 <ul>{% for o in s.others %}<li><a href="{% url 'grading_detail' o.id %}">Attempt {{ o.attempt }}</a> <span class="meta">{{ o.submitted_at|when }}{% if o.graded_by %}, {{ o.graded_by }}{% endif %}</span>{% if o.feedback %}<br>{{ o.feedback|linebreaksbr }}{% endif %}</li>{% endfor %}</ul>{% endif %}
 {% endblock %}

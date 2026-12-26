@@ -72,3 +72,4 @@ table.data{display:block;overflow-x:auto}.grid,.cards{grid-template-columns:repe
 .marking .meta{color:inherit;opacity:.8}
 .writeup{overflow-wrap:anywhere;max-width:70ch}
 @media (max-width:800px){.marking{grid-template-columns:minmax(0,1fr)}}
+.top .wrap{padding-top:.6rem;padding-bottom:.6rem}
