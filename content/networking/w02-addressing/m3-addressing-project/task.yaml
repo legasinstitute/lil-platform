@@ -1,27 +1,28 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Design a complete, documented IP addressing scheme for KFL — private space divided per site
-    and per department with VLSM, aggregatable and with room to grow — with every subnet
-    documented (purpose, network, range, gateway, broadcast), verified and justified.
+  en: "Design, document and automatically validate a complete IPv4 and IPv6 address plan for KFL Group, including growth, management, guests, router links and a migration from the present flat network."
 deliverable:
-  en: >-
-    A committed, complete addressing scheme (scalable, aggregatable, fully documented and
-    verified) that a real network could be built from. Portfolio piece #6.
+  en: "A Git repository with the requirements and assumptions, comparison of two structures, plan.csv that passes the check, your added validation rule, a working CI job, the IPv6 table, the migration plan and a five-minute defence."
 questions:
-  - id: aggregate
-    prompt: {en: "Why design subnets so they can be aggregated?"}
-    guidance: {en: "Aggregation (summarisation) keeps routing tables small and tidy; contiguous, well-planned blocks summarise cleanly, scattered ones don't."}
-  - id: grow
-    prompt: {en: "Why leave room to grow in an addressing scheme?"}
-    guidance: {en: "Networks expand; headroom avoids painful re-addressing later, which is one of the most disruptive network changes."}
-  - id: private
-    prompt: {en: "Why use private (RFC 1918) addressing internally?"}
-    guidance: {en: "Private ranges are free, non-routable on the internet, and reused everywhere; hosts reach the internet via NAT, conserving public addresses."}
+  - id: structure
+    prompt: {en: "Which structure did you reject, and what would make you change your mind?"}
+    guidance: {en: "Look for a real trade-off: number of sites, waste, readability."}
+  - id: assumption
+    prompt: {en: "Which assumption is most dangerous if it is wrong?"}
+    guidance: {en: "Harvest doubling, devices per person, or number of future sites."}
+  - id: rule
+    prompt: {en: "What did your own validation rule catch?"}
+    guidance: {en: "Demonstrated with a deliberately wrong plan."}
+  - id: security
+    prompt: {en: "Which single firewall rule does your plan make possible?"}
+    guidance: {en: "For example, blocking all guest networks by one summary."}
 rubric:
   en:
-    - "Complete scheme: private space, per-site and per-department VLSM"
-    - "Aggregatable and with room to grow"
-    - "Every subnet documented (purpose/network/range/gateway/broadcast)"
-    - "Correctness verified; structure justified; committed"
+    - "Requirements questioned and assumptions explicit"
+    - "Plan passes the validator, covers every site and function, and can be summarised by site"
+    - "Two structures compared with numbers"
+    - "CI job demonstrably rejects a broken plan"
+    - "IPv6 plan consistent with VLANs"
+    - "Migration has an order, a side-by-side period and a way back"
+    - "Learner defends decisions under questioning"
 licence: CC-BY-SA-4.0

@@ -1,28 +1,28 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Design and build KFL's complete network virtually — addressing, routed topology, segmented
-    zones with default-deny firewalls, DNS/DHCP, WireGuard remote access, and monitoring with
-    baseline and alerts — verified thoroughly (reachability, isolation, services, security,
-    alerting), diagrammed and documented so another engineer could operate it.
+  en: "Integrate everything from the course into one reproducible, documented and tested three-site network with a public portal, remote access and monitoring, proven by an acceptance test and measured failure tests."
 deliverable:
-  en: >-
-    A committed, complete, verified, secured and monitored virtual build of KFL's network with
-    diagram and operations docs. Capstone deliverable, part 1.
+  en: "A repository where one command builds, one tests and one removes the network; policy.csv with forty or more passing tests, at least a third proving blocks; measured results for five failures; performance and security test results; complete documentation; and proof from a clean machine."
 questions:
   - id: integrate
-    prompt: {en: "What does the capstone network integrate?"}
-    guidance: {en: "Addressing, routing, segmentation, firewalls, DNS/DHCP, VPN remote access and monitoring — the whole course, assembled into one working, secured network."}
-  - id: verifyall
-    prompt: {en: "Why verify reachability, isolation, services AND security together?"}
-    guidance: {en: "A correct network connects what should connect, blocks what shouldn't, runs its services, and holds its security — all must be proven, not assumed, for the build to be real."}
-  - id: operable
-    prompt: {en: "Why diagram and document for another engineer?"}
-    guidance: {en: "Networks are operated by teams; a diagram and operations docs make it maintainable and reproducible rather than one person's fragile creation."}
+    prompt: {en: "Which problem appeared only when parts were combined, and how did you find it?"}
+    guidance: {en: "OSPF through firewall, relays, MTU, probe source."}
+  - id: weakest
+    prompt: {en: "What is the weakest part of your network, and why did you leave it so?"}
+    guidance: {en: "Honest limitation with reason."}
+  - id: recover
+    prompt: {en: "Which failure took longest to recover from, and what sets that time?"}
+    guidance: {en: "Detection timers, client time-outs."}
+  - id: clean
+    prompt: {en: "What broke on the clean machine?"}
+    guidance: {en: "Hidden dependency found and fixed."}
 rubric:
   en:
-    - "Complete network built: addressing, routing, segmentation, firewalls, DNS/DHCP, VPN, monitoring"
-    - "Verified: reachability, isolation, services, security, alerting all work"
-    - "Diagrammed and documented for another engineer to operate"
-    - "One resilience element added; full build, diagram and docs committed"
+    - "All nine must-have requirements met and demonstrated"
+    - "Acceptance test green with forty or more meaningful lines"
+    - "Failure recovery measured against stated expectations"
+    - "Commit history shows stepwise integration"
+    - "Security test compared with the calculated blast radius"
+    - "A stranger can build and test it from the README"
+    - "Limits documented openly"
 licence: CC-BY-SA-4.0

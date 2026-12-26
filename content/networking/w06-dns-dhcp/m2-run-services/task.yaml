@@ -1,28 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    On your virtual network, stand up a DHCP server (address pool and options) and a DNS server
-    (internal name resolution), then prove end to end that a client with no static config joins,
-    gets an address and DNS server via DHCP, and resolves internal names — including a DHCP
-    reservation.
+  en: "Build and explain a combined DNS and DHCP service, fix the alias fault with a test that would have caught it, observe exhaustion and a rogue server, and build a tool that says who held an address at a given time."
 deliverable:
-  en: >-
-    A committed set of DHCP and DNS configs on your virtual network with a verified end-to-end
-    flow (client gets address + resolves internal names) and a reservation. Portfolio piece #17.
+  en: "Your corrected services-lab.sh with an answer test, capture of the four messages matched to the log, exhaustion and rogue-server evidence with defences, who-had.sh, and a short log-keeping policy."
 questions:
-  - id: dhcp
-    prompt: {en: "What does DHCP do for a joining host?"}
-    guidance: {en: "Automatically assigns it an IP, gateway and DNS server from a configured pool, so devices get online without manual configuration."}
-  - id: internaldns
-    prompt: {en: "Why run internal DNS?"}
-    guidance: {en: "So internal names resolve to internal addresses — services can be reached by name, and addresses can change without breaking references."}
-  - id: reservation
-    prompt: {en: "When do you want a DHCP reservation?"}
-    guidance: {en: "For hosts that need a stable address (servers, printers) — they still use DHCP but always get the same IP."}
+  - id: alias
+    prompt: {en: "Why did the alias fault not show up in the service status?"}
+    guidance: {en: "The program was healthy; only the answer was wrong."}
+  - id: four
+    prompt: {en: "In your capture, which messages were broadcast, and why?"}
+    guidance: {en: "Discover and Request; no address yet and other servers must hear."}
+  - id: rogue
+    prompt: {en: "What could an attacker do as your router and DNS server?"}
+    guidance: {en: "Read, change and redirect traffic; send users to false sites."}
+  - id: keep
+    prompt: {en: "How long do you keep DHCP and DNS logs, and who may read them?"}
+    guidance: {en: "Reasoned policy balancing security and privacy."}
 rubric:
   en:
-    - "DHCP server configured with pool and options"
-    - "Internal DNS server configured"
-    - "Client with no static config gets address + resolves internal names (proven)"
-    - "DHCP reservation set; configs and verification committed"
+    - "Every configuration line explained"
+    - "Alias fixed and protected by an automatic test"
+    - "Exhaustion and rogue behaviour reproduced and interpreted"
+    - "who-had.sh gives the correct answer for a past time"
+    - "Policy addresses retention, access and privacy"
 licence: CC-BY-SA-4.0

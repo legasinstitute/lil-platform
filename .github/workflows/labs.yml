@@ -1,0 +1,59 @@
+name: labs
+
+# Runs the programs in the lessons, exactly as a learner copies them, on a clean Ubuntu machine.
+on:
+  pull_request:
+    paths: ["content/**", "tools/test_labs.py", ".github/workflows/labs.yml"]
+  schedule:
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pick:
+    runs-on: ubuntu-24.04
+    outputs:
+      courses: ${{ steps.p.outputs.courses }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: p
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          all=$(ls content/*/labs.yaml | cut -d/ -f2)
+          if [ -n "$BASE" ]; then
+            changed=$(git diff --name-only "$BASE"...HEAD)
+            if ! grep -qE '^(tools/test_labs.py|.github/workflows/labs.yml)$' <<< "$changed"; then
+              all=$(for c in $all; do grep -q "^content/$c/" <<< "$changed" && echo "$c"; done || true)
+            fi
+          fi
+          echo "courses=$(printf '%s\n' $all | jq -Rnc '[inputs | select(length > 0)]')" >> "$GITHUB_OUTPUT"
+  labs:
+    needs: pick
+    if: needs.pick.outputs.courses != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        course: ${{ fromJSON(needs.pick.outputs.courses) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.2
+      - name: Install what the labs need
+        env:
+          COURSE: ${{ matrix.course }}
+        run: |
+          pkgs=$(python3 tools/test_labs.py "$COURSE" --packages)
+          if [ -n "$pkgs" ]; then sudo apt-get update -qq; sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends $pkgs > /dev/null; fi
+      - name: Run the lessons' programs
+        env:
+          COURSE: ${{ matrix.course }}
+        run: python3 tools/test_labs.py "$COURSE" --show

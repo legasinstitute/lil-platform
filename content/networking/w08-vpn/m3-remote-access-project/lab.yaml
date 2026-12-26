@@ -1,17 +1,23 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Gather needs."}
+  - {en: "Build on wg-lab.sh."}
+  - {en: "Make it data-driven."}
+  - {en: "Prove it."}
+  - {en: "Run three drills with a stopwatch."}
+  - {en: "Handle the key problem."}
+  - {en: "Plan for the gateway."}
+  - {en: "Write two documents."}
 seed_rules: []
 expected:
-  - "Secure least-privilege remote access designed"
-  - "Built with WireGuard integrated into segmented, firewalled network"
-  - "Tested: legitimate access works and segmentation holds"
-  - "Setup, operations and containment rationale documented; committed"
+  - "Access derived entirely from roles and people files"
+  - "Forbidden flows tested as thoroughly as allowed ones"
+  - "Drills timed, repeated and improved"
+  - "Private keys never leave the user's device in the design"
+  - "Policy fits one page; the guide works for a non-technical reader"
 rubric:
-  - {criterion: "Secure least-privilege remote access designed", weight: 25}
-  - {criterion: "Built with WireGuard integrated into segmented, firewalled network", weight: 25}
-  - {criterion: "Tested: legitimate access works and segmentation holds", weight: 25}
-  - {criterion: "Setup, operations and containment rationale documented; committed", weight: 25}
+  - {criterion: "Access derived entirely from roles and people files", weight: 20}
+  - {criterion: "Forbidden flows tested as thoroughly as allowed ones", weight: 20}
+  - {criterion: "Drills timed, repeated and improved", weight: 20}
+  - {criterion: "Private keys never leave the user's device in the design", weight: 20}
+  - {criterion: "Policy fits one page; the guide works for a non-technical reader", weight: 20}

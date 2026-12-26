@@ -1,27 +1,27 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Capture and diagnose a real or injected network problem from the packets: reproduce it, read
-    the evidence (retransmissions, resets, failed lookups), identify the cause and the fix, and
-    report the diagnosis with the specific packet evidence that proves it.
+  en: "Diagnose three planted network complaints from packet captures, quantify the lossy one, test your theory by prediction, and write tickets that go to the right owner with evidence."
 deliverable:
-  en: >-
-    A committed evidence-based diagnosis of a network problem, with the exact packets that prove
-    the cause and the fix. Portfolio piece #9.
+  en: "Three diagnosis tickets in the six-heading format, the loss analysis for case C with before-and-after measurements, and a five-line sorting guide for the help desk."
 questions:
-  - id: evidence
-    prompt: {en: "Why diagnose from packet evidence rather than guessing?"}
-    guidance: {en: "The packets show exactly what happened, so the diagnosis is provable and correct — guessing wastes time and often fixes the wrong thing."}
-  - id: signs
-    prompt: {en: "What do retransmissions, RSTs and failed lookups indicate?"}
-    guidance: {en: "Retransmissions = loss/congestion; RST = refused/closed connection; failed DNS = name-resolution problem — each points at a specific cause."}
-  - id: prove
-    prompt: {en: "What does 'how I knew' add to a diagnosis?"}
-    guidance: {en: "The specific packet feature that proves the cause turns a plausible story into a demonstrated fact others can trust and verify."}
+  - id: refused
+    prompt: {en: "What proves case A is not a cable or routing fault?"}
+    guidance: {en: "A reset came back from the server's address."}
+  - id: silence
+    prompt: {en: "What are the possible causes of case B, and which test separates them?"}
+    guidance: {en: "Dropping firewall, wrong address, dead host; test another port or ping, capture at the server."}
+  - id: worst
+    prompt: {en: "Which packet made the slowest request in case C slow, and why did it cost that much?"}
+    guidance: {en: "Usually a lost SYN (one second) or tail loss (timer)."}
+  - id: predict
+    prompt: {en: "What did you predict before removing the loss, and what happened?"}
+    guidance: {en: "Prediction written first; compare with result."}
 rubric:
   en:
-    - "Problem reproduced/injected and captured"
-    - "Packet evidence read correctly (retransmissions/RSTs/lookups)"
-    - "Cause identified from packets and fix determined"
-    - "Diagnosis reported with proving evidence and 'how I knew'; committed"
+    - "All three causes correctly identified with packet numbers as evidence"
+    - "Alternatives are named and ruled out or left open honestly"
+    - "Loss quantified and linked to individual slow requests"
+    - "Prediction written before the second capture"
+    - "Tickets addressed to the correct owner and actionable without a meeting"
+    - "Help desk guide works for someone who cannot read packets"
 licence: CC-BY-SA-4.0

@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Cloudflare — What is a MAC address?", url: "https://www.cloudflare.com/learning/network-layer/what-is-a-mac-address/", note: "L2 addressing."}
-  - {title: "RFC 826 — ARP", url: "https://www.rfc-editor.org/rfc/rfc826", note: "Address resolution."}
-  - {title: "Kurose & Ross — Link layer", url: "https://gaia.cs.umass.edu/kurose_ross/", note: "Switching and LANs."}
+  - {title: "RFC 826: Address Resolution Protocol", url: "https://www.rfc-editor.org/rfc/rfc826", note: "The original two-page idea."}
+  - {title: "RFC 4861: Neighbor Discovery for IPv6", url: "https://www.rfc-editor.org/rfc/rfc4861", note: "The IPv6 replacement."}
+  - {title: "RFC 5227: IPv4 Address Conflict Detection", url: "https://www.rfc-editor.org/rfc/rfc5227", note: "How hosts should check for duplicates."}
+  - {title: "bridge manual page", url: "https://man7.org/linux/man-pages/man8/bridge.8.html", note: "Reading and changing the MAC table."}

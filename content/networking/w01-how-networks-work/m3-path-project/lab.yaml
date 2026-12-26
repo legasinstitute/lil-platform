@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Choose three targets."}
+  - {en: "Write the plan first."}
+  - {en: "Collect."}
+  - {en: "Get an outside view."}
+  - {en: "Analyse."}
+  - {en: "Draw the path."}
+  - {en: "Write the report."}
 seed_rules: []
 expected:
-  - "Local picture documented with the revealing commands"
-  - "Path mapped with per-hop latency"
-  - "Latency diagnosed; anomalies noted"
-  - "Written clearly for a colleague; committed"
+  - "Written plan exists and predates the data"
+  - "At least 24 hours of data and a second vantage point"
+  - "Median, 95th percentile and loss reported for each target with sample sizes"
+  - "Diagram shows networks crossed and where delay is added"
+  - "Recommendation follows from the evidence and states its limits"
 rubric:
-  - {criterion: "Local picture documented with the revealing commands", weight: 25}
-  - {criterion: "Path mapped with per-hop latency", weight: 25}
-  - {criterion: "Latency diagnosed; anomalies noted", weight: 25}
-  - {criterion: "Written clearly for a colleague; committed", weight: 25}
+  - {criterion: "Written plan exists and predates the data", weight: 20}
+  - {criterion: "At least 24 hours of data and a second vantage point", weight: 20}
+  - {criterion: "Median, 95th percentile and loss reported for each target with sample sizes", weight: 20}
+  - {criterion: "Diagram shows networks crossed and where delay is added", weight: 20}
+  - {criterion: "Recommendation follows from the evidence and states its limits", weight: 20}

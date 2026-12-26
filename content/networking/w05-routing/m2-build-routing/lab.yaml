@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Build it."}
+  - {en: "Prediction first."}
+  - {en: "Add backups."}
+  - {en: "Fix the hidden case."}
+  - {en: "Find the loop."}
+  - {en: "Add a fourth site."}
 seed_rules: []
 expected:
-  - "Multi-subnet topology with router namespaces (forwarding on)"
-  - "Routes configured including return routes"
-  - "End-to-end reachability proven (ping + traceroute)"
-  - "Build script/config committed with a fixed-bug note"
+  - "All nine pairs tested before and after each change"
+  - "Predictions written first and compared honestly"
+  - "Backup and watchdog work, with repair time measured several times"
+  - "Loop reproduced, explained and prevented"
+  - "Clear statement of when static routing is still the right choice"
 rubric:
-  - {criterion: "Multi-subnet topology with router namespaces (forwarding on)", weight: 25}
-  - {criterion: "Routes configured including return routes", weight: 25}
-  - {criterion: "End-to-end reachability proven (ping + traceroute)", weight: 25}
-  - {criterion: "Build script/config committed with a fixed-bug note", weight: 25}
+  - {criterion: "All nine pairs tested before and after each change", weight: 20}
+  - {criterion: "Predictions written first and compared honestly", weight: 20}
+  - {criterion: "Backup and watchdog work, with repair time measured several times", weight: 20}
+  - {criterion: "Loop reproduced, explained and prevented", weight: 20}
+  - {criterion: "Clear statement of when static routing is still the right choice", weight: 20}

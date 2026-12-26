@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "nftables wiki", url: "https://wiki.nftables.org/", note: "Enforcing policy."}
-  - {title: "nmap", url: "https://nmap.org/book/", note: "Probing for open ports."}
-  - {title: "NIST SP 800-115 — Security testing", url: "https://csrc.nist.gov/pubs/sp/800/115/final", note: "Testing network security."}
+  - {title: "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy", url: "https://csrc.nist.gov/pubs/sp/800/41/r1/final", note: "Testing and managing policy."}
+  - {title: "Batfish", url: "https://batfish.org/", note: "Proving properties of network configuration."}
+  - {title: "nftables wiki", url: "https://wiki.nftables.org/wiki-nftables/index.php/Main_Page", note: "JSON output and sets."}

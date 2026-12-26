@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "RFC 1918 — Private address space", url: "https://www.rfc-editor.org/rfc/rfc1918", note: "Private addressing."}
-  - {title: "Cloudflare — Subnets", url: "https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/", note: "Subnet design."}
-  - {title: "Cisco — IP addressing design", url: "https://www.cisco.com/", note: "Addressing best practice."}
+  - {title: "RFC 1918: Private address allocation", url: "https://www.rfc-editor.org/rfc/rfc1918", note: "The address space used."}
+  - {title: "RFC 6177: IPv6 address assignment to end sites", url: "https://www.rfc-editor.org/rfc/rfc6177", note: "How much IPv6 space a site gets."}
+  - {title: "RFC 4291: IPv6 addressing architecture", url: "https://www.rfc-editor.org/rfc/rfc4291", note: "IPv6 address types."}
+  - {title: "GitHub Actions documentation", url: "https://docs.github.com/en/actions", note: "Automating the check."}

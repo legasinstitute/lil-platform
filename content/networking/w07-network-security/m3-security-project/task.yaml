@@ -1,28 +1,27 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Secure your KFL virtual network by applying your zone design and firewall rules, then test
-    it adversarially (confirm blocks hold and allowed paths work, probe for open ports), fix
-    gaps, and write a security posture report with residual risk and monitoring recommendations.
+  en: "Implement KFL's complete zone policy with an internet edge, prove every flow in both directions, show that your tests detect planted faults, process a change request, automate the proof and report the remaining risk."
 deliverable:
-  en: >-
-    A committed secured-and-tested KFL network with adversarial test results, fixed gaps, and a
-    posture report covering protections, allowed paths, residual risk and monitoring. Portfolio
-    piece #21.
+  en: "Repository with matrix, generator, build and test scripts, CI run, evidence of three detected faults, the handled change request, and the security report with a \"not tested\" section."
 questions:
-  - id: test
-    prompt: {en: "Why test security adversarially rather than assume it?"}
-    guidance: {en: "Rules can have gaps; testing from an attacker's position proves the blocks actually block and reveals mistakes before a real attacker does."}
-  - id: both
-    prompt: {en: "Why test both that blocks hold and allowed paths work?"}
-    guidance: {en: "Security must deny the wrong traffic AND permit the needed traffic; testing only one leaves the other unverified and the network broken or exposed."}
-  - id: residual
-    prompt: {en: "Why report residual risk and monitoring?"}
-    guidance: {en: "No network is perfectly secure; honest residual risk and a monitoring plan let the organisation make informed decisions and watch what matters."}
+  - id: lie
+    prompt: {en: "How do you know that \"blocked\" means blocked and not \"nobody listening\"?"}
+    guidance: {en: "Listeners on every tested port in every zone."}
+  - id: planted
+    prompt: {en: "Which planted fault did your first version miss, and how did you improve the test?"}
+    guidance: {en: "Honest account; often the mask fault."}
+  - id: request
+    prompt: {en: "Did you approve the printer request as written?"}
+    guidance: {en: "Reasoned redesign, such as a printer zone or a print server."}
+  - id: untested
+    prompt: {en: "What did you not test?"}
+    guidance: {en: "UDP limits, IPv6, other paths, application weaknesses."}
 rubric:
   en:
-    - "Zone design and firewall rules applied to the network"
-    - "Tested adversarially (blocks hold, allowed paths work, ports probed)"
-    - "Gaps found and fixed"
-    - "Posture report with residual risk and monitoring; committed"
+    - "Every zone pair and port tested, with open and blocked expectations"
+    - "Three planted faults detected"
+    - "Edge, DMZ and firewall self-protection included"
+    - "Change handled through the matrix with a sensible decision"
+    - "Proof runs automatically on every change"
+    - "Report states exceptions, limits and remaining risks"
 licence: CC-BY-SA-4.0

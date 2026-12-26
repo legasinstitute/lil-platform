@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Zones and matrix."}
+  - {en: "The generator."}
+  - {en: "Challenge the matrix."}
+  - {en: "Complete it for KFL."}
+  - {en: "Calculate the blast radius."}
+  - {en: "Find the shortcut."}
+  - {en: "Write the board's page."}
 seed_rules: []
 expected:
-  - "Security zones defined by trust/sensitivity"
-  - "Explicit default-deny inter-zone policy with least-privilege allows"
-  - "Policy mapped to enforceable firewall rules"
-  - "Design, threat rationale and blast-radius analysis documented; committed"
+  - "Zones justified by exposure, sensitivity and need"
+  - "Every flow has service, reason and owner; no \"any\""
+  - "Rules generated, not hand-edited, and valid"
+  - "Blast radius calculated and used to set priorities"
+  - "Board page answers the question honestly, including remaining risk"
 rubric:
-  - {criterion: "Security zones defined by trust/sensitivity", weight: 25}
-  - {criterion: "Explicit default-deny inter-zone policy with least-privilege allows", weight: 25}
-  - {criterion: "Policy mapped to enforceable firewall rules", weight: 25}
-  - {criterion: "Design, threat rationale and blast-radius analysis documented; committed", weight: 25}
+  - {criterion: "Zones justified by exposure, sensitivity and need", weight: 20}
+  - {criterion: "Every flow has service, reason and owner; no \"any\"", weight: 20}
+  - {criterion: "Rules generated, not hand-edited, and valid", weight: 20}
+  - {criterion: "Blast radius calculated and used to set priorities", weight: 20}
+  - {criterion: "Board page answers the question honestly, including remaining risk", weight: 20}

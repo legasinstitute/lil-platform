@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "The analyser and the design."}
+  - {en: "Read reach."}
+  - {en: "Repair four faults."}
+  - {en: "Reproduce the partner's leak completely."}
+  - {en: "Add a second zone."}
+  - {en: "Add a check for danger."}
+  - {en: "Do it for real (optional)."}
 seed_rules: []
 expected:
-  - "Cloud building blocks explained (VPC/subnets/routes/gateways/security groups)"
-  - "Each mapped to its on-prem equivalent"
-  - "Basic cloud network designed (public/private, routing, default-deny)"
-  - "Ease/risk note; design committed"
+  - "Gates listed and explained correctly"
+  - "Faults predicted before running"
+  - "Second zone complete and tested"
+  - "Lint rejects real dangers and accepts the good design"
+  - "Defence in depth explained with evidence"
 rubric:
-  - {criterion: "Cloud building blocks explained (VPC/subnets/routes/gateways/security groups)", weight: 25}
-  - {criterion: "Each mapped to its on-prem equivalent", weight: 25}
-  - {criterion: "Basic cloud network designed (public/private, routing, default-deny)", weight: 25}
-  - {criterion: "Ease/risk note; design committed", weight: 25}
+  - {criterion: "Gates listed and explained correctly", weight: 20}
+  - {criterion: "Faults predicted before running", weight: 20}
+  - {criterion: "Second zone complete and tested", weight: 20}
+  - {criterion: "Lint rejects real dangers and accepts the good design", weight: 20}
+  - {criterion: "Defence in depth explained with evidence", weight: 20}

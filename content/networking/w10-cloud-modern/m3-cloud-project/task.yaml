@@ -1,28 +1,27 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Design a secure, scalable cloud network for a KFL service — VPC with public/private subnets,
-    routing and NAT, a load balancer for the public tier, least-privilege security groups
-    between tiers, and secure access to private resources (no public exposure) — documented and
-    justified against security and scalability.
+  en: "Turn business requirements into two costed cloud network designs, choose and record a decision, write it as validated code with reachability tests in a pipeline, plan the office connection and operations, and defend it in review."
 deliverable:
-  en: >-
-    A committed secure, scalable cloud network design for KFL applying the fundamentals to cloud
-    building blocks, documented and justified, with an on-prem comparison. Portfolio piece #30.
+  en: "Repository with requirements, two-option comparison with dated prices, decision record, address plan, OpenTofu code that validates, design.json with fifteen or more tests, CI pipeline, hybrid and operations plans, and the written review with changes."
 questions:
-  - id: tiers
-    prompt: {en: "Why put databases in private subnets with no public IP?"}
-    guidance: {en: "To eliminate direct internet exposure of sensitive/internal resources; they're reached only through controlled paths, drastically reducing attack surface."}
-  - id: sg
-    prompt: {en: "How do security groups enforce least privilege between tiers?"}
-    guidance: {en: "Default-deny groups allow only the specific tier-to-tier traffic needed (e.g. app → db on the db port), so a compromise can't roam freely."}
-  - id: same
-    prompt: {en: "How is this the same thinking as the on-prem design?"}
-    guidance: {en: "Addressing, routing, segmentation and least privilege — identical principles, expressed in cloud building blocks (VPC/subnets/route tables/security groups)."}
+  - id: zone
+    prompt: {en: "Walk through the loss of zone A for each layer."}
+    guidance: {en: "Specific behaviour including way out and database."}
+  - id: hacked
+    prompt: {en: "What can a hacked application server reach, and what did you do about it?"}
+    guidance: {en: "Limited egress, endpoints, groups."}
+  - id: idle
+    prompt: {en: "What does your design cost each month with no customers?"}
+    guidance: {en: "Dated estimate by part."}
+  - id: changed
+    prompt: {en: "What did the review change?"}
+    guidance: {en: "A concrete improvement."}
 rubric:
   en:
-    - "Secure scalable cloud network designed (VPC/subnets/routing/NAT)"
-    - "Load balancer for public tier; least-privilege security groups between tiers"
-    - "Private resources not publicly exposed; secure access path"
-    - "Design justified (security + scalability); on-prem comparison; committed"
+    - "Requirements expressed as numbers with assumptions"
+    - "Options compared on cost, failure, risk and effort"
+    - "Code validates, versions pinned, no secrets"
+    - "Half or more of the reachability tests prove a block"
+    - "Hybrid connection covers routes and DNS both ways"
+    - "Review handled openly and design improved"
 licence: CC-BY-SA-4.0

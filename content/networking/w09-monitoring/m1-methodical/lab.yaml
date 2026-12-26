@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Build the breaking network."}
+  - {en: "Learn what healthy looks like."}
+  - {en: "Solve ten random faults."}
+  - {en: "Improve your tree."}
+  - {en: "Two at once."}
+  - {en: "Hand over."}
 seed_rules: []
 expected:
-  - "Structured method written (define/localise/hypothesise/test/verify)"
-  - "Applied to a fault with reasoning at each step"
-  - "Fault localised to a layer before fixing"
-  - "Method and worked diagnosis committed"
+  - "Ten cases solved with cause and evidence stated before the reveal"
+  - "Tests chosen for information, not habit"
+  - "Decision tree separates all eight and was measured"
+  - "Repairs confirmed by the user's action"
+  - "Record good enough for another person to continue"
 rubric:
-  - {criterion: "Structured method written (define/localise/hypothesise/test/verify)", weight: 25}
-  - {criterion: "Applied to a fault with reasoning at each step", weight: 25}
-  - {criterion: "Fault localised to a layer before fixing", weight: 25}
-  - {criterion: "Method and worked diagnosis committed", weight: 25}
+  - {criterion: "Ten cases solved with cause and evidence stated before the reveal", weight: 20}
+  - {criterion: "Tests chosen for information, not habit", weight: 20}
+  - {criterion: "Decision tree separates all eight and was measured", weight: 20}
+  - {criterion: "Repairs confirmed by the user's action", weight: 20}
+  - {criterion: "Record good enough for another person to continue", weight: 20}

@@ -1,17 +1,19 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "The calculator."}
+  - {en: "An open tunnel, and why it is not a VPN."}
+  - {en: "Reproduce the ticket."}
+  - {en: "Fix it in three ways."}
+  - {en: "Choose for four cases."}
+  - {en: "Write what a VPN does not do."}
 seed_rules: []
 expected:
-  - "Tunnelling, encryption and authentication explained"
-  - "Remote-access and site-to-site use cases described"
-  - "What a VPN does and doesn't protect stated clearly"
-  - "Split/full-tunnel note; explainer committed"
+  - "Fault reproduced, measured and explained with the ICMP message"
+  - "All three fixes tried and compared"
+  - "Overhead calculations correct for the added cases"
+  - "Recommendations fit each case and name the trade-off"
 rubric:
-  - {criterion: "Tunnelling, encryption and authentication explained", weight: 25}
-  - {criterion: "Remote-access and site-to-site use cases described", weight: 25}
-  - {criterion: "What a VPN does and doesn't protect stated clearly", weight: 25}
-  - {criterion: "Split/full-tunnel note; explainer committed", weight: 25}
+  - {criterion: "Fault reproduced, measured and explained with the ICMP message", weight: 25}
+  - {criterion: "All three fixes tried and compared", weight: 25}
+  - {criterion: "Overhead calculations correct for the added cases", weight: 25}
+  - {criterion: "Recommendations fit each case and name the trade-off", weight: 25}

@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Once by hand."}
+  - {en: "Build your library."}
+  - {en: "Build the first network."}
+  - {en: "Draw it."}
+  - {en: "Extend it."}
+  - {en: "Break it five ways."}
+  - {en: "Compare with a container."}
 seed_rules: []
 expected:
-  - "Multiple network namespaces (virtual hosts) created"
-  - "Connected via veth pairs and a bridge; addressed in a subnet"
-  - "Connectivity proven (ping) and traffic captured"
-  - "Reproducible build script and switching-mapping note committed"
+  - "Manual build completed and understood"
+  - "Library commented in the learner's own words"
+  - "Third office added with tests, all passing from a clean start"
+  - "Diagram matches the running system"
+  - "Failure table has real symptoms and one revealing command each"
 rubric:
-  - {criterion: "Multiple network namespaces (virtual hosts) created", weight: 25}
-  - {criterion: "Connected via veth pairs and a bridge; addressed in a subnet", weight: 25}
-  - {criterion: "Connectivity proven (ping) and traffic captured", weight: 25}
-  - {criterion: "Reproducible build script and switching-mapping note committed", weight: 25}
+  - {criterion: "Manual build completed and understood", weight: 20}
+  - {criterion: "Library commented in the learner's own words", weight: 20}
+  - {criterion: "Third office added with tests, all passing from a clean start", weight: 20}
+  - {criterion: "Diagram matches the running system", weight: 20}
+  - {criterion: "Failure table has real symptoms and one revealing command each", weight: 20}

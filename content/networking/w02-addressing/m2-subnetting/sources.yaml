@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Cloudflare — Subnets", url: "https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/", note: "Subnetting."}
-  - {title: "RFC 1878 — VLSM", url: "https://www.rfc-editor.org/rfc/rfc1878", note: "Variable-length masks."}
-  - {title: "ipcalc", url: "https://gitlab.com/ipcalc/ipcalc", note: "Verifying the plan."}
+  - {title: "RFC 1878: Variable Length Subnet Table for IPv4", url: "https://www.rfc-editor.org/rfc/rfc1878", note: "Reference table of sizes."}
+  - {title: "RFC 4632: Classless Inter-domain Routing", url: "https://www.rfc-editor.org/rfc/rfc4632", note: "Aggregation and why it matters."}
+  - {title: "Python ipaddress documentation", url: "https://docs.python.org/3/library/ipaddress.html", note: "Checking your work."}

@@ -1,17 +1,24 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Install and run."}
+  - {en: "Read the configuration."}
+  - {en: "Measure the failure."}
+  - {en: "Tune."}
+  - {en: "A lying health check."}
+  - {en: "Compare methods."}
+  - {en: "Update without interruption."}
+  - {en: "The balancer itself."}
+  - {en: "Prepare for the vendors."}
 seed_rules: []
 expected:
-  - "Load balancing explained (purpose, scale, resilience)"
-  - "SDN and overlays explained (why they enable cloud/container scale)"
-  - "Zero trust explained vs the perimeter model"
-  - "Related to least-privilege segmentation; explainer committed"
+  - "Failures measured under continuous load"
+  - "Health check quality examined and improved"
+  - "Method comparison uses median and high percentile"
+  - "Update performed with no failed request"
+  - "Terms explained plainly and vendor questions are sharp"
 rubric:
-  - {criterion: "Load balancing explained (purpose, scale, resilience)", weight: 25}
-  - {criterion: "SDN and overlays explained (why they enable cloud/container scale)", weight: 25}
-  - {criterion: "Zero trust explained vs the perimeter model", weight: 25}
-  - {criterion: "Related to least-privilege segmentation; explainer committed", weight: 25}
+  - {criterion: "Failures measured under continuous load", weight: 20}
+  - {criterion: "Health check quality examined and improved", weight: 20}
+  - {criterion: "Method comparison uses median and high percentile", weight: 20}
+  - {criterion: "Update performed with no failed request", weight: 20}
+  - {criterion: "Terms explained plainly and vendor questions are sharp", weight: 20}

@@ -1,27 +1,27 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Set up network monitoring on your environment (reachability, latency/loss, key services),
-    record metrics to establish a baseline of normal, alert on meaningful deviations, and
-    demonstrate an alert firing when you inject a fault — before any user would notice.
+  en: "Build a path prober that learns a baseline and alerts on real change, measure its detection and false alarm rates, tune it with evidence, extend it to a service and interface counters, and define a service objective."
 deliverable:
-  en: >-
-    A committed network-monitoring setup with a baseline, deviation-based alerts, and a
-    demonstrated alert firing on an injected fault. Portfolio piece #26.
+  en: "Extended probe.py and rates.py, table of detection against false alarms for several settings with your choice explained, dashboard page design, and an error budget calculated from at least one day of data."
 questions:
-  - id: baseline
-    prompt: {en: "Why establish a baseline of normal?"}
-    guidance: {en: "An absolute metric means little without context; knowing normal lets you recognise a real deviation (and avoid false alarms) instead of guessing."}
-  - id: deviation
-    prompt: {en: "Why alert on deviation rather than fixed thresholds alone?"}
-    guidance: {en: "Meaningful change from baseline (latency doubled, service down) catches real problems while avoiding noise from values that are normal for your network."}
-  - id: proactive
-    prompt: {en: "How does monitoring change network operations?"}
-    guidance: {en: "It makes them proactive — you see problems before users report them — and gives data that speeds diagnosis when something breaks."}
+  - id: rates
+    prompt: {en: "What are your chosen setting's detection and false alarm rates?"}
+    guidance: {en: "Measured figures and trade-off."}
+  - id: precise
+    prompt: {en: "Why did 6 percent real loss show as 10 percent, and is that a bug?"}
+    guidance: {en: "Sampling variation; binomial."}
+  - id: green
+    prompt: {en: "Show a case where ping was perfect and the service failed."}
+    guidance: {en: "Demonstration with service probe."}
+  - id: action
+    prompt: {en: "For one of your alarms, what does the person woken by it do first?"}
+    guidance: {en: "Clear runbook step."}
 rubric:
   en:
-    - "Monitoring of reachability, latency/loss and key services set up"
-    - "Baseline of normal established"
-    - "Deviation-based alerts configured"
-    - "Alert demonstrated firing on an injected fault; setup committed"
+    - "Detection and false alarms measured with repeats, not assumed"
+    - "Thresholds chosen from the evidence"
+    - "Service-level measurement added"
+    - "Uncertainty of loss figures handled honestly"
+    - "Dashboard limited to graphs that answer a stated question"
+    - "Error budget calculated correctly"
 licence: CC-BY-SA-4.0

@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Install the tools."}
+  - {en: "Build it."}
+  - {en: "Read all three configurations."}
+  - {en: "Check the arithmetic."}
+  - {en: "Break it four ways."}
+  - {en: "Test the access rule."}
+  - {en: "Turn it into real configuration."}
 seed_rules: []
 expected:
-  - "WireGuard key pairs generated; peers configured"
-  - "Encrypted tunnel brought up across the virtual network"
-  - "Peer-to-peer reachability over the tunnel proven"
-  - "Capture confirms encryption; remote-access peer added; committed"
+  - "All reach and block tests pass"
+  - "Inner and outer packets compared, sizes explained"
+  - "Four faults reproduced with correct diagnosis"
+  - "Spoofed inner address shown to be dropped"
+  - "No private key in the repository"
 rubric:
-  - {criterion: "WireGuard key pairs generated; peers configured", weight: 25}
-  - {criterion: "Encrypted tunnel brought up across the virtual network", weight: 25}
-  - {criterion: "Peer-to-peer reachability over the tunnel proven", weight: 25}
-  - {criterion: "Capture confirms encryption; remote-access peer added; committed", weight: 25}
+  - {criterion: "All reach and block tests pass", weight: 20}
+  - {criterion: "Inner and outer packets compared, sizes explained", weight: 20}
+  - {criterion: "Four faults reproduced with correct diagnosis", weight: 20}
+  - {criterion: "Spoofed inner address shown to be dropped", weight: 20}
+  - {criterion: "No private key in the repository", weight: 20}

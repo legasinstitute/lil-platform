@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Write a clear explainer contrasting TCP and UDP (reliability, ordering, overhead, use
-    cases), explaining ports and sockets with common mappings, and justifying which transport
-    protocol several real applications use and why.
+  en: "Measure how TCP and UDP behave as a link gets worse, demonstrate sockets and stream behaviour with your own programs, and write the transport decision for KFL's warehouse scanners."
 deliverable:
-  en: >-
-    A committed explainer of TCP vs UDP, ports and sockets, with correct per-application
-    protocol choices justified. Portfolio piece #7.
+  en: "Your measurements at four loss levels with repeats and a chart, socket evidence from ss, the message-framing demonstration and fix, and a one-page decision for the developers."
 questions:
-  - id: tcpudp
-    prompt: {en: "How do TCP and UDP differ and when is each used?"}
-    guidance: {en: "TCP is reliable/ordered with handshake and overhead (web, email, files); UDP is fast fire-and-forget with no guarantees (DNS, voice, video, games)."}
-  - id: ports
-    prompt: {en: "What are ports and sockets?"}
-    guidance: {en: "A port identifies an application on a host; a socket is IP+port — the endpoint of a connection, so one host can run many services."}
-  - id: choice
-    prompt: {en: "Why does a video call use UDP but a web page TCP?"}
-    guidance: {en: "A dropped video frame beats a stalled call (speed > perfect delivery), while a web page must arrive complete and correct (reliability matters)."}
+  - id: numbers
+    prompt: {en: "At 10 percent loss, what arrived and how long did it take for each protocol?"}
+    guidance: {en: "Own figures with repeats and spread."}
+  - id: stream
+    prompt: {en: "Show where one send did not equal one receive, and how you fixed it."}
+    guidance: {en: "Length prefix or separator."}
+  - id: refused
+    prompt: {en: "What is the difference between refused and timed out in a capture?"}
+    guidance: {en: "RST answer versus repeated SYN with silence."}
+  - id: change
+    prompt: {en: "What fact about the scanners would make you choose UDP?"}
+    guidance: {en: "Data that is worthless when late and safe to lose, or multicast."}
 rubric:
   en:
-    - "TCP vs UDP contrasted correctly (reliability/ordering/overhead/uses)"
-    - "Ports and sockets explained with common mappings"
-    - "Per-application protocol choices justified"
-    - "Explainer committed"
+    - "Measurements repeated and charted with both delivery and time"
+    - "Socket four-tuple identified in real output and TIME-WAIT explained"
+    - "Framing bug demonstrated and fixed"
+    - "Decision follows from the measurements and names what would change it"
 licence: CC-BY-SA-4.0

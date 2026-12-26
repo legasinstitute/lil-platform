@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "By hand."}
+  - {en: "Build the allocator."}
+  - {en: "Break the rule."}
+  - {en: "Add a growth option."}
+  - {en: "Summarise."}
+  - {en: "Investigate the outage."}
 seed_rules: []
 expected:
-  - "Required subnet sizes allocated with VLSM, largest-first"
-  - "Each subnet's network, usable range and broadcast documented"
-  - "No overlaps; waste minimised and verified"
-  - "Growth note; addressing plan committed"
+  - "Both plans are aligned, do not overlap and fit in the block"
+  - "Growth option implemented and its effect discussed"
+  - "Smallest-first experiment recorded with numbers"
+  - "All three summaries correct, including the case with no exact summary"
+  - "Overlap explained for hosts and for the router"
 rubric:
-  - {criterion: "Required subnet sizes allocated with VLSM, largest-first", weight: 25}
-  - {criterion: "Each subnet's network, usable range and broadcast documented", weight: 25}
-  - {criterion: "No overlaps; waste minimised and verified", weight: 25}
-  - {criterion: "Growth note; addressing plan committed", weight: 25}
+  - {criterion: "Both plans are aligned, do not overlap and fit in the block", weight: 20}
+  - {criterion: "Growth option implemented and its effect discussed", weight: 20}
+  - {criterion: "Smallest-first experiment recorded with numbers", weight: 20}
+  - {criterion: "All three summaries correct, including the case with no exact summary", weight: 20}
+  - {criterion: "Overlap explained for hosts and for the router", weight: 20}

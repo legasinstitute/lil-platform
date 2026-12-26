@@ -1,17 +1,25 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Design on paper."}
+  - {en: "Build it."}
+  - {en: "Read the configuration back."}
+  - {en: "See the tag."}
+  - {en: "Prove the isolation is real."}
+  - {en: "Make a classic mistake."}
+  - {en: "Extend."}
+  - {en: "Document."}
 seed_rules: []
 expected:
-  - "Multiple isolated department segments built"
-  - "Isolation proven (cross-segment blocked by default)"
-  - "One controlled permitted path opened and proven"
-  - "Design, rationale and tests documented; build script committed"
+  - "Design matches the running configuration"
+  - "Tag shown and explained on the wire"
+  - "Management VLAN added with correct one-way access"
+  - "At least a third of the tests prove that something is blocked"
+  - "Trunk fault reproduced, explained and turned into a check"
+  - "Documentation would let another engineer rebuild it"
 rubric:
-  - {criterion: "Multiple isolated department segments built", weight: 25}
-  - {criterion: "Isolation proven (cross-segment blocked by default)", weight: 25}
-  - {criterion: "One controlled permitted path opened and proven", weight: 25}
-  - {criterion: "Design, rationale and tests documented; build script committed", weight: 25}
+  - {criterion: "Design matches the running configuration", weight: 17}
+  - {criterion: "Tag shown and explained on the wire", weight: 17}
+  - {criterion: "Management VLAN added with correct one-way access", weight: 17}
+  - {criterion: "At least a third of the tests prove that something is blocked", weight: 17}
+  - {criterion: "Trunk fault reproduced, explained and turned into a check", weight: 16}
+  - {criterion: "Documentation would let another engineer rebuild it", weight: 16}

@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Demonstrate bit-level IP fluency: convert IPv4 addresses between decimal and binary by hand,
-    read CIDR prefixes to identify network and host portions, and derive network address,
-    broadcast and host count — checked with ipcalc.
+  en: "Solve addressing problems by hand, build and independently test a subnet calculator from bit operations, extend it with a same-network test, and explain the printer fault so a technician can recognise it next time."
 deliverable:
-  en: >-
-    A committed set of worked examples showing decimal/binary conversion, CIDR interpretation,
-    and derived network/broadcast/host values, verified with a tool. Portfolio piece #4.
+  en: "Your handwritten or typed working for the four addresses, the tested calculator with the same-network feature, your analysis of the one-way fault, and a one-page wall chart."
 questions:
-  - id: cidr
-    prompt: {en: "What does a CIDR prefix like /24 mean?"}
-    guidance: {en: "The number of leading bits that are the network portion; the remaining bits identify hosts within that network."}
-  - id: binary
-    prompt: {en: "Why must you see addresses in binary to subnet?"}
-    guidance: {en: "The network/host boundary is a bit boundary; working in binary makes network, broadcast and host counts obvious rather than memorised."}
-  - id: derive
-    prompt: {en: "How do you derive the broadcast address and host count from a prefix?"}
-    guidance: {en: "Host bits all 1 = broadcast, all 0 = network; usable hosts = 2^(host bits) minus 2 (network and broadcast)."}
+  - id: ticket
+    prompt: {en: "Why could the printer and laptop not talk, and what is the smallest correct fix?"}
+    guidance: {en: "Different /26 blocks; readdress the laptop into .129 to .190 or change both masks deliberately."}
+  - id: and
+    prompt: {en: "Which line of your program is the AND, and what would happen if you used the other machine's mask?"}
+    guidance: {en: "n & mask; decision differs and gives one-way traffic."}
+  - id: test
+    prompt: {en: "How do you know your calculator is right?"}
+    guidance: {en: "Compared with an independent implementation on many random cases including edges."}
+  - id: apipa
+    prompt: {en: "A user reads you 169.254.10.7. What do you do first?"}
+    guidance: {en: "Check DHCP reachability: cable, VLAN, server or relay."}
 rubric:
   en:
-    - "Decimal/binary conversion done by hand"
-    - "Network and host portions identified from CIDR"
-    - "Network, broadcast and host count derived"
-    - "Verified with ipcalc; worked examples committed"
+    - "Hand working is correct for all four addresses, including the /20"
+    - "Calculator passes the 1,000-case comparison and handles /31 and /32"
+    - "Same-network test uses the sender's mask"
+    - "One-way fault explained for both directions"
+    - "Wall chart is usable by someone else without help"
 licence: CC-BY-SA-4.0

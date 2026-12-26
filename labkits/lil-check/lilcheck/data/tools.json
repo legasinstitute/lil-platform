@@ -326,6 +326,9 @@
     "w03": [
      "wireshark"
     ],
+    "w05": [
+     "frr"
+    ],
     "w06": [
      "dnsmasq"
     ],
@@ -334,6 +337,9 @@
     ],
     "w08": [
      "wireguard"
+    ],
+    "w10": [
+     "haproxy"
     ]
    }
   },
@@ -539,10 +545,10 @@
    "winget": "use the release zip"
   },
   "dnsmasq": {
-   "apt": "dnsmasq",
+   "apt": "dnsmasq-base busybox",
    "brew": "dnsmasq",
    "name": "dnsmasq (DNS + DHCP server)",
-   "note": "Lightweight combined DNS and DHCP server, ideal for the services week.",
+   "note": "Lightweight combined DNS and DHCP server. The -base package does not start a system service, which would clash with Ubuntu's own resolver.",
    "purpose": "run your own DNS and DHCP on the lab network",
    "verify": "dnsmasq --version",
    "version_re": "version ([0-9.]+)",
@@ -612,6 +618,16 @@
    "version_re": "([0-9.]+)",
    "winget": "use WSL2 (Ubuntu)"
   },
+  "frr": {
+   "apt": "frr",
+   "brew": "use a Linux VM",
+   "name": "FRRouting (OSPF and BGP)",
+   "note": "If it starts a system service, stop it (sudo systemctl disable --now frr). The labs start their own copies.",
+   "purpose": "run real routing protocols on the lab network",
+   "verify": "/usr/lib/frr/zebra --version",
+   "version_re": "version ([0-9.]+)",
+   "winget": "use WSL2 (Ubuntu)"
+  },
   "gimp": {
    "apt": "gimp",
    "brew": "--cask gimp",
@@ -657,6 +673,16 @@
    "verify": "godot --version",
    "version_re": "([0-9][0-9.]+)",
    "winget": "GodotEngine.GodotEngine"
+  },
+  "haproxy": {
+   "apt": "haproxy",
+   "brew": "haproxy",
+   "name": "HAProxy (load balancer)",
+   "note": "Stop the system service after installing (sudo systemctl disable --now haproxy). The lab starts its own copy.",
+   "purpose": "spread requests over several servers",
+   "verify": "haproxy -v",
+   "version_re": "version ([0-9.]+)",
+   "winget": "use WSL2 (Ubuntu)"
   },
   "inkscape": {
    "apt": "inkscape",
@@ -759,7 +785,7 @@
    "web": "Use the hosted Navigator at mitre-attack.github.io/attack-navigator, or open the offline copy shipped in the SOC kit"
   },
   "net-lab": {
-   "apt": "iproute2 bridge-utils iputils-ping traceroute (mostly preinstalled on Linux)",
+   "apt": "iproute2 bridge-utils iputils-ping traceroute tcpdump netcat-openbsd (mostly preinstalled on Linux)",
    "brew": "use a Linux VM \u2014 these are Linux-native",
    "name": "Linux networking lab tools (iproute2, namespaces, bridge)",
    "note": "Network namespaces, veth and bridges are built into Linux (iproute2). On Windows use WSL2; on macOS use a Linux VM. No install needed on most Linux.",

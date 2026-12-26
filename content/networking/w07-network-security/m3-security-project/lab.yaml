@@ -1,17 +1,25 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Prove the starting design."}
+  - {en: "Test the tester."}
+  - {en: "Load your full matrix."}
+  - {en: "Add the internet edge."}
+  - {en: "Protect the firewall itself."}
+  - {en: "Run the change process."}
+  - {en: "Automate."}
+  - {en: "Write the security report."}
 seed_rules: []
 expected:
-  - "Zone design and firewall rules applied to the network"
-  - "Tested adversarially (blocks hold, allowed paths work, ports probed)"
-  - "Gaps found and fixed"
-  - "Posture report with residual risk and monitoring; committed"
+  - "Every zone pair and port tested, with open and blocked expectations"
+  - "Three planted faults detected"
+  - "Edge, DMZ and firewall self-protection included"
+  - "Change handled through the matrix with a sensible decision"
+  - "Proof runs automatically on every change"
+  - "Report states exceptions, limits and remaining risks"
 rubric:
-  - {criterion: "Zone design and firewall rules applied to the network", weight: 25}
-  - {criterion: "Tested adversarially (blocks hold, allowed paths work, ports probed)", weight: 25}
-  - {criterion: "Gaps found and fixed", weight: 25}
-  - {criterion: "Posture report with residual risk and monitoring; committed", weight: 25}
+  - {criterion: "Every zone pair and port tested, with open and blocked expectations", weight: 17}
+  - {criterion: "Three planted faults detected", weight: 17}
+  - {criterion: "Edge, DMZ and firewall self-protection included", weight: 17}
+  - {criterion: "Change handled through the matrix with a sensible decision", weight: 17}
+  - {criterion: "Proof runs automatically on every change", weight: 16}
+  - {criterion: "Report states exceptions, limits and remaining risks", weight: 16}

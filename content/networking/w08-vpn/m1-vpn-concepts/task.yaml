@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Explain what a VPN does — tunnelling, encryption, authentication — and its remote-access and
-    site-to-site use cases, stating clearly what a VPN does and does not protect, with a split-
-    tunnel vs full-tunnel note.
+  en: "Show the difference between tunnelling and encryption, reproduce and fix the MTU fault from the ticket, calculate overheads, and recommend a VPN type for four business cases."
 deliverable:
-  en: >-
-    A committed explainer of VPNs (tunnelling, encryption, use cases, and real scope of
-    protection) with a split/full-tunnel comparison. Portfolio piece #22.
+  en: "Extended mtu.py, a capture where you read your own text inside a GRE tunnel, evidence of the MTU fault with the measured limit and three fixes compared, and a one-page recommendation for the four cases."
 questions:
-  - id: tunnel
-    prompt: {en: "What does a VPN tunnel do?"}
-    guidance: {en: "Wraps your traffic in encrypted packets across an untrusted network so it's confidential and the ends behave as if on the same private network."}
-  - id: usecases
-    prompt: {en: "What are the main VPN use cases?"}
-    guidance: {en: "Remote access (a worker reaching the office network securely) and site-to-site (linking offices over the internet)."}
-  - id: scope
-    prompt: {en: "What does a VPN NOT protect?"}
-    guidance: {en: "It provides confidentiality and private reach, not anonymity or protection of endpoints; understanding its real scope avoids false security."}
+  - id: hang
+    prompt: {en: "Why did the handshake succeed and the file hang?"}
+    guidance: {en: "Small packets fit; full-size ones dropped and the ICMP was lost."}
+  - id: prove
+    prompt: {en: "What was the largest ping that passed, and what MTU does that show?"}
+    guidance: {en: "Payload plus 28."}
+  - id: gre
+    prompt: {en: "What did you read in the capture, and what does it prove?"}
+    guidance: {en: "Plain text; tunnels do not encrypt."}
+  - id: limits
+    prompt: {en: "Name two things your recommended VPN will not protect against."}
+    guidance: {en: "Infected laptop, excessive access, traffic analysis."}
 rubric:
   en:
-    - "Tunnelling, encryption and authentication explained"
-    - "Remote-access and site-to-site use cases described"
-    - "What a VPN does and doesn't protect stated clearly"
-    - "Split/full-tunnel note; explainer committed"
+    - "Fault reproduced, measured and explained with the ICMP message"
+    - "All three fixes tried and compared"
+    - "Overhead calculations correct for the added cases"
+    - "Recommendations fit each case and name the trade-off"
 licence: CC-BY-SA-4.0

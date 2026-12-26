@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Diagnose a set of injected network faults at different layers (routing, DNS, firewall,
-    performance) methodically, using the right tool and localising each to a layer, and report
-    each with symptom, evidence, cause and fix — reflecting on which took longest and why.
+  en: "Build a combined network, exchange twelve scripted fault cards with another learner, work two timed shifts with live communication, review your worst incident without blame, and turn at least four faults into checks, tests or alarms."
 deliverable:
-  en: >-
-    A committed troubleshooting report diagnosing varied faults across layers, each with proving
-    evidence and a fix, plus reflection on your method. Portfolio piece #27.
+  en: "health.sh, twelve fault scripts, diagnosis records and update messages from both shifts, your measured times, one full review with your partner's marks, and four implemented preventions."
 questions:
-  - id: variety
-    prompt: {en: "Why face faults at different layers?"}
-    guidance: {en: "Different faults (routing/DNS/firewall/performance) look different and need different tools; handling all shows general troubleshooting skill, not one memorised fix."}
-  - id: righttool
-    prompt: {en: "How do you choose the right tool for each fault?"}
-    guidance: {en: "By localising the symptom to a layer first, then using the tool that examines that layer (traceroute for routing, dig for DNS, drop logs for firewall, capture for loss)."}
-  - id: evidence
-    prompt: {en: "Why report evidence for each diagnosis?"}
-    guidance: {en: "Evidence proves the cause rather than asserting it, making the diagnosis trustworthy and the fix correct — the standard of professional troubleshooting."}
+  - id: improve
+    prompt: {en: "How did your times change from the first three faults to the last three, and why?"}
+    guidance: {en: "Measured, with reasons."}
+  - id: update
+    prompt: {en: "Show the update you are least happy with and rewrite it."}
+    guidance: {en: "Impact, known, doing, next time."}
+  - id: lucky
+    prompt: {en: "Where were you lucky?"}
+    guidance: {en: "Honest hidden risk."}
+  - id: prevent
+    prompt: {en: "Which fault can now no longer happen unnoticed, and how did you prove that?"}
+    guidance: {en: "Demonstrated check or alarm."}
 rubric:
   en:
-    - "Varied faults (routing/DNS/firewall/performance) diagnosed"
-    - "Each localised to a layer with the right tool"
-    - "Each reported with symptom, evidence, cause and fix"
-    - "Reflection on method; full report committed"
+    - "Faults cover all layers and are repeatable"
+    - "Diagnoses supported by evidence, wrong turns included"
+    - "Updates regular, factual and free of false promises"
+    - "Review is blameless, specific and leads to owned actions"
+    - "Four preventions implemented and demonstrated"
 licence: CC-BY-SA-4.0

@@ -1,29 +1,27 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Build KFL's multi-site routed network virtually, realising your addressing scheme as real
-    subnets connected by routers, with correct reachability and respected segmentation,
-    thoroughly verified, clearly diagrammed and documented so it's reproducible — including a
-    router-failure test.
+  en: "Replace static routing with OSPF on the three-site network, measure and tune recovery, steer traffic by cost, demonstrate and stop a rogue router, add a fourth site, and write the design document."
 deliverable:
-  en: >-
-    A committed, reproducible virtual build of KFL's routed network from your addressing design,
-    verified for reachability and isolation, with a clear diagram and documentation. Portfolio
-    piece #15.
+  en: "Configuration and scripts, at least twenty measured repair times in two timer settings with analysis, evidence of the cost change and the blocked attack, and a design document with a way back."
 questions:
-  - id: integrate
-    prompt: {en: "What does this build integrate?"}
-    guidance: {en: "The addressing scheme (realised as subnets), routing (connecting them), and segmentation (isolation boundaries) — design turned into a working, tested network."}
-  - id: verify
-    prompt: {en: "Why verify both reachability and isolation?"}
-    guidance: {en: "A correct network connects what should connect AND blocks what shouldn't; testing only one leaves the other half of the policy unproven."}
-  - id: reproduce
-    prompt: {en: "Why document the build to be reproducible?"}
-    guidance: {en: "So others can rebuild, extend or troubleshoot it; an undocumented network is fragile and depends entirely on its builder."}
+  - id: detect
+    prompt: {en: "What made up most of your repair time, and how do you know?"}
+    guidance: {en: "Dead interval; compare timer settings and near-side failure."}
+  - id: rogue
+    prompt: {en: "Why did the rogue router's /25 win, and what stopped it?"}
+    guidance: {en: "Longest prefix; passive interface and authentication."}
+  - id: tune
+    prompt: {en: "Where would you not use fast timers?"}
+    guidance: {en: "Unstable or busy links, where flapping harms more than waiting."}
+  - id: shared
+    prompt: {en: "Which failure would your design still not survive?"}
+    guidance: {en: "Shared cable, power, provider, or a single router at a site."}
 rubric:
   en:
-    - "KFL network built virtually from the addressing scheme"
-    - "Routing configured; segmentation boundaries respected"
-    - "Thoroughly verified (reachability and isolation)"
-    - "Diagrammed and documented reproducibly; router-failure test; committed"
+    - "OSPF adjacencies Full and databases compared"
+    - "Repair time measured repeatedly, median and worst reported"
+    - "Cost used deliberately and proven in both states"
+    - "Rogue router attack shown in the lab and defeated"
+    - "Design document gives reasons for costs, timers and security"
+    - "Fair comparison with static routing, including when static is better"
 licence: CC-BY-SA-4.0

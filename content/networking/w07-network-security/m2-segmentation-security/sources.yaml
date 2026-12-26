@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "NIST SP 800-207 — Zero Trust Architecture", url: "https://csrc.nist.gov/pubs/sp/800/207/final", note: "Trust-based design."}
-  - {title: "Cloudflare — Network segmentation", url: "https://www.cloudflare.com/learning/network-layer/what-is-network-segmentation/", note: "Zones and segmentation."}
-  - {title: "NSA — Segment networks guidance", url: "https://www.nsa.gov/", note: "Segmentation for defense."}
+  - {title: "NIST SP 800-207: Zero Trust Architecture", url: "https://csrc.nist.gov/pubs/sp/800/207/final", note: "Beyond zones."}
+  - {title: "NIST SP 800-125B: Secure Virtual Network Configuration", url: "https://csrc.nist.gov/pubs/sp/800/125/b/final", note: "Segmentation in virtual networks."}
+  - {title: "CIS Controls", url: "https://www.cisecurity.org/controls", note: "Network infrastructure and defence controls."}
+  - {title: "MITRE ATT&CK: Lateral Movement", url: "https://attack.mitre.org/tactics/TA0008/", note: "How attackers move sideways."}
