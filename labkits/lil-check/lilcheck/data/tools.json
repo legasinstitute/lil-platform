@@ -34,6 +34,7 @@
   "application-security": {
    "before_week_1": [
     "labkit-essentials",
+    "wsl",
     "firefox",
     "vscodium",
     "git",
@@ -58,6 +59,7 @@
   "cloud-devops": {
    "before_week_1": [
     "labkit-essentials",
+    "wsl",
     "firefox",
     "vscodium",
     "git",
@@ -152,6 +154,7 @@
   "digital-forensics": {
    "before_week_1": [
     "labkit-essentials",
+    "wsl",
     "firefox",
     "vscodium",
     "git",
@@ -273,6 +276,7 @@
   "linux-administration": {
    "before_week_1": [
     "labkit-essentials",
+    "wsl",
     "firefox",
     "vscodium",
     "git",
@@ -309,6 +313,7 @@
   "networking": {
    "before_week_1": [
     "labkit-essentials",
+    "wsl",
     "firefox",
     "vscodium",
     "git",
@@ -335,6 +340,7 @@
   "offensive-security": {
    "before_week_1": [
     "labkit-essentials",
+    "wsl",
     "firefox",
     "vscodium",
     "git",
