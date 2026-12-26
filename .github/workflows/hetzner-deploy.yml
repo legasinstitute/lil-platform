@@ -4,22 +4,24 @@ on:
   push:
     branches: [main]
     paths: ["deploy/**", "infra/hetzner/**", "identity/**", "moodle/**", "portal/**", "tools/build_portal_courses.py", "tests/e2e/prod_smoke.py", "content/**", "site/**", "tools/build_moodle_bundle.py", "tools/build_site.py", "tools/build_explainers.py", "tools/build_labkit.py", "tools/publish_downloads.py", "tools/build_books.py", "tools/requirements-books.txt", "labkits/**", ".github/workflows/hetzner-deploy.yml"]
-  pull_request:
-    paths: ["infra/hetzner/**", ".github/workflows/hetzner-deploy.yml"]
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: hetzner-production
+  group: learning-server-deploy  # one runs, the newest waits; an older waiting run is dropped because the newest holds its changes
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.event_name == 'push' || startsWith(github.head_ref, 'f29-hetzner') || startsWith(github.head_ref, 'f31-') || startsWith(github.head_ref, 'f32-') || startsWith(github.head_ref, 'f33-') || startsWith(github.head_ref, 'f40-')
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 95
     env:
       SERVER_IP: 5.222.86.24
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Wait for an older ops-deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: infra/ci/wait-for-older-deploy.sh ops-deploy.yml
       - name: SSH key
         env:
           KEY: ${{ secrets.LIL_DEPLOY }}

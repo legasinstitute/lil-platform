@@ -7,17 +7,22 @@ on:
     paths: ["deploy/ops/**", "infra/ops/**", "infra/hetzner/backup.sh", "console/**", ".github/workflows/ops-deploy.yml"]
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: hetzner-production
+  group: ops-server-deploy  # one runs, the newest waits; an older waiting run is dropped because the newest holds its changes
   cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 75
     env:
       LEARN_IP: 5.222.86.24
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Wait for an older hetzner-deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: infra/ci/wait-for-older-deploy.sh hetzner-deploy.yml
       - name: SSH to both servers
         env:
           KEY: ${{ secrets.LIL_DEPLOY }}
