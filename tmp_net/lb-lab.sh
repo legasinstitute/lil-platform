@@ -10,7 +10,7 @@ import http.server as h
 class H(h.BaseHTTPRequestHandler):
     def do_GET(s): s.send_response(200); s.send_header('Content-Length','5'); s.end_headers(); s.wfile.write(b'web$i\n')
     def log_message(s,*a): pass
-h.ThreadingHTTPServer(('',80),H).serve_forever()" & done
+h.ThreadingHTTPServer(('',80),H).serve_forever()" >/dev/null 2>&1 & done
 cat > /tmp/kfl-haproxy.cfg <<'C'
 global
   maxconn 2000

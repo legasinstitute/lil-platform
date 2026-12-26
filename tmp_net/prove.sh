@@ -8,7 +8,7 @@ while IFS=, read -r z i s; do s=${s%$'\r'}; net=${s%.0/24}
   node $z; wire $z eth0 fw $i; addr fw $i $net.1/24; addr $z eth0 $net.10/24; gw $z $net.1
   for p in 22 443 5432; do run $z python3 -c "import socket,time
 s=socket.create_server(('',$p))
-while 1: s.accept()[0].close()" & done
+while 1: s.accept()[0].close()" >/dev/null 2>&1 & done
 done < <(tail -n +2 zones.csv)
 run fw nft -f /tmp/seg.nft; sleep 2
 python3 - <<'T'

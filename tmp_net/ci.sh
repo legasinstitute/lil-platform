@@ -1,5 +1,5 @@
 cd "$(dirname "$0")"
-r(){ echo; echo "######## $*"; timeout 170 "$@" 2>&1 | grep -v Terminated; echo "-- exit ${PIPESTATUS[0]}"; }
+r(){ echo; echo "######## $*"; timeout 60 "$@" >/tmp/o 2>&1 </dev/null; e=$?; grep -v Terminated /tmp/o; echo "-- exit $e"; }
 r bash switch-lab.sh; r ip netns exec kfl-pc1 ping -c1 10.20.1.12; r ip netns exec kfl-sw bridge fdb show br br0; r ip netns exec kfl-pc1 ip neigh; bash switch-lab.sh down
 r bash first-net.sh; r ip netns exec kfl-r1 ip route; bash first-net.sh down
 r bash vlan-lab.sh; r ip netns exec kfl-sw1 bridge vlan show; ip netns exec kfl-sw1 timeout 4 tcpdump -nn -e -c2 -i trunk icmp & sleep 1; ip netns exec kfl-staff1 ping -c2 10.20.10.12 >/dev/null; wait; bash vlan-lab.sh down
