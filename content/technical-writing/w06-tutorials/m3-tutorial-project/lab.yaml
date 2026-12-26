@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Getting-started tutorial produced for a real tool/product/process (learning-oriented)"
+  - "Takes a beginner from nothing to a working first success quickly and reliably (minimal friction, tested)"
+  - "Verified with a genuine newcomer (someone unfamiliar follows it and succeeds)"
+  - "Verification with a real newcomer and one fix it prompted described; tutorial and verification committed"
+rubric:
+  - {criterion: "Getting-started tutorial produced for a real tool/product/process (learning-oriented)", weight: 25}
+  - {criterion: "Takes a beginner from nothing to a working first success quickly and reliably (minimal friction, tested)", weight: 25}
+  - {criterion: "Verified with a genuine newcomer (someone unfamiliar follows it and succeeds)", weight: 25}
+  - {criterion: "Verification with a real newcomer and one fix it prompted described; tutorial and verification committed", weight: 25}

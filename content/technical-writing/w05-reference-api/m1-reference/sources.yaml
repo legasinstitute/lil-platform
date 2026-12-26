@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Reference documentation", url: "https://diataxis.fr/reference/", note: "Reference docs."}
+  - {title: "Consistency in docs", url: "https://developers.google.com/style", note: "Consistent style."}
+  - {title: "Tables for reference", url: "https://developers.google.com/tech-writing/one/lists-and-tables", note: "Lookup/tables."}

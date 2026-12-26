@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Structure a document logically (order that serves the reader; prerequisites/overview first),
+    using clear descriptive headings, chunking, and lists (numbered for steps, bullets for
+    items), and writing for scanning (front-load key info; make it navigable and findable) —
+    showing a poorly-structured doc restructured and explaining how the structure helps a
+    scanning reader.
+deliverable:
+  en: >-
+    A committed well-structured document with a before/after of the structure. Portfolio piece
+    #5.
+questions:
+  - id: scan
+    prompt: {en: "Why structure for scanning?"}
+    guidance: {en: "Readers of technical docs scan to find what they need rather than reading start-to-finish; structure (headings, chunking, lists) lets them find and follow the relevant part quickly."}
+  - id: headings
+    prompt: {en: "What do headings and lists do?"}
+    guidance: {en: "Headings are signposts that let readers navigate to the right section; lists (numbered for steps, bullets for items) are far more scannable than prose for the right content."}
+  - id: order
+    prompt: {en: "Why does logical order and front-loading matter?"}
+    guidance: {en: "Information in the order that serves the reader (prerequisites before steps, overview before detail) and the most important thing first — because the reader may not read further — makes the doc usable."}
+rubric:
+  en:
+    - "Document structured logically (order serves the reader; prerequisites/overview first)"
+    - "Clear descriptive headings, chunking, and lists used (numbered steps, bullet items)"
+    - "Written for scanning (key info front-loaded; navigable and findable)"
+    - "A restructured before/after shown and how structure helps a scanning reader explained; document committed"
+licence: CC-BY-SA-4.0

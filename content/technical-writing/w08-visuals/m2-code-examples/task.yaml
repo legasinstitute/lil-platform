@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write clear, correct code examples/samples (tested — they actually work), make them
+    minimal/focused and copy-paste usable (complete enough to run/adapt; placeholders obvious),
+    present them well (code blocks, context, expected result), and note keeping them
+    accurate/maintained — explaining why a broken or stale example is worse than none and
+    showing a working, well-presented example.
+deliverable:
+  en: >-
+    A committed doc with clear, correct, copy-paste-usable, well-presented code examples, with a
+    note. Portfolio piece #23.
+questions:
+  - id: valuable
+    prompt: {en: "Why are code examples so valuable?"}
+    guidance: {en: "People (especially developers) often learn fastest by copying a working example and adapting it, and a concrete example clarifies what prose can't — so good examples are among the most valuable parts of docs."}
+  - id: correct
+    prompt: {en: "Why must examples be correct and maintained?"}
+    guidance: {en: "A broken or stale example is worse than none — it destroys trust and wastes time; examples must be tested to actually work and kept in sync as the thing changes."}
+  - id: usable
+    prompt: {en: "What makes an example good?"}
+    guidance: {en: "Correct (tested), clear and minimal (shows the point without clutter), copy-paste usable (complete enough to run/adapt, obvious placeholders), and well-presented (code block, context, expected result)."}
+rubric:
+  en:
+    - "Clear, correct code examples/samples written (tested — actually work)"
+    - "Minimal/focused and copy-paste usable (complete enough to run/adapt; placeholders obvious)"
+    - "Well-presented (code blocks, context, expected result); accuracy/maintenance noted"
+    - "Why broken/stale examples are worse than none explained and a working example shown; doc and note committed"
+licence: CC-BY-SA-4.0

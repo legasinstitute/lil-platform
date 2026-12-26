@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a documentation set for one subject covering multiple types (e.g. how-to, reference,
+    explanation), structuring each appropriately for its type and keeping the types distinct
+    (not mixed), so the set serves the different reader needs coherently (right type for each
+    need) — explaining which reader need each doc serves and why keeping them separate helps
+    readers.
+deliverable:
+  en: >-
+    A committed multi-type, well-structured, coherent documentation set for one subject.
+    Portfolio piece #9.
+questions:
+  - id: set
+    prompt: {en: "What is a documentation set organised by type?"}
+    guidance: {en: "Multiple distinct docs for one subject — e.g. a how-to, a reference, an explanation (and/or tutorial) — each structured for its type and serving a different reader need, together covering the subject."}
+  - id: distinct
+    prompt: {en: "Why keep the types distinct?"}
+    guidance: {en: "So each serves its need well — the how-to doesn't ramble into explanation, the reference stays a lookup; separating types makes each clearer and lets readers go to the right one."}
+  - id: system
+    prompt: {en: "Why think of docs as a system of types?"}
+    guidance: {en: "Good documentation is a system of types serving needs (learn, do, look up, understand), not a single blob; organising by type is how real doc sites work and how readers actually use docs."}
+rubric:
+  en:
+    - "Documentation set produced for one subject covering multiple types (e.g. how-to, reference, explanation)"
+    - "Each structured appropriately for its type; types kept distinct (not mixed)"
+    - "Set serves the different reader needs coherently (right type for each need)"
+    - "Which need each doc serves and why separation helps explained; multi-type set and note committed"
+licence: CC-BY-SA-4.0

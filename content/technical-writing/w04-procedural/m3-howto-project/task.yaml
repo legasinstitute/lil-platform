@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a complete how-to guide or tutorial for a real task: clear, complete, correctly-
+    ordered, task-focused, and reader-aware (questions/mistakes/errors), and test it (follow it
+    / have someone follow it; verify a reader reaches the result without getting stuck) —
+    describing how you tested it and one thing the test revealed that you fixed.
+deliverable:
+  en: >-
+    A committed complete, tested how-to guide or tutorial a real reader could follow to success.
+    Portfolio piece #12.
+questions:
+  - id: complete
+    prompt: {en: "What makes a procedural doc complete and working?"}
+    guidance: {en: "Clear, complete and correctly-ordered steps (nothing assumed), task-focused (around the reader's goal), reader-aware (anticipating questions/mistakes/errors), and tested so a reader reaches the result without getting stuck."}
+  - id: tested
+    prompt: {en: "Why is testing critical?"}
+    guidance: {en: "The quality is measured by reader success; following the doc yourself or having someone follow it verifies it actually works and reveals missing/wrong steps — a procedural doc that works is tested, not just written."}
+  - id: core
+    prompt: {en: "Why are procedural docs the core practical skill?"}
+    guidance: {en: "How-tos and tutorials are the most common and immediately useful technical writing; producing one that genuinely works (clear, complete, tested) demonstrates the core of the craft."}
+rubric:
+  en:
+    - "Complete how-to guide or tutorial produced for a real task"
+    - "Clear, complete, correctly-ordered, task-focused, and reader-aware (questions/mistakes/errors)"
+    - "Tested (followed / someone followed; reader reaches the result without getting stuck)"
+    - "How it was tested and one fixed revelation described; procedural doc and testing notes committed"
+licence: CC-BY-SA-4.0

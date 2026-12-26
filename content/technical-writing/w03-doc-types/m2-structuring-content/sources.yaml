@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Structuring by type", url: "https://diataxis.fr/", note: "Type structures."}
+  - {title: "How-to structure", url: "https://diataxis.fr/how-to-guides/", note: "How-to shape."}
+  - {title: "Reference structure", url: "https://diataxis.fr/reference/", note: "Reference shape."}

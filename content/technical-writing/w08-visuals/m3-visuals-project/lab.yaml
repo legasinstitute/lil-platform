@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Doc enhanced with well-chosen visuals (diagrams/screenshots where they clarify) and working examples"
+  - "Every addition purposeful (clarifies/aids), correct (accurate visuals, tested examples), and maintainable"
+  - "Doc markedly clearer and more useful than text alone"
+  - "One visual and one example's unique contribution explained; enhanced doc and before/after/note committed"
+rubric:
+  - {criterion: "Doc enhanced with well-chosen visuals (diagrams/screenshots where they clarify) and working examples", weight: 25}
+  - {criterion: "Every addition purposeful (clarifies/aids), correct (accurate visuals, tested examples), and maintainable", weight: 25}
+  - {criterion: "Doc markedly clearer and more useful than text alone", weight: 25}
+  - {criterion: "One visual and one example's unique contribution explained; enhanced doc and before/after/note committed", weight: 25}

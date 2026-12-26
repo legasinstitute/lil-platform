@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Distinguish the four documentation types (tutorial, how-to, reference, explanation) and what
+    each is for, match each to the reader's need/state (learning, doing a task, looking up,
+    understanding), and explain why mixing types makes docs worse and separating them makes them
+    better — taking one topic and describing how its tutorial, how-to, reference and explanation
+    would each differ.
+deliverable:
+  en: >-
+    A committed explainer of the four documentation types with an example of each. Portfolio
+    piece #7.
+questions:
+  - id: fourtypes
+    prompt: {en: "What are the four documentation types?"}
+    guidance: {en: "Tutorials (learning-oriented, a guided lesson for beginners), how-to guides (task-oriented steps for a specific goal), reference (information-oriented lookup), and explanation (understanding-oriented background/why) — each a different reader need."}
+  - id: match
+    prompt: {en: "Why match the type to the reader's need?"}
+    guidance: {en: "Each type serves a different reader state — learning, doing a task, looking up, understanding — so writing the type the reader needs (and knowing which you're writing) makes the doc actually serve them."}
+  - id: dontmix
+    prompt: {en: "Why not mix types?"}
+    guidance: {en: "A tutorial clogged with reference detail, or a how-to that keeps explaining theory, serves no one well; separating the types makes each clearer and the whole doc set better."}
+rubric:
+  en:
+    - "Four documentation types distinguished (tutorial, how-to, reference, explanation) and what each is for"
+    - "Each matched to the reader's need/state (learning, doing, looking up, understanding)"
+    - "Why mixing types worsens docs (and separating improves them) explained"
+    - "One topic's four types' differences described; explainer with an example of each committed"
+licence: CC-BY-SA-4.0

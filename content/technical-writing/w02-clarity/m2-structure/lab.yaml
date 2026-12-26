@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Document structured logically (order serves the reader; prerequisites/overview first)"
+  - "Clear descriptive headings, chunking, and lists used (numbered steps, bullet items)"
+  - "Written for scanning (key info front-loaded; navigable and findable)"
+  - "A restructured before/after shown and how structure helps a scanning reader explained; document committed"
+rubric:
+  - {criterion: "Document structured logically (order serves the reader; prerequisites/overview first)", weight: 25}
+  - {criterion: "Clear descriptive headings, chunking, and lists used (numbered steps, bullet items)", weight: 25}
+  - {criterion: "Written for scanning (key info front-loaded; navigable and findable)", weight: 25}
+  - {criterion: "A restructured before/after shown and how structure helps a scanning reader explained; document committed", weight: 25}

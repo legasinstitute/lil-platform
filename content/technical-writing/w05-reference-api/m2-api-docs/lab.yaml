@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "API documented (real or sample): endpoints/operations and what each does"
+  - "Parameters, request & response formats with concrete examples, and authentication covered"
+  - "Errors (codes/messages and meaning) documented; getting-started context included"
+  - "Why examples matter explained and one request/response example shown; API docs and note committed"
+rubric:
+  - {criterion: "API documented (real or sample): endpoints/operations and what each does", weight: 25}
+  - {criterion: "Parameters, request & response formats with concrete examples, and authentication covered", weight: 25}
+  - {criterion: "Errors (codes/messages and meaning) documented; getting-started context included", weight: 25}
+  - {criterion: "Why examples matter explained and one request/response example shown; API docs and note committed", weight: 25}

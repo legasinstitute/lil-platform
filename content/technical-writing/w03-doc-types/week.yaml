@@ -1,0 +1,5 @@
+id: w03-doc-types
+title: {en: "W3 Document types and structure (weeks 5-6)"}
+missions: [m1-doc-types, m2-structuring-content, m3-doc-types-project]
+check: week-check.yaml
+module_proof: true

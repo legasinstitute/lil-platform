@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Documentation site built from Markdown with a static site generator (e.g. MkDocs)"
+  - "Docs organised and navigation configured; previewed locally"
+  - "Docs managed in git; site published (e.g. to a free host)"
+  - "Docs-as-code workflow and its advantages explained; docs site source/config and note committed"
+rubric:
+  - {criterion: "Documentation site built from Markdown with a static site generator (e.g. MkDocs)", weight: 25}
+  - {criterion: "Docs organised and navigation configured; previewed locally", weight: 25}
+  - {criterion: "Docs managed in git; site published (e.g. to a free host)", weight: 25}
+  - {criterion: "Docs-as-code workflow and its advantages explained; docs site source/config and note committed", weight: 25}

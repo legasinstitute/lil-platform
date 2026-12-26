@@ -1,0 +1,5 @@
+id: w08-visuals
+title: {en: "W8 Visuals and examples (weeks 15-16)"}
+missions: [m1-visuals, m2-code-examples, m3-visuals-project]
+check: week-check.yaml
+module_proof: true

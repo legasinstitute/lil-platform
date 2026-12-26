@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "MkDocs", url: "https://www.mkdocs.org/", note: "Static site generator."}
+  - {title: "MkDocs Material", url: "https://squidfunk.github.io/mkdocs-material/", note: "Docs theme."}
+  - {title: "Docs as code", url: "https://www.writethedocs.org/guide/docs-as-code/", note: "The workflow."}

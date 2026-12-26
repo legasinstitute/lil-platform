@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Published docs site produced for a real subject (multiple well-structured, well-typed docs)"
+  - "Organised with clear navigation; built and published with a static site generator (live, searchable)"
+  - "Kept in git and set up to be collaborated on and maintained"
+  - "Site structure/navigation shown and maintenance setup explained; docs site source and published URL committed"
+rubric:
+  - {criterion: "Published docs site produced for a real subject (multiple well-structured, well-typed docs)", weight: 25}
+  - {criterion: "Organised with clear navigation; built and published with a static site generator (live, searchable)", weight: 25}
+  - {criterion: "Kept in git and set up to be collaborated on and maintained", weight: 25}
+  - {criterion: "Site structure/navigation shown and maintenance setup explained; docs site source and published URL committed", weight: 25}

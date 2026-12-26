@@ -1,0 +1,5 @@
+id: w05-reference-api
+title: {en: "W5 Reference and API documentation (weeks 9-10)"}
+missions: [m1-reference, m2-api-docs, m3-reference-project]
+check: week-check.yaml
+module_proof: true

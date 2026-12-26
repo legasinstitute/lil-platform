@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Capstone presented professionally (product/users, structure and why, key decisions, how it helps users succeed, maintenance)"
+  - "Decisions grounded in reader needs and documentation principles (types, organisation, accuracy, testing)"
+  - "Choices defended under questioning (structure/types, accuracy/usability, hardest challenge, improvements)"
+  - "One key decision's reader-needs reasoning presented; presentation delivered and committed"
+rubric:
+  - {criterion: "Capstone presented professionally (product/users, structure and why, key decisions, how it helps users succeed, maintenance)", weight: 25}
+  - {criterion: "Decisions grounded in reader needs and documentation principles (types, organisation, accuracy, testing)", weight: 25}
+  - {criterion: "Choices defended under questioning (structure/types, accuracy/usability, hardest challenge, improvements)", weight: 25}
+  - {criterion: "One key decision's reader-needs reasoning presented; presentation delivered and committed", weight: 25}

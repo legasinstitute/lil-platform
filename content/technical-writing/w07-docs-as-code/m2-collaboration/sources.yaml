@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Docs review / PRs", url: "https://www.writethedocs.org/guide/docs-as-code/", note: "Review workflow."}
+  - {title: "Collaborating on docs", url: "https://docs.github.com/en/pull-requests", note: "Pull requests."}
+  - {title: "Versioning docs", url: "https://www.writethedocs.org/guide/tools/", note: "Versioning with the product."}

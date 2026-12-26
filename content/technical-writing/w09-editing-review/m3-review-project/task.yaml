@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Review a real documentation set (or substantial doc) systematically (identify unclear
+    passages, errors, gaps, inconsistencies, stale content) and improve it (edit for clarity and
+    correctness, apply consistent style, fix inaccuracies/gaps, bring up to date), showing the
+    improvement (before/after; problems found and fixed; measurably clearer/accurate/consistent)
+    — summarising the problems found and fixed and showing one before/after.
+deliverable:
+  en: >-
+    A committed documentation review and improvement delivering measurably better docs, with the
+    problems found and fixed. Portfolio piece #27.
+questions:
+  - id: review
+    prompt: {en: "What does reviewing a doc set involve?"}
+    guidance: {en: "Systematically identifying its problems — unclear passages, errors/inaccuracies, gaps, inconsistencies, untested steps, stale content — reading critically as the target reader would."}
+  - id: improve
+    prompt: {en: "How do you improve the docs?"}
+    guidance: {en: "Edit for clarity and correctness, apply consistent style, fix inaccuracies and gaps, and bring content up to date — turning identified problems into measurably clearer, more accurate, more consistent documentation."}
+  - id: realwork
+    prompt: {en: "Why is this a huge part of real work?"}
+    guidance: {en: "Much of technical writing is improving and maintaining existing docs, not just writing new ones; a systematic review-and-improvement demonstrates the critical eye and editing skill that raise documentation quality."}
+rubric:
+  en:
+    - "Real doc set/substantial doc reviewed systematically (unclear passages, errors, gaps, inconsistencies, stale content identified)"
+    - "Improved (edited for clarity/correctness, consistent style applied, inaccuracies/gaps fixed, brought up to date)"
+    - "Improvement shown (before/after; problems found and fixed; measurably clearer/accurate/consistent)"
+    - "Problems found/fixed summarised and one before/after shown; reviewed/improved docs committed"
+licence: CC-BY-SA-4.0

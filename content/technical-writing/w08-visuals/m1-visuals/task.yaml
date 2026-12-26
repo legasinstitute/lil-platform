@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use visuals effectively in docs: diagrams for structure/flow (diagrams-as-code like Mermaid
+    where it fits), screenshots for UI (cropped, annotated, up-to-date), making visuals support
+    understanding, not clutter (only where they genuinely help) — showing one visual that
+    explains something better than prose would and explaining why it helps.
+deliverable:
+  en: >-
+    A committed doc with effective visuals (clear diagrams/screenshots that aid understanding),
+    with a note. Portfolio piece #22.
+questions:
+  - id: whenvisual
+    prompt: {en: "When does a visual help in docs?"}
+    guidance: {en: "When it conveys in a glance what prose labours over — structure, flow, relationships (diagrams), or where to click/what a screen looks like (screenshots) — clarifying something prose can't easily or faster."}
+  - id: diagramsascode
+    prompt: {en: "What are diagrams-as-code?"}
+    guidance: {en: "Diagrams written as text (e.g. Mermaid) that render to a picture and are versionable in git — fitting the docs-as-code workflow, so diagrams live and update with the docs."}
+  - id: purpose
+    prompt: {en: "Why must visuals be purposeful and current?"}
+    guidance: {en: "A visual must genuinely help (clarify, not decorate); clear, relevant, up-to-date visuals aid understanding, while gratuitous, cluttered or stale ones (e.g. outdated screenshots) mislead and hurt."}
+rubric:
+  en:
+    - "Visuals used effectively in docs (diagrams for structure/flow; screenshots for UI)"
+    - "Clear ones created (diagrams-as-code like Mermaid where it fits; cropped, annotated, up-to-date screenshots)"
+    - "Visuals support understanding, not clutter (only where they genuinely help)"
+    - "One visual that beats prose shown and why it helps explained; doc with visuals and note committed"
+licence: CC-BY-SA-4.0

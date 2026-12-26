@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Organise a documentation set logically (group by topic/type/journey; sensible hierarchy) and
+    design clear navigation (menu/sidebar reflecting the structure; readers see what's available
+    and where they are), organising by how users think/what they're doing (not internal
+    product/team structure) — explaining one grouping or navigation choice based on how users
+    think versus organising by internal structure.
+deliverable:
+  en: >-
+    A committed logical organisation and navigation for a documentation set. Portfolio piece
+    #28.
+questions:
+  - id: ia
+    prompt: {en: "What is information architecture for docs?"}
+    guidance: {en: "Structuring the whole doc set so readers can navigate it — grouping related docs (by topic, type, or journey), a sensible hierarchy, and clear navigation reflecting the structure."}
+  - id: userthink
+    prompt: {en: "Why organise by how users think?"}
+    guidance: {en: "So readers can tell where to look for their need (getting-started, reference, a topic group); organising by internal product/team structure (a common mistake) doesn't match how users navigate."}
+  - id: coherent
+    prompt: {en: "Why does organisation matter as much as each doc?"}
+    guidance: {en: "A well-organised set is coherent and navigable, while a pile of unorganised docs — however good individually — is hard to use; readers need to find and move among docs, not just read one."}
+rubric:
+  en:
+    - "Documentation set organised logically (grouped by topic/type/journey; sensible hierarchy)"
+    - "Clear navigation designed (menu/sidebar reflecting structure; readers see what's available and where they are)"
+    - "Organised by how users think/what they're doing (not internal product/team structure)"
+    - "A user-driven grouping/navigation choice (vs internal structure) explained; organisation/navigation committed"
+licence: CC-BY-SA-4.0

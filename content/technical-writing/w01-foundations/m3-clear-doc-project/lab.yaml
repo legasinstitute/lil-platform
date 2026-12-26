@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Real topic/audience picked; audience and purpose analysed (who, level, what they're doing)"
+  - "Clear, useful document written serving that (plain language, logical structure, accurate, useful)"
+  - "Written in Markdown; judged by whether the reader would succeed"
+  - "How it serves the reader and one level-appropriate choice explained; document and note committed"
+rubric:
+  - {criterion: "Real topic/audience picked; audience and purpose analysed (who, level, what they're doing)", weight: 25}
+  - {criterion: "Clear, useful document written serving that (plain language, logical structure, accurate, useful)", weight: 25}
+  - {criterion: "Written in Markdown; judged by whether the reader would succeed", weight: 25}
+  - {criterion: "How it serves the reader and one level-appropriate choice explained; document and note committed", weight: 25}

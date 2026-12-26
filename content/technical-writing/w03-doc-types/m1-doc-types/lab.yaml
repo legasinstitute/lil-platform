@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Four documentation types distinguished (tutorial, how-to, reference, explanation) and what each is for"
+  - "Each matched to the reader's need/state (learning, doing, looking up, understanding)"
+  - "Why mixing types worsens docs (and separating improves them) explained"
+  - "One topic's four types' differences described; explainer with an example of each committed"
+rubric:
+  - {criterion: "Four documentation types distinguished (tutorial, how-to, reference, explanation) and what each is for", weight: 25}
+  - {criterion: "Each matched to the reader's need/state (learning, doing, looking up, understanding)", weight: 25}
+  - {criterion: "Why mixing types worsens docs (and separating improves them) explained", weight: 25}
+  - {criterion: "One topic's four types' differences described; explainer with an example of each committed", weight: 25}

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a getting-started tutorial for a real tool/product/process (learning-oriented) that
+    takes a beginner from nothing to a working first success quickly and reliably (minimal
+    friction, tested), and verify it with a genuine newcomer (someone unfamiliar follows it and
+    succeeds) — describing verifying it with a real newcomer and one thing their experience made
+    you fix.
+deliverable:
+  en: >-
+    A committed getting-started tutorial verified by a real beginner succeeding with it.
+    Portfolio piece #18.
+questions:
+  - id: works
+    prompt: {en: "What makes a getting-started tutorial work?"}
+    guidance: {en: "It's learning-oriented, takes a beginner from nothing to a working first success quickly and reliably (minimal friction, tested), and is reassuring — so a genuine newcomer can follow it and succeed."}
+  - id: verify
+    prompt: {en: "Why verify with a real newcomer?"}
+    guidance: {en: "The true test of a getting-started tutorial is whether a real beginner succeeds; having someone unfamiliar follow it reveals the stumbles and gaps that you, who know the subject, can't see."}
+  - id: highstakes
+    prompt: {en: "Why is this the highest-stakes documentation?"}
+    guidance: {en: "Getting-started is the doc that most determines whether a product gains users or loses them at the door; a tutorial a real beginner succeeds with is the most valuable teaching documentation."}
+rubric:
+  en:
+    - "Getting-started tutorial produced for a real tool/product/process (learning-oriented)"
+    - "Takes a beginner from nothing to a working first success quickly and reliably (minimal friction, tested)"
+    - "Verified with a genuine newcomer (someone unfamiliar follows it and succeeds)"
+    - "Verification with a real newcomer and one fix it prompted described; tutorial and verification committed"
+licence: CC-BY-SA-4.0

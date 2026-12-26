@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete how-to guide or tutorial produced for a real task"
+  - "Clear, complete, correctly-ordered, task-focused, and reader-aware (questions/mistakes/errors)"
+  - "Tested (followed / someone followed; reader reaches the result without getting stuck)"
+  - "How it was tested and one fixed revelation described; procedural doc and testing notes committed"
+rubric:
+  - {criterion: "Complete how-to guide or tutorial produced for a real task", weight: 25}
+  - {criterion: "Clear, complete, correctly-ordered, task-focused, and reader-aware (questions/mistakes/errors)", weight: 25}
+  - {criterion: "Tested (followed / someone followed; reader reaches the result without getting stuck)", weight: 25}
+  - {criterion: "How it was tested and one fixed revelation described; procedural doc and testing notes committed", weight: 25}

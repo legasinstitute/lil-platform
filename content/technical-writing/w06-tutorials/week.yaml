@@ -1,0 +1,5 @@
+id: w06-tutorials
+title: {en: "W6 Tutorials and getting started (weeks 11-12)"}
+missions: [m1-tutorials, m2-getting-started, m3-tutorial-project]
+check: week-check.yaml
+module_proof: true

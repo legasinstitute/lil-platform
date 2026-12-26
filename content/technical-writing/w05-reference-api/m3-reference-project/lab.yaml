@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete reference or API documentation produced for a real tool/library/API"
+  - "Accurate, complete, consistent, well-organised for lookup, and example-rich"
+  - "A developer/user could use the thing entirely from the documentation (not the source)"
+  - "Usability from docs alone shown (a task completed using only the docs); documentation and note committed"
+rubric:
+  - {criterion: "Complete reference or API documentation produced for a real tool/library/API", weight: 25}
+  - {criterion: "Accurate, complete, consistent, well-organised for lookup, and example-rich", weight: 25}
+  - {criterion: "A developer/user could use the thing entirely from the documentation (not the source)", weight: 25}
+  - {criterion: "Usability from docs alone shown (a task completed using only the docs); documentation and note committed", weight: 25}

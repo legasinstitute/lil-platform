@@ -410,6 +410,19 @@
     ]
    }
   },
+  "technical-writing": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "vscodium",
+    "git",
+    "python",
+    "mkdocs",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "ui-ux-design": {
    "before_week_1": [
     "labkit-essentials",
@@ -703,6 +716,14 @@
    "verify": "msfconsole --version 2>/dev/null || echo \"via Kali\"",
    "version_re": "([0-9.]+)",
    "winget": "use Kali"
+  },
+  "mkdocs": {
+   "name": "MkDocs (+ Material) static docs site generator",
+   "note": "Builds a clean, searchable documentation website from Markdown files. Inside a virtual environment. MkDocs + the Material theme is a common, free docs stack.",
+   "pip": "mkdocs==1.6.1 mkdocs-material==9.5.44",
+   "purpose": "build and publish a documentation website from Markdown (docs-as-code)",
+   "verify": "mkdocs --version",
+   "version_re": "version ([0-9.]+)"
   },
   "mosquitto": {
    "apt": "mosquitto mosquitto-clients",

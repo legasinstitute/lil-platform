@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write reference documentation (authoritative description of
+    options/parameters/commands/fields): make it accurate and complete (correct; covers
+    everything in scope), consistent (every item documented the same way) and organised for fast
+    lookup (scannable, tables) — explaining why consistency and accuracy matter so much in
+    reference docs, with an example from your doc.
+deliverable:
+  en: >-
+    A committed accurate, complete, consistent, lookup-organised reference document. Portfolio
+    piece #13.
+questions:
+  - id: reference
+    prompt: {en: "What is reference documentation for?"}
+    guidance: {en: "The authoritative description of a thing (every option, parameter, command, field) that people look up for a precise, correct fact — a different need from tutorials/how-tos."}
+  - id: accurate
+    prompt: {en: "Why are accuracy and completeness critical?"}
+    guidance: {en: "People trust and rely on reference, so wrong reference is worse than none, and gaps leave readers stuck — it must be correct and cover everything in its scope."}
+  - id: consistent
+    prompt: {en: "Why must reference be consistent?"}
+    guidance: {en: "Every item documented the same way (same structure, order, terminology) means once you learn the pattern you can read any entry fast; inconsistency slows everyone and makes lookup harder."}
+rubric:
+  en:
+    - "Reference documentation written (authoritative description of options/parameters/commands/fields)"
+    - "Accurate and complete (correct; covers everything in scope)"
+    - "Consistent (every item documented the same way) and organised for fast lookup (scannable, tables)"
+    - "Why consistency/accuracy matter, with an example, explained; reference doc and note committed"
+licence: CC-BY-SA-4.0

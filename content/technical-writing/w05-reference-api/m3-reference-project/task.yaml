@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce complete reference or API documentation for a real tool/library/API: accurate,
+    complete, consistent, well-organised for lookup, and example-rich, so a developer/user could
+    use the thing entirely from the documentation (not the source) — showing that your docs are
+    usable from the docs alone (e.g. a task someone completed using only your documentation).
+deliverable:
+  en: >-
+    A committed complete, accurate, usable reference/API documentation for a real subject.
+    Portfolio piece #15.
+questions:
+  - id: complete
+    prompt: {en: "What makes reference/API docs complete and usable?"}
+    guidance: {en: "Accurate (relied on), complete (everything in scope), consistent (every item/endpoint the same way), well-organised for lookup, and example-rich — so a reader can use the thing entirely from the docs."}
+  - id: fromdocs
+    prompt: {en: "What's the measure of good reference/API docs?"}
+    guidance: {en: "A developer or user can understand and use the thing entirely from your documentation, without guessing or reading the source — that's what makes a tool or API genuinely usable and adoptable."}
+  - id: highvalue
+    prompt: {en: "Why is this high-value work?"}
+    guidance: {en: "Good reference/API docs are what make tools and APIs usable and adoptable, and API/developer documentation is a well-paid, in-demand specialty — documenting the facts people build on."}
+rubric:
+  en:
+    - "Complete reference or API documentation produced for a real tool/library/API"
+    - "Accurate, complete, consistent, well-organised for lookup, and example-rich"
+    - "A developer/user could use the thing entirely from the documentation (not the source)"
+    - "Usability from docs alone shown (a task completed using only the docs); documentation and note committed"
+licence: CC-BY-SA-4.0

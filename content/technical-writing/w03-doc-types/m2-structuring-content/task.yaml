@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Structure content appropriately for its type (tutorial as building steps; how-to as
+    goal+steps; reference for lookup; explanation as discussion), applying type-specific
+    conventions (e.g. reference consistent/complete; how-to focused/no padding) so each doc fits
+    its purpose — showing how you'd structure a how-to vs a reference doc for the same feature
+    and why they differ.
+deliverable:
+  en: >-
+    A committed set of examples structured by type, with a note on each type's conventions.
+    Portfolio piece #8.
+questions:
+  - id: tutorialshape
+    prompt: {en: "How is a tutorial structured?"}
+    guidance: {en: "As a sequence of steps that build — starting simple, getting the beginner to a working result, reassuring and guided, concrete rather than abstract — so it teaches by doing."}
+  - id: reference
+    prompt: {en: "How is reference structured?"}
+    guidance: {en: "For lookup — consistent, systematic and complete, organised so you can find a specific thing fast (e.g. every parameter listed the same way, often in tables), accurate and neutral."}
+  - id: fit
+    prompt: {en: "Why structure each type its own way?"}
+    guidance: {en: "Each type has its own shape and conventions; matching the structure to the type means readers get what that type should deliver — a tutorial that teaches, a how-to that gets a task done, a reference you can scan."}
+rubric:
+  en:
+    - "Content structured appropriately per type (tutorial building steps; how-to goal+steps; reference lookup; explanation discussion)"
+    - "Type-specific conventions applied (reference consistent/complete; how-to focused/no padding)"
+    - "Each doc fits its purpose (readers get what the type should deliver)"
+    - "How-to vs reference for the same feature structured differently and why explained; examples and note committed"
+licence: CC-BY-SA-4.0

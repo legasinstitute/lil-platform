@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write in plain language (simple words over complex, short direct sentences, active voice),
+    cut padding/filler/redundancy (concision) and unnecessary jargon, and make sentences clear
+    and direct (one idea each; reader understands on first read) — taking a complex, jargon-
+    heavy sentence and rewriting it in plain language, explaining each change, with a
+    before/after showing the improvement.
+deliverable:
+  en: >-
+    A committed piece of plain-language writing with a before/after showing the clarity
+    improvement. Portfolio piece #4.
+questions:
+  - id: plain
+    prompt: {en: "What is plain language?"}
+    guidance: {en: "Writing that's immediately clear to its reader — simple words, short direct sentences, active voice, concision, and no unnecessary jargon — understood on the first read with no effort."}
+  - id: simple
+    prompt: {en: "Why simple words and active voice?"}
+    guidance: {en: "Simple words are clearer (not dumber), and active voice ('click the button') is clearer about who does what than passive ('the button should be clicked') — both reduce the reader's effort."}
+  - id: hard
+    prompt: {en: "Why is plain language worth the effort?"}
+    guidance: {en: "It's often harder to write than complex prose (it takes work to be clear), but it's what makes technical writing work — the reader understands immediately rather than struggling."}
+rubric:
+  en:
+    - "Written in plain language (simple words, short direct sentences, active voice)"
+    - "Padding/filler/redundancy and unnecessary jargon cut (concision)"
+    - "Sentences clear and direct (one idea each; understood on first read)"
+    - "A complex/jargon sentence rewritten plainly with changes explained; writing and before/after committed"
+licence: CC-BY-SA-4.0

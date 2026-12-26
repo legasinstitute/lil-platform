@@ -1,0 +1,32 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone as a professional technical writer would: the product and
+    its users, how you structured the documentation and why, the key decisions (types,
+    organisation, examples, testing, accuracy), how it helps users succeed, and how it's
+    maintained; defend your choices under questioning (why this structure/types, how you know
+    it's accurate/usable, hardest challenge, improvements) grounded in reader needs and
+    documentation principles — taking one key documentation decision and presenting the reader-
+    needs reasoning you'd defend it with.
+deliverable:
+  en: >-
+    A committed professional presentation of the capstone plus a delivered or recorded defence,
+    grounding decisions in reader needs and documentation principles. Capstone deliverable, part
+    2.
+questions:
+  - id: present
+    prompt: {en: "How do you present a documentation project?"}
+    guidance: {en: "The product and its users, how you structured the docs and why, the key decisions, how the docs help users succeed, and how they're maintained — telling the whole story grounded in reader needs."}
+  - id: ground
+    prompt: {en: "Why ground decisions in reader needs and principles?"}
+    guidance: {en: "Documentation decisions defended by reader needs and principles (the right types for the right needs, organisation for findability, accuracy, testing) are professional and defensible, not matters of preference."}
+  - id: complete
+    prompt: {en: "Why is presenting and defending essential?"}
+    guidance: {en: "A technical writer must justify their documentation approach to stakeholders, teams and in interviews; being able to make a complete doc set and defend the thinking behind it completes the writer."}
+rubric:
+  en:
+    - "Capstone presented professionally (product/users, structure and why, key decisions, how it helps users succeed, maintenance)"
+    - "Decisions grounded in reader needs and documentation principles (types, organisation, accuracy, testing)"
+    - "Choices defended under questioning (structure/types, accuracy/usability, hardest challenge, improvements)"
+    - "One key decision's reader-needs reasoning presented; presentation delivered and committed"
+licence: CC-BY-SA-4.0
