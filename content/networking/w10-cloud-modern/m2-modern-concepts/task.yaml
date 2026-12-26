@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Explain the modern networking concepts shaping current architectures — load balancing,
-    software-defined networking and overlays, and zero trust — covering what each does and why
-    it matters, and relate zero trust to least-privilege segmentation.
+  en: "Build and measure a load-balanced service through several kinds of failure, tune detection, expose a misleading health check, perform an update with zero errors, and prepare critical questions about SDN and zero trust products."
 deliverable:
-  en: >-
-    A committed explainer of load balancing, SDN/overlays and zero trust, correctly explained
-    and connected to the fundamentals. Portfolio piece #29.
+  en: "Measurements for refused and silent failures, tuning table, demonstration and fix of the lying health check, method comparison with a slow server, zero-error update log, resilience options for the balancer, and six vendor questions."
 questions:
-  - id: lb
-    prompt: {en: "What does load balancing do and why does it matter?"}
-    guidance: {en: "Spreads traffic across many servers for scale and resilience, letting one address serve huge numbers of users and survive server failures."}
-  - id: sdn
-    prompt: {en: "What do SDN and overlays enable?"}
-    guidance: {en: "Separating control from hardware so networks can be programmed and virtualised — the basis of cloud and container networking at scale."}
-  - id: zerotrust
-    prompt: {en: "What is zero trust and why is it replacing the perimeter model?"}
-    guidance: {en: "'Never trust, always verify' — every request authenticated regardless of origin — because the perimeter fails once an attacker is inside or when there's no clear perimeter at all."}
+  - id: silent
+    prompt: {en: "Why did dropped packets hurt more than a stopped process?"}
+    guidance: {en: "Waits for the time-out instead of an immediate refusal."}
+  - id: retry
+    prompt: {en: "Which requests must not be retried automatically?"}
+    guidance: {en: "Those with side effects unless idempotent."}
+  - id: load
+    prompt: {en: "What normal load is safe for your number of servers?"}
+    guidance: {en: "(n-1)/n."}
+  - id: zero
+    prompt: {en: "Which zero trust principle have you already implemented, and where?"}
+    guidance: {en: "Default deny, role-based access, small blast radius."}
 rubric:
   en:
-    - "Load balancing explained (purpose, scale, resilience)"
-    - "SDN and overlays explained (why they enable cloud/container scale)"
-    - "Zero trust explained vs the perimeter model"
-    - "Related to least-privilege segmentation; explainer committed"
+    - "Failures measured under continuous load"
+    - "Health check quality examined and improved"
+    - "Method comparison uses median and high percentile"
+    - "Update performed with no failed request"
+    - "Terms explained plainly and vendor questions are sharp"
 licence: CC-BY-SA-4.0

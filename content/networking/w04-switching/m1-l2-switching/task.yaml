@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Explain Layer 2 networking clearly: MAC addresses and how a switch learns and forwards
-    frames, broadcast domains, and how ARP resolves IP to MAC — contrasting L2 switching with L3
-    routing, with a real or described ARP example.
+  en: "Observe learning, forwarding and flooding on your own switch, reproduce a duplicate address and a spoofed ARP reply in the lab, and write a runbook for finding two devices that share one IP address."
 deliverable:
-  en: >-
-    A committed explainer of MAC/switching/broadcast domains/ARP, correctly contrasted with
-    routing, with an ARP example. Portfolio piece #10.
+  en: "Annotated captures of learning and flooding, evidence of the duplicate address with both MACs and ports, before-and-after neighbour tables for the spoof with a control for each weakness, and the runbook."
 questions:
-  - id: switch
-    prompt: {en: "How does a switch forward frames?"}
-    guidance: {en: "It learns which MAC address is on which port (its MAC table) and forwards frames only to the right port, flooding only when it doesn't yet know."}
-  - id: arp
-    prompt: {en: "What does ARP do?"}
-    guidance: {en: "Resolves an IP address to the MAC address needed to deliver a frame to a host on the same local network — bridging layers 3 and 2."}
-  - id: vsrouting
-    prompt: {en: "How does L2 switching differ from L3 routing?"}
-    guidance: {en: "Switching moves frames by MAC within one network; routing moves packets by IP between different networks — different addresses, different scope."}
+  - id: flood
+    prompt: {en: "Why did pc3 see the pings to 10.20.1.99 but not those to pc2?"}
+    guidance: {en: "Unknown destination MAC is flooded, known is forwarded."}
+  - id: tables
+    prompt: {en: "Which two tables did you need to find the duplicate, and on which device is each?"}
+    guidance: {en: "Neighbour table on the host, MAC table on the switch."}
+  - id: trust
+    prompt: {en: "Why did pc1 accept the false ARP reply?"}
+    guidance: {en: "ARP has no authentication and accepts unrequested replies."}
+  - id: control
+    prompt: {en: "Which single control would you deploy first in Makeni and why?"}
+    guidance: {en: "Reasoned choice such as DHCP snooping with ARP inspection."}
 rubric:
   en:
-    - "MAC addresses and switch learning/forwarding explained"
-    - "Broadcast domains and ARP explained"
-    - "L2 switching correctly contrasted with L3 routing"
-    - "ARP example included; explainer committed"
+    - "All four switch behaviours demonstrated with evidence"
+    - "Duplicate address found by method, not by guess"
+    - "Spoofing performed only in the lab and matched with real controls"
+    - "Runbook has exact commands and the meaning of each answer"
 licence: CC-BY-SA-4.0

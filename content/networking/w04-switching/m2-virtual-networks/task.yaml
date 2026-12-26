@@ -1,28 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Build a working multi-host network in software using Linux network namespaces, veth pairs
-    and a bridge: create virtual hosts, wire and address them in a subnet, and prove
-    connectivity (ping + capture) — delivered as a reproducible build script with a note on how
-    it maps to real switching.
+  en: "Build a network by hand once, then turn it into a reusable library and a tested two-office network, extend it to three offices, and document five failure symptoms with the command that reveals each."
 deliverable:
-  en: >-
-    A committed script that builds a virtual multi-host network with namespaces/veth/bridge,
-    proven connectivity and capture, and a note tying it to real switching. Portfolio piece #11.
+  en: "Your commented lab.sh, first-net.sh with a third office and passing tests, a hand-made diagram confirmed against the system, and the five-row failure table."
 questions:
-  - id: namespace
-    prompt: {en: "What does a Linux network namespace give you?"}
-    guidance: {en: "A separate network stack — effectively a virtual host — so you can build real multi-host networks on one machine without hardware."}
-  - id: bridge
-    prompt: {en: "What role does the software bridge play?"}
-    guidance: {en: "It acts as a virtual switch, forwarding frames between the connected veth interfaces — L2 switching in software."}
-  - id: real
-    prompt: {en: "Why is this not just a toy?"}
-    guidance: {en: "It's the actual mechanism behind container networking, so building with namespaces teaches the real thing, not a simplified model."}
+  - id: verb
+    prompt: {en: "Pick one function in lab.sh and explain every part of it."}
+    guidance: {en: "Learner explains namespaces and veth or bridge options accurately."}
+  - id: tests
+    prompt: {en: "What do your tests prove, and what could still be wrong?"}
+    guidance: {en: "Reachability only; not performance, filtering or resilience."}
+  - id: symptom
+    prompt: {en: "Which failure had the most misleading symptom?"}
+    guidance: {en: "Own experience, tied to lifecycle."}
+  - id: container
+    prompt: {en: "Which parts of your lab exist when a container runs?"}
+    guidance: {en: "Namespace, veth, bridge, routes, address translation."}
 rubric:
   en:
-    - "Multiple network namespaces (virtual hosts) created"
-    - "Connected via veth pairs and a bridge; addressed in a subnet"
-    - "Connectivity proven (ping) and traffic captured"
-    - "Reproducible build script and switching-mapping note committed"
+    - "Manual build completed and understood"
+    - "Library commented in the learner's own words"
+    - "Third office added with tests, all passing from a clean start"
+    - "Diagram matches the running system"
+    - "Failure table has real symptoms and one revealing command each"
 licence: CC-BY-SA-4.0

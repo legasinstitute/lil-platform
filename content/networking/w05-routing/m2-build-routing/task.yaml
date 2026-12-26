@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Build a routed multi-subnet network with router namespaces (IP forwarding), configure routes
-    (including return routes), prove end-to-end reachability across subnets with ping and
-    traceroute, and fix a routing bug — delivered as a reproducible build script and config.
+  en: "Build the three-site triangle with static routes, test all nine pairs, predict and observe a link failure, add backup routes and a watchdog, discover a loop they can cause, and measure the cost of adding a site."
 deliverable:
-  en: >-
-    A committed, reproducible routed multi-subnet network with working cross-subnet
-    reachability, proven by traceroute, and a note on a routing bug fixed. Portfolio piece #14.
+  en: "Your scripts with the full test matrix, predictions beside results for each failure, the watchdog with its measured repair time, the loop explanation, and the fourth site with a count of changes."
 questions:
-  - id: router
-    prompt: {en: "What makes a Linux host act as a router?"}
-    guidance: {en: "Enabling IP forwarding and giving it interfaces on multiple networks, so it forwards packets between them based on its routing table."}
-  - id: returnroute
-    prompt: {en: "Why is a missing return route such a common bug?"}
-    guidance: {en: "The request reaches the far host, but it has no route back to the source, so the reply never returns — connectivity fails in one direction silently."}
-  - id: verify
-    prompt: {en: "How do you verify routing end to end?"}
-    guidance: {en: "Ping across subnets for reachability and traceroute to confirm packets take the intended hops — proving the routes you configured actually work."}
+  - id: predict
+    prompt: {en: "Which prediction was wrong, and what had you missed?"}
+    guidance: {en: "Typically the return path or the far-end failure."}
+  - id: hidden
+    prompt: {en: "Why did the backup not help when the far end failed?"}
+    guidance: {en: "Local interface stays up, so the main route remains."}
+  - id: loop
+    prompt: {en: "How did a backup route create a loop?"}
+    guidance: {en: "Two routers each believed the other had the path."}
+  - id: scale
+    prompt: {en: "How many changes did the fourth site need, and what does that mean at thirty?"}
+    guidance: {en: "Every router; n(n-1) growth."}
 rubric:
   en:
-    - "Multi-subnet topology with router namespaces (forwarding on)"
-    - "Routes configured including return routes"
-    - "End-to-end reachability proven (ping + traceroute)"
-    - "Build script/config committed with a fixed-bug note"
+    - "All nine pairs tested before and after each change"
+    - "Predictions written first and compared honestly"
+    - "Backup and watchdog work, with repair time measured several times"
+    - "Loop reproduced, explained and prevented"
+    - "Clear statement of when static routing is still the right choice"
 licence: CC-BY-SA-4.0

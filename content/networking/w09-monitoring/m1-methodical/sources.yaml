@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Google SRE — Effective troubleshooting", url: "https://sre.google/sre-book/effective-troubleshooting/", note: "Structured troubleshooting."}
-  - {title: "Kurose & Ross — Networking", url: "https://gaia.cs.umass.edu/kurose_ross/", note: "Layered reasoning."}
-  - {title: "Cloudflare — Network troubleshooting", url: "https://www.cloudflare.com/learning/", note: "Diagnosis basics."}
+  - {title: "Google SRE Book: Effective Troubleshooting", url: "https://sre.google/sre-book/effective-troubleshooting/", note: "A method from large-scale operations."}
+  - {title: "RFC 2151: Internet and TCP/IP Tools and Utilities", url: "https://www.rfc-editor.org/rfc/rfc2151", note: "The classic tools."}
+  - {title: "Shannon, A Mathematical Theory of Communication", url: "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x", note: "Why a good question halves the answers."}

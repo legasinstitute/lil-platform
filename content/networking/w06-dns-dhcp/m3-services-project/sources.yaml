@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "dnsmasq", url: "https://thekelleys.org.uk/dnsmasq/doc.html", note: "Core services."}
-  - {title: "Google SRE — Managing critical services", url: "https://sre.google/", note: "Reliability for core services."}
-  - {title: "Cloudflare — DNS", url: "https://www.cloudflare.com/learning/dns/what-is-dns/", note: "DNS operations."}
+  - {title: "dnsmasq manual page", url: "https://thekelleys.org.uk/dnsmasq/docs/dnsmasq-man.html", note: "Relay and testing options."}
+  - {title: "RFC 4786: Operation of Anycast Services", url: "https://www.rfc-editor.org/rfc/rfc4786", note: "One address, many servers."}
+  - {title: "ISC Kea documentation", url: "https://kea.readthedocs.io/en/latest/", note: "Shared leases and hot standby."}
+  - {title: "Google SRE Book: Release Engineering", url: "https://sre.google/sre-book/release-engineering/", note: "Safe, repeatable deployment."}

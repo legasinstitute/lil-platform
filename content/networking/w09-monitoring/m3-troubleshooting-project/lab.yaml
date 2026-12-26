@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Build the arena."}
+  - {en: "Prepare twelve fault cards."}
+  - {en: "Night shift one."}
+  - {en: "Night shift two."}
+  - {en: "Measure yourself."}
+  - {en: "Write one full review."}
+  - {en: "Make it impossible, or visible."}
 seed_rules: []
 expected:
-  - "Varied faults (routing/DNS/firewall/performance) diagnosed"
-  - "Each localised to a layer with the right tool"
-  - "Each reported with symptom, evidence, cause and fix"
-  - "Reflection on method; full report committed"
+  - "Faults cover all layers and are repeatable"
+  - "Diagnoses supported by evidence, wrong turns included"
+  - "Updates regular, factual and free of false promises"
+  - "Review is blameless, specific and leads to owned actions"
+  - "Four preventions implemented and demonstrated"
 rubric:
-  - {criterion: "Varied faults (routing/DNS/firewall/performance) diagnosed", weight: 25}
-  - {criterion: "Each localised to a layer with the right tool", weight: 25}
-  - {criterion: "Each reported with symptom, evidence, cause and fix", weight: 25}
-  - {criterion: "Reflection on method; full report committed", weight: 25}
+  - {criterion: "Faults cover all layers and are repeatable", weight: 20}
+  - {criterion: "Diagnoses supported by evidence, wrong turns included", weight: 20}
+  - {criterion: "Updates regular, factual and free of false promises", weight: 20}
+  - {criterion: "Review is blameless, specific and leads to owned actions", weight: 20}
+  - {criterion: "Four preventions implemented and demonstrated", weight: 20}

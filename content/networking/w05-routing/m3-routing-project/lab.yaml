@@ -1,17 +1,25 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Install FRRouting."}
+  - {en: "Run the lab."}
+  - {en: "Inspect."}
+  - {en: "Measure properly."}
+  - {en: "Engineer the traffic."}
+  - {en: "Attack and defend, in your lab."}
+  - {en: "Add Makeni."}
+  - {en: "Write the design document."}
 seed_rules: []
 expected:
-  - "KFL network built virtually from the addressing scheme"
-  - "Routing configured; segmentation boundaries respected"
-  - "Thoroughly verified (reachability and isolation)"
-  - "Diagrammed and documented reproducibly; router-failure test; committed"
+  - "OSPF adjacencies Full and databases compared"
+  - "Repair time measured repeatedly, median and worst reported"
+  - "Cost used deliberately and proven in both states"
+  - "Rogue router attack shown in the lab and defeated"
+  - "Design document gives reasons for costs, timers and security"
+  - "Fair comparison with static routing, including when static is better"
 rubric:
-  - {criterion: "KFL network built virtually from the addressing scheme", weight: 25}
-  - {criterion: "Routing configured; segmentation boundaries respected", weight: 25}
-  - {criterion: "Thoroughly verified (reachability and isolation)", weight: 25}
-  - {criterion: "Diagrammed and documented reproducibly; router-failure test; committed", weight: 25}
+  - {criterion: "OSPF adjacencies Full and databases compared", weight: 17}
+  - {criterion: "Repair time measured repeatedly, median and worst reported", weight: 17}
+  - {criterion: "Cost used deliberately and proven in both states", weight: 17}
+  - {criterion: "Rogue router attack shown in the lab and defeated", weight: 17}
+  - {criterion: "Design document gives reasons for costs, timers and security", weight: 16}
+  - {criterion: "Fair comparison with static routing, including when static is better", weight: 16}

@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Write a clear explainer of the TCP/IP model and encapsulation — the layers, what each does,
-    and how a request is wrapped and unwrapped as it travels — with a diagram, for a non-
-    specialist KFL colleague.
+  en: "Build a program that decodes a captured frame into Ethernet, IPv4, TCP, UDP and ICMP, use it on frames you captured yourself, and write a one-page note explaining what a successful ping does and does not prove about an application."
 deliverable:
-  en: >-
-    A committed explainer with a diagram covering the TCP/IP layers and encapsulation, using an
-    analogy that holds. Portfolio piece #1.
+  en: "A repository with peel.py extended to UDP and ICMP, at least three captured frames in hex with the program's output, and the one-page note for the two technicians."
 questions:
-  - id: layers
-    prompt: {en: "What are the TCP/IP layers and why does layering matter?"}
-    guidance: {en: "Link, internet, transport, application; each does one job and trusts the others, which is what makes the internet modular and debuggable."}
-  - id: encap
-    prompt: {en: "What is encapsulation?"}
-    guidance: {en: "Each layer wraps the data in its own header going down the stack and strips it going up — like nested envelopes for sending and receiving."}
-  - id: localise
-    prompt: {en: "Why is the layered model useful for troubleshooting?"}
-    guidance: {en: "Any problem lives at a specific layer; knowing which layer narrows the search instantly instead of guessing across the whole stack."}
+  - id: mac
+    prompt: {en: "In one of your own frames, whose MAC address is the destination, and how do you know?"}
+    guidance: {en: "Compare the two IP addresses with the subnet mask. If the target is on another network it must be the router's MAC; ip neigh confirms it."}
+  - id: field
+    prompt: {en: "Which field told your program that TCP, not UDP, came next, and in which header is it?"}
+    guidance: {en: "The protocol field of the IPv4 header, value 6."}
+  - id: overhead
+    prompt: {en: "What share of your smallest captured frame was headers, and what does that mean for chatty applications?"}
+    guidance: {en: "Learner should calculate from own frame; many small messages waste capacity and add delay."}
+  - id: ping
+    prompt: {en: "Give one fault where ping works and the order system does not."}
+    guidance: {en: "Port blocked by a firewall, service stopped, name resolution wrong, or large packets lost."}
 rubric:
   en:
-    - "TCP/IP layers explained correctly"
-    - "Encapsulation traced down and up with named headers"
-    - "Analogy holds; diagram included"
-    - "Explainer committed"
+    - "Program correctly decodes the supplied frame and the learner's own TCP, UDP and ICMP frames"
+    - "Header length and total length fields are used rather than fixed numbers"
+    - "Overhead calculated from real frames"
+    - "The note separates what is proven at each layer, in language a technician can use"
+    - "Learner can explain any line of the program when asked"
 licence: CC-BY-SA-4.0

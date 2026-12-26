@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Build and test."}
+  - {en: "Explain every rule."}
+  - {en: "Read the counters."}
+  - {en: "Remove state."}
+  - {en: "Order matters."}
+  - {en: "Change rules like a professional."}
+  - {en: "Add HTTPS and logging."}
 seed_rules: []
 expected:
-  - "Default-deny nftables policy written"
-  - "Only needed traffic allowed (stateful + specific services)"
-  - "NAT added for internal hosts; drops logged"
-  - "Tested: permitted flows, rest blocked; ruleset committed"
+  - "Default deny in forward and input, with every rule explained"
+  - "Tests run from at least three locations, with blocked cases"
+  - "State and order experiments documented with captures or counters"
+  - "Rollback demonstrated"
+  - "IPv6 not left open"
 rubric:
-  - {criterion: "Default-deny nftables policy written", weight: 25}
-  - {criterion: "Only needed traffic allowed (stateful + specific services)", weight: 25}
-  - {criterion: "NAT added for internal hosts; drops logged", weight: 25}
-  - {criterion: "Tested: permitted flows, rest blocked; ruleset committed", weight: 25}
+  - {criterion: "Default deny in forward and input, with every rule explained", weight: 20}
+  - {criterion: "Tests run from at least three locations, with blocked cases", weight: 20}
+  - {criterion: "State and order experiments documented with captures or counters", weight: 20}
+  - {criterion: "Rollback demonstrated", weight: 20}
+  - {criterion: "IPv6 not left open", weight: 20}

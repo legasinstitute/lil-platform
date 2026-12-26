@@ -1,29 +1,27 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Present and defend your capstone network to a mixed technical-and-leadership audience: a
-    design walkthrough (with diagram), the key decisions (addressing, segmentation, security,
-    remote access, monitoring) and why, verification, honest limits and a roadmap — with robust
-    answers to hard questions about your choices.
+  en: "Present your complete network to a manager and to engineers, defend three decisions with evidence, diagnose a surprise fault live, reflect on what you learned, and plan your next year."
 deliverable:
-  en: >-
-    A committed presentation and written summary, plus a delivered or recorded defence, covering
-    the design, decisions, verification, limits and roadmap, with prepared answers to hard
-    questions. Capstone deliverable, part 2.
+  en: "Ten-page evidence pack, ten prepared questions with strong answers, recorded or live defence including the surprise fault, one-page reflection, and a twelve-month plan with a first message to an employer or project."
 questions:
-  - id: audience
-    prompt: {en: "How do you present a network to engineers and leaders together?"}
-    guidance: {en: "Lead with what it does and its security/reliability outcomes in plain terms for leaders; keep the diagram and technical detail ready at depth for engineers."}
-  - id: defend
-    prompt: {en: "How do you defend a design decision like your segmentation?"}
-    guidance: {en: "With the threat rationale and trade-offs — what it contains, what it costs — and evidence from your verification, not assertion."}
-  - id: limits
-    prompt: {en: "Why present honest limits and resilience gaps?"}
-    guidance: {en: "Owning single points of failure and what you'd add shows maturity and lets the organisation make informed decisions — far more credible than claiming perfection."}
+  - id: summary
+    prompt: {en: "Give your three-sentence summary."}
+    guidance: {en: "Result, proof, remaining risk."}
+  - id: reject
+    prompt: {en: "Which rejected option was the closest competitor, and what would make you choose it now?"}
+    guidance: {en: "Genuine trade-off with a condition."}
+  - id: half
+    prompt: {en: "With half the money, what would you remove first, and why?"}
+    guidance: {en: "Order reflects priorities and risk."}
+  - id: unknown
+    prompt: {en: "Which question could you not answer, and how will you find out?"}
+    guidance: {en: "Honest gap with a test."}
 rubric:
   en:
-    - "Presentation and summary cover design walkthrough, decisions, verification, limits, roadmap"
-    - "Pitched for a mixed technical-and-leadership audience"
-    - "Robust prepared answers (zone choices, a specific failure, biggest risk)"
-    - "Honest limits and self-critique included; delivered and committed"
+    - "Opening states result, proof and remaining risk in plain words"
+    - "Decisions defended with measurement, cost and limit"
+    - "Live demonstration of acceptance test and one failure"
+    - "Surprise fault diagnosed by method, spoken aloud"
+    - "Weaknesses named without being asked"
+    - "Reflection is specific; plan has dates and a first step taken"
 licence: CC-BY-SA-4.0

@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Follow the delegation."}
+  - {en: "Build a resolver's voice."}
+  - {en: "Watch a cache count down."}
+  - {en: "Collect the four kinds of no."}
+  - {en: "Audit a real domain."}
+  - {en: "Write the migration plan."}
 seed_rules: []
 expected:
-  - "DNS resolution and caching/TTL explained"
-  - "A/CNAME/MX/NS/TXT records read with dig/nslookup"
-  - "A name-resolution problem diagnosed"
-  - "Explainer and investigations committed"
+  - "Trace explained level by level"
+  - "Program tested against dig and understood"
+  - "Every failure type produced and interpreted"
+  - "Audit improvements ordered by value"
+  - "Migration plan has times, checks from several places and a way back"
 rubric:
-  - {criterion: "DNS resolution and caching/TTL explained", weight: 25}
-  - {criterion: "A/CNAME/MX/NS/TXT records read with dig/nslookup", weight: 25}
-  - {criterion: "A name-resolution problem diagnosed", weight: 25}
-  - {criterion: "Explainer and investigations committed", weight: 25}
+  - {criterion: "Trace explained level by level", weight: 20}
+  - {criterion: "Program tested against dig and understood", weight: 20}
+  - {criterion: "Every failure type produced and interpreted", weight: 20}
+  - {criterion: "Audit improvements ordered by value", weight: 20}
+  - {criterion: "Migration plan has times, checks from several places and a way back", weight: 20}

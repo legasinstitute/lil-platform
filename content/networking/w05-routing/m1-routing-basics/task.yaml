@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Explain how routing works: read a real routing table (local routes, default, next hops),
-    explain next-hop forwarding and longest-prefix match, and trace a packet's journey across
-    several networks hop by hop.
+  en: "Predict and explain routing decisions, record what changes in a packet at each hop, and reproduce a missing return route, a loop and a floating backup in the lab."
 deliverable:
-  en: >-
-    A committed explainer with a real routing table and a traced cross-network example,
-    correctly covering next-hop forwarding and longest-prefix match. Portfolio piece #13.
+  en: "Your predictions compared with lpm.py, a table of what changed across one router with captures, and written explanations with evidence for the return-path fault, the loop and the discard route."
 questions:
-  - id: table
-    prompt: {en: "What is a routing table and what's in it?"}
-    guidance: {en: "A list of destination networks and the next hop/interface to reach each, plus a default route for everything else."}
-  - id: nexthop
-    prompt: {en: "What is next-hop forwarding?"}
-    guidance: {en: "Each router forwards a packet only to the next hop toward its destination; no device knows the whole path — it emerges hop by hop."}
-  - id: lpm
-    prompt: {en: "What is longest-prefix match?"}
-    guidance: {en: "When several routes match a destination, the most specific (longest prefix) wins, so specific routes override general ones."}
+  - id: longest
+    prompt: {en: "Which of your predictions was wrong, and why?"}
+    guidance: {en: "Typically .127 or .128 at the /26 border."}
+  - id: hop
+    prompt: {en: "What changed and what stayed the same across the router?"}
+    guidance: {en: "MACs and TTL change; IPs stay."}
+  - id: return
+    prompt: {en: "How did you prove that the requests reached the server?"}
+    guidance: {en: "Capture at the server shows requests and replies."}
+  - id: discard
+    prompt: {en: "What does the discard route prevent?"}
+    guidance: {en: "Loops with the provider when a more specific route disappears."}
 rubric:
   en:
-    - "Routing table read and explained (local/default/next-hop)"
-    - "Next-hop forwarding and longest-prefix match explained"
-    - "Packet traced across several networks hop by hop"
-    - "Explainer committed"
+    - "Predictions made before running the program"
+    - "Hop comparison supported by two simultaneous captures"
+    - "Return-path fault distinguished from a dead server"
+    - "Loop produced, recognised in traceroute and explained"
+    - "Own routing table explained line by line"
 licence: CC-BY-SA-4.0

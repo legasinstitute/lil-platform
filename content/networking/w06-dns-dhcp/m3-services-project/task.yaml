@@ -1,29 +1,27 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Deliver KFL's core network services across your virtual network — DHCP (per-subnet pools,
-    reservations) and DNS (internal zone, external forwarding) — with correct configuration, a
-    stated reliability/redundancy risk, operations documentation, and a troubleshooting
-    checklist, all verified.
+  en: "Design, generate, deploy and test redundant DNS and DHCP for all KFL sites from one version-controlled source, demonstrate survival of each server's failure, and write a runbook proven by another person."
 deliverable:
-  en: >-
-    A committed delivery of DHCP and DNS for KFL's network with correct config, a redundancy
-    note, operations docs and a troubleshooting checklist, verified end to end. Portfolio piece
-    #18.
+  en: "Repository with design, generator with your own safety check, lab scripts, user-side tests for normal and failed states, measured lookup delay with a dead server, evidence of a caught bad deployment, and the corrected runbook."
 questions:
-  - id: critical
-    prompt: {en: "Why are DNS and DHCP so high-stakes?"}
-    guidance: {en: "When they fail, hosts can't get online or resolve names, so the whole network feels down — their reliability is critical."}
-  - id: redundancy
-    prompt: {en: "Why do these services need redundancy?"}
-    guidance: {en: "A single DNS/DHCP server is a single point of failure for the whole network; redundancy keeps addressing and naming working if one fails."}
-  - id: operate
-    prompt: {en: "What does operating these services well require?"}
-    guidance: {en: "Correct per-subnet config and reservations, plus documented procedures to add hosts/records and troubleshoot — so the team, not one person, can run them."}
+  - id: independent
+    prompt: {en: "What could still take both of your servers down together?"}
+    guidance: {en: "Same change, same power, same network, same bug."}
+  - id: delay
+    prompt: {en: "What did users feel when the first DNS server died, and what did you change?"}
+    guidance: {en: "Seconds of time-out; client options or anycast."}
+  - id: caught
+    prompt: {en: "At which step was the bad deployment caught, and why not earlier?"}
+    guidance: {en: "Real-answer test on one server; syntax was valid."}
+  - id: runbook
+    prompt: {en: "What did the other learner have to guess?"}
+    guidance: {en: "Specific gap and correction."}
 rubric:
   en:
-    - "DHCP and DNS delivered across the network (pools, zone, forwarding, reservations)"
-    - "Reliability/redundancy risk stated"
-    - "Operations documented (add host/record/reservation; troubleshoot)"
-    - "Troubleshooting checklist; configs and verification committed"
+    - "Configuration entirely generated, with a check that rejects a real mistake"
+    - "Clients at all sites served through relays"
+    - "Service survives the loss of each server, shown by tests"
+    - "Delay with a dead resolver measured and improved"
+    - "Rolling deployment practised, including going back"
+    - "Runbook tested by someone else and corrected"
 licence: CC-BY-SA-4.0

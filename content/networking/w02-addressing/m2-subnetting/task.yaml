@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Design a VLSM addressing plan: carve an address block into subnets sized for a set of real
-    needs (KFL departments), allocating largest-first with no overlaps and minimal waste,
-    documenting each subnet's network, usable range and broadcast, and verifying correctness.
+  en: "Allocate the Bo branch from one block by hand and with your own tool, handle a changed requirement, show why order matters, summarise networks correctly, and explain the overlap outage."
 deliverable:
-  en: >-
-    A committed, correct, efficient VLSM addressing plan with each subnet's
-    network/range/broadcast documented and verified for no overlaps. Portfolio piece #5.
+  en: "Two address plans for Bo (200 and 400 staff devices) with your hand working, the allocator with a growth option, the summarisation answers, and an incident explanation of the overlap."
 questions:
-  - id: vlsm
-    prompt: {en: "What is VLSM and why use it?"}
-    guidance: {en: "Variable-length subnet masking sizes each subnet to its need rather than making all equal — using address space efficiently instead of wastefully."}
-  - id: method
-    prompt: {en: "What's the method for allocating VLSM subnets?"}
-    guidance: {en: "Sort required subnets largest-first and give each the smallest block that fits, advancing so blocks don't overlap."}
-  - id: why
-    prompt: {en: "Why must the plan be exactly correct?"}
-    guidance: {en: "Overlaps and errors cause address conflicts and outages that are miserable to debug; addressing mistakes are costly and hard to spot."}
+  - id: align
+    prompt: {en: "Why can a /25 not start at .64?"}
+    guidance: {en: "No mask describes it; the network bits would differ within the subnet."}
+  - id: change
+    prompt: {en: "What moved when staff became 400 devices, and does the block still suffice?"}
+    guidance: {en: "Staff takes a /23; others move to 10.20.6.x onward; still fits."}
+  - id: hole
+    prompt: {en: "How many addresses were lost when you placed the smallest first?"}
+    guidance: {en: "Learner's own figure from the run."}
+  - id: overlap
+    prompt: {en: "Why did the overlap break both sites?"}
+    guidance: {en: "Routers have two claims for one prefix, and hosts treat remote addresses as local."}
 rubric:
   en:
-    - "Required subnet sizes allocated with VLSM, largest-first"
-    - "Each subnet's network, usable range and broadcast documented"
-    - "No overlaps; waste minimised and verified"
-    - "Growth note; addressing plan committed"
+    - "Both plans are aligned, do not overlap and fit in the block"
+    - "Growth option implemented and its effect discussed"
+    - "Smallest-first experiment recorded with numbers"
+    - "All three summaries correct, including the case with no exact summary"
+    - "Overlap explained for hosts and for the router"
 licence: CC-BY-SA-4.0

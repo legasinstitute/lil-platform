@@ -1,27 +1,27 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Build a segmented virtual network (VLAN-style) for KFL with multiple isolated department
-    segments, prove isolation (cross-segment traffic blocked by default), open and prove one
-    controlled permitted path, and document the design, rationale and tests.
+  en: "Design and build a two-switch network with staff, scanner, guest and management VLANs over one trunk, control what may cross between them, reproduce a trunk fault, and prove both what works and what is blocked."
 deliverable:
-  en: >-
-    A committed segmented virtual network with proven isolation and one controlled permitted
-    path, documented with rationale and tests. Portfolio piece #12.
+  en: "Design document with port map and VLAN table, your extended vlan-lab.sh with VLAN 99 and tests in both directions, tag evidence from the trunk, the trunk-fault analysis, and dated test results."
 questions:
-  - id: vlan
-    prompt: {en: "What do VLANs / segmentation achieve?"}
-    guidance: {en: "They isolate a network into separate domains for security and performance, so groups are separated even on shared infrastructure."}
-  - id: default
-    prompt: {en: "Why isolate by default and connect by exception?"}
-    guidance: {en: "It contains breaches and limits blast radius — a compromise in one segment can't reach others unless a path is explicitly, minimally allowed."}
-  - id: prove
-    prompt: {en: "Why prove both isolation and permitted paths?"}
-    guidance: {en: "Segmentation is only correct if the blocks actually block AND the allowed traffic actually flows; testing both proves the policy works as intended."}
+  - id: tag
+    prompt: {en: "What was different between the capture on the trunk and on the laptop?"}
+    guidance: {en: "4-byte 802.1Q tag with VLAN number; 102 against 98 bytes."}
+  - id: filter
+    prompt: {en: "What happened when you removed the filter, and what does that show?"}
+    guidance: {en: "Guests reached staff: VLANs separate, the router's policy decides."}
+  - id: fault
+    prompt: {en: "Which tests failed with VLAN 20 missing from one end, and why only those?"}
+    guidance: {en: "Scanner tests across switches; others unaffected."}
+  - id: deny
+    prompt: {en: "Why is default deny safer than your list of blocked networks?"}
+    guidance: {en: "New networks are protected without remembering to add a rule."}
 rubric:
   en:
-    - "Multiple isolated department segments built"
-    - "Isolation proven (cross-segment blocked by default)"
-    - "One controlled permitted path opened and proven"
-    - "Design, rationale and tests documented; build script committed"
+    - "Design matches the running configuration"
+    - "Tag shown and explained on the wire"
+    - "Management VLAN added with correct one-way access"
+    - "At least a third of the tests prove that something is blocked"
+    - "Trunk fault reproduced, explained and turned into a check"
+    - "Documentation would let another engineer rebuild it"
 licence: CC-BY-SA-4.0

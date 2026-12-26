@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Build the peeler."}
+  - {en: "Run it."}
+  - {en: "Prove you understand the offsets."}
+  - {en: "Capture your own frame."}
+  - {en: "Extend it."}
+  - {en: "Write the hand-over note."}
 seed_rules: []
 expected:
-  - "TCP/IP layers explained correctly"
-  - "Encapsulation traced down and up with named headers"
-  - "Analogy holds; diagram included"
-  - "Explainer committed"
+  - "Program correctly decodes the supplied frame and the learner's own TCP, UDP and ICMP frames"
+  - "Header length and total length fields are used rather than fixed numbers"
+  - "Overhead calculated from real frames"
+  - "The note separates what is proven at each layer, in language a technician can use"
+  - "Learner can explain any line of the program when asked"
 rubric:
-  - {criterion: "TCP/IP layers explained correctly", weight: 25}
-  - {criterion: "Encapsulation traced down and up with named headers", weight: 25}
-  - {criterion: "Analogy holds; diagram included", weight: 25}
-  - {criterion: "Explainer committed", weight: 25}
+  - {criterion: "Program correctly decodes the supplied frame and the learner's own TCP, UDP and ICMP frames", weight: 20}
+  - {criterion: "Header length and total length fields are used rather than fixed numbers", weight: 20}
+  - {criterion: "Overhead calculated from real frames", weight: 20}
+  - {criterion: "The note separates what is proven at each layer, in language a technician can use", weight: 20}
+  - {criterion: "Learner can explain any line of the program when asked", weight: 20}

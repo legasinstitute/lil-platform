@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Cloudflare — What is a subnet?", url: "https://www.cloudflare.com/learning/network-layer/what-is-a-subnet/", note: "Subnetting basics."}
-  - {title: "RFC 4632 — CIDR", url: "https://www.rfc-editor.org/rfc/rfc4632", note: "CIDR notation."}
-  - {title: "ipcalc", url: "https://gitlab.com/ipcalc/ipcalc", note: "Checking subnet maths."}
+  - {title: "RFC 4632: Classless Inter-domain Routing", url: "https://www.rfc-editor.org/rfc/rfc4632", note: "CIDR notation and aggregation."}
+  - {title: "RFC 1918: Private address allocation", url: "https://www.rfc-editor.org/rfc/rfc1918", note: "The private ranges."}
+  - {title: "RFC 3021: 31-bit prefixes on point-to-point links", url: "https://www.rfc-editor.org/rfc/rfc3021", note: "Why /31 works."}
+  - {title: "IANA IPv4 special-purpose address registry", url: "https://www.iana.org/assignments/iana-ipv4-special-registry/iana-ipv4-special-registry.xhtml", note: "Every reserved range."}

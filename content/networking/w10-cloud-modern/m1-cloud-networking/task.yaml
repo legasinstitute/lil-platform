@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Explain cloud networking building blocks (VPC, subnets, route tables, gateways, security
-    groups), map each to the on-prem concept it mirrors, and design a basic cloud network
-    (public/private subnets, routing, default-deny security groups).
+  en: "Translate your networking knowledge to the cloud, use a reachability analyser to repair faults and to count the walls in front of a database, extend the design to two zones, and write a safety check."
 deliverable:
-  en: >-
-    A committed basic cloud network design with each building block mapped to its on-prem
-    equivalent, plus an ease/risk note. Portfolio piece #28.
+  en: "Extended design.json with a second zone and tests, record of four faults with predicted and actual messages, analysis of how many changes the leak needs, lint_vpc.py with a design it rejects, and the gate list."
 questions:
-  - id: vpc
-    prompt: {en: "What is a VPC and what on-prem concept does it mirror?"}
-    guidance: {en: "A virtual private cloud — your private network in the cloud — mirroring an on-prem network, divided into subnets just the same."}
-  - id: map
-    prompt: {en: "How do cloud building blocks map to what you learned?"}
-    guidance: {en: "Subnets are subnets (addressing), route tables are routing, security groups/NACLs are firewalls (default-deny), gateways are internet/NAT — same ideas, software-defined."}
-  - id: sdn
-    prompt: {en: "What's the key difference in cloud networking?"}
-    guidance: {en: "It's software-defined and managed — configured via API/console, not cables — so it's fast to build but easy to misconfigure (e.g. an exposed security group)."}
+  - id: walls
+    prompt: {en: "How many separate mistakes were needed before the database was exposed?"}
+    guidance: {en: "Group, public address, route, ACL; counted by experiment."}
+  - id: gate
+    prompt: {en: "Which predicted message was wrong, and what did you learn?"}
+    guidance: {en: "Honest example."}
+  - id: zone
+    prompt: {en: "What happens to each layer when zone A is lost?"}
+    guidance: {en: "Working path in zone B; state of database considered."}
+  - id: cost
+    prompt: {en: "Which parts of your design cost money even with no users?"}
+    guidance: {en: "NAT gateway, public addresses, load balancer."}
 rubric:
   en:
-    - "Cloud building blocks explained (VPC/subnets/routes/gateways/security groups)"
-    - "Each mapped to its on-prem equivalent"
-    - "Basic cloud network designed (public/private, routing, default-deny)"
-    - "Ease/risk note; design committed"
+    - "Gates listed and explained correctly"
+    - "Faults predicted before running"
+    - "Second zone complete and tested"
+    - "Lint rejects real dangers and accepts the good design"
+    - "Defence in depth explained with evidence"
 licence: CC-BY-SA-4.0

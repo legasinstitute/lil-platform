@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The learner builds, tests and explains something real.
 brief:
-  en: >-
-    Write out a structured troubleshooting method (define, localise, hypothesise, test, verify)
-    and apply it to a network fault, showing your reasoning at each step and localising the
-    fault to a layer before fixing it.
+  en: "Diagnose at least ten faults on a network that breaks at random, recording theories and choosing tests that split them, then build a decision tree that separates all eight causes and hand over an unfinished case."
 deliverable:
-  en: >-
-    A committed troubleshooting method and a worked diagnosis applying it step by step, with the
-    fault localised to a layer before the fix. Portfolio piece #25.
+  en: "Healthy-state record, ten completed diagnosis tables with repairs, a decision tree of at most four tests with its measured average, the two-fault exercise, and a handover that another learner completed."
 questions:
-  - id: method
-    prompt: {en: "Why troubleshoot with a method rather than trying fixes?"}
-    guidance: {en: "A method localises the fault by reasoning and tests one change at a time, so you fix fast and don't create new problems by random changes."}
-  - id: localise
-    prompt: {en: "How does the layered model help localise a fault?"}
-    guidance: {en: "Symptoms map to layers (ping-by-IP works but by-name fails = DNS, not routing), so you narrow the search instead of checking everything."}
-  - id: whatchanged
-    prompt: {en: "Why is 'what changed?' such a powerful question?"}
-    guidance: {en: "Most faults follow a change; finding the recent change often points straight at the cause, far faster than exploring from scratch."}
+  - id: split
+    prompt: {en: "Which single test removed the most theories, and how many?"}
+    guidance: {en: "Fetch by address from the user's machine, or similar."}
+  - id: wrong
+    prompt: {en: "Describe one theory you held that was wrong, and the test that killed it."}
+    guidance: {en: "Honest example."}
+  - id: alike
+    prompt: {en: "Which faults looked identical at first, and what separated them?"}
+    guidance: {en: "Several give total failure; route, neighbour table, capture."}
+  - id: evidence
+    prompt: {en: "What would you save in 60 seconds before an urgent restart?"}
+    guidance: {en: "Addresses, routes, neighbours, sockets, logs."}
 rubric:
   en:
-    - "Structured method written (define/localise/hypothesise/test/verify)"
-    - "Applied to a fault with reasoning at each step"
-    - "Fault localised to a layer before fixing"
-    - "Method and worked diagnosis committed"
+    - "Ten cases solved with cause and evidence stated before the reveal"
+    - "Tests chosen for information, not habit"
+    - "Decision tree separates all eight and was measured"
+    - "Repairs confirmed by the user's action"
+    - "Record good enough for another person to continue"
 licence: CC-BY-SA-4.0

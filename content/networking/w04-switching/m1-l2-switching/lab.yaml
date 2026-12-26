@@ -1,17 +1,19 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Build the switch."}
+  - {en: "Watch learning happen."}
+  - {en: "Catch a flood."}
+  - {en: "Reproduce Makeni."}
+  - {en: "See a spoof, on your own lab only."}
+  - {en: "Write the runbook."}
 seed_rules: []
 expected:
-  - "MAC addresses and switch learning/forwarding explained"
-  - "Broadcast domains and ARP explained"
-  - "L2 switching correctly contrasted with L3 routing"
-  - "ARP example included; explainer committed"
+  - "All four switch behaviours demonstrated with evidence"
+  - "Duplicate address found by method, not by guess"
+  - "Spoofing performed only in the lab and matched with real controls"
+  - "Runbook has exact commands and the meaning of each answer"
 rubric:
-  - {criterion: "MAC addresses and switch learning/forwarding explained", weight: 25}
-  - {criterion: "Broadcast domains and ARP explained", weight: 25}
-  - {criterion: "L2 switching correctly contrasted with L3 routing", weight: 25}
-  - {criterion: "ARP example included; explainer committed", weight: 25}
+  - {criterion: "All four switch behaviours demonstrated with evidence", weight: 25}
+  - {criterion: "Duplicate address found by method, not by guess", weight: 25}
+  - {criterion: "Spoofing performed only in the lab and matched with real controls", weight: 25}
+  - {criterion: "Runbook has exact commands and the meaning of each answer", weight: 25}

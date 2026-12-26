@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Capture your own."}
+  - {en: "Annotate it."}
+  - {en: "Compare HTTP with HTTPS."}
+  - {en: "Read DNS."}
+  - {en: "Use the command line."}
+  - {en: "Write a timing tool."}
 seed_rules: []
 expected:
-  - "Live traffic captured with Wireshark"
-  - "TCP handshake, DNS and HTTP found via filters"
-  - "Each packet's layers read and tied to the model"
-  - "Annotated report committed"
+  - "Every packet of one connection explained"
+  - "Four gaps measured and interpreted correctly"
+  - "Plain and encrypted comparison is accurate"
+  - "Command-line tools used, and the script explained condition by condition"
+  - "Permission, minimisation and deletion addressed"
 rubric:
-  - {criterion: "Live traffic captured with Wireshark", weight: 25}
-  - {criterion: "TCP handshake, DNS and HTTP found via filters", weight: 25}
-  - {criterion: "Each packet's layers read and tied to the model", weight: 25}
-  - {criterion: "Annotated report committed", weight: 25}
+  - {criterion: "Every packet of one connection explained", weight: 20}
+  - {criterion: "Four gaps measured and interpreted correctly", weight: 20}
+  - {criterion: "Plain and encrypted comparison is accurate", weight: 20}
+  - {criterion: "Command-line tools used, and the script explained condition by condition", weight: 20}
+  - {criterion: "Permission, minimisation and deletion addressed", weight: 20}

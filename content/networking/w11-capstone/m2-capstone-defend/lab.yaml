@@ -1,17 +1,23 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Prepare the evidence pack."}
+  - {en: "Prepare ten hard questions."}
+  - {en: "Rehearse twice."}
+  - {en: "Defend it."}
+  - {en: "Write the reflection."}
+  - {en: "Plan the next twelve months."}
 seed_rules: []
 expected:
-  - "Presentation and summary cover design walkthrough, decisions, verification, limits, roadmap"
-  - "Pitched for a mixed technical-and-leadership audience"
-  - "Robust prepared answers (zone choices, a specific failure, biggest risk)"
-  - "Honest limits and self-critique included; delivered and committed"
+  - "Opening states result, proof and remaining risk in plain words"
+  - "Decisions defended with measurement, cost and limit"
+  - "Live demonstration of acceptance test and one failure"
+  - "Surprise fault diagnosed by method, spoken aloud"
+  - "Weaknesses named without being asked"
+  - "Reflection is specific; plan has dates and a first step taken"
 rubric:
-  - {criterion: "Presentation and summary cover design walkthrough, decisions, verification, limits, roadmap", weight: 25}
-  - {criterion: "Pitched for a mixed technical-and-leadership audience", weight: 25}
-  - {criterion: "Robust prepared answers (zone choices, a specific failure, biggest risk)", weight: 25}
-  - {criterion: "Honest limits and self-critique included; delivered and committed", weight: 25}
+  - {criterion: "Opening states result, proof and remaining risk in plain words", weight: 17}
+  - {criterion: "Decisions defended with measurement, cost and limit", weight: 17}
+  - {criterion: "Live demonstration of acceptance test and one failure", weight: 17}
+  - {criterion: "Surprise fault diagnosed by method, spoken aloud", weight: 17}
+  - {criterion: "Weaknesses named without being asked", weight: 16}
+  - {criterion: "Reflection is specific; plan has dates and a first step taken", weight: 16}

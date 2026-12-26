@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Build the model."}
+  - {en: "Improve it."}
+  - {en: "Read your own table."}
+  - {en: "Follow one packet."}
+  - {en: "Create the return-path fault."}
+  - {en: "Create a loop."}
 seed_rules: []
 expected:
-  - "Routing table read and explained (local/default/next-hop)"
-  - "Next-hop forwarding and longest-prefix match explained"
-  - "Packet traced across several networks hop by hop"
-  - "Explainer committed"
+  - "Predictions made before running the program"
+  - "Hop comparison supported by two simultaneous captures"
+  - "Return-path fault distinguished from a dead server"
+  - "Loop produced, recognised in traceroute and explained"
+  - "Own routing table explained line by line"
 rubric:
-  - {criterion: "Routing table read and explained (local/default/next-hop)", weight: 25}
-  - {criterion: "Next-hop forwarding and longest-prefix match explained", weight: 25}
-  - {criterion: "Packet traced across several networks hop by hop", weight: 25}
-  - {criterion: "Explainer committed", weight: 25}
+  - {criterion: "Predictions made before running the program", weight: 20}
+  - {criterion: "Hop comparison supported by two simultaneous captures", weight: 20}
+  - {criterion: "Return-path fault distinguished from a dead server", weight: 20}
+  - {criterion: "Loop produced, recognised in traceroute and explained", weight: 20}
+  - {criterion: "Own routing table explained line by line", weight: 20}

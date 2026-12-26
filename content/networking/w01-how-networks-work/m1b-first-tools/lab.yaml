@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Build the practice network."}
+  - {en: "Become the branch computer."}
+  - {en: "Walk the path by hand."}
+  - {en: "Make one hop slow to answer."}
+  - {en: "Add real delay and loss."}
+  - {en: "Now use the real internet."}
+  - {en: "Answer Bo."}
 seed_rules: []
 expected:
-  - "ping used to test reachability, latency and loss"
-  - "traceroute used to map and read the path"
-  - "Results interpreted correctly (healthy vs problem, and where)"
-  - "Report with raw output committed"
+  - "TTL demonstrated step by step with recorded output"
+  - "Silent hop and genuine loss both created and told apart"
+  - "Three real paths analysed with reference to distance"
+  - "Reply to Bo is correct, polite and gives the next two commands"
+  - "Loss figures based on an adequate sample"
 rubric:
-  - {criterion: "ping used to test reachability, latency and loss", weight: 25}
-  - {criterion: "traceroute used to map and read the path", weight: 25}
-  - {criterion: "Results interpreted correctly (healthy vs problem, and where)", weight: 25}
-  - {criterion: "Report with raw output committed", weight: 25}
+  - {criterion: "TTL demonstrated step by step with recorded output", weight: 20}
+  - {criterion: "Silent hop and genuine loss both created and told apart", weight: 20}
+  - {criterion: "Three real paths analysed with reference to distance", weight: 20}
+  - {criterion: "Reply to Bo is correct, polite and gives the next two commands", weight: 20}
+  - {criterion: "Loss figures based on an adequate sample", weight: 20}

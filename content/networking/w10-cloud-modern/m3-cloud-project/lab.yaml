@@ -1,17 +1,26 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Requirements."}
+  - {en: "Two candidate designs."}
+  - {en: "Choose."}
+  - {en: "Address plan."}
+  - {en: "Code."}
+  - {en: "Verify."}
+  - {en: "Hybrid connection."}
+  - {en: "Operations."}
+  - {en: "Design review."}
 seed_rules: []
 expected:
-  - "Secure scalable cloud network designed (VPC/subnets/routing/NAT)"
-  - "Load balancer for public tier; least-privilege security groups between tiers"
-  - "Private resources not publicly exposed; secure access path"
-  - "Design justified (security + scalability); on-prem comparison; committed"
+  - "Requirements expressed as numbers with assumptions"
+  - "Options compared on cost, failure, risk and effort"
+  - "Code validates, versions pinned, no secrets"
+  - "Half or more of the reachability tests prove a block"
+  - "Hybrid connection covers routes and DNS both ways"
+  - "Review handled openly and design improved"
 rubric:
-  - {criterion: "Secure scalable cloud network designed (VPC/subnets/routing/NAT)", weight: 25}
-  - {criterion: "Load balancer for public tier; least-privilege security groups between tiers", weight: 25}
-  - {criterion: "Private resources not publicly exposed; secure access path", weight: 25}
-  - {criterion: "Design justified (security + scalability); on-prem comparison; committed", weight: 25}
+  - {criterion: "Requirements expressed as numbers with assumptions", weight: 17}
+  - {criterion: "Options compared on cost, failure, risk and effort", weight: 17}
+  - {criterion: "Code validates, versions pinned, no secrets", weight: 17}
+  - {criterion: "Half or more of the reachability tests prove a block", weight: 17}
+  - {criterion: "Hybrid connection covers routes and DNS both ways", weight: 16}
+  - {criterion: "Review handled openly and design improved", weight: 16}

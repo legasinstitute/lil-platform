@@ -1,17 +1,25 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Design document first."}
+  - {en: "Extend the plan and generator."}
+  - {en: "Build it."}
+  - {en: "Test from the user's side."}
+  - {en: "Fail each server."}
+  - {en: "Practise a bad deployment."}
+  - {en: "Write the runbook."}
+  - {en: "Exchange runbooks."}
 seed_rules: []
 expected:
-  - "DHCP and DNS delivered across the network (pools, zone, forwarding, reservations)"
-  - "Reliability/redundancy risk stated"
-  - "Operations documented (add host/record/reservation; troubleshoot)"
-  - "Troubleshooting checklist; configs and verification committed"
+  - "Configuration entirely generated, with a check that rejects a real mistake"
+  - "Clients at all sites served through relays"
+  - "Service survives the loss of each server, shown by tests"
+  - "Delay with a dead resolver measured and improved"
+  - "Rolling deployment practised, including going back"
+  - "Runbook tested by someone else and corrected"
 rubric:
-  - {criterion: "DHCP and DNS delivered across the network (pools, zone, forwarding, reservations)", weight: 25}
-  - {criterion: "Reliability/redundancy risk stated", weight: 25}
-  - {criterion: "Operations documented (add host/record/reservation; troubleshoot)", weight: 25}
-  - {criterion: "Troubleshooting checklist; configs and verification committed", weight: 25}
+  - {criterion: "Configuration entirely generated, with a check that rejects a real mistake", weight: 17}
+  - {criterion: "Clients at all sites served through relays", weight: 17}
+  - {criterion: "Service survives the loss of each server, shown by tests", weight: 17}
+  - {criterion: "Delay with a dead resolver measured and improved", weight: 17}
+  - {criterion: "Rolling deployment practised, including going back", weight: 16}
+  - {criterion: "Runbook tested by someone else and corrected", weight: 16}

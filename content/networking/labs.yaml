@@ -1,0 +1,143 @@
+# Tests for the programs in this course's lessons. Run: python3 tools/test_labs.py networking   (Ubuntu 24.04, sudo)
+apt: [dnsmasq-base, busybox, wireguard-tools, traceroute, tcpdump, tshark, haproxy, frr, netcat-openbsd, bind9-dnsutils, nftables, iproute2, iputils-ping, curl]
+tests:
+  # Weeks 1 to 3
+  - {name: peel, run: "python3 peel.py", allow_fail: true, status: 0}
+  - {name: cidr, run: "python3 cidr.py 10.20.5.77/22 && python3 test_cidr.py", contains: ["1000 random addresses agree"]}
+  - {name: vlsm, run: "python3 vlsm.py 10.20.4.0/22 staff=200 warehouse=100 voice=50 servers=20 link=2", contains: ["10.20.4.0/24"]}
+  - name: address-plan
+    run: |
+      printf '%s\n' site,name,vlan,subnet,gateway,hosts_now,hosts_3y \
+        Freetown,staff,10,10.20.10.0/24,10.20.10.1,90,150 Freetown,guest,30,10.20.30.0/24,10.20.30.1,40,100 > plan.csv
+      python3 plan_check.py plan.csv 10.20.0.0/16
+      printf '%s\n' "files 02:00:00:00:00:f1 10.20.10.5" "printer 02:00:00:00:00:f2 10.20.10.6" > hosts.txt
+      for h in A B; do python3 render_services.py plan.csv hosts.txt $h > $h.conf; dnsmasq --test --conf-file=$h.conf; grep dhcp-range $h.conf; done
+      echo "again 02:00:00:00:00:f3 10.20.10.6" >> hosts.txt
+      python3 render_services.py plan.csv hosts.txt A > /dev/null && echo FAIL || echo "duplicate refused"
+    contains: ["syntax check OK", "duplicate refused"]
+  - name: path-and-collect
+    run: |
+      bash path-lab.sh up
+      sudo ip netns exec kfl-you traceroute -n -q1 10.20.2.20
+      sed 's/-c 100/-c 20/' collect.sh > c.sh; sudo ip netns exec kfl-you bash c.sh 1 1 10.20.2.20
+      sudo chown -R "$(id -u)" data; sed -i 's/,20$/,100/' data/received.csv; python3 summarise.py
+      bash path-lab.sh down
+    contains: ["10.20.0.2", "10.20.2.20"]
+  - name: tcp-against-udp
+    run: |
+      bash path-lab.sh up
+      sudo ip netns exec kfl-server python3 transport.py serve 10.20.2.20 >/dev/null 2>&1 &
+      sleep 1; sudo ip netns exec kfl-you python3 transport.py send 10.20.2.20
+      sudo tc -n kfl-core qdisc add dev dc root netem delay 10ms 8ms loss 10%
+      sudo tc -n kfl-server qdisc add dev eth0 root netem delay 10ms 8ms loss 10%
+      sudo tc -n kfl-server qdisc del dev eth0 root
+      for i in 1 2 3; do sudo ip netns exec kfl-you python3 transport.py send 10.20.2.20; done
+      sudo ip netns pids kfl-server | xargs sudo kill; bash path-lab.sh down
+    contains: ["TCP  sent 200  arrived 200  in order True"]
+  - name: three-captures
+    run: "bash faults.sh; for f in case-?.pcap; do echo $f; bash gaps.sh $f; done"
+    timeout: 120
+    contains: ["no answer to the connection attempt", "server ms"]
+  # Week 4
+  - name: switch
+    run: |
+      bash switch-lab.sh up; sudo ip netns exec kfl-pc1 ping -c1 10.20.1.12; sudo ip netns exec kfl-pc1 ip neigh
+      sudo ip netns exec kfl-pc1 ip neigh replace 10.20.1.99 lladdr 02:00:00:00:00:99 dev eth0
+      sudo ip netns exec kfl-pc3 timeout 4 tcpdump -Z root -n -c2 -i eth0 icmp 2>/dev/null & sleep 1
+      sudo ip netns exec kfl-pc1 ping -c3 -W1 10.20.1.99 >/dev/null; wait
+      sudo ip netns exec kfl-pc3 python3 gratuitous.py eth0 10.20.1.12; sleep 0.2
+      sudo ip netns exec kfl-pc1 ip neigh show 10.20.1.12; bash switch-lab.sh down
+    contains: ["10.20.1.11 > 10.20.1.99", "10.20.1.12 dev eth0 lladdr 02:00:00:00:00:03"]
+  - {name: two-offices, run: "bash first-net.sh up; bash first-net.sh down", contains: ["ok    cat -> 10.20.1.11"]}
+  - name: vlans
+    run: |
+      bash vlan-lab.sh up
+      sudo ip netns exec kfl-sw1 timeout 5 tcpdump -Z root -nn -e -c1 -i trunk icmp 2>/dev/null & sleep 1
+      sudo ip netns exec kfl-staff1 ping -c2 10.20.10.12 >/dev/null; wait
+      sudo ip netns exec kfl-r1 nft flush ruleset; sudo ip netns exec kfl-guest1 ping -c1 -W1 10.20.10.11 >/dev/null && echo "without the filter the guest reaches staff"
+      sudo ip netns exec kfl-sw2 bridge vlan del dev trunk vid 20
+      sudo ip netns exec kfl-scanner1 ping -c1 -W1 10.20.20.14 >/dev/null || echo "scanners cut"
+      sudo ip netns exec kfl-staff1 ping -c1 -W1 10.20.10.12 >/dev/null && echo "staff fine"; bash vlan-lab.sh down
+    contains: ["vlan 10", "without the filter the guest reaches staff", "scanners cut", "staff fine"]
+  # Week 5
+  - {name: longest-prefix, run: "python3 lpm.py 10.20.2.77", contains: ["USE   10.20.2.64/26"]}
+  - name: static-routes
+    run: |
+      bash routed-lab.sh up; sudo ip -n kfl-ftn route add 10.20.3.0/24 via 10.20.255.1 metric 100
+      sudo ip -n kfl-ken link set to-ftn down; sudo ip netns exec kfl-ftn ip route
+      sudo ip netns exec kfl-pc-ftn ping -c2 -W1 10.20.3.10 || echo "black hole"; bash routed-lab.sh down
+    contains: ["ok    pc-ken -> 10.20.2.10"]
+  - {name: ospf, run: "bash ospf-lab.sh up; sudo vtysh -N kfl-ftn -c 'show ip ospf neighbor'; bash ospf-lab.sh down", timeout: 120, contains: ["Kenema reachable again", "Full"]}
+  # Week 6
+  - name: dns-and-dhcp
+    run: |
+      bash services-lab.sh up; sudo ip netns exec kfl-pc1 python3 dnsq.py portal.kfl.example 10.20.1.2
+      sudo ip netns exec kfl-pc1 python3 dnsq.py nothere.kfl.example 10.20.1.2
+      echo "== after the repair"; sed 's|^address=/portal.*|host-record=portal.kfl.example,10.20.2.20|' services-lab.sh > fixed.sh
+      bash fixed.sh up | grep www; bash services-lab.sh down
+    contains: ["got 10.20.1.10/24", "NXDOMAIN", "portal.kfl.example. 10.20.2.20"]
+  # Week 7
+  - {name: firewall, run: "bash firewall-lab.sh up; bash firewall-lab.sh down", contains: ["a hacked web server cannot reach staff"]}
+  - name: rule-change-rolls-back
+    run: |
+      sudo ip netns add kfl-x; printf 'flush ruleset\ntable inet good { }\n' > good.nft; printf 'flush ruleset\ntable inet bad { }\n' > bad.nft
+      sudo ip netns exec kfl-x nft -f good.nft; sudo ip netns exec kfl-x bash safe-apply.sh bad.nft </dev/null; sudo ip netns exec kfl-x nft list ruleset
+      echo yes | sudo ip netns exec kfl-x bash safe-apply.sh bad.nft; sudo ip netns exec kfl-x nft list ruleset; sudo ip netns del kfl-x
+    contains: ["rolled back", "table inet good", "kept", "table inet bad"]
+  - name: matrix
+    run: |
+      python3 matrix2nft.py zones.csv matrix.csv > seg.nft && sudo nft -c -f seg.nft; python3 blast.py zones.csv matrix.csv
+      cp matrix.csv m2.csv; echo "staff,finance,tcp,any,," >> m2.csv; python3 matrix2nft.py zones.csv m2.csv || true
+    contains: ["'any port' is not least privilege", "warehouse  servers(443)"]
+  - name: prove-every-flow
+    run: |
+      bash prove.sh; sed -n '/^python3 - /,$p' prove.sh | sed '1i cd "$(dirname "$0")"' > testonly.sh
+      sudo ip netns exec kfl-fw nft insert rule inet seg forward iifname v20 oifname v50 accept
+      echo "== with a hole"; sudo bash testonly.sh | sed 's/^FAIL/found/'; bash prove.sh down
+    timeout: 120
+    contains: ["90 flows tested: 6 open, 84 blocked, 0 not as designed", "90 flows tested: 9 open, 81 blocked, 3 not as designed", "found warehouse finance 5432 is open"]
+  # Week 8
+  - {name: mtu, run: "python3 mtu.py", contains: ["1420"]}
+  - name: open-tunnel
+    run: |
+      bash routed-lab.sh up >/dev/null
+      sudo ip -n kfl-ftn tunnel add gre1 mode gre local 10.20.255.5 remote 10.20.255.4
+      sudo ip -n kfl-ken tunnel add gre1 mode gre local 10.20.255.4 remote 10.20.255.5
+      for s in ftn:1 ken:2; do sudo ip -n kfl-${s%:*} addr add 10.98.0.${s#*:}/30 dev gre1; sudo ip -n kfl-${s%:*} link set gre1 up; done
+      sudo ip netns exec kfl-ken timeout 5 nc -l 7001 >/dev/null & sudo ip netns exec kfl-ftn timeout 5 tcpdump -Z root -A -n -i to-ken ip proto gre 2>/dev/null > gre.txt & sleep 1
+      echo "salary list for December" | sudo ip netns exec kfl-ftn nc -w1 10.98.0.2 7001; wait; grep -a -o "salary list for December" gre.txt; bash routed-lab.sh down
+    contains: ["salary list for December"]
+  - name: wireguard-and-revoke
+    run: |
+      bash wg-lab.sh up; bash remote-access.sh policy; bash remote-access.sh test; bash remote-access.sh show; bash remote-access.sh revoke ama
+      sudo ip netns exec kfl-ama ping -c2 -W1 10.20.1.10 || echo "ama is out"; sudo ip netns exec kfl-pc-bo ping -c1 -W1 10.20.1.10; bash wg-lab.sh down
+    timeout: 90
+    contains: ["ama -> 443 open", "ama -> 22 closed", "ama is out", "1 received"]
+  # Week 9
+  - name: eight-faults
+    run: |
+      bash break.sh up; for i in 1 2 3 4 5 6 7 8; do echo "== $i"; bash break.sh break $i; bash break.sh test > r.txt || true; sed 's/^FAIL/bad /' r.txt; grep -q FAIL r.txt || echo "FAIL fault $i has no symptom"; done; bash break.sh down
+    timeout: 240
+  - name: baseline-and-alert
+    run: |
+      bash path-lab.sh up; sudo ip netns exec kfl-you python3 probe.py learn 10.20.2.20
+      sudo tc -n kfl-core qdisc add dev dc root netem delay 8ms 3ms loss 6%; sudo ip netns exec kfl-you python3 probe.py watch 10.20.2.20 || true; bash path-lab.sh down
+    contains: ["baseline saved", "ALERT"]
+  # Week 10
+  - name: cloud-reachability
+    run: |
+      python3 vpc.py design.json; python3 - <<'P'
+      import json, subprocess, sys
+      d = json.load(open("design.json")); d["groups"]["db"]["in"].append({"from": "0.0.0.0/0", "ports": [5432, 5432]})
+      d["tests"] = [{"from": "41.223.0.9", "to": "db1", "port": 5432, "want": "blocked"}]
+      json.dump(d, open("leak.json", "w")); sys.stdout.flush(); subprocess.run([sys.executable, "vpc.py", "leak.json"])
+      P
+    contains: ["has no path from the internet"]
+  - {name: load-balancer, run: "bash lb-lab.sh up; bash lb-lab.sh down", contains: ["10 web1; 10 web2; 10 web3;"]}
+  # Week 11
+  - name: acceptance
+    run: |
+      bash firewall-lab.sh up > /dev/null; printf '%s\n' name,address web,10.20.8.10 pc,10.20.1.10 > hosts.csv
+      printf '%s\n' from,to,proto,port,want,why pc,web,tcp,80,open,site pc,web,tcp,22,shut,admin web,pc,tcp,80,shut,inside > policy.csv
+      bash accept.sh; bash firewall-lab.sh down
+    contains: ["3 tests, 0 failed"]

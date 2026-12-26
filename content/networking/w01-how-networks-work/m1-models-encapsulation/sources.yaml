@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Kurose & Ross — Computer Networking (top-down)", url: "https://gaia.cs.umass.edu/kurose_ross/", note: "A standard networking text."}
-  - {title: "Cloudflare — What is the OSI model?", url: "https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/", note: "Layered models."}
-  - {title: "IETF RFC 1122 — Host requirements", url: "https://www.rfc-editor.org/rfc/rfc1122", note: "The TCP/IP model."}
+  - {title: "RFC 1122: Requirements for Internet Hosts", url: "https://www.rfc-editor.org/rfc/rfc1122", note: "The layers and what each must do."}
+  - {title: "RFC 791: Internet Protocol", url: "https://www.rfc-editor.org/rfc/rfc791", note: "The IPv4 header, field by field."}
+  - {title: "RFC 9293: Transmission Control Protocol", url: "https://www.rfc-editor.org/rfc/rfc9293", note: "The TCP header."}

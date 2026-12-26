@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Google SRE — Troubleshooting", url: "https://sre.google/sre-book/effective-troubleshooting/", note: "Methodical diagnosis."}
-  - {title: "Wireshark", url: "https://www.wireshark.org/docs/", note: "Evidence capture."}
-  - {title: "Linux networking tools", url: "https://man7.org/linux/man-pages/", note: "ping/traceroute/dig/ip."}
+  - {title: "Google SRE Book: Postmortem Culture", url: "https://sre.google/sre-book/postmortem-culture/", note: "Learning from failure."}
+  - {title: "Google SRE Book: Managing Incidents", url: "https://sre.google/sre-book/managing-incidents/", note: "Roles and communication."}
+  - {title: "Cook, How Complex Systems Fail", url: "https://how.complexsystems.fail/", note: "A short classic."}
+  - {title: "Principles of Chaos Engineering", url: "https://principlesofchaos.org/", note: "Failure on purpose."}

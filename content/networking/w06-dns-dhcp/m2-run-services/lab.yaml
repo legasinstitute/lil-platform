@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Install the parts."}
+  - {en: "Build it."}
+  - {en: "Fix www."}
+  - {en: "Watch the four messages."}
+  - {en: "Run out of addresses."}
+  - {en: "Plant a rogue."}
+  - {en: "Answer the security question."}
 seed_rules: []
 expected:
-  - "DHCP server configured with pool and options"
-  - "Internal DNS server configured"
-  - "Client with no static config gets address + resolves internal names (proven)"
-  - "DHCP reservation set; configs and verification committed"
+  - "Every configuration line explained"
+  - "Alias fixed and protected by an automatic test"
+  - "Exhaustion and rogue behaviour reproduced and interpreted"
+  - "who-had.sh gives the correct answer for a past time"
+  - "Policy addresses retention, access and privacy"
 rubric:
-  - {criterion: "DHCP server configured with pool and options", weight: 25}
-  - {criterion: "Internal DNS server configured", weight: 25}
-  - {criterion: "Client with no static config gets address + resolves internal names (proven)", weight: 25}
-  - {criterion: "DHCP reservation set; configs and verification committed", weight: 25}
+  - {criterion: "Every configuration line explained", weight: 20}
+  - {criterion: "Alias fixed and protected by an automatic test", weight: 20}
+  - {criterion: "Exhaustion and rogue behaviour reproduced and interpreted", weight: 20}
+  - {criterion: "who-had.sh gives the correct answer for a past time", weight: 20}
+  - {criterion: "Policy addresses retention, access and privacy", weight: 20}
