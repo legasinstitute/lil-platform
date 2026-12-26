@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Product discovery", url: "https://www.atlassian.com/agile/product-management/product-discovery", note: "Discovery."}
+  - {title: "Product Talk: Product discovery", url: "https://www.producttalk.org/product-discovery/", note: "Discovery."}
   - {title: "Problem before solution", url: "https://www.svpg.com/product-discovery/", note: "Discovery mindset."}
-  - {title: "Validation", url: "https://www.atlassian.com/agile/product-management/experiments", note: "Validating assumptions."}
+  - {title: "Atlassian: Growth experiments template", url: "https://www.atlassian.com/software/jira/templates/growth-experiments", note: "Validating assumptions."}

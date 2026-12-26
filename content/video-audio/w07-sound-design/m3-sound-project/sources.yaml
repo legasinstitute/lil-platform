@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Sound design + mix", url: "https://www.studiobinder.com/blog/what-is-sound-design/", note: "Finishing sound."}
-  - {title: "Audio post workflow", url: "https://www.studiobinder.com/blog/audio-mixing-film/", note: "Audio post."}
+  - {title: "StudioBinder: Sound editing vs sound mixing", url: "https://www.studiobinder.com/blog/sound-editing-vs-sound-mixing/", note: "Audio post."}
   - {title: "Legal music/SFX", url: "https://freemusicarchive.org/", note: "Sourcing audio."}

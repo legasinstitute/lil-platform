@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "NN/g — information architecture", url: "https://www.nngroup.com/articles/information-architecture-study-guide/", note: "IA basics."}
+  - {title: "NN/g: Information architecture vs. sitemaps", url: "https://www.nngroup.com/articles/information-architecture-sitemaps/", note: "IA basics."}
   - {title: "Card sorting", url: "https://www.nngroup.com/articles/card-sorting-definition/", note: "Validating structure."}
   - {title: "Navigation design", url: "https://www.nngroup.com/articles/navigation-cognitive-strain/", note: "Navigation."}

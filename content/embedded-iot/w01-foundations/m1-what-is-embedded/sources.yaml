@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "MicroPython documentation", url: "https://docs.micropython.org/", note: "Embedded programming (MicroPython)."}
   - {title: "Wokwi — online embedded simulator", url: "https://docs.wokwi.com/", note: "Simulating microcontrollers."}
-  - {title: "Microcontroller basics (overview)", url: "https://learn.sparkfun.com/tutorials/what-is-a-microcontroller", note: "What a microcontroller is."}
+  - {title: "Wikipedia: Microcontroller", url: "https://en.wikipedia.org/wiki/Microcontroller", note: "What a microcontroller is."}

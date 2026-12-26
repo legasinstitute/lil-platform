@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Visual asset systems", url: "https://www.canva.com/learn/brand-identity/", note: "Cohesive assets."}
-  - {title: "Consistent visual language", url: "https://www.smashingmagazine.com/2016/10/svg-icon-systems/", note: "One voice."}
-  - {title: "Custom vs stock", url: "https://99designs.com/blog/tips/custom-illustration/", note: "Distinctiveness."}
+  - {title: "Wikipedia: Icon (computing)", url: "https://en.wikipedia.org/wiki/Icon_(computing)", note: "One voice."}
+  - {title: "99designs: What is stock imagery?", url: "https://99designs.com/blog/tips/stock-imagery/", note: "Distinctiveness."}

@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Titles/lower-thirds", url: "https://www.studiobinder.com/blog/lower-thirds/", note: "Titles and text."}
+  - {title: "StudioBinder: What is a lower third?", url: "https://www.studiobinder.com/blog/what-is-a-lower-third/", note: "Titles and text."}
   - {title: "Motion graphics", url: "https://www.studiobinder.com/blog/what-is-motion-graphics/", note: "Motion graphics."}
-  - {title: "Readable captions", url: "https://www.nngroup.com/articles/video-captions/", note: "Legible text."}
+  - {title: "W3C WAI: Captions/subtitles", url: "https://www.w3.org/WAI/media/av/captions/", note: "Legible text."}

@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Project charter", url: "https://www.atlassian.com/work-management/project-management/project-charter", note: "Framing an initiative."}
+  - {title: "Atlassian: Project charter guide", url: "https://www.atlassian.com/work-management/project-management/project-planning/project-charter", note: "Framing an initiative."}
   - {title: "Product initiative", url: "https://www.atlassian.com/agile/product-management", note: "Product framing."}
   - {title: "Defining success", url: "https://www.atlassian.com/work-management/project-management/project-scope", note: "Scope and success."}

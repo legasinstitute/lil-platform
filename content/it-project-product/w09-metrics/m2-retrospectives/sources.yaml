@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Retrospectives", url: "https://www.atlassian.com/team-playbook/plays/retrospective", note: "Running retros."}
-  - {title: "Continuous improvement", url: "https://www.atlassian.com/agile/project-management/kaizen", note: "Improving continuously."}
+  - {title: "Atlassian: Continuous improvement process", url: "https://www.atlassian.com/agile/project-management/continuous-improvement", note: "Improving continuously."}
   - {title: "Blameless culture", url: "https://www.atlassian.com/incident-management/postmortem/blameless", note: "Safe reflection."}

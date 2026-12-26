@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Leading delivery", url: "https://www.atlassian.com/work-management/project-management/project-manager", note: "Leading well."}
   - {title: "Enabling teams", url: "https://www.atlassian.com/team-playbook", note: "Facilitation/enabling."}
-  - {title: "Value, sustainably", url: "https://www.svpg.com/outcome-over-output/", note: "Value and sustainability."}
+  - {title: "SVPG: Outcomes over output (podcast)", url: "https://www.svpg.com/podcasts/outcomes-over-output-the-future-of-product-management/", note: "Value and sustainability."}

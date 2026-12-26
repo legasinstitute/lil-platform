@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Customer journey mapping", url: "https://blog.hubspot.com/service/customer-journey-map", note: "Journey mapping."}
-  - {title: "Integrated / omnichannel marketing", url: "https://blog.hubspot.com/marketing/omni-channel-marketing", note: "Integration."}
-  - {title: "Full-funnel marketing", url: "https://blog.hubspot.com/marketing/marketing-funnel", note: "Funnel integration."}
+  - {title: "HubSpot: What is omnichannel?", url: "https://blog.hubspot.com/service/omni-channel-experience", note: "Integration."}
+  - {title: "HubSpot: Conversion funnels and the customer journey", url: "https://blog.hubspot.com/marketing/conversion-funnel", note: "Funnel integration."}

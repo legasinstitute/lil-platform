@@ -1,6 +1,5 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Why audio matters", url: "https://www.studiobinder.com/blog/best-microphone-for-filmmaking/", note: "Sound is half."}
-  - {title: "Microphones/placement", url: "https://www.studiobinder.com/blog/types-of-microphones/", note: "Mics and placement."}
-  - {title: "Clean recording", url: "https://www.studiobinder.com/blog/how-to-record-good-audio/", note: "Recording clean audio."}
+  - {title: "StudioBinder: Guide to sound recording", url: "https://www.studiobinder.com/blog/sound-recording/", note: "Sound is half."}
+  - {title: "StudioBinder: DSLR microphones: shotgun, lav and more", url: "https://www.studiobinder.com/blog/best-dslr-microphone-for-video/", note: "Mics and placement."}

@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Task-oriented docs", url: "https://diataxis.fr/how-to-guides/", note: "Task orientation."}
-  - {title: "Anticipating the reader", url: "https://developers.google.com/tech-writing/two/callouts", note: "Warnings and anticipation."}
+  - {title: "Google: Self-editing (Technical Writing Two)", url: "https://developers.google.com/tech-writing/two/editing", note: "Warnings and anticipation."}
   - {title: "Troubleshooting docs", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Handling errors."}

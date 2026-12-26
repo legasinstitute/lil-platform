@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "itch.io — Creators", url: "https://itch.io/docs/creators/", note: "Publishing to a bar."}
+  - {title: "itch.io: Getting started for creators", url: "https://itch.io/docs/creators/getting-started", note: "Publishing to a bar."}
   - {title: "Godot — Exporting", url: "https://docs.godotengine.org/en/stable/tutorials/export/", note: "Stable builds."}
   - {title: "GDC — Postmortems", url: "https://www.gdcvault.com/", note: "Learning from shipping."}

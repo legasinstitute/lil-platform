@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "WCAG overview", url: "https://www.w3.org/WAI/standards-guidelines/wcag/", note: "WCAG."}
-  - {title: "NN/g — accessibility", url: "https://www.nngroup.com/articles/accessibility-usability-sides-same-coin/", note: "Accessibility and usability."}
+  - {title: "NN/g: Keyboard-only navigation for improved accessibility", url: "https://www.nngroup.com/articles/keyboard-accessibility/", note: "Accessibility and usability."}
   - {title: "Colour contrast", url: "https://webaim.org/articles/contrast/", note: "Contrast."}

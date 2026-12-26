@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Simple video project", url: "https://www.studiobinder.com/blog/video-production-process/", note: "Whole process."}
-  - {title: "Shooting on a phone", url: "https://www.studiobinder.com/blog/how-to-shoot-video-on-iphone/", note: "Phone capture."}
+  - {title: "StudioBinder: Pre-production process explained", url: "https://www.studiobinder.com/blog/the-complete-pre-production-process/", note: "Whole process."}
+  - {title: "StudioBinder: How to make a movie on iPhone", url: "https://www.studiobinder.com/blog/how-to-make-a-movie-on-iphone/", note: "Phone capture."}
   - {title: "Kdenlive editing", url: "https://docs.kdenlive.org/en/getting_started.html", note: "Editing a piece."}

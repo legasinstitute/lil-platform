@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Writing for the web", url: "https://www.nngroup.com/articles/how-users-read-on-the-web/", note: "Scannable content."}
   - {title: "Headlines", url: "https://blog.hubspot.com/marketing/a-simple-formula-for-writing-kick-ass-titles-ht", note: "Headlines."}
-  - {title: "Content formats", url: "https://blog.hubspot.com/marketing/content-marketing-formats", note: "Formats."}
+  - {title: "HubSpot: Blog format examples", url: "https://blog.hubspot.com/marketing/blog-format-examples", note: "Formats."}

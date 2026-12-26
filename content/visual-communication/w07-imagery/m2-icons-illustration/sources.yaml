@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Icon design", url: "https://www.canva.com/learn/icon-design/", note: "Designing icons."}
-  - {title: "Icon consistency", url: "https://www.smashingmagazine.com/2016/10/svg-icon-systems/", note: "Consistent sets."}
+  - {title: "Wikipedia: Icon (computing)", url: "https://en.wikipedia.org/wiki/Icon_(computing)", note: "Consistent sets."}
   - {title: "Vector illustration (Inkscape)", url: "https://inkscape.org/learn/tutorials/", note: "Illustration."}
