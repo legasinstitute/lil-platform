@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Google DORA / Accelerate", url: "https://dora.dev/", note: "What elite delivery looks like."}
   - {title: "AWS Well-Architected Framework", url: "https://aws.amazon.com/architecture/well-architected/", note: "Operating to standard."}
-  - {title: "Google SRE Workbook", url: "https://sre.google/workbook/", note: "Reliability and operations."}
+  - {title: "Google SRE Workbook", url: "https://sre.google/workbook/table-of-contents/", note: "Reliability and operations."}

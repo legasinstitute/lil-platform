@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "OWASP — Threat Modeling + Proactive Controls", url: "https://owasp.org/www-project-proactive-controls/", note: "Designing security in."}
   - {title: "Microsoft — Security Development Lifecycle", url: "https://www.microsoft.com/en-us/securityengineering/sdl", note: "Secure design in SDLC."}
-  - {title: "OWASP ASVS", url: "https://owasp.org/www-project-application-security-verification-standard/", note: "Security requirements to design to."}
+  - {title: "OWASP ASVS", url: "https://asvs.owasp.org/", note: "Security requirements to design to."}

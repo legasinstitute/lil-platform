@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Google SRE Book — Being on-call", url: "https://sre.google/sre-book/being-on-call/", note: "On-call practice."}
   - {title: "Atlassian: DevOps runbook template", url: "https://www.atlassian.com/software/confluence/templates/devops-runbook", note: "Writing runbooks."}
-  - {title: "Google SRE Workbook", url: "https://sre.google/workbook/", note: "Operational docs."}
+  - {title: "Google SRE Workbook", url: "https://sre.google/workbook/table-of-contents/", note: "Operational docs."}

@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Modern Treasury — Ledgers", url: "https://www.moderntreasury.com/journal", note: "Wallet/ledger systems."}
   - {title: "Martin Fowler — Accounting patterns", url: "https://martinfowler.com/eaaDev/AccountingNarrative.html", note: "Accounts and balances."}
-  - {title: "Stripe — Balance and ledger concepts", url: "https://stripe.com/docs", note: "Financial feature design."}
+  - {title: "Stripe — Balance and ledger concepts", url: "https://docs.stripe.com/", note: "Financial feature design."}
