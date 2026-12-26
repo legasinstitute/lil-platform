@@ -962,3 +962,47 @@ class ConsoleGradingTests(TestCase):
     def test_tutor_role_includes_learners_edit(self):
         from access.models import Role
         self.assertIn("learners.edit", Role.objects.get(name="Tutor").permissions)
+
+
+class PageHealthTests(TestCase):
+    """Every link a person is shown opens for that person, and nothing relies on code the security policy blocks."""
+
+    def sign_in(self, email="v@x.com", **kw):
+        u, p = make_person(email=email, **kw)
+        self.client.force_login(u, backend="django.contrib.auth.backends.ModelBackend")
+        return p
+
+    def test_each_single_permission_shows_only_links_that_open(self):
+        from access.context import NAV
+        p = self.sign_in()
+        for perm, url, label, _ in NAV:
+            p.grants.all().delete()
+            Grant.objects.create(person=p, permission=perm)
+            html = self.client.get("/").content.decode()
+            links = {h for h in __import__("re").findall(r'href="(/[^"#]*)"', html) if not h.startswith("/static/")}
+            self.assertGreater(len(links), 1, perm)
+            for h in links:
+                self.assertEqual(self.client.get(h).status_code, 200, f"{perm} shows {h}")
+
+    def test_no_permissions_says_so(self):
+        self.sign_in()
+        self.assertContains(self.client.get("/"), "you have no permissions yet")
+
+    def test_no_inline_code_or_styles_in_templates(self):
+        import re
+        from pathlib import Path
+        for f in Path(__file__).parent.glob("templates/**/*.html"):
+            self.assertIsNone(re.search(r"\son[a-z]+=|\sstyle=|<style|<script(?![^>]*\ssrc=)", f.read_text()), f.name)
+
+    def test_error_pages(self):
+        r = self.client.get("/no-such-page/")
+        self.assertContains(r, "Page not found", status_code=404)
+        from django.test import Client
+        self.assertContains(Client(enforce_csrf_checks=True).post("/logout/"), "Please send that again", status_code=403)
+        from django.template.loader import render_to_string
+        self.assertIn("Something went wrong on our side", render_to_string("500.html"))
+
+    def test_audit_ip_cannot_be_written_by_the_visitor(self):
+        self.sign_in(owner=True)
+        self.client.get("/people/", HTTP_X_FORWARDED_FOR="6.6.6.6", HTTP_CF_CONNECTING_IP="192.0.2.7")
+        self.assertEqual(AuditEntry.objects.order_by("-seq").first().ip, "192.0.2.7")

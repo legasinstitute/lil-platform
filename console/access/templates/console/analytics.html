@@ -5,25 +5,25 @@
 {% if offline %}<p class="lead">The live link to the learning system is not reachable right now.</p>
 {% else %}
 <div class="cards">
-  <div class="card"><h3>Learners</h3><p class="big">{{ totals.learners }}</p><p class="meta">{{ totals.onboarded }} onboarded</p></div>
-  <div class="card"><h3>Enrolments</h3><p class="big">{{ totals.enrolments }}</p></div>
-  <div class="card"><h3>Completions</h3><p class="big">{{ totals.completions }}</p></div>
-  <div class="card"><h3>Certificates</h3><p class="big">{{ totals.certificates }}</p></div>
+  <div class="card"><h2>Learners</h2><p class="big">{{ totals.learners }}</p><p class="meta">{{ totals.onboarded }} onboarded</p></div>
+  <div class="card"><h2>Enrolments</h2><p class="big">{{ totals.enrolments }}</p></div>
+  <div class="card"><h2>Completions</h2><p class="big">{{ totals.completions }}</p></div>
+  <div class="card"><h2>Certificates</h2><p class="big">{{ totals.certificates }}</p></div>
 </div>
 
 <h2>Enrolment by course</h2>
-<table class="data"><thead><tr><th>Course</th><th>Enrolled</th><th>Complete</th><th></th></tr></thead><tbody>
+<table class="data"><thead><tr><th>Course</th><th>Enrolled</th><th>Complete</th><th><span class="sr">Bar</span></th></tr></thead><tbody>
 {% for c in courses %}<tr>
   <td>{{ c.course }}</td><td class="meta">{{ c.enrolled }}</td><td class="meta">{{ c.complete }} ({{ c.done_pct }}%)</td>
-  <td style="width:40%"><span style="display:inline-block;height:12px;width:{{ c.pct }}%;background:var(--teal,#0b7a75);border-radius:3px"></span></td>
+  <td class="barcell"><progress max="100" value="{{ c.pct }}" aria-hidden="true"></progress></td>
 </tr>{% empty %}<tr><td colspan="4" class="meta">No enrolments yet.</td></tr>{% endfor %}
 </tbody></table>
 
 <h2>Sign-ups by month</h2>
-<table class="data"><thead><tr><th>Month</th><th>New learners</th><th></th></tr></thead><tbody>
+<table class="data"><thead><tr><th>Month</th><th>New learners</th><th><span class="sr">Bar</span></th></tr></thead><tbody>
 {% for s in signups %}<tr>
   <td>{{ s.month }}</td><td class="meta">{{ s.n }}</td>
-  <td style="width:40%"><span style="display:inline-block;height:12px;width:{{ s.pct }}%;background:var(--coral,#e07a5f);border-radius:3px"></span></td>
+  <td class="barcell"><progress max="100" value="{{ s.pct }}" aria-hidden="true"></progress></td>
 </tr>{% empty %}<tr><td colspan="3" class="meta">No sign-ups yet.</td></tr>{% endfor %}
 </tbody></table>
 

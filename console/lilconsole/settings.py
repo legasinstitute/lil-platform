@@ -155,3 +155,11 @@ CATALOGUE_PATH = env("CONSOLE_CATALOGUE", "/app/catalogue.yaml")
 USE_TZ = True
 TIME_ZONE = "UTC"
 LANGUAGE_CODE = "en"
+
+# Without this Django keeps server errors to itself when DEBUG is off, and a failure leaves no trace.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"console": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["console"], "level": "WARNING"},
+}

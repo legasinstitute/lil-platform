@@ -13,16 +13,16 @@
   {% for c in t.covers %}<tr>
     <td>{{ c.scope }}: {{ c.scope_id }}</td>
     <td class="meta">{% if c.guide_kind %}{{ c.guide_kind }}{% if c.guide_url %} — <a href="{{ c.guide_url }}">link</a>{% endif %}{% else %}—{% endif %}</td>
-    {% if may_manage %}<td><form method="post" action="{% url 'tutor_unassign' c.id %}" onsubmit="return confirm('Remove this assignment?')">{% csrf_token %}<button class="btn ghost small">Remove</button></form></td>{% endif %}
+    {% if may_manage %}<td><form method="post" action="{% url 'tutor_unassign' c.id %}" data-confirm="Remove this assignment?">{% csrf_token %}<button class="btn ghost small">Remove</button></form></td>{% endif %}
   </tr>{% empty %}<tr><td colspan="3" class="meta">No courses assigned.</td></tr>{% endfor %}
   </tbody></table>
   {% if may_manage %}
   <form method="post" action="{% url 'tutor_assign' %}" class="row">{% csrf_token %}
     <input type="hidden" name="tutor_id" value="{{ t.id }}">
-    <select name="scope"><option value="course">course</option><option value="path">path</option></select>
-    <input name="scope_id" placeholder="course or path id" list="tids" required>
-    <select name="guide_kind">{% for k,label in guide_kinds %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
-    <input name="guide_url" placeholder="Guide URL (Jitsi or video)">
+    <select name="scope" aria-label="Course or path"><option value="course">course</option><option value="path">path</option></select>
+    <input name="scope_id" aria-label="Course or path id" placeholder="course or path id" list="tids" required>
+    <select name="guide_kind" aria-label="Kind of guide">{% for k,label in guide_kinds %}<option value="{{ k }}">{{ label }}</option>{% endfor %}</select>
+    <input name="guide_url" type="url" aria-label="Guide address" placeholder="Guide URL (Jitsi or video)">
     <button class="btn ghost small">Assign</button>
   </form>{% endif %}
 </div>

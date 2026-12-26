@@ -13,8 +13,8 @@
   <td class="meta">{% if e.has_recording %}Yes{% else %}—{% endif %}</td>
   {% if may_manage or may_broadcast %}<td class="row">
     {% if may_manage %}<a class="btn ghost small" href="{% url 'event_edit' e.id %}">Edit</a>
-      {% if not e.cancelled %}<form method="post" action="{% url 'event_cancel' e.id %}" onsubmit="return confirm('Cancel this event?')">{% csrf_token %}<button class="btn ghost small">Cancel</button></form>{% endif %}{% endif %}
-    {% if may_broadcast and not e.cancelled %}<form method="post" action="{% url 'event_broadcast' e.id %}" onsubmit="return confirm('Email this event to its learners?')">{% csrf_token %}<button class="btn ghost small">Broadcast</button></form>{% endif %}
+      {% if not e.cancelled %}<form method="post" action="{% url 'event_cancel' e.id %}" data-confirm="Cancel this event?">{% csrf_token %}<button class="btn ghost small">Cancel</button></form>{% endif %}{% endif %}
+    {% if may_broadcast and not e.cancelled %}<form method="post" action="{% url 'event_broadcast' e.id %}" data-confirm="Email this event to its learners?">{% csrf_token %}<button class="btn ghost small">Broadcast</button></form>{% endif %}
   </td>{% endif %}
 </tr>{% empty %}<tr><td colspan="7" class="meta">No events.</td></tr>{% endfor %}
 </tbody></table>

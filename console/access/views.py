@@ -12,8 +12,8 @@ from .models import AuditEntry, ChangeRecord, ConsoleSetting, Grant, Person, Rol
 
 
 def _ip(request):
-    xff = request.META.get("HTTP_X_FORWARDED_FOR", "")
-    return xff.split(",")[0].strip() if xff else request.META.get("REMOTE_ADDR")
+    # Cloudflare sets CF-Connecting-IP itself. The first X-Forwarded-For entry can be written by the visitor, so it is not used.
+    return request.META.get("HTTP_CF_CONNECTING_IP") or request.META.get("REMOTE_ADDR")
 
 
 def healthz(request):
@@ -58,8 +58,6 @@ def login_required_person(view):
 @login_required_person
 def dashboard(request):
     p = request.person
-    areas = perms.allowed_areas(p)
-    cards = [{"area": a, "label": catalogue.area_label(a)} for a, _ in catalogue.AREAS if a in areas]
     unresolved = ChangeRecord.objects.filter(status__in=["failed", "pending"]).count() \
         if perms.has_perm(p, "console.settings.edit") or p.is_owner else 0
     overview, overview_offline = None, False
@@ -68,7 +66,7 @@ def dashboard(request):
             overview = portal_client.overview()
         except portal_client.PortalUnavailable:
             overview_offline = True
-    return render(request, "console/dashboard.html", {"cards": cards, "unresolved": unresolved,
+    return render(request, "console/dashboard.html", {"unresolved": unresolved,
         "overview": overview, "overview_offline": overview_offline})
 
 

@@ -6,24 +6,17 @@
 {% if unresolved %}<p class="flash error"><a href="{% url 'queue' %}">{{ unresolved }} change(s) need attention in the action queue.</a></p>{% endif %}
 {% if overview %}
 <div class="cards overview">
-  <a class="card" href="{% url 'learners' %}"><h3>Learners</h3><p class="big">{{ overview.learners }}</p><p class="meta">{{ overview.onboarded }} onboarded</p></a>
-  <div class="card"><h3>Enrolments</h3><p class="big">{{ overview.enrolments }}</p><p class="meta">{{ overview.completions }} complete</p></div>
-  <div class="card"><h3>Certificates</h3><p class="big">{{ overview.certificates }}</p></div>
-  <a class="card" href="{% url 'cohorts' %}"><h3>Cohorts</h3><p class="big">{{ overview.cohorts }}</p></a>
-  <a class="card" href="{% url 'tutors' %}"><h3>Tutors</h3><p class="big">{{ overview.tutors }}</p></a>
-  <a class="card" href="{% url 'events' %}"><h3>Upcoming events</h3><p class="big">{{ overview.events_upcoming }}</p></a>
+  <div class="card"><h2>Learners</h2><p class="big">{{ overview.learners }}</p><p class="meta">{{ overview.onboarded }} onboarded</p></div>
+  <div class="card"><h2>Enrolments</h2><p class="big">{{ overview.enrolments }}</p><p class="meta">{{ overview.completions }} complete</p></div>
+  <div class="card"><h2>Certificates</h2><p class="big">{{ overview.certificates }}</p></div>
+  <div class="card"><h2>Cohorts</h2><p class="big">{{ overview.cohorts }}</p></div>
+  <div class="card"><h2>Tutors</h2><p class="big">{{ overview.tutors }}</p></div>
+  <div class="card"><h2>Upcoming events</h2><p class="big">{{ overview.events_upcoming }}</p></div>
 </div>
 {% elif overview_offline %}<p class="flash">Live learning-system figures are offline right now.</p>{% endif %}
+{% if nav_items %}
 <div class="grid">
-  {% for c in cards %}<article class="card"><h2>{{ c.label }}</h2>
-  {% if c.area == 'people' %}<p><a class="btn ghost small" href="{% url 'people' %}">Open people</a></p>
-  {% elif c.area == 'audit' %}<p><a class="btn ghost small" href="{% url 'audit' %}">Open audit log</a></p>
-  {% elif c.area == 'academics' %}<p><a class="btn ghost small" href="{% url 'academics' %}">Open academics</a></p>
-  {% elif c.area == 'learners' %}<p><a class="btn ghost small" href="{% url 'learners' %}">Open learners</a></p>
-  {% elif c.area == 'tutors' %}<p><a class="btn ghost small" href="{% url 'tutors' %}">Open tutors</a></p>
-  {% elif c.area == 'cohorts' %}<p><a class="btn ghost small" href="{% url 'cohorts' %}">Open cohorts</a></p>
-  {% elif c.area == 'events' %}<p><a class="btn ghost small" href="{% url 'events' %}">Open events</a></p>
-  {% else %}<p class="meta">Available in a later increment.</p>{% endif %}
-  </article>{% endfor %}
+  {% for i in nav_items %}<article class="card"><h2><a href="{% url i.url %}">{{ i.label }}</a></h2><p class="meta">{{ i.about }}</p></article>{% endfor %}
 </div>
+{% else %}<p class="note">You are signed in, but you have no permissions yet. Ask an Owner to give you a role.</p>{% endif %}
 {% endblock %}

@@ -8,15 +8,15 @@
   <td>{{ s.key }}</td>
   <td><form method="post" action="{% url 'setting_save' %}" class="row">{% csrf_token %}
     <input type="hidden" name="key" value="{{ s.key }}">
-    <input name="value" value="{{ s.value }}"><button class="btn ghost small">Save</button></form></td>
+    <input name="value" value="{{ s.value }}" aria-label="Value of {{ s.key }}"><button class="btn ghost small">Save</button></form></td>
   <td class="meta">{{ s.updated_at|date:"Y-m-d H:i" }}{% if s.updated_by %} · {{ s.updated_by }}{% endif %}</td>
-  <td><form method="post" action="{% url 'setting_delete' s.key %}" onsubmit="return confirm('Remove {{ s.key }}?')">{% csrf_token %}<button class="btn ghost small">Delete</button></form></td>
+  <td><form method="post" action="{% url 'setting_delete' s.key %}" data-confirm="Remove {{ s.key }}?">{% csrf_token %}<button class="btn ghost small">Delete</button></form></td>
 </tr>{% empty %}<tr><td colspan="4" class="meta">No settings yet.</td></tr>{% endfor %}
 </tbody></table>
 <h2>Add a setting</h2>
 <form method="post" action="{% url 'setting_save' %}" class="row">{% csrf_token %}
-  <input name="key" placeholder="key (e.g. analytics_embed_url)" required>
-  <input name="value" placeholder="value">
+  <input name="key" aria-label="New key" placeholder="key (e.g. analytics_embed_url)" required>
+  <input name="value" aria-label="New value" placeholder="value">
   <button class="btn">Add</button>
 </form>
 {% endblock %}

@@ -10,7 +10,7 @@
   <td>{{ a.title }}</td><td class="meta">{{ a.scope }}{% if a.scope_id %}:{{ a.scope_id }}{% endif %}</td>
   <td>{% if a.status == 'sent' %}<span class="tag ok">Sent</span>{% else %}<span class="tag">Draft</span>{% endif %}</td>
   <td class="meta">{{ a.recipients }}</td><td class="meta">{{ a.sent_at|default:"—" }}</td>
-  {% if may_broadcast %}<td>{% if a.status != 'sent' %}<form method="post" action="{% url 'announcement_broadcast' a.id %}" onsubmit="return confirm('Send this announcement to its learners?')">{% csrf_token %}<button class="btn ghost small">Send</button></form>{% else %}—{% endif %}</td>{% endif %}
+  {% if may_broadcast %}<td>{% if a.status != 'sent' %}<form method="post" action="{% url 'announcement_broadcast' a.id %}" data-confirm="Send this announcement to its learners?">{% csrf_token %}<button class="btn ghost small">Send</button></form>{% else %}—{% endif %}</td>{% endif %}
 </tr>{% empty %}<tr><td colspan="6" class="meta">No announcements.</td></tr>{% endfor %}
 </tbody></table>
 {% endif %}
