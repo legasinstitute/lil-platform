@@ -10,6 +10,7 @@ on:
     paths:
       - tools/check_links.py
       - .github/workflows/link-check.yml
+      - content/**/sources.yaml
 
 permissions:
   contents: read
