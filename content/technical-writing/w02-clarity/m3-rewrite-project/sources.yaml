@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Editing for clarity", url: "https://developers.google.com/tech-writing/one", note: "Clear rewriting."}
+  - {title: "Plain language rewriting", url: "https://www.plainlanguage.gov/examples/before-and-after/", note: "Before/after."}
+  - {title: "Structure + clarity", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Clear, usable docs."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Content structured appropriately per type (tutorial building steps; how-to goal+steps; reference lookup; explanation discussion)"
+  - "Type-specific conventions applied (reference consistent/complete; how-to focused/no padding)"
+  - "Each doc fits its purpose (readers get what the type should deliver)"
+  - "How-to vs reference for the same feature structured differently and why explained; examples and note committed"
+rubric:
+  - {criterion: "Content structured appropriately per type (tutorial building steps; how-to goal+steps; reference lookup; explanation discussion)", weight: 25}
+  - {criterion: "Type-specific conventions applied (reference consistent/complete; how-to focused/no padding)", weight: 25}
+  - {criterion: "Each doc fits its purpose (readers get what the type should deliver)", weight: 25}
+  - {criterion: "How-to vs reference for the same feature structured differently and why explained; examples and note committed", weight: 25}

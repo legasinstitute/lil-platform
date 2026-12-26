@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Reference/API docs", url: "https://diataxis.fr/reference/", note: "Complete reference."}
+  - {title: "API documentation", url: "https://idratherbewriting.com/learnapidoc/", note: "API docs."}
+  - {title: "Usable developer docs", url: "https://developers.google.com/tech-writing", note: "Docs people build on."}

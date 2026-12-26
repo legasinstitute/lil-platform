@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Writing instructions", url: "https://developers.google.com/tech-writing/two/callouts", note: "Step-by-step instructions."}
+  - {title: "How-to guides", url: "https://diataxis.fr/how-to-guides/", note: "How-to writing."}
+  - {title: "Testing docs", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Testing instructions."}

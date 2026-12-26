@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Documentation made findable (words readers search; descriptive, keyword-aware headings/titles)"
+  - "Cross-linking between related docs used (how-to to reference, explanation to how-to — no dead ends)"
+  - "Search and signposting supported (readers reach the answer / related next content fast)"
+  - "Why findability matters as much as content, and one helpful cross-link/heading, explained; improvements and note committed"
+rubric:
+  - {criterion: "Documentation made findable (words readers search; descriptive, keyword-aware headings/titles)", weight: 25}
+  - {criterion: "Cross-linking between related docs used (how-to to reference, explanation to how-to — no dead ends)", weight: 25}
+  - {criterion: "Search and signposting supported (readers reach the answer / related next content fast)", weight: 25}
+  - {criterion: "Why findability matters as much as content, and one helpful cross-link/heading, explained; improvements and note committed", weight: 25}

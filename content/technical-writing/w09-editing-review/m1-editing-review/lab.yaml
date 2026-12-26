@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Documentation edited for clarity, correctness (accuracy), completeness and consistency"
+  - "Docs reviewed systematically (read as target reader; accuracy checked; instructions/examples tested)"
+  - "Problems that make docs fail caught (unclear passages, errors, gaps, inconsistencies, untested steps)"
+  - "A doc reviewed with specific problems and fixes listed; edited/reviewed doc and note committed"
+rubric:
+  - {criterion: "Documentation edited for clarity, correctness (accuracy), completeness and consistency", weight: 25}
+  - {criterion: "Docs reviewed systematically (read as target reader; accuracy checked; instructions/examples tested)", weight: 25}
+  - {criterion: "Problems that make docs fail caught (unclear passages, errors, gaps, inconsistencies, untested steps)", weight: 25}
+  - {criterion: "A doc reviewed with specific problems and fixes listed; edited/reviewed doc and note committed", weight: 25}

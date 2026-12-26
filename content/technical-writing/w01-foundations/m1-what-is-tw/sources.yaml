@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "What is technical writing", url: "https://developers.google.com/tech-writing/overview", note: "Technical writing."}
+  - {title: "Audience analysis", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Audience and purpose."}
+  - {title: "Clarity / plain language", url: "https://www.plainlanguage.gov/", note: "Writing for the reader."}

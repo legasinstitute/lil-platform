@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Take a real documentation set and make it genuinely usable: organise it logically with clear
+    navigation (grouping, hierarchy, by how users think) and make it findable (search-aware
+    content/headings, cross-links, signposting), serving both browsing (coherent navigable
+    structure) and finding (specific answers fast) — showing that a reader can both browse your
+    set coherently and find a specific answer fast, with an example of each.
+deliverable:
+  en: >-
+    A committed well-organised, findable doc set — genuinely easy to navigate and find answers
+    in. Portfolio piece #30.
+questions:
+  - id: usable
+    prompt: {en: "What makes a doc set genuinely usable?"}
+    guidance: {en: "Logical organisation with clear navigation (so readers can browse coherently) plus findability (search-aware content, cross-links, signposting — so readers can find specific answers fast) — serving both ways people use docs."}
+  - id: bothways
+    prompt: {en: "What are the two ways readers use a doc set?"}
+    guidance: {en: "Browsing (exploring the coherent structure, seeing what's available) and finding (arriving with a specific question and getting to the answer fast); a usable set serves both."}
+  - id: judged
+    prompt: {en: "Why is this what a doc set is judged on?"}
+    guidance: {en: "The difference between a collection of good docs and a genuinely usable documentation experience is organisation and findability; readers judge a set by whether they can navigate it and find answers, not just by individual doc quality."}
+rubric:
+  en:
+    - "Real doc set organised logically with clear navigation (grouping, hierarchy, by how users think)"
+    - "Made findable (search-aware content/headings, cross-links, signposting)"
+    - "Serves both browsing (coherent navigable structure) and finding (specific answers fast)"
+    - "A reader browsing coherently and finding a specific answer fast both shown; organised, findable set and note committed"
+licence: CC-BY-SA-4.0

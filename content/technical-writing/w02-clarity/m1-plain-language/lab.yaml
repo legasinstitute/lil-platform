@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Written in plain language (simple words, short direct sentences, active voice)"
+  - "Padding/filler/redundancy and unnecessary jargon cut (concision)"
+  - "Sentences clear and direct (one idea each; understood on first read)"
+  - "A complex/jargon sentence rewritten plainly with changes explained; writing and before/after committed"
+rubric:
+  - {criterion: "Written in plain language (simple words, short direct sentences, active voice)", weight: 25}
+  - {criterion: "Padding/filler/redundancy and unnecessary jargon cut (concision)", weight: 25}
+  - {criterion: "Sentences clear and direct (one idea each; understood on first read)", weight: 25}
+  - {criterion: "A complex/jargon sentence rewritten plainly with changes explained; writing and before/after committed", weight: 25}

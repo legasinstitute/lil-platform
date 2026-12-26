@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Real doc set organised logically with clear navigation (grouping, hierarchy, by how users think)"
+  - "Made findable (search-aware content/headings, cross-links, signposting)"
+  - "Serves both browsing (coherent navigable structure) and finding (specific answers fast)"
+  - "A reader browsing coherently and finding a specific answer fast both shown; organised, findable set and note committed"
+rubric:
+  - {criterion: "Real doc set organised logically with clear navigation (grouping, hierarchy, by how users think)", weight: 25}
+  - {criterion: "Made findable (search-aware content/headings, cross-links, signposting)", weight: 25}
+  - {criterion: "Serves both browsing (coherent navigable structure) and finding (specific answers fast)", weight: 25}
+  - {criterion: "A reader browsing coherently and finding a specific answer fast both shown; organised, findable set and note committed", weight: 25}

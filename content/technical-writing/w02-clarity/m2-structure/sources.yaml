@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Document structure", url: "https://developers.google.com/tech-writing/two/large-documents", note: "Structuring docs."}
+  - {title: "Writing for scanning", url: "https://www.nngroup.com/articles/how-users-read-on-the-web/", note: "How people read."}
+  - {title: "Headings and lists", url: "https://developers.google.com/tech-writing/one/lists-and-tables", note: "Lists and structure."}

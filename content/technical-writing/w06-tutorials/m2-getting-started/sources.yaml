@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Getting started docs", url: "https://www.writethedocs.org/guide/writing/beginners-guide-to-docs/", note: "Onboarding docs."}
+  - {title: "Time to first success / hello world", url: "https://documentation.divio.com/tutorials/", note: "First success."}
+  - {title: "Onboarding / first experience", url: "https://diataxis.fr/tutorials/", note: "Getting started."}

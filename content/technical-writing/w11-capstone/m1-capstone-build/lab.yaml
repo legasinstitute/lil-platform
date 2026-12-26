@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete documentation produced for a real product/tool/API (getting-started, how-tos, reference/API, explanation)"
+  - "Course integrated: well-written, right types (distinct), tested procedures, usable reference, visuals/examples, edited/consistent"
+  - "Organised and findable; published as a maintainable docs site (Markdown/SSG/git)"
+  - "How the set serves a beginner, task-doer and looker-upper each well shown; complete documentation and URL committed"
+rubric:
+  - {criterion: "Complete documentation produced for a real product/tool/API (getting-started, how-tos, reference/API, explanation)", weight: 25}
+  - {criterion: "Course integrated: well-written, right types (distinct), tested procedures, usable reference, visuals/examples, edited/consistent", weight: 25}
+  - {criterion: "Organised and findable; published as a maintainable docs site (Markdown/SSG/git)", weight: 25}
+  - {criterion: "How the set serves a beginner, task-doer and looker-upper each well shown; complete documentation and URL committed", weight: 25}

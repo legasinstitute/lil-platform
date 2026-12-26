@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Code samples in docs", url: "https://developers.google.com/tech-writing/two/sample-code", note: "Code examples."}
+  - {title: "Examples that work", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Correct examples."}
+  - {title: "Maintaining examples", url: "https://diataxis.fr/reference/", note: "Keeping examples accurate."}

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a published documentation site for a real subject (multiple well-structured, well-
+    typed docs), organised with clear navigation, built and published with a static site
+    generator (live, searchable), kept in git and set up to be collaborated on and maintained —
+    showing your published site's structure/navigation and explaining how it's set up to be
+    maintained and updated.
+deliverable:
+  en: >-
+    A committed published, organised, maintainable docs site for a real subject. Portfolio piece
+    #21.
+questions:
+  - id: realsite
+    prompt: {en: "What is the deliverable of modern technical writing?"}
+    guidance: {en: "A living documentation site — multiple well-structured docs, organised with navigation, built and published with a static site generator, in git — usable by readers and maintainable by a team, the kind a project actually ships."}
+  - id: organised
+    prompt: {en: "Why organise with clear navigation?"}
+    guidance: {en: "So readers can find what they need across multiple docs; a sensible structure and menu (findability) is essential once docs are a set rather than a single page."}
+  - id: maintainable
+    prompt: {en: "What makes a docs site maintainable?"}
+    guidance: {en: "Being in git and set up for collaboration/review means a team can keep it updated and accurate over time — documentation is a living thing that must be maintained, not written once."}
+rubric:
+  en:
+    - "Published docs site produced for a real subject (multiple well-structured, well-typed docs)"
+    - "Organised with clear navigation; built and published with a static site generator (live, searchable)"
+    - "Kept in git and set up to be collaborated on and maintained"
+    - "Site structure/navigation shown and maintenance setup explained; docs site source and published URL committed"
+licence: CC-BY-SA-4.0

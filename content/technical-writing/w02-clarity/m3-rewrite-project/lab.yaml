@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Unclear document taken and rewritten clear and usable"
+  - "Plain language and good structure applied (logical order, headings, chunking, lists, scannable)"
+  - "Kept accurate (same information, clearer) and focused on the reader's success"
+  - "Clear before/after shown; three improvements and how each helps the reader explained; rewrite committed"
+rubric:
+  - {criterion: "Unclear document taken and rewritten clear and usable", weight: 25}
+  - {criterion: "Plain language and good structure applied (logical order, headings, chunking, lists, scannable)", weight: 25}
+  - {criterion: "Kept accurate (same information, clearer) and focused on the reader's success", weight: 25}
+  - {criterion: "Clear before/after shown; three improvements and how each helps the reader explained; rewrite committed", weight: 25}

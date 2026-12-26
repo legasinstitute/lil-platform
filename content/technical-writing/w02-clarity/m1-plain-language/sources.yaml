@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Plain language guidelines", url: "https://www.plainlanguage.gov/guidelines/", note: "Plain language."}
+  - {title: "Concision / word choice", url: "https://developers.google.com/tech-writing/one/words", note: "Simple, concise words."}
+  - {title: "Active voice", url: "https://developers.google.com/tech-writing/one/active-voice", note: "Active voice."}

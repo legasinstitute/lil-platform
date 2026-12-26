@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Findability in docs", url: "https://www.writethedocs.org/guide/", note: "Findability."}
+  - {title: "Search / headings", url: "https://developers.google.com/tech-writing/two/large-documents", note: "Headings for finding."}
+  - {title: "Cross-linking", url: "https://diataxis.fr/", note: "Linking docs."}

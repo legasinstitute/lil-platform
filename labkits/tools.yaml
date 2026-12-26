@@ -532,6 +532,13 @@ tools:
     note: "Free, open-source audio recorder/editor — for clean recording, editing, noise reduction and mastering."
     verify: audacity --version
     version_re: "Audacity ([0-9.]+)"
+  mkdocs:
+    name: MkDocs (+ Material) static docs site generator
+    purpose: build and publish a documentation website from Markdown (docs-as-code)
+    pip: mkdocs==1.6.1 mkdocs-material==9.5.44
+    note: "Builds a clean, searchable documentation website from Markdown files. Inside a virtual environment. MkDocs + the Material theme is a common, free docs stack."
+    verify: mkdocs --version
+    version_re: "version ([0-9.]+)"
 courses:
   digital-essentials:
     kit: labkit-essentials
@@ -885,5 +892,16 @@ courses:
     - audacity
     - obs
     - git
+    - github
+    later: {}
+  technical-writing:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - vscodium
+    - git
+    - python
+    - mkdocs
     - github
     later: {}

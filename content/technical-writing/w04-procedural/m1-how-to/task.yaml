@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write clear step-by-step instructions (goal + prerequisites up front, numbered steps,
+    correct order), make them complete (no missing steps/assumed knowledge),
+    specific/unambiguous, with expected results shown, and test them (follow them yourself to
+    verify they work and nothing's missing) — explaining why you must test instructions by
+    following them and giving an example of a step easy to wrongly assume.
+deliverable:
+  en: >-
+    A committed clear, complete, ordered, tested how-to guide with a note on testing it.
+    Portfolio piece #10.
+questions:
+  - id: howto
+    prompt: {en: "What is the quality bar for a how-to guide?"}
+    guidance: {en: "That it actually works when followed — a reader can reach the result by following exactly, without getting stuck or guessing; how-tos are the workhorse of technical docs."}
+  - id: complete
+    prompt: {en: "What makes instructions complete and reliable?"}
+    guidance: {en: "Goal and prerequisites up front, numbered steps in the correct order, no missing steps or assumed knowledge, specific unambiguous actions, and expected results shown — the biggest failure is skipping an 'obvious' step."}
+  - id: test
+    prompt: {en: "Why test instructions by following them?"}
+    guidance: {en: "Following them yourself (or having someone) verifies they work and nothing's missing; writers assume steps obvious to them but not the reader, so testing catches the gaps that break the guide."}
+rubric:
+  en:
+    - "Clear step-by-step instructions written (goal + prerequisites up front, numbered steps, correct order)"
+    - "Complete (no missing steps/assumed knowledge), specific/unambiguous, expected results shown"
+    - "Instructions tested (followed to verify they work and nothing's missing)"
+    - "Why testing matters and a wrongly-assumed-step example given; how-to and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "API documentation", url: "https://idratherbewriting.com/learnapidoc/", note: "Documenting APIs."}
+  - {title: "API reference / examples", url: "https://swagger.io/resources/articles/documenting-apis-with-swagger/", note: "Endpoints, params, examples."}
+  - {title: "Writing for developers", url: "https://developers.google.com/tech-writing", note: "Developer docs."}

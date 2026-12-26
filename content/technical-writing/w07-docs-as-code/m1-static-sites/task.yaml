@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a documentation site from Markdown with a static site generator (e.g. MkDocs):
+    organise the docs and configure navigation, preview locally, manage the docs in git, and
+    publish the site (e.g. to a free host) — explaining the docs-as-code workflow (Markdown ->
+    git -> SSG -> published site) and its advantages.
+deliverable:
+  en: >-
+    A committed published documentation site built from Markdown with a static site generator,
+    in git. Portfolio piece #19.
+questions:
+  - id: docsascode
+    prompt: {en: "What is docs-as-code in practice?"}
+    guidance: {en: "Docs written in Markdown, kept in git (versioned, reviewable like code), and built into a documentation website by a static site generator (e.g. MkDocs) — the modern way docs are produced and maintained."}
+  - id: ssg
+    prompt: {en: "What does a static site generator do?"}
+    guidance: {en: "It takes Markdown files plus a config (navigation, theme) and generates a clean, searchable, navigable HTML docs website — turning your writing into a real site you can publish."}
+  - id: advantages
+    prompt: {en: "What are the advantages of docs-as-code?"}
+    guidance: {en: "Docs are versioned, reviewable and maintainable like code, and the site can be rebuilt and republished whenever docs change — the standard professional workflow, free and powerful."}
+rubric:
+  en:
+    - "Documentation site built from Markdown with a static site generator (e.g. MkDocs)"
+    - "Docs organised and navigation configured; previewed locally"
+    - "Docs managed in git; site published (e.g. to a free host)"
+    - "Docs-as-code workflow and its advantages explained; docs site source/config and note committed"
+licence: CC-BY-SA-4.0

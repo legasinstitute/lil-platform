@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain what technical writing is (helping a reader do/understand something; clarity and
+    usefulness as the measure), analyse an audience and purpose (who's reading, their level,
+    what they're trying to do), and explain why clarity and the reader's success matter more
+    than cleverness or completeness — showing how a doc for a beginner would differ from one for
+    an expert on the same topic.
+deliverable:
+  en: >-
+    A committed explainer of technical writing with an audience/purpose analysis. Portfolio
+    piece #1.
+questions:
+  - id: what
+    prompt: {en: "What is technical writing?"}
+    guidance: {en: "Writing that helps a reader do or understand something (use a product, complete a task, understand a system); its measure is clarity and usefulness to the reader, not elegance or cleverness."}
+  - id: audience
+    prompt: {en: "Why start with audience and purpose?"}
+    guidance: {en: "Who is reading (their level, role, what they know) and why (what they're trying to accomplish) determine everything — a doc for a beginner differs completely from one for an expert."}
+  - id: clarity
+    prompt: {en: "Why does clarity beat cleverness and completeness?"}
+    guidance: {en: "You write for the reader's success; a dense, 'complete', clever document the reader can't use has failed — the best technical writing is almost invisible, getting the reader to their goal with minimal friction."}
+rubric:
+  en:
+    - "Technical writing explained (helping a reader do/understand; clarity/usefulness as the measure)"
+    - "Audience and purpose analysed (who's reading, level, what they're trying to do)"
+    - "Why clarity and reader success beat cleverness/completeness explained"
+    - "Beginner-vs-expert doc difference shown; explainer and analysis committed"
+licence: CC-BY-SA-4.0

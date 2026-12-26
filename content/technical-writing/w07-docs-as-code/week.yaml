@@ -1,0 +1,5 @@
+id: w07-docs-as-code
+title: {en: "W7 Docs-as-code and publishing (weeks 13-14)"}
+missions: [m1-static-sites, m2-collaboration, m3-docs-site-project]
+check: week-check.yaml
+module_proof: true

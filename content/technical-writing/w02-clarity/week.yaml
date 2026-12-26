@@ -1,0 +1,5 @@
+id: w02-clarity
+title: {en: "W2 Writing clearly (weeks 3-4)"}
+missions: [m1-plain-language, m2-structure, m3-rewrite-project]
+check: week-check.yaml
+module_proof: true

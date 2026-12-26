@@ -76,17 +76,13 @@ paths:
   title: Technical Writing and Documentation
   school: Digital Business and Creative
   entry: foundations
-  status: coming
-  weeks: 12
+  status: open
+  weeks: 24
   summary: Write guides, tutorials and API documentation people can follow.
-  planned:
-  - Writing for users
-  - Docs as code with Markdown and Git
-  - How-to guides and tutorials
-  - API documentation
-  - Diagrams
-  - Style guides, review and translation
   capstone: Full documentation site for a KFL internal tool.
+  courses:
+  - computing-core
+  - technical-writing
 - id: it-project-product
   title: IT Project and Product Management
   school: Digital Business and Creative

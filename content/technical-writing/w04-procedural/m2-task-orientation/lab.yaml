@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Task-focused instructions written (organised around the reader's goal, in their terms)"
+  - "Reader questions anticipated (answered where asked) and likely mistakes warned/prevented"
+  - "What goes wrong handled (common errors and recovery; troubleshooting)"
+  - "One anticipated question, mistake and error and how each was handled given; doc and note committed"
+rubric:
+  - {criterion: "Task-focused instructions written (organised around the reader's goal, in their terms)", weight: 25}
+  - {criterion: "Reader questions anticipated (answered where asked) and likely mistakes warned/prevented", weight: 25}
+  - {criterion: "What goes wrong handled (common errors and recovery; troubleshooting)", weight: 25}
+  - {criterion: "One anticipated question, mistake and error and how each was handled given; doc and note committed", weight: 25}

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a clear, useful document for a real, defined audience and purpose: analyse the
+    audience and purpose (who, level, what they're doing), write to serve that (plain language,
+    logical structure, accurate, useful) in Markdown, and judge it by whether the reader would
+    succeed — explaining how your document serves its specific reader's purpose and one choice
+    you made for their level.
+deliverable:
+  en: >-
+    A committed first real, clear technical document for a defined audience, judged by clarity
+    and usefulness. Portfolio piece #3.
+questions:
+  - id: serve
+    prompt: {en: "What does it mean to serve the reader's purpose?"}
+    guidance: {en: "Writing to help a specific reader achieve what they're trying to do — at their level, with what they need — so the document is genuinely useful to them, not generic or self-serving."}
+  - id: clear
+    prompt: {en: "What makes the document clear and useful?"}
+    guidance: {en: "Plain language, logical structure, accuracy, and organisation that helps the reader (headings, sensible order) — so the reader can actually do or understand the thing with minimal friction."}
+  - id: success
+    prompt: {en: "How is the document judged?"}
+    guidance: {en: "By the reader's success — would this specific reader achieve their goal from it? — not by whether it's impressive or exhaustive; a clear doc the reader can use beats a dense 'complete' one they can't."}
+rubric:
+  en:
+    - "Real topic/audience picked; audience and purpose analysed (who, level, what they're doing)"
+    - "Clear, useful document written serving that (plain language, logical structure, accurate, useful)"
+    - "Written in Markdown; judged by whether the reader would succeed"
+    - "How it serves the reader and one level-appropriate choice explained; document and note committed"
+licence: CC-BY-SA-4.0

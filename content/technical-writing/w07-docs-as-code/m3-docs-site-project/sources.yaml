@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Publishing a docs site", url: "https://www.mkdocs.org/user-guide/deploying-your-docs/", note: "Publishing."}
+  - {title: "Docs site structure", url: "https://www.writethedocs.org/guide/", note: "Organising a site."}
+  - {title: "Maintainable docs", url: "https://www.writethedocs.org/guide/docs-as-code/", note: "Maintenance workflow."}

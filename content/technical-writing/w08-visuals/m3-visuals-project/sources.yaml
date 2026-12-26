@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Visuals + examples", url: "https://developers.google.com/tech-writing/two", note: "Enhancing docs."}
+  - {title: "Show don't tell in docs", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Show by example/visual."}
+  - {title: "Diagrams + code samples", url: "https://mermaid.js.org/", note: "Visual/example richness."}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Real doc set/substantial doc reviewed systematically (unclear passages, errors, gaps, inconsistencies, stale content identified)"
+  - "Improved (edited for clarity/correctness, consistent style applied, inaccuracies/gaps fixed, brought up to date)"
+  - "Improvement shown (before/after; problems found and fixed; measurably clearer/accurate/consistent)"
+  - "Problems found/fixed summarised and one before/after shown; reviewed/improved docs committed"
+rubric:
+  - {criterion: "Real doc set/substantial doc reviewed systematically (unclear passages, errors, gaps, inconsistencies, stale content identified)", weight: 25}
+  - {criterion: "Improved (edited for clarity/correctness, consistent style applied, inaccuracies/gaps fixed, brought up to date)", weight: 25}
+  - {criterion: "Improvement shown (before/after; problems found and fixed; measurably clearer/accurate/consistent)", weight: 25}
+  - {criterion: "Problems found/fixed summarised and one before/after shown; reviewed/improved docs committed", weight: 25}

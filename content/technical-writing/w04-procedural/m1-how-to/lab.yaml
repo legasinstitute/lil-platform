@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clear step-by-step instructions written (goal + prerequisites up front, numbered steps, correct order)"
+  - "Complete (no missing steps/assumed knowledge), specific/unambiguous, expected results shown"
+  - "Instructions tested (followed to verify they work and nothing's missing)"
+  - "Why testing matters and a wrongly-assumed-step example given; how-to and note committed"
+rubric:
+  - {criterion: "Clear step-by-step instructions written (goal + prerequisites up front, numbered steps, correct order)", weight: 25}
+  - {criterion: "Complete (no missing steps/assumed knowledge), specific/unambiguous, expected results shown", weight: 25}
+  - {criterion: "Instructions tested (followed to verify they work and nothing's missing)", weight: 25}
+  - {criterion: "Why testing matters and a wrongly-assumed-step example given; how-to and note committed", weight: 25}

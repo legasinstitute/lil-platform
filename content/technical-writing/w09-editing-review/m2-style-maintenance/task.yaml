@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use or create a style guide (conventions for terminology, tone, formatting) for consistency,
+    and explain/apply keeping docs current (update when things change; fix/remove stale
+    content), treating documentation as a living, maintained thing (its value depends on
+    accuracy over time) — explaining why stale documentation is worse than none and how a style
+    guide keeps a doc set coherent.
+deliverable:
+  en: >-
+    A committed style guide (or style-applied doc) plus a note on keeping docs current and
+    maintained. Portfolio piece #26.
+questions:
+  - id: styleguide
+    prompt: {en: "What does a style guide do?"}
+    guidance: {en: "Sets conventions (terminology, tone, formatting, how to write common things) so all docs are consistent — especially across a team or large doc set — making them coherent and easier to read and write."}
+  - id: stale
+    prompt: {en: "Why is stale documentation worse than none?"}
+    guidance: {en: "Docs that no longer match reality mislead readers and destroy trust; currency matters so much that outdated docs are actively harmful, not just unhelpful."}
+  - id: living
+    prompt: {en: "Why treat docs as a living thing?"}
+    guidance: {en: "Products change, so docs must be maintained (updated with changes, reviewed periodically, stale content fixed/removed); documentation's value depends on staying accurate, which takes ongoing work."}
+rubric:
+  en:
+    - "Style guide used or created (conventions for terminology, tone, formatting) for consistency"
+    - "Keeping docs current explained/applied (update when things change; fix/remove stale content)"
+    - "Documentation treated as a living, maintained thing (value depends on accuracy over time)"
+    - "Why stale docs are worse than none and how a style guide keeps a set coherent explained; style guide/doc and note committed"
+licence: CC-BY-SA-4.0

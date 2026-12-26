@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Reference documentation written (authoritative description of options/parameters/commands/fields)"
+  - "Accurate and complete (correct; covers everything in scope)"
+  - "Consistent (every item documented the same way) and organised for fast lookup (scannable, tables)"
+  - "Why consistency/accuracy matter, with an example, explained; reference doc and note committed"
+rubric:
+  - {criterion: "Reference documentation written (authoritative description of options/parameters/commands/fields)", weight: 25}
+  - {criterion: "Accurate and complete (correct; covers everything in scope)", weight: 25}
+  - {criterion: "Consistent (every item documented the same way) and organised for fast lookup (scannable, tables)", weight: 25}
+  - {criterion: "Why consistency/accuracy matter, with an example, explained; reference doc and note committed", weight: 25}

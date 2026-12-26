@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce complete documentation for a real product/tool/API integrating the whole course:
+    well-written (clear, plain language), the right types (getting-started tutorial, how-to
+    guides, reference/API docs, explanation — each structured for its type and distinct), tested
+    procedures and usable reference, visuals and working examples where they help, edited and
+    consistent (with a style guide), organised and findable, and published as a maintainable
+    docs site (Markdown/SSG/git) — showing how your doc set serves a beginner, a task-doer and a
+    looker-upper, each well.
+deliverable:
+  en: >-
+    A committed complete, published documentation set for a real product integrating the entire
+    course. Capstone deliverable, part 1.
+questions:
+  - id: complete
+    prompt: {en: "What does complete documentation integrate?"}
+    guidance: {en: "Well-written docs of the right types (getting-started, how-tos, reference/API, explanation — distinct), tested procedures, usable reference, visuals/examples, edited consistency, organisation and findability, published as a maintainable docs site — the whole discipline."}
+  - id: serves
+    prompt: {en: "How does a complete doc set serve its users?"}
+    guidance: {en: "Different docs for different needs — a getting-started tutorial for beginners, how-tos for task-doers, reference for looking up, explanation for understanding — each well-made, so every kind of reader succeeds."}
+  - id: portfolio
+    prompt: {en: "Why is this what defines a technical-writing portfolio?"}
+    guidance: {en: "A real, complete, professional documentation set — the kind a product ships, that genuinely helps users succeed — showcases every skill integrated, exactly what the field hires on."}
+rubric:
+  en:
+    - "Complete documentation produced for a real product/tool/API (getting-started, how-tos, reference/API, explanation)"
+    - "Course integrated: well-written, right types (distinct), tested procedures, usable reference, visuals/examples, edited/consistent"
+    - "Organised and findable; published as a maintainable docs site (Markdown/SSG/git)"
+    - "How the set serves a beginner, task-doer and looker-upper each well shown; complete documentation and URL committed"
+licence: CC-BY-SA-4.0

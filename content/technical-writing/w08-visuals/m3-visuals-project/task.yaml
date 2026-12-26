@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Enhance a doc with well-chosen visuals (diagrams/screenshots where they clarify) and working
+    examples, making every addition purposeful (clarifies/aids), correct (accurate visuals,
+    tested examples) and maintainable, so the doc is markedly clearer and more useful than text
+    alone — pointing to one visual and one example and explaining exactly what each adds that
+    text alone couldn't.
+deliverable:
+  en: >-
+    A committed doc enhanced with purposeful, correct visuals and working examples, markedly
+    clearer than text alone. Portfolio piece #24.
+questions:
+  - id: enhance
+    prompt: {en: "How do visuals and examples enhance a doc?"}
+    guidance: {en: "Visuals (diagrams, screenshots) explain in a glance what prose labours over, and working examples let readers learn by copying/adapting — making the doc clearer and more useful than text alone."}
+  - id: purposeful
+    prompt: {en: "What must every addition be?"}
+    guidance: {en: "Purposeful (genuinely clarifies or aids, not decoration), correct (visuals accurate, examples tested), and maintainable — so the additions do real work and don't mislead or go stale."}
+  - id: showdonttell
+    prompt: {en: "Why does 'show, don't just tell' matter so much?"}
+    guidance: {en: "Visuals and examples often make the biggest difference to how useful and approachable a doc is — showing by diagram and example is frequently clearer and faster than any amount of prose."}
+rubric:
+  en:
+    - "Doc enhanced with well-chosen visuals (diagrams/screenshots where they clarify) and working examples"
+    - "Every addition purposeful (clarifies/aids), correct (accurate visuals, tested examples), and maintainable"
+    - "Doc markedly clearer and more useful than text alone"
+    - "One visual and one example's unique contribution explained; enhanced doc and before/after/note committed"
+licence: CC-BY-SA-4.0

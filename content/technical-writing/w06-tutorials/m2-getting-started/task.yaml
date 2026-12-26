@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write getting-started/onboarding documentation for a new user: get them to a first success
+    fast and smoothly (minimal friction; clear reliable happy path), assume little (cover
+    setup/prerequisites), and aim for a quick motivating win (minimise time-to-first-success) —
+    explaining why time-to-first-success matters so much and how your doc minimises it.
+deliverable:
+  en: >-
+    A committed effective getting-started/onboarding doc that minimises time-to-first-success.
+    Portfolio piece #17.
+questions:
+  - id: important
+    prompt: {en: "Why is getting-started often the most important doc?"}
+    guidance: {en: "It's the new user's first experience and largely decides whether they succeed and stay or get confused and give up — a great one turns a curious newcomer into a user, a poor one loses them at the door."}
+  - id: ttfs
+    prompt: {en: "What is time-to-first-success and why minimise it?"}
+    guidance: {en: "How quickly a newcomer goes from nothing to something working; minimising it (minimal friction, a quick win) is the key to onboarding, because a fast first success builds confidence and keeps them."}
+  - id: happypath
+    prompt: {en: "How do you minimise time-to-first-success?"}
+    guidance: {en: "A clear, reliable, low-friction happy path — only what's needed to get started (don't front-load everything), assume little (cover setup), carefully tested — to a quick, motivating win."}
+rubric:
+  en:
+    - "Getting-started/onboarding doc written for a new user"
+    - "Gets them to a first success fast and smoothly (minimal friction; clear reliable happy path)"
+    - "Assumes little (setup/prerequisites covered); aims for a quick motivating win"
+    - "Why time-to-first-success matters and how the doc minimises it explained; getting-started doc and note committed"
+licence: CC-BY-SA-4.0

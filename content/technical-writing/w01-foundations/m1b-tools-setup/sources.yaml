@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Markdown guide", url: "https://www.markdownguide.org/", note: "Markdown."}
+  - {title: "Docs as code", url: "https://www.writethedocs.org/guide/docs-as-code/", note: "Docs-as-code."}
+  - {title: "Git basics", url: "https://docs.github.com/en/get-started/using-git/about-git", note: "Version control."}

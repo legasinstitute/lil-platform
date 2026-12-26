@@ -1,0 +1,48 @@
+id: technical-writing
+title: {en: "Technical Writing and Documentation"}
+entry: open
+weeks: 24
+owner: "Technical writing authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group and its tools need documentation people can actually use — getting-started guides, how-tos, reference, API docs, a real docs site. Nenneh Jalloh, a technical writer in Freetown, takes you on to learn the craft properly. Week by week you write real documentation — in Markdown with free tools (an editor, git, MkDocs) — from your first clear doc through the documentation types, procedures, reference and API docs, visuals, editing and findability, to a complete, published documentation set."
+nice_work_roles: [Technical Writing, Documentation, Developer Documentation]
+welcome:
+  en: |-
+    Technical writing is making complex things clear — writing that helps a reader do or
+    understand something, measured by whether they succeed. It's a learnable, in-demand craft
+    (especially developer and API documentation), and you can do all of it with free tools. This
+    course teaches it hands-on, by writing real documentation.
+
+    Over twenty-four weeks you join KFL's documentation work under Nenneh, and you build a real
+    documentation set. You start with foundations — audience, purpose and clarity, and the docs-
+    as-code toolkit — then writing clearly (plain language and structure), the four
+    documentation types (tutorials, how-tos, reference, explanation), procedural writing,
+    reference and API documentation, tutorials and getting-started, docs-as-code and publishing,
+    visuals and examples, editing and review and maintenance, and information architecture and
+    findability. You finish with complete documentation for a real product, presented and
+    defended as a professional.
+
+    How you learn: gentle at the start, harder each week, always by writing — real clear docs,
+    rewrites, how-tos, API documentation, a getting-started tutorial, a published docs site,
+    docs with visuals and examples, a documentation review, and a complete doc set — all in
+    Markdown with free tools (an editor, git, MkDocs). You'll build a portfolio of thirty real
+    pieces. And one discipline runs through everything: you write for the reader's success —
+    clear, accurate, usable — not to impress; the measure of documentation is whether the reader
+    can do or understand the thing.
+
+    Anyone can write words. Few can make a complex thing genuinely clear, choose the right kind
+    of doc, write instructions that actually work, document an API a developer can build from,
+    and publish a maintainable doc set. This course makes you one of them — with free tools and
+    a portfolio to prove it. Let's write.
+outcomes:
+  en:
+    - "Write clearly for a specific audience and purpose (plain language, structure)."
+    - "Use the four documentation types appropriately (tutorial, how-to, reference, explanation)."
+    - "Write procedural docs that work and reference/API docs usable from the docs alone."
+    - "Write tutorials and getting-started docs that get readers to success."
+    - "Work docs-as-code: Markdown, git, publish a maintainable docs site."
+    - "Use visuals and working examples effectively in docs."
+    - "Edit, review, and maintain documentation to a high, consistent standard."
+    - "Organise and make a documentation set findable; deliver and defend a complete doc set."
+award: {en: "LIL Certificate: Technical Writing and Documentation"}

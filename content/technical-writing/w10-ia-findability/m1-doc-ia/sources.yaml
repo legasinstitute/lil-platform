@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Documentation IA", url: "https://www.writethedocs.org/guide/", note: "Organising doc sets."}
+  - {title: "Navigation for docs", url: "https://www.nngroup.com/articles/information-architecture/", note: "Navigation/IA."}
+  - {title: "Diataxis structure", url: "https://diataxis.fr/complex-hierarchies/", note: "Organising by type."}

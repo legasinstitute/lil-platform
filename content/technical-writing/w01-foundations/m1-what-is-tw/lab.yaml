@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Technical writing explained (helping a reader do/understand; clarity/usefulness as the measure)"
+  - "Audience and purpose analysed (who's reading, level, what they're trying to do)"
+  - "Why clarity and reader success beat cleverness/completeness explained"
+  - "Beginner-vs-expert doc difference shown; explainer and analysis committed"
+rubric:
+  - {criterion: "Technical writing explained (helping a reader do/understand; clarity/usefulness as the measure)", weight: 25}
+  - {criterion: "Audience and purpose analysed (who's reading, level, what they're trying to do)", weight: 25}
+  - {criterion: "Why clarity and reader success beat cleverness/completeness explained", weight: 25}
+  - {criterion: "Beginner-vs-expert doc difference shown; explainer and analysis committed", weight: 25}

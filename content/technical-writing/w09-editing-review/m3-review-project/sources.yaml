@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Doc review/improvement", url: "https://www.writethedocs.org/guide/writing/reviews/", note: "Reviewing and improving."}
+  - {title: "Editing for quality", url: "https://developers.google.com/tech-writing/two/self-editing", note: "Improving docs."}
+  - {title: "Maintaining docs", url: "https://www.writethedocs.org/guide/docs-principles/", note: "Quality and currency."}

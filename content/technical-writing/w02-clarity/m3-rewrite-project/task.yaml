@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Take a genuinely unclear document (real or a realistic bad one) and rewrite it clear and
+    usable: apply plain language and good structure (logical order, headings, chunking, lists,
+    scannable), keep it accurate (same information, clearer) and focused on the reader's
+    success, and show a clear before/after of a dramatic improvement — pointing to three
+    specific improvements and explaining how each helps the reader.
+deliverable:
+  en: >-
+    A committed rewrite of a bad document into a clear, usable one, with a dramatic
+    before/after. Portfolio piece #6.
+questions:
+  - id: rewrite
+    prompt: {en: "Why is rewriting unclear docs the core skill?"}
+    guidance: {en: "Much of technical writing is making unclear things clear; taking a confusing document and making it genuinely usable — clearer, better-structured, often shorter — is the essence of the craft."}
+  - id: apply
+    prompt: {en: "What do you apply in the rewrite?"}
+    guidance: {en: "Plain language (simple, direct, concise, no unnecessary jargon) and good structure (logical order, headings, chunking, lists, scannable), keeping the information accurate and focused on the reader's success."}
+  - id: dramatic
+    prompt: {en: "Why should the before/after be dramatic?"}
+    guidance: {en: "A genuinely clearer, more usable (often shorter) rewrite obviously serves the reader better — demonstrating the transformation clearly shows the value and the skill of technical writing."}
+rubric:
+  en:
+    - "Unclear document taken and rewritten clear and usable"
+    - "Plain language and good structure applied (logical order, headings, chunking, lists, scannable)"
+    - "Kept accurate (same information, clearer) and focused on the reader's success"
+    - "Clear before/after shown; three improvements and how each helps the reader explained; rewrite committed"
+licence: CC-BY-SA-4.0

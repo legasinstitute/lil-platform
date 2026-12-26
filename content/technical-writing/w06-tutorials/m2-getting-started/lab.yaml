@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Getting-started/onboarding doc written for a new user"
+  - "Gets them to a first success fast and smoothly (minimal friction; clear reliable happy path)"
+  - "Assumes little (setup/prerequisites covered); aims for a quick motivating win"
+  - "Why time-to-first-success matters and how the doc minimises it explained; getting-started doc and note committed"
+rubric:
+  - {criterion: "Getting-started/onboarding doc written for a new user", weight: 25}
+  - {criterion: "Gets them to a first success fast and smoothly (minimal friction; clear reliable happy path)", weight: 25}
+  - {criterion: "Assumes little (setup/prerequisites covered); aims for a quick motivating win", weight: 25}
+  - {criterion: "Why time-to-first-success matters and how the doc minimises it explained; getting-started doc and note committed", weight: 25}

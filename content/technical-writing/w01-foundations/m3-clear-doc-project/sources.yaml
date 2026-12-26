@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Writing clear docs", url: "https://developers.google.com/tech-writing/one", note: "Clear documents."}
+  - {title: "Audience-driven writing", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Serving the reader."}
+  - {title: "Plain language", url: "https://www.plainlanguage.gov/guidelines/", note: "Clarity."}

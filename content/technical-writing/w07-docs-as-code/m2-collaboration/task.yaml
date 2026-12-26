@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Collaborate on docs with git (branch, change, track changes), use pull-request review for
+    docs (changes reviewed before publishing; accuracy verified), and explain versioning docs
+    with the product (docs in sync with the version they describe) — committing evidence of the
+    workflow (a doc change via a reviewed PR) and explaining why reviewing doc changes (like
+    code) matters, especially for accuracy, with an example.
+deliverable:
+  en: >-
+    A committed example of the docs-as-code collaboration/review workflow with a note on the
+    process. Portfolio piece #20.
+questions:
+  - id: git
+    prompt: {en: "How is collaborating on docs with git an advantage?"}
+    guidance: {en: "Multiple people work on docs with changes tracked (who, what, when) and merged like code — making documentation collaborative and maintainable like software."}
+  - id: review
+    prompt: {en: "Why review doc changes via pull requests?"}
+    guidance: {en: "Review catches errors, improves clarity, and lets subject-matter experts verify accuracy before publishing — how technical docs stay correct and high-quality in a team."}
+  - id: versioning
+    prompt: {en: "Why version docs with the product?"}
+    guidance: {en: "So documentation stays in sync with what it describes (v1 docs for v1, v2 for v2) — crucial when a product changes, so readers get docs matching their version."}
+rubric:
+  en:
+    - "Collaboration on docs with git (branch, change, track changes)"
+    - "Pull-request review used for docs (reviewed before publishing; accuracy verified)"
+    - "Versioning docs with the product explained (docs in sync with the version)"
+    - "Why reviewing doc changes matters for accuracy, with an example, explained; workflow evidence and note committed"
+licence: CC-BY-SA-4.0

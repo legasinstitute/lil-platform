@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Make documentation findable: use the words readers search and descriptive, keyword-aware
+    headings/titles, use cross-linking between related docs (how-to to reference, explanation to
+    how-to — no dead ends), and support search and signposting (get readers to the answer /
+    related next content fast) — explaining why findability matters as much as having the
+    content and showing one cross-link or heading that helps.
+deliverable:
+  en: >-
+    A committed set of findability improvements (cross-links, search-aware headings/content,
+    signposting) with a note. Portfolio piece #29.
+questions:
+  - id: findability
+    prompt: {en: "Why does findability matter so much?"}
+    guidance: {en: "Readers often arrive with one specific question and need the answer fast; docs that have the answer but hide it fail as much as docs that lack it — so getting readers to the answer quickly is critical."}
+  - id: searchwords
+    prompt: {en: "How do you make content findable by search?"}
+    guidance: {en: "Use the words readers actually search (their terms, not only internal jargon) and descriptive, keyword-aware headings/titles, so search and scanning surface the right doc/section."}
+  - id: crosslink
+    prompt: {en: "Why cross-link and signpost?"}
+    guidance: {en: "Linking related docs (how-to to reference, explanation to how-to) and pointing to related/next content lets readers move to what they need without hitting dead ends or giving up."}
+rubric:
+  en:
+    - "Documentation made findable (words readers search; descriptive, keyword-aware headings/titles)"
+    - "Cross-linking between related docs used (how-to to reference, explanation to how-to — no dead ends)"
+    - "Search and signposting supported (readers reach the answer / related next content fast)"
+    - "Why findability matters as much as content, and one helpful cross-link/heading, explained; improvements and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write task-focused instructions (organised around the reader's goal, in their terms),
+    anticipate reader questions (answered at the point they'd ask) and likely mistakes
+    (warned/prevented), and handle what goes wrong (common errors and how to recover;
+    troubleshooting) — giving one reader question, one likely mistake, and one error your doc
+    anticipates, and how you handled each.
+deliverable:
+  en: >-
+    A committed task-focused, reader-anticipating procedural doc (questions, mistakes, errors
+    handled). Portfolio piece #11.
+questions:
+  - id: taskorientation
+    prompt: {en: "What is task orientation?"}
+    guidance: {en: "Organising docs around what the reader is trying to do, in their terms (a how-to for 'send a delivery', not 'the delivery module'), serving their goal directly and cutting what doesn't help them accomplish it."}
+  - id: anticipate
+    prompt: {en: "What does anticipating the reader mean?"}
+    guidance: {en: "Addressing their likely questions (at the point they'd ask), likely mistakes/confusion (warned about or prevented), and what happens when things go wrong (errors and recovery) — supporting them beyond the happy path."}
+  - id: realtask
+    prompt: {en: "Why cover more than the happy path?"}
+    guidance: {en: "Real users hit snags, make mistakes and get errors; docs that only cover the perfect path leave them stuck when reality intrudes, so anticipating and handling problems makes instructions genuinely reliable."}
+rubric:
+  en:
+    - "Task-focused instructions written (organised around the reader's goal, in their terms)"
+    - "Reader questions anticipated (answered where asked) and likely mistakes warned/prevented"
+    - "What goes wrong handled (common errors and recovery; troubleshooting)"
+    - "One anticipated question, mistake and error and how each was handled given; doc and note committed"
+licence: CC-BY-SA-4.0

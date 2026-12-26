@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Learning-oriented tutorial written (guides a beginner to a working result)"
+  - "Early success achieved (quick working result); concrete, not abstract"
+  - "Every step reliable (tested) and reassuring/guided; what can go wrong minimised"
+  - "How a tutorial differs from a how-to and why early success matters explained; tutorial and note committed"
+rubric:
+  - {criterion: "Learning-oriented tutorial written (guides a beginner to a working result)", weight: 25}
+  - {criterion: "Early success achieved (quick working result); concrete, not abstract", weight: 25}
+  - {criterion: "Every step reliable (tested) and reassuring/guided; what can go wrong minimised", weight: 25}
+  - {criterion: "How a tutorial differs from a how-to and why early success matters explained; tutorial and note committed", weight: 25}

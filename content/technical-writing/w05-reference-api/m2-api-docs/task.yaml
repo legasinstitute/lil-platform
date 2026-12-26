@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Document an API (real or sample): endpoints/operations and what each does, parameters/inputs
+    (name, type, required, meaning), request & response formats with concrete examples,
+    authentication, and errors (codes/messages and meaning), with getting-started context —
+    usable by a developer from the docs alone — explaining why concrete examples matter so much
+    and showing one request/response example from yours.
+deliverable:
+  en: >-
+    A committed API documentation (endpoints, parameters, examples, auth, errors) usable from
+    the docs alone. Portfolio piece #14.
+questions:
+  - id: apidocs
+    prompt: {en: "Why is API documentation so important?"}
+    guidance: {en: "An API is used entirely through its documentation; if the docs are poor, the API is effectively unusable — so clear, complete, example-rich API docs are what make an API adoptable."}
+  - id: cover
+    prompt: {en: "What does good API documentation cover?"}
+    guidance: {en: "For each endpoint: what it does, parameters (name, type, required, meaning), request and response formats with concrete examples, authentication, and errors (codes/messages and meaning), plus getting-started context."}
+  - id: examples
+    prompt: {en: "Why do concrete examples matter so much?"}
+    guidance: {en: "Developers learn fastest from a concrete example they can copy and adapt; example requests and responses let them succeed from the docs alone rather than guessing or reading the source."}
+rubric:
+  en:
+    - "API documented (real or sample): endpoints/operations and what each does"
+    - "Parameters, request & response formats with concrete examples, and authentication covered"
+    - "Errors (codes/messages and meaning) documented; getting-started context included"
+    - "Why examples matter explained and one request/response example shown; API docs and note committed"
+licence: CC-BY-SA-4.0

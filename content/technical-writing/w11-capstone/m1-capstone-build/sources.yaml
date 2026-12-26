@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Complete product docs", url: "https://www.writethedocs.org/guide/", note: "Full documentation."}
+  - {title: "Diataxis complete set", url: "https://diataxis.fr/", note: "All four types together."}
+  - {title: "Docs portfolio", url: "https://www.writethedocs.org/guide/writing/portfolio/", note: "Portfolio-defining docs."}

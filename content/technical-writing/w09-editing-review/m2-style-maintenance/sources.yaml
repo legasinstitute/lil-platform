@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Style guides", url: "https://developers.google.com/style", note: "Style guide."}
+  - {title: "Maintaining docs", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Keeping docs current."}
+  - {title: "Docs as living", url: "https://www.writethedocs.org/guide/docs-as-code/", note: "Maintained docs."}

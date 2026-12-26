@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Visuals used effectively in docs (diagrams for structure/flow; screenshots for UI)"
+  - "Clear ones created (diagrams-as-code like Mermaid where it fits; cropped, annotated, up-to-date screenshots)"
+  - "Visuals support understanding, not clutter (only where they genuinely help)"
+  - "One visual that beats prose shown and why it helps explained; doc with visuals and note committed"
+rubric:
+  - {criterion: "Visuals used effectively in docs (diagrams for structure/flow; screenshots for UI)", weight: 25}
+  - {criterion: "Clear ones created (diagrams-as-code like Mermaid where it fits; cropped, annotated, up-to-date screenshots)", weight: 25}
+  - {criterion: "Visuals support understanding, not clutter (only where they genuinely help)", weight: 25}
+  - {criterion: "One visual that beats prose shown and why it helps explained; doc with visuals and note committed", weight: 25}

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Style guide used or created (conventions for terminology, tone, formatting) for consistency"
+  - "Keeping docs current explained/applied (update when things change; fix/remove stale content)"
+  - "Documentation treated as a living, maintained thing (value depends on accuracy over time)"
+  - "Why stale docs are worse than none and how a style guide keeps a set coherent explained; style guide/doc and note committed"
+rubric:
+  - {criterion: "Style guide used or created (conventions for terminology, tone, formatting) for consistency", weight: 25}
+  - {criterion: "Keeping docs current explained/applied (update when things change; fix/remove stale content)", weight: 25}
+  - {criterion: "Documentation treated as a living, maintained thing (value depends on accuracy over time)", weight: 25}
+  - {criterion: "Why stale docs are worse than none and how a style guide keeps a set coherent explained; style guide/doc and note committed", weight: 25}

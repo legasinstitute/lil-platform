@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Diataxis framework", url: "https://diataxis.fr/", note: "The four types."}
+  - {title: "Documentation types", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Types of docs."}
+  - {title: "Tutorials vs how-tos", url: "https://diataxis.fr/tutorials-how-to/", note: "Type distinctions."}

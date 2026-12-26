@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write a learning-oriented tutorial that guides a beginner to a working result: get them to
+    early success (a quick working result), keep it concrete (not abstract), make every step
+    reliable (tested) and reassuring/guided, and minimise what can go wrong — explaining how a
+    tutorial differs from a how-to and why early success matters for a beginner.
+deliverable:
+  en: >-
+    A committed learning-oriented tutorial that takes a beginner to a working result and builds
+    confidence. Portfolio piece #16.
+questions:
+  - id: tutorial
+    prompt: {en: "What is a tutorial for?"}
+    guidance: {en: "Teaching a beginner by doing — guiding them hand-in-hand to a working result so they gain confidence and a foundation; it's learning-oriented, unlike a how-to that assumes the reader knows what they want."}
+  - id: earlysuccess
+    prompt: {en: "Why does early success matter?"}
+    guidance: {en: "Getting the beginner to a working result quickly builds confidence and motivation; a tutorial that takes ages before anything works loses people, so early, concrete success is key."}
+  - id: reliable
+    prompt: {en: "Why must every step be reliable?"}
+    guidance: {en: "Nothing frustrates a beginner more than a step that fails; tutorials must be carefully tested and reassuring, minimising what can go wrong, so the beginner succeeds and feels capable."}
+rubric:
+  en:
+    - "Learning-oriented tutorial written (guides a beginner to a working result)"
+    - "Early success achieved (quick working result); concrete, not abstract"
+    - "Every step reliable (tested) and reassuring/guided; what can go wrong minimised"
+    - "How a tutorial differs from a how-to and why early success matters explained; tutorial and note committed"
+licence: CC-BY-SA-4.0

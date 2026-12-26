@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Edit documentation for clarity, correctness (accuracy), completeness and consistency, and
+    review docs systematically (read as the target reader; check accuracy; test
+    instructions/examples), catching the problems that make docs fail (unclear passages, errors,
+    gaps, inconsistencies, untested steps) — reviewing a doc and listing the specific problems
+    you found and how you'd fix each.
+deliverable:
+  en: >-
+    A committed edited/reviewed doc (before/after or review notes) raising it to a higher
+    standard, with a note on the process. Portfolio piece #25.
+questions:
+  - id: edit
+    prompt: {en: "What do you edit documentation for?"}
+    guidance: {en: "Clarity (every sentence as clear as it can be), correctness (accuracy — the most important), completeness (nothing missing the reader needs), consistency (terminology, style, formatting), and structure."}
+  - id: review
+    prompt: {en: "What is systematic review?"}
+    guidance: {en: "A critical pass reading as the target reader would (would they understand and succeed?), checking accuracy (ideally with an expert), testing instructions/examples, and flagging problems — catching what the writer missed."}
+  - id: draft
+    prompt: {en: "Why edit and review, not just write?"}
+    guidance: {en: "The first draft is rarely the best; a fresh critical pass catches unclear passages, errors, gaps, inconsistencies and untested steps — taking docs from draft to dependable."}
+rubric:
+  en:
+    - "Documentation edited for clarity, correctness (accuracy), completeness and consistency"
+    - "Docs reviewed systematically (read as target reader; accuracy checked; instructions/examples tested)"
+    - "Problems that make docs fail caught (unclear passages, errors, gaps, inconsistencies, untested steps)"
+    - "A doc reviewed with specific problems and fixes listed; edited/reviewed doc and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 Technical writing foundations (weeks 1-2)"}
+missions: [m1-what-is-tw, m1b-tools-setup, m3-clear-doc-project]
+check: week-check.yaml
+module_proof: true

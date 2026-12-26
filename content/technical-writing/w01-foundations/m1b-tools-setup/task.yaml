@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Learn Markdown (headings, lists, links, code blocks, tables — enough for structured docs),
+    set up a text/code editor (e.g. VSCodium) and version control (git), and produce a first
+    clean, structured Markdown document — writing a short structured Markdown doc (with
+    headings, a list, a link and a code block) and confirming it renders cleanly.
+deliverable:
+  en: >-
+    A committed first clean, structured Markdown document with a note on the docs-as-code
+    toolkit. Portfolio piece #2.
+questions:
+  - id: markdown
+    prompt: {en: "What is Markdown and why use it?"}
+    guidance: {en: "A simple plain-text formatting syntax (headings, bold, lists, links, code) that's readable as-is and converts to formatted docs; it's the standard for technical docs (READMEs, docs sites, wikis)."}
+  - id: docsascode
+    prompt: {en: "What is docs-as-code?"}
+    guidance: {en: "Treating docs like code — written in Markdown, edited in a code editor, and kept in version control (git): tracked, reviewed and versioned — the modern technical-docs toolkit."}
+  - id: foundation
+    prompt: {en: "Why is this toolkit the foundation?"}
+    guidance: {en: "It's free, standard, and what real technical writers use; fluency in Markdown and the editor/git workflow is the practical base for writing everything in the course."}
+rubric:
+  en:
+    - "Markdown learned (headings, lists, links, code blocks, tables)"
+    - "Editor (e.g. VSCodium) and version control (git) set up"
+    - "First clean, structured Markdown document produced"
+    - "A structured Markdown doc confirmed rendering cleanly; document and note committed"
+licence: CC-BY-SA-4.0

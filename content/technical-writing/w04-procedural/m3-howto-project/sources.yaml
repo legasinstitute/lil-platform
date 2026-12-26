@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "How-to / tutorial writing", url: "https://diataxis.fr/how-to-guides/", note: "Procedural docs."}
+  - {title: "Tutorials", url: "https://diataxis.fr/tutorials/", note: "Tutorial writing."}
+  - {title: "Testing instructions", url: "https://developers.google.com/tech-writing/two", note: "Verifying docs."}
