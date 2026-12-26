@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from functools import wraps
 
-from django.core.exceptions import PermissionDenied
+from django.contrib import messages
 from django.http import Http404
 from django.shortcuts import redirect
 from django.utils import timezone
@@ -41,6 +41,19 @@ def has_perm(person, perm: str, scope_type: str = "", scope_id: str = "") -> boo
     return False
 
 
+def may_give(person, perm: str, scope_type: str = "", scope_id: str = "") -> bool:
+    """True if this person may give `perm` to someone. Only an Owner gives Owner; everyone else can only pass on
+    what they hold, at the same reach or less. Without this, "grant permissions" would mean "take any permission"."""
+    if person is None or not person.active:
+        return False
+    if person.is_owner:
+        return True
+    if perm == "people.grant_owner":
+        return False
+    return any(g.permission == perm and (not g.scope_type or (g.scope_type, g.scope_id) == (scope_type, scope_id))
+               for g in effective_grants(person))
+
+
 def allowed_areas(person):
     """Areas the person can see at all (holds at least one permission in them)."""
     if person is None or not person.active:
@@ -67,6 +80,13 @@ def recently_authenticated(request) -> bool:
     return (timezone.now().timestamp() - float(ts)) <= settings.REAUTH_WINDOW_SECONDS
 
 
+def _page_before(request) -> str:
+    """The Console page a form was sent from, as a path on this site only."""
+    from urllib.parse import urlsplit
+    u = urlsplit(request.headers.get("Referer", ""))
+    return u.path if u.netloc == request.get_host() and u.path.startswith("/") and not u.path.startswith("//") else "/"
+
+
 def require(perm: str, scope_arg: str | None = None):
     """View decorator: the viewer's Person must hold `perm`. High-risk perms also need recent auth.
 
@@ -83,7 +103,10 @@ def require(perm: str, scope_arg: str | None = None):
                 raise Http404  # never reveal the existence of something they can't see
             p = catalogue.BY_KEY.get(perm)
             if p and p.high_risk and not recently_authenticated(request):
-                request.session["reauth_next"] = request.get_full_path()
+                # A form cannot be sent again after the question, so go back to the page that holds it.
+                request.session["reauth_next"] = request.get_full_path() if request.method == "GET" else _page_before(request)
+                if request.method != "GET":
+                    messages.info(request, "Nothing was changed yet. Confirm that it is you, then press the button again.")
                 return redirect("reauth")
             return view(request, *args, **kwargs)
         wrapped.required_perm = perm

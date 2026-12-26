@@ -5,7 +5,9 @@ named `_<action>` to match ChangeRecord.action. Kept deliberately small and expl
 """
 from __future__ import annotations
 
-from .base import Adapter, AdapterError
+from urllib.parse import urlencode
+
+from .base import Adapter, AdapterError, AdapterRefused
 
 
 class AuthentikAdapter(Adapter):
@@ -42,16 +44,25 @@ class AuthentikAdapter(Adapter):
         })
         return {"user_pk": user.get("pk"), "email": after["email"]}
 
-    def _suspend(self, change):
+    def _pk(self, change):
+        """The account number, looked up by email when the change does not carry it."""
         pk = change.after.get("authentik_pk") or change.before.get("authentik_pk")
-        if not pk:
-            raise AdapterError("no authentik user pk to suspend")
+        if pk:
+            return pk
+        email = (change.after.get("email") or change.target or "").lower()
+        rows = self._req("GET", "/api/v3/core/users/?" + urlencode({"email": email})).get("results", []) if email else []
+        rows = [u for u in rows if (u.get("email") or "").lower() == email]
+        if len(rows) != 1:
+            raise AdapterRefused(f"{len(rows)} sign-in accounts have the email {email or '(none)'}")
+        return rows[0]["pk"]
+
+    def _suspend(self, change):
+        pk = self._pk(change)
         self._req("PATCH", f"/api/v3/core/users/{pk}/", {"is_active": False})
-        self._req("POST", f"/api/v3/core/users/{pk}/remove_session/", {})  # drop live sessions
         return {"suspended": pk}
 
     def _restore(self, change):
-        pk = change.after.get("authentik_pk") or change.before.get("authentik_pk")
+        pk = self._pk(change)
         self._req("PATCH", f"/api/v3/core/users/{pk}/", {"is_active": True})
         return {"restored": pk}
 
@@ -64,8 +75,3 @@ class AuthentikAdapter(Adapter):
         self._req("POST", f"/api/v3/core/groups/{change.after['group_pk']}/remove_user/",
                   {"pk": change.after["user_pk"]})
         return {"removed": change.after}
-
-    def _force_signout(self, change):
-        pk = change.after.get("authentik_pk")
-        self._req("POST", f"/api/v3/core/users/{pk}/remove_session/", {})
-        return {"signed_out": pk}

@@ -5,10 +5,11 @@
 <h1>{% if tutor_id %}Edit tutor{% else %}New tutor{% endif %}</h1>
 <form method="post" action="{% url 'tutor_save' %}" class="stack">{% csrf_token %}
   {% if tutor_id %}<input type="hidden" name="id" value="{{ tutor_id }}">{% endif %}
-  <label>Name<input name="name" value="{{ current.name|default:'' }}" required></label>
-  <label>Email<input type="email" name="email" value="{{ current.email|default:'' }}" required></label>
-  <label>Headline<input name="headline" value="{{ current.headline|default:'' }}" placeholder="e.g. Security engineer, Orange SL"></label>
-  <label>Contact<input name="contact" value="{{ current.contact|default:'' }}" placeholder="Help channel, session link…"></label>
+  <label>Name<input name="name" maxlength="160" value="{{ current.name|default:'' }}" required></label>
+  <label>Email<input type="email" name="email" value="{{ current.email|default:'' }}" required{% if tutor_id %} readonly{% endif %}></label>
+  <label>Headline<input name="headline" maxlength="200" value="{{ current.headline|default:'' }}" placeholder="e.g. Security engineer, Orange SL"></label>
+  <label>About<textarea name="bio" rows="4">{{ current.bio|default:'' }}</textarea></label>
+  <label>Contact<input name="contact" maxlength="300" value="{{ current.contact|default:'' }}" placeholder="Help channel, session link…"></label>
   <label>Active<select name="active"><option value="1" {% if current.active or not tutor_id %}selected{% endif %}>Active</option><option value="0" {% if tutor_id and not current.active %}selected{% endif %}>Inactive</option></select></label>
   <button class="btn">Save tutor</button>
 </form>

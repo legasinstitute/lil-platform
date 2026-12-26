@@ -41,6 +41,7 @@ code{background:var(--sand-2);padding:.05rem .35rem;border-radius:.3rem;font-siz
 .tag.bad{background:var(--coral-strong);color:#fff}
 .tag.warn{background:#caa23a;color:#fff}
 .flash{background:var(--teal-soft);color:var(--teal-deep);border-radius:var(--radius);padding:.6rem .9rem;margin:1rem 0;font-weight:600}
+.flash.warning{background:#fdf1d3;color:#6b4a00}
 .flash.error{background:#fde7e1;color:var(--coral-strong)}
 .field{margin:.6rem 0;display:flex;flex-direction:column;gap:.25rem;max-width:34rem}
 .field label{font-weight:600;font-size:.92rem}

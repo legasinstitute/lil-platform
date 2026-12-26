@@ -1,6 +1,7 @@
 import hmac
 import json
 import logging
+import secrets
 from urllib.parse import quote, urlencode
 
 from django.conf import settings
@@ -8,6 +9,7 @@ from django.contrib import messages
 from django.contrib.auth import logout
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -16,6 +18,7 @@ from django.utils.text import slugify
 from django.views.decorators.http import require_GET, require_POST
 
 from django.views.decorators.csrf import csrf_exempt
+from django.db import transaction
 from django.db.models import Q
 
 from . import catalogue, certificates, cohorts as cohorts_mod, events as events_mod, paths, tutors as tutors_mod, vault
@@ -140,6 +143,7 @@ def dashboard(request):
         "doc_count": s.documents.count(),
         "certs": list(s.certificates.all()),
         "events": events_mod.split_upcoming_past(s)[0][:3],
+        "news": events_mod.news_for(s),
         "cohort": cohorts_mod.for_student(s),
     })
 
@@ -744,7 +748,7 @@ def internal_console_tutors(request):
     qs = Tutor.objects.all() if include_inactive else Tutor.objects.filter(active=True)
     rows = []
     for t in qs.select_related("user").prefetch_related("assignments"):
-        rows.append({"id": t.pk, "name": t.name, "headline": t.headline, "contact": t.contact,
+        rows.append({"id": t.pk, "name": t.name, "headline": t.headline, "bio": t.bio, "contact": t.contact,
                      "email": t.user.email if t.user_id else "", "active": t.active,
                      "covers": [{"id": a.pk, "scope": a.scope, "scope_id": a.scope_id,
                                  "guide_kind": a.guide_kind, "guide_url": a.guide_url}
@@ -768,9 +772,11 @@ def internal_console_events(request):
     if not _internal_ok(request):
         raise Http404
     from .models import Event
-    rows = [{"id": e.pk, "title": e.title, "kind": e.kind, "scope": e.scope, "scope_id": e.scope_id,
-             "starts_at": e.starts_at.isoformat(), "cancelled": e.cancelled, "has_recording": bool(e.recording_url)}
-            for e in Event.objects.all()[:200]]
+    rows = [{"id": e.pk, "title": e.title, "kind": e.kind, "summary": e.summary, "scope": e.scope, "scope_id": e.scope_id,
+             "starts_at": e.starts_at.isoformat(), "duration_minutes": e.duration_minutes, "host_name": e.host_name,
+             "join_url": e.join_url, "recording_url": e.recording_url,
+             "cancelled": e.cancelled, "has_recording": bool(e.recording_url)}
+            for e in Event.objects.order_by("-starts_at")[:200]]
     return JsonResponse({"events": rows})
 
 
@@ -778,8 +784,8 @@ def internal_console_events(request):
 def _scope_recipients(scope, scope_id):
     """Emails of the onboarded learners a given scope targets (all / path / course / cohort)."""
     from .models import CohortMembership
-    qs = Student.objects.filter(onboarded_at__isnull=False).select_related("user").exclude(user__email="")
-    if scope == "path":
+    qs = Student.objects.filter(onboarded_at__isnull=False, deletion_requested_at__isnull=True).select_related("user").exclude(user__email="")
+    if scope == "path" and scope_id != paths.FOUNDATIONS:  # everyone is on Foundations
         qs = qs.filter(path_enrolments__path_id=scope_id)
     elif scope == "course":
         qs = qs.filter(enrolments__course_id=scope_id)
@@ -787,6 +793,50 @@ def _scope_recipients(scope, scope_id):
         ids = CohortMembership.objects.filter(cohort_id=scope_id).values_list("student_id", flat=True)
         qs = qs.filter(pk__in=list(ids))
     return list(qs.values_list("user__email", flat=True).distinct())
+
+
+def _refuse(reason, status=400):
+    return JsonResponse({"ok": False, "error": str(reason)}, status=status)
+
+
+def _pk(value):
+    """A record number from a request, or 0 (which matches nothing) when it is not a number."""
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _text(b, key, default=""):
+    v = b.get(key, default)
+    return v.strip() if isinstance(v, str) else ("" if v is None else str(v))
+
+
+def _scope_problem(scope, scope_id):
+    """Why this audience cannot be used, or '' when it can. A wrong id would otherwise reach nobody, silently."""
+    from .models import Cohort
+    if scope == "all":
+        return "Leave the id empty when it is for all learners." if scope_id else ""
+    if scope == "path":
+        return "" if catalogue.path_by_id(scope_id) else f"There is no path with the id '{scope_id}'."
+    if scope == "course":
+        return "" if catalogue.by_id(scope_id) else f"There is no course with the id '{scope_id}'."
+    if scope == "cohort":
+        return "" if Cohort.objects.filter(pk=_pk(scope_id)).exists() else f"There is no cohort with the id '{scope_id}'."
+    return "Pick who it is for."
+
+
+def _model_problem(obj, exclude=()):
+    """The first thing wrong with a record before it is saved, in words a person can act on."""
+    try:
+        obj.full_clean(exclude=list(exclude))
+    except ValidationError as exc:
+        field, errors = next(iter(exc.message_dict.items()))
+        return (errors[0] if field == "__all__" else f"{field.replace('_', ' ').capitalize()}: {errors[0]}")
+    for f in ("join_url", "recording_url", "guide_url"):
+        if getattr(obj, f, "") and not getattr(obj, f).startswith("https://"):
+            return f"{f.replace('_', ' ').capitalize()}: use a link that starts with https://"
+    return ""
 
 
 def _event_recipients(ev):
@@ -800,30 +850,40 @@ def internal_console_event_save(request):
         raise Http404
     from .models import Event
     b = _json_or_empty(request.body)
-    fields = dict(title=b.get("title", "").strip(), kind=b.get("kind", "class"),
-                  summary=b.get("summary", ""), scope=b.get("scope", "all"), scope_id=b.get("scope_id", ""),
-                  duration_minutes=int(b.get("duration_minutes", 60)), host_name=b.get("host_name", ""),
-                  join_url=b.get("join_url", ""), recording_url=b.get("recording_url", ""))
-    starts = parse_datetime(b["starts_at"]) if b.get("starts_at") else None
+    minutes = _pk(b.get("duration_minutes", 60))
+    if not 5 <= minutes <= 600:
+        return _refuse("Duration: give 5 to 600 minutes.")
+    fields = dict(title=_text(b, "title"), kind=_text(b, "kind", "class"), summary=_text(b, "summary"),
+                  scope=_text(b, "scope", "all"), scope_id=_text(b, "scope_id"), duration_minutes=minutes,
+                  host_name=_text(b, "host_name"), join_url=_text(b, "join_url"), recording_url=_text(b, "recording_url"))
+    try:
+        starts = parse_datetime(_text(b, "starts_at"))
+    except ValueError:
+        starts = None
     if starts and timezone.is_naive(starts):
         starts = timezone.make_aware(starts)
     if not fields["title"] or not starts:
-        return JsonResponse({"ok": False, "error": "title and starts_at required"}, status=400)
+        return _refuse("Give a title and a start time.")
     fields["starts_at"] = starts
+    why = _scope_problem(fields["scope"], fields["scope_id"])
+    if why:
+        return _refuse(why)
     if b.get("id"):
-        ev = Event.objects.filter(pk=b["id"]).first()
+        ev = Event.objects.filter(pk=_pk(b["id"])).first()
         if not ev:
-            return JsonResponse({"ok": False, "error": "no such event"}, status=404)
+            return _refuse("There is no such event.", 404)
         for k, v in fields.items():
             setattr(ev, k, v)
-        ev.save()
     else:
-        # Default a Jitsi room if none supplied.
-        ev = Event(created_by=b.get("by", "console"), **fields)
-        if not ev.join_url and ev.kind != "other":
-            ev.save()
-            ev.join_url = f"https://meet.jit.si/LIL-{ev.pk}-{slugify(ev.title)[:40]}"
-        ev.save()
+        ev = Event(created_by=_text(b, "by", "console")[:150], **fields)
+    why = _model_problem(ev)
+    if why:
+        return _refuse(why)
+    ev.save()
+    if not ev.join_url and ev.kind != "other":  # a Jitsi room when no link was given
+        # The random part keeps strangers out: a room name made only from the title could be guessed.
+        ev.join_url = f"https://meet.jit.si/LIL-{ev.pk}-{slugify(ev.title)[:40]}-{secrets.token_hex(4)}"
+        ev.save(update_fields=["join_url"])
     return JsonResponse({"ok": True, "id": ev.pk, "join_url": ev.join_url})
 
 
@@ -834,9 +894,9 @@ def internal_console_event_cancel(request):
         raise Http404
     from .models import Event
     b = _json_or_empty(request.body)
-    ev = Event.objects.filter(pk=b.get("id")).first()
+    ev = Event.objects.filter(pk=_pk(b.get("id"))).first()
     if not ev:
-        return JsonResponse({"ok": False, "error": "no such event"}, status=404)
+        return _refuse("There is no such event.", 404)
     ev.cancelled_at = timezone.now()
     ev.save(update_fields=["cancelled_at"])
     return JsonResponse({"ok": True, "id": ev.pk})
@@ -847,20 +907,24 @@ def internal_console_event_cancel(request):
 def internal_console_event_broadcast(request):
     if not _internal_ok(request):
         raise Http404
-    from django.core.mail import send_mass_mail
+    from . import outbox
     from .models import Event
     b = _json_or_empty(request.body)
-    ev = Event.objects.filter(pk=b.get("id")).first()
+    ev = Event.objects.filter(pk=_pk(b.get("id"))).first()
     if not ev:
-        return JsonResponse({"ok": False, "error": "no such event"}, status=404)
+        return _refuse("There is no such event.", 404)
+    if ev.cancelled:
+        return _refuse("This event is cancelled.", 409)
+    if ev.is_past:
+        return _refuse("This event is over.", 409)
     recipients = _event_recipients(ev)
     when = timezone.localtime(ev.starts_at).strftime("%a %d %b %Y, %H:%M")
-    subject = f"LIL {ev.get_kind_display()}: {ev.title}"
-    body = (f"{ev.title}\n{when} ({ev.duration_minutes} min)\n\n{ev.summary}\n\n"
-            f"{'Join: ' + ev.join_url if ev.join_url else ''}\n\n— Legas Institute of Learning")
-    messages_ = [(subject, body, settings.DEFAULT_FROM_EMAIL, [e]) for e in recipients if e]
-    sent = send_mass_mail(messages_, fail_silently=True) if messages_ else 0
-    return JsonResponse({"ok": True, "id": ev.pk, "recipients": len(recipients), "sent": sent})
+    body = (f"{ev.title}\n{when} Freetown time ({ev.duration_minutes} min)\n\n{ev.summary}\n\n"
+            f"{'Join: ' + ev.join_url if ev.join_url else ''}\n\nLegas Institute of Learning")
+    # Same event, same start time, same day: once for each learner. A reminder on another day still goes out.
+    prefix = f"event:{ev.pk}:{ev.starts_at:%Y%m%d%H%M}:{timezone.now():%Y%m%d}"
+    queued = outbox.queue(prefix, f"LIL {ev.get_kind_display()}: {ev.title}", body, recipients)
+    return JsonResponse({"ok": True, "id": ev.pk, "recipients": len(recipients), "queued": queued})
 
 
 # --- Console announcements: draft/list/broadcast (ADR 0004) ---
@@ -868,10 +932,12 @@ def internal_console_event_broadcast(request):
 def internal_console_announcements(request):
     if not _internal_ok(request):
         raise Http404
+    from . import outbox
     from .models import Announcement
     rows = [{"id": a.pk, "title": a.title, "scope": a.scope, "scope_id": a.scope_id, "status": a.status,
              "created_by": a.created_by, "created_at": a.created_at.isoformat(),
-             "sent_at": a.sent_at.isoformat() if a.sent_at else None, "recipients": a.recipients}
+             "sent_at": a.sent_at.isoformat() if a.sent_at else None, "recipients": a.recipients,
+             **(outbox.progress(f"announcement:{a.pk}") if a.status == "sent" else {})}
             for a in Announcement.objects.all()[:200]]
     return JsonResponse({"announcements": rows})
 
@@ -883,21 +949,26 @@ def internal_console_announcement_save(request):
         raise Http404
     from .models import Announcement
     b = _json_or_empty(request.body)
-    title, body = (b.get("title") or "").strip(), (b.get("body") or "").strip()
-    if not title or not body:
-        return JsonResponse({"ok": False, "error": "title and body required"}, status=400)
-    fields = dict(title=title, body=body, scope=b.get("scope", "all"), scope_id=b.get("scope_id", ""))
+    fields = dict(title=_text(b, "title"), body=_text(b, "body"), scope=_text(b, "scope", "all"), scope_id=_text(b, "scope_id"))
+    if not fields["title"] or not fields["body"]:
+        return _refuse("Give a title and a message.")
+    why = _scope_problem(fields["scope"], fields["scope_id"])
+    if why:
+        return _refuse(why)
     if b.get("id"):
-        a = Announcement.objects.filter(pk=b["id"]).first()
+        a = Announcement.objects.filter(pk=_pk(b["id"])).first()
         if not a:
-            return JsonResponse({"ok": False, "error": "no such announcement"}, status=404)
+            return _refuse("There is no such announcement.", 404)
         if a.status == "sent":
-            return JsonResponse({"ok": False, "error": "a sent announcement can't be edited"}, status=409)
+            return _refuse("This announcement was sent, so it cannot be changed.", 409)
         for k, v in fields.items():
             setattr(a, k, v)
-        a.save()
     else:
-        a = Announcement.objects.create(created_by=b.get("by", "console"), **fields)
+        a = Announcement(created_by=_text(b, "by", "console")[:150], **fields)
+    why = _model_problem(a)
+    if why:
+        return _refuse(why)
+    a.save()
     return JsonResponse({"ok": True, "id": a.pk})
 
 
@@ -906,24 +977,22 @@ def internal_console_announcement_save(request):
 def internal_console_announcement_broadcast(request):
     if not _internal_ok(request):
         raise Http404
-    from django.core.mail import send_mass_mail
+    from . import outbox
     from .models import Announcement
     b = _json_or_empty(request.body)
-    a = Announcement.objects.filter(pk=b.get("id")).first()
-    if not a:
-        return JsonResponse({"ok": False, "error": "no such announcement"}, status=404)
-    if a.status == "sent":
-        return JsonResponse({"ok": False, "error": "already sent"}, status=409)
-    recipients = _scope_recipients(a.scope, a.scope_id)
-    subject = f"LIL: {a.title}"
-    body = f"{a.body}\n\n— Legas Institute of Learning"
-    msgs = [(subject, body, settings.DEFAULT_FROM_EMAIL, [e]) for e in recipients if e]
-    sent = send_mass_mail(msgs, fail_silently=True) if msgs else 0
-    a.status = "sent"
-    a.sent_at = timezone.now()
-    a.recipients = len(recipients)
-    a.save(update_fields=["status", "sent_at", "recipients"])
-    return JsonResponse({"ok": True, "id": a.pk, "recipients": len(recipients), "sent": sent})
+    with transaction.atomic():
+        a = Announcement.objects.select_for_update().filter(pk=_pk(b.get("id"))).first()
+        if not a:
+            return _refuse("There is no such announcement.", 404)
+        if a.status == "sent":
+            return _refuse("This announcement was already sent.", 409)
+        recipients = _scope_recipients(a.scope, a.scope_id)
+        if not recipients:
+            return _refuse("No learner matches this audience yet, so nothing was sent.", 409)
+        queued = outbox.queue(f"announcement:{a.pk}", f"LIL: {a.title}", f"{a.body}\n\nLegas Institute of Learning", recipients)
+        a.status, a.sent_at, a.recipients = "sent", timezone.now(), len(recipients)
+        a.save(update_fields=["status", "sent_at", "recipients"])
+    return JsonResponse({"ok": True, "id": a.pk, "recipients": len(recipients), "queued": queued})
 
 
 # --- Console tutor management: profile, course/path assignment with a guide (ADR 0004) ---
@@ -935,30 +1004,31 @@ def internal_console_tutor_save(request):
     from django.contrib.auth import get_user_model
     from .models import Tutor
     b = _json_or_empty(request.body)
-    name = (b.get("name") or "").strip()
-    email = (b.get("email") or "").strip().lower()
+    U = get_user_model()
+    name, email = _text(b, "name"), _text(b, "email").lower()
     if not name or not email:
-        return JsonResponse({"ok": False, "error": "name and email required"}, status=400)
-    fields = dict(name=name, headline=b.get("headline", ""), bio=b.get("bio", ""),
-                  contact=b.get("contact", ""), active=bool(b.get("active", True)))
+        return _refuse("Give a name and an email.")
+    try:
+        validate_email(email)
+    except ValidationError:
+        return _refuse("Email: enter a valid email address.")
+    fields = {k: _text(b, k) for k in ("headline", "bio", "contact") if k in b}  # a field that was not sent keeps its value
+    fields.update(name=name, active=bool(b.get("active", True)))
     if b.get("id"):
-        t = Tutor.objects.filter(pk=b["id"]).first()
+        t = Tutor.objects.select_related("user").filter(pk=_pk(b["id"])).first()
         if not t:
-            return JsonResponse({"ok": False, "error": "no such tutor"}, status=404)
-        for k, v in fields.items():
-            setattr(t, k, v)
-        t.save()
+            return _refuse("There is no such tutor.", 404)
+        if t.user.email.lower() != email:
+            return _refuse("The email is the tutor's sign-in, so it cannot be changed here. Add a new tutor for a new address.", 409)
     else:
-        U = get_user_model()
-        user, _ = U.objects.get_or_create(username=email, defaults={"email": email})
-        if not user.email:
-            user.email = email
-            user.save(update_fields=["email"])
-        t, created = Tutor.objects.get_or_create(user=user, defaults=fields)
-        if not created:
-            for k, v in fields.items():
-                setattr(t, k, v)
-            t.save()
+        user = U.objects.filter(email__iexact=email).first() or U.objects.get_or_create(username=email, defaults={"email": email})[0]
+        t = Tutor.objects.filter(user=user).first() or Tutor(user=user)
+    for k, v in fields.items():
+        setattr(t, k, v)
+    why = _model_problem(t)
+    if why:
+        return _refuse(why)
+    t.save()
     return JsonResponse({"ok": True, "id": t.pk})
 
 
@@ -969,13 +1039,23 @@ def internal_console_tutor_assign(request):
         raise Http404
     from .models import Tutor, TutorAssignment
     b = _json_or_empty(request.body)
-    t = Tutor.objects.filter(pk=b.get("tutor_id")).first()
-    scope, scope_id = b.get("scope"), (b.get("scope_id") or "").strip()
-    if not t or scope not in ("course", "path") or not scope_id:
-        return JsonResponse({"ok": False, "error": "tutor_id, scope (course|path) and scope_id required"}, status=400)
-    a, _ = TutorAssignment.objects.update_or_create(
-        tutor=t, scope=scope, scope_id=scope_id,
-        defaults={"guide_kind": b.get("guide_kind", ""), "guide_url": b.get("guide_url", "")})
+    t = Tutor.objects.filter(pk=_pk(b.get("tutor_id"))).first()
+    scope, scope_id = _text(b, "scope"), _text(b, "scope_id")
+    if not t:
+        return _refuse("There is no such tutor.", 404)
+    if scope not in ("course", "path"):
+        return _refuse("Pick a course or a path.")
+    why = _scope_problem(scope, scope_id)
+    if why:
+        return _refuse(why)
+    a = TutorAssignment.objects.filter(tutor=t, scope=scope, scope_id=scope_id).first() or TutorAssignment(tutor=t, scope=scope, scope_id=scope_id)
+    a.guide_kind, a.guide_url = _text(b, "guide_kind"), _text(b, "guide_url")
+    if bool(a.guide_kind) != bool(a.guide_url):
+        return _refuse("Give both the kind of guide and its link, or neither.")
+    why = _model_problem(a)
+    if why:
+        return _refuse(why)
+    a.save()
     return JsonResponse({"ok": True, "id": a.pk})
 
 
@@ -986,8 +1066,8 @@ def internal_console_tutor_unassign(request):
         raise Http404
     from .models import TutorAssignment
     b = _json_or_empty(request.body)
-    n, _ = TutorAssignment.objects.filter(pk=b.get("assignment_id")).delete()
-    return JsonResponse({"ok": bool(n)})
+    n, _ = TutorAssignment.objects.filter(pk=_pk(b.get("assignment_id"))).delete()
+    return JsonResponse({"ok": True}) if n else _refuse("This assignment was already removed.", 404)
 
 
 # --- Console analytics: aggregate learning-system figures (ADR 0004) ---
@@ -1073,7 +1153,7 @@ def internal_console_submission_grade(request):
         raise Http404
     from .models import TaskSubmission
     b = _json_or_empty(request.body)
-    s = TaskSubmission.objects.filter(pk=b.get("id")).first()
+    s = TaskSubmission.objects.filter(pk=_pk(b.get("id"))).first()
     if not s:
         return JsonResponse({"ok": False, "error": "no such submission"}, status=404)
     result = b.get("result")

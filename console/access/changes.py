@@ -5,12 +5,16 @@ target system's adapter, and audits the result. Nothing is reported done unless 
 """
 from __future__ import annotations
 
+import logging
+
 from django.utils import timezone
 
 from . import audit
 from .adapters.registry import adapter_for
-from .adapters.base import AdapterError
+from .adapters.base import AdapterError, AdapterRefused
 from .models import ChangeRecord
+
+log = logging.getLogger("access.changes")
 
 
 def apply_change(actor_email, area, action, target_system, target="", before=None, after=None,
@@ -18,7 +22,7 @@ def apply_change(actor_email, area, action, target_system, target="", before=Non
     """Create and apply a change. If `scheduled_for` is in the future, queue it instead."""
     cr = ChangeRecord.objects.create(
         actor_email=actor_email, area=area, action=action, target_system=target_system,
-        target=target, before=before or {}, after=after or {},
+        target=target[:200], before=before or {}, after=after or {},
         scheduled_for=scheduled_for,
         status="scheduled" if (scheduled_for and scheduled_for > timezone.now()) else "pending",
     )
@@ -49,6 +53,14 @@ def _run(cr: ChangeRecord, ip=None):
             cr.status = "failed"
             cr.error = str(e)[:500]
             cr.save(update_fields=["status", "error", "attempts"])
+            if isinstance(e, AdapterRefused):
+                break
+        except Exception as e:  # noqa: BLE001 - a fault in one system must not break the page or lose the record
+            log.exception("change %s %s.%s failed", cr.pk, cr.area, cr.action)
+            cr.status = "failed"
+            cr.error = f"unexpected fault: {type(e).__name__}"
+            cr.save(update_fields=["status", "error", "attempts"])
+            break
     audit.record(cr.actor_email, f"{cr.area}.{cr.action}.failed", cr.target,
                  {"system": cr.target_system, "error": cr.error}, ip)
     return cr
@@ -59,6 +71,13 @@ def retry(cr: ChangeRecord, ip=None):
     cr.status = "pending"
     cr.save(update_fields=["status"])
     return _run(cr, ip)
+
+
+def discard(cr: ChangeRecord, actor_email: str, ip=None):
+    """Take a change that will not be made out of the queue. The record stays."""
+    cr.status = "discarded"
+    cr.save(update_fields=["status"])
+    audit.record(actor_email, f"{cr.area}.{cr.action}.dropped", cr.target, {"system": cr.target_system, "error": cr.error}, ip)
 
 
 def run_due_scheduled(now=None):

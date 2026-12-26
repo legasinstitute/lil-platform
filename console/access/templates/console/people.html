@@ -3,11 +3,11 @@
 {% block content %}
 <h1>People &amp; access</h1>
 <p class="lead">Everyone with Console access. Learners are managed separately.</p>
-<details class="invite"><summary>Invite someone</summary>
+<details class="invite"><summary>Add someone</summary>
 <form method="post" action="{% url 'person_invite' %}">{% csrf_token %}
-  <div class="field"><label for="name">Full name</label><input id="name" name="name" required></div>
+  <div class="field"><label for="name">Full name</label><input id="name" name="name" maxlength="160" required></div>
   <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required></div>
-  <button class="btn" type="submit">Send invite</button>
+  <button class="btn" type="submit">Add person</button>
 </form></details>
 <table class="data"><thead><tr><th>Name</th><th>Email</th><th>Title / org</th><th>Status</th></tr></thead><tbody>
 {% for p in people %}<tr>

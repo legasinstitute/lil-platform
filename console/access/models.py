@@ -144,7 +144,7 @@ class ChangeRecord(models.Model):
 
     Nothing is reported as done unless the target system confirmed it (status == applied)."""
 
-    STATUS = [("applied", "Applied"), ("failed", "Failed"), ("scheduled", "Scheduled"), ("pending", "Pending")]
+    STATUS = [("applied", "Applied"), ("failed", "Failed"), ("scheduled", "Scheduled"), ("pending", "Pending"), ("discarded", "Dropped")]
 
     at = models.DateTimeField(auto_now_add=True)
     actor_email = models.CharField(max_length=254)

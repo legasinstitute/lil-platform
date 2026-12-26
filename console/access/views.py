@@ -1,7 +1,11 @@
 """Console views (Increment 1 — access core): dashboard, people, grants, roles, audit, action queue."""
 from __future__ import annotations
 
+from datetime import date, datetime, time
+
 from django.contrib import messages
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
 from django.http import Http404, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
@@ -116,13 +120,38 @@ def person_invite(request):
     if Person.objects.filter(email__iexact=email).exists():
         messages.error(request, "That person already has access.")
         return redirect("people")
+    try:
+        validate_email(email)
+    except ValidationError:
+        messages.error(request, "Enter a valid email address.")
+        return redirect("people")
+    if len(name) > 160:
+        messages.error(request, "That name is too long.")
+        return redirect("people")
     p = Person.objects.create(email=email, name=name, invited_by=request.person.email)
-    changes.apply_change(request.person.email, "people", "invite", "authentik",
-                         target=email, after={"email": email, "name": name}, ip=_ip(request))
-    changes.apply_change(request.person.email, "people", "access_add", "cloudflare",
-                         target=email, after={"email": email}, ip=_ip(request))
-    messages.success(request, f"Invited {name}. They can sign in once Cloudflare Access has them (synced now).")
+    problem = _sync_access(request, email, name, "invite", "access_add")
+    if problem:
+        messages.warning(request, f"{name} is on the Console's list, but cannot sign in yet: {problem}. "
+                                  "It waits in the queue. Until it is done, add the address to the Console's Access policy in Cloudflare.")
+    else:
+        messages.success(request, f"{name} can now sign in. No email is sent: give them the Console's address. Then choose their role below.")
     return redirect("person_detail", pk=p.pk)
+
+
+def _sync_access(request, email, name, account_action, access_action):
+    """Tell the systems at the door about a person. Returns what went wrong, or ''. The sign-in account is
+    only changed when that link is set up: with Cloudflare Access on, the Console does not need it."""
+    from django.conf import settings
+    todo = [(access_action, "cloudflare")]
+    if settings.ADAPTERS_DRY_RUN or (settings.AUTHENTIK_API_URL and settings.AUTHENTIK_API_TOKEN):
+        todo.insert(0, (account_action, "authentik"))
+    problems = []
+    for action, system in todo:
+        cr = changes.apply_change(request.person.email, "people", action, system, target=email,
+                                  after={"email": email, "name": name}, ip=_ip(request))
+        if cr.status != "applied":
+            problems.append(cr.error or cr.status)
+    return "; ".join(problems)
 
 
 @perms.require("people.suspend")
@@ -135,12 +164,15 @@ def person_suspend(request, pk):
     restoring = target.suspended_at is not None
     target.suspended_at = None if restoring else timezone.now()
     target.save(update_fields=["suspended_at"])
-    changes.apply_change(request.person.email, "people", "restore" if restoring else "suspend",
-                         "authentik", target=target.email,
-                         after={"authentik_pk": None, "email": target.email}, ip=_ip(request))
-    changes.apply_change(request.person.email, "people", "access_add" if restoring else "access_remove",
-                         "cloudflare", target=target.email, after={"email": target.email}, ip=_ip(request))
-    messages.success(request, f"{'Restored' if restoring else 'Suspended'} {target.name}.")
+    audit.record(request.person.email, "people.restore" if restoring else "people.suspend", target.email, {}, _ip(request))
+    problem = _sync_access(request, target.email, target.name, "restore" if restoring else "suspend",
+                           "access_add" if restoring else "access_remove")
+    did = f"{'Restored' if restoring else 'Suspended'} {target.name}."
+    if problem:
+        messages.warning(request, did + (" They cannot get past Cloudflare yet: " if restoring else
+                         " The Console refuses them from now on. One step is left in the queue: ") + problem + ".")
+    else:
+        messages.success(request, did)
     return redirect("person_detail", pk=pk)
 
 
@@ -156,15 +188,31 @@ def grant_add(request, pk):
         return redirect("person_detail", pk=pk)
     scope_type = request.POST.get("scope_type", "")
     scope_id = (request.POST.get("scope_id") or "").strip()
-    expires = request.POST.get("expires_at") or None
+    if scope_type not in dict(_scope_types()) or bool(scope_type) != bool(scope_id) or len(scope_id) > 80:
+        messages.error(request, "Give both a scope and its id, or neither.")
+        return redirect("person_detail", pk=pk)
+    expires = None
+    if request.POST.get("expires_at"):
+        try:
+            day = date.fromisoformat(request.POST["expires_at"])
+            expires = timezone.make_aware(datetime.combine(day, time.max))  # the whole of the last day counts
+        except ValueError:
+            messages.error(request, "Give the last day as a date.")
+            return redirect("person_detail", pk=pk)
+        if expires < timezone.now():
+            messages.error(request, "The last day is in the past.")
+            return redirect("person_detail", pk=pk)
+    if not perms.may_give(request.person, perm, scope_type, scope_id):
+        messages.error(request, "You can only give permissions that you hold yourself.")
+        return redirect("person_detail", pk=pk)
     g, created = Grant.objects.get_or_create(
         person=target, permission=perm, scope_type=scope_type, scope_id=scope_id,
-        defaults={"granted_by": request.person.email, "expires_at": expires or None})
+        defaults={"granted_by": request.person.email, "expires_at": expires})
     if not created:
         messages.info(request, "That grant already exists.")
     else:
         audit.record(request.person.email, "people.grant", f"{target.email}:{perm}",
-                     {"scope": f"{scope_type}:{scope_id}", "expires": expires}, _ip(request))
+                     {"scope": f"{scope_type}:{scope_id}", "expires": expires.isoformat() if expires else None}, _ip(request))
         messages.success(request, f"Granted {perm}.")
     return redirect("person_detail", pk=pk)
 
@@ -185,18 +233,23 @@ def grant_remove(request, pk, gid):
 @require_POST
 def role_apply(request, pk):
     target = get_object_or_404(Person, pk=pk)
-    role = get_object_or_404(Role, pk=request.POST.get("role"))
-    added = 0
+    role = Role.objects.filter(pk=request.POST.get("role") if (request.POST.get("role") or "").isdigit() else 0).first()
+    if not role:
+        messages.error(request, "Pick a role.")
+        return redirect("person_detail", pk=pk)
+    added = held_back = 0
     for perm in role.permissions:
-        if perm == "people.grant_owner" and not request.person.is_owner:
+        if not perms.may_give(request.person, perm):
+            held_back += 1
             continue
         _, created = Grant.objects.get_or_create(
             person=target, permission=perm, scope_type="", scope_id="",
             defaults={"granted_by": request.person.email, "from_role": role.name})
         added += 1 if created else 0
     audit.record(request.person.email, "people.role.apply", target.email,
-                 {"role": role.name, "added": added}, _ip(request))
-    messages.success(request, f"Applied role {role.name} ({added} new grants).")
+                 {"role": role.name, "added": added, "held_back": held_back}, _ip(request))
+    messages.success(request, f"Applied role {role.name} ({added} new grants)." + (
+        f" {held_back} were left out: you can only give permissions that you hold yourself." if held_back else ""))
     return redirect("person_detail", pk=pk)
 
 
@@ -258,8 +311,23 @@ def queue(request):
 @require_POST
 def queue_retry(request, pk):
     cr = get_object_or_404(ChangeRecord, pk=pk)
+    if cr.status not in ("failed", "pending"):
+        messages.info(request, "That change is not waiting for a retry.")
+        return redirect("queue")
     changes.retry(cr, _ip(request))
-    messages.success(request, "Retried." if cr.status == "applied" else f"Still failing: {cr.error}")
+    if cr.status == "applied":
+        messages.success(request, "Done.")
+    else:
+        messages.error(request, f"Still not done: {cr.error}")
+    return redirect("queue")
+
+
+@perms.require("console.settings.edit")
+@require_POST
+def queue_discard(request, pk):
+    cr = get_object_or_404(ChangeRecord, pk=pk, status__in=["failed", "pending", "scheduled"])
+    changes.discard(cr, request.person.email, _ip(request))
+    messages.success(request, "Dropped.")
     return redirect("queue")
 
 
@@ -314,7 +382,7 @@ def learner_exempt(request, number):
     if cr.status == "applied":
         messages.success(request, f"Foundations exemption {'granted' if on else 'removed'} for {number}.")
     else:
-        messages.error(request, f"Could not update exemption: {cr.error or cr.status}.")
+        messages.error(request, f"Could not update exemption: {cr.error or cr.status}")
     return redirect("learner_detail", number=number)
 
 
@@ -369,13 +437,18 @@ def tutor_save(request):
              "by": request.person.email}
     if request.POST.get("id"):
         after["id"] = request.POST.get("id")
+    if "bio" not in request.POST:
+        after.pop("bio")
+    again = lambda: render(request, "console/tutor_form.html", {"current": after, "tutor_id": after.get("id")}, status=400)  # noqa: E731
     if not after["name"] or not after["email"]:
         messages.error(request, "Name and email are required.")
-        return redirect("tutors")
+        return again()
     cr = changes.apply_change(request.person.email, "tutors", "tutor_save", "portal",
                               target=after["name"], after=after, ip=_ip(request))
-    messages.success(request, "Tutor saved.") if cr.status == "applied" else \
-        messages.error(request, f"Not saved: {cr.error or cr.status}.")
+    if cr.status != "applied":
+        messages.error(request, f"Not saved: {cr.error or cr.status}")
+        return again()
+    messages.success(request, "Tutor saved.")
     return redirect("tutors")
 
 
@@ -392,7 +465,7 @@ def tutor_assign(request):
     cr = changes.apply_change(request.person.email, "tutors", "tutor_assign", "portal",
                               target=f"{after['tutor_id']}:{after['scope_id']}", after=after, ip=_ip(request))
     messages.success(request, "Assignment saved.") if cr.status == "applied" else \
-        messages.error(request, f"Not saved: {cr.error or cr.status}.")
+        messages.error(request, f"Not saved: {cr.error or cr.status}")
     return redirect("tutors")
 
 
@@ -403,7 +476,7 @@ def tutor_unassign(request, assignment_id):
                               target=str(assignment_id), after={"assignment_id": assignment_id, "by": request.person.email},
                               ip=_ip(request))
     messages.success(request, "Assignment removed.") if cr.status == "applied" else \
-        messages.error(request, f"Not removed: {cr.error or cr.status}.")
+        messages.error(request, f"Not removed: {cr.error or cr.status}")
     return redirect("tutors")
 
 
@@ -450,7 +523,7 @@ def learner_moodle(request, number):
     if cr.status == "applied":
         messages.success(request, f"{'Enrolled in' if action == 'enrol' else 'Unenrolled from'} {course} on Moodle.")
     else:
-        messages.error(request, f"Moodle {action} did not complete: {cr.error or cr.status}.")
+        messages.error(request, f"Moodle {action} did not complete: {cr.error or cr.status}")
     return redirect("learner_detail", number=number)
 
 
@@ -472,7 +545,11 @@ def event_form(request, event_id=None):
         except portal_client.PortalUnavailable:
             messages.error(request, "The learning-system link is offline; can't load the event.")
             return redirect("events")
-    return render(request, "console/event_form.html", {
+    return _event_page(request, current, event_id)
+
+
+def _event_page(request, current, event_id, status=200):
+    return render(request, "console/event_form.html", status=status, context={
         "current": current, "event_id": event_id, "kinds": EVENT_KINDS, "scopes": EVENT_SCOPES,
         "paths": academics.all_paths(), "courses": academics.courses()})
 
@@ -498,11 +575,13 @@ def event_save(request):
         after["id"] = eid
     if not after["title"] or not after["starts_at"]:
         messages.error(request, "Title and start time are required.")
-        return redirect("events")
+        return _event_page(request, after, eid, 400)
     cr = changes.apply_change(request.person.email, "events", "event_save", "portal",
                               target=after["title"], after=after, ip=_ip(request))
-    messages.success(request, "Event saved.") if cr.status == "applied" else \
-        messages.error(request, f"Event not saved: {cr.error or cr.status}.")
+    if cr.status != "applied":
+        messages.error(request, f"Event not saved: {cr.error or cr.status}")
+        return _event_page(request, after, eid, 400)
+    messages.success(request, "Event saved.")
     return redirect("events")
 
 
@@ -512,8 +591,19 @@ def event_cancel(request, event_id):
     cr = changes.apply_change(request.person.email, "events", "event_cancel", "portal",
                               target=str(event_id), after={"id": event_id, "by": request.person.email}, ip=_ip(request))
     messages.success(request, "Event cancelled.") if cr.status == "applied" else \
-        messages.error(request, f"Not cancelled: {cr.error or cr.status}.")
+        messages.error(request, f"Not cancelled: {cr.error or cr.status}")
     return redirect("events")
+
+
+def _going_out(cr):
+    r = cr.after.get("_result") or {}
+    if "recipients" not in r:
+        return "."
+    if not r["recipients"]:
+        return ", but no learner matches this audience yet."
+    if not r.get("queued"):
+        return " earlier today to the same learners, so nobody was emailed again."
+    return f" to {r['queued']} learner{'s' if r['queued'] != 1 else ''}. The emails go out in small groups."
 
 
 @perms.require("events.broadcast")
@@ -521,8 +611,8 @@ def event_cancel(request, event_id):
 def event_broadcast(request, event_id):
     cr = changes.apply_change(request.person.email, "events", "event_broadcast", "portal",
                               target=str(event_id), after={"id": event_id, "by": request.person.email}, ip=_ip(request))
-    messages.success(request, "Broadcast sent to the event's learners.") if cr.status == "applied" else \
-        messages.error(request, f"Broadcast failed: {cr.error or cr.status}.")
+    messages.success(request, "Invitation sent" + _going_out(cr)) if cr.status == "applied" else \
+        messages.error(request, f"Broadcast failed: {cr.error or cr.status}")
     return redirect("events")
 
 
@@ -547,8 +637,21 @@ def announcements_list(request):
 
 @perms.require("announcements.draft")
 @require_GET
-def announcement_form(request):
-    return render(request, "console/announcement_form.html", {
+def announcement_form(request, ann_id=None):
+    current = {}
+    if ann_id:
+        try:
+            current = next((a for a in portal_client.announcements().get("announcements", []) if str(a.get("id")) == str(ann_id)), {})
+        except portal_client.PortalUnavailable:
+            messages.error(request, "The learning-system link is offline; can't load the draft.")
+            return redirect("announcements")
+        if not current or current.get("status") == "sent":
+            raise Http404
+    return _announcement_page(request, current, ann_id)
+
+
+def _announcement_page(request, current, ann_id, status=200):
+    return render(request, "console/announcement_form.html", status=status, context={"current": current, "ann_id": ann_id,
         "scopes": ANN_SCOPES, "paths": academics.all_paths(), "courses": academics.courses()})
 
 
@@ -561,12 +664,14 @@ def announcement_save(request):
     if request.POST.get("id"):
         after["id"] = request.POST.get("id")
     if not after["title"] or not after["body"]:
-        messages.error(request, "Title and body are required.")
-        return redirect("announcements")
+        messages.error(request, "Title and message are required.")
+        return _announcement_page(request, after, after.get("id"), 400)
     cr = changes.apply_change(request.person.email, "announcements", "announcement_save", "portal",
                               target=after["title"], after=after, ip=_ip(request))
-    messages.success(request, "Announcement saved as a draft.") if cr.status == "applied" else \
-        messages.error(request, f"Not saved: {cr.error or cr.status}.")
+    if cr.status != "applied":
+        messages.error(request, f"Not saved: {cr.error or cr.status}")
+        return _announcement_page(request, after, after.get("id"), 400)
+    messages.success(request, "Announcement saved as a draft.")
     return redirect("announcements")
 
 
@@ -575,8 +680,8 @@ def announcement_save(request):
 def announcement_broadcast(request, ann_id):
     cr = changes.apply_change(request.person.email, "announcements", "announcement_broadcast", "portal",
                               target=str(ann_id), after={"id": ann_id, "by": request.person.email}, ip=_ip(request))
-    messages.success(request, "Announcement sent to its learners.") if cr.status == "applied" else \
-        messages.error(request, f"Broadcast failed: {cr.error or cr.status}.")
+    messages.success(request, "Announcement sent" + _going_out(cr)) if cr.status == "applied" else \
+        messages.error(request, f"Broadcast failed: {cr.error or cr.status}")
     return redirect("announcements")
 
 
@@ -667,5 +772,5 @@ def grade_submission(request, sub_id):
                               after={"id": sub_id, "result": result, "notes": request.POST.get("notes", ""),
                                      "by": request.person.email}, ip=_ip(request))
     messages.success(request, f"Marked {result}.") if cr.status == "applied" else \
-        messages.error(request, f"Grading failed: {cr.error or cr.status}.")
+        messages.error(request, f"Grading failed: {cr.error or cr.status}")
     return redirect("grading")

@@ -1,21 +1,22 @@
 {% extends "console/base.html" %}
+{% load console_dates %}
 {% block title %}{% if event_id %}Edit event{% else %}New event{% endif %}{% endblock %}
 {% block content %}
 <p><a href="{% url 'events' %}">← Events</a></p>
 <h1>{% if event_id %}Edit event{% else %}New event{% endif %}</h1>
 <form method="post" action="{% url 'event_save' %}" class="stack">{% csrf_token %}
   {% if event_id %}<input type="hidden" name="id" value="{{ event_id }}">{% endif %}
-  <label>Title<input name="title" value="{{ current.title|default:'' }}" required></label>
+  <label>Title<input name="title" value="{{ current.title|default:'' }}" maxlength="160" required></label>
   <label>Kind<select name="kind">{% for k,label in kinds %}<option value="{{ k }}" {% if current.kind == k %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
-  <label>Summary<input name="summary" value="{{ current.summary|default:'' }}"></label>
+  <label>Summary<input name="summary" maxlength="300" value="{{ current.summary|default:'' }}"></label>
   <label>Who it's for<select name="scope" id="scope">{% for k,label in scopes %}<option value="{{ k }}" {% if current.scope == k %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
   <label>Scope id (path/course/cohort id — leave blank for "all")<input name="scope_id" value="{{ current.scope_id|default:'' }}" list="scopeids"></label>
   <datalist id="scopeids">{% for p in paths %}<option value="{{ p.id }}">{% endfor %}{% for c in courses %}<option value="{{ c }}">{% endfor %}</datalist>
-  <label>Starts at<input type="datetime-local" name="starts_at"></label>
-  <label>Duration (minutes)<input type="number" name="duration_minutes" value="{{ current.duration_minutes|default:60 }}"></label>
+  <label>Starts at (Freetown time)<input type="datetime-local" name="starts_at" value="{{ current.starts_at|for_input }}" required></label>
+  <label>Duration (minutes)<input type="number" min="5" max="600" required name="duration_minutes" value="{{ current.duration_minutes|default:60 }}"></label>
   <label>Host name<input name="host_name" value="{{ current.host_name|default:'' }}"></label>
-  <label>Join URL (blank = auto Jitsi room)<input name="join_url" value="{{ current.join_url|default:'' }}"></label>
-  <label>Recording URL<input name="recording_url" value="{{ current.recording_url|default:'' }}"></label>
+  <label>Join link (leave empty for a new Jitsi room)<input type="url" name="join_url" value="{{ current.join_url|default:'' }}"></label>
+  <label>Recording link<input type="url" name="recording_url" value="{{ current.recording_url|default:'' }}"></label>
   <button class="btn">Save event</button>
 </form>
 <p class="meta">The event applies to the learning system immediately. Broadcast is a separate action on the events list.</p>

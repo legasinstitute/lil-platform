@@ -137,6 +137,8 @@ services:
       SMTP_LOGIN: ${SMTP_LOGIN:-}
       SMTP_KEY: ${SMTP_KEY:-}
       MAIL_FROM: ${MAIL_FROM:-noreply@legasinstitute.com}
+      MAIL_DAILY_LIMIT: ${MAIL_DAILY_LIMIT:-200}
+      MAIL_PER_RUN: ${MAIL_PER_RUN:-20}
       MOODLE_WS_URL: ${MOODLE_WS_URL:-https://learn.legasinstitute.com}
       MOODLE_WS_TOKEN: ${MOODLE_WS_TOKEN:-}
       PORTAL_INSECURE: ${PORTAL_INSECURE:-0}

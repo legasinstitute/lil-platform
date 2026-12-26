@@ -21,6 +21,10 @@ class PortalUnavailable(Exception):
     """The portal link is unconfigured or unreachable."""
 
 
+class PortalRefused(PortalUnavailable):
+    """The portal answered and said no. The message is its reason, and trying again will not help."""
+
+
 def configured() -> bool:
     return bool(settings.PORTAL_INTERNAL_URL and settings.PORTAL_INTERNAL_KEY)
 
@@ -37,13 +41,24 @@ def _call(path: str, params: dict | None = None, *, method: str = "GET", body: d
         **({"Content-Type": "application/json"} if data else {})})
     try:
         with urllib.request.urlopen(req, timeout=settings.PORTAL_INTERNAL_TIMEOUT) as r:
-            return json.loads(r.read() or b"{}")
+            out = json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
         if e.code == 404 and path == "learner":
             return {"found": False}
-        raise PortalUnavailable(f"portal returned HTTP {e.code}") from e
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise PortalUnavailable(str(e)) from e
+        try:
+            reason = json.loads(e.read() or b"{}").get("error")
+        except (ValueError, AttributeError, OSError):
+            reason = None
+        if reason and e.code < 500:
+            raise PortalRefused(str(reason)) from e
+        raise PortalUnavailable(f"the learning system answered with an error (HTTP {e.code})") from e
+    except (TimeoutError, ValueError) as e:
+        raise PortalUnavailable("the learning system took too long or gave an unclear answer") from e
+    except (urllib.error.URLError, OSError) as e:
+        raise PortalUnavailable(f"the learning system cannot be reached ({getattr(e, 'reason', e)})") from e
+    if method == "POST" and isinstance(out, dict) and out.get("ok") is False:
+        raise PortalRefused(str(out.get("error") or "the learning system refused the change"))
+    return out
 
 
 def overview() -> dict:

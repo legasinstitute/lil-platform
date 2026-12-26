@@ -8,7 +8,7 @@
 
 {% if can_grant %}
 <section class="controls">
-  <form method="post" action="{% url 'person_suspend' target.pk %}" class="inline">{% csrf_token %}
+  <form method="post" action="{% url 'person_suspend' target.pk %}" class="inline" data-confirm="{% if target.active %}Suspend{% else %}Restore{% endif %} {{ target.name }}?">{% csrf_token %}
     <button class="btn ghost small">{% if target.active %}Suspend{% else %}Restore{% endif %}</button></form>
   {% if is_owner %}<form method="post" action="{% url 'owner_toggle' target.pk %}" class="inline">{% csrf_token %}
     <button class="btn ghost small">{% if target.is_owner %}Remove Owner{% else %}Make Owner{% endif %}</button></form>{% endif %}
@@ -42,7 +42,7 @@
   <div class="field"><label for="scope_type">Scope (optional)</label>
   <select id="scope_type" name="scope_type">{% for v,l in scope_types %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
   <div class="field"><label for="scope_id">Scope id (e.g. a course or cohort)</label><input id="scope_id" name="scope_id"></div>
-  <div class="field"><label for="expires_at">Expires (optional)</label><input id="expires_at" name="expires_at" type="date"></div>
+  <div class="field"><label for="expires_at">Last day (optional)</label><input id="expires_at" name="expires_at" type="date"></div>
   <button class="btn" type="submit">Grant</button>
 </form></details>
 {% endif %}
