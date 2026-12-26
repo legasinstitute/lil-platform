@@ -8,7 +8,7 @@ outcomes:
   - "Mix and master it for listening."
   - "Prepare and publish it correctly."
 kit: "lil-video-audio@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

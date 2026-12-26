@@ -8,7 +8,7 @@ outcomes:
   - "Write pure functions that take input and return output."
   - "Run JavaScript in the browser console and in a file."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

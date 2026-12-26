@@ -8,7 +8,7 @@ outcomes:
   - "Find processes, connections and artifacts in RAM."
   - "Detect suspicious activity in memory."
 kit: "lil-digital-forensics@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

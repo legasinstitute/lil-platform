@@ -8,7 +8,7 @@ outcomes:
   - "Secure, serve, back up and monitor it."
   - "Make it reproducible and operable."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

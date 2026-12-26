@@ -8,7 +8,7 @@ outcomes:
   - "Design smooth paths to goals."
   - "Handle alternate and error paths."
 kit: "lil-ui-ux-design@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

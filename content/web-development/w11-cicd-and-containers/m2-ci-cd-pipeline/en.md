@@ -8,7 +8,7 @@ outcomes:
   - "Build artifacts and gate merges on green checks."
   - "Deploy automatically when the main branch passes."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

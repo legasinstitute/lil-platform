@@ -8,7 +8,7 @@ outcomes:
   - "Keep conversation history within the context budget."
   - "Make the bot refuse when it doesn't know."
 kit: "lil-ai-engineering@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

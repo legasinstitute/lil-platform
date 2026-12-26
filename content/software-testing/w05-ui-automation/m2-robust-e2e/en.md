@@ -8,7 +8,7 @@ outcomes:
   - "Manage test data and state for E2E."
   - "Diagnose failures with traces and screenshots."
 kit: "lil-software-testing@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

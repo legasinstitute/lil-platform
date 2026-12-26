@@ -8,7 +8,7 @@ outcomes:
   - "Design clear navigation."
   - "Make a large doc set coherent."
 kit: "lil-technical-writing@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

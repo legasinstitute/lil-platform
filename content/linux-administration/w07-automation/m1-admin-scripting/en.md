@@ -8,7 +8,7 @@ outcomes:
   - "Handle errors and logging."
   - "Automate a real task safely."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

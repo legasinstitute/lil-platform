@@ -8,7 +8,7 @@ outcomes:
   - "Apply the separate-data-from-code principle."
   - "Validate input as defence in depth."
 kit: "lil-application-security@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

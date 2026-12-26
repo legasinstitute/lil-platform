@@ -8,7 +8,7 @@ outcomes:
   - "Distinguish direct and indirect injection."
   - "Reason about why it can't be fully 'prompted away'."
 kit: "lil-ai-engineering@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

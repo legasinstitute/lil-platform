@@ -8,7 +8,7 @@ outcomes:
   - "Store and query embeddings in a vector database."
   - "Return ranked, relevant results."
 kit: "lil-ai-engineering@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

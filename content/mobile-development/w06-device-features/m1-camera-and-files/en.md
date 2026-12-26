@@ -8,7 +8,7 @@ outcomes:
   - "Capture or pick a photo and store it."
   - "Handle permission denial gracefully."
 kit: "lil-mobile-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

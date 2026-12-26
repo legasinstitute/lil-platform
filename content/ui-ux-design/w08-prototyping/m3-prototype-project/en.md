@@ -8,7 +8,7 @@ outcomes:
   - "Make the whole product clickable and testable."
   - "Produce something you can test and present."
 kit: "lil-ui-ux-design@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

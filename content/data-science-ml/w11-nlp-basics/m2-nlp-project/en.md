@@ -8,7 +8,7 @@ outcomes:
   - "Evaluate it honestly and handle imbalance."
   - "Document its limits and intended use."
 kit: "lil-data-science-ml@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

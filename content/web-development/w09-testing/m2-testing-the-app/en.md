@@ -8,7 +8,7 @@ outcomes:
   - "Test a React component's behaviour."
   - "Run a browser end-to-end test with Playwright."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

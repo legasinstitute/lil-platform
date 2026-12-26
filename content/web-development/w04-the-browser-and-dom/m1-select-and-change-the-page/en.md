@@ -8,7 +8,7 @@ outcomes:
   - "Create, update and remove nodes from the DOM."
   - "Link a script to a page and run it safely after load."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

@@ -8,7 +8,7 @@ outcomes:
   - "Share types between the front-end and back-end."
   - "Type API responses so the whole data flow is checked."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

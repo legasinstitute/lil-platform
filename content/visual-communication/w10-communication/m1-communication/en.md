@@ -8,7 +8,7 @@ outcomes:
   - "Make the message land with the audience."
   - "Judge design by whether it communicates."
 kit: "lil-visual-communication@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

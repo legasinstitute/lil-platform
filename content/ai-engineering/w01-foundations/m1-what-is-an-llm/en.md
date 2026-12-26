@@ -8,7 +8,7 @@ outcomes:
   - "Describe what temperature and top-p do."
   - "Reason about why models hallucinate."
 kit: "lil-ai-engineering@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

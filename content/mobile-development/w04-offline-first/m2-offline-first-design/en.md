@@ -8,7 +8,7 @@ outcomes:
   - "Queue changes made offline for later sync."
   - "Show clear offline/online and sync state."
 kit: "lil-mobile-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 
