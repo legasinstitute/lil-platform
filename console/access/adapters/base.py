@@ -8,7 +8,11 @@ from __future__ import annotations
 
 
 class AdapterError(Exception):
-    pass
+    """The change did not happen. The pipeline tries once more, then leaves it in the queue."""
+
+
+class AdapterRefused(AdapterError):
+    """The change did not happen and trying again right away is useless or unsafe."""
 
 
 class Adapter:
@@ -29,3 +33,14 @@ class Adapter:
         if self.dry_run:
             return {"dry_run": True, "action": change.action, "target": change.target}
         return handler(change)
+
+
+class NotConnected(Adapter):
+    """Stands in for a system whose key is not set. It never says a change was made."""
+
+    def __init__(self, system: str, missing: str):
+        super().__init__(dry_run=False)
+        self.system, self.missing = system, missing
+
+    def apply(self, change) -> dict:
+        raise AdapterRefused(f"{self.system} is not connected to the Console yet ({self.missing} is not set)")

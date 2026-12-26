@@ -25,6 +25,7 @@
   </div>
 </header>
 <main class="wrap" id="main">
+  {% if practice_mode %}<p class="flash warning">Practice mode: changes here are recorded but not made on the learning system.</p>{% endif %}
   {% for m in messages %}<p class="flash {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
   {% block content %}{% endblock %}
 </main>

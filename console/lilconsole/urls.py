@@ -45,6 +45,7 @@ urlpatterns = [
 
     path("announcements/", views.announcements_list, name="announcements"),
     path("announcements/new/", views.announcement_form, name="announcement_new"),
+    path("announcements/<int:ann_id>/edit/", views.announcement_form, name="announcement_edit"),
     path("announcements/save/", views.announcement_save, name="announcement_save"),
     path("announcements/<int:ann_id>/broadcast/", views.announcement_broadcast, name="announcement_broadcast"),
 
@@ -57,6 +58,7 @@ urlpatterns = [
 
     path("queue/", views.queue, name="queue"),
     path("queue/<int:pk>/retry/", views.queue_retry, name="queue_retry"),
+    path("queue/<int:pk>/drop/", views.queue_discard, name="queue_discard"),
 
     path("admin/", admin.site.urls),
 ]

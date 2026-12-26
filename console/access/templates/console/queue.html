@@ -2,12 +2,13 @@
 {% block title %}Action queue{% endblock %}
 {% block content %}
 <h1>Action queue</h1>
-<p class="lead">Changes that failed, are pending, or are scheduled. Nothing is reported done unless its target system confirmed it.</p>
+<p class="lead">Changes that failed, wait, or are planned for later. Drop one when you have already put it right in another way.</p>
 {% if items %}<table class="data"><thead><tr><th>When</th><th>Change</th><th>System</th><th>Status</th><th>Error / schedule</th><th></th></tr></thead><tbody>
 {% for c in items %}<tr><td>{{ c.at|date:"j M H:i" }}</td><td><code>{{ c.area }}.{{ c.action }}</code> {{ c.target }}</td>
 <td>{{ c.target_system }}</td><td><span class="tag {% if c.status == 'failed' %}bad{% elif c.status == 'scheduled' %}{% else %}warn{% endif %}">{{ c.get_status_display }}</span></td>
 <td class="meta">{% if c.error %}{{ c.error }}{% elif c.scheduled_for %}{{ c.scheduled_for|date:"j M H:i" }}{% endif %}</td>
-<td>{% if c.unresolved %}<form method="post" action="{% url 'queue_retry' c.pk %}">{% csrf_token %}<button class="link">Retry</button></form>{% endif %}</td>
+<td>{% if c.unresolved %}<form method="post" action="{% url 'queue_retry' c.pk %}">{% csrf_token %}<button class="link">Try again</button></form>
+<form method="post" action="{% url 'queue_discard' c.pk %}" data-confirm="Drop this change? It will not be made.">{% csrf_token %}<button class="link">Drop</button></form>{% endif %}</td>
 </tr>{% endfor %}</tbody></table>
 {% else %}<p class="note">Nothing in the queue. Everything applied cleanly.</p>{% endif %}
 {% endblock %}

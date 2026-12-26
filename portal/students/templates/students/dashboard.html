@@ -6,6 +6,8 @@
 <p class="meta">Student number <strong class="mono">{{ s.student_number }}</strong> · Enrolled {{ s.onboarded_at|date:"j F Y" }}</p>
 {% if cohort %}<p class="meta">Cohort: <a href="{% url 'cohort' %}">{{ cohort.name }}</a></p>{% endif %}
 </section>
+{% if news %}<section class="news" aria-labelledby="news-h"><h2 id="news-h">News</h2>
+{% for a in news %}<details class="card"{% if forloop.first %} open{% endif %}><summary><strong>{{ a.title }}</strong> <span class="meta">{{ a.sent_at|date:"j M Y" }}</span></summary>{{ a.body|urlize|linebreaks }}</details>{% endfor %}</section>{% endif %}
 {% if foundations %}{% with card=foundations %}
 <section class="path">
 <h2><a href="{% url 'path_detail' card.p.id %}">{{ card.p.title }}</a> <span class="meta">{{ card.done }} of {{ card.total }} complete</span></h2>

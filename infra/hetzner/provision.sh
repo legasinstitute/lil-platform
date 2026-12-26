@@ -174,6 +174,10 @@ if [ -d /opt/lil-bundles ]; then
   note "imported:$IMP"
 fi
 
+# ---------- queued email (announcements, session invitations) ----------
+printf '* * * * * root cd %s && flock -n /run/lil-outbox.lock docker compose exec -T portal python3 manage.py send_outbox >> /var/log/lil-outbox.log 2>&1\n' "$LIL/deploy" > /etc/cron.d/lil-outbox
+note "queued email goes out each minute"
+
 # ---------- nightly backups (14 days) ----------
 install -m 700 "$LIL/infra/hetzner/backup.sh" /usr/local/sbin/lil-backup
 echo '15 2 * * * root /usr/local/sbin/lil-backup >> /var/log/lil-backup.log 2>&1' > /etc/cron.d/lil-backup

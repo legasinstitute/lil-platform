@@ -5,7 +5,9 @@ from datetime import date
 from cryptography.fernet import Fernet
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.test import TestCase, override_settings
+from django.utils import timezone
 from django.conf import settings
 from PIL import Image
 
@@ -791,7 +793,7 @@ class ConsoleEventMgmtTests(TestCase):
 
     def _save(self, **over):
         body = {"title": "Kickoff", "kind": "class", "scope": "all",
-                "starts_at": "2026-03-01T10:00:00+00:00", "duration_minutes": 60}
+                "starts_at": "2099-03-01T10:00:00+00:00", "duration_minutes": 60}
         body.update(over)
         return self.client.post("/internal/console/event/save", json.dumps(body),
                                 content_type="application/json", **self.H)
@@ -830,6 +832,8 @@ class ConsoleEventMgmtTests(TestCase):
                              content_type="application/json", **self.H)
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json()["recipients"], 1)
+        self.assertEqual(len(mail.outbox), 0)  # queued, so the request never waits for the mail server
+        call_command("send_outbox")
         self.assertEqual(len(mail.outbox), 1)
         self.assertIn("Kickoff", mail.outbox[0].subject)
 
@@ -874,6 +878,8 @@ class ConsoleAnnouncementTests(TestCase):
                              content_type="application/json", **self.H)
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.json()["recipients"], 1)
+        self.assertEqual(len(mail.outbox), 0)  # queued, so the request never waits for the mail server
+        call_command("send_outbox")
         self.assertEqual(len(mail.outbox), 1)
         a = Announcement.objects.get(pk=aid)
         self.assertEqual(a.status, "sent")
@@ -1145,3 +1151,107 @@ class PageHealthTests(TestCase):
         self.assertContains(Client(enforce_csrf_checks=True).post("/logout/"), "Please send that again", status_code=403)
         from django.template.loader import render_to_string
         self.assertIn("Something went wrong on our side", render_to_string("500.html"))
+
+
+@override_settings(FILE_KEY=KEY)
+class ConsoleWriteSafetyTests(TestCase):
+    """The Console must never lose data, reach the wrong people, or get a server error for a bad value."""
+
+    H = {"HTTP_X_LIL_KEY": "test-internal"}
+    EVENT = {"title": "Clinic", "kind": "clinic", "scope": "all", "starts_at": "2099-03-01T10:00", "duration_minutes": "45"}
+
+    def _post(self, path, **body):
+        return self.client.post("/internal/console/" + path, json.dumps(body), content_type="application/json", **self.H)
+
+    def test_bad_values_are_refused_with_a_reason(self):
+        for bad in ({"duration_minutes": ""}, {"duration_minutes": "x"}, {"duration_minutes": 90000}, {"starts_at": "2099-13-45T10:00"},
+                    {"title": "x" * 161}, {"kind": "party"}, {"scope": "planet"}, {"scope": "course", "scope_id": "no-such-course"},
+                    {"scope": "cohort", "scope_id": "abc"}, {"join_url": "javascript:alert(1)"}, {"join_url": "http://x.test/a"},
+                    {"title": None}, {"id": "abc"}):
+            r = self._post("event/save", **{**self.EVENT, **bad})
+            self.assertIn(r.status_code, (400, 404), bad)
+            self.assertTrue(r.json()["error"], bad)
+        for path in ("event/cancel", "event/broadcast", "announcement/broadcast", "tutor/unassign", "submission/grade"):
+            self.assertEqual(self._post(path, id="abc").status_code, 404, path)
+        self.assertEqual(self._post("tutor/save", name="T", email="not-an-email").status_code, 400)
+
+    def test_the_list_returns_all_that_the_edit_form_needs(self):
+        self._post("event/save", **self.EVENT, summary="Bring questions", host_name="Isatu", recording_url="https://v.test/1")
+        e = self.client.get("/internal/console/events", **self.H).json()["events"][0]
+        self.assertEqual((e["summary"], e["host_name"], e["duration_minutes"], e["recording_url"]), ("Bring questions", "Isatu", 45, "https://v.test/1"))
+        self.assertTrue(e["join_url"])
+
+    def test_saving_a_tutor_keeps_what_was_not_sent(self):
+        from students.models import Tutor
+        tid = self._post("tutor/save", name="Tom", email="tom@x.test", bio="Ten years in networks").json()["id"]
+        self._post("tutor/save", id=tid, name="Tom B", email="tom@x.test")
+        t = Tutor.objects.get(pk=tid)
+        self.assertEqual((t.name, t.bio), ("Tom B", "Ten years in networks"))
+        self.assertEqual(self._post("tutor/save", id=tid, name="Tom", email="other@x.test").status_code, 409)
+
+    def test_a_learner_who_becomes_a_tutor_keeps_one_account(self):
+        from django.contrib.auth import get_user_model
+        u, _ = make_user("ama@example.test")
+        self._post("tutor/save", name="Ama", email="Ama@example.test")
+        self.assertEqual(get_user_model().objects.filter(email__iexact="ama@example.test").count(), 1)
+
+    def test_assignment_needs_a_real_course(self):
+        tid = self._post("tutor/save", name="Tom", email="tom@x.test").json()["id"]
+        r = self._post("tutor/assign", tutor_id=tid, scope="course", scope_id="no-such-course")
+        self.assertEqual(r.status_code, 400)
+        self.assertIn("no-such-course", r.json()["error"])
+        self.assertEqual(self._post("tutor/assign", tutor_id=tid, scope="course", scope_id="online-safety", guide_kind="live").status_code, 400)
+        self.assertEqual(self._post("tutor/assign", tutor_id=tid, scope="course", scope_id="online-safety").status_code, 200)
+
+    def test_nobody_gets_an_invitation_twice_in_a_day(self):
+        make_user("ama@example.test")
+        eid = self._post("event/save", **self.EVENT).json()["id"]
+        self.assertEqual(self._post("event/broadcast", id=eid).json()["queued"], 1)
+        self.assertEqual(self._post("event/broadcast", id=eid).json()["queued"], 0)
+
+    def test_announcement_to_nobody_stays_a_draft(self):
+        aid = self._post("announcement/save", title="T", body="B").json()["id"]
+        self.assertEqual(self._post("announcement/broadcast", id=aid).status_code, 409)
+        self.assertEqual(self.client.get("/internal/console/announcements", **self.H).json()["announcements"][0]["status"], "draft")
+
+    def test_foundations_reaches_everyone_and_leavers_get_nothing(self):
+        make_user("ama@example.test")
+        _, gone = make_user("gone@example.test")
+        gone.deletion_requested_at = timezone.now()
+        gone.save()
+        aid = self._post("announcement/save", title="T", body="B", scope="path", scope_id="foundations").json()["id"]
+        self.assertEqual(self._post("announcement/broadcast", id=aid).json()["recipients"], 1)
+
+    def test_sent_announcement_is_on_the_dashboard_as_text(self):
+        u, _ = make_user("ama@example.test")
+        aid = self._post("announcement/save", title="Term dates", body="<script>x</script> See https://legasinstitute.com").json()["id"]
+        self.client.force_login(u)
+        self.assertNotContains(self.client.get("/dashboard/"), "Term dates")
+        self._post("announcement/broadcast", id=aid)
+        r = self.client.get("/dashboard/")
+        self.assertContains(r, "Term dates")
+        self.assertNotContains(r, "<script>x")
+
+
+class OutboxTests(TestCase):
+    def test_limits_failures_and_progress(self):
+        from unittest import mock
+
+        from django.core import mail
+        from students import outbox
+        from students.models import OutboxEmail
+        self.assertEqual(outbox.queue("a:1", "Hi\nthere", "Body", [f"p{i}@x.test" for i in range(30)] + ["P1@x.test", ""]), 30)
+        with override_settings(MAIL_PER_RUN=20, MAIL_DAILY_LIMIT=25):
+            self.assertEqual(outbox.send()["sent"], 20)
+            self.assertEqual(outbox.send()["sent"], 5)   # the daily limit
+            self.assertEqual(outbox.send()["sent"], 0)
+        self.assertEqual(outbox.progress("a:1"), {"waiting": 5, "failed": 0})
+        self.assertEqual(len({m.to[0] for m in mail.outbox}), 25)
+        with mock.patch("django.core.mail.backends.locmem.EmailBackend.open", side_effect=OSError("down")):
+            outbox.send()  # a mail server that is down costs no attempt
+        self.assertFalse(OutboxEmail.objects.filter(sent_at__isnull=True, attempts__gt=0).exists())
+        with mock.patch("django.core.mail.EmailMessage.send", side_effect=OSError("refused")):
+            for _ in range(12):
+                outbox.send()
+        self.assertEqual(outbox.progress("a:1"), {"waiting": 0, "failed": 5})
+        self.assertIn("refused", OutboxEmail.objects.filter(sent_at__isnull=True).first().error)

@@ -415,6 +415,27 @@ class Announcement(models.Model):
         return self.title
 
 
+class OutboxEmail(models.Model):
+    """One email that waits to be sent. Broadcasts write rows here in one step; `send_outbox` sends them each
+    minute within the daily limit of the mail plan. `key` is unique, so nobody gets the same message twice."""
+
+    key = models.CharField(max_length=320, unique=True)
+    to = models.EmailField()
+    subject = models.CharField(max_length=200)
+    body = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    sent_at = models.DateTimeField(null=True, blank=True)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    error = models.CharField(max_length=300, blank=True)
+
+    class Meta:
+        ordering = ["pk"]
+        indexes = [models.Index(fields=["sent_at", "attempts"])]
+
+    def __str__(self):
+        return f"{self.subject} to {self.to}"
+
+
 class TaskSubmission(models.Model):
     """A learner's submission for a hands-on graded task (see content task.yaml). A tutor grades it
     pass or revise; a pass is what completes the module's assessment."""

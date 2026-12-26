@@ -1,4 +1,5 @@
 from datetime import timedelta
+from unittest import mock
 
 from django.contrib.auth import get_user_model
 from django.test import TestCase
@@ -1006,3 +1007,142 @@ class PageHealthTests(TestCase):
         self.sign_in(owner=True)
         self.client.get("/people/", HTTP_X_FORWARDED_FOR="6.6.6.6", HTTP_CF_CONNECTING_IP="192.0.2.7")
         self.assertEqual(AuditEntry.objects.order_by("-seq").first().ip, "192.0.2.7")
+
+
+class HonestChangeTests(TestCase):
+    """The Console says "done" only when the other system said so."""
+
+    LIVE = {"ADAPTERS_DRY_RUN": False, "CF_API_TOKEN": "", "AUTHENTIK_API_URL": "", "AUTHENTIK_API_TOKEN": "",
+            "MOODLE_WS_TOKEN": "", "PORTAL_INTERNAL_URL": "http://portal.test", "PORTAL_INTERNAL_KEY": "k"}
+
+    def setUp(self):
+        u, self.owner = make_person("o@x.com", owner=True)
+        self.client.force_login(u)
+
+    def test_live_without_a_key_fails_with_the_reason(self):
+        with self.settings(**{**self.LIVE, "PORTAL_INTERNAL_KEY": ""}):
+            for system, word in (("cloudflare", "CF_API_TOKEN"), ("authentik", "AUTHENTIK_API_TOKEN"),
+                                 ("moodle", "MOODLE_WS_TOKEN"), ("portal", "PORTAL_INTERNAL_KEY")):
+                cr = changes.apply_change("a@x.com", "t", "x", system)
+                self.assertEqual((cr.status, cr.attempts), ("failed", 1), system)
+                self.assertIn(word, cr.error)
+
+    def test_an_unexpected_fault_is_recorded_not_shown_as_a_crash(self):
+        with mock.patch("access.changes.adapter_for", return_value=mock.Mock(apply=mock.Mock(side_effect=ValueError("x")))):
+            cr = changes.apply_change("a@x.com", "t", "x", "portal")
+        self.assertEqual(cr.status, "failed")
+        self.assertIn("ValueError", cr.error)
+
+    def _portal(self, code, body):
+        import io
+        import urllib.error
+        return mock.patch("urllib.request.urlopen", side_effect=urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(body)))
+
+    def test_refusal_is_shown_once_and_the_form_keeps_what_was_typed(self):
+        form = {"title": "Kickoff", "kind": "class", "scope": "course", "scope_id": "nope", "starts_at": "2099-03-01T10:00", "duration_minutes": "60"}
+        with self.settings(**self.LIVE), self._portal(400, b'{"ok": false, "error": "There is no course with the id nope."}') as m:
+            r = self.client.post("/events/save/", form)
+        self.assertEqual(m.call_count, 1)
+        self.assertContains(r, "There is no course with the id nope.", status_code=400)
+        self.assertContains(r, 'value="Kickoff"', status_code=400)
+        self.assertContains(r, 'value="2099-03-01T10:00"', status_code=400)
+
+    def test_a_lost_answer_is_not_sent_twice(self):
+        with self.settings(**self.LIVE), mock.patch("urllib.request.urlopen", side_effect=TimeoutError) as m:
+            self.client.post("/announcements/3/broadcast/")
+        self.assertEqual(m.call_count, 1)
+        self.assertEqual(ChangeRecord.objects.get(action="announcement_broadcast").status, "failed")
+
+    def test_invite_and_suspend_tell_the_truth(self):
+        with self.settings(**self.LIVE):
+            r = self.client.post("/people/invite/", {"name": "New", "email": "new@x.com"}, follow=True)
+            self.assertContains(r, "cannot sign in yet")
+            p = Person.objects.get(email="new@x.com")
+            r = self.client.post(f"/people/{p.pk}/suspend/", follow=True)
+            self.assertContains(r, "One step is left in the queue")
+            p.refresh_from_db()
+            self.assertFalse(p.active)
+        self.assertFalse(ChangeRecord.objects.filter(target_system="authentik").exists())  # that link is not set up
+        r = self.client.post("/people/invite/", {"name": "New", "email": "not an email"}, follow=True)
+        self.assertContains(r, "valid email")
+
+    def test_suspend_finds_the_sign_in_account_by_email(self):
+        from access.adapters.authentik import AuthentikAdapter
+        a, calls = AuthentikAdapter(dry_run=False, config={}), []
+
+        def req(method, path, json=None):
+            calls.append((method, path, json))
+            return {"results": [{"pk": 7, "email": "Staff@x.com"}]}
+        a._req = req
+        a.apply(ChangeRecord(action="suspend", target="staff@x.com", after={"email": "staff@x.com"}))
+        self.assertEqual(calls[-1], ("PATCH", "/api/v3/core/users/7/", {"is_active": False}))
+
+    def test_dropped_change_leaves_the_queue_but_not_the_record(self):
+        cr = ChangeRecord.objects.create(actor_email="a", area="t", action="x", target_system="portal", status="failed")
+        self.client.post(f"/queue/{cr.pk}/drop/")
+        self.assertNotContains(self.client.get("/queue/"), "t.x")
+        self.assertTrue(ChangeRecord.objects.filter(pk=cr.pk, status="discarded").exists())
+
+    def test_edit_forms_start_with_the_saved_values(self):
+        ev = {"id": 5, "title": "Clinic", "kind": "clinic", "summary": "Bring questions", "scope": "all", "scope_id": "", "starts_at": "2099-03-01T10:00:00+00:00",
+              "duration_minutes": 45, "host_name": "Isatu", "join_url": "https://j.test/1", "recording_url": ""}
+        with mock.patch("access.portal_client.events", return_value={"events": [ev]}):
+            r = self.client.get("/events/5/edit/")
+        for v in ("Bring questions", "2099-03-01T10:00", "45", "Isatu", "https://j.test/1"):
+            self.assertContains(r, f'value="{v}"')
+        with mock.patch("access.portal_client.announcements", return_value={"announcements": [{"id": 2, "title": "T", "body": "Old text", "scope": "all", "status": "draft"}]}):
+            self.assertEqual(self.client.get("/announcements/9/edit/").status_code, 404)
+
+
+class GrantSafetyTests(TestCase):
+    def setUp(self):
+        from django.core.management import call_command
+        call_command("seed_roles", verbosity=0)
+        self.u, self.admin = make_person("a@x.com")
+        _, self.target = make_person("t@x.com")
+        for perm in ("people.grant", "people.view", "learners.view"):
+            Grant.objects.create(person=self.admin, permission=perm)
+        self.client.force_login(self.u)
+
+    def _grant(self, who, **data):
+        return self.client.post(f"/people/{who.pk}/grant/", {"permission": "learners.view", "scope_type": "", "scope_id": "", **data}, follow=True)
+
+    def test_nobody_can_give_or_take_more_than_they_hold(self):
+        self.assertContains(self._grant(self.admin, permission="documents.view"), "that you hold yourself")
+        self.assertFalse(perms.has_perm(self.admin, "documents.view"))
+        self._grant(self.target)
+        self.assertTrue(perms.has_perm(self.target, "learners.view"))
+        r = self.client.post(f"/people/{self.admin.pk}/role/", {"role": Role.objects.get(name="Administrator").pk}, follow=True)
+        self.assertContains(r, "were left out")
+        self.assertFalse(perms.has_perm(self.admin, "audit.view"))
+
+    def test_scoped_holder_can_only_pass_on_that_scope(self):
+        Grant.objects.create(person=self.admin, permission="tutors.manage", scope_type="course", scope_id="online-safety")
+        self._grant(self.target, permission="tutors.manage")
+        self.assertFalse(perms.has_perm(self.target, "tutors.manage"))
+        self._grant(self.target, permission="tutors.manage", scope_type="course", scope_id="online-safety")
+        self.assertTrue(perms.has_perm(self.target, "tutors.manage", "course", "online-safety"))
+
+    def test_bad_dates_and_scopes_are_refused(self):
+        for bad in ({"expires_at": "soon"}, {"expires_at": "2020-01-01"}, {"scope_type": "galaxy", "scope_id": "x"}, {"scope_type": "course"}):
+            self.assertEqual(self._grant(self.target, **bad).status_code, 200)
+        self.assertEqual(self.target.grants.count(), 0)
+        self.assertEqual(self.client.post(f"/people/{self.target.pk}/role/", {"role": "x"}).status_code, 302)
+
+    def test_last_day_counts_in_full(self):
+        self._grant(self.target, expires_at=timezone.localdate().isoformat())
+        self.assertTrue(perms.has_perm(self.target, "learners.view"))
+
+    def test_after_the_question_the_person_is_back_on_the_page_with_the_form(self):
+        s = self.client.session
+        s["oidc_login_at"] = 1
+        s.save()
+        page = f"/people/{self.target.pk}/"
+        self.client.post(page + "grant/", {"permission": "learners.view"}, HTTP_REFERER="http://testserver" + page)
+        r = self.client.post("/reauth/")
+        self.assertRedirects(r, page)
+        s = self.client.session
+        s["oidc_login_at"], s["reauth_at"] = 1, 1
+        s.save()
+        self.client.post(page + "grant/", {"permission": "learners.view"}, HTTP_REFERER="https://evil.test/x")
+        self.assertEqual(self.client.post("/reauth/")["Location"], "/")

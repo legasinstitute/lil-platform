@@ -55,8 +55,9 @@ Done:
 ## Go-live flip (owner)
 
 1. On lil-ops, set `CONSOLE_ENABLE=1` in `/opt/lil/deploy/ops/.env` (the Console secrets are already
-   generated there by provisioning). Optionally set `AUTHENTIK_API_URL`/`AUTHENTIK_API_TOKEN` and
-   `CONSOLE_ADAPTERS_LIVE=1` to turn the authentik adapter live (it stays dry-run otherwise).
+   generated there by provisioning). Changes are live (`CONSOLE_ADAPTERS_LIVE=1` in `deploy/ops/compose.yml`).
+   A system whose key is missing refuses the change and says which key it needs: `CF_API_TOKEN` (Cloudflare
+   Access list), `MOODLE_WS_TOKEN` (Moodle enrolment), `AUTHENTIK_API_URL` and `AUTHENTIK_API_TOKEN` (sign-in accounts).
 2. Re-run **ops-deploy** (it provisions the Console and shares its OIDC secret with authentik) and then
    **hetzner-deploy** (so `ak_secrets.py` sets the matching secret on the authentik provider).
 3. Add the tunnel route + DNS: `console.legasinstitute.com` → `http://<OPS_PRIVATE_IP>:8001` on the

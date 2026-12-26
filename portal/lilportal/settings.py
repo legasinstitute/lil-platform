@@ -118,6 +118,9 @@ EMAIL_HOST_USER = env("SMTP_LOGIN", "")
 EMAIL_HOST_PASSWORD = env("SMTP_KEY", "")
 EMAIL_PORT = int(env("SMTP_PORT", "587"))
 EMAIL_USE_TLS = env("SMTP_USE_TLS", "1") == "1"
+EMAIL_TIMEOUT = 15
+MAIL_PER_RUN = int(env("MAIL_PER_RUN", "20"))         # queued emails sent each minute
+MAIL_DAILY_LIMIT = int(env("MAIL_DAILY_LIMIT", "200"))  # the free Brevo plan allows 300 a day; sign-in mail needs the rest
 DEFAULT_FROM_EMAIL = env("MAIL_FROM", "noreply@legasinstitute.com")
 
 # Moodle auto-enrolment (best-effort). Dry/no-op until the token is set. Off in tests by default.

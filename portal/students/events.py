@@ -7,8 +7,9 @@ on that path (plus Foundations, which everyone is on), 'course' to learners enro
 from __future__ import annotations
 
 from django.core import signing
-from datetime import timezone as _dttz
+from datetime import timedelta, timezone as _dttz
 
+from django.db.models import Q
 from django.utils import timezone
 
 from . import paths
@@ -21,20 +22,23 @@ def visible_to(student):
     can show them struck through)."""
     from .models import Event
 
-    joined_paths = set(paths.joined_ids(student)) | {paths.FOUNDATIONS}
-    course_ids = set(student.enrolments.values_list("course_id", flat=True))
-    cohort_ids = {str(x) for x in student.cohort_memberships.values_list("cohort_id", flat=True)} \
-        if hasattr(student, "cohort_memberships") else set()
+    return Event.objects.filter(_audience(student))
 
-    qs = Event.objects.all()
-    keep = []
-    for e in qs:
-        if e.scope == "all" \
-           or (e.scope == "path" and e.scope_id in joined_paths) \
-           or (e.scope == "course" and e.scope_id in course_ids) \
-           or (e.scope == "cohort" and e.scope_id in cohort_ids):
-            keep.append(e.pk)
-    return Event.objects.filter(pk__in=keep)
+
+def _audience(student):
+    """The filter for records whose scope reaches this learner (events and announcements)."""
+    return (Q(scope="all")
+            | Q(scope="path", scope_id__in=set(paths.joined_ids(student)) | {paths.FOUNDATIONS})
+            | Q(scope="course", scope_id__in=list(student.enrolments.values_list("course_id", flat=True)))
+            | Q(scope="cohort", scope_id__in=[str(x) for x in student.cohort_memberships.values_list("cohort_id", flat=True)]))
+
+
+def news_for(student, days=45, limit=3):
+    """The newest announcements for this learner, for the dashboard."""
+    from .models import Announcement
+
+    return list(Announcement.objects.filter(_audience(student), status="sent",
+                                            sent_at__gte=timezone.now() - timedelta(days=days)).order_by("-sent_at")[:limit])
 
 
 def split_upcoming_past(student):

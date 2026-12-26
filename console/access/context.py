@@ -20,12 +20,14 @@ NAV = [
 
 
 def nav(request):
+    from django.conf import settings
     person = getattr(request, "person", None)
     here = getattr(getattr(request, "resolver_match", None), "url_name", "")
     items = [{"url": url, "label": label, "about": about, "here": url == here}
              for perm, url, label, about in NAV if perms.has_perm(person, perm)]
     return {
         "person": person,
+        "practice_mode": settings.ADAPTERS_DRY_RUN and not settings.TESTING,
         "nav_items": items,
         "is_owner": bool(person and person.is_owner),
         "can_open": {i["url"] for i in items},
