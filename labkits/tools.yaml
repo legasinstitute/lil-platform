@@ -713,6 +713,7 @@ courses:
     kit: labkit-essentials
     before_week_1:
     - labkit-essentials
+    - wsl
     - firefox
     - vscodium
     - git
@@ -741,6 +742,7 @@ courses:
     kit: labkit-essentials
     before_week_1:
     - labkit-essentials
+    - wsl
     - firefox
     - vscodium
     - git
@@ -760,6 +762,7 @@ courses:
     kit: labkit-essentials
     before_week_1:
     - labkit-essentials
+    - wsl
     - firefox
     - vscodium
     - git
@@ -778,6 +781,7 @@ courses:
     kit: labkit-essentials
     before_week_1:
     - labkit-essentials
+    - wsl
     - firefox
     - vscodium
     - git
@@ -796,6 +800,7 @@ courses:
     kit: labkit-essentials
     before_week_1:
     - labkit-essentials
+    - wsl
     - firefox
     - vscodium
     - git
@@ -813,6 +818,7 @@ courses:
     kit: labkit-essentials
     before_week_1:
     - labkit-essentials
+    - wsl
     - firefox
     - vscodium
     - git

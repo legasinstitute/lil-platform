@@ -25,6 +25,7 @@ Before week 1, set up your machine so every lab works the first time. Do it once
 | Tool | Used for |
 |---|---|
 | LIL Lab Kit (Essentials) | practice files and automatic checks |
+| Ubuntu on WSL (Windows only) | Linux lab |
 | Firefox | web browser for labs and LIL |
 | VSCodium | code editor (open-source build of VS Code) |
 | Git | version control |
@@ -87,9 +88,19 @@ brew install --cask docker
 brew install via Docker
 ```
 
+- **Ubuntu on WSL (Windows only)** (windows): Administrator PowerShell: wsl --install -d Ubuntu-24.04, restart, create a Linux user
 - **Docker Engine or Podman** (note): On Windows, Docker Desktop needs WSL2; Podman Desktop is a lighter alternative. You only need one.
 - **GitHub account** (web): Create a free account at github.com, turn on two-factor authentication, then: gh auth login (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key
 - **Deliberately-vulnerable practice app (e.g. OWASP Juice Shop)** (note): A learning app designed to be vulnerable, run locally and under your control — the safe target for all find-and-fix work. Never practise on systems you do not own.
+
+### Linux lab (Windows learners)
+
+1. Open PowerShell **as administrator** and run `wsl --install -d Ubuntu-24.04`. Restart when asked.
+2. Ubuntu opens and asks for a new Linux username and password (not your Windows password; store it in your password manager).
+3. In Ubuntu: `sudo apt update && sudo apt upgrade -y`, then install the Linux command-line tools listed above **inside Ubuntu**.
+4. Install the Lab Kit inside Ubuntu as well (`bash install.sh`), so `lil-check` works there too.
+
+If WSL will not install (older or locked-down machines), use VirtualBox with an Ubuntu 24.04 VM (4 GB RAM to spare).
 
 ### Configure Git
 
@@ -112,12 +123,10 @@ It runs each tool's version command and reports PASS, MISSING or TOO OLD with th
 
 **Before W07:** OWASP Dependency-Check (SCA).
 
-```powershell
-winget install --id use the release zip -e
-```
 ```bash
 sudo apt install -y see https://owasp.org/www-project-dependency-check/
 ```
+- **OWASP Dependency-Check (SCA)** (Windows): use the release zip
 - **OWASP Dependency-Check (SCA)** (note): Software composition analysis against vulnerability databases. Used in the dependencies week. Dependabot (GitHub) is a hosted alternative.
 
 **Before W08:** OWASP ZAP (security testing).
