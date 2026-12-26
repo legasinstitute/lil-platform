@@ -37,7 +37,7 @@ Security protects three properties of information and systems:
 
 **Classification** tells people how to handle information: for example **Public**, **Internal**, **Confidential** (customer and staff personal data, contracts), **Restricted** (passwords, keys, payroll).
 
-**Visual:** the interactive "CIA in the depot" shows ten KFL incidents; drag each to Confidentiality, Integrity or Availability and see the explanation.
+**Interactive:** CIA in the depot. Six things went wrong at KFL. For each, ask which of three promises was broken.
 
 ## Watch it done
 

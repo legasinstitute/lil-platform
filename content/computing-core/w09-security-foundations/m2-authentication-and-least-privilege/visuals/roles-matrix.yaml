@@ -1,9 +1,118 @@
-kind: interactive
-budget_kb: 100
+title: The roles matrix
+sub: Permissions go to roles and people go into roles. Find the person who can pay themselves.
+learn:
+- What authentication and authorisation each answer
+- Why roles are better than single permissions
+- What separation of duties prevents
+- How to review accounts
+tables:
+  r:
+    title: What each role may do
+    cols:
+    - Role
+    - View shipments
+    - Create payment
+    - Approve payment
+    - Manage users
+    rows:
+    - - Dispatcher
+      - 'yes'
+      - ''
+      - ''
+      - ''
+    - - Finance clerk
+      - 'yes'
+      - 'yes'
+      - ''
+      - ''
+    - - Finance manager
+      - 'yes'
+      - ''
+      - 'yes'
+      - ''
+    - - IT admin
+      - ''
+      - ''
+      - ''
+      - 'yes'
+  p:
+    title: Who has which role
+    cols:
+    - Person
+    - Roles
+    - Last login
+    rows:
+    - - Fatmata
+      - Dispatcher
+      - today
+    - - Hawa
+      - Finance clerk, Finance manager
+      - today
+    - - Mariama
+      - Finance manager
+      - yesterday
+    - - kwame-admin
+      - IT admin
+      - today
+    - - temp
+      - IT admin
+      - 14 months ago
 steps:
-  - {en: "Roles: Finance, Dispatcher, IT Admin, Manager, Driver."}
-  - {en: "Assign permissions to roles."}
-  - {en: "Assign people to roles."}
-  - {en: "Conflicts highlighted: create + approve payment."}
-text_alternative: true
-status: to-build
+- t: Two different questions
+  b: Authentication asks who you are. Authorisation asks what you may do. A strong password with too many rights is still a danger.
+  m:
+    Who are you?: authentication
+    What may you do?: authorisation
+    What did you do?: logs
+- t: Rights belong to roles
+  b: Decide once what a dispatcher needs. Everyone with that role gets the same, and a new colleague is ready in a minute.
+  show: r
+  'on':
+  - r!1
+  - r!2
+  - r!3
+  - r!4
+- t: People belong to roles
+  b: To change what Fatmata can do, change her role. When she leaves, disable one account.
+  show: p
+  'on': p!1
+- t: Look at Hawa
+  b: She covered for Mariama in March and the second role was never removed. Now she can create a payment and approve it herself.
+  show:
+  - r
+  - p
+  bad:
+  - p!2
+  - r!C2
+  - r!D3
+  m:
+    Problem: one person does both
+    Name: separation of duties
+- t: Take one away
+  b: She keeps the clerk's role. Two people are needed again for every payment, which protects her as well as KFL.
+  show: p
+  ok: p!2
+  m:
+    Hawa: Finance clerk only
+- t: Look at temp
+  b: An administrator account with no owner and no login for 14 months. Nobody would notice if somebody else used it. Disable it today and record the change.
+  show: p
+  bad: p!5
+  m:
+    Linux: sudo usermod -L temp
+    Windows: Disable-LocalUser temp
+    Repeat: every quarter
+try:
+- q: Six people were made administrators so that they can install printers. What is the better answer?
+  a:
+  - Leave it. It works
+  - Give a role that may install printers
+  - Share one admin account
+  c: 1
+  w: They get what the job needs and nothing more.
+- q: Why does Kwame have both kwame and kwame-admin?
+  a:
+  - He forgot one
+  - He uses the strong account only for admin work
+  c: 1
+  w: A bad link opened in the daily account then does far less harm.

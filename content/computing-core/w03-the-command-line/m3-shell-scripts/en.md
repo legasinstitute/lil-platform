@@ -60,7 +60,7 @@ echo "Report written: $out"
 
 **Scheduling with cron:** `crontab -e`, then a line such as `30 6 * * * /home/aminata/bin/report.sh >> /home/aminata/report-cron.log 2>&1` (minute, hour, day of month, month, day of week). Use full paths: cron has a minimal environment. On Windows, Task Scheduler does the same for PowerShell scripts.
 
-**Visual:** the linked view "Script runner" shows the script on one side and a trace on the other: each line highlighted as it runs, with variable values.
+**Interactive:** Script runner. Run a small report script one line at a time and watch its variables fill.
 
 ## Watch it done
 

@@ -1,8 +1,79 @@
-kind: linked-view
-budget_kb: 200
-controls:
-  - {id: scale, en: "Scale", fr: "Échelle", range: [100, 200], step: 25}
-  - {id: resolution, en: "Resolution", fr: "Résolution", options: ["1920x1080 (recommended)", "1366x768", "1024x768"]}
-shows: {en: "The same paragraph: sharp when scale changes, blurred when resolution drops below the screen's native value.", fr: "Le même paragraphe : net quand l'échelle change, flou quand la résolution passe sous la valeur native de l'écran."}
-text_alternative: true
-status: to-build
+title: Scale or resolution?
+sub: Fatmata cannot read the small text. There are two ways to make it bigger, and one of them blurs the whole screen.
+learn:
+- What native resolution means
+- Why lower resolution blurs
+- What scale does
+- Which other settings help
+tables:
+  s:
+    title: The same paragraph
+    cols:
+    - Setting
+    - Resolution
+    - Scale
+    - Text
+    rows:
+    - - As delivered
+      - 1920 × 1080
+      - 100%
+      - small and sharp
+    - - Resolution lowered
+      - 1280 × 720
+      - 100%
+      - larger and blurred
+    - - Scale raised
+      - 1920 × 1080
+      - 150%
+      - larger and sharp
+steps:
+- t: A screen is a fixed grid
+  b: This one has 1,920 dots across and 1,080 down. They are made of glass and light, and no setting can change their number.
+  'on': 1
+  m:
+    Dots in the glass: 1920 × 1080
+- t: First try. A lower resolution
+  b: The computer now draws only 1,280 dots, but the screen still has 1,920. So each dot must be stretched over one and a half.
+  bad: 2
+  m:
+    Drawn: 1280 × 720
+    Stretched by: '1.5'
+- t: Half a dot does not exist
+  b: The screen has to guess and mixes neighbouring colours. Letters get grey edges. Bigger, but tiring to read.
+  bad: s!D2
+  m:
+    Result: blurred
+- t: Second try. More scale
+  b: All 1,920 dots stay in use. The computer simply draws each letter with more dots, so the curves even look better.
+  ok: 3
+  m:
+    Drawn: 1920 × 1080
+    Letters: 1.5 times larger
+- t: Remember it
+  b: 'Leave the resolution at recommended and change the scale. In Windows: Settings, System, Display. In Ubuntu: Settings, Displays.'
+  ok:
+  - 1
+  - 3
+  bad: 2
+  m:
+    Resolution: recommended
+    Scale: what suits you
+- t: More help
+  b: 'Text size, a larger pointer, high contrast, night light, live captions. They are for everybody. And the keyboard language is separate from the menu language: Windows + Space.'
+  ok: 3
+  m:
+    Magnifier: Windows and plus
+    Keyboard: Windows and space
+try:
+- q: Someone lowered the resolution and complains of blurred text. What do you do?
+  a:
+  - Buy a new screen
+  - Set it back to recommended and raise the scale
+  c: 1
+  w: The screen is fine. It was only being stretched.
+- q: The menus are in English, but pressing A gives Q. What is set wrongly?
+  a:
+  - The display language
+  - The keyboard layout
+  c: 1
+  w: It is set to a French AZERTY layout. Windows + Space changes it.

@@ -40,7 +40,7 @@ Write in **Markdown**: `#` headings, lists, `code` and fenced code blocks, table
 
 **Module 1 proof** brings Weeks 1–5 together: a public or shareable repository of your command-line tools that a tutor (and later an employer) can read, run and judge.
 
-**Visual:** the linked view "README before and after" shows a one-line README and a complete one side by side; click each section to see the question it answers.
+**Interactive:** README before and after. The same script with a one-line README and with a complete one. Which one could you use at 6 in the morning?
 
 ## Watch it done
 

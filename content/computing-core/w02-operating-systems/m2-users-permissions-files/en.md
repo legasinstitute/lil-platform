@@ -45,7 +45,7 @@ icacls D:\payroll /inheritance:r /grant "finance:(OI)(CI)M" /grant "auditors:(OI
 
 **Least privilege:** give each person the minimum access needed for their job, through groups, never by sharing logins. Remove access when roles change.
 
-**Visual:** the linked view "Permission bits" lets you tick r, w and x for owner, group and others and shows the octal number, the `ls -l` string, and what Hawa, the auditor and a driver can do.
+**Interactive:** Permission bits. Nine small switches decide who can read a payroll folder. Turn them on and off with Kwame.
 
 ## Watch it done
 

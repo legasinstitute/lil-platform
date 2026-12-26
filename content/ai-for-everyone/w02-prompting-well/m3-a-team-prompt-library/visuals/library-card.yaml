@@ -1,9 +1,70 @@
-kind: annotated-example
-budget_kb: 100
+title: A library card
+sub: One good prompt helps you once. On a card with four parts it helps the whole team.
+learn:
+- What the four parts of a card are
+- How placeholders protect people
+- How others check the result
+- When to review a card
+docs:
+  c:
+    title: 'Card 1: reply to a late-delivery complaint'
+    lines:
+    - PURPOSE  Answer a customer whose parcel is late.
+    - PROMPT  You are a KFL customer care assistant.
+    - 'Complaint: [COMPLAINT, NAMES AND NUMBERS REMOVED]'
+    - 'Facts: [LINES FROM THE FACTS SHEET]'
+    - Draft a reply under 120 words. Do not promise a refund.
+    - REMOVE FIRST  Name, phone, address, value of the parcel.
+    - HOW TO CHECK  Delivery times and claim rules against the facts sheet. No refund promised.
+    - 'Owner: Fatmata. Review: every three months.'
 steps:
-  - {en: "Purpose"}
-  - {en: "Prompt with placeholders"}
-  - {en: "Remove before pasting"}
-  - {en: "How to check"}
-text_alternative: true
-status: to-build
+- t: Say what it is for
+  b: One sentence. A colleague must see at once whether this is the right card.
+  'on': 1
+  m:
+    Part: 1 of 4
+- t: The prompt itself
+  b: Role, task, facts, format and limits, written once and written well.
+  'on':
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Part: 2 of 4
+- t: Square brackets are doors
+  b: Everything in brackets must be filled in. The words inside say what goes there, and what must not.
+  'on':
+  - 3
+  - 4
+  m:
+    Placeholders: '2'
+- t: Remove before you paste
+  b: The card reminds a busy person at the right moment. This line protects a customer.
+  bad: 6
+  m:
+    Part: 3 of 4
+- t: How to check the answer
+  b: Without this line, people trust the card more than they should. Name the exact facts to compare.
+  ok: 7
+  m:
+    Part: 4 of 4
+- t: Cards grow old
+  b: If KFL changes its claim rule, this card gives wrong answers quickly and politely. So it has an owner and a review date.
+  'on': 8
+  m:
+    Owner: Fatmata
+    Review: every 3 months
+try:
+- q: What is the point of a placeholder such as [NAMES REMOVED]?
+  a:
+  - It makes the prompt shorter
+  - It shows what to fill in and what to leave out
+  c: 1
+  w: It guides the next person without a meeting.
+- q: The claim period changes from 14 to 21 days. What must you do?
+  a:
+  - Nothing. The AI will know
+  - Update the card and tell the team
+  c: 1
+  w: The AI knows only what the card tells it.

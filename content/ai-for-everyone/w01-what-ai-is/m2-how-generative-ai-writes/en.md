@@ -32,7 +32,7 @@ That explains both its strengths and its weaknesses:
 
 The Lab Kit includes a **tiny** language model trained on 16 sentences about KFL. It only looks at the previous word. Real LLMs look at thousands of words with billions of learned settings, but the idea, predict the next piece, is the same.
 
-**Visual:** the step-through "One word at a time" shows the tiny model choosing each next word from its counts, and a real model doing the same with far more context.
+**Interactive:** One word at a time. Watch a tiny language model write a sentence about KFL. It is fluent, and it does not know what is true.
 
 ## Watch it done
 

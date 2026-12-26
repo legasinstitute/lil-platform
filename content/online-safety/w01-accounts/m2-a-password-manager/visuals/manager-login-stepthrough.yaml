@@ -1,9 +1,91 @@
-kind: step-through
-budget_kb: 100
+title: What the manager does when you log in
+sub: It remembers, it types, and it refuses to be fooled by a copy of the page.
+learn:
+- What a vault is
+- Why autofill protects you from fake pages
+- What to do with the master passphrase
+- How to back the vault up
+nodes:
+  you: person Ibrahim
+  vault: lock vault
+  real: globe mail.kfl.example
+  fake: globe mail-kfl.example
+  usb: disk copy at home
+  paper: doc sealed envelope
 steps:
-  - {en: "Unlock the vault with the master passphrase."}
-  - {en: "Open the real site: the address matches the saved entry."}
-  - {en: "The manager fills the username and password."}
-  - {en: "On a look-alike address, the manager finds no match and fills nothing."}
-text_alternative: true
-status: to-build
+- t: Open the vault
+  b: He types one strong passphrase, and only he knows it. It turns the scrambled file into something the manager can read. Without it the file is useless, also to a thief.
+  go:
+  - you
+  - vault
+  - master passphrase
+  - ok
+  m:
+    To remember: 1 passphrase
+    In the vault: 64 logins
+- t: It checks the address
+  b: He opens his mail. The manager compares the address in the browser with the address saved in the vault. They match.
+  go:
+  - vault
+  - real
+  - does the address match?
+  m:
+    Saved: mail.kfl.example
+    Open: mail.kfl.example
+- t: It fills in the password
+  b: 24 random characters that Ibrahim has never seen. He does not need to know them and nobody can trick him into saying them.
+  go:
+  - vault
+  - real
+  - 24 characters
+  - ok
+  ok: real
+  m:
+    Password: different for every site
+- t: A copy of the page
+  b: A message leads him to mail-kfl.example. The page looks perfect. To the eye the addresses are nearly the same.
+  go:
+  - you
+  - fake
+  - clicks a link
+  bad: fake
+  m:
+    Saved: mail.kfl.example
+    Open: mail-kfl.example
+- t: The manager says nothing
+  b: No match, so it offers no password. That silence is a warning. If your manager does not fill in, look at the address before you do anything else.
+  bad: fake
+  'on': vault
+  m:
+    Filled in: nothing
+- t: Prepare for a bad day
+  b: Forget the passphrase and nobody can open the vault, the maker included. He writes it once on paper, seals it, and keeps a copy of the vault file somewhere else.
+  go:
+  - - vault
+    - usb
+    - copy of the file
+    - ok
+  - - you
+    - paper
+    - passphrase
+    - ok
+  ok:
+  - usb
+  - paper
+  m:
+    Copies: '2'
+    Passphrase: on paper at home
+try:
+- q: Your manager does not offer to fill in your password on the bank's page. What do you do first?
+  a:
+  - Copy the password in by hand
+  - Look at the address
+  c: 1
+  w: It may be a copy of the page. Pasting by hand would remove your protection.
+- q: Where do you keep the master passphrase?
+  a:
+  - In a note on the same laptop
+  - Sealed on paper in a safe place
+  - In the team chat
+  c: 1
+  w: Paper at home cannot be hacked, and it saves you when you forget.

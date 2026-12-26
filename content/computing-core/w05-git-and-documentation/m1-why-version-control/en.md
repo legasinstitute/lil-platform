@@ -47,7 +47,7 @@ git revert 3f9a2c1           # new commit that undoes an old one (safe for share
 
 **What not to commit:** passwords, tokens and keys (use `.gitignore` for local secret files and environment variables), large binary files, generated output. A secret pushed to a shared repository must be treated as leaked and changed, even if you delete it later, because history keeps it.
 
-**Visual:** the step-through "Three areas" moves a file from working tree to staging area to a commit, then shows `restore` and `revert` going back.
+**Interactive:** Three areas. A change passes through three places before it becomes history. See what each command moves.
 
 ## Watch it done
 

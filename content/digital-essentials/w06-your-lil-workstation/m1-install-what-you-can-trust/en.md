@@ -40,7 +40,7 @@ A **digital signature** goes further: it proves who published the file. Windows 
 
 **Least software.** Every program is something to update and something an attacker can use. Install what the job needs, remove what it does not, and never install with administrator rights "just to make it work" unless you know why.
 
-**Visual:** the step-through "Same name, different file" shows a real download and a tampered one side by side; they look identical until the hashes are compared.
+**Interactive:** Same name, different file. Two downloads look exactly alike. One comes from the publisher and one was tampered with.
 
 ## Watch it done
 

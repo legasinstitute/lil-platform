@@ -1,10 +1,114 @@
-kind: step-through
-budget_kb: 100
+title: A program from disk to CPU
+sub: Follow Notepad from the moment you double-click it, and see why too little memory makes everything slow.
+learn:
+- What storage
+- memory and the CPU each do
+- Why the CPU never works straight from the disk
+- How a full memory slows a computer
+- Which part to upgrade first
+nodes:
+  you: person You
+  ssd: disk SSD (storage)
+  ram: ram RAM (memory)
+  cache: cpu CPU cache
+  core: gear One core
+links:
+- - you
+  - ssd
+- - ssd
+  - ram
+- - ram
+  - cache
+- - cache
+  - core
 steps:
-  - {en: "The program file sits on the SSD."}
-  - {en: "The OS loads its code into RAM."}
-  - {en: "The CPU fetches instructions through its cache."}
-  - {en: "One core decodes and executes them."}
-  - {en: "Results go back to RAM; the window appears."}
-text_alternative: true
-status: to-build
+- t: Notepad is asleep on the disk
+  b: The program is a file. It stays there with the power off, but nothing is running. Storage is large and keeps everything. It is also the slowest part here.
+  'on': ssd
+  m:
+    Where the code is: SSD
+    Typical wait: under 1 ms
+    Power off?: kept
+- t: You double-click
+  b: The operating system finds the file and asks storage for it. An old hard disk needs several milliseconds for each random read because a head must move. An SSD has no moving parts.
+  go:
+  - you
+  - ssd
+  - open it
+  m:
+    Where the code is: SSD
+    Hard disk wait: several ms
+    SSD wait: fraction of a ms
+- t: The code is copied into memory
+  b: The CPU cannot run code from the disk. The operating system loads it into RAM first. This is why a program takes a moment to start and then feels quick.
+  go:
+  - ssd
+  - ram
+  - code
+  ok: ram
+  m:
+    Where the code is: SSD and RAM
+    RAM speed: far faster
+    Power off?: RAM is emptied
+- t: The next pieces move into the cache
+  b: Even RAM is slow for a CPU. Small caches beside the cores hold what will probably be needed next.
+  go:
+  - ram
+  - cache
+  - next instructions
+  m:
+    Cache size: a few MB
+    RAM size: several GB
+    Which is closer?: the cache
+- t: A core does the work
+  b: The core fetches an instruction, decodes it, executes it and writes the result back. It does this billions of times a second. More cores means more work at the same time.
+  go:
+  - cache
+  - core
+  - run
+  'on': core
+  m:
+    Steps: fetch, decode, execute
+    Rate: billions a second
+- t: Now memory fills up
+  b: When RAM is full, the system moves pieces out to storage and brings them back when needed. This is paging. Every trip now goes to the slowest part, so everything crawls.
+  bad: ram
+  go:
+  - ram
+  - ssd
+  - paging
+  say:
+    ram: 96% used
+  m:
+    Memory: 96%
+    Disk light: always on
+    Feels like: everything is slow
+- t: Kwame's verdict on the Bo laptop
+  b: 2 cores, 4 GB of RAM and a hard disk, with memory at 96 percent. More RAM first, because it stops the paging. Then an SSD, so programs start faster. A new CPU would change very little.
+  ok: ram
+  'on': ssd
+  m:
+    First: more RAM
+    Second: an SSD
+    Not needed: a new CPU
+try:
+- q: A computer is slow in every program, its disk light never stops, and memory shows 97%. What do you change first?
+  a:
+  - The CPU
+  - The amount of RAM
+  - The network cable
+  c: 1
+  w: Full memory forces paging to the disk. More RAM removes the cause.
+- q: Only one program is slow and the CPU shows 100%. What is the limit?
+  a:
+  - Storage
+  - Memory
+  - The CPU or a runaway process
+  c: 2
+  w: The other programs are fine, so memory and storage are not holding everything back.
+- q: A 256 GB SSD shows 238 GB in Windows. Is it faulty?
+  a:
+  - Yes. Return it
+  - No. The two numbers use different units
+  c: 1
+  w: The label counts in thousands. Windows counts in 1,024s.

@@ -1,10 +1,115 @@
-kind: step-through
-budget_kb: 100
+title: How a pipe passes data
+sub: Eight log lines go in and one answer comes out. Watch the data shrink at every stage.
+learn:
+- What a pipe does
+- Why sort comes before uniq
+- How to build a pipeline in steps
+- How to read one from left to right
+docs:
+  raw:
+    title: 1. the log, 8 lines
+    mono: true
+    lines:
+    - 08:01 INFO  api ok
+    - 08:02 WARN  login failed ip=10.4.7.9
+    - 08:02 WARN  login failed ip=41.2.8.5
+    - 08:03 INFO  sync done
+    - 08:03 WARN  login failed ip=10.4.7.9
+    - 08:04 ERROR db timeout
+    - 08:05 WARN  login failed ip=10.4.7.9
+    - 08:06 INFO  api ok
+  g:
+    title: 2. grep 'login failed'
+    mono: true
+    lines:
+    - 08:02 WARN  login failed ip=10.4.7.9
+    - 08:02 WARN  login failed ip=41.2.8.5
+    - 08:03 WARN  login failed ip=10.4.7.9
+    - 08:05 WARN  login failed ip=10.4.7.9
+  c:
+    title: 3. cut -d= -f2
+    mono: true
+    lines:
+    - 10.4.7.9
+    - 41.2.8.5
+    - 10.4.7.9
+    - 10.4.7.9
+  s:
+    title: 4. sort
+    mono: true
+    lines:
+    - 10.4.7.9
+    - 10.4.7.9
+    - 10.4.7.9
+    - 41.2.8.5
+  u:
+    title: 5. uniq -c | sort -rn
+    mono: true
+    lines:
+    - '      3 10.4.7.9'
+    - '      1 41.2.8.5'
 steps:
-  - {en: "8 raw log lines."}
-  - {en: "grep keeps 5 failed logins."}
-  - {en: "grep -o extracts the IPs."}
-  - {en: "sort groups them."}
-  - {en: "uniq -c counts: 3, 1, 1."}
-text_alternative: true
-status: to-build
+- t: Start with the question
+  b: Which address fails to log in most often? The answer is in here, mixed with lines that do not matter.
+  show: raw
+  m:
+    Lines: '8'
+    Question: who fails most?
+- t: Keep only the lines that matter
+  b: grep keeps the lines that match and drops the rest. The pipe sends its output to the next command, not to the screen.
+  show:
+  - raw
+  - g
+  ok: login failed
+  m:
+    Lines: 8 to 4
+    Tool: grep
+- t: Keep only the part that matters
+  b: cut splits each line at the equals sign and keeps the second field. Now every line is one address.
+  show:
+  - g
+  - c
+  'on': 10.4.7.9
+  m:
+    Fields: only the address
+    Tool: cut
+- t: Put equal lines together
+  b: uniq only notices repeats that stand next to each other. Sorting first puts them side by side.
+  show:
+  - c
+  - s
+  'on': 10.4.7.9
+  m:
+    Lines: still 4
+    Tool: sort
+- t: Count and rank
+  b: uniq -c joins equal lines and writes how many there were. sort -rn puts the largest number first.
+  show:
+  - s
+  - u
+  ok: 3 10.4.7.9
+  m:
+    Lines: 4 to 2
+    Answer: 10.4.7.9, 3 times
+- t: Build it one stage at a time
+  b: Run the first command and look. Add a pipe and look again. When the result is wrong, you know which stage did it.
+  show:
+  - raw
+  - u
+  ok: 10.4.7.9
+  m:
+    Whole pipeline: grep 'login failed' log | cut -d= -f2 | sort | uniq -c | sort -rn
+try:
+- q: You forget the first sort. What happens?
+  a:
+  - Nothing changes
+  - 10.4.7.9 appears on more than one line with smaller counts
+  - The command stops with an error
+  c: 1
+  w: uniq only joins neighbours.
+- q: How do you save the result to a file?
+  a:
+  - Add > top.txt
+  - Add | top.txt
+  c: 0
+  w: A pipe goes to a command. The > sign goes to a file.

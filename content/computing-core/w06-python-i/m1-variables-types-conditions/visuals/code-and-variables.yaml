@@ -1,10 +1,93 @@
-kind: linked-views
-budget_kb: 100
+title: Code and variables
+sub: Step through KFL's delivery fee. Kenema, 30 kilograms, urgent. What will it cost?
+learn:
+- How a variable gets its value and type
+- How if and elif and else choose one path
+- Why indentation matters
+- How to handle bad input
+docs:
+  p:
+    title: fee.py
+    mono: true
+    lines:
+    - 'base_fee = {"Bo": 450, "Kenema": 600, "Makeni": 380}'
+    - route = "Kenema"
+    - weight_kg = float('30')
+    - urgent = True
+    - 'if route not in base_fee:'
+    - '    print("Unknown route")'
+    - 'elif weight_kg <= 20:'
+    - '    fee = base_fee[route]'
+    - 'else:'
+    - '    fee = base_fee[route] + (weight_kg - 20) * 15'
+    - 'if urgent:'
+    - '    fee = fee * 1.25'
+    - 'print(f"{route}: {fee:.0f}")'
 steps:
-  - {en: "route = 'Kenema'"}
-  - {en: "weight_kg = 30.0"}
-  - {en: "urgent = True"}
-  - {en: "fee = 600 + (30-20)*15 = 750"}
-  - {en: "fee = 750 * 1.25 = 937.5 -> 938"}
-text_alternative: true
-status: to-build
+- t: A dictionary of prices
+  b: base_fee joins each route to its price. Ask for a key and you get the value.
+  'on': 1
+  m:
+    base_fee: dict, 3 routes
+- t: Three facts about this delivery
+  b: Text is a str. float turns the text 30 into the number 30.0. urgent is a bool, which is only True or False.
+  'on':
+  - 2
+  - 3
+  - 4
+  m:
+    route: '''Kenema'' (str)'
+    weight_kg: 30.0 (float)
+    urgent: True (bool)
+- t: The first question
+  b: Is the route missing from the prices? No, so Python skips the indented line below.
+  'on': 5
+  m:
+    route not in base_fee: 'False'
+    fee: not set yet
+- t: The second question
+  b: Is 30.0 at most 20? No. Skip again.
+  'on': 7
+  m:
+    weight_kg <= 20: 'False'
+    fee: not set yet
+- t: The path that is left
+  b: 600 for Kenema, plus 10 extra kilograms at 15 each. Only one branch of an if ever runs.
+  ok: 10
+  m:
+    Calculation: 600 + 10 × 15
+    fee: '750.0'
+- t: Urgent costs a quarter more
+  b: This if stands alone and is not part of the first one, so it is always asked.
+  'on':
+  - 11
+  - 12
+  m:
+    urgent: 'True'
+    fee: '937.5'
+- t: The answer
+  b: The f-string puts values into text. :.0f shows no decimals. A half rounds to the even number, so 937.5 is shown as 938.
+  ok: 13
+  m:
+    Output: 'Kenema: 938'
+try:
+- q: What does the program print for Bo, 12.5 kg, not urgent?
+  a:
+  - 'Bo: 450'
+  - 'Bo: 562'
+  - Unknown route
+  c: 0
+  w: 12.5 is at most 20, so only the base fee applies.
+- q: Someone types twelve as the weight. What does float do?
+  a:
+  - Returns 12.0
+  - Raises a ValueError
+  - Returns 0
+  c: 1
+  w: Catch it with try and except, and ask again.
+- q: You remove the four spaces before a line inside an if. What happens?
+  a:
+  - Nothing. Spaces are decoration
+  - The meaning changes or Python stops with an error
+  c: 1
+  w: In Python the indentation says which lines belong together.

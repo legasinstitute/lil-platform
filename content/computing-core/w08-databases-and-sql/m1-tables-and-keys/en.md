@@ -56,7 +56,7 @@ CREATE TABLE shipments (
 PRAGMA foreign_keys = ON;   -- SQLite enforces foreign keys only when this is on
 ```
 
-**Visual:** the linked view "From spreadsheet to tables" shows the repeated-data spreadsheet on one side; click "normalise" to split it into tables with keys and arrows.
+**Interactive:** From spreadsheet to tables. One customer, three shipments and three different phone numbers. Split the sheet and the problem disappears.
 
 ## Watch it done
 

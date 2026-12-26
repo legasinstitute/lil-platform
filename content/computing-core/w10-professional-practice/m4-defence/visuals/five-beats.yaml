@@ -1,10 +1,68 @@
-kind: step-through
-budget_kb: 100
+title: The five-minute demo
+sub: Five minutes, five parts. See what each minute must do and how a good answer sounds.
+learn:
+- How to divide five minutes
+- Why you should show a failure
+- How to answer when you do not know
+- What to prepare in case it breaks
+nodes:
+  p: flag the problem
+  r: chart live run
+  f: bug something fails
+  b: code how it is built
+  l: search limits and next
 steps:
-  - {en: "0:00 the problem."}
-  - {en: "0:40 live run."}
-  - {en: "2:00 something goes wrong, handled."}
-  - {en: "3:00 how it is built and tested."}
-  - {en: "4:15 limits and next steps."}
-text_alternative: true
-status: to-build
+- t: 'Minute 1: the problem'
+  b: One sentence for Mariama and no technology. Every morning you wait an hour for five people to send you numbers.
+  'on': p
+  m:
+    Time: 0:00 to 1:00
+    For: Mariama
+- t: 'Minute 2: run it'
+  b: Type one command and show the page. Let people read it. Silence is fine here.
+  'on': r
+  m:
+    Time: 1:00 to 2:00
+    Show: a real date
+- t: 'Minute 3: break it'
+  b: Remove the logs and run it again. The section says unavailable and the rest is there. This earns more trust than a perfect run.
+  'on': f
+  m:
+    Time: 2:00 to 3:00
+    Shows: you planned for failure
+- t: 'Minute 4: how it is built'
+  b: One pull request with its review, and a green test run. Do not read your code aloud.
+  'on': b
+  m:
+    Time: 3:00 to 4:00
+    For: the engineers
+- t: 'Minute 5: limits'
+  b: Say what it cannot do before they ask. Then say what you would do next, and why that first.
+  'on': l
+  m:
+    Time: 4:00 to 5:00
+    Then: questions
+- t: A question you cannot answer
+  b: I do not know. I would test it by doing this, and I expect that. An invented answer is found out in the next question.
+  ok:
+  - p
+  - r
+  - f
+  - b
+  - l
+  m:
+    Say: I do not know, and here is how I would find out
+    Keep ready: a recording of the demo
+try:
+- q: The live demo fails. What do you do?
+  a:
+  - Debug it in front of them
+  - Say so and show your recording
+  c: 1
+  w: You keep your time, and being open about it costs nothing.
+- q: Why show a failure on purpose?
+  a:
+  - To fill the time
+  - To prove that the program handles it
+  c: 1
+  w: Everyone knows that things break. They want to see what happens then.

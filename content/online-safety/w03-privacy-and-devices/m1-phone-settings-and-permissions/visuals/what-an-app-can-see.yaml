@@ -1,10 +1,95 @@
-kind: step-through
-budget_kb: 120
+title: What an app can see
+sub: A free torch app asks for five permissions. Say yes to each and watch what it gets.
+learn:
+- What each permission opens
+- Which ones are dangerous
+- How to decide
+- Where to find the settings
+nodes:
+  app: phone torch app
+  light: bell the light
+  con: book contacts
+  loc: globe location
+  sms: chat SMS
+  acc: window whole screen
+  srv: cloud unknown server
 steps:
-  - {en: "No permissions: the app sees only itself."}
-  - {en: "Location: where you live, work and travel."}
-  - {en: "Contacts: everyone you know, and their numbers."}
-  - {en: "SMS: your one-time codes."}
-  - {en: "Accessibility: everything on screen, including mobile money PIN entry."}
-text_alternative: true
-status: to-build
+- t: What does it need?
+  b: A torch switches on a light. That is the whole job. Keep it in mind while it asks.
+  go:
+  - app
+  - light
+  - on and off
+  - ok
+  ok: light
+  m:
+    Needed: camera light
+    Reachable: nothing else
+- t: May I see your contacts?
+  b: Yes, and the names and numbers of everyone you know can leave the phone. They did not agree to it.
+  go:
+  - - con
+    - app
+    - 412 names
+  - - app
+    - srv
+    - upload
+  bad: con
+  m:
+    Reachable: 412 contacts
+- t: May I use your location?
+  b: Always means at night as well. It shows where you live, work and pray. If an app really needs it, choose only while using the app.
+  go:
+  - loc
+  - app
+  - all day
+  bad:
+  - con
+  - loc
+  m:
+    Reachable: contacts, home, work
+- t: May I read your SMS?
+  b: Now it can read the codes from your bank. Together with a stolen password, that is your account.
+  go:
+  - sms
+  - app
+  - code 481 220
+  bad:
+  - con
+  - loc
+  - sms
+  m:
+    Danger: very high
+- t: May I have accessibility?
+  b: This one is made to help people with disabilities. It lets an app read the screen and press buttons. Banking malware always asks for it.
+  go:
+  - acc
+  - app
+  - sees and taps everything
+  bad:
+  - con
+  - loc
+  - sms
+  - acc
+  m:
+    Danger: complete control
+- t: Say no and remove it
+  b: 'Your phone has its own torch. For each app ask: does it need this for its job? If not, no. If it will not work without, it goes.'
+  ok: app
+  m:
+    Android: Permission manager
+    iPhone: Privacy & Security
+try:
+- q: A map app wants your location. What do you choose?
+  a:
+  - Always
+  - Only while using the app
+  - Never
+  c: 1
+  w: It needs it to do its job, but not while it is closed.
+- q: A friend sends you an app as an .apk file on WhatsApp. What do you do?
+  a:
+  - Install it because you know the friend
+  - Get it from the official store or not at all
+  c: 1
+  w: Files sent in chats are one of the main ways that malware gets onto Android phones.

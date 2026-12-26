@@ -1,10 +1,155 @@
-kind: linked-views
-budget_kb: 100
+title: A query and its rows
+sub: Watch rows light up and disappear as a query grows one clause at a time.
+learn:
+- What WHERE and GROUP BY do
+- How a join finds its partner
+- When to use a left join
+- How to find what is missing
+tables:
+  s:
+    title: shipments
+    cols:
+    - id
+    - route
+    - fee
+    - status
+    rows:
+    - - K1
+      - Bo
+      - 450
+      - delivered
+    - - K2
+      - Kenema
+      - 600
+      - delivered
+    - - K3
+      - Bo
+      - 465
+      - in transit
+    - - K4
+      - Makeni
+      - 380
+      - delivered
+  p:
+    title: payments
+    cols:
+    - shipment
+    - amount
+    rows:
+    - - K1
+      - 450
+    - - K4
+      - 380
+  g:
+    title: grouped
+    cols:
+    - route
+    - shipments
+    - revenue
+    rows:
+    - - Bo
+      - 1
+      - 450
+    - - Kenema
+      - 1
+      - 600
+    - - Makeni
+      - 1
+      - 380
+  j:
+    title: shipments LEFT JOIN payments
+    cols:
+    - id
+    - fee
+    - amount
+    rows:
+    - - K1
+      - 450
+      - 450
+    - - K2
+      - 600
+      - 'NULL'
+    - - K3
+      - 465
+      - 'NULL'
+    - - K4
+      - 380
+      - 380
 steps:
-  - {en: "SELECT * FROM shipments: all rows."}
-  - {en: "WHERE status='delivered': fewer rows."}
-  - {en: "JOIN customers: names appear."}
-  - {en: "LEFT JOIN payments: unpaid rows show NULL."}
-  - {en: "GROUP BY route: one row per route."}
-text_alternative: true
-status: to-build
+- t: SELECT everything
+  b: Every row comes back. Good for a first look at a small table.
+  show: s
+  'on':
+  - s!1
+  - s!2
+  - s!3
+  - s!4
+  m:
+    SQL: SELECT * FROM shipments
+    Rows: '4'
+- t: WHERE keeps some rows
+  b: Each row is tested. K3 is still on the road, so it is dropped.
+  show: s
+  ok:
+  - s!1
+  - s!2
+  - s!4
+  bad: s!3
+  m:
+    SQL: WHERE status = 'delivered'
+    Rows: '3'
+- t: GROUP BY makes one row per group
+  b: Rows with the same route are put together. COUNT and SUM then work on each group.
+  show:
+  - s
+  - g
+  'on': g!C
+  m:
+    SQL: SELECT route, COUNT(*), SUM(fee) ... GROUP BY route
+- t: JOIN finds partners
+  b: For each shipment, look for a payment with the same id. An inner join returns only those with a partner. Two shipments are missing, and nobody told you.
+  show:
+  - s
+  - p
+  ok:
+  - s!1
+  - s!4
+  - p!1
+  - p!2
+  bad:
+  - s!2
+  - s!3
+  m:
+    SQL: JOIN payments ON p.shipment = s.id
+    Rows: '2'
+- t: LEFT JOIN keeps them all
+  b: Every shipment stays. Where there is no payment, the database writes NULL.
+  show: j
+  'on':
+  - j!C2
+  - j!C3
+  m:
+    SQL: LEFT JOIN payments ...
+    Rows: '4'
+- t: Find what is missing
+  b: 'Now ask for the NULLs. These are the unpaid shipments: the question that Mariama really had.'
+  show: j
+  ok:
+  - j!2
+  - j!3
+  m:
+    SQL: WHERE p.shipment IS NULL
+    Unpaid: K2 and K3, 1,065
+try:
+- q: You want every customer, also those with no shipments. Which join?
+  a:
+  - INNER JOIN
+  - LEFT JOIN from customers
+  c: 1
+  w: The left table keeps all its rows.
+- q: How do you test for a missing value?
+  a:
+  - = NULL
+  - IS NULL
+  c: 1
+  w: NULL means unknown, and nothing is equal to unknown.

@@ -1,6 +1,94 @@
-kind: interactive
-budget_kb: 150
-profile: "invented public profile"
-toggles: [future-posts, friends-list, phone-lookup, birthday, location, tag-review]
-text_alternative: true
-status: to-build
+title: What can a stranger learn?
+sub: Abu's profile is public. Read it as an attacker does, and then close one setting at a time.
+learn:
+- How small facts add up
+- Which facts open accounts
+- Which settings to change
+- Why you post later
+tables:
+  p:
+    title: Abu's profile seen by a stranger
+    cols:
+    - What is there
+    - How it is used
+    rows:
+    - - Works at KFL, Bo depot
+      - a message that seems to come from his boss
+    - - Phone number
+      - SIM swap and scam calls
+    - - Birthday, first school
+      - answers to security questions
+    - - Friends list
+      - whom to deceive next
+    - - Two weeks in Accra!
+      - the house is empty
+    - - Photo of the whiteboard
+      - the gate code
+steps:
+- t: Six harmless facts
+  b: No single line looks dangerous. An attacker does not read single lines. He puts them together.
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  m:
+    A stranger sees: 6 facts
+- t: The message they make
+  b: Abu, this is Mariama. I am in a meeting. Send the gate code to this new number. Job, name and boss were all on the page.
+  bad:
+  - 1
+  - 6
+  m:
+    Used: job, colleagues, photo
+- t: Hide phone number and birthday
+  b: They help nobody who really knows you. Together they are enough to reset many accounts.
+  ok:
+  - 2
+  - 3
+  m:
+    A stranger sees: 4 facts
+- t: Hide the friends list
+  b: Now nobody can copy his photo and write to all his friends from a false Abu.
+  ok:
+  - 2
+  - 3
+  - 4
+  m:
+    A stranger sees: 3 facts
+- t: Post later and not live
+  b: Future posts go to friends only, and old posts are limited. The holiday photos go up when he is home again.
+  ok:
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    A stranger sees: 2 facts
+- t: Take down the whiteboard
+  b: The setting is not enough here, because the photo was public for months. KFL changes the gate code. From now on two people look at each company photo first.
+  ok:
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  'on': 1
+  m:
+    A stranger sees: 1 fact
+    Gate code: changed
+try:
+- q: A quiz asks for your first pet and your street. What is the risk?
+  a:
+  - None. It is fun
+  - Those are typical security answers
+  c: 1
+  w: Attackers make such quizzes to collect them.
+- q: A photo with a password on the screen was public for one day. Is deleting it enough?
+  a:
+  - 'Yes'
+  - No. Change the password too
+  c: 1
+  w: You cannot know who saved it.

@@ -1,9 +1,87 @@
-kind: before-after
-budget_kb: 100
+title: From padding to plain
+sub: Cut an AI draft from 37 words to 26 and say more.
+learn:
+- How to find padding
+- Which facts a reader needs first
+- Why plain words are stronger
+- What to record about AI help
+docs:
+  a:
+    title: The AI draft
+    look: poor
+    lines:
+    - We regret to inform you that,
+    - due to unforeseen circumstances beyond our control,
+    - your esteemed consignment has experienced a delay in transit.
+    - Our team is working tirelessly round the clock.
+    - Please do not hesitate to contact us.
+  b:
+    title: After editing
+    look: good
+    lines:
+    - Your parcel KFL-88213 is delayed because the Bo road is closed.
+    - It will arrive on Friday 14 March.
+    - Questions? Call 08:00 to 18:00, Monday to Saturday.
 steps:
-  - {en: "Padded draft"}
-  - {en: "Plain final"}
-  - {en: "What was removed"}
-  - {en: "What was added"}
-text_alternative: true
-status: to-build
+- t: Read it as the customer
+  b: Where is my parcel? When will it come? You read 37 words and you still do not know.
+  show: a
+  m:
+    Words: '37'
+    Questions answered: '0'
+- t: Strike out what says nothing
+  b: Regret, esteemed, tirelessly, do not hesitate. Remove each one. Did you lose any information?
+  show: a
+  bad:
+  - 1
+  - 4
+  - 5
+  m:
+    Useful facts so far: '1'
+- t: Replace the vague with the real
+  b: Unforeseen circumstances is the road to Bo. Your consignment is parcel KFL-88213. One fact is worth a line of apology.
+  show:
+  - a
+  - b
+  bad: a!2
+  'on': Your parcel
+  m:
+    Vague: circumstances
+    Real: the Bo road is closed
+- t: Give the date
+  b: This is the line the customer looks for. If you do not know, say when you will know.
+  show: b
+  ok: It will arrive
+  m:
+    Most important fact: Friday 14 March
+- t: Tell them what they can do
+  b: Opening hours are more helpful than do not hesitate. Now the reader can act.
+  show: b
+  'on': Questions
+  m:
+    Next step: call in these hours
+- t: Keep a short record
+  b: 'What you changed and why, and a line that says: drafted with AI, checked and edited by Fatmata. The judgement is yours, so sign it.'
+  show:
+  - a
+  - b
+  ok:
+  - Your parcel
+  - It will arrive
+  - Questions
+  m:
+    Words: '26'
+    Questions answered: '3'
+try:
+- q: Which opening is best?
+  a:
+  - We are writing to inform you of an update
+  - Your parcel will arrive on Friday
+  c: 1
+  w: It begins with what the reader needs.
+- q: The AI wrote delivery will be effected. What do you write?
+  a:
+  - We will deliver
+  - Delivery shall be made
+  c: 0
+  w: Say who does what. It is shorter and clearer.

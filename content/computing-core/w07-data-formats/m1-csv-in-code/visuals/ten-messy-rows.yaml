@@ -1,10 +1,142 @@
-kind: step-through
-budget_kb: 100
+title: Messy rows become clean rows
+sub: Six real rows from an export. Apply one rule at a time and write down what you changed.
+learn:
+- Why CSV has no types
+- Which rules to apply and in what order
+- When to fix and when to reject
+- Why the raw file stays untouched
+tables:
+  raw:
+    title: shipments.csv (raw)
+    cols:
+    - id
+    - route
+    - weight
+    - date
+    rows:
+    - - K1
+      - ' bo '
+      - 1,250.5 kg
+      - 03/04/2027
+    - - K2
+      - Kenema
+      - '80'
+      - '2027-04-03'
+    - - K2
+      - Kenema
+      - '80'
+      - '2027-04-03'
+    - - K3
+      - BO
+      - ''
+      - '2027-04-04'
+    - - K4
+      - Lungy
+      - '15'
+      - '2027-04-04'
+    - - K5
+      - Makeni
+      - '-3'
+      - '2027-04-05'
+  out:
+    title: clean.csv
+    cols:
+    - id
+    - route
+    - weight_kg
+    - date
+    rows:
+    - - K1
+      - Bo
+      - 1250.5
+      - '2027-04-03'
+    - - K2
+      - Kenema
+      - 80
+      - '2027-04-03'
+  rej:
+    title: rejected.csv
+    cols:
+    - id
+    - reason
+    rows:
+    - - K3
+      - weight missing
+    - - K4
+      - unknown route Lungy
+    - - K5
+      - weight not positive
 steps:
-  - {en: "Raw rows with spaces, mixed case, units in numbers."}
-  - {en: "Trim and normalise routes."}
-  - {en: "Parse weights and dates."}
-  - {en: "Drop duplicate IDs (logged)."}
-  - {en: "Reject invalid rows with reasons."}
-text_alternative: true
-status: to-build
+- t: Everything is text
+  b: CSV has no numbers and no dates, only characters between commas. The computer cannot add 1,250.5 kg to 80.
+  show: raw
+  'on': raw!C
+  m:
+    Rows: '6'
+    Clean: '0'
+- t: Spaces and capitals
+  b: ''' bo '' and BO and Bo are one place written three ways. Trim, then map to the agreed name.'
+  show: raw
+  'on':
+  - B1
+  - B4
+  m:
+    Rule: strip and map
+    Changed: '2'
+- t: Numbers
+  b: Remove the comma and the unit, then convert. Now it can be added.
+  show: raw
+  'on': C1
+  m:
+    Rule: 1,250.5 kg to 1250.5
+    Changed: '1'
+- t: Dates
+  b: 03/04/2027 is 3 April in Freetown and 4 March in New York. Ask where the file came from. Then write every date as 2027-04-03.
+  show: raw
+  'on': D1
+  m:
+    Rule: day first
+    Written as: YYYY-MM-DD
+- t: The same row twice
+  b: K2 appears two times with equal values. Keep one and log the other.
+  show: raw
+  bad: raw!3
+  m:
+    Duplicates: '1'
+- t: Rows you cannot fix
+  b: No weight, an unknown route, a negative weight. You do not know the truth, so do not invent it. Send them back with a reason.
+  show:
+  - raw
+  - rej
+  bad:
+  - raw!4
+  - raw!5
+  - raw!6
+  m:
+    Rejected: '3'
+- t: Account for every row
+  b: 6 read, 2 clean, 1 duplicate, 3 rejected. The numbers add up, and the raw file is exactly as it arrived.
+  show:
+  - out
+  - rej
+  ok:
+  - out!1
+  - out!2
+  m:
+    Read: '6'
+    Clean: '2'
+    Duplicate: '1'
+    Rejected: '3'
+try:
+- q: A weight is missing. What do you do?
+  a:
+  - Write the average
+  - Reject or flag the row
+  c: 1
+  w: An invented number looks exactly like a real one later.
+- q: Your script reads 1204 rows and writes 1187. What must you be able to say?
+  a:
+  - Where the other 17 went
+  - That 17 is a small number
+  c: 0
+  w: 9 duplicates and 8 rejected, for example. Rows must never simply vanish.

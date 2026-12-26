@@ -1,9 +1,97 @@
-kind: step-through
-budget_kb: 100
+title: 'Password stolen: with and without a second factor'
+sub: The same theft, four times. Only the second step changes.
+learn:
+- What a second factor is
+- Which kinds can be phished
+- Why passkeys cannot
+- What recovery codes are for
+nodes:
+  you: person you
+  fake: globe fake page
+  att: attacker thief
+  mail: mail real email
+  phone: phone your phone
 steps:
-  - {en: "A phishing page steals the password."}
-  - {en: "Password only: attacker signs in. Account lost."}
-  - {en: "Authenticator app: attacker needs the current code too; a real-time phishing kit might still relay it."}
-  - {en: "Passkey: the fake site's address does not match; nothing to steal."}
-text_alternative: true
-status: to-build
+- t: Password only
+  b: You type your password into a fake page. The thief types it into the real one. It takes him less than a minute.
+  go:
+  - - you
+    - fake
+    - password
+  - - fake
+    - att
+    - password
+  - - att
+    - mail
+    - password
+  bad: mail
+  m:
+    Protection: password only
+    Result: account lost
+- t: A code by SMS
+  b: Now the real site also asks for a code. That stops the thief who has only a password list. But he can persuade the operator to move your number to his SIM.
+  go:
+  - att
+  - phone
+  - SIM swap
+  bad: phone
+  m:
+    Protection: SMS code
+    Result: better than nothing
+- t: A code from an app
+  b: The code is made on your phone and changes every 30 seconds. No SIM swap helps him. A very good fake page could still ask you for the code and use it at once.
+  go:
+  - phone
+  - mail
+  - 6 digits, 30 seconds
+  - ok
+  ok: mail
+  m:
+    Protection: authenticator app
+    Result: stops nearly all attacks
+- t: A question on your phone
+  b: Is this you? Attackers ask again and again until a tired person taps yes. If you did not start the sign-in, say no and change your password.
+  go:
+  - att
+  - phone
+  - Approve? Approve?
+  bad: phone
+  m:
+    Protection: push approval
+    Weak point: tired people
+- t: A passkey
+  b: Your device holds a secret key that answers only the real address. On the fake page there is nothing to type and nothing to steal.
+  go:
+  - - you
+    - fake
+    - no answer
+  - - phone
+    - mail
+    - signed proof
+    - ok
+  ok:
+  - you
+  - mail
+  m:
+    Protection: passkey
+    Result: cannot be phished
+- t: Your phone falls into the sea
+  b: When you turned this on, the site gave you recovery codes. Print them and keep them safe. Without them, you are the one who is locked out.
+  ok: mail
+  'on': phone
+  m:
+    Keep: recovery codes on paper
+try:
+- q: Your phone asks you to approve a sign-in. You are not signing in. What does it mean?
+  a:
+  - A mistake. Approve it
+  - Somebody has your password
+  c: 1
+  w: Refuse it and change the password at once.
+- q: Which one still protects you on a perfect fake page?
+  a:
+  - SMS code
+  - App code
+  - Passkey
+  c: 2
+  w: It is bound to the real address. You could not give it away even if you wanted to.

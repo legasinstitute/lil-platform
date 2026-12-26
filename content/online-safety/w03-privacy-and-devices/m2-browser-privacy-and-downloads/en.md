@@ -41,7 +41,7 @@ The front-desk computer showed a full-screen red warning: "Your computer is infe
 
 **Clearing data**: on shared computers, sign out of everything and clear cookies and history at the end. **Ctrl + Shift + Delete** opens the clear-data dialog in most browsers.
 
-**Visual:** the H5P hotspot "Real or scareware?" shows four browser warnings, two genuine and two fake; find the signs that tell them apart.
+**Interactive:** Real or scareware?. Four warnings appear on the front-desk PC. Two are real. Which would you trust?
 
 ## Watch it done
 

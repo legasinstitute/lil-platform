@@ -32,7 +32,7 @@ You have become the office's AI helper. Write a short proposal to KFL's managers
 
 **Claim checking**: list every factual claim (numbers, rules, prices, tool features) with its source in `proposal-claims.csv`. Tool features and prices change: note the date you checked.
 
-**Visual:** the annotated example "A proposal page" shows where evidence, risks and the AI-use note go.
+**Interactive:** A proposal page. Fatmata wants a small AI trial at KFL. See what each part of her one page must prove.
 
 ## Lab: course project
 

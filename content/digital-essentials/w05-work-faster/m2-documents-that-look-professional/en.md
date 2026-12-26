@@ -43,7 +43,7 @@ The driver handbook is a 14-page Word file where every heading was made bold by 
 
 **PDF or editable?** Send **PDF** when people should read or print, not change (handbooks, contracts, invoices); it looks the same everywhere. Send the **editable file** (.docx or .odt) when someone must edit it. LIL uses LibreOffice (free) and the skills transfer directly to Word.
 
-**Visual:** the linked view "Styles in action" shows a document and its navigator side by side; change Heading 1's colour or apply a heading and watch the contents and outline update.
+**Interactive:** Styles in action. Two handbooks look the same on paper. One of them knows what its headings are.
 
 ## Watch it done
 

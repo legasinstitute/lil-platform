@@ -1,9 +1,83 @@
-kind: linked-views
-budget_kb: 100
+title: The JSON tree
+sub: A courier's answer looks like a wall of brackets. Learn to walk to the one value you need.
+learn:
+- What objects and arrays are
+- How to write a path to a value
+- How to handle a missing key
+- How to treat an error answer
+docs:
+  j:
+    title: track-KFL-1042.json
+    mono: true
+    lines:
+    - '{'
+    - '  "shipment": {'
+    - '    "id": "KFL-1042",'
+    - '    "events": ['
+    - '      {"time": "2027-04-05T09:10:00Z",'
+    - '       "status": "collected", "city": "Freetown"},'
+    - '      {"time": "2027-04-06T14:05:00Z",'
+    - '       "status": "in_transit", "city": "Bo"}'
+    - '    ]'
+    - '  },'
+    - '  "eta": null'
+    - '}'
 steps:
-  - {en: "The response as a tree."}
-  - {en: "Click shipment.id: data['shipment']['id']."}
-  - {en: "Click the last event: data['shipment']['events'][-1]."}
-  - {en: "Click city: ...['location']['city']."}
-text_alternative: true
-status: to-build
+- t: Two kinds of container
+  b: 'Curly brackets hold names and values: an object, which becomes a dict in Python. Square brackets hold a list in order.'
+  'on':
+  - 1
+  - 4
+  m:
+    '{ }': dict
+    '[ ]': list
+- t: One step down
+  b: Start at the top and name each level. The shipment is a dict inside a dict.
+  'on':
+  - 2
+  - 3
+  m:
+    Python: data["shipment"]["id"]
+    Result: '''KFL-1042'''
+- t: Into the list
+  b: events is a list, so you need a position. Counting starts at 0.
+  'on':
+  - 5
+  - 6
+  m:
+    Python: data["shipment"]["events"][0]["city"]
+    Result: '''Freetown'''
+- t: The newest event
+  b: Do not trust that the last one is the newest. Ask for the largest time. ISO times in one zone sort correctly even as text.
+  ok:
+  - 7
+  - 8
+  m:
+    Python: 'max(events, key=lambda e: e["time"])'
+    Result: in_transit, Bo
+- t: A value that may be missing
+  b: eta is null, which becomes None. In another answer the key may not exist. get returns None in place of an error.
+  'on': eta
+  m:
+    Python: data.get("eta")
+    Result: None
+- t: The answer is not always yes
+  b: Some answers hold only an error. Check for it, count it and go on. A program that expects good news crashes on the second bad file.
+  bad: 2
+  m:
+    Error body: '{"error": "not_found"}'
+    Do: count it and report it
+try:
+- q: Which expression gives the status of the first event?
+  a:
+  - data["events"]["status"]
+  - data["shipment"]["events"][0]["status"]
+  - data["shipment"]["status"][0]
+  c: 1
+  w: Down into shipment, into events, first item, then status.
+- q: Where do you keep the API token?
+  a:
+  - In the script
+  - In an environment variable
+  c: 1
+  w: Scripts are shared and committed. Tokens must not be.

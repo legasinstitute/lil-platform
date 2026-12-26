@@ -67,7 +67,7 @@ assert route_totals([{"route": "Bo", "fee": 450}, {"route": "Bo", "fee": 465}]) 
 
 Later you will use `pytest`; the idea is the same: known inputs, expected outputs, run them every time you change code.
 
-**Visual:** the linked view "Loop by loop" shows the `totals` dictionary growing as each delivery is processed.
+**Interactive:** Loop by loop. Five deliveries go through one small function. Watch a dictionary grow into the day's totals.
 
 ## Watch it done
 

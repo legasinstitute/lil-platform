@@ -1,9 +1,112 @@
-kind: step-through
-budget_kb: 100
+title: Paths as a map
+sub: One log file, three ways to reach it. See where each path begins.
+learn:
+- How to find where you are
+- What makes a path absolute
+- What . and .. and ~ mean
+- How to delete safely
+nodes:
+  root: folder /
+  home: folder home
+  am: person aminata (~)
+  w3: folder LIL/CC/W03
+  logs: folder courier-logs
+  month: folder 2027-01
+  file: doc courier-2027-01-31.log
+cols: 4
+links:
+- - root
+  - home
+- - home
+  - am
+- - am
+  - w3
+- - w3
+  - logs
+- - logs
+  - month
+- - month
+  - file
 steps:
-  - {en: "The tree from / with you at ~/LIL/CC."}
-  - {en: "Absolute path to the log."}
-  - {en: "Relative path from here."}
-  - {en: "Using .. to go up and across."}
-text_alternative: true
-status: to-build
+- t: You are always somewhere
+  b: The shell has a current directory. pwd prints it. You are in courier-logs now, so every relative path starts here.
+  'on': logs
+  say:
+    logs: you are here
+  m:
+    Command: pwd
+    Answer: /home/aminata/LIL/CC/W03/courier-logs
+- t: The absolute path
+  b: It starts with / and names every folder from the root. It works from anywhere, which makes it right for scripts.
+  'on':
+  - root
+  - home
+  - am
+  - w3
+  - logs
+  - month
+  - file
+  m:
+    Path: /home/aminata/LIL/CC/W03/courier-logs/2027-01/courier-2027-01-31.log
+- t: The relative path
+  b: From here you only name the rest. It is shorter, but means something else if you stand somewhere else.
+  'on':
+  - logs
+  - month
+  - file
+  say:
+    logs: you are here
+  m:
+    Path: 2027-01/courier-2027-01-31.log
+- t: Up with two dots
+  b: Two dots mean the parent folder. From 2027-01, one step up reaches courier-logs. Two steps up reach W03.
+  go:
+  - - month
+    - logs
+    - ..
+  - - logs
+    - w3
+    - ..
+  say:
+    month: you are here
+  m:
+    cd ..: courier-logs
+    cd ../..: W03
+- t: Home with a tilde
+  b: ~ is your home folder. cd ~ brings you back from anywhere. cd - returns to the folder you were in before.
+  go:
+  - logs
+  - am
+  - cd ~
+  'on': am
+  m:
+    '~': /home/aminata
+    cd -: back to courier-logs
+- t: Look before you delete
+  b: rm has no Trash. Run the same pattern with ls first, read the list, and only then delete or move.
+  'on': file
+  m:
+    First: ls courier-2027-01-*.log
+    Then: mv courier-2027-01-*.log 2027-01/
+try:
+- q: Which one is an absolute path?
+  a:
+  - logs/2027-01
+  - /var/log
+  - ../reports
+  c: 1
+  w: Only a path that starts with / begins at the root.
+- q: You are in /home/aminata/LIL/CC. What does cd ../.. reach?
+  a:
+  - /home/aminata
+  - /home
+  - /home/aminata/LIL
+  c: 0
+  w: One step up is LIL. Two steps up is /home/aminata.
+- q: You want to delete all .tmp files. What do you type first?
+  a:
+  - rm *.tmp
+  - ls *.tmp
+  - rm -rf .
+  c: 1
+  w: The same pattern with ls shows exactly what rm would remove.

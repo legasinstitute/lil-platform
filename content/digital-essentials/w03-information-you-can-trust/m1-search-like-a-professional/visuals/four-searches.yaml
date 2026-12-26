@@ -1,9 +1,94 @@
-kind: step-through
-budget_kb: 120
+title: Same question, four searches
+sub: Is Atlantic Tyre & Parts a real company? Make the search a little sharper each time.
+learn:
+- How to turn a question into keywords
+- What the operators do
+- Which source is the original
+- What to write down
+docs:
+  q:
+    title: Search box
+    mono: true
+    lines:
+    - is atlantic tyre and parts real and safe
+    - '"Atlantic Tyre & Parts"'
+    - '"Atlantic Tyre & Parts" complaint OR fraud'
+    - '"Atlantic Tyre & Parts" site:gov.sl'
+  l:
+    title: Research log
+    lines:
+    - 'Claim: registered company'
+    - 'Source: business registry, own entry (primary)'
+    - 'Link and date read: 22 January 2027'
+    - 'Forum complaint: not confirmed (secondary)'
 steps:
-  - {en: "tyre company: about 2 million results, mostly ads and directories."}
-  - {en: "\"Atlantic Tyre & Parts\": only pages with the exact name."}
-  - {en: "+ complaint OR scam OR fraud: pages discussing problems."}
-  - {en: "+ site:gov.sl: only official government pages; 6 results."}
-text_alternative: true
-status: to-build
+- t: A whole question
+  b: The search engine matches words. It finds pages about the Atlantic, about tyres and about safety. The first ones are advertisements.
+  show: q
+  bad: 1
+  bars:
+    Search 1: 2000000
+  bt: Results
+  m:
+    Useful: hardly any
+- t: Quotation marks
+  b: Now the words must appear together and in this order. The company's own site is here, and so are a few lists of firms.
+  show: q
+  'on': 2
+  bars:
+    Search 2: 340
+  bt: Results
+  m:
+    Useful: some
+    Operator: '" "'
+- t: Look for trouble on purpose
+  b: OR in capital letters finds either word. A company with nothing bad on the first page may just have good advertising.
+  show: q
+  'on': 3
+  bars:
+    Search 3: 18
+  bt: Results
+  m:
+    Operator: OR
+- t: Go to the original
+  b: 'site: keeps to one address or ending. A government page that names the company is worth more than ten blogs that copied each other.'
+  show: q
+  ok: 4
+  bars:
+    Search 4: 6
+  bt: Results
+  m:
+    Operator: 'site:'
+    Useful: all six
+- t: Primary or secondary
+  b: The registry's own entry is the original. A newspaper that writes about it is second-hand. Use the second to find the first, and then cite the first.
+  show: l
+  ok: 2
+  bad: 4
+  m:
+    Primary: the registry
+    Secondary: news, blogs, forums
+- t: Write it down
+  b: Claim, link, date, publisher. If Mariama asks in March how you know, the answer takes ten seconds.
+  show: l
+  ok:
+  - 1
+  - 2
+  - 3
+  'on': 4
+  m:
+    Log: complete
+try:
+- q: You want official PDF forms from the customs site. What do you add?
+  a:
+  - 'site: and filetype:'
+  - OR and minus
+  - Quotation marks only
+  c: 0
+  w: 'For example: site:gov.sl filetype:pdf customs.'
+- q: The first result says Sponsored. What does that mean?
+  a:
+  - It is the most reliable
+  - Somebody paid for the place
+  c: 1
+  w: Criminals buy advertisements too. Read the address.

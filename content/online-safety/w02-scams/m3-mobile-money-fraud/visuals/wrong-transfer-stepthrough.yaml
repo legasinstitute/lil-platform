@@ -1,9 +1,77 @@
-kind: step-through
-budget_kb: 100
+title: The wrong-transfer trick
+sub: An SMS says that you received 1,500 leones. Compare it with what your wallet says.
+learn:
+- How the fake SMS works
+- Where the truth is
+- Who can reverse a real mistake
+- What to do in the first minutes
+docs:
+  s:
+    title: SMS
+    look: poor
+    lines:
+    - 'From: +232 00 000 000'
+    - You have received SLE 1,500.00
+    - from JOHN K. Your new balance is SLE 1,740.00
+tables:
+  w:
+    title: In the provider's app
+    cols:
+    - Moment
+    - Balance
+    rows:
+    - - Before the SMS
+      - SLE 240
+    - - After the SMS
+      - SLE 240
+    - - After you 'send it back'
+      - '?'
 steps:
-  - {en: "A fake SMS: 'Le 1,000 received from AMINATA K.'"}
-  - {en: "A call: 'Please send it back, it was a mistake.'"}
-  - {en: "The real balance in the app: unchanged."}
-  - {en: "If he sends 1,000 now, it is his own money lost."}
-text_alternative: true
-status: to-build
+- t: Good news from a stranger
+  b: A message says money has arrived. It looks like the ones your provider sends. A minute later somebody calls.
+  'on': s!2
+  say: {}
+  m:
+    SMS says: SLE 1,740
+- t: The story
+  b: I sent it by mistake, my child is in hospital, please send it back quickly. The hurry is part of the trick.
+  'on': s!3
+  m:
+    They want: SLE 1,500 back
+- t: Look at the sender
+  b: The provider's messages come under its own name. This one comes from an ordinary number. And even a sender name can be faked.
+  bad: s!1
+  m:
+    Sender: an ordinary number
+- t: Ask the wallet and not the SMS
+  b: Open the app or the official USSD menu. The balance has not moved. No money came, so there is nothing to give back.
+  ok:
+  - w!1
+  - w!2
+  m:
+    SMS says: SLE 1,740
+    Wallet says: SLE 240
+- t: If money really came
+  b: Then the provider reverses it. Not you. Tell the caller to contact the provider, and do not send anything yourself.
+  'on': w!3
+  m:
+    Who reverses it: the provider
+- t: If you already sent money
+  b: Call the official number at once with the transaction ID. In the first minutes the money may still be in the other wallet and can be frozen. Then the police, with screenshots.
+  bad: w!3
+  m:
+    First call: the provider
+    Have ready: transaction ID
+try:
+- q: Where do you see whether money has really arrived?
+  a:
+  - In the SMS
+  - In the app or the official menu
+  c: 1
+  w: Anyone can write an SMS. Nobody can write into your balance.
+- q: Customer care calls and asks for your PIN to unblock the wallet. What is it?
+  a:
+  - Normal
+  - Always a fraud
+  c: 1
+  w: The provider never needs your PIN.

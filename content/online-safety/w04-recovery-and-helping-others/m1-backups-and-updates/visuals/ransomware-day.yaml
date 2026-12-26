@@ -1,5 +1,111 @@
-kind: interactive
-budget_kb: 150
-choices: [no-backup, usb-always-plugged, usb-unplugged, cloud-sync-only, cloud-with-versions, updates-on, updates-off]
-text_alternative: true
-status: to-build
+title: Ransomware day
+sub: A small tailoring shop has four copies of its files. An attack begins at 14:05. Which copies survive?
+learn:
+- What ransomware does
+- Why a connected backup dies too
+- What version history saves
+- Which updates people forget
+nodes:
+  mail: mail false invoice
+  pc: laptop shop laptop
+  usbin: disk drive left in
+  usbout: disk drive at home
+  cloud: cloud cloud with versions
+  rout: router shop router
+links:
+- - pc
+  - usbin
+- - pc
+  - cloud
+- - pc
+  - rout
+steps:
+- t: 14:05. A file is opened
+  b: It looks like an invoice. In the background a program begins to scramble every document on the laptop.
+  go:
+  - mail
+  - pc
+  - invoice.zip
+  bad: pc
+  m:
+    Clock: '14:05'
+    Laptop: being encrypted
+- t: 14:07. The drive that was left in
+  b: The backup drive is still plugged in from last week. To the program it is just another folder, and it is lost as well.
+  go:
+  - pc
+  - usbin
+  - encrypts it too
+  bad:
+  - pc
+  - usbin
+  m:
+    Clock: '14:07'
+    Connected drive: lost
+- t: 14:10. The cloud copies everything
+  b: Sync does its job and uploads the scrambled files. But this service keeps older versions, so yesterday's files are still there.
+  go:
+  - pc
+  - cloud
+  - scrambled files
+  bad:
+  - pc
+  - usbin
+  'on': cloud
+  m:
+    Clock: '14:10'
+    Cloud: old versions kept
+- t: The drive at home
+  b: Unplugged after each backup and taken home. No program can reach a drive that is lying in a cupboard.
+  ok: usbout
+  bad:
+  - pc
+  - usbin
+  m:
+    Unplugged drive: safe
+- t: The note demands money
+  b: Paying brings no guarantee and pays for the next attack. With a good copy the note is only a nuisance.
+  bad: pc
+  ok:
+  - usbout
+  - cloud
+  m:
+    Pay?: 'no'
+    Copies left: '2'
+- t: Back to work
+  b: The laptop is wiped and installed again, and the files come back from the drive. It works because she had tested a restore last month.
+  go:
+  - - usbout
+    - pc
+    - restore
+    - ok
+  - - cloud
+    - pc
+    - yesterday's files
+    - ok
+  ok:
+  - pc
+  - usbout
+  - cloud
+  m:
+    Lost: one afternoon
+- t: Close the door
+  b: 'Automatic updates on laptop and phone. And the router: new admin password, new firmware, and replace it when the maker stops sending updates.'
+  ok:
+  - pc
+  - rout
+  m:
+    Often forgotten: the router
+try:
+- q: Your only backup is a drive that is always plugged in. Are you safe from ransomware?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: Whatever the laptop can write to the ransomware can write to as well.
+- q: How do you know that a backup works?
+  a:
+  - The program says success
+  - You restored a file from it and opened it
+  c: 1
+  w: Only a restore proves it.

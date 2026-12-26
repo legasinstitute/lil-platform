@@ -1,6 +1,111 @@
-kind: h5p-branching
-budget_kb: 300
-start: {en: "Kadi says her WhatsApp is sending strange messages and she cannot open it."}
-best_path: [stay-calm, warn-contacts-other-channel, re-register-number, enable-two-step, check-linked-devices, report]
-text_alternative: true
-status: to-build
+title: Lost phone, in the right order
+sub: Ibrahim's phone is gone from the taxi. He borrows another. What does he do first, second and third?
+learn:
+- Why money comes first
+- Why email comes before other accounts
+- What to prepare today
+- How to avoid false helpers
+nodes:
+  thief: phone lost phone
+  ib: person Ibrahim
+  pay: money wallet and bank
+  sim: building operator
+  find: globe Find My Device
+  mail: mail email account
+  work: staff KFL IT
+steps:
+- t: Money first
+  b: He calls the mobile money provider and the bank on the numbers from his recovery sheet. They block the wallet. Everything else can wait three minutes.
+  go:
+  - ib
+  - pay
+  - block it
+  - ok
+  ok: pay
+  m:
+    Order: '1'
+    Needs: official numbers
+- t: Then the SIM
+  b: Codes by SMS still go to the thief. The operator blocks the card and gives him a new one with the same number.
+  go:
+  - ib
+  - sim
+  - block the SIM
+  - ok
+  ok:
+  - pay
+  - sim
+  m:
+    Order: '2'
+    Needs: IMEI and ID
+- t: Find it or erase it
+  b: The map shows a place he does not know. He does not go there. He locks the phone and erases it.
+  go:
+  - - ib
+    - find
+    - erase
+  - - find
+    - thief
+    - erased
+    - ok
+  ok:
+  - pay
+  - sim
+  - find
+  m:
+    Order: '3'
+    Do not: go there alone
+- t: Email before all others
+  b: Whoever reads his email can reset every other password. New password, sign out of all sessions, then the other accounts.
+  go:
+  - ib
+  - mail
+  - new password
+  - ok
+  ok:
+  - pay
+  - sim
+  - find
+  - mail
+  m:
+    Order: '4'
+- t: Tell work and the police
+  b: KFL removes the phone from its email. The police want the IMEI, the phone's own number. Dial *#06# today and write it down.
+  go:
+  - ib
+  - work
+  - my phone is gone
+  - ok
+  ok:
+  - pay
+  - sim
+  - find
+  - mail
+  - work
+  m:
+    Order: '5'
+    Have ready: IMEI
+- t: Beware of helpers
+  b: On social media somebody offers to get your account back for a fee. That is the next fraud. Use only the official recovery page of the service.
+  bad: thief
+  m:
+    Recovery experts: fraud
+- t: Fifteen minutes today
+  b: 'All of this went quickly because of one sheet of paper: official numbers, IMEI, where the recovery codes are, two people who can help.'
+  ok: ib
+  m:
+    Recovery sheet: printed and at home
+try:
+- q: Which do you call first?
+  a:
+  - The operator
+  - Mobile money and bank
+  c: 1
+  w: The money can be gone within minutes. The rest takes longer.
+- q: What does not belong on the recovery sheet?
+  a:
+  - IMEI
+  - Where the codes are kept
+  - Your PIN
+  c: 2
+  w: If the sheet is lost, it must not open anything.

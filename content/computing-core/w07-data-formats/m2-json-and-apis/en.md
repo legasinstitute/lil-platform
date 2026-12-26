@@ -52,7 +52,7 @@ Handle errors: `urllib.error.HTTPError` (check `e.code`: 401, 404, 429...), `URL
 
 **Time:** API times are usually ISO 8601 in UTC (`2027-04-06T14:05:00Z`). Parse with `datetime.fromisoformat` (Python 3.11+ accepts the `Z`), and compute ages with timezone-aware datetimes.
 
-**Visual:** the linked view "JSON tree" shows a tracking response as a collapsible tree; click a value to see the Python expression that reaches it.
+**Interactive:** The JSON tree. A courier's answer looks like a wall of brackets. Learn to walk to the one value you need.
 
 ## Watch it done
 

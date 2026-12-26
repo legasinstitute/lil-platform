@@ -56,7 +56,7 @@ A **pull request (PR)** on GitHub (or a merge request on GitLab) proposes mergin
 
 **Authentication:** GitHub does not accept account passwords for Git; use the GitHub CLI login, a credential manager, or an SSH key. Never paste tokens into scripts or chats.
 
-**Visual:** the step-through "Branches as a timeline" draws main and two feature branches as coloured lines, a conflict at one commit, and the merge.
+**Interactive:** Branches as a timeline. Two people change the same line on the same day. Follow both branches to the conflict and out again.
 
 ## Watch it done
 

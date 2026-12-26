@@ -1,9 +1,103 @@
-kind: step-through
-budget_kb: 100
+title: From checklist to plan
+sub: Ibrahim helps Shop B in one afternoon. See how twenty questions become three actions.
+learn:
+- How to ask for permission
+- How to rank the gaps
+- What to fix on the spot
+- How to teach in five minutes
+tables:
+  g:
+    title: What the checklist found
+    cols:
+    - Gap
+    - What could be lost
+    - Minutes to fix
+    rows:
+    - - No screen lock
+      - everything on the phone
+      - 2
+    - - Shared mobile money PIN
+      - a day's income
+      - 3
+    - - No WhatsApp two-step
+      - the customers' trust
+      - 3
+    - - No backup of photos
+      - five years of designs
+      - 10
+    - - Same password everywhere
+      - many accounts
+      - 60
+docs:
+  p:
+    title: Plan for Shop B
+    lines:
+    - 'Today: screen lock, new PIN, two-step, photo backup.'
+    - 'Next week: password manager for the owner.'
+    - 'Every month: open one photo from the backup.'
+    - 'Three rules: never share a code. Check money in the app. Lock your phone.'
 steps:
-  - {en: "Consent and the checklist."}
-  - {en: "Score each gap: impact and effort."}
-  - {en: "Fix quick wins on the spot."}
-  - {en: "One-page plan with dated next steps and three rules."}
-text_alternative: true
-status: to-build
+- t: Ask first
+  b: May I look at this together with you? The owner holds the phone and types. Ibrahim never sees a PIN and writes down no names.
+  show: g
+  m:
+    Consent: 'yes'
+    Who types: the owner
+- t: Ask how they really work
+  b: 'Five areas: accounts, scams, devices, privacy and recovery. Begin with what they use most. Here that is mobile money and WhatsApp.'
+  show: g
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Gaps found: '5'
+- t: Big loss and little work first
+  b: Set what could be lost against the minutes it takes. Three minutes that protect a day's income beat an hour that improves something small.
+  show: g
+  ok:
+  - 1
+  - 2
+  - 3
+  m:
+    Rule: large effect and small effort
+- t: Do it now
+  b: Screen lock, a PIN only the owner knows, two-step, photo backup. Eighteen minutes in all. What you put off, nobody does.
+  show: g
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  m:
+    Minutes: '18'
+    Gaps left: '1'
+- t: Plan the rest
+  b: A password manager takes an hour and some calm. It gets a date and a name.
+  show: p
+  'on': 2
+  ok: 1
+  m:
+    Date: next week
+- t: Three rules and not thirty
+  b: Never share a code. Check money in the app. Lock your phone. Show each one on their own phone, and then let them show you.
+  show: p
+  ok: 4
+  m:
+    Rules: '3'
+    Time: 5 minutes
+try:
+- q: The owner says his PIN aloud so that you can type it for him. What do you do?
+  a:
+  - Type it
+  - Give him the phone and look away
+  c: 1
+  w: You are teaching a habit. Then help him to choose a new PIN.
+- q: You have ten minutes. What do you fix?
+  a:
+  - A complete password manager
+  - Screen lock and WhatsApp two-step
+  c: 1
+  w: Both protect a lot and take five minutes together.

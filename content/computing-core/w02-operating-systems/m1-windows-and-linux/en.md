@@ -41,7 +41,7 @@ An **operating system (OS)** manages the hardware and gives programs a safe, sha
 2. **VirtualBox** (free): a whole Ubuntu virtual machine. Needs about 4 GB RAM to spare and virtualisation enabled in the firmware.
 3. **Browser fallback**: a small Linux system that runs inside the browser (v86), provided on your course page, for machines that cannot run 1 or 2. Slower, but enough for Weeks 2–3.
 
-**Visual:** the linked view "Same task, two systems" pairs Windows and Linux commands; click a task to see both run.
+**Interactive:** Same task, two systems. Windows and Linux solve the same problems with different words. Match them one task at a time.
 
 ## Watch it done
 

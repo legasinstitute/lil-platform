@@ -53,7 +53,7 @@ Good names (Mission 1) make search work: `kissy` finds every Kissy depot file be
 
 **ZIP files** pack many files into one smaller file, which is easier to attach and send. **Extract** before you edit what is inside; editing inside a ZIP often loses your changes.
 
-**Visual:** the step-through "What a ZIP does" shows three files being packed, shrunk, sent as one, and unpacked on the other side.
+**Interactive:** What a ZIP does. Customs wants six files by noon. Find them, pack them, send one.
 
 ## Watch it done
 

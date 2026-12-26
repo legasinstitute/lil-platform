@@ -36,7 +36,7 @@ False information spreads faster than corrections because it is usually more sur
 
 **What to say.** When a claim is false or unconfirmed, say what is known and where it comes from, not just "fake". Give people the correct source.
 
-**Visual:** the interactive "SIFT a message" lets you run the four moves on three sample messages, with each move revealing evidence and a verdict: confirmed, false, missing context, or unconfirmed.
+**Interactive:** SIFT a message. FUEL UP 40% FROM MIDNIGHT. FILL EVERY TRUCK TONIGHT. Four moves before you forward it.
 
 ## Watch it done
 

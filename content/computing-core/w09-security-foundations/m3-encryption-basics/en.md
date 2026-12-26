@@ -32,7 +32,7 @@ Hawa needs to send the monthly payroll file to our external accountant. Last mon
 
 **Never invent your own cryptography.** Use standard tools and libraries.
 
-**Visual:** the animated short "How encryption and hashing work" (Manim) shows a padlock box for symmetric keys, a mailbox with a public slot for asymmetric keys, fingerprints for hashing, and a wax seal for signatures, each mapped to the real algorithm names.
+**Interactive:** How encryption and hashing work. Send the payroll file to the accountant so that only she can read it and she can tell that it is yours.
 
 ## Watch it done
 

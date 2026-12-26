@@ -38,7 +38,7 @@ Abu's mother sent money to a "new number" that claimed to be Abu. Then a driver'
 - Turn on WhatsApp **two-step verification** (**Settings > Account > Two-step verification**): a 6-digit PIN asked when your number is registered on a new phone.
 - **Report and block** scam messages in the app; many operators also accept forwarded scam SMS on a short code (check your operator's official website for the number).
 
-**Visual:** the animated short "From first message to stolen money" follows a WhatsApp takeover: code request, account lost, contacts asked for money, and where each step could have been stopped.
+**Interactive:** From the first message to stolen money. A friend asks for a code. Follow what happens next and see where it could have stopped.
 
 ## Watch it done
 

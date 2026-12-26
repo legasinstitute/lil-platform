@@ -68,7 +68,7 @@ args = p.parse_args()
 
 **Exit codes:** `sys.exit(2)` for bad input, like your bash script.
 
-**Visual:** the step-through "A file, line by line" shows a file handle reading one line at a time while a counter updates, compared with reading the whole file at once.
+**Interactive:** A file, line by line. A 2 GB log and a laptop with 4 GB of memory. One way of reading works and the other may not.
 
 ## Watch it done
 

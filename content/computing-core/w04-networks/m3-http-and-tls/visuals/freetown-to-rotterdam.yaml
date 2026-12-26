@@ -1,10 +1,105 @@
-kind: step-through
-budget_kb: 150
+title: A packet from Freetown to Rotterdam
+sub: Track one KFL shipment. See what happens before the first word of the request is sent, and who can read it.
+learn:
+- What happens before a web page loads
+- What a certificate proves
+- How to read a status code
+- What others on the path can see
+nodes:
+  pc: laptop "KFL laptop, Freetown"
+  dns: server DNS resolver
+  isp: router provider in Freetown
+  sea: globe undersea cable
+  srv: server "courier API, Rotterdam"
 steps:
-  - {en: "Laptop resolves api.courier.example (DNS)."}
-  - {en: "TCP handshake with the server."}
-  - {en: "TLS handshake: certificate checked."}
-  - {en: "HTTP GET travels via Freetown ISP, undersea cable, Europe."}
-  - {en: "Response 200 with shipment status returns."}
-text_alternative: true
-status: to-build
+- t: Find the address
+  b: The laptop asks DNS for api.courier.example and gets a number. Without it nothing else can start.
+  go:
+  - pc
+  - dns
+  - address?
+  m:
+    Step: DNS
+    Round trips so far: '1'
+- t: Open a connection
+  b: TCP says hello, hears hello back and confirms. Each trip to Rotterdam and back takes around a tenth of a second or more.
+  go:
+  - pc
+  - srv
+  - SYN, SYN-ACK, ACK
+  m:
+    Step: TCP handshake
+    Round trips so far: '2'
+- t: Prove who you are
+  b: The server shows a certificate for its name, signed by an authority the laptop trusts. The browser checks the name, the dates and the signature. Then both sides agree on keys.
+  go:
+  - srv
+  - pc
+  - certificate
+  - ok
+  ok: srv
+  m:
+    Step: TLS handshake
+    Name: matches
+    Valid until: a future date
+- t: Ask the question
+  b: Now the request travels encrypted. It has a method, a path and headers. The token in the Authorization header says which customer is asking.
+  go:
+  - pc
+  - srv
+  - GET /shipments/KFL-1042
+  m:
+    Method: GET
+    Path: /api/shipments/KFL-1042
+- t: What can the people on the path see?
+  b: The provider and the cable operator see the two addresses, the server's name and how much data moved. They cannot read the path, the token or the answer.
+  'on':
+  - isp
+  - sea
+  say:
+    isp: 'I see: who, when, how much'
+  m:
+    Visible: addresses, server name, size
+    Hidden: path, token, content
+- t: Read the answer
+  b: The status code comes first. 200 means here it is. A code in the 400s is about your request. A code in the 500s is about their server.
+  go:
+  - srv
+  - pc
+  - 200 OK
+  - ok
+  m:
+    Status: '200'
+    Body: 'status: in_transit'
+- t: When it goes wrong
+  b: Kwame gets 401 without a token and 429 with one. The second means too many requests. The courier allows 60 a minute and the program was sending bursts of 300.
+  bad: srv
+  go:
+  - srv
+  - pc
+  - 429 Too Many Requests
+  m:
+    '401': who are you?
+    '403': you may not
+    '404': not here
+    '429': slow down
+try:
+- q: You get 503 from an API. Where is the fault, most likely?
+  a:
+  - In your request
+  - On the server's side
+  c: 1
+  w: Codes that start with 5 are server errors.
+- q: The browser warns that a certificate is for www.kfl.example and you opened portal.kfl.example. What is wrong?
+  a:
+  - The certificate has expired
+  - The name does not match
+  - The network is slow
+  c: 1
+  w: A certificate only proves the names written in it.
+- q: You use HTTPS on hotel Wi-Fi. Can the hotel read your password?
+  a:
+  - 'Yes'
+  - No, but it can see which site you visited
+  c: 1
+  w: TLS hides the content and not the destination.

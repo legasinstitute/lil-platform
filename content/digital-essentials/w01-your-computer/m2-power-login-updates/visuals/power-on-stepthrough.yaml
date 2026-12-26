@@ -1,10 +1,93 @@
-kind: step-through
-budget_kb: 150
+title: What happens when you press the power button
+sub: Twenty seconds from the button to your desktop, and what sleep, shut down and restart really do.
+learn:
+- How a computer starts
+- What happens at sleep and shutdown
+- Why restart is special
+- Why updates are urgent
+nodes:
+  btn: key power button
+  chip: cpu start-up chip
+  ssd: disk storage
+  ram: ram memory
+  login: lock sign-in
+  you: person you
+  upd: shield updates
 steps:
-  - {en: "You press the power button. Electricity reaches every part.", fr: "Vous appuyez sur le bouton. Le courant atteint chaque composant."}
-  - {en: "The firmware checks the parts are working.", fr: "Le micrologiciel vérifie que les composants fonctionnent."}
-  - {en: "The operating system is loaded from storage into memory.", fr: "Le système d'exploitation est chargé du stockage vers la mémoire."}
-  - {en: "The OS starts its services: network, sound, security.", fr: "Le système lance ses services : réseau, son, sécurité."}
-  - {en: "The sign-in screen asks who you are.", fr: "L'écran de connexion vous demande qui vous êtes."}
-text_alternative: true
-status: to-build
+- t: The parts report
+  b: A small chip on the board wakes first. It checks memory, storage and keyboard. If something is missing, you hear beeps or see a message.
+  go:
+  - btn
+  - chip
+  - power
+  'on': chip
+  m:
+    Second: '1'
+- t: The system moves onto the desk
+  b: Windows or Ubuntu lies in storage. It is copied into memory, because the processor can only work fast from there.
+  go:
+  - - chip
+    - ssd
+    - find the system
+  - - ssd
+    - ram
+    - load it
+  'on': ram
+  m:
+    Second: '8'
+- t: Who are you?
+  b: 'Your password opens your account: your files, your settings. Anyone who uses your account acts in your name.'
+  go:
+  - login
+  - you
+  - who are you?
+  'on': login
+  m:
+    Second: '15'
+- t: You go for coffee
+  b: 'Lock it: Windows + L, or Super + L. Everything keeps running behind the lock. Sleep keeps your work in memory and needs a little power. Hibernate writes it to storage and needs none.'
+  ok: login
+  m:
+    Lock: Windows + L
+    Sleep: memory, little power
+    Hibernate: storage, no power
+- t: Shut down is not a fresh start
+  b: Windows keeps a part of itself on disk so that the next start is quicker. An old fault can come back with it. Restart clears everything. That is why IT always asks for a restart.
+  go:
+  - ram
+  - ssd
+  - Fast Startup
+  m:
+    Shut down: keeps a part
+    Restart: begins fresh
+- t: An update is a race
+  b: The day a repair is published, attackers read it too and learn where the hole is. From then on, every day without the update is a day with a known open door.
+  go:
+  - upd
+  - ssd
+  - new files
+  - ok
+  'on': upd
+  m:
+    Patch Tuesday: second Tuesday of the month
+- t: Restart finishes it
+  b: Files that are in use cannot be replaced. They are changed during the restart. Until then you are not protected, whatever the message says.
+  ok:
+  - upd
+  - ssd
+  - ram
+  m:
+    Up to date?: only after the restart
+try:
+- q: Wi-Fi is acting strangely. You shut down and start again but it stays. What next?
+  a:
+  - Restart
+  - Shut down again
+  c: 0
+  w: With Fast Startup, only restart loads everything new.
+- q: You leave your desk for one minute. What do you do?
+  a:
+  - Nothing. It is only a minute
+  - Lock the screen
+  c: 1
+  w: A minute is enough to send one email in your name.

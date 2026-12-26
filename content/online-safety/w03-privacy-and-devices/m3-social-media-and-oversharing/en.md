@@ -40,7 +40,7 @@ The person who scammed Abu's mother knew Abu's nickname, that he was travelling 
 
 **Company pages**: limit admins to named people with MFA, review before posting photos taken in the office or depot, and never post documents or screens.
 
-**Visual:** the interactive "What can a stranger learn?" shows a sample public profile; switch each privacy setting and see which facts disappear from a stranger's view.
+**Interactive:** What can a stranger learn?. Abu's profile is public. Read it as an attacker does, and then close one setting at a time.
 
 ## Watch it done
 

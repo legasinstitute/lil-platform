@@ -44,7 +44,7 @@ You do not need to open the case. You need to know what each part does and where
 
 The work-day picture: you take a file out of the cabinet (storage), lay it on your desk (memory), and do the work yourself (processor). A small desk means you keep putting things back and fetching them again — that is exactly why a machine with little RAM feels slow with many tabs open.
 
-**Visual:** open the interactive laptop explainer in this lesson and step through each part.
+**Interactive:** Meet your laptop. Open one letter and follow it through the machine. Then you know what each part does.
 
 ## Read the specs like a pro
 

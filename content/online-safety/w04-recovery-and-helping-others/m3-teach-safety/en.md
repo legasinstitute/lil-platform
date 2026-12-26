@@ -36,7 +36,7 @@ The safety drive worked: reports are up and nobody has lost money this month. No
 
 **The five-minute explainer.** Three messages, not thirty: for example "never share a code", "check money in the app, not the SMS", "lock your phone". Use their own phone to show, not slides.
 
-**Visual:** the step-through "From checklist to plan" takes one sample family through assessment, scoring, on-the-spot fixes and the final one-page plan.
+**Interactive:** From checklist to plan. Ibrahim helps Shop B in one afternoon. See how twenty questions become three actions.
 
 ## Watch it done
 

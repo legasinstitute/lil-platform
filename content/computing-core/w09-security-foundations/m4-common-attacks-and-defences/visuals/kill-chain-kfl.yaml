@@ -1,11 +1,103 @@
-kind: step-through
-budget_kb: 100
+title: The kill chain at KFL
+sub: One email on Monday, encrypted files on Friday. At every step something could have stopped it.
+learn:
+- The steps of a typical attack
+- Which control stops each step
+- Why layers matter
+- How injection turns text into code
+nodes:
+  atk: attacker attacker
+  mail: mail false invoice
+  pc: laptop Hawa's laptop
+  adm: key admin password
+  srv: server file server
+  out: cloud "attacker's storage"
+cols: 3
 steps:
-  - {en: "Recon: staff emails found on the website."}
-  - {en: "Initial access: phishing email opened."}
-  - {en: "Execution: macro runs malware."}
-  - {en: "Persistence and privilege: admin rights abused."}
-  - {en: "Lateral movement: file server reached."}
-  - {en: "Impact: files encrypted. Controls that would have stopped each step."}
-text_alternative: true
-status: to-build
+- t: Look around
+  b: The attacker reads KFL's website and social media and learns who pays invoices. You cannot stop this, but you can publish less.
+  go:
+  - atk
+  - pc
+  - who is Hawa?
+  m:
+    Step: reconnaissance
+    Control: publish less
+- t: The email
+  b: A false invoice arrives, with a link to a login page. Filtering, trained staff and passkeys can each end the attack here.
+  go:
+  - mail
+  - pc
+  - open invoice
+  m:
+    Step: initial access
+    Control: filter, training, passkey
+- t: A program runs and stays
+  b: The attachment starts a program that starts again after every restart. Allowing only approved programs stops it.
+  bad: pc
+  m:
+    Step: execution and persistence
+    Control: allow-listing, updates, EDR
+- t: It finds more power
+  b: Hawa is an administrator on her laptop, and the same admin password works everywhere. Least privilege would have left the attacker with very little.
+  go:
+  - pc
+  - adm
+  - found it
+  bad: adm
+  m:
+    Step: privilege escalation
+    Control: least privilege
+- t: It moves sideways
+  b: With that password it reaches the file server. Separate networks and separate admin accounts make this step hard.
+  go:
+  - pc
+  - srv
+  - log in
+  bad: srv
+  m:
+    Step: lateral movement
+    Control: segmentation, MFA
+- t: It copies and then encrypts
+  b: The files leave at night and are then locked. Monitoring might catch the large upload. An offline backup brings the work back.
+  go:
+  - srv
+  - out
+  - 40 GB
+  bad:
+  - srv
+  - out
+  m:
+    Step: exfiltration and impact
+    Control: monitoring, offline backup
+- t: One broken link is enough
+  b: 'The attacker needs every step. You need to stop one. That is defence in depth: several ordinary controls and not one perfect wall.'
+  ok:
+  - mail
+  - pc
+  - adm
+  - srv
+  m:
+    Attacker needs: all steps
+    You need: to break one
+try:
+- q: Which control would have helped at the most steps?
+  a:
+  - A longer company password
+  - Least privilege with MFA on admin accounts
+  - A new firewall
+  c: 1
+  w: It blocks the climb to admin and the move to the server.
+- q: A search box puts what you type straight into an SQL query. What is the fix?
+  a:
+  - Hide the box
+  - Use parameters so that input stays data
+  - Forbid long names
+  c: 1
+  w: With parameters the database never reads the input as code.
+- q: What brings the files back after ransomware?
+  a:
+  - Paying
+  - A tested backup that the attacker could not reach
+  c: 1
+  w: Backups that are always connected are encrypted too.

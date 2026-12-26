@@ -1,9 +1,93 @@
-kind: linked-views
-budget_kb: 100
+title: Loop by loop
+sub: Five deliveries go through one small function. Watch a dictionary grow into the day's totals.
+learn:
+- How a for loop moves
+- How to add up by group
+- Why a function should return
+- How an assert protects you
+docs:
+  p:
+    title: day_fees.py
+    mono: true
+    lines:
+    - 'def route_totals(deliveries):'
+    - '    totals = {}'
+    - '    for d in deliveries:'
+    - '        r = d["route"]'
+    - '        totals[r] = totals.get(r, 0) + d["fee"]'
+    - '    return totals'
+tables:
+  d:
+    title: deliveries
+    cols:
+    - route
+    - fee
+    rows:
+    - - Bo
+      - 450
+    - - Kenema
+      - 600
+    - - Bo
+      - 465
+    - - Makeni
+      - 380
+    - - Kenema
+      - 750
 steps:
-  - {en: "totals = {}"}
-  - {en: "Delivery 1 Bo 450: {'Bo': 450}"}
-  - {en: "Delivery 2 Kenema 600: {'Bo': 450, 'Kenema': 600}"}
-  - {en: "Delivery 3 Bo 465: {'Bo': 915, 'Kenema': 600}"}
-text_alternative: true
-status: to-build
+- t: An empty dictionary
+  b: 'Before the loop there is nothing. totals is local: it exists only while the function runs.'
+  'on': totals = {}
+  m:
+    totals: '{}'
+- t: 'Delivery 1: Bo'
+  b: Is Bo in totals? No, so get returns the 0 we gave it. 0 + 450 is stored under Bo.
+  'on':
+  - 5
+  - d!1
+  m:
+    d: Bo, 450
+    totals: '{Bo: 450}'
+- t: 'Delivery 2: Kenema'
+  b: A new route gets a new key.
+  'on':
+  - 5
+  - d!2
+  m:
+    d: Kenema, 600
+    totals: '{Bo: 450, Kenema: 600}'
+- t: 'Delivery 3: Bo again'
+  b: Now get finds 450. The new fee is added to it. This is why get is there.
+  'on':
+  - 5
+  - d!3
+  m:
+    d: Bo, 465
+    totals: '{Bo: 915, Kenema: 600}'
+- t: The last two
+  b: Makeni is new. Kenema grows. The loop ends when the list does.
+  'on':
+  - 5
+  - d!4
+  - d!5
+  m:
+    totals: '{Bo: 915, Kenema: 1350, Makeni: 380}'
+- t: Hand the result back
+  b: return gives the dictionary to whoever called the function. They can print it, save it or test it. If the function printed instead, it could only print.
+  ok: 6
+  m:
+    Returned: '{Bo: 915, Kenema: 1350, Makeni: 380}'
+    Test: assert route_totals([]) == {}
+try:
+- q: What would totals[r] + d['fee'] do without get on the first Bo?
+  a:
+  - Start from 0
+  - Stop with a KeyError
+  c: 1
+  w: The key is not there yet. get supplies a starting value.
+- q: What should the function return for an empty day?
+  a:
+  - '{}'
+  - None
+  - An error
+  c: 0
+  w: No deliveries means no totals. The loop simply never runs.

@@ -29,7 +29,7 @@ A **prompt template** has placeholders in square brackets: `[CUSTOMER COMPLAINT 
 
 Keep the library where the team can find it, and review it when rules change.
 
-**Visual:** the annotated example "A library card" shows one complete entry with its four parts.
+**Interactive:** A library card. One good prompt helps you once. On a card with four parts it helps the whole team.
 
 ## Watch it done
 

@@ -1,5 +1,102 @@
-kind: interactive
-budget_kb: 120
-parts: [subject, opening, facts, request, recipients, signature]
-text_alternative: true
-status: to-build
+title: Fix this email
+sub: KFL is owed Le 48,500. The first email got no answer. See why, one part at a time.
+learn:
+- What a subject line must say
+- Why the request comes first
+- Who belongs in To, Cc and Bcc
+- How to end with a clear request
+docs:
+  a:
+    title: Before
+    look: poor
+    lines:
+    - 'Subject: hi'
+    - 'To: 14 people'
+    - Hello, hope you are fine.
+    - Please we are still waiting for the money.
+    - Kindly do the needful. Thanks.
+  b:
+    title: After
+    look: good
+    lines:
+    - 'Subject: Payment due: invoices 0091, 0094, 0101 (Le 48,500)'
+    - 'To: Mr Koroma   Cc: KFL accounts'
+    - I am writing about three invoices that are now 30 days overdue.
+    - 0091 Le 15,000   0094 Le 18,500   0101 Le 15,000
+    - Please confirm the payment date by Friday 24 January.
+    - Mariama Kamara, Office Manager, KFL, phone
+steps:
+- t: hi
+  b: In a list of 80 emails, this says nothing. A subject names the matter and what is needed. He can now find it again in March.
+  show:
+  - a
+  - b
+  bad: a!1
+  ok: b!1
+  m:
+    Question: What is it about?
+- t: Fourteen people
+  b: When everybody is asked, nobody answers. To is for the one who must act, Cc for those who should know. Bcc hides many outside addresses from each other.
+  show:
+  - a
+  - b
+  bad: a!2
+  ok: b!2
+  m:
+    To: must act
+    Cc: should know
+- t: Get to the point
+  b: Officers call it bottom line up front. The first sentence says why you are writing. A greeting is polite, three lines of it are not.
+  show:
+  - a
+  - b
+  bad: a!3
+  ok: b!3
+  m:
+    Read first: subject, two lines
+- t: The money?
+  b: Which money? He would have to search and he will not. Number, date and amount in a list take him ten seconds.
+  show:
+  - a
+  - b
+  bad: a!4
+  ok: b!4
+  m:
+    Total: Le 48,500
+- t: Do the needful
+  b: Nobody knows what that is. One request, one verb, one date. If something stops him, invite him to say so.
+  show:
+  - a
+  - b
+  bad: a!5
+  ok: b!5
+  m:
+    Request: one, with a date
+- t: Before you send
+  b: Are the three PDFs attached? Would you mind if his manager read it? Read it aloud once, and then send.
+  show: b
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  m:
+    Attached: 3 PDFs
+    Tone: polite and firm
+try:
+- q: Which subject line works best?
+  a:
+  - URGENT!!!
+  - Question
+  - Leave request 3 to 7 February, approval needed by Friday
+  c: 2
+  w: It says what it is about and what you need by when.
+- q: You write to 60 customers who do not know each other. Where do the addresses go?
+  a:
+  - To
+  - Cc
+  - Bcc
+  c: 2
+  w: Otherwise every customer sees the addresses of the other 59.

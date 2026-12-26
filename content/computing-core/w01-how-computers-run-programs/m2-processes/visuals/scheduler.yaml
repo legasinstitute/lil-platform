@@ -1,9 +1,108 @@
-kind: linked-views
-budget_kb: 100
+title: The scheduler at work
+sub: Four threads want to run and there are only two cores. Watch the operating system share them.
+learn:
+- The difference between a program and a process
+- How a scheduler shares cores
+- What one greedy process does to the rest
+- How to check whether a process belongs there
+nodes:
+  browser: window browser, PID 3120
+  sheet: sheet spreadsheet, PID 2204
+  virus: shield antivirus, PID 988
+  helper: gear pdfconverter-helper, PID 4120
+  c1: cpu Core 1
+  c2: cpu Core 2
+cols: 4
 steps:
-  - {en: "Two cores, four threads, a timeline."}
-  - {en: "The scheduler gives each thread a slice."}
-  - {en: "A CPU-hungry thread arrives; others wait longer."}
-  - {en: "Lowering its priority restores balance."}
-text_alternative: true
-status: to-build
+- t: Four processes and two cores
+  b: A program is a file. A process is a running copy with its own number, owner and memory. Each of these has a thread that wants a core.
+  'on':
+  - browser
+  - sheet
+  - virus
+  - helper
+  m:
+    Threads ready: '4'
+    Cores: '2'
+- t: The first turn
+  b: The scheduler gives each core one thread. The other two wait, for a few thousandths of a second.
+  go:
+  - - browser
+    - c1
+    - runs
+  - - sheet
+    - c2
+    - runs
+  say:
+    virus: waiting
+  m:
+    Running: '2'
+    Waiting: '2'
+- t: The next turn
+  b: Their time is up, so the scheduler saves where they were and lets the others run. It switches so often that all four seem to run together.
+  go:
+  - - virus
+    - c1
+    - runs
+  - - helper
+    - c2
+    - runs
+  say:
+    browser: waiting
+  m:
+    Running: '2'
+    Waiting: '2'
+- t: One process never rests
+  b: The helper always has more work, so it takes a full core whenever it can. The other three share what is left and start to feel slow.
+  bad: helper
+  go:
+  - helper
+  - c2
+  - never stops
+  say:
+    browser: slow
+  m:
+    Helper CPU: 100% of a core
+    Others: share one core
+- t: Is it supposed to be here?
+  b: 'Kwame checks four things: the path, the signature, the parent and the name. It runs from AppData\Local\Temp, is not signed, and is not part of Windows.'
+  bad: helper
+  m:
+    Path: '...\AppData\Local\Temp\pdfc'
+    Signature: NotSigned
+    Verdict: does not belong
+- t: Record it and then stop it
+  b: He writes down the PID, path and time before he stops it. Then he removes the free converter that installed it and opens a security ticket for a full scan.
+  ok:
+  - browser
+  - sheet
+  - virus
+  bad: helper
+  say:
+    helper: stopped
+  m:
+    First: record
+    Then: Stop-Process -Id 4120
+    After: security ticket
+try:
+- q: You open the same program twice. What do you have?
+  a:
+  - One process
+  - Two processes from one program
+  - Two programs
+  c: 1
+  w: Each running copy has its own PID and its own memory.
+- q: Which fact is the strongest warning sign?
+  a:
+  - It uses 5% CPU
+  - Its name is svch0st.exe and it runs from a Temp folder
+  - It has a parent process
+  c: 1
+  w: The name copies a real one with a zero in place of an o and Windows does not run its services from Temp.
+- q: You do not recognise a process on a work computer. What comes first?
+  a:
+  - Kill it at once
+  - Record it and ask or escalate
+  - Restart the computer
+  c: 1
+  w: Killing or restarting destroys evidence and may stop something important.

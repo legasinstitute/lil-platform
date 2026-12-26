@@ -1,7 +1,80 @@
-kind: h5p-branching
-budget_kb: 300
-start: {en: 'You find the office manager password in a script on the file server.'}
-branches: [use-it, ignore-it, report-and-rotate]
-further_scenes: [read-partner-email-request, supplier-portal-flaw]
-text_alternative: true
-status: to-build
+title: An ethics dilemma at work
+sub: Your first month as a junior administrator brings three temptations. Decide before you read on.
+learn:
+- Why good motives are not permission
+- What your access allows
+- How to report without harm
+- Where the law draws the line
+nodes:
+  you: person you, junior admin
+  script: code script with a password
+  col: staff a colleague
+  sup: window supplier's portal
+  boss: person Kwame, your lead
+steps:
+- t: You have a lot of access now
+  b: You can open mailboxes, files and logs. Access is given for a task. It does not make the information yours.
+  'on': you
+  m:
+    You can: see almost everything
+    You may: only what the task needs
+- t: You find the manager's password in a script
+  b: You could try it, just to see if it works. Do not. Using another person's login is unauthorised access, even for a minute.
+  bad: script
+  go:
+  - you
+  - boss
+  - I found this
+  - ok
+  m:
+    Wrong: try it
+    Right: tell Kwame, change the password
+- t: A friend asks for a favour
+  b: He wants you to look at his partner's email. No is the only answer. Reading private messages without an official request breaks trust, policy and probably the law.
+  bad: col
+  go:
+  - col
+  - you
+  - just one look
+  m:
+    Answer: No. I cannot do that.
+    Needs: a documented request
+- t: You notice a hole in a supplier's portal
+  b: Changing the number in the address shows another company's invoice. Testing how far it goes would be a crime in many countries. Stop where you are.
+  bad: sup
+  m:
+    Wrong: download the rest as proof
+    Right: stop and note what you saw
+- t: Report it properly
+  b: Tell Kwame, who contacts the supplier. Say what you saw, when and how. Do not share it with others while it is open.
+  go:
+  - - you
+    - boss
+    - what I saw
+    - ok
+  - - boss
+    - sup
+    - please fix
+    - ok
+  ok: boss
+  m:
+    Include: time, steps, one example
+    Leave out: other people's data
+- t: What the law says
+  b: In Sierra Leone the Cyber Security and Crime Act 2021 makes unauthorised access an offence. Similar laws exist in most countries. Meaning well is not a defence. Written permission is.
+  ok: you
+  m:
+    Before any test: written permission, clear scope
+try:
+- q: You test a hospital's website at night to help them. Nobody asked you. Is it legal?
+  a:
+  - Yes, you meant well
+  - No, there was no permission
+  c: 1
+  w: Permission must exist before you act.
+- q: You open the wrong mailbox by mistake. What do you do?
+  a:
+  - Close it and say nothing
+  - Close it and report the mistake
+  c: 1
+  w: Admin actions are logged. An honest report turns it into a small matter.

@@ -48,7 +48,7 @@ The drivers' group has 300 messages a day: jokes, voice notes, customer phone nu
 
 **Status and hours.** Set your status (in a meeting, on leave) and respect other people's working hours: a message at 11 pm can wait until morning unless it is an emergency.
 
-**Visual:** the interactive "Which channel?" deals ten situations as cards; drag each to chat, email, call, meeting or ticket, and see why.
+**Interactive:** Which channel?. Six things happen at KFL before lunch. Where does each one belong?
 
 ## Watch it done
 

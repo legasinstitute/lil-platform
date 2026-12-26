@@ -55,7 +55,7 @@ Parse the time with `datetime.strptime(t, "%d/%b/%Y:%H:%M:%S %z")`.
 
 Always count **unparsed lines**; a format change should not go unnoticed.
 
-**Visual:** the step-through "A log line split into fields" colours each part of an access-log line and shows the regex group that captures it.
+**Interactive:** A log line split into fields. One line from a web server holds six facts. Pull them out, and then use twenty thousand of them.
 
 ## Watch it done
 

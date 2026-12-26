@@ -39,7 +39,7 @@ When you start a program, three parts work together:
 
 **Units:** 1 GB = 1,000 MB in storage marketing; operating systems often show GiB (1,024 MiB). A "256 GB" SSD shows about 238 GB in Windows. Not a fault.
 
-**Visual:** the step-through "A program from disk to CPU" follows `notepad.exe` (or `gedit`) from the SSD into RAM, through the cache, to instructions running on one core.
+**Interactive:** A program from disk to CPU. Follow Notepad from the moment you double-click it, and see why too little memory makes everything slow.
 
 ## Watch it done
 

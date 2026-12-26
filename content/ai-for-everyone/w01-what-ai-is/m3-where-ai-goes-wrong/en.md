@@ -32,7 +32,7 @@ Here are ten answers our trial chatbot gave customers last week. Check each agai
 
 **Good habits**: read the source first; mark each answer accurate or not; write the line from the source as evidence; if the source is silent, say "not in sources" and do not guess either.
 
-**Visual:** the interactive "Check it against the source" puts an AI answer beside the facts sheet and highlights matching and contradicting lines.
+**Interactive:** Check it against the source. KFL's chatbot answered four customers. Put each answer beside the facts sheet.
 
 ## Watch it done
 

@@ -1,6 +1,97 @@
-kind: decision-tree
-budget_kb: 100
-root: {en: "What happened?"}
-branches: [typed-password, opened-attachment, shared-code, sent-money, just-clicked]
-text_alternative: true
-status: to-build
+title: 'I clicked: now what?'
+sub: Fatmata typed her password into a fake page at 09:12. The next thirty minutes decide how bad it gets.
+learn:
+- What to do for each kind of mistake
+- Why speed matters more than blame
+- Where attackers hide
+- What to keep as evidence
+nodes:
+  fat: person Fatmata
+  clean: laptop a clean laptop
+  mail: mail her email
+  rule: gear forwarding rule
+  att: attacker thief
+  it: staff IT
+  cust: team customers
+steps:
+- t: Say it straight away
+  b: She tells IT at 09:14. Nobody shouts. A mistake reported in two minutes is an incident. One hidden for two days is a disaster.
+  go:
+  - fat
+  - it
+  - I typed my password
+  - ok
+  m:
+    Clock: 09:14
+- t: Use another device
+  b: Her own computer may be infected. From a clean laptop they change the email password, and every other place where she used the same one.
+  go:
+  - clean
+  - mail
+  - new password
+  - ok
+  ok: mail
+  m:
+    Clock: 09:18
+- t: Throw everyone out
+  b: A new password does not always close open sessions. Choose sign out of all sessions. Then turn on an authenticator app.
+  go:
+  - mail
+  - att
+  - signed out
+  - ok
+  ok: mail
+  m:
+    Clock: 09:21
+- t: Look for the back door
+  b: They check recovery phone, recovery address, connected apps and rules. One rule sends every message to a strange address. A new password would not have stopped it.
+  go:
+  - rule
+  - att
+  - a copy of every email
+  bad: rule
+  m:
+    Clock: 09:26
+    Found: 1 hidden rule
+- t: Take a screenshot and then delete it
+  b: Evidence first. Keep the phishing email and the times as well, because IT needs them to find out who else was hit.
+  ok: rule
+  go:
+  - rule
+  - it
+  - screenshot
+  - ok
+  m:
+    Evidence: email, rule, times
+- t: Warn the others
+  b: The Sent folder holds 40 messages to customers. Mariama warns them from another account before somebody pays a false invoice.
+  go:
+  - it
+  - cust
+  - please delete it
+  - ok
+  'on': cust
+  m:
+    Clock: 09:40
+    Sent as her: 40 emails
+- t: Other mistakes and first steps
+  b: 'Opened a file: disconnect from the network and call IT. Sent money: call the provider now. Only clicked and typed nothing: close the page and report it.'
+  ok:
+  - fat
+  - it
+  m:
+    File opened: disconnect
+    Money sent: call the provider
+try:
+- q: You changed the password at once. Are you finished?
+  a:
+  - 'Yes'
+  - No. Check sessions, rules and recovery options
+  c: 1
+  w: Attackers build a second way in during the first minutes.
+- q: You opened a strange attachment at work. What comes first?
+  a:
+  - Run a cleaning tool
+  - Disconnect from the network and call IT
+  c: 1
+  w: Disconnecting stops it from spreading. Cleaning by yourself destroys evidence.

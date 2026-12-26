@@ -1,9 +1,99 @@
-kind: interactive
-budget_kb: 100
+title: Open the source
+sub: An AI wrote a briefing with neat references. Open every one, because some of them do not exist.
+learn:
+- Which three questions to ask
+- What misquoted means
+- What to do with a missing source
+- How to write an honest reference
+tables:
+  b:
+    title: The AI briefing
+    cols:
+    - 'No'
+    - Statement
+    - Source given
+    rows:
+    - - 1
+      - Diesel rose 9% last year
+      - L2, page 3
+    - - 2
+      - Trucks average 25 litres per 100 km
+      - L1, page 5
+    - - 3
+      - Most drivers want earlier shifts
+      - L5, staff survey
+  l:
+    title: The library
+    cols:
+    - Code
+    - Document
+    - What the page says
+    rows:
+    - - L1
+      - Fleet report
+      - 'page 5: 31 litres per 100 km'
+    - - L2
+      - Fuel prices
+      - 'page 3: up 9% on the year'
+    - - L3
+      - Road works
+      - '-'
+    - - L4
+      - Customer survey
+      - '-'
 steps:
-  - {en: "AI statement with citation."}
-  - {en: "Click to open the cited page."}
-  - {en: "Compare words and numbers."}
-  - {en: "Verdict."}
-text_alternative: true
-status: to-build
+- t: Three questions for each reference
+  b: Does the document exist? Is the page there? Does it say the same thing with the same numbers?
+  'on': b!C
+  m:
+    Checked: 0 of 3
+- t: Statement 1 is supported
+  b: L2 exists, page 3 exists, and it says 9 percent. Keep it.
+  ok:
+  - b!1
+  - l!2
+  m:
+    Checked: 1 of 3
+    Verdict: supported
+- t: Statement 2 is misquoted
+  b: The report is real and page 5 is about fuel. But it says 31 litres and not 25. A budget built on 25 would be a fifth too small.
+  bad:
+  - b!2
+  - l!C1
+  m:
+    Checked: 2 of 3
+    Verdict: misquoted
+- t: Statement 3 has no source
+  b: There is no L5. The reference looks exactly like the others, because the AI learned what references look like.
+  bad: b!3
+  m:
+    Checked: 3 of 3
+    Verdict: does not exist
+- t: Do not go looking for a match
+  b: It is tempting to search for some document that agrees. That starts with the answer. Remove the statement, or research the question from the beginning.
+  bad: b!3
+  m:
+    Statement 3: removed
+- t: What you may cite
+  b: Only what you have opened yourself. Write the document, the page and the date you read it.
+  ok:
+  - b!1
+  - b!2
+  m:
+    Kept: '2'
+    Corrected: '1'
+    Removed: '1'
+try:
+- q: The source exists but gives another number. What is the verdict?
+  a:
+  - Supported
+  - Misquoted
+  - Does not exist
+  c: 1
+  w: A real source does not make a wrong number right.
+- q: May you cite a report that only the AI has read?
+  a:
+  - Yes, if you name the AI
+  - No. Open it first
+  c: 1
+  w: Your name is on the briefing, so you must have seen the page.

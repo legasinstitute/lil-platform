@@ -45,7 +45,7 @@ What you are doing here has a professional name: **hardening** — configuring a
 - Block third-party cookies.
 - Do not let the browser save passwords if you use a password manager; one place is easier to protect.
 
-**Visual:** the interactive "Stolen laptop" lets you switch each protection on or off (screen lock, strong password, encryption, MFA, standard account) and then plays out a theft, showing what the thief can and cannot reach.
+**Interactive:** Stolen laptop. A laptop is taken from a KFL car. Switch on one protection after another and see what the thief still gets.
 
 ## Watch it done
 

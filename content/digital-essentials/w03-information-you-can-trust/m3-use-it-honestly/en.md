@@ -44,7 +44,7 @@ Search tools can filter by licence: Openverse, Wikimedia Commons, and the "Usage
 - You are responsible for what you publish, whoever or whatever drafted it.
 - Say when AI helped, if your organisation's policy asks you to.
 
-**Visual:** the interactive "Can I use this?" asks four questions about any image or text (who made it, what licence, will you change it, is it commercial) and arrives at: use with credit, use under the same licence, link only, or ask permission.
+**Interactive:** Can I use this?. Mariama needs a picture of a tyre gauge for a notice. Four questions tell her what she may do.
 
 ## Watch it done
 

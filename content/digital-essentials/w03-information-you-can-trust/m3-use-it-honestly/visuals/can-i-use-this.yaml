@@ -1,6 +1,89 @@
-kind: interactive
-budget_kb: 120
-questions: [who-made-it, licence, will-you-change-it, commercial-use]
-outcomes: [use-with-credit, use-share-alike, link-only, ask-permission]
-text_alternative: true
-status: to-build
+title: Can I use this?
+sub: Mariama needs a picture of a tyre gauge for a notice. Four questions tell her what she may do.
+learn:
+- Why online does not mean free
+- What the licences allow
+- How to write a credit line
+- What to check in an AI draft
+nodes:
+  pic: camera a picture
+  who: person who made it?
+  lic: doc which licence?
+  ch: gear will I change it?
+  com: money is it commercial?
+  use: check use with credit
+  ask: mail ask or link
+steps:
+- t: Protected from the first second
+  b: A photo belongs to whoever took it, without any sign or registration, in almost every country. I found it on Google is not a permission.
+  go:
+  - pic
+  - who
+  'on': who
+  m:
+    No licence shown: all rights reserved
+- t: Look for the licence
+  b: 'Creative Commons gives permission in advance. BY means: use it and name me. CC0 means: use it freely.'
+  go:
+  - who
+  - lic
+  'on': lic
+  m:
+    CC0: free
+    CC BY: name the creator
+- t: Will you change it?
+  b: Cropping and adding text are changes. ND forbids them. SA allows them, but your version must then carry the same licence.
+  go:
+  - lic
+  - ch
+  'on': ch
+  m:
+    ND: no changes
+    SA: share alike
+- t: Is it for business?
+  b: KFL is a company. NC means not for commercial use, so leave those pictures alone even for a small notice.
+  go:
+  - ch
+  - com
+  bad: com
+  m:
+    NC: not for KFL
+- t: Found one
+  b: CC BY 4.0. She may crop it and use it at KFL. The credit line stands right below the picture.
+  go:
+  - com
+  - use
+  - CC BY
+  - ok
+  ok: use
+  m:
+    Credit: 'Photo: A. Bangura, CC BY 4.0, Wikimedia Commons'
+- t: If not
+  b: Link to it, ask the creator in two polite lines, or take the picture yourself. Your own photo needs nobody's permission.
+  go:
+  - com
+  - ask
+  - no licence
+  'on': ask
+  m:
+    Simplest: take your own
+- t: The AI draft
+  b: The assistant wrote always 35 PSI and named a manual. The manual does not exist, and truck tyres differ. Check every fact, and never paste customer data into it.
+  bad: pic
+  ok: use
+  m:
+    Claim: always 35 PSI
+    Checked: wrong
+try:
+- q: A picture is marked CC BY-ND. May you add KFL's logo to it?
+  a:
+  - Yes, with credit
+  - 'No'
+  c: 1
+  w: ND means no changed versions.
+- q: There is no copyright notice on a page. May you copy the text?
+  a:
+  - 'Yes'
+  - 'No'
+  c: 1
+  w: Protection is automatic. You need a licence or permission.

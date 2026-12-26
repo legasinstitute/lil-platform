@@ -31,7 +31,7 @@ AI tools can produce **citations that look real but are not**: the document does
 
 **Write research notes properly**: quote or paraphrase the source, give the exact reference, and never cite something you have not opened.
 
-**Visual:** the interactive "Open the source" lets you click each citation and see the real page beside the AI statement.
+**Interactive:** Open the source. An AI wrote a briefing with neat references. Open every one, because some of them do not exist.
 
 ## Watch it done
 

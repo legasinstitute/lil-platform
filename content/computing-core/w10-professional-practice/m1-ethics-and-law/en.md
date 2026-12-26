@@ -35,7 +35,7 @@ Many countries have similar laws (for example the UK Computer Misuse Act, Ghana'
 
 **Your access is not your data.** Administrators can often see email, files and records. Looking without a work reason is a breach of trust and often of law and contract.
 
-**Visual:** the H5P branching scenario "An ethics dilemma at work": as a junior admin you discover the manager's password in a script, a colleague asks you to read his partner's email, and you notice a flaw in a supplier's portal. Each choice leads to consequences and the professional path is explained.
+**Interactive:** An ethics dilemma at work. Your first month as a junior administrator brings three temptations. Decide before you read on.
 
 ## Watch it done
 

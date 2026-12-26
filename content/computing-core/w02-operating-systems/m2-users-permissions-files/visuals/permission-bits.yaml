@@ -1,9 +1,173 @@
-kind: linked-views
-budget_kb: 100
+title: Permission bits
+sub: Nine small switches decide who can read a payroll folder. Turn them on and off with Kwame.
+learn:
+- What r, w and x mean on a folder
+- How to turn bits into numbers
+- Who falls into which group
+- How to give least privilege
+nodes:
+  hawa: staff Hawa, in finance
+  audit: person audit1, in auditors
+  driver: person driver1, no group
+  dir: folder /srv/payroll
+tables:
+  p:
+    title: Permission bits
+    cols:
+    - Who
+    - r (4)
+    - w (2)
+    - x (1)
+    - Sum
+    rows:
+    - - owner
+      - ''
+      - ''
+      - ''
+      - 0
+    - - group finance
+      - ''
+      - ''
+      - ''
+      - 0
+    - - others
+      - ''
+      - ''
+      - ''
+      - 0
+  a:
+    title: chmod 755
+    cols:
+    - Who
+    - r (4)
+    - w (2)
+    - x (1)
+    - Sum
+    rows:
+    - - owner
+      - r
+      - w
+      - x
+      - 7
+    - - group finance
+      - r
+      - ''
+      - x
+      - 5
+    - - others
+      - r
+      - ''
+      - x
+      - 5
+  b:
+    title: chmod 770
+    cols:
+    - Who
+    - r (4)
+    - w (2)
+    - x (1)
+    - Sum
+    rows:
+    - - owner
+      - r
+      - w
+      - x
+      - 7
+    - - group finance
+      - r
+      - w
+      - x
+      - 7
+    - - others
+      - ''
+      - ''
+      - ''
+      - 0
 steps:
-  - {en: "Tick r, w, x for owner, group, others."}
-  - {en: "See the octal number change."}
-  - {en: "See the ls -l string change."}
-  - {en: "See what Hawa, the auditor and a driver can now do."}
-text_alternative: true
-status: to-build
+- t: Three groups of people and three switches
+  b: 'Linux asks one question first: are you the owner, in the group, or neither? Then it looks at three bits: read, write and execute.'
+  show: p
+  'on': dir
+  m:
+    Numbers: r=4, w=2, x=1
+- t: '755: everybody can look'
+  b: Add the numbers. 4+2+1 is 7 for the owner. 4+1 is 5 for the others. So any user on the server can list the payroll folder.
+  show: a
+  bad:
+  - driver
+  - a!3
+  go:
+  - driver
+  - dir
+  - ls works
+  m:
+    Octal: '755'
+    Shown as: drwxr-xr-x
+- t: '770: others get nothing'
+  b: Now the last digit is 0. The driver has no x, so he cannot even enter. The answer is Permission denied.
+  show: b
+  ok:
+  - hawa
+  - b!2
+  bad: driver
+  go:
+  - hawa
+  - dir
+  - read and write
+  - ok
+  say:
+    driver: Permission denied
+  m:
+    Octal: '770'
+    Shown as: drwxrwx---
+- t: Keep team files with the team
+  b: A new file normally belongs to the group of whoever made it. The setgid bit, the 2 in 2770, makes new files take the group of the folder.
+  show: b
+  'on': dir
+  set:
+    dir: /srv/payroll, setgid
+  m:
+    Octal: '2770'
+    New files belong to: finance
+- t: Auditors may look but not touch
+  b: 'The three sets are full. An access control list adds one more line: auditors get read and enter.'
+  show: b
+  ok: audit
+  go:
+  - audit
+  - dir
+  - read only
+  - ok
+  m:
+    Command: setfacl -m g:auditors:rx /srv/payroll
+- t: Least privilege
+  b: Finance can work, auditors can read and everybody else is outside. When Hawa changes job, you remove her from one group and her access ends.
+  show: b
+  ok:
+  - hawa
+  - audit
+  bad: driver
+  m:
+    Give access to: groups
+    Never: share a login
+try:
+- q: What does 640 allow the group to do with a file?
+  a:
+  - Read
+  - Read and write
+  - Nothing
+  c: 0
+  w: The middle digit is 4, which is read only.
+- q: A user has r but not x on a folder. Can they open a file inside it?
+  a:
+  - 'Yes'
+  - No, x is needed to enter the folder
+  c: 1
+  w: With r alone they can see names, but cannot reach the files.
+- q: Which octal number is rwxr-x---?
+  a:
+  - '754'
+  - '750'
+  - '640'
+  c: 1
+  w: 7, then 4+1=5, then 0.

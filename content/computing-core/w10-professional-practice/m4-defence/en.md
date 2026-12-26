@@ -41,7 +41,7 @@ Practise with a timer. Have a recording ready in case the live demo fails (say s
 
 **Assessment** follows the capstone rubric: correctness, robustness and security, tests and CI, Git practice, documentation, and the defence itself (clarity, honesty, depth).
 
-**Visual:** the step-through "Five minutes, five beats" shows a sample defence timeline with timings.
+**Interactive:** The five-minute demo. Five minutes, five parts. See what each minute must do and how a good answer sounds.
 
 ## Watch it done
 

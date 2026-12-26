@@ -1,6 +1,125 @@
-kind: decision-tree
-budget_kb: 100
-root: {en: 'Does the device have a valid IP address?'}
-branches: [link, address, gateway, internet, dns, service]
-text_alternative: true
-status: to-build
+title: Where is the fault?
+sub: Abu's PC in Bo has no internet. Climb the ladder from the cable to the website and stop where it breaks.
+learn:
+- The order that saves time
+- What each failed test points to
+- How to use a second device as a clue
+- What a short incident note says
+nodes:
+  pc: pc Abu's PC
+  sw: switch switch
+  gw: router "gateway 192.168.10.1"
+  net: cloud "internet 1.1.1.1"
+  dns: server DNS
+  web: window website
+cols: 6
+links:
+- - pc
+  - sw
+- - sw
+  - gw
+- - gw
+  - net
+- - net
+  - dns
+- - net
+  - web
+steps:
+- t: Start at the bottom
+  b: 'Seven questions, in order: link, address, gateway, internet by number, names, path, service. Each success clears everything below it.'
+  'on':
+  - pc
+  - sw
+  m:
+    Question: Is it connected?
+    Windows: ipconfig
+    Linux: ip a
+- t: Does it have a real address?
+  b: Abu reads out 169.254.33.10. A computer gives itself such an address when no DHCP server answered. So it is connected to something, but not to the router.
+  bad: pc
+  go:
+  - pc
+  - gw
+  - DHCP request
+  m:
+    Address: 169.254.33.10
+    Means: no DHCP answer
+- t: Is it only this device?
+  b: Kwame asks about the tablet. It has no address either. Two devices with one symptom share one cause, so he stops looking at the PC.
+  bad:
+  - sw
+  - gw
+  m:
+    PC: no address
+    Tablet: no address
+    Suspect: what they share
+- t: The cable
+  b: The switch was moved yesterday, and its cable to the router went into the wrong port. Abu moves it back.
+  ok:
+  - sw
+  - gw
+  go:
+  - sw
+  - gw
+  - link up
+  - ok
+  m:
+    Cause: cable in the wrong port
+    Changed: one thing
+- t: Climb again
+  b: New address, then the gateway, then 1.1.1.1. If the gateway had failed, the fault would be local. If only 1.1.1.1 had failed, it would be the provider.
+  ok:
+  - pc
+  - sw
+  - gw
+  - net
+  go:
+  - pc
+  - net
+  - ping
+  - ok
+  m:
+    Address: 192.168.10.57
+    Gateway: replies
+    1.1.1.1: replies
+- t: Names last
+  b: If numbers work and names do not, it is DNS. Here both work, and the website opens. Test what the user wanted and not only a ping.
+  ok:
+  - dns
+  - web
+  go:
+  - pc
+  - web
+  - HTTPS
+  - ok
+  m:
+    nslookup: works
+    Website: opens
+- t: Write six lines
+  b: 'What was reported, what was tested, the cause, the fix, and how to prevent it: label both ends of the cable.'
+  'on': sw
+  m:
+    Reported: no internet, two devices
+    Cause: uplink moved
+    Prevention: labels
+try:
+- q: ping 1.1.1.1 works. nslookup fails. What do you fix?
+  a:
+  - The cable
+  - DNS
+  - The website
+  c: 1
+  w: The path is fine, because numbers work. Only names fail.
+- q: The gateway does not answer. Where do you look?
+  a:
+  - At the provider
+  - In the building
+  - At the website
+  c: 1
+  w: You have not left the office yet, so the fault is inside it.
+- q: A server does not answer ping. Is it down?
+  a:
+  - 'Yes'
+  - Not proven. Test its service port
+  c: 1
+  w: Many servers block ping on purpose.

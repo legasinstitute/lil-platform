@@ -1,9 +1,114 @@
-kind: step-through
-budget_kb: 100
+title: Draft, check, fix
+sub: An AI wrote a customer notice with six facts in it. Three of them are wrong.
+learn:
+- How to list the claims
+- How to check each one
+- Which mistakes are dangerous
+- How to ask for a better version
+docs:
+  n:
+    title: The notice from the AI
+    lines:
+    - We deliver in Freetown within 12 hours.
+    - Up-country parcels arrive within 72 hours.
+    - Our helpline is open 24 hours a day.
+    - Pay by mobile money or cash to your driver.
+    - Claims are accepted for 14 days.
+    - Keep your receipt.
+tables:
+  c:
+    title: Claim check
+    cols:
+    - Claim
+    - Facts sheet
+    - Verdict
+    rows:
+    - - 12 hours in Freetown
+      - within 24 hours
+      - incorrect
+    - - 72 hours up-country
+      - within 72 hours
+      - correct
+    - - helpline 24 hours
+      - 08:00 to 18:00, Mon to Sat
+      - incorrect
+    - - cash to the driver
+      - mobile money or bank transfer
+      - incorrect
+    - - 14 days for claims
+      - 14 days
+      - correct
 steps:
-  - {en: "Draft with claims highlighted."}
-  - {en: "Each claim against the facts sheet."}
-  - {en: "Corrections applied."}
-  - {en: "Final notice."}
-text_alternative: true
-status: to-build
+- t: It reads very well
+  b: That is the danger. Do not ask whether it sounds right. Ask which sentences state a fact.
+  show: n
+  m:
+    Claims found: '0'
+- t: Mark every fact
+  b: Numbers, times, rules, names and promises. Five lines state a fact that somebody could rely on.
+  show: n
+  'on':
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Claims found: '5'
+- t: Find the source of each
+  b: 'Write the claim, what the facts sheet says, and a verdict: correct, incorrect or cannot be verified.'
+  show: c
+  ok:
+  - 2
+  - 5
+  bad:
+  - 1
+  - 3
+  - 4
+  m:
+    Correct: '2'
+    Incorrect: '3'
+- t: One of them invites theft
+  b: Cash to your driver is not only wrong. It tells customers to hand money to anyone who says he is from KFL.
+  show:
+  - n
+  - c
+  bad:
+  - n!4
+  - c!4
+  - 4
+  m:
+    Risk: fraud
+- t: Ask for one change at a time
+  b: 'Use this exact sentence for payment: mobile money or bank transfer only. Then: helpline 08:00 to 18:00, Monday to Saturday.'
+  show: n
+  'on':
+  - 3
+  - 4
+  m:
+    Turn: 2 of 3
+- t: Read the new version from the start
+  b: A new draft may change things that were right before. Check all the claims again, and not only the ones you asked about.
+  show: c
+  ok:
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  m:
+    Turn: 3 of 3
+    Correct: 5 of 5
+try:
+- q: You asked the AI to fix one line. What do you check?
+  a:
+  - Only that line
+  - All the claims again
+  c: 1
+  w: The whole text was written again.
+- q: You cannot find any source for a claim. What do you do with it?
+  a:
+  - Leave it in
+  - Remove it or ask someone who knows
+  c: 1
+  w: In a public notice, a claim nobody can confirm is a promise nobody can keep.

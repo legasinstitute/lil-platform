@@ -40,7 +40,7 @@ In each subnet, the first address is the **network address** and the last is the
 
 **IPv6** addresses are 128 bits (`2001:db8::25`), and providers increasingly use them; the same ideas of prefix and gateway apply.
 
-**Visual:** the 3D model "KFL office network" shows the Freetown office: internet link, router/firewall, switch, staff, printer, camera and guest VLANs; click any device to see its address, subnet and gateway.
+**Interactive:** The KFL office network. Four kinds of device, four subnets. Visit each one and see why guests must not sit beside the accounts.
 
 ## Watch it done
 

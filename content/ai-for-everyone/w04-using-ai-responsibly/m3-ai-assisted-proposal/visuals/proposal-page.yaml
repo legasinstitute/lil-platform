@@ -1,10 +1,64 @@
-kind: annotated-example
-budget_kb: 100
+title: A proposal page
+sub: Fatmata wants a small AI trial at KFL. See what each part of her one page must prove.
+learn:
+- What a decision maker reads first
+- Where evidence goes
+- How to be honest about risk
+- How to say what AI did
+docs:
+  p:
+    title: Faster replies to late-delivery complaints
+    lines:
+    - SUMMARY  Use an approved AI tool to draft replies. A person checks each one. Try it for four weeks.
+    - 'PROBLEM  In February the average reply took 31 hours. 46 of 120 customers called twice. (Source: helpdesk log)'
+    - PROPOSAL  Two staff use prompt card 1. They remove names first and check every fact.
+    - 'RISKS  Wrong promise: checked against the facts sheet. Private data: removed before pasting.'
+    - COST  One licence for four weeks, two hours of training.
+    - NEXT STEP  Trial from 7 April. Success is under 8 hours and no wrong promise. Mariama decides.
+    - HOW AI WAS USED  AI drafted the risk list. I rewrote it and checked all the numbers.
 steps:
-  - {en: "Summary"}
-  - {en: "Problem with evidence"}
-  - {en: "Proposal with checker"}
-  - {en: "Risks and controls"}
-  - {en: "AI-use note"}
-text_alternative: true
-status: to-build
+- t: The answer comes first
+  b: Mariama reads three sentences and knows what you want. If she stops here, she has still understood.
+  'on': 1
+  m:
+    Reader asks: What do you want?
+- t: Show that the problem is real
+  b: Numbers with a source. Replies are slow is an opinion. 31 hours from the helpdesk log is evidence.
+  'on': 2
+  m:
+    Reader asks: How do you know?
+- t: Say who does what
+  b: Name the tool, the task and the person who checks. AI will help our service says nothing.
+  'on': 3
+  m:
+    Reader asks: What changes on Monday?
+- t: Bring up the risks yourself
+  b: Every risk stands beside its control. A page without risks looks as if you did not think of any.
+  'on': 4
+  m:
+    Reader asks: What can go wrong?
+- t: Make it small enough to say yes to
+  b: Four weeks, one licence, and a number that decides whether it worked. A trial that cannot fail teaches nothing.
+  ok:
+  - 5
+  - 6
+  m:
+    Reader asks: What does it cost and when do we know?
+- t: Be open about the AI
+  b: One line. It shows your judgement and it follows the rule you are proposing for others.
+  ok: 7
+  m:
+    Reader asks: Did you check it?
+try:
+- q: Which is the better success measure?
+  a:
+  - Staff like it
+  - Average reply under 8 hours with no wrong promise
+  c: 1
+  w: It can be measured and it can fail.
+- q: You checked the tool's price in January. What do you add?
+  a:
+  - Nothing
+  - The date you checked
+  c: 1
+  w: Prices and features change. The date tells the reader how fresh it is.

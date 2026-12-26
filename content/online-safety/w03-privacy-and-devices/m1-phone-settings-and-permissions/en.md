@@ -40,7 +40,7 @@ Where to look (names vary by phone maker and version):
 
 **Install only from the official store** (Google Play, App Store) and check the publisher, number of downloads and reviews. "APK" files sent by WhatsApp or downloaded from websites are a main route for Android malware.
 
-**Visual:** the step-through "What an app can see" switches permissions on one at a time for a sample app and shows what data becomes reachable.
+**Interactive:** What an app can see. A free torch app asks for five permissions. Say yes to each and watch what it gets.
 
 ## Watch it done
 

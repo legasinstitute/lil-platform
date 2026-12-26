@@ -47,7 +47,7 @@ A busy person reads the **subject line** and the **first two lines**, then decid
 
 **Suspicious email:** unexpected urgency, a request to pay or change bank details, a sender address that almost matches a real one, or a link whose address (shown when you hover) does not match the text. Do not click, reply or forward to colleagues; report it the way your organisation asks. Online Safety for Everyone covers this in depth.
 
-**Visual:** the interactive "Fix this email" shows a weak email; click each part (subject, opening, facts, request, recipients, signature) to see the problem and a better version side by side.
+**Interactive:** Fix this email. KFL is owed Le 48,500. The first email got no answer. See why, one part at a time.
 
 ## Watch it done
 

@@ -1,9 +1,82 @@
-kind: step-through
-budget_kb: 100
+title: Same name, different file
+sub: Two downloads look exactly alike. One comes from the publisher and one was tampered with.
+learn:
+- Where to get software
+- What a checksum proves
+- What a signature proves
+- When to stop
+tables:
+  f:
+    title: Two files
+    cols:
+    - What you see
+    - From the publisher
+    - From an advertisement
+    rows:
+    - - Name
+      - setup-7.6.exe
+      - setup-7.6.exe
+    - - Icon
+      - the same
+      - the same
+    - - Size
+      - 348 MB
+      - 348 MB
+    - - SHA-256
+      - 9f2c 81ab … 77d0
+      - 41be 0c5e … 2a19
+    - - Signed by
+      - the publisher
+      - unknown
 steps:
-  - {en: "Two files, both called lil-labkit.exe, same size."}
-  - {en: "Compute SHA-256 of each."}
-  - {en: "One hash matches the LIL download page; the other differs in many characters."}
-  - {en: "Only the matching file is installed."}
-text_alternative: true
-status: to-build
+- t: Look closely
+  b: Same name, same icon, same size. Nobody can see the difference. One of them carries a program that reads your passwords.
+  'on':
+  - 1
+  - 2
+  - 3
+  m:
+    Difference seen: none
+- t: The fingerprint
+  b: SHA-256 turns a whole file into 64 characters. Change a single letter in the file and the result is completely different.
+  'on': 4
+  m:
+    Windows: Get-FileHash
+    Ubuntu: sha256sum
+- t: Compare
+  b: The publisher shows the right value on its own site. Paste both values into a search field, because eyes grow tired at the tenth character.
+  ok: f!B4
+  bad: f!C4
+  m:
+    Match: left yes, right no
+- t: And who made it?
+  b: A checksum proves that nothing was changed. A signature proves who published it. If the checksum stands on the same false page, only the signature helps.
+  ok: f!B5
+  bad: f!C5
+  m:
+    Checksum: unchanged
+    Signature: who
+- t: No match means no
+  b: Do not try it once to see. Delete it, download again from the publisher, compare again. If it is wrong a second time, tell IT.
+  bad: f!C
+  m:
+    Decision: delete it
+- t: The easy way
+  b: winget, Microsoft Store, App Center and apt do all these checks for you and keep the program up to date. Start there.
+  ok: f!B
+  m:
+    Windows: winget install
+    Ubuntu: sudo apt install
+try:
+- q: A website offers a paid program for nothing, with a key. What is the risk?
+  a:
+  - None if antivirus is on
+  - It is illegal and a usual way for malware
+  c: 1
+  w: The program that cracks it runs with all your rights.
+- q: The checksum is right. What do you now know?
+  a:
+  - That the file is exactly the one the page describes
+  - That the program is good
+  c: 0
+  w: It proves that nothing changed on the way, and no more than that.

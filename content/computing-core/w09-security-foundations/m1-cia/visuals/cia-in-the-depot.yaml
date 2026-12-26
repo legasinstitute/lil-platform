@@ -1,8 +1,85 @@
-kind: interactive
-budget_kb: 100
+title: CIA in the depot
+sub: Six things went wrong at KFL. For each, ask which of three promises was broken.
+learn:
+- What confidentiality means
+- What integrity means
+- What availability means
+- How to score a risk
+nodes:
+  c: lock confidentiality
+  i: check integrity
+  a: clock availability
 steps:
-  - {en: "Ten incident cards."}
-  - {en: "Drag to C, I or A."}
-  - {en: "See why, and which control helps."}
-text_alternative: true
-status: to-build
+- t: Three promises
+  b: Only the right people can read it. It is correct and only the right people changed it. It is there when you need it. Every incident breaks at least one.
+  'on':
+  - c
+  - i
+  - a
+- t: The payroll folder is open to all staff
+  b: Nothing was changed and nothing was lost, but people read what they should not. That is confidentiality.
+  bad: c
+  say:
+    c: payroll read by everyone
+  m:
+    Broken: confidentiality
+    Control: permissions
+- t: A supplier's bank details were altered
+  b: The invoice arrived and could be opened. One number in it was false. That is integrity.
+  bad: i
+  say:
+    i: account number changed
+  m:
+    Broken: integrity
+    Control: call a known number
+- t: The certificate expired overnight
+  b: Nobody read or changed anything. The website simply could not be used. That is availability.
+  bad: a
+  say:
+    a: website refused
+  m:
+    Broken: availability
+    Control: a warning 14 days before
+- t: Ransomware
+  b: The files are encrypted, so nobody can work. They were also changed without permission. Often they were copied first. One attack can break all three.
+  bad:
+  - c
+  - i
+  - a
+  m:
+    Broken: all three
+    Controls: offline backup, updates, MFA
+- t: Which one do you fix first?
+  b: 'Risk is likelihood times impact, each from 1 to 5. Ransomware with no offline backup: 3 times 5 is 15. The top of the list gets the money and an owner.'
+  bars:
+    ransomware: 15
+    open payroll folder: 12
+    false invoice: 12
+    expired certificate: 8
+  bt: Risk score out of 25
+  bad: ransomware
+  'on':
+  - a
+  m:
+    Risk: likelihood × impact
+try:
+- q: A dispatcher changes delivery times by mistake with a shared login. What is broken?
+  a:
+  - Confidentiality
+  - Integrity
+  - Availability
+  c: 1
+  w: The data is no longer correct. The shared login also means nobody can say who did it.
+- q: A power cut stops the server for a day. Which one?
+  a:
+  - Integrity
+  - Availability
+  c: 1
+  w: The information is safe and correct but cannot be reached.
+- q: Which control detects rather than prevents?
+  a:
+  - MFA
+  - Watching the logs
+  - A locked door
+  c: 1
+  w: Monitoring tells you that something is happening. The other two try to stop it.

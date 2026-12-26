@@ -1,9 +1,90 @@
-kind: chart
-budget_kb: 100
+title: Selection rate by group
+sub: An AI tool chose whom to interview. Compare the groups before you trust it.
+learn:
+- How to calculate a selection rate
+- What the four-fifths rule says
+- Why AI repeats the past
+- What to do with a warning
+tables:
+  t:
+    title: Applicants
+    cols:
+    - Group
+    - Applied
+    - Shortlisted
+    rows:
+    - - Freetown
+      - 120
+      - 51
+    - - Provinces
+      - 80
+      - 16
+unit: '%'
+max: 60
 steps:
-  - {en: "Freetown rate bar"}
-  - {en: "Provinces rate bar"}
-  - {en: "80% line from the higher rate"}
-  - {en: "Gap highlighted"}
-text_alternative: true
-status: to-build
+- t: The tool looks fair
+  b: It never asks where people come from. It shortlisted 67 of 200. But a total hides what happens inside it.
+  m:
+    Shortlisted: 67 of 200
+- t: Calculate a rate for each group
+  b: Divide the number selected by the number who applied. 51 of 120, and 16 of 80.
+  bars:
+    Freetown: 42.5
+    Provinces: 20
+  bt: Selection rate
+  'on':
+  - t!C1
+  - t!C2
+  m:
+    Freetown: 42.5%
+    Provinces: 20.0%
+- t: Compare them
+  b: Take the highest rate. Four fifths of 42.5 is 34. The other group should reach at least that.
+  bars:
+    Freetown: 42.5
+    four fifths of it: 34
+    Provinces: 20
+  bt: Selection rate
+  bad: Provinces
+  m:
+    Line: 34%
+    Provinces: 20%
+    Ratio: '0.47'
+- t: A warning and not a verdict
+  b: '0.47 is far below 0.8. It does not prove discrimination, and passing the test would not prove fairness. It says: stop and look.'
+  bars:
+    Freetown: 42.5
+    four fifths of it: 34
+    Provinces: 20
+  bt: Selection rate
+  bad: Provinces
+  m:
+    Rule of thumb: '0.8'
+    Found: '0.47'
+- t: How can that happen?
+  b: The tool learned from people hired before, and most were from Freetown. A school or a phone number can stand in for a place, even if nobody asked for the place.
+  'on': t!A
+  m:
+    Learned from: past hiring
+    Hidden signal: school, address
+- t: What Fatmata does
+  b: She stops the automatic choice, has two people read every application, and asks the supplier which data it uses and how it was tested.
+  ok:
+  - t!1
+  - t!2
+  m:
+    Now: pause and review
+    Then: ask the supplier
+try:
+- q: Group A has a rate of 50% and group B 45%. Is there a warning?
+  a:
+  - 'Yes'
+  - No, 45 is above 40
+  c: 1
+  w: Four fifths of 50 is 40. B is above it. Keep watching all the same.
+- q: The supplier says that the tool cannot be biased because it never sees the region. Is that enough?
+  a:
+  - 'Yes'
+  - No. Other data can stand in for it
+  c: 1
+  w: Check the results and not only the inputs.

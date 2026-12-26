@@ -38,7 +38,7 @@ Every process has an **owner** (the user account it runs as) and a **parent** (t
 
 **Is it suspicious?** Check the **path** (programs in `C:\Windows\System32` or `/usr/bin` are normal; odd names in `AppData\Local\Temp` or `/tmp` are not), the **publisher** (digitally signed by whom?), the **parent**, and whether the name imitates a real one (`svch0st.exe`). Do not kill processes you do not understand on a work machine: record and escalate.
 
-**Visual:** the linked view "The scheduler at work" shows four threads sharing two cores on a timeline; drag a CPU-hungry process in and watch the others wait.
+**Interactive:** The scheduler at work. Four threads want to run and there are only two cores. Watch the operating system share them.
 
 ## Watch it done
 

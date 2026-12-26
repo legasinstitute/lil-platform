@@ -32,7 +32,7 @@ AI drafts often have the same problems: **padding** ("we regret to inform you"),
 
 **Disclosure**: many organisations ask staff to say when AI helped write something important. Follow your organisation's policy; KFL asks for a short line in internal records ("Drafted with AI; checked and edited by [name]").
 
-**Visual:** the before-and-after "From padding to plain" shows the draft with padding struck through and the specific facts that replaced it.
+**Interactive:** From padding to plain. Cut an AI draft from 37 words to 26 and say more.
 
 ## Watch it done
 

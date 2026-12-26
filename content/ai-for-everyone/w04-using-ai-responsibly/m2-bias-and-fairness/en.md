@@ -28,7 +28,7 @@ AI learns from past data. If the past was unfair, or the data under-represents s
 
 **What to do**: pause automatic decisions, have people review, check which data the tool uses (location may stand in for other things, such as ethnicity or income), and ask the supplier how the tool was tested.
 
-**Visual:** the chart "Selection rate by group" shows the two rates as bars with the 80% line drawn from the higher one.
+**Interactive:** Selection rate by group. An AI tool chose whom to interview. Compare the groups before you trust it.
 
 ## Watch it done
 
