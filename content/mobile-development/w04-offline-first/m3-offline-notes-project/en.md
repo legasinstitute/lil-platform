@@ -8,7 +8,7 @@ outcomes:
   - "Build a feature that is fully usable offline."
   - "Ship a standalone offline-first mini app."
 kit: "lil-mobile-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

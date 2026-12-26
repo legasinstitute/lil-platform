@@ -8,7 +8,7 @@ outcomes:
   - "Visualise live and historical data."
   - "Make the data actionable."
 kit: "lil-embedded-iot@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

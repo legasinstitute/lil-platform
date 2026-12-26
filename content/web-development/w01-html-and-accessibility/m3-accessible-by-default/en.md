@@ -8,7 +8,7 @@ outcomes:
   - "Use landmarks, alt text, labels, contrast and focus order correctly."
   - "Ship a small accessible site you can show in a portfolio."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

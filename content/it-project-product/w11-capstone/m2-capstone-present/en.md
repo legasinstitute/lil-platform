@@ -8,7 +8,7 @@ outcomes:
   - "Defend decisions and trade-offs."
   - "Communicate like a professional project/product manager."
 kit: "lil-it-project-product@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

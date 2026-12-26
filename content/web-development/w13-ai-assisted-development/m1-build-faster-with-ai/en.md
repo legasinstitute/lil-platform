@@ -8,7 +8,7 @@ outcomes:
   - "Review, test and correct AI-generated code before using it."
   - "Avoid the security and licensing traps of AI code."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

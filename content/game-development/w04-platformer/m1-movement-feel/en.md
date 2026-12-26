@@ -8,7 +8,7 @@ outcomes:
   - "Tune jump and acceleration for feel."
   - "Add feel-enhancing details."
 kit: "lil-game-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

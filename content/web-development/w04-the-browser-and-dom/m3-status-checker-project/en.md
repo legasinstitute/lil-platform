@@ -8,7 +8,7 @@ outcomes:
   - "Render a list and a filter from data."
   - "Ship a standalone interactive app."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

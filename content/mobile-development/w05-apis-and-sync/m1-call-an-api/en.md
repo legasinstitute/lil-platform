@@ -8,7 +8,7 @@ outcomes:
   - "Handle loading, success and error states."
   - "Map API JSON to your models."
 kit: "lil-mobile-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

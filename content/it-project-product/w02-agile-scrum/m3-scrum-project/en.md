@@ -8,7 +8,7 @@ outcomes:
   - "Run (or simulate) a sprint with its events and artifacts."
   - "Produce the artifacts and reflect on the rhythm."
 kit: "lil-it-project-product@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

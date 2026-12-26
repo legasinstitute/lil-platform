@@ -8,7 +8,7 @@ outcomes:
   - "Explain ports and sockets."
   - "Reason about when to use each."
 kit: "lil-networking@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

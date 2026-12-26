@@ -8,7 +8,7 @@ outcomes:
   - "Make it accurate, complete and consistent."
   - "Organise for fast lookup."
 kit: "lil-technical-writing@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

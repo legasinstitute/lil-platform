@@ -8,7 +8,7 @@ outcomes:
   - "Fetch JSON over the network and handle success and failure."
   - "Update the page from fetched data without a reload."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

@@ -8,7 +8,7 @@ outcomes:
   - "Train a small network and read its behaviour."
   - "Know when a neural net is and is not the right tool."
 kit: "lil-data-science-ml@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

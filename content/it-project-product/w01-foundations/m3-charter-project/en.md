@@ -8,7 +8,7 @@ outcomes:
   - "Align goal, scope, success and stakeholders."
   - "Set up a piece of work on solid ground."
 kit: "lil-it-project-product@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 
