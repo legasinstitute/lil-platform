@@ -10,10 +10,10 @@
 <p class="lead">{{ L.email }}{% if L.country %} · {{ L.country }}{% if L.city %}, {{ L.city }}{% endif %}{% endif %}{% if L.cohort %} · cohort {{ L.cohort }}{% endif %}</p>
 
 <div class="cards">
-  <div class="card"><h3>Courses</h3><p class="big">{{ L.courses_complete }}/{{ L.courses_enrolled }}</p><p class="meta">complete / enrolled</p></div>
-  <div class="card"><h3>Certificates</h3><p class="big">{{ L.certificates|length }}</p></div>
-  <div class="card"><h3>Foundations</h3><p class="big">{% if L.foundations_exempt %}Exempt{% else %}Required{% endif %}</p>{% if L.foundations_exempt_by %}<p class="meta">by {{ L.foundations_exempt_by }}</p>{% endif %}</div>
-  <div class="card"><h3>Help threads</h3><p class="big">{{ L.help_threads }}</p></div>
+  <div class="card"><h2>Courses</h2><p class="big">{{ L.courses_complete }}/{{ L.courses_enrolled }}</p><p class="meta">complete / enrolled</p></div>
+  <div class="card"><h2>Certificates</h2><p class="big">{{ L.certificates|length }}</p></div>
+  <div class="card"><h2>Foundations</h2><p class="big">{% if L.foundations_exempt %}Exempt{% else %}Required{% endif %}</p>{% if L.foundations_exempt_by %}<p class="meta">by {{ L.foundations_exempt_by }}</p>{% endif %}</div>
+  <div class="card"><h2>Help threads</h2><p class="big">{{ L.help_threads }}</p></div>
 </div>
 
 <h2>Enrolments</h2>

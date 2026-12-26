@@ -1113,3 +1113,35 @@ class InternalRobustnessTests(TestCase):
         r = self.client.post("/internal/console/announcement/save", "",
                              content_type="application/json", **self.H)
         self.assertEqual(r.status_code, 400)
+
+
+class PageHealthTests(TestCase):
+    def test_every_link_a_learner_sees_opens(self):
+        import re
+        u, s = make_user()
+        self.client.force_login(u, backend="students.auth.LilOIDCBackend")
+        todo, seen = ["/dashboard/"], set()
+        skip = re.compile(r"^/(static|login|logout|oidc|admin|go)/|/start/$|/leave/$")
+        while todo:
+            url = todo.pop()
+            if url in seen or skip.search(url):
+                continue
+            seen.add(url)
+            r = self.client.get(url)
+            self.assertIn(r.status_code, (200, 302), url)
+            if r.status_code == 200 and "html" in r.get("Content-Type", ""):
+                todo += re.findall(r'href="(/[^"#?]*)"', r.content.decode())
+        self.assertGreater(len(seen), 50)
+
+    def test_no_inline_code_or_styles_in_templates(self):
+        import re
+        from pathlib import Path
+        for f in Path(settings.BASE_DIR, "students", "templates").glob("**/*.html"):
+            self.assertIsNone(re.search(r"\son[a-z]+=|\sstyle=|<style|<script(?![^>]*\ssrc=)", f.read_text()), f.name)
+
+    def test_error_pages(self):
+        self.assertContains(self.client.get("/no-such-page/"), "Page not found", status_code=404)
+        from django.test import Client
+        self.assertContains(Client(enforce_csrf_checks=True).post("/logout/"), "Please send that again", status_code=403)
+        from django.template.loader import render_to_string
+        self.assertIn("Something went wrong on our side", render_to_string("500.html"))

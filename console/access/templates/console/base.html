@@ -4,26 +4,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{% block title %}LIL Console{% endblock %} · LIL Console</title>
 <link rel="stylesheet" href="{% static 'console/console.css' %}">
+<script src="{% static 'console/console.js' %}" defer></script>
 <meta name="robots" content="noindex">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/">LIL <span>Console</span></a>
     {% if person %}
     <nav aria-label="Main">
-      <a href="/">Dashboard</a>
-      {% for item in nav_items %}<a href="{% url item.url %}">{{ item.label }}</a>{% endfor %}
-      {% if is_owner %}<a href="{% url 'roles' %}">Roles</a><a href="{% url 'settings' %}">Settings</a><a href="{% url 'queue' %}">Queue</a>{% endif %}
+      <a href="/"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a>
+      {% for item in nav_items %}<a href="{% url item.url %}"{% if item.here %} aria-current="page"{% endif %}>{{ item.label }}</a>{% endfor %}
     </nav>
     <div class="who">
       <span class="whoami">{{ person.name }}{% if is_owner %} <span class="tag owner">Owner</span>{% endif %}</span>
-      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost small">Sign out</button></form>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn onink small">Sign out</button></form>
     </div>
     {% endif %}
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
   {% for m in messages %}<p class="flash {{ m.tags }}" role="status">{{ m }}</p>{% endfor %}
   {% block content %}{% endblock %}
 </main>

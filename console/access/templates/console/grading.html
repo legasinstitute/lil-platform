@@ -13,11 +13,11 @@
 {% for s in subs %}<tr>
   <td>{{ s.student }} <span class="meta">{{ s.student_number }}</span></td>
   <td class="meta">{{ s.course }} / {{ s.module }}</td>
-  <td>{% if s.deliverable_url %}<a href="{{ s.deliverable_url }}">link</a>{% else %}—{% endif %}</td>
+  <td>{% if s.deliverable_url %}<a href="{{ s.deliverable_url }}" rel="noopener noreferrer" target="_blank">Open work</a>{% else %}—{% endif %}</td>
   <td class="meta">{{ s.notes|truncatechars:80 }}</td>
   {% if may_grade %}<td>
     <form method="post" action="{% url 'grade_submission' s.id %}" class="row">{% csrf_token %}
-      <input name="notes" placeholder="feedback">
+      <input name="notes" placeholder="feedback" aria-label="Feedback for {{ s.student }}">
       <button class="btn ghost small" name="result" value="passed">Pass</button>
       <button class="btn ghost small" name="result" value="revise">Revise</button>
     </form>

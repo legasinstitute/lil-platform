@@ -1,28 +1,32 @@
 """Template context: the viewer's Person and the nav filtered to what they may see."""
-from . import catalogue, perms
+from . import perms
 
-# Area -> (url name, nav label). Only areas with a landing view in this increment appear.
+# (permission the page needs, url name, nav label, one line for the dashboard). A link is shown only when its page will open.
 NAV = [
-    ("people", "people", "People"),
-    ("learners", "learners", "Learners"),
-    ("learners", "grading", "Grading"),
-    ("academics", "academics", "Academics"),
-    ("tutors", "tutors", "Tutors"),
-    ("cohorts", "cohorts", "Cohorts"),
-    ("events", "events", "Events"),
-    ("announcements", "announcements", "Announcements"),
-    ("analytics", "analytics", "Analytics"),
-    ("audit", "audit", "Audit log"),
+    ("people.view", "people", "People", "Who may use the Console, and what they may do."),
+    ("learners.view", "learners", "Learners", "Find a learner, see progress and enrolments."),
+    ("learners.view", "grading", "Grading", "Work that learners have handed in."),
+    ("academics.view", "academics", "Academics", "Schools, paths and courses."),
+    ("tutors.view", "tutors", "Tutors", "Tutors and the courses they cover."),
+    ("cohorts.view", "cohorts", "Cohorts", "Groups that study together."),
+    ("events.view", "events", "Events", "Live sessions and recordings."),
+    ("announcements.view", "announcements", "Announcements", "Messages to learners."),
+    ("analytics.view", "analytics", "Analytics", "Enrolments, completions and sign-ups."),
+    ("audit.view", "audit", "Audit log", "Everything done in the Console."),
+    ("console.roles.edit", "roles", "Roles", "Ready-made sets of permissions."),
+    ("console.settings.edit", "settings", "Settings", "Switches and addresses."),
+    ("console.settings.edit", "queue", "Queue", "Changes that wait or have failed."),
 ]
 
 
 def nav(request):
     person = getattr(request, "person", None)
-    areas = perms.allowed_areas(person)
-    items = [{"url": url, "label": label} for area, url, label in NAV if area in areas]
+    here = getattr(getattr(request, "resolver_match", None), "url_name", "")
+    items = [{"url": url, "label": label, "about": about, "here": url == here}
+             for perm, url, label, about in NAV if perms.has_perm(person, perm)]
     return {
         "person": person,
         "nav_items": items,
         "is_owner": bool(person and person.is_owner),
-        "console_areas": catalogue.AREAS,
+        "can_open": {i["url"] for i in items},
     }
