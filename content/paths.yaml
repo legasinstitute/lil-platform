@@ -192,7 +192,7 @@ paths:
   status: open
   weeks: 20
   summary: Design, build, secure and automate networks.
-  capstone: Design and build the KFL Nairobi branch network in a simulator.
+  capstone: Design, build, secure and defend KFL's complete network, with three sites, a public portal, remote access and monitoring.
   courses:
   - computing-core
   - networking

@@ -1,5 +1,0 @@
-licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Frameworks and laws are summarised in LIL's own words; no standard text is copied.
-references:
-  - {title: "Regulation (EU) 2016/679 (GDPR)", url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", use: "principles and lawful bases, summarised"}
-  - {title: "Kenya — Data Protection Act 2019 (ODPC)", url: "https://www.odpc.go.ke/", use: "African data-protection comparison, summarised"}

@@ -1,0 +1,45 @@
+/* LIL print design: course books, path guides and tutor guides (A4). Colours and type follow the LIL design system. */
+@font-face{font-family:Atkinson;src:url(fonts/Atkinson-400.ttf);font-weight:400}
+@font-face{font-family:Atkinson;src:url(fonts/Atkinson-700.ttf);font-weight:700}
+@font-face{font-family:Fraunces;src:url(fonts/Fraunces-600.ttf);font-weight:600}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-400-normal.woff2)}
+@page{size:A4;margin:22mm 20mm 22mm 28mm;
+  @bottom-right{content:counter(page);font:9pt Atkinson;color:#45544F}
+  @bottom-left{content:string(book);font:9pt Atkinson;color:#45544F}
+  @top-right{content:string(chapter);font:9pt Atkinson;color:#45544F}}
+@page cover{margin:0;@bottom-right{content:none}@bottom-left{content:none}@top-right{content:none}}
+@page plain{@top-right{content:none}}
+@page week{background:#0E6B66;@bottom-right{content:none}@bottom-left{content:none}@top-right{content:none}}
+html{font:11pt/1.5 Atkinson,sans-serif;color:#1C2B29}
+h1,h2,h3,h4{font-family:Fraunces,serif;font-weight:600;line-height:1.2;break-after:avoid}
+h1{font-size:24pt;margin:0 0 5mm;string-set:chapter content()}
+h2{font-size:16pt;margin:9mm 0 3mm;color:#0A504C}h3{font-size:12.5pt;margin:6mm 0 2mm}h4{font-size:11pt;margin:4mm 0 1mm}
+p{margin:0 0 3mm;orphans:3;widows:3}ul,ol{margin:0 0 3mm;padding-left:6mm}li{margin:0 0 1mm}
+a{color:#0A504C;text-decoration:underline}
+code{font:.86em "JetBrains Mono",monospace;overflow-wrap:anywhere}
+pre{font:8pt/1.45 "JetBrains Mono",monospace;background:#F3EADB;padding:3mm 4mm;margin:0 0 4mm;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{font:inherit}
+table{border-collapse:collapse;width:100%;margin:0 0 4mm;font-size:9.5pt;line-height:1.35}
+th{background:#D7ECE8;text-align:left}th,td{border:.3mm solid #E8DCC6;padding:1.5mm 2.2mm;vertical-align:top;overflow-wrap:break-word}tr{break-inside:avoid}thead{break-after:avoid}td code{overflow-wrap:anywhere}
+blockquote{margin:0 0 3mm;padding:2mm 4mm;background:#FBF6EE}
+.cover{page:cover;height:297mm;background:#0E6B66;color:#fff;position:relative;string-set:book attr(data-book)}
+.cover img{position:absolute;left:28mm;top:26mm;width:26mm;height:26mm}
+.cover .inst{position:absolute;left:60mm;top:32mm;font:600 15pt/1.25 Fraunces}
+.cover .band{position:absolute;left:0;right:0;bottom:0;height:62mm;background:#E8735A}
+.cover .kind{position:absolute;left:28mm;top:98mm;font-size:14pt}
+.cover .title{position:absolute;left:28mm;right:24mm;top:107mm;font:600 40pt/1.1 Fraunces}
+.cover .line{position:absolute;left:28mm;right:30mm;bottom:80mm;font-size:12.5pt;line-height:1.45}
+.cover .foot{position:absolute;left:28mm;right:28mm;bottom:20mm;color:#1C2B29;font-size:11pt}
+.front{page:plain;break-before:page}
+.toc{list-style:none;padding:0;margin:0}.toc li{margin:0 0 1.2mm}.toc li.w{margin-top:4mm;font-weight:700}
+.toc a{color:inherit;text-decoration:none;display:block}.toc a::after{content:leader(" . ") target-counter(attr(href),page);color:#45544F;font-weight:400}
+.toc li.l{padding-left:6mm}
+.week{page:week;break-before:page;color:#fff;padding-top:80mm}
+.week h1{color:#fff;font-size:30pt;string-set:chapter content()}.week li{margin-bottom:2mm;font-size:12.5pt}.week p{font-size:12.5pt}
+.lesson{break-before:page}
+.meta{color:#45544F}
+.outcomes,.handin{background:#FBF6EE;border:.3mm solid #E8DCC6;padding:4mm 5mm;margin:0 0 5mm}
+.handin{border-color:#E8735A;break-inside:avoid-page}
+.handin h2,.outcomes h2{margin-top:0;font-size:13pt}
+.tick{list-style:none;padding-left:0}.tick li{padding-left:7mm;text-indent:-7mm}.tick li::before{content:"";display:inline-block;width:3.4mm;height:3.4mm;border:.35mm solid #1C2B29;margin-right:3.2mm;vertical-align:-.4mm}
+.refs{font-size:9.5pt}
