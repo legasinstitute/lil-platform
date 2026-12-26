@@ -9,7 +9,7 @@ outcomes:
   - "Show what a link failure does to static routing."
   - "Design backup routes and state their limits."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

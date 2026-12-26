@@ -9,7 +9,7 @@ outcomes:
   - "Explain broadcast domains, loops and why spanning tree exists."
   - "Recognise ARP spoofing and name the controls that stop it."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

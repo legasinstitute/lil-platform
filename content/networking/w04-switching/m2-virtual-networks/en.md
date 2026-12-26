@@ -9,7 +9,7 @@ outcomes:
   - "Verify a network with tests rather than by eye."
   - "Relate what you built to containers and cloud networks."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

@@ -9,7 +9,7 @@ outcomes:
   - "Read a TCP conversation from handshake to close and measure where time goes."
   - "Say what encryption hides and what it leaves visible."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

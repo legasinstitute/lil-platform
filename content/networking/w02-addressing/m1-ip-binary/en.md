@@ -9,7 +9,7 @@ outcomes:
   - "Decide whether two machines are on the same network the way a computer does."
   - "Recognise private, loopback, link-local and other special ranges."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

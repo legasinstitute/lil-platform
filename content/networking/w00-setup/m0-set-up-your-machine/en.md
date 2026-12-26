@@ -69,7 +69,7 @@ sudo snap install firefox
 sudo snap install codium --classic
 sudo apt install -y git
 sudo apt install -y curl openssl age dnsutils sysstat tree htop shellcheck sqlite3 acl
-sudo apt install -y iproute2 bridge-utils iputils-ping traceroute
+sudo apt install -y iproute2 bridge-utils iputils-ping traceroute tcpdump netcat-openbsd
 ```
 
 **macOS** (Terminal, with Homebrew from brew.sh):
@@ -125,13 +125,22 @@ winget install --id WiresharkFoundation.Wireshark -e
 sudo apt install -y wireshark tshark
 ```
 
+**Before W05:** FRRouting (OSPF and BGP).
+
+```bash
+sudo apt install -y frr
+```
+- **FRRouting (OSPF and BGP)** (Windows): use WSL2 (Ubuntu)
+- **FRRouting (OSPF and BGP)** (macOS): use a Linux VM
+- **FRRouting (OSPF and BGP)** (note): If it starts a system service, stop it (sudo systemctl disable --now frr). The labs start their own copies.
+
 **Before W06:** dnsmasq (DNS + DHCP server).
 
 ```bash
-sudo apt install -y dnsmasq
+sudo apt install -y dnsmasq-base busybox
 ```
 - **dnsmasq (DNS + DHCP server)** (Windows): use WSL2 (Ubuntu)
-- **dnsmasq (DNS + DHCP server)** (note): Lightweight combined DNS and DHCP server, ideal for the services week.
+- **dnsmasq (DNS + DHCP server)** (note): Lightweight combined DNS and DHCP server. The -base package does not start a system service, which would clash with Ubuntu's own resolver.
 
 **Before W07:** nftables (Linux firewall).
 
@@ -151,6 +160,14 @@ winget install --id WireGuard.WireGuard -e
 sudo apt install -y wireguard-tools
 ```
 - **WireGuard (VPN)** (note): Modern, simple VPN. Lab uses wg/wg-quick inside namespaces.
+
+**Before W10:** HAProxy (load balancer).
+
+```bash
+sudo apt install -y haproxy
+```
+- **HAProxy (load balancer)** (Windows): use WSL2 (Ubuntu)
+- **HAProxy (load balancer)** (note): Stop the system service after installing (sudo systemctl disable --now haproxy). The lab starts its own copy.
 
 ## Troubleshooting
 

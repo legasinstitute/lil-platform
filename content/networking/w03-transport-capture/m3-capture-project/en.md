@@ -9,7 +9,7 @@ outcomes:
   - "Calculate loss and its effect from a capture."
   - "Write a diagnosis that another team accepts."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

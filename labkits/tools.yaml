@@ -327,7 +327,7 @@ tools:
   net-lab:
     name: Linux networking lab tools (iproute2, namespaces, bridge)
     purpose: build virtual networks on one machine (namespaces, veth, bridges)
-    apt: iproute2 bridge-utils iputils-ping traceroute (mostly preinstalled on Linux)
+    apt: iproute2 bridge-utils iputils-ping traceroute tcpdump netcat-openbsd (mostly preinstalled on Linux)
     winget: "use WSL2 (Ubuntu) \u2014 these are Linux tools"
     brew: "use a Linux VM \u2014 these are Linux-native"
     note: Network namespaces, veth and bridges are built into Linux (iproute2). On Windows use WSL2; on
@@ -337,10 +337,10 @@ tools:
   dnsmasq:
     name: dnsmasq (DNS + DHCP server)
     purpose: run your own DNS and DHCP on the lab network
-    apt: dnsmasq
+    apt: dnsmasq-base busybox
     winget: use WSL2 (Ubuntu)
     brew: dnsmasq
-    note: Lightweight combined DNS and DHCP server, ideal for the services week.
+    note: Lightweight combined DNS and DHCP server. The -base package does not start a system service, which would clash with Ubuntu's own resolver.
     verify: dnsmasq --version
     version_re: version ([0-9.]+)
   nftables:
@@ -352,6 +352,24 @@ tools:
     note: Modern Linux firewall. Lab exercises run inside network namespaces.
     verify: nft --version
     version_re: nftables v([0-9.]+)
+  frr:
+    name: FRRouting (OSPF and BGP)
+    purpose: run real routing protocols on the lab network
+    apt: frr
+    winget: use WSL2 (Ubuntu)
+    brew: use a Linux VM
+    note: If it starts a system service, stop it (sudo systemctl disable --now frr). The labs start their own copies.
+    verify: /usr/lib/frr/zebra --version
+    version_re: version ([0-9.]+)
+  haproxy:
+    name: HAProxy (load balancer)
+    purpose: spread requests over several servers
+    apt: haproxy
+    winget: use WSL2 (Ubuntu)
+    brew: haproxy
+    note: Stop the system service after installing (sudo systemctl disable --now haproxy). The lab starts its own copy.
+    verify: haproxy -v
+    version_re: version ([0-9.]+)
   wireguard:
     name: WireGuard (VPN)
     purpose: build encrypted VPN tunnels
@@ -752,12 +770,16 @@ courses:
     later:
       w03:
       - wireshark
+      w05:
+      - frr
       w06:
       - dnsmasq
       w07:
       - nftables
       w08:
       - wireguard
+      w10:
+      - haproxy
   linux-administration:
     kit: labkit-essentials
     before_week_1:

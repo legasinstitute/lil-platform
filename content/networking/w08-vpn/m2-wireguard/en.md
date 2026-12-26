@@ -9,7 +9,7 @@ outcomes:
   - "Prove what the provider can and cannot see."
   - "Diagnose a tunnel that does not come up."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

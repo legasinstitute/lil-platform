@@ -9,7 +9,7 @@ outcomes:
   - "Load rules safely without locking yourself out."
   - "Test a firewall from every side."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Saltzer, Reed and Clark, End-to-end arguments in system design", url: "https://doi.org/10.1145/357401.357402", note: "Where functions belong."}
   - {title: "Cisco CCNA certification", url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html", note: "One possible next step."}
-  - {title: "SLNOG and African network operator community (AfNOG)", url: "https://www.afnog.org/", note: "People to learn from."}
+  - {title: "African Network Operators Group (AfNOG)", url: "https://www.afnog.org/", note: "People to learn from."}

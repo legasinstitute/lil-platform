@@ -9,7 +9,7 @@ outcomes:
   - "Connect it safely to the existing offices."
   - "Defend the design in a review."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 

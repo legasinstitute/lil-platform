@@ -9,7 +9,7 @@ outcomes:
   - "Measure what loss and delay do to each protocol."
   - "Choose a transport for an application and defend the choice."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 
@@ -72,11 +72,11 @@ TCP  sent 200  arrived 200  in order True  0.00 s
 UDP  sent 200  arrived 200  in order True  0.00 s
 
 10 ms delay, 8 ms jitter, 10% loss
-TCP  sent 200  arrived 200  in order True  {{tcp_time}}
-UDP  sent 200  arrived {{udp_got}}  in order {{udp_order}}  0.00 s
+TCP  sent 200  arrived 200  in order True  0.03 s
+UDP  sent 200  arrived 181  in order False  0.00 s
 ```
 
-"On a good link you cannot tell them apart, which is why the developers were both sure they were right. On a bad link TCP delivered everything, late. UDP finished instantly and lost some, and it cannot even tell you which." She thinks about the scanners. "Every scan is a delivery someone signed for. We cannot lose one, and nobody notices a quarter of a second. TCP."
+"On a good link you cannot tell them apart, which is why the developers were both sure they were right. On a bad link TCP delivered everything, in order, a little later. UDP finished instantly and lost some, and it cannot even tell you which." She thinks about the scanners. "Every scan is a delivery someone signed for. We cannot lose one, and nobody notices a few hundredths of a second. TCP."
 
 ## Lab
 

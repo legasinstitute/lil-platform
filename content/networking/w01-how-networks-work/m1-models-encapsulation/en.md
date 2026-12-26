@@ -9,7 +9,7 @@ outcomes:
   - "Calculate header overhead and explain why small packets are expensive."
   - "Use the layers to say where a fault can and cannot be."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
 ---
 ## Ticket
 
