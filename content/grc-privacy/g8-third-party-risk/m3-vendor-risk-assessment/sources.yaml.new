@@ -1,4 +1,0 @@
-licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Frameworks and laws are summarised in LIL's own words; no standard text is copied.
-references:
-  - {title: "NIST SP 800-161 Rev. 1 — C-SCRM", url: "https://csrc.nist.gov/pubs/sp/800/161/r1/final", note: "Producing a vendor risk assessment."}

@@ -1,5 +1,0 @@
-licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing. Frameworks and laws are summarised in LIL's own words; no standard text is copied.
-references:
-  - {title: "NIST AI Risk Management Framework 1.0", url: "https://www.nist.gov/itl/ai-risk-management-framework", use: "functions: govern, map, measure, manage"}
-  - {title: "ISO/IEC 42001 — AI management system", url: "https://www.iso.org/standard/81230.html", use: "governing AI as a management system, summarised"}

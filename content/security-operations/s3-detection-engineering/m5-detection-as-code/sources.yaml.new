@@ -1,5 +1,0 @@
-licence: CC-BY-SA-4.0
-adapted_from: []   # Original LIL writing (KFL SOC); concepts and technique IDs checked against the references below.
-references:
-  - {title: "SigmaHQ — Sigma rule specification", url: "https://sigmahq.io/docs/", note: "The vendor-neutral detection rule format."}
-  - {title: "Pro Git (free book)", url: "https://git-scm.com/book/en/v2", note: "Version-controlling and reviewing detections like code."}

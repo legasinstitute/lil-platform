@@ -39,6 +39,8 @@ Before week 1, set up your machine so every lab works the first time. Do it once
 
 **Step-by-step page with download buttons:** https://legasinstitute.com/setup.html (also linked from your LIL dashboard before each course).
 
+**Your course book and project kit:** download both from https://legasinstitute.com/library.html. The book (PDF for print, EPUB for phones) holds every lesson, so you can study with no connection. The kit holds your workbook, progress tracker and portfolio templates.
+
 ## Lab
 
 ### 1. Install the Lab Kit

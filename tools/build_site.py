@@ -64,7 +64,7 @@ def courses():
 
 def page(title, body, current, depth=0):
     up = "../" * depth
-    nav = [("index.html", "Home"), ("paths.html", "Paths"), ("how-it-works.html", "How it works"), ("setup.html", "Set up"), ("about.html", "About")]
+    nav = [("index.html", "Home"), ("paths.html", "Paths"), ("how-it-works.html", "How it works"), ("library.html", "Library"), ("setup.html", "Set up"), ("about.html", "About")]
     items = "".join(f'<li><a href="{up}{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in nav)
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -203,6 +203,7 @@ def build(out):
 {('<h2>Before you begin</h2>' + paras(p['welcome'])) if p['welcome'] else ''}
 <h2>Courses, in order</h2><ol class="weeks">{steps}</ol>
 <h2>Final project</h2><p>{E(p['capstone'])}</p>
+{download_block(("path",), p["id"])}
 """
         (out / "paths" / f"{p['id']}.html").write_text(page(p["title"], body, "paths.html", depth=1), encoding="utf-8")
 
@@ -219,6 +220,7 @@ def build(out):
 {('<h2>Before you begin</h2>' + paras(c['welcome'])) if c['welcome'] else ''}
 <h2>What you will be able to do</h2><ul>{outc}</ul>
 <h2>Week by week</h2><ol class="weeks">{plan}</ol>
+{download_block(("book", "epub", "kit"), c["id"])}
 """
         (out / "courses" / f"{c['id']}.html").write_text(page(c["title"], body, "paths.html", depth=1), encoding="utf-8")
 
@@ -252,6 +254,7 @@ def build(out):
 <p>LIL certificates show what you have done at LIL. They are not government-accredited degrees or diplomas.</p>
 """
     (out / "setup.html").write_text(page("Set up your computer", setup_page(cs), "setup.html"), encoding="utf-8")
+    (out / "library.html").write_text(page("Library", library_page(cs, paths(cs)), "library.html"), encoding="utf-8")
     (out / "verify.html").write_text(page("Verify a certificate", verify, ""), encoding="utf-8")
     (out / "404.html").write_text(page("Page not found", "<h1>Page not found</h1><p><a href=\"index.html\">Go to the home page</a></p>", ""), encoding="utf-8")
     return cs
@@ -265,7 +268,7 @@ def check(out):
         if t.count("<h1") != 1 or '<html lang="en">' not in t:
             errors.append(f"{p.relative_to(out)}: needs exactly one h1 and lang=en")
         for ref in re.findall(r'(?:href|src)="([^"#]+)"', t):
-            if ref.startswith(("http", "mailto:", "downloads/")):  # downloads/ is published separately by the deploy
+            if ref.startswith(("http", "mailto:", "downloads/", "../downloads/")):  # downloads/ is published separately by the deploy
                 continue
             if not (p.parent / ref).resolve().is_file():
                 errors.append(f"{p.relative_to(out)}: broken link {ref}")
@@ -282,6 +285,42 @@ def downloads():
         return json.loads(p.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
+
+
+def library():
+    """Books, kits and guides published at /downloads/library/ (tools/build_books.py). Empty when not built."""
+    p = Path(os.environ.get("LIL_LIBRARY_JSON", ROOT / "dist" / "library.json"))
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+LIB_LABEL = {"book": "Course book (PDF)", "epub": "Course book for phones (EPUB)", "kit": "Project kit (ZIP)", "path": "Path guide (PDF)"}
+
+
+def library_links(kinds, ident, up=""):
+    fs = [f for f in library().get("files", []) if f["id"] == ident and f["kind"] in kinds]
+    return "".join(f'<li><a href="{up}downloads/library/{E(f["name"])}">{LIB_LABEL[f["kind"]]}</a>, {max(f["size"] / 1e6, 0.1):.1f} MB</li>' for f in fs)
+
+
+def download_block(kinds, ident):
+    links = library_links(kinds, ident, "../")
+    return f'<h2>Free downloads</h2><ul>{links}</ul><p><a href="../library.html">Everything in the library</a></p>' if links else ""
+
+
+def library_page(cs, ps):
+    lib = library()
+    body = ('<h1>Library</h1><p class="lead">Free books, guides and project kits for every course and path. Read them offline, print them, share them.</p>'
+            '<p>The course book holds every lesson. The project kit holds an editable workbook, a progress tracker, portfolio templates and the programs used in the lessons. '
+            'All are licensed CC BY-SA 4.0.</p>')
+    if not lib:
+        return body + "<p>The library is being prepared.</p>"
+    body += f'<p class="meta">Edition of {E(lib["edition"])}. <a href="downloads/library/SHA256SUMS">File checksums</a></p><h2>Path guides</h2><p>Start here: one guide per path, with the plan and the portfolio checklist.</p><div class="grid">'
+    body += "".join(f'<article class="card"><h3><a href="paths/{p["id"]}.html">{E(p["title"])}</a></h3><ul>{library_links(("path",), p["id"])}</ul></article>' for p in ps if p["status"] == "open")
+    body += '</div><h2>Course books and project kits</h2><div class="grid">'
+    body += "".join(f'<article class="card"><h3><a href="courses/{c["id"]}.html">{E(c["title"])}</a></h3><ul>{library_links(("book", "epub", "kit"), c["id"])}</ul></article>' for c in cs)
+    return body + "</div>"
 
 
 def setup_page(cs):
