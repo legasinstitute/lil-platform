@@ -35,7 +35,10 @@ GUIDE = {"digital-essentials": "Mariama Kamara", "online-safety": "Ibrahim Sesay
 def tool_lines(ids):
     win, apt, brew, pip, pipx, other = [], [], [], [], [], []
     for i in ids:
-        t = TOOLS[i]
+        t = dict(TOOLS[i])
+        for k, system in (("winget", "Windows"), ("brew", "macOS"), ("apt", "Ubuntu")):
+            if str(t.get(k, "")).lower().startswith("use "):      # advice, not a package name
+                other.append(f"- **{t['name']}** ({system}): {t.pop(k)}")
         if t.get("winget"):
             win.append(f"winget install --id {t['winget']} -e")
         if t.get("apt"):

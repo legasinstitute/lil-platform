@@ -25,6 +25,7 @@ Before week 1, set up your machine so every lab works the first time. Do it once
 | Tool | Used for |
 |---|---|
 | LIL Lab Kit (Essentials) | practice files and automatic checks |
+| Ubuntu on WSL (Windows only) | Linux lab |
 | Firefox | web browser for labs and LIL |
 | VSCodium | code editor (open-source build of VS Code) |
 | Git | version control |
@@ -78,8 +79,18 @@ brew install git
 brew install curl openssl age bind htop shellcheck sqlite tree
 ```
 
+- **Ubuntu on WSL (Windows only)** (windows): Administrator PowerShell: wsl --install -d Ubuntu-24.04, restart, create a Linux user
 - **Linux command-line tools** (note): Install inside Ubuntu (WSL, VM or desktop)
 - **GitHub account** (web): Create a free account at github.com, turn on two-factor authentication, then: gh auth login (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key
+
+### Linux lab (Windows learners)
+
+1. Open PowerShell **as administrator** and run `wsl --install -d Ubuntu-24.04`. Restart when asked.
+2. Ubuntu opens and asks for a new Linux username and password (not your Windows password; store it in your password manager).
+3. In Ubuntu: `sudo apt update && sudo apt upgrade -y`, then install the Linux command-line tools listed above **inside Ubuntu**.
+4. Install the Lab Kit inside Ubuntu as well (`bash install.sh`), so `lil-check` works there too.
+
+If WSL will not install (older or locked-down machines), use VirtualBox with an Ubuntu 24.04 VM (4 GB RAM to spare).
 
 ### Configure Git
 
@@ -113,27 +124,27 @@ sudo apt install -y wireguard-tools
 **Before W08:** nginx (web server / reverse proxy), PostgreSQL and psql.
 
 ```powershell
-winget install --id use WSL2 (Ubuntu) -e
 winget install --id PostgreSQL.PostgreSQL.17 -e
 ```
 ```bash
 sudo apt install -y nginx
 sudo apt install -y postgresql postgresql-client
 ```
+- **nginx (web server / reverse proxy)** (Windows): use WSL2 (Ubuntu)
 - **nginx (web server / reverse proxy)** (note): Common web server and reverse proxy. Use with Certbot (Let's Encrypt) for free TLS.
 - **PostgreSQL and psql** (note): After install, create your login role and a kfl_portal database; the week 7 lab walks you through it. Docker is an alternative: docker run -e POSTGRES_PASSWORD=dev -p 5432:5432 postgres:17
 
 **Before W10:** nftables (Linux firewall), fail2ban (intrusion prevention).
 
-```powershell
-winget install --id use WSL2 (Ubuntu) -e
-winget install --id use WSL2 (Ubuntu) -e
-```
 ```bash
 sudo apt install -y nftables
 sudo apt install -y fail2ban
 ```
+- **nftables (Linux firewall)** (Windows): use WSL2 (Ubuntu)
+- **nftables (Linux firewall)** (macOS): use a Linux VM
 - **nftables (Linux firewall)** (note): Modern Linux firewall. Lab exercises run inside network namespaces.
+- **fail2ban (intrusion prevention)** (Windows): use WSL2 (Ubuntu)
+- **fail2ban (intrusion prevention)** (macOS): use a Linux VM
 - **fail2ban (intrusion prevention)** (note): Watches logs and bans IPs with repeated failed logins. Used in the security-monitoring week.
 
 ## Troubleshooting

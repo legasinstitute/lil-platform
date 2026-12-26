@@ -25,6 +25,7 @@ Before week 1, set up your machine so every lab works the first time. Do it once
 | Tool | Used for |
 |---|---|
 | LIL Lab Kit (Essentials) | practice files and automatic checks |
+| Ubuntu on WSL (Windows only) | Linux lab |
 | Firefox | web browser for labs and LIL |
 | VSCodium | code editor (open-source build of VS Code) |
 | Git | version control |
@@ -78,8 +79,18 @@ brew install git
 brew install curl openssl age bind htop shellcheck sqlite tree
 ```
 
+- **Ubuntu on WSL (Windows only)** (windows): Administrator PowerShell: wsl --install -d Ubuntu-24.04, restart, create a Linux user
 - **Linux command-line tools** (note): Install inside Ubuntu (WSL, VM or desktop)
 - **GitHub account** (web): Create a free account at github.com, turn on two-factor authentication, then: gh auth login (GitHub CLI: winget GitHub.cli, apt gh, brew gh) or set up an SSH key
+
+### Linux lab (Windows learners)
+
+1. Open PowerShell **as administrator** and run `wsl --install -d Ubuntu-24.04`. Restart when asked.
+2. Ubuntu opens and asks for a new Linux username and password (not your Windows password; store it in your password manager).
+3. In Ubuntu: `sudo apt update && sudo apt upgrade -y`, then install the Linux command-line tools listed above **inside Ubuntu**.
+4. Install the Lab Kit inside Ubuntu as well (`bash install.sh`), so `lil-check` works there too.
+
+If WSL will not install (older or locked-down machines), use VirtualBox with an Ubuntu 24.04 VM (4 GB RAM to spare).
 
 ### Configure Git
 
@@ -102,12 +113,10 @@ It runs each tool's version command and reports PASS, MISSING or TOO OLD with th
 
 **Before W02:** Isolated pentest lab (virtualization + Kali + vulnerable targets).
 
-```powershell
-winget install --id use VirtualBox + Kali + intentionally-vulnerable VMs -e
-```
 ```bash
 sudo apt install -y virtualbox; Kali and target VMs on a host-only
 ```
+- **Isolated pentest lab (virtualization + Kali + vulnerable targets)** (Windows): use VirtualBox + Kali + intentionally-vulnerable VMs
 - **Isolated pentest lab (virtualization + Kali + vulnerable targets)** (note): Build a host-only (internet-isolated) network. Practise ONLY here, on intentionally-vulnerable targets you own (Metasploitable, VulnHub, a vulnerable web app). Never test any system you are not explicitly authorized to test.
 
 **Before W04:** Nmap (scanner).
@@ -122,12 +131,10 @@ sudo apt install -y nmap
 
 **Before W06:** Metasploit Framework (lab validation).
 
-```powershell
-winget install --id use Kali -e
-```
 ```bash
 sudo apt install -y (included in Kali)
 ```
+- **Metasploit Framework (lab validation)** (Windows): use Kali
 - **Metasploit Framework (lab validation)** (note): Use ONLY against intentionally-vulnerable targets in your own isolated lab, to validate findings safely. Never against systems you are not authorized to test.
 
 **Before W07:** OWASP ZAP (security testing).
