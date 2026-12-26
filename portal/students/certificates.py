@@ -220,13 +220,18 @@ def badgeclass_json(cert) -> dict:
     }
 
 
+def recipient_identity(cert) -> dict:
+    """Kept on the certificate when the learner's account is gone."""
+    return cert.recipient_identity or _recipient_identity(cert.student.user.email)
+
+
 def assertion_json(cert) -> dict:
     url = f"{settings.PORTAL_URL}/verify/{cert.code}/badge.json"
     data = {
         "@context": "https://w3id.org/openbadges/v2",
         "type": "Assertion",
         "id": url,
-        "recipient": _recipient_identity(cert.student.user.email),
+        "recipient": recipient_identity(cert),
         "badge": badgeclass_json(cert),
         "issuedOn": cert.issued_at.isoformat(),
         "verification": {"type": "HostedBadge"},

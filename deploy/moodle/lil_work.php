@@ -2,6 +2,7 @@
 // LIL: the portal fetches a handed-in file, or records a tutor's decision, server to server inside Docker.
 // Needs the shared key and is never answered through the public address (Cloudflare adds CF-Connecting-IP to every visit).
 // GET  /lil/work.php?submission=ID&file=ID          -> the file
+// POST /lil/work.php  {op: enrol|unenrol|forget, email, course}       -> the same answer
 // POST /lil/work.php  {submission, result: passed|revise, feedback}  -> {"ok": true} or {"ok": false, "error": "..."}
 define('NO_MOODLE_COOKIES', true);
 define('NO_DEBUG_DISPLAY', true);
@@ -17,6 +18,17 @@ require_once($CFG->libdir . '/filelib.php');
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Content-Type: application/json');
     $in = json_decode((string) file_get_contents('php://input'), true);
+    if (is_array($in) && isset($in['op'])) {
+        try {
+            $why = local_lil_account_change((string) $in['op'], (string) ($in['email'] ?? ''), (string) ($in['course'] ?? ''));
+        } catch (Throwable $e) {
+            error_log('[lil] account change failed: ' . $e->getMessage());
+            $why = 'Moodle could not make the change.';
+        }
+        http_response_code($why === '' ? 200 : 409);
+        echo json_encode($why === '' ? ['ok' => true] : ['ok' => false, 'error' => $why]);
+        exit;
+    }
     $result = is_array($in) ? (string) ($in['result'] ?? '') : '';
     if (!in_array($result, ['passed', 'revise'], true)) {
         http_response_code(400);
