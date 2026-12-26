@@ -1,0 +1,5 @@
+id: w08-risk-change
+title: {en: "W8 Risk, scope and change (weeks 15-16)"}
+missions: [m1-risk, m2-scope-change, m3-risk-change-project]
+check: week-check.yaml
+module_proof: true

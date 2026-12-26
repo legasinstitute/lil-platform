@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce the leadership and delivery plan for your initiative: how you'll lead without
+    authority and facilitate (build buy-in, facilitate, enable the team), keep focus on value
+    (outcomes over activity, tied to the vision/goals), and sustain a healthy, honest delivery
+    (sustainable pace, team health, honest reporting, realistic promises, safe culture) —
+    describing how your plan enables the team and keeps delivery valuable, sustainable and
+    honest, not just busy.
+deliverable:
+  en: >-
+    A committed team and delivery leadership plan (lead without authority, enable the team,
+    value focus, sustainable/honest). Portfolio piece #30.
+questions:
+  - id: leadwell
+    prompt: {en: "What is the leadership and delivery plan?"}
+    guidance: {en: "How you'll lead the human side well — lead without authority and facilitate, enable the team, keep focus on value, and sustain a healthy, honest delivery — not the mechanics of backlogs and sprints but how you actually lead."}
+  - id: value
+    prompt: {en: "Why keep focus on value in the plan?"}
+    guidance: {en: "So the team delivers outcomes that matter (tied to the vision/goals) rather than just being busy; keeping the work valuable is central to leading delivery well."}
+  - id: humancore
+    prompt: {en: "Why is this the human core of the role?"}
+    guidance: {en: "It's what separates a manager who merely runs the process from one who leads a team to deliver real value — enabling the team and delivering sustainably and honestly is how the role actually succeeds."}
+rubric:
+  en:
+    - "Leadership/facilitation plan produced (lead without authority, build buy-in, facilitate, enable the team)"
+    - "Focus on value kept (outcomes over activity, tied to vision/goals)"
+    - "Healthy, honest delivery sustained (sustainable pace, team health, honest reporting, realistic promises, safe culture)"
+    - "How the plan enables the team and keeps delivery valuable/sustainable/honest described; leadership plan committed"
+licence: CC-BY-SA-4.0

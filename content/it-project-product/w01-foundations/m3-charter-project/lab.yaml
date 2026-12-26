@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Real KFL initiative framed with a charter/one-pager (goal, scope in/out, measurable success, stakeholders, constraints)"
+  - "Way of working stated (e.g. agile/Scrum)"
+  - "Clear, aligned and realistic (someone could understand exactly what's being done and what success is)"
+  - "Goal/success stated and how scope serves the goal shown; framed initiative committed"
+rubric:
+  - {criterion: "Real KFL initiative framed with a charter/one-pager (goal, scope in/out, measurable success, stakeholders, constraints)", weight: 25}
+  - {criterion: "Way of working stated (e.g. agile/Scrum)", weight: 25}
+  - {criterion: "Clear, aligned and realistic (someone could understand exactly what's being done and what success is)", weight: 25}
+  - {criterion: "Goal/success stated and how scope serves the goal shown; framed initiative committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Roadmap + sprint planning", url: "https://www.atlassian.com/agile/product-management/product-roadmaps", note: "Planning levels."}
+  - {title: "Sprint planning", url: "https://www.atlassian.com/agile/scrum/sprint-planning", note: "Sprint plans."}
+  - {title: "Capacity/velocity", url: "https://www.atlassian.com/agile/project-management/estimation", note: "Realistic commitment."}

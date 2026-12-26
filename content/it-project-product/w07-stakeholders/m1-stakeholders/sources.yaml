@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Stakeholder management", url: "https://www.atlassian.com/work-management/project-management/stakeholder-management", note: "Stakeholders."}
+  - {title: "Stakeholder mapping", url: "https://www.atlassian.com/work-management/project-management/stakeholder-analysis", note: "Interest/influence."}
+  - {title: "Why projects fail", url: "https://www.atlassian.com/work-management/project-management", note: "Stakeholder risk."}

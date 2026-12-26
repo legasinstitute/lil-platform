@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Capstone presented to leadership (goal/value, how you ran it, key decisions/trade-offs, outcome, learnings)"
+  - "Decisions grounded in value, trade-offs and sound judgment; honest about what didn't go to plan"
+  - "Decisions defended under questioning (priority, risk/change/stakeholders, what you'd do differently)"
+  - "Hardest decision/trade-off's reasoning presented as to leadership; presentation delivered and committed"
+rubric:
+  - {criterion: "Capstone presented to leadership (goal/value, how you ran it, key decisions/trade-offs, outcome, learnings)", weight: 25}
+  - {criterion: "Decisions grounded in value, trade-offs and sound judgment; honest about what didn't go to plan", weight: 25}
+  - {criterion: "Decisions defended under questioning (priority, risk/change/stakeholders, what you'd do differently)", weight: 25}
+  - {criterion: "Hardest decision/trade-off's reasoning presented as to leadership; presentation delivered and committed", weight: 25}

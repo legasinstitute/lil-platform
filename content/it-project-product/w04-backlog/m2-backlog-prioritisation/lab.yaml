@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Product backlog built (ordered list of stories/features/work)"
+  - "Prioritised by value (value vs effort, impact on vision/goal, user/business value; a framework used)"
+  - "What not to do or defer decided (say no/later to focus on the most valuable)"
+  - "Two items' ordering justified and one not-doing decision named; prioritised backlog and reasoning committed"
+rubric:
+  - {criterion: "Product backlog built (ordered list of stories/features/work)", weight: 25}
+  - {criterion: "Prioritised by value (value vs effort, impact on vision/goal, user/business value; a framework used)", weight: 25}
+  - {criterion: "What not to do or defer decided (say no/later to focus on the most valuable)", weight: 25}
+  - {criterion: "Two items' ordering justified and one not-doing decision named; prioritised backlog and reasoning committed", weight: 25}

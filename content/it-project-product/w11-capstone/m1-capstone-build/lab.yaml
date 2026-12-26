@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete initiative run end to end (framed, vision, prioritised backlog, plan, sprints with tracking)"
+  - "Stakeholder, risk and change management, metrics and improvement integrated; led well (facilitation, value, sustainable, honest)"
+  - "Artifacts and a narrative of how it was run produced (decisions, problems/change handled, delivered, value)"
+  - "How one real problem/change was handled end to end shown; complete managed initiative committed"
+rubric:
+  - {criterion: "Complete initiative run end to end (framed, vision, prioritised backlog, plan, sprints with tracking)", weight: 25}
+  - {criterion: "Stakeholder, risk and change management, metrics and improvement integrated; led well (facilitation, value, sustainable, honest)", weight: 25}
+  - {criterion: "Artifacts and a narrative of how it was run produced (decisions, problems/change handled, delivered, value)", weight: 25}
+  - {criterion: "How one real problem/change was handled end to end shown; complete managed initiative committed", weight: 25}

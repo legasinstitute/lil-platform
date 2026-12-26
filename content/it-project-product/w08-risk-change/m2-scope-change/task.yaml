@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Manage scope and scope creep (tie to the goal; make additions visible and traded off;
+    protect agreed scope), handle change deliberately (evaluate value vs cost; accept and re-
+    plan, defer, or decline), and re-plan honestly when accepting change (adjust scope/timeline,
+    communicate) rather than silently absorbing it — taking a change request and showing how
+    you'd handle it (evaluate, decide, trade off) without derailing delivery.
+deliverable:
+  en: >-
+    A committed scope/change approach (handling a change request) balancing flexibility with
+    protecting delivery. Portfolio piece #23.
+questions:
+  - id: creep
+    prompt: {en: "What is scope creep and how do you manage it?"}
+    guidance: {en: "The tendency for work to keep growing (extra features/requests, gold-plating) until nothing ships; manage it by tying scope to the goal, making additions visible trade-offs (something else gives), and protecting agreed scope."}
+  - id: change
+    prompt: {en: "How do you handle change deliberately?"}
+    guidance: {en: "Evaluate the change (value vs cost/impact), decide deliberately (accept and re-plan, defer to the backlog, or decline), and re-plan honestly if accepted — rather than silently absorbing it, which burns out the team and blows the plan."}
+  - id: balance
+    prompt: {en: "What's the balance with scope and change?"}
+    guidance: {en: "Flexible to valuable change (responding to change is an agile value) but protecting the team and the goal from uncontrolled growth — handling change in control, not either rigidly refusing it or absorbing everything."}
+rubric:
+  en:
+    - "Scope and scope creep managed (tied to the goal; additions visible/traded off; agreed scope protected)"
+    - "Change handled deliberately (evaluate value vs cost; accept and re-plan, defer, or decline)"
+    - "Accepted change re-planned honestly (scope/timeline adjusted, communicated) — not silently absorbed"
+    - "A change request handled (evaluate/decide/trade off) without derailing shown; approach and note committed"
+licence: CC-BY-SA-4.0

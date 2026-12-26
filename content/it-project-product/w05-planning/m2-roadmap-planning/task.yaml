@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a roadmap (where the product/project is heading over time: goals/themes/major
+    deliverables), make it outcome/theme-oriented with honest uncertainty (not a rigid dated
+    feature commitment), and plan nearer-term releases/increments from the prioritised backlog
+    and estimates — explaining why a theme-based roadmap with honest uncertainty beats a rigid
+    dated feature plan in agile.
+deliverable:
+  en: >-
+    A committed roadmap + release plan that aligns and directs while staying adaptable.
+    Portfolio piece #14.
+questions:
+  - id: roadmap
+    prompt: {en: "What is a roadmap for?"}
+    guidance: {en: "To communicate where a product/project is heading over time (goals, themes, major deliverables) and align stakeholders and the team on direction and priorities."}
+  - id: themes
+    prompt: {en: "Why outcome/theme-oriented with honest uncertainty?"}
+    guidance: {en: "In agile you can't predict precisely; a theme-based roadmap (now/next/later or quarterly themes) with less certainty further out shows direction honestly, whereas a rigid dated feature commitment will be wrong."}
+  - id: balance
+    prompt: {en: "What's the balance in planning?"}
+    guidance: {en: "Plan enough to align and direct (stakeholders and team know what's coming) while staying adaptable — not over-planning (false certainty) or under-planning (no direction); release planning fills in the near term from the backlog."}
+rubric:
+  en:
+    - "Roadmap built (where the product/project is heading over time: goals/themes/major deliverables)"
+    - "Outcome/theme-oriented with honest uncertainty (not a rigid dated feature commitment)"
+    - "Nearer-term releases/increments planned from the prioritised backlog and estimates"
+    - "Why theme-based + honest-uncertainty beats a rigid dated plan explained; roadmap + release plan committed"
+licence: CC-BY-SA-4.0

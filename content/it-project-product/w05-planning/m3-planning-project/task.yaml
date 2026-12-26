@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a plan for delivering your initiative: a roadmap (direction over time, tied to the
+    vision) and a concrete sprint plan (next sprint's committed work), connecting the layers
+    (vision -> roadmap -> prioritised backlog -> sprint plan, each grounded in the one above),
+    realistic (sprint fits capacity/velocity; roadmap honest about uncertainty) and adaptable —
+    tracing one item from your vision through the roadmap and backlog into the sprint plan.
+deliverable:
+  en: >-
+    A committed connected, realistic, adaptable roadmap + sprint plan turning intent into
+    scheduled delivery. Portfolio piece #15.
+questions:
+  - id: twolevels
+    prompt: {en: "What are the two levels of the plan?"}
+    guidance: {en: "A roadmap (direction over time — goals/themes with honest uncertainty, tied to the vision) and a concrete sprint plan (the next sprint's committed work from the prioritised backlog, given capacity/estimates)."}
+  - id: connected
+    prompt: {en: "Why connect the layers?"}
+    guidance: {en: "Vision -> roadmap -> prioritised backlog -> sprint plan, each grounded in the one above, connects strategy to execution — so the next sprint's work demonstrably serves the direction and vision."}
+  - id: realistic
+    prompt: {en: "What makes the plan realistic and adaptable?"}
+    guidance: {en: "The sprint commitment fits the team's capacity/velocity and the roadmap is honest about uncertainty; it can change as you learn (not a rigid contract) — planning enough to direct while staying flexible."}
+rubric:
+  en:
+    - "Roadmap (direction over time, tied to vision) and concrete sprint plan (next sprint's committed work) produced"
+    - "Layers connected (vision -> roadmap -> prioritised backlog -> sprint plan, each grounded in the one above)"
+    - "Realistic (sprint fits capacity/velocity; roadmap honest about uncertainty) and adaptable"
+    - "One item traced vision -> roadmap -> backlog -> sprint plan; roadmap + sprint plan committed"
+licence: CC-BY-SA-4.0

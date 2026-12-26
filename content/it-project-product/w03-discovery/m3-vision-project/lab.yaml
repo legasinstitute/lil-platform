@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Discovery produced for the initiative (real problem and users, key assumptions validated)"
+  - "Clear product vision built on it (what, for whom, why it matters)"
+  - "Direction grounded (vision traces to a validated problem/user value) and clear (north star for prioritising)"
+  - "How the vision traces to a validated problem (not assumption) shown; discovery + vision committed"
+rubric:
+  - {criterion: "Discovery produced for the initiative (real problem and users, key assumptions validated)", weight: 25}
+  - {criterion: "Clear product vision built on it (what, for whom, why it matters)", weight: 25}
+  - {criterion: "Direction grounded (vision traces to a validated problem/user value) and clear (north star for prioritising)", weight: 25}
+  - {criterion: "How the vision traces to a validated problem (not assumption) shown; discovery + vision committed", weight: 25}

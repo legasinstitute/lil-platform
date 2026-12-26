@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Product discovery and why building the wrong thing is costliest explained"
+  - "Users and their real problems understood (research; problem before solution)"
+  - "What's worth building validated (assumptions tested cheaply before building)"
+  - "'Fall in love with the problem' explained with the trap it avoids; discovery work and note committed"
+rubric:
+  - {criterion: "Product discovery and why building the wrong thing is costliest explained", weight: 25}
+  - {criterion: "Users and their real problems understood (research; problem before solution)", weight: 25}
+  - {criterion: "What's worth building validated (assumptions tested cheaply before building)", weight: 25}
+  - {criterion: "'Fall in love with the problem' explained with the trap it avoids; discovery work and note committed", weight: 25}

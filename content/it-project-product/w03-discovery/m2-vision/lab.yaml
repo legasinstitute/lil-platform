@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clear product vision defined (what you're building, for whom, why it matters)"
+  - "Connected to real user value / a real problem (from discovery)"
+  - "Clear, inspiring and focused (a direction to align to; says what it's not)"
+  - "How a team would use it to judge a feature explained; product vision and note committed"
+rubric:
+  - {criterion: "Clear product vision defined (what you're building, for whom, why it matters)", weight: 25}
+  - {criterion: "Connected to real user value / a real problem (from discovery)", weight: 25}
+  - {criterion: "Clear, inspiring and focused (a direction to align to; says what it's not)", weight: 25}
+  - {criterion: "How a team would use it to judge a feature explained; product vision and note committed", weight: 25}

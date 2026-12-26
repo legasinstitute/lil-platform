@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Set up Scrum for your initiative (assign roles/responsibilities), create a product backlog
+    and select a sprint backlog via sprint planning, and run (or realistically simulate) one
+    sprint: daily standups, a sprint review (the increment), and a retrospective — producing the
+    real artifacts (backlogs, sprint record, retro notes) — describing what the sprint produced
+    and one thing the retrospective identified to improve.
+deliverable:
+  en: >-
+    A committed set-up-and-run Scrum sprint (roles, backlogs, events, artifacts) with a
+    reflection on the rhythm. Portfolio piece #6.
+questions:
+  - id: setup
+    prompt: {en: "What does setting up and running a sprint involve?"}
+    guidance: {en: "Assigning the roles, creating a product backlog and selecting a sprint backlog (sprint planning), then running the sprint (standups, review, retro) and producing the real artifacts."}
+  - id: artifacts
+    prompt: {en: "What artifacts does a sprint produce?"}
+    guidance: {en: "A product backlog (ordered work), a sprint backlog (committed this sprint), a sprint record (standups/progress), the increment (what was produced), and retrospective notes (what to improve)."}
+  - id: bydoing
+    prompt: {en: "Why run a sprint rather than just describe Scrum?"}
+    guidance: {en: "You understand Scrum by doing it — running a sprint end to end (even simulated) makes the framework concrete and lets you experience the plan-do-show-improve rhythm that makes it work."}
+rubric:
+  en:
+    - "Scrum set up for the initiative (roles/responsibilities assigned)"
+    - "Product backlog created and sprint backlog selected via sprint planning"
+    - "Sprint run/simulated (standups, review of the increment, retrospective)"
+    - "What the sprint produced and one retro improvement described; Scrum artifacts and reflection committed"
+licence: CC-BY-SA-4.0

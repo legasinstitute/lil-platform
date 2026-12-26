@@ -1,0 +1,5 @@
+id: w01-foundations
+title: {en: "W1 Project and product foundations (weeks 1-2)"}
+missions: [m1-what-is-pm, m1b-charter, m3-charter-project]
+check: week-check.yaml
+module_proof: true

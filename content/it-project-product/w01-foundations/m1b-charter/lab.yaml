@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Work framed with a charter / one-pager"
+  - "Goal, scope (in and explicitly out), measurable success, stakeholders, constraints defined"
+  - "Kept short and clear (alignment, not detail)"
+  - "Why explicit out-of-scope matters, with an example, explained; charter/one-pager committed"
+rubric:
+  - {criterion: "Work framed with a charter / one-pager", weight: 25}
+  - {criterion: "Goal, scope (in and explicitly out), measurable success, stakeholders, constraints defined", weight: 25}
+  - {criterion: "Kept short and clear (alignment, not detail)", weight: 25}
+  - {criterion: "Why explicit out-of-scope matters, with an example, explained; charter/one-pager committed", weight: 25}

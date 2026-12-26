@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Risk register produced for the initiative (real risks, assessed, responses, owners)"
+  - "Scope/change approach produced (protect scope tied to goal; handle change deliberately)"
+  - "Initiative made resilient (prepared for problems) and in control (as things change)"
+  - "One prepared-for risk and how the change approach prevents derailment shown; risk + change plan committed"
+rubric:
+  - {criterion: "Risk register produced for the initiative (real risks, assessed, responses, owners)", weight: 25}
+  - {criterion: "Scope/change approach produced (protect scope tied to goal; handle change deliberately)", weight: 25}
+  - {criterion: "Initiative made resilient (prepared for problems) and in control (as things change)", weight: 25}
+  - {criterion: "One prepared-for risk and how the change approach prevents derailment shown; risk + change plan committed", weight: 25}

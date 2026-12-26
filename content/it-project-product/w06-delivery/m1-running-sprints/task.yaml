@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run the daily work of a team: effective standups (brief sync: progress, plan, blockers —
+    team coordination, not a status ritual), keeping work flowing (limit work-in-progress so
+    things finish; watch for bottlenecks), and removing blockers fast (clear obstacles so people
+    aren't stuck), as facilitation not micromanagement — explaining the difference between
+    facilitating a team and micromanaging it, with an example of each.
+deliverable:
+  en: >-
+    A committed approach to running the daily work (standups, flow, unblocking) with a
+    facilitation-vs-micromanagement explanation. Portfolio piece #16.
+questions:
+  - id: standup
+    prompt: {en: "What is an effective standup?"}
+    guidance: {en: "A brief daily team sync — what's progressing, what's planned, what's blocked — to coordinate and surface problems; team coordination, not a status-report ritual to a boss."}
+  - id: flow
+    prompt: {en: "How do you keep work flowing?"}
+    guidance: {en: "Limit work-in-progress so things actually finish (rather than everything half-done), watch for bottlenecks, and — above all — remove blockers fast, since a blocked person is wasted capacity."}
+  - id: facilitation
+    prompt: {en: "What's the difference between facilitation and micromanagement?"}
+    guidance: {en: "Facilitation enables the team (clear obstacles, coordinate, protect focus) without dictating how they work or hovering; micromanagement controls and hovers — good delivery management is largely unblocking and enabling."}
+rubric:
+  en:
+    - "Effective standups run (brief sync: progress, plan, blockers; coordination not a ritual)"
+    - "Work kept flowing (WIP limited so things finish; bottlenecks watched)"
+    - "Blockers removed fast (obstacles cleared so people aren't stuck)"
+    - "Facilitation vs micromanagement explained with an example of each; approach/note committed"
+licence: CC-BY-SA-4.0

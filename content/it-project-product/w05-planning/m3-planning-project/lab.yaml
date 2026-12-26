@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Roadmap (direction over time, tied to vision) and concrete sprint plan (next sprint's committed work) produced"
+  - "Layers connected (vision -> roadmap -> prioritised backlog -> sprint plan, each grounded in the one above)"
+  - "Realistic (sprint fits capacity/velocity; roadmap honest about uncertainty) and adaptable"
+  - "One item traced vision -> roadmap -> backlog -> sprint plan; roadmap + sprint plan committed"
+rubric:
+  - {criterion: "Roadmap (direction over time, tied to vision) and concrete sprint plan (next sprint's committed work) produced", weight: 25}
+  - {criterion: "Layers connected (vision -> roadmap -> prioritised backlog -> sprint plan, each grounded in the one above)", weight: 25}
+  - {criterion: "Realistic (sprint fits capacity/velocity; roadmap honest about uncertainty) and adaptable", weight: 25}
+  - {criterion: "One item traced vision -> roadmap -> backlog -> sprint plan; roadmap + sprint plan committed", weight: 25}

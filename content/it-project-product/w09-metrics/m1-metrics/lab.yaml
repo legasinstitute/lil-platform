@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Useful delivery metrics used (velocity for forecasting; flow metrics like cycle time)"
+  - "Output distinguished from outcome/value; focus on value"
+  - "Metric misuse avoided (velocity not a target/comparison; targets get gamed)"
+  - "Why velocity-as-target backfires and why outcomes beat output explained; metrics approach and note committed"
+rubric:
+  - {criterion: "Useful delivery metrics used (velocity for forecasting; flow metrics like cycle time)", weight: 25}
+  - {criterion: "Output distinguished from outcome/value; focus on value", weight: 25}
+  - {criterion: "Metric misuse avoided (velocity not a target/comparison; targets get gamed)", weight: 25}
+  - {criterion: "Why velocity-as-target backfires and why outcomes beat output explained; metrics approach and note committed", weight: 25}

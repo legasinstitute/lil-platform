@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run (or realistically simulate) a sprint end to end for your initiative: daily standups and
+    unblocking, work flowing to Done, a visible honest board and burndown/burnup that you
+    respond to, managing toward the sprint goal honestly (unblock/re-plan/adjust scope rather
+    than hoping) — committing the evidence (board/burndown, blockers cleared, delivered-vs-
+    planned outcome) and describing how you responded when tracking showed the sprint going off-
+    plan and the honest outcome.
+deliverable:
+  en: >-
+    A committed end-to-end sprint run with live, honest tracking — showing you can run delivery,
+    not just plan it. Portfolio piece #18.
+questions:
+  - id: run
+    prompt: {en: "What does running a sprint end to end involve?"}
+    guidance: {en: "Daily standups and unblocking, keeping work flowing to Done, maintaining a visible honest board and burndown, and managing toward the sprint goal — responding to what the tracking shows."}
+  - id: respond
+    prompt: {en: "How do you manage toward the goal honestly?"}
+    guidance: {en: "When tracking shows the sprint going off-plan (burndown lagging, items stuck), you unblock, re-plan or adjust scope honestly rather than hoping — reacting to reality in time."}
+  - id: execution
+    prompt: {en: "Why is this the execution half of the role?"}
+    guidance: {en: "Planning a sprint isn't the same as running one; actually running delivery day to day — keeping it flowing, visible and on track (or honestly re-planned) — is what managing delivery really is."}
+rubric:
+  en:
+    - "Sprint run/simulated end to end (daily standups, unblocking, work flowing to Done)"
+    - "Visible, honest board and burndown/burnup maintained and responded to"
+    - "Managed toward the sprint goal honestly (unblock/re-plan/adjust scope, not hoping)"
+    - "Response to off-plan tracking and honest outcome described; evidence and reflection committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Use useful delivery metrics (velocity for forecasting; flow metrics like cycle time),
+    distinguish output (how much shipped) from outcome/value (did it help / achieve the goal)
+    and focus on value, and avoid metric misuse (velocity isn't a productivity target or team
+    comparison; any metric made a target gets gamed) — explaining why using velocity as a
+    productivity target backfires and why outcomes matter more than output.
+deliverable:
+  en: >-
+    A committed metrics approach (useful metrics, outcome-focused, misuse avoided) with a note.
+    Portfolio piece #25.
+questions:
+  - id: metrics
+    prompt: {en: "What are useful delivery metrics?"}
+    guidance: {en: "Velocity (work completed per sprint, used to forecast realistically) and flow metrics like cycle time (how long work takes start to done) — helping the team see and improve how work flows."}
+  - id: outcome
+    prompt: {en: "What's the output-vs-outcome distinction?"}
+    guidance: {en: "Output is how much you ship (features, points); outcome/value is whether it actually helped users or achieved the goal — a team can ship a lot that delivers no value, so mature measurement focuses on outcomes, not busy-ness."}
+  - id: misuse
+    prompt: {en: "How do metrics get misused?"}
+    guidance: {en: "Velocity is a forecasting tool for the team, not a productivity target or a way to compare teams — weaponising it causes gaming (inflated estimates) and destroys its usefulness; any metric made a target gets gamed (Goodhart's law)."}
+rubric:
+  en:
+    - "Useful delivery metrics used (velocity for forecasting; flow metrics like cycle time)"
+    - "Output distinguished from outcome/value; focus on value"
+    - "Metric misuse avoided (velocity not a target/comparison; targets get gamed)"
+    - "Why velocity-as-target backfires and why outcomes beat output explained; metrics approach and note committed"
+licence: CC-BY-SA-4.0

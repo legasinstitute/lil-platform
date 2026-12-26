@@ -1,0 +1,5 @@
+id: w03-discovery
+title: {en: "W3 Product discovery and vision (weeks 5-6)"}
+missions: [m1-discovery, m2-vision, m3-vision-project]
+check: week-check.yaml
+module_proof: true

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Risk management", url: "https://www.atlassian.com/work-management/project-management/risk-management", note: "Risk management."}
+  - {title: "Risk register", url: "https://www.atlassian.com/work-management/project-management/risk-register", note: "Risk register."}
+  - {title: "Risk responses", url: "https://www.atlassian.com/work-management/project-management/risk-management", note: "Mitigate/avoid/transfer/accept."}

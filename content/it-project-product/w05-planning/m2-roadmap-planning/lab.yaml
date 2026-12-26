@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Roadmap built (where the product/project is heading over time: goals/themes/major deliverables)"
+  - "Outcome/theme-oriented with honest uncertainty (not a rigid dated feature commitment)"
+  - "Nearer-term releases/increments planned from the prioritised backlog and estimates"
+  - "Why theme-based + honest-uncertainty beats a rigid dated plan explained; roadmap + release plan committed"
+rubric:
+  - {criterion: "Roadmap built (where the product/project is heading over time: goals/themes/major deliverables)", weight: 25}
+  - {criterion: "Outcome/theme-oriented with honest uncertainty (not a rigid dated feature commitment)", weight: 25}
+  - {criterion: "Nearer-term releases/increments planned from the prioritised backlog and estimates", weight: 25}
+  - {criterion: "Why theme-based + honest-uncertainty beats a rigid dated plan explained; roadmap + release plan committed", weight: 25}

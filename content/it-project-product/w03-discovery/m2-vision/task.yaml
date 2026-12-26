@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Define a clear product vision (what you're building, for whom, why it matters), connect it
+    to real user value / a real problem (from discovery), and make it clear, inspiring and
+    focused (a direction to align to; says what it's not) — explaining how a team would use your
+    vision to decide whether a proposed feature belongs.
+deliverable:
+  en: >-
+    A committed clear, focused product vision connected to user value, giving direction.
+    Portfolio piece #8.
+questions:
+  - id: vision
+    prompt: {en: "What is a product vision?"}
+    guidance: {en: "A clear, compelling statement of what you're building, for whom, and why it matters — the north star (not a detailed plan) that gives direction and keeps the team and stakeholders aligned."}
+  - id: value
+    prompt: {en: "Why connect vision to user value?"}
+    guidance: {en: "A strong vision is grounded in a real problem and user value (from discovery) — it's about solving something real for someone, which is what makes it worth rallying behind."}
+  - id: focused
+    prompt: {en: "Why must a vision be focused?"}
+    guidance: {en: "It says what the product is about (and implicitly what it's not); a vision that tries to be everything guides nothing — focus is what lets a team decide 'does this serve the vision?' and avoid drift."}
+rubric:
+  en:
+    - "Clear product vision defined (what you're building, for whom, why it matters)"
+    - "Connected to real user value / a real problem (from discovery)"
+    - "Clear, inspiring and focused (a direction to align to; says what it's not)"
+    - "How a team would use it to judge a feature explained; product vision and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Running an initiative", url: "https://www.atlassian.com/work-management/project-management", note: "End-to-end delivery."}
+  - {title: "Agile/product end to end", url: "https://www.atlassian.com/agile", note: "Full discipline."}
+  - {title: "PM portfolio", url: "https://www.atlassian.com/work-management/project-management/project-manager", note: "Portfolio-defining work."}

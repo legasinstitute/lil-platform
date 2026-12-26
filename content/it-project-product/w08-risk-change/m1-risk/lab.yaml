@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Risks identified (what could threaten goal/time/budget/quality)"
+  - "Assessed by likelihood and impact (focus on the ones that matter)"
+  - "Responses planned (mitigate/avoid/transfer/accept with contingency); tracked in a risk register"
+  - "One risk assessed and a response given with reasoning; risk register and note committed"
+rubric:
+  - {criterion: "Risks identified (what could threaten goal/time/budget/quality)", weight: 25}
+  - {criterion: "Assessed by likelihood and impact (focus on the ones that matter)", weight: 25}
+  - {criterion: "Responses planned (mitigate/avoid/transfer/accept with contingency); tracked in a risk register", weight: 25}
+  - {criterion: "One risk assessed and a response given with reasoning; risk register and note committed", weight: 25}

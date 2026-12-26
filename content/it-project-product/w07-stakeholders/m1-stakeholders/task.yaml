@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Identify your stakeholders (everyone with interest or influence over the work), understand
+    each (their interest, their influence/power, what they need from you), and manage them
+    appropriately (proportionate to interest/influence; keep key ones aligned, informed,
+    supportive) — taking one high-influence stakeholder and describing what they need and how
+    you'd keep them aligned and supportive.
+deliverable:
+  en: >-
+    A committed stakeholder map/plan (identified, understood, managed proportionately) keeping
+    key people aligned. Portfolio piece #19.
+questions:
+  - id: stakeholders
+    prompt: {en: "Who are stakeholders and why do they matter?"}
+    guidance: {en: "Everyone with an interest in or influence over the work (sponsors, users, team, other departments, leadership); managing them often makes or breaks a project, since technically-fine projects fail from stakeholder problems."}
+  - id: understand
+    prompt: {en: "What do you understand about each stakeholder?"}
+    guidance: {en: "Their interest (what they care about/want), their influence/power (how much they can help or block), and what they need from you (information, involvement, decisions)."}
+  - id: manage
+    prompt: {en: "How do you manage stakeholders appropriately?"}
+    guidance: {en: "Proportionate to interest/influence (often mapped on those axes): manage high-influence/high-interest ones closely, keep others informed or monitor — keeping key ones aligned (expectations matched), informed (no surprises), and supportive."}
+rubric:
+  en:
+    - "Stakeholders identified (everyone with interest or influence over the work)"
+    - "Each understood (interest, influence/power, what they need from you)"
+    - "Managed appropriately (proportionate; key ones aligned, informed, supportive)"
+    - "One high-influence stakeholder's needs and how to keep them aligned/supportive described; stakeholder map/plan committed"
+licence: CC-BY-SA-4.0

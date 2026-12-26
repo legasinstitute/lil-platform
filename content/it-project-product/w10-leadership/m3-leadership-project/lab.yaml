@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Leadership/facilitation plan produced (lead without authority, build buy-in, facilitate, enable the team)"
+  - "Focus on value kept (outcomes over activity, tied to vision/goals)"
+  - "Healthy, honest delivery sustained (sustainable pace, team health, honest reporting, realistic promises, safe culture)"
+  - "How the plan enables the team and keeps delivery valuable/sustainable/honest described; leadership plan committed"
+rubric:
+  - {criterion: "Leadership/facilitation plan produced (lead without authority, build buy-in, facilitate, enable the team)", weight: 25}
+  - {criterion: "Focus on value kept (outcomes over activity, tied to vision/goals)", weight: 25}
+  - {criterion: "Healthy, honest delivery sustained (sustainable pace, team health, honest reporting, realistic promises, safe culture)", weight: 25}
+  - {criterion: "How the plan enables the team and keeps delivery valuable/sustainable/honest described; leadership plan committed", weight: 25}

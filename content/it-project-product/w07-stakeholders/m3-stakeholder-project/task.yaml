@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce the stakeholder and communication side of your initiative: a stakeholder map
+    (stakeholders, interest/influence, what each needs), a communication plan (who gets what
+    information, how, how often — proportionate), and an honest, useful status report (stands,
+    done, next, real risks) — showing how your communication plan keeps one key stakeholder
+    aligned and that your status report is honest about a risk.
+deliverable:
+  en: >-
+    A committed stakeholder map, communication plan and honest status report keeping the right
+    people aligned. Portfolio piece #21.
+questions:
+  - id: peopleside
+    prompt: {en: "What is the people side of delivery?"}
+    guidance: {en: "Managing stakeholders and communication — who matters, what they need, keeping them aligned, informed and supportive — which so often decides a project's success as much as the work itself."}
+  - id: proportionate
+    prompt: {en: "Why make the plan proportionate?"}
+    guidance: {en: "Effort matched to each stakeholder's interest/influence — manage key ones closely, keep others informed — so communication is appropriate and sustainable rather than everyone getting everything or nothing."}
+  - id: honest
+    prompt: {en: "Why must the status report be honest?"}
+    guidance: {en: "It must tell the truth, including problems and risks, so stakeholders stay genuinely aligned and can help — an honest report builds trust, while a rosy one that hides trouble destroys it at the deadline."}
+rubric:
+  en:
+    - "Stakeholder map produced (stakeholders, interest/influence, what each needs)"
+    - "Communication plan produced (who gets what, how, how often — proportionate)"
+    - "Honest, useful status report delivered (stands, done, next, real risks)"
+    - "How the plan keeps a key stakeholder aligned, and report honest about a risk, shown; plan and report committed"
+licence: CC-BY-SA-4.0

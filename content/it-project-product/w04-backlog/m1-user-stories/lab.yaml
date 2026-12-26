@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Good user stories written (user-focused: as a [user], I want [X], so that [benefit])"
+  - "Requirements expressed from the user's perspective/value (not technical task); stories small and valuable"
+  - "'Done' defined with acceptance criteria (verifiable conditions)"
+  - "A feature written as a story with acceptance criteria and why the form helps explained; stories committed"
+rubric:
+  - {criterion: "Good user stories written (user-focused: as a [user], I want [X], so that [benefit])", weight: 25}
+  - {criterion: "Requirements expressed from the user's perspective/value (not technical task); stories small and valuable", weight: 25}
+  - {criterion: "'Done' defined with acceptance criteria (verifiable conditions)", weight: 25}
+  - {criterion: "A feature written as a story with acceptance criteria and why the form helps explained; stories committed", weight: 25}

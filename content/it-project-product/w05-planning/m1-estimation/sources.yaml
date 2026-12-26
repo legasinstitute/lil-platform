@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Agile estimation", url: "https://www.atlassian.com/agile/project-management/estimation", note: "Estimation."}
+  - {title: "Story points", url: "https://www.atlassian.com/agile/project-management/estimation", note: "Relative sizing."}
+  - {title: "Planning poker", url: "https://www.atlassian.com/agile/project-management/planning-poker", note: "Estimating together."}

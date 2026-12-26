@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "User stories", url: "https://www.atlassian.com/agile/project-management/user-stories", note: "User stories."}
+  - {title: "Acceptance criteria", url: "https://www.atlassian.com/work-management/project-management/acceptance-criteria", note: "Defining done."}
+  - {title: "Epics and stories", url: "https://www.atlassian.com/agile/project-management/epics-stories-themes", note: "Story sizing."}

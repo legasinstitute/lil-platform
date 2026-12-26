@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a well-formed, prioritised product backlog for your initiative: user stories with
+    acceptance criteria (well-formed, appropriately sized), ordered by value and tied to the
+    vision (explicit prioritisation; what-not/what-later calls), buildable sprint by sprint (a
+    team could pull the top and deliver value) and genuinely prioritised — showing the top of
+    your backlog and explaining why those items are first, tied to value and the vision.
+deliverable:
+  en: >-
+    A committed well-formed, prioritised, vision-tied product backlog a team could deliver from.
+    Portfolio piece #12.
+questions:
+  - id: backlogartifact
+    prompt: {en: "Why is the backlog the central artifact?"}
+    guidance: {en: "It translates vision and discovery into a concrete, prioritised plan of what to build, in what order, to deliver value fastest — the core product-management artifact a team delivers from."}
+  - id: wellformed
+    prompt: {en: "What makes the backlog well-formed and buildable?"}
+    guidance: {en: "User stories with acceptance criteria, appropriately sized, so a team could pull the top items into a sprint and deliver value — ordered by value and genuinely prioritised (not everything 'high')."}
+  - id: tied
+    prompt: {en: "Why tie every item to the vision?"}
+    guidance: {en: "So the backlog delivers the product direction — each item serves the vision and value — rather than being a grab-bag of ideas; the ordering reflects what most serves the goal."}
+rubric:
+  en:
+    - "Product backlog of user stories with acceptance criteria produced (well-formed, appropriately sized)"
+    - "Ordered by value and tied to the vision (explicit prioritisation; what-not/what-later)"
+    - "Buildable sprint by sprint (team could pull the top and deliver value); genuinely prioritised"
+    - "Top of the backlog shown and why those items are first (value/vision) explained; backlog committed"
+licence: CC-BY-SA-4.0

@@ -87,19 +87,13 @@ paths:
   title: IT Project and Product Management
   school: Digital Business and Creative
   entry: foundations
-  status: coming
-  weeks: 16
+  status: open
+  weeks: 24
   summary: Plan and deliver technology projects and products with a team.
-  planned:
-  - Projects, products and the lifecycle
-  - Requirements and user stories
-  - Agile and Scrum
-  - Kanban and flow
-  - Planning, estimating and risk
-  - Budgets and vendors
-  - Stakeholders and communication
-  - Product metrics and AI in delivery
   capstone: Run a 4-week simulated KFL delivery project with a team.
+  courses:
+  - computing-core
+  - it-project-product
 - id: web-development
   title: Web Development
   school: Computing and Software

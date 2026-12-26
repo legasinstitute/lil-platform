@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain agile's core values and principles (working product, collaboration, responding to
+    change, value early/feedback/adapt), contrast agile with plan-everything-up-front and why
+    agile fits uncertain work, and explain that the mindset matters more than the rituals —
+    explaining why a big up-front plan is risky for uncertain work and how agile reduces that
+    risk.
+deliverable:
+  en: >-
+    A committed explainer of agile values, principles and the agile mindset. Portfolio piece #4.
+questions:
+  - id: values
+    prompt: {en: "What are agile's core values?"}
+    guidance: {en: "Working product over exhaustive documentation, collaboration over rigid contracts, responding to change over a fixed plan, and individuals/interactions over process — with principles of delivering value early, getting feedback and adapting."}
+  - id: uncertain
+    prompt: {en: "Why does agile fit uncertain work?"}
+    guidance: {en: "When requirements are uncertain (as usual), a big up-front plan rests on guesses reality quickly invalidates; agile delivers in small increments, gets feedback and adapts — reducing the risk of building the wrong thing for months."}
+  - id: mindset
+    prompt: {en: "Why does the mindset matter more than the rituals?"}
+    guidance: {en: "A team can do all the ceremonies and miss the point (adaptability, value, feedback); agile is a mindset/philosophy, and the rituals only help if the mindset is there."}
+rubric:
+  en:
+    - "Agile values and principles explained (working product, collaboration, responding to change, value early/feedback/adapt)"
+    - "Agile contrasted with plan-everything-up-front; why it fits uncertain work"
+    - "That the mindset matters more than the rituals explained"
+    - "Why up-front planning is risky for uncertain work and how agile reduces it explained; explainer committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,5 @@
+id: w06-delivery
+title: {en: "W6 Running delivery (weeks 11-12)"}
+missions: [m1-running-sprints, m2-tracking-progress, m3-delivery-project]
+check: week-check.yaml
+module_proof: true

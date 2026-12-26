@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Stakeholders identified (everyone with interest or influence over the work)"
+  - "Each understood (interest, influence/power, what they need from you)"
+  - "Managed appropriately (proportionate; key ones aligned, informed, supportive)"
+  - "One high-influence stakeholder's needs and how to keep them aligned/supportive described; stakeholder map/plan committed"
+rubric:
+  - {criterion: "Stakeholders identified (everyone with interest or influence over the work)", weight: 25}
+  - {criterion: "Each understood (interest, influence/power, what they need from you)", weight: 25}
+  - {criterion: "Managed appropriately (proportionate; key ones aligned, informed, supportive)", weight: 25}
+  - {criterion: "One high-influence stakeholder's needs and how to keep them aligned/supportive described; stakeholder map/plan committed", weight: 25}

@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Product backlog", url: "https://www.atlassian.com/agile/scrum/backlogs", note: "Backlog."}
+  - {title: "Prioritisation frameworks", url: "https://www.atlassian.com/agile/product-management/prioritization", note: "Prioritising by value."}
+  - {title: "Saying no / focus", url: "https://www.svpg.com/product-prioritization/", note: "Deciding what not to do."}

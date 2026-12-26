@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Agile Manifesto", url: "https://agilemanifesto.org/", note: "Agile values."}
+  - {title: "Agile principles", url: "https://www.atlassian.com/agile/manifesto", note: "Agile mindset."}
+  - {title: "Agile vs waterfall", url: "https://www.atlassian.com/agile/project-management/project-management-intro", note: "Why agile."}

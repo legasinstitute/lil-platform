@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Product backlog of user stories with acceptance criteria produced (well-formed, appropriately sized)"
+  - "Ordered by value and tied to the vision (explicit prioritisation; what-not/what-later)"
+  - "Buildable sprint by sprint (team could pull the top and deliver value); genuinely prioritised"
+  - "Top of the backlog shown and why those items are first (value/vision) explained; backlog committed"
+rubric:
+  - {criterion: "Product backlog of user stories with acceptance criteria produced (well-formed, appropriately sized)", weight: 25}
+  - {criterion: "Ordered by value and tied to the vision (explicit prioritisation; what-not/what-later)", weight: 25}
+  - {criterion: "Buildable sprint by sprint (team could pull the top and deliver value); genuinely prioritised", weight: 25}
+  - {criterion: "Top of the backlog shown and why those items are first (value/vision) explained; backlog committed", weight: 25}

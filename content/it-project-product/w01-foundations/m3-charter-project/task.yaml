@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Frame a real KFL initiative with a charter/one-pager (goal, scope in/out, measurable
+    success, stakeholders, constraints) and state the way of working you'll use (e.g.
+    agile/Scrum), making it clear, aligned and realistic (someone could understand exactly
+    what's being done and what success is) — stating the goal and success criteria and showing
+    how the scope (in and out) serves that goal.
+deliverable:
+  en: >-
+    A committed framed initiative (charter/one-pager + way of working) grounding a real
+    project/product effort. Portfolio piece #3.
+questions:
+  - id: framed
+    prompt: {en: "What is a framed initiative?"}
+    guidance: {en: "A clear, agreed charter/one-pager (goal, scope in/out, measurable success, stakeholders, constraints) plus a stated way of working — how a real project/product effort starts, on solid ground."}
+  - id: aligned
+    prompt: {en: "What makes the framing good?"}
+    guidance: {en: "It's clear and aligned (someone could read it and understand exactly what's being done, for whom, and what success looks like) and realistic — not a vague intention."}
+  - id: grounds
+    prompt: {en: "Why does framing ground the whole effort?"}
+    guidance: {en: "Everything planned and run next (backlog, roadmap, sprints, delivery) serves the defined goal with agreed scope and success — the difference between managed delivery and drift."}
+rubric:
+  en:
+    - "Real KFL initiative framed with a charter/one-pager (goal, scope in/out, measurable success, stakeholders, constraints)"
+    - "Way of working stated (e.g. agile/Scrum)"
+    - "Clear, aligned and realistic (someone could understand exactly what's being done and what success is)"
+    - "Goal/success stated and how scope serves the goal shown; framed initiative committed"
+licence: CC-BY-SA-4.0
