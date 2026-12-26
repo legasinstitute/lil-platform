@@ -118,5 +118,6 @@ set_config('sessiontimeout', 4 * 24 * 3600);  // stay signed in to courses for 4
 set_config('authloginviaemail', 1);
 set_config('guestloginbutton', 0);
 set_config('registerauth', '');
+set_config('submissionreceipts', 0, 'assign');  // the page confirms a hand-in; an email for each one would use up the daily mail limit
 purge_caches(['theme' => false]);
 cli_writeln("LIL site home ready; $n courses step by step ($sequenced activities); moved $moved self enrolments; progress sent for $pushed enrolments");

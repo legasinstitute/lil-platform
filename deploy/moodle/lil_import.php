@@ -65,7 +65,7 @@ function lil_page(stdClass $course, int $section, array $a): string {
     return 'created';
 }
 
-/** Task step: an assignment. Checked tasks take a task code (graded at once by local_lil); evidence tasks take files or text. */
+/** Task step: an assignment. Checked tasks take a task code (graded at once by local_lil); evidence tasks take files or text and a tutor marks them in the Console. */
 function lil_task(stdClass $course, int $section, array $a): string {
     global $DB, $CFG;
     require_once($CFG->dirroot . '/mod/assign/locallib.php');

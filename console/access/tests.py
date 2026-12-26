@@ -932,33 +932,83 @@ class ConsoleGradingTests(TestCase):
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "not reachable")
 
-    def test_queue_lists_submissions(self):
-        from unittest import mock
+    WORK = {"id": 5, "student": "Ama K", "student_number": "LIL-1", "course": "online-safety", "course_title": "Online Safety", "module": "m1",
+            "title": "How passwords are stolen", "attempt": 1, "status": "submitted", "graded_by": "", "submitted_at": "2026-12-01T10:00:00+00:00",
+            "graded_at": None, "text": "I did <script>x</script> it", "files": [{"id": 7, "name": "a.pdf", "size": 10}], "feedback": "", "others": [],
+            "work": {"brief": "Find the weak ones", "deliverable": "A list", "questions": [{"ask": "Why?", "guidance": "Reuse"}], "rubric": ["All found"]}}
+
+    def _work(self, **over):
+        return mock.patch("access.portal_client.submission", return_value={**self.WORK, **over})
+
+    def test_queue_lists_work(self):
         self._login_with("learners.view")
-        subs = {"submissions": [{"id": 1, "student": "Ama K", "student_number": "LIL-1",
-                "course": "online-safety", "module": "m1", "deliverable_url": "https://x",
-                "notes": "did it", "status": "submitted"}]}
-        with mock.patch("access.portal_client.submissions", return_value=subs):
-            r = self.client.get("/grading/")
-        self.assertEqual(r.status_code, 200)
+        with mock.patch("access.portal_client.submissions", return_value={"total": 1, "submissions": [{**self.WORK, "files": 1}]}) as m:
+            r = self.client.get("/grading/?status=bogus&page=999999999999")
         self.assertContains(r, "Ama K")
+        self.assertEqual((m.call_args.kwargs["status"], m.call_args.kwargs["courses"], m.call_args.kwargs["offset"]), ("submitted", "", 0))
+
+    def test_detail_shows_the_work_and_the_rubric_safely(self):
+        self._login_with("learners.view")
+        with self._work():
+            r = self.client.get("/grading/5/")
+        for text in ("How passwords are stolen", "a.pdf", "Reuse", "All found", "&lt;script&gt;"):
+            self.assertContains(r, text)
+        self.assertNotContains(r, "<script>x")
+        self.assertNotContains(r, "Your mark")  # may look, may not mark
+
+    def test_a_tutor_for_one_course_sees_only_that_course(self):
+        u, p = make_person()
+        for perm in ("learners.view", "learners.edit"):
+            Grant.objects.create(person=p, permission=perm, scope_type="course", scope_id="networking")
+        self.client.force_login(u)
+        with mock.patch("access.portal_client.submissions", return_value={"total": 0, "submissions": []}) as m:
+            self.client.get("/grading/")
+        self.assertEqual(m.call_args.kwargs["courses"], "networking")
+        with self._work():
+            for r in (self.client.get("/grading/5/"), self.client.get("/grading/5/files/7/"), self.client.post("/grading/5/mark/", {"result": "passed"})):
+                self.assertEqual(r.status_code, 404)
+        with mock.patch("access.portal_client.learner", return_value={"found": True, "enrolments": [{"course": "online-safety"}]}):
+            self.assertEqual(self.client.get("/learners/LIL-1/").status_code, 404)
+        self.assertFalse(ChangeRecord.objects.exists())
+
+    def test_file_is_a_download_and_is_audited(self):
+        self._login_with("learners.view")
+        with self._work(), mock.patch("access.portal_client.submission_file", return_value=b"<html>"):
+            r = self.client.get("/grading/5/files/7/")
+            self.assertEqual(self.client.get("/grading/5/files/8/").status_code, 404)
+        self.assertIn("attachment", r["Content-Disposition"])
+        self.assertEqual((r["Content-Type"], b"".join(r.streaming_content)), ("application/octet-stream", b"<html>"))
+        self.assertIn("sandbox", r["Content-Security-Policy"])
+        self.assertTrue(AuditEntry.objects.filter(action="learners.work_file").exists())
 
     def test_grading_needs_learners_edit(self):
         self._login_with("learners.view")  # view only
-        self.assertEqual(self.client.post("/grading/5/", {"result": "passed"}).status_code, 404)
+        self.assertEqual(self.client.post("/grading/5/mark/", {"result": "passed"}).status_code, 404)
 
     def test_grade_emits_change(self):
         self._login_with("learners.edit")
-        r = self.client.post("/grading/5/", {"result": "passed", "notes": "good"})
+        with self._work():
+            r = self.client.post("/grading/5/mark/", {"result": "passed", "notes": "good"})
         self.assertEqual(r.status_code, 302)
-        cr = ChangeRecord.objects.filter(action="submission_grade", target="5").first()
-        self.assertIsNotNone(cr)
-        self.assertEqual(cr.after["result"], "passed")
+        self.assertEqual(ChangeRecord.objects.get(action="submission_grade", target="5").after["result"], "passed")
 
-    def test_grade_validates_result(self):
-        self._login_with("learners.edit")
-        self.client.post("/grading/5/", {"result": "bogus"})
-        self.assertFalse(ChangeRecord.objects.filter(action="submission_grade").exists())
+    def test_grade_validates_and_keeps_the_feedback(self):
+        self._login_with("learners.view", "learners.edit")
+        with self._work():
+            self.assertContains(self.client.post("/grading/5/mark/", {"result": "bogus", "notes": "typed text"}), "typed text", status_code=400)
+            self.assertContains(self.client.post("/grading/5/mark/", {"result": "revise"}), "what the learner should improve", status_code=400)
+            self.assertFalse(ChangeRecord.objects.filter(action="submission_grade").exists())
+            from access import portal_client
+            with self.settings(**HonestChangeTests.LIVE), mock.patch("access.portal_client.submission_grade", side_effect=portal_client.PortalRefused("already marked by Tom")):
+                r = self.client.post("/grading/5/mark/", {"result": "passed", "notes": "typed text"})
+        self.assertContains(r, "already marked by Tom", status_code=409)
+        self.assertContains(r, "typed text", status_code=409)
+
+    def test_unknown_work_is_a_plain_404(self):
+        from access import portal_client
+        self._login_with("learners.view")
+        with mock.patch("access.portal_client.submission", side_effect=portal_client.PortalRefused("not found")):
+            self.assertEqual(self.client.get("/grading/99/").status_code, 404)
 
     def test_tutor_role_includes_learners_edit(self):
         from access.models import Role

@@ -2,6 +2,7 @@ import hmac
 import json
 import logging
 import secrets
+from datetime import datetime, timezone as dt_timezone
 from urllib.parse import quote, urlencode
 
 from django.conf import settings
@@ -210,7 +211,8 @@ def course_detail(request, course_id):
     return render(request, "students/course.html", {"c": c, "e": e, "allowed": ok or e is not None, "why": why,
                                                     "lab_key": labkeys.lab_key(request.student),
                                                     "tutors": tutors_mod.for_course(course_id),
-                                                    "in_paths": catalogue.paths_for_course(course_id)})
+                                                    "in_paths": catalogue.paths_for_course(course_id),
+                                                    "handed_in": request.student.submissions.filter(course_id=course_id)[:100]})
 
 
 @onboarded_required
@@ -377,6 +379,9 @@ def my_data(request):
                      "completed": e.completed_at.isoformat() if e.completed_at else None} for e in s.enrolments.all()],
         "documents": [{"kind": d.kind, "title": d.title, "issuer": d.issuer, "year": d.year, "file": d.original_name,
                        "uploaded": d.uploaded_at.isoformat(), "verified": d.verified} for d in s.documents.all()],
+        "handed_in_work": [{"task": w.title or w.module_id, "course": w.course_id, "attempt": w.attempt, "handed_in": w.submitted_at.isoformat(),
+                            "write_up": w.notes, "files": [f["name"] for f in w.files], "result": w.status, "feedback": w.grade_notes}
+                           for w in s.submissions.all()],
     }
     audit(request, "data_exported", s)
     resp = HttpResponse(json.dumps(data, indent=2), content_type="application/json")
@@ -671,7 +676,7 @@ def _learner_card(s):
 def internal_console_overview(request):
     if not _internal_ok(request):
         raise Http404
-    from .models import Cohort, Event, Tutor
+    from .models import Cohort, Event, TaskSubmission, Tutor
     return JsonResponse({
         "learners": Student.objects.count(),
         "onboarded": Student.objects.filter(onboarded_at__isnull=False).count(),
@@ -681,6 +686,7 @@ def internal_console_overview(request):
         "cohorts": Cohort.objects.filter(active=True).count(),
         "tutors": Tutor.objects.filter(active=True).count(),
         "events_upcoming": Event.objects.filter(starts_at__gte=timezone.now(), cancelled_at__isnull=True).count(),
+        "to_mark": TaskSubmission.objects.filter(status="submitted").count(),
         "help_open": HelpThread.objects.exclude(status="closed").count(),
     })
 
@@ -696,6 +702,9 @@ def internal_console_learners(request):
     if q:
         qs = qs.filter(Q(student_number__icontains=q) | Q(first_name__icontains=q) | Q(last_name__icontains=q)
                        | Q(user__email__icontains=q))
+    courses = [c for c in (request.GET.get("courses") or "").split(",") if c]
+    if courses:  # the viewer only covers these courses
+        qs = qs.filter(pk__in=Enrolment.objects.filter(course_id__in=courses).values("student_id"))
     total = qs.count()
     rows = [_learner_card(s) for s in qs[offset:offset + limit]]
     return JsonResponse({"total": total, "limit": limit, "offset": offset, "learners": rows})
@@ -1110,40 +1119,114 @@ def internal_console_analytics(request):
     })
 
 
-# --- Hands-on task submissions: learner submits, tutor grades via the Console (ADR 0004) ---
-@onboarded_required
-def submit_task(request, course_id, module_id):
-    if not catalogue.by_id(course_id):
+# --- Handed-in work: Moodle reports it, a tutor marks it in the Console, the mark goes back to Moodle (ADR 0004) ---
+WORK_FILE_LIMIT = 11 * 1024 * 1024
+
+
+def _tell_learner(sub):
+    """One email for each decision."""
+    from . import outbox
+    name, passed = sub.title.removeprefix("Task: ") or sub.module_id, sub.status == "passed"
+    course = (catalogue.by_id(sub.course_id) or {}).get("title", sub.course_id)
+    body = (f"Hello {sub.student.display_name},\n\n"
+            + (f"Your work for \"{name}\" ({course}) passed.\n" if passed else
+               f"Your work for \"{name}\" ({course}) needs some more work before it passes. You can improve it and hand it in again.\n")
+            + (f"\nWhat your tutor wrote:\n\n{sub.grade_notes}\n" if sub.grade_notes else "")
+            + f"\nOpen the course: {settings.PORTAL_URL}/courses/{sub.course_id}/\n\nLegas Institute of Learning")
+    outbox.queue(f"work:{sub.pk}:{sub.status}", f"LIL: {'Passed' if passed else 'More work needed'}: {name}", body, [sub.student.user.email])
+
+
+@csrf_exempt
+@require_POST
+def internal_work(request):
+    """Moodle reports one attempt at an evidence task: handed in, changed, or marked in Moodle itself."""
+    if not _internal_ok(request):
         raise Http404
-    existing = request.student.submissions.filter(course_id=course_id, module_id=module_id).first()
-    if request.method == "POST":
-        from .models import TaskSubmission
-        answers = {k[2:]: v for k, v in request.POST.items() if k.startswith("a_")}
-        TaskSubmission.objects.create(
-            student=request.student, course_id=course_id, module_id=module_id,
-            deliverable_url=request.POST.get("deliverable_url", "").strip(),
-            notes=request.POST.get("notes", "").strip(), answers=answers)
-        messages.success(request, "Submitted for review. Your tutor will grade it.")
-        return redirect("course_detail", course_id=course_id)
-    return render(request, "students/submit_task.html",
-                  {"course_id": course_id, "module_id": module_id, "existing": existing})
+    from .models import TaskSubmission
+    b = _json_or_empty(request.body)
+    moodle_id = _pk(b.get("submission"))
+    if not moodle_id or not _text(b, "task"):
+        return _refuse("submission and task are required")
+    s = Student.objects.filter(user__email__iexact=_text(b, "email")).first()
+    if not s:
+        return JsonResponse({"ok": True, "known": False})  # not a learner here (an administrator trying a task)
+    try:
+        at = datetime.fromtimestamp(int(b.get("at") or 0), tz=dt_timezone.utc) if b.get("at") else timezone.now()
+    except (TypeError, ValueError, OverflowError, OSError):
+        at = timezone.now()
+    files = [{"id": _pk(f.get("id")), "name": str(f.get("name") or "file")[:255], "size": _pk(f.get("size"))}
+             for f in (b.get("files") if isinstance(b.get("files"), list) else [])[:20] if isinstance(f, dict)]
+    result, feedback = _text(b, "result"), _text(b, "feedback")
+    with transaction.atomic():
+        sub = TaskSubmission.objects.select_for_update().filter(moodle_id=moodle_id).first() or TaskSubmission(moodle_id=moodle_id)
+        sub.student, sub.course_id, sub.module_id = s, _text(b, "course")[:60], _text(b, "task")[:160]
+        sub.title, sub.attempt = _text(b, "title")[:255], min(max(_pk(b.get("attempt")), 1), 30000)
+        sub.notes, sub.files, sub.submitted_at = _text(b, "text")[:50000], files, at
+        marked_here = sub.status == result
+        if result in ("passed", "revise") and not marked_here:
+            sub.status, sub.grade_notes, sub.graded_by, sub.graded_at = result, feedback, "Moodle", timezone.now()
+        sub.save()
+    if result in ("passed", "revise") and not marked_here:
+        _tell_learner(sub)
+    return JsonResponse({"ok": True, "known": True, "id": sub.pk, "status": sub.status})
+
+
+def _work_row(sub):
+    return {"id": sub.pk, "student": sub.student.display_name, "student_number": sub.student.student_number,
+            "course": sub.course_id, "course_title": (catalogue.by_id(sub.course_id) or {}).get("title", sub.course_id),
+            "module": sub.module_id, "title": sub.title.removeprefix("Task: ") or sub.module_id, "attempt": sub.attempt,
+            "files": len(sub.files), "status": sub.status, "graded_by": sub.graded_by, "submitted_at": sub.submitted_at.isoformat(),
+            "graded_at": sub.graded_at.isoformat() if sub.graded_at else None}
 
 
 @require_GET
 def internal_console_submissions(request):
+    """The list a tutor works through: what waits longest comes first; marked work, newest first."""
     if not _internal_ok(request):
         raise Http404
     from .models import TaskSubmission
     qs = TaskSubmission.objects.select_related("student", "student__user")
-    status = request.GET.get("status")
+    status, courses = request.GET.get("status"), [c for c in (request.GET.get("courses") or "").split(",") if c]
     if status:
         qs = qs.filter(status=status)
-    rows = [{"id": s.pk, "student": s.student.display_name, "student_number": s.student.student_number,
-             "course": s.course_id, "module": s.module_id, "deliverable_url": s.deliverable_url,
-             "notes": s.notes, "answers": s.answers, "status": s.status, "grade_notes": s.grade_notes,
-             "graded_by": s.graded_by, "submitted_at": s.submitted_at.isoformat()}
-            for s in qs[:200]]
-    return JsonResponse({"submissions": rows})
+    if courses:
+        qs = qs.filter(course_id__in=courses)
+    qs = qs.order_by("submitted_at" if status == "submitted" else "-submitted_at", "pk")
+    limit, offset = _int_param(request, "limit", 50, lo=1, hi=200), _int_param(request, "offset", 0)
+    return JsonResponse({"total": qs.count(), "submissions": [_work_row(s) for s in qs[offset:offset + limit]]})
+
+
+def _submission_or_404(request):
+    from .models import TaskSubmission
+    return get_object_or_404(TaskSubmission.objects.select_related("student", "student__user"), pk=_pk(request.GET.get("id")))
+
+
+@require_GET
+def internal_console_submission(request):
+    if not _internal_ok(request):
+        raise Http404
+    from .models import TaskSubmission
+    sub = _submission_or_404(request)
+    earlier = TaskSubmission.objects.filter(student=sub.student, module_id=sub.module_id).exclude(pk=sub.pk).order_by("-attempt")
+    return JsonResponse({**_work_row(sub), "text": sub.notes, "files": sub.files, "feedback": sub.grade_notes,
+                         "work": catalogue.work(sub.module_id),
+                         "others": [{**_work_row(o), "feedback": o.grade_notes} for o in earlier[:10]]})
+
+
+@require_GET
+def internal_console_submission_file(request):
+    if not _internal_ok(request):
+        raise Http404
+    from . import moodle
+    sub, fid = _submission_or_404(request), _pk(request.GET.get("file"))
+    f = next((f for f in sub.files if f["id"] == fid), None)
+    if not f or not sub.moodle_id:
+        raise Http404
+    try:
+        data = moodle.work_file(sub.moodle_id, fid, WORK_FILE_LIMIT)
+    except moodle.WorkRefused as exc:
+        return _refuse(exc, 409)
+    return HttpResponse(data, content_type="application/octet-stream")
 
 
 @csrf_exempt
@@ -1151,18 +1234,27 @@ def internal_console_submissions(request):
 def internal_console_submission_grade(request):
     if not _internal_ok(request):
         raise Http404
+    from . import moodle
     from .models import TaskSubmission
     b = _json_or_empty(request.body)
-    s = TaskSubmission.objects.filter(pk=_pk(b.get("id"))).first()
-    if not s:
-        return JsonResponse({"ok": False, "error": "no such submission"}, status=404)
-    result = b.get("result")
+    result, feedback = b.get("result"), _text(b, "notes")[:10000]
     if result not in ("passed", "revise"):
-        return JsonResponse({"ok": False, "error": "result must be passed or revise"}, status=400)
-    s.status = result
-    s.grade_notes = b.get("notes", "")
-    s.graded_by = b.get("by", "console")
-    s.graded_at = timezone.now()
-    s.save(update_fields=["status", "grade_notes", "graded_by", "graded_at"])
-    AuditEvent.objects.create(actor=s.graded_by, action=f"task_{result}", student=s.student)
+        return _refuse("Pick Pass or More work needed.")
+    if result == "revise" and not feedback:
+        return _refuse("Write what the learner should improve.")
+    with transaction.atomic():
+        s = TaskSubmission.objects.select_for_update().filter(pk=_pk(b.get("id"))).first()
+        if not s:
+            return _refuse("There is no such work.", 404)
+        if s.status != "submitted":
+            return _refuse(f"This work was already marked by {s.graded_by or 'someone else'}.", 409)
+        if s.moodle_id:
+            try:
+                moodle.grade_work(s.moodle_id, result, feedback)
+            except moodle.WorkRefused as exc:
+                return _refuse(exc, 409)
+        s.status, s.grade_notes, s.graded_by, s.graded_at = result, feedback, _text(b, "by", "console")[:254], timezone.now()
+        s.save(update_fields=["status", "grade_notes", "graded_by", "graded_at"])
+    AuditEvent.objects.create(actor=s.graded_by[:150], action=f"task_{result}", student=s.student)
+    _tell_learner(s)
     return JsonResponse({"ok": True, "id": s.pk, "status": s.status})

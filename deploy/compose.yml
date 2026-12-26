@@ -141,6 +141,8 @@ services:
       MAIL_PER_RUN: ${MAIL_PER_RUN:-20}
       MOODLE_WS_URL: ${MOODLE_WS_URL:-https://learn.legasinstitute.com}
       MOODLE_WS_TOKEN: ${MOODLE_WS_TOKEN:-}
+      MOODLE_INTERNAL_URL: http://moodle
+      MOODLE_WWWROOT: ${MOODLE_WWWROOT:?required}
       PORTAL_INSECURE: ${PORTAL_INSECURE:-0}
     depends_on:
       postgres: {condition: service_healthy}

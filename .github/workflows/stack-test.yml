@@ -155,6 +155,9 @@ jobs:
           loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/logout.php?return=https%3A%2F%2Fevil.example%2F"); echo "logout with a foreign return -> $loc"; echo "$loc" | grep -q "^https://my.legasinstitute.com/"
           loc=$(curl -s -o /dev/null -w '%{redirect_url}' "http://localhost:8080/lil/logout.php?return=https%3A%2F%2Fid.legasinstitute.com%2Fflows%2F-%2Fdefault%2Finvalidation%2F"); echo "$loc" | grep -q "^https://id.legasinstitute.com/flows/"
           for p in enrol.php start.php; do code=$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080/lil/$p?course=it-support"); echo "$p $code"; test "$code" = "303" -o "$code" = "302"; done
+      - name: Marking end to end (hand in, read, ask for more, pass)
+        working-directory: deploy
+        run: bash ../tests/e2e/marking.sh
       - name: Logs on failure
         if: failure()
         working-directory: deploy

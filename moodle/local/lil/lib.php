@@ -109,3 +109,73 @@ function local_lil_task_verify(string $email, string $task, string $code): ?arra
     $data = $raw ? json_decode($raw, true) : null;
     return is_array($data) ? $data : null;
 }
+
+/** One piece of handed-in evidence for the portal: who, which task, the write-up as plain text, and the list of files. */
+function local_lil_work_item(int $submissionid): ?array {
+    global $DB, $CFG;
+    require_once($CFG->dirroot . '/mod/assign/locallib.php');
+    $sub = $DB->get_record('assign_submission', ['id' => $submissionid]);
+    if (!$sub || $sub->status !== ASSIGN_SUBMISSION_STATUS_SUBMITTED) {
+        return null;
+    }
+    $cm = get_coursemodule_from_instance('assign', $sub->assignment, 0, false, IGNORE_MISSING);
+    $user = $DB->get_record('user', ['id' => $sub->userid, 'deleted' => 0]);
+    if (!$cm || !$user) {
+        return null;
+    }
+    $online = $DB->get_record('assignsubmission_onlinetext', ['submission' => $sub->id]);
+    $text = $online ? html_to_text(format_text($online->onlinetext, $online->onlineformat, ['context' => context_module::instance($cm->id)]), 0) : '';
+    $files = [];
+    $stored = get_file_storage()->get_area_files(context_module::instance($cm->id)->id, 'assignsubmission_file', 'submission_files', $sub->id, 'filename', false);
+    foreach ($stored as $f) {
+        $files[] = ['id' => (int) $f->get_id(), 'name' => $f->get_filename(), 'size' => (int) $f->get_filesize()];
+    }
+    $grade = $DB->get_record('assign_grades', ['assignment' => $sub->assignment, 'userid' => $sub->userid, 'attemptnumber' => $sub->attemptnumber]);
+    $result = '';
+    $feedback = '';
+    if ($grade && $grade->grade !== null && $grade->grade >= 0) {
+        $result = $grade->grade >= 50 ? 'passed' : 'revise';
+        $feedback = html_to_text((string) $DB->get_field('assignfeedback_comments', 'commenttext', ['grade' => $grade->id]), 0);
+    }
+    return ['email' => $user->email, 'course' => get_course($cm->course)->shortname, 'task' => (string) $cm->idnumber, 'title' => $cm->name,
+        'submission' => (int) $sub->id, 'attempt' => (int) $sub->attemptnumber + 1, 'at' => (int) $sub->timemodified,
+        'text' => core_text::substr(trim($text), 0, 50000), 'files' => $files, 'result' => $result, 'feedback' => trim($feedback)];
+}
+
+/** Send one piece of work to the portal. True when the portal has it, or has no such learner (nothing to try again for). */
+function local_lil_push_work(array $item): bool {
+    $base = getenv('PORTAL_INTERNAL_URL') ?: 'http://portal:8000';
+    $key = getenv('PORTAL_INTERNAL_KEY') ?: '';
+    if ($key === '') {
+        return true; // Not linked to a portal.
+    }
+    $ctx = stream_context_create(['http' => ['method' => 'POST', 'timeout' => 10, 'ignore_errors' => true,
+        'header' => "X-LIL-Key: {$key}\r\nContent-Type: application/json\r\n", 'content' => json_encode($item, JSON_INVALID_UTF8_SUBSTITUTE)]]);
+    $raw = @file_get_contents($base . '/internal/work', false, $ctx);
+    $data = $raw ? json_decode($raw, true) : null;
+    return is_array($data) && array_key_exists('ok', $data);
+}
+
+/** Record a tutor's decision on a piece of work. Returns '' when done, or the reason it was refused. */
+function local_lil_grade_work(int $submissionid, string $result, string $feedback): string {
+    global $DB, $CFG;
+    require_once($CFG->dirroot . '/mod/assign/locallib.php');
+    $sub = $DB->get_record('assign_submission', ['id' => $submissionid]);
+    $cm = $sub ? get_coursemodule_from_instance('assign', $sub->assignment, 0, false, IGNORE_MISSING) : null;
+    if (!$cm || substr((string) $cm->idnumber, -5) !== '-task') {
+        return 'This work is no longer in Moodle.';
+    }
+    if (!$sub->latest) {
+        return 'The learner has started a newer attempt. Mark that one.';
+    }
+    if ($sub->status !== ASSIGN_SUBMISSION_STATUS_SUBMITTED) {
+        return 'The learner took this work back to change it.';
+    }
+    $assign = new assign(context_module::instance($cm->id), $cm, get_course($cm->course));
+    $want = $result === 'passed' ? 100 : 0;
+    \core\session\manager::set_user(get_admin());
+    $assign->save_grade($sub->userid, (object) ['grade' => $want, 'attemptnumber' => (int) $sub->attemptnumber,
+        'assignfeedbackcomments_editor' => ['text' => $feedback, 'format' => FORMAT_PLAIN]]);
+    $grade = $DB->get_field('assign_grades', 'grade', ['assignment' => $sub->assignment, 'userid' => $sub->userid, 'attemptnumber' => $sub->attemptnumber]);
+    return $grade !== false && (int) $grade === $want ? '' : 'Moodle did not store the mark.';
+}

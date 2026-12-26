@@ -119,6 +119,8 @@ EMAIL_HOST_PASSWORD = env("SMTP_KEY", "")
 EMAIL_PORT = int(env("SMTP_PORT", "587"))
 EMAIL_USE_TLS = env("SMTP_USE_TLS", "1") == "1"
 EMAIL_TIMEOUT = 15
+MOODLE_INTERNAL_URL = env("MOODLE_INTERNAL_URL", "")  # http://moodle inside Docker: files and marks of handed-in work
+MOODLE_WWWROOT = env("MOODLE_WWWROOT", "https://learn.legasinstitute.com")
 MAIL_PER_RUN = int(env("MAIL_PER_RUN", "20"))         # queued emails sent each minute
 MAIL_DAILY_LIMIT = int(env("MAIL_DAILY_LIMIT", "200"))  # the free Brevo plan allows 300 a day; sign-in mail needs the rest
 DEFAULT_FROM_EMAIL = env("MAIL_FROM", "noreply@legasinstitute.com")

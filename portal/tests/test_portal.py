@@ -1044,56 +1044,104 @@ class ConsoleAnalyticsTests(TestCase):
 
 
 @override_settings(FILE_KEY=KEY)
-class TaskSubmissionTests(TestCase):
+class HandedInWorkTests(TestCase):
     H = {"HTTP_X_LIL_KEY": "test-internal"}
+    TASK = "online-safety-w01-accounts-m1-how-passwords-are-stolen-task"
 
-    def test_learner_submits(self):
-        from students.models import TaskSubmission
-        u, s = make_user()
+    def _post(self, path, **body):
+        return self.client.post("/internal/" + path, json.dumps(body), content_type="application/json", **self.H)
+
+    def _hand_in(self, **over):
+        body = {"email": "ama@example.test", "course": "online-safety", "task": self.TASK, "title": "Task: Passwords", "submission": 41, "attempt": 1,
+                "at": 1767000000, "text": "I <b>changed</b> all my passwords.", "files": [{"id": 7, "name": "notes.pdf", "size": 1200}], "result": "", "feedback": ""}
+        return self._post("work", **{**body, **over})
+
+    def _row(self, **q):
+        return self.client.get("/internal/console/submissions", q, **self.H).json()
+
+    def test_only_with_the_key(self):
+        for p in ("console/submissions", "console/submission?id=1", "console/submission/file?id=1&file=1"):
+            self.assertEqual(self.client.get("/internal/" + p).status_code, 404)
+        self.assertEqual(self.client.post("/internal/work", "{}", content_type="application/json").status_code, 404)
+
+    def test_hand_in_mark_and_hand_in_again(self):
+        from unittest import mock
+
+        from django.core import mail
+        u, s = make_user("ama@example.test")
+        Enrolment.objects.create(student=s, course_id="online-safety")
+        self.assertEqual(self._hand_in().json()["status"], "submitted")
+        self._hand_in(text="A better write-up")  # changed before marking: still one row
+        self.assertEqual(self._row(status="submitted")["total"], 1)
+        sid = self._row()["submissions"][0]["id"]
+        d = self.client.get(f"/internal/console/submission?id={sid}", **self.H).json()
+        self.assertEqual((d["text"], d["files"][0]["name"]), ("A better write-up", "notes.pdf"))
+        self.assertEqual(self._post("console/submission/grade", id=sid, result="revise", notes="").status_code, 400)
+        with mock.patch("students.moodle.grade_work") as g:
+            self.assertEqual(self._post("console/submission/grade", id=sid, result="revise", notes="Add a <i>screenshot</i>", by="t@x.test").status_code, 200)
+            self.assertEqual(self._post("console/submission/grade", id=sid, result="passed", by="other@x.test").status_code, 409)
+        g.assert_called_once_with(41, "revise", "Add a <i>screenshot</i>")
+        self._hand_in(result="revise", feedback="Add a <i>screenshot</i>")  # Moodle reports the same mark back: nothing changes
+        call_command("send_outbox")
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("screenshot", mail.outbox[0].body)
+        self._hand_in(submission=42, attempt=2)
+        self.assertEqual(self._row(status="submitted")["submissions"][0]["attempt"], 2)
         self.client.force_login(u)
-        r = self.client.post("/courses/online-safety/m1-intro/submit/",
-                             {"deliverable_url": "https://github.com/me/work", "notes": "did it"})
-        self.assertEqual(r.status_code, 302)
-        sub = TaskSubmission.objects.get(student=s, course_id="online-safety")
-        self.assertEqual(sub.module_id, "m1-intro")
-        self.assertEqual(sub.status, "submitted")
+        r = self.client.get("/courses/online-safety/")
+        self.assertContains(r, "More work needed")
+        self.assertContains(r, "Waiting for a tutor")
+        self.assertNotContains(r, "<i>screenshot")
+        self.assertIn("handed_in_work", self.client.get("/me/data/").json())
 
-    def test_submit_requires_login(self):
-        self.assertEqual(self.client.post("/courses/online-safety/m1/submit/",
-                         {"deliverable_url": "https://x"}).status_code, 302)  # -> login
+    def test_when_moodle_refuses_nothing_is_marked(self):
+        from unittest import mock
 
-    def test_console_key_required(self):
-        self.assertEqual(self.client.get("/internal/console/submissions").status_code, 404)
+        from students.moodle import WorkRefused
+        from students.models import OutboxEmail, TaskSubmission
+        make_user("ama@example.test")
+        sid = self._hand_in().json()["id"]
+        with mock.patch("students.moodle.grade_work", side_effect=WorkRefused("The learner has started a newer attempt.")):
+            r = self._post("console/submission/grade", id=sid, result="passed")
+        self.assertEqual((r.status_code, "newer attempt" in r.json()["error"]), (409, True))
+        self.assertEqual(TaskSubmission.objects.get(pk=sid).status, "submitted")
+        self.assertFalse(OutboxEmail.objects.exists())
 
-    def test_console_list_filter(self):
-        from students.models import TaskSubmission
-        u, s = make_user()
-        TaskSubmission.objects.create(student=s, course_id="c", module_id="m", status="submitted")
-        TaskSubmission.objects.create(student=s, course_id="c", module_id="m2", status="passed")
-        all_ = self.client.get("/internal/console/submissions", **self.H).json()["submissions"]
-        self.assertEqual(len(all_), 2)
-        subm = self.client.get("/internal/console/submissions?status=submitted", **self.H).json()["submissions"]
-        self.assertEqual(len(subm), 1)
+    def test_marked_in_moodle_reaches_the_portal(self):
+        make_user("ama@example.test")
+        self._hand_in()
+        self.assertEqual(self._hand_in(result="passed", feedback="Good").json()["status"], "passed")
+        self.assertEqual(self._row(status="submitted")["total"], 0)
 
-    def test_grade_pass(self):
-        from students.models import TaskSubmission
-        u, s = make_user()
-        sub = TaskSubmission.objects.create(student=s, course_id="c", module_id="m", status="submitted")
-        r = self.client.post("/internal/console/submission/grade",
-                             json.dumps({"id": sub.pk, "result": "passed", "by": "tutor@x", "notes": "good"}),
-                             content_type="application/json", **self.H)
-        self.assertEqual(r.status_code, 200)
-        sub.refresh_from_db()
-        self.assertEqual(sub.status, "passed")
-        self.assertEqual(sub.graded_by, "tutor@x")
+    def test_file_comes_from_moodle_and_only_if_it_belongs_to_the_work(self):
+        from unittest import mock
+        make_user("ama@example.test")
+        sid = self._hand_in().json()["id"]
+        with mock.patch("students.moodle.work_file", return_value=b"%PDF") as f:
+            self.assertEqual(self.client.get(f"/internal/console/submission/file?id={sid}&file=7", **self.H).content, b"%PDF")
+            self.assertEqual(self.client.get(f"/internal/console/submission/file?id={sid}&file=8", **self.H).status_code, 404)
+        self.assertEqual(f.call_count, 1)
 
-    def test_grade_validates_result(self):
-        from students.models import TaskSubmission
-        u, s = make_user()
-        sub = TaskSubmission.objects.create(student=s, course_id="c", module_id="m")
-        self.assertEqual(self.client.post("/internal/console/submission/grade",
-                         json.dumps({"id": sub.pk, "result": "bogus"}),
-                         content_type="application/json", **self.H).status_code, 400)
+    def test_bad_reports_never_break(self):
+        make_user("ama@example.test")
+        self.assertEqual(self._hand_in(email="nobody@x.test").json(), {"ok": True, "known": False})
+        for bad in ({"submission": "x"}, {"task": ""}):
+            self.assertEqual(self._hand_in(**bad).status_code, 400)
+        for odd in ({"at": "soon"}, {"at": 10 ** 20}, {"files": "x"}, {"files": [1, {"id": None}]}, {"attempt": -5}, {"text": None}):
+            self.assertEqual(self._hand_in(**odd).status_code, 200, odd)
+
+    def test_course_filter(self):
+        make_user("ama@example.test")
+        self._hand_in()
+        self._hand_in(submission=50, course="networking")
+        self.assertEqual(self._row(courses="networking")["total"], 1)
+        self.assertEqual(self._row(courses="networking,online-safety")["total"], 2)
+
+    @override_settings(MOODLE_INTERNAL_URL="", INTERNAL_KEY="test-internal")
+    def test_not_linked_says_so(self):
+        make_user("ama@example.test")
+        sid = self._hand_in().json()["id"]
+        self.assertIn("not linked", self._post("console/submission/grade", id=sid, result="passed").json()["error"])
 
 
 @override_settings(FILE_KEY=KEY)
@@ -1171,7 +1219,7 @@ class ConsoleWriteSafetyTests(TestCase):
             r = self._post("event/save", **{**self.EVENT, **bad})
             self.assertIn(r.status_code, (400, 404), bad)
             self.assertTrue(r.json()["error"], bad)
-        for path in ("event/cancel", "event/broadcast", "announcement/broadcast", "tutor/unassign", "submission/grade"):
+        for path in ("event/cancel", "event/broadcast", "announcement/broadcast", "tutor/unassign"):
             self.assertEqual(self._post(path, id="abc").status_code, 404, path)
         self.assertEqual(self._post("tutor/save", name="T", email="not-an-email").status_code, 400)
 

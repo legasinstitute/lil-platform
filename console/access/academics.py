@@ -57,3 +57,8 @@ def courses():
             if c not in seen:
                 seen.append(c)
     return seen
+
+
+def path_courses(pid):
+    """The course ids of one path, in order."""
+    return list((path_by_id(pid) or {}).get("courses", []))

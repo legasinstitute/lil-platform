@@ -76,14 +76,36 @@ def task_for(md):
     return None
 
 
-def task_intro(check):
+def work_for(mission):
+    """The graded brief of a Mission (task.yaml), in English, or None. `guidance` is for tutors only."""
+    if not (mission / "task.yaml").is_file():
+        return None
+    t = _y(mission / "task.yaml")
+    return {"brief": _title(t.get("brief")), "deliverable": _title(t.get("deliverable")),
+            "questions": [{"ask": _title(q.get("prompt")), "guidance": _title(q.get("guidance"))} for q in t.get("questions") or []],
+            "rubric": list((t.get("rubric") or {}).get("en") or [])}
+
+
+def brief_md(work, marked=True):
+    """The part of the brief that learners see. A tutor marks evidence tasks; lil-check marks the others."""
+    make, ready = ("Hand in", "A tutor checks that") if marked else ("Make", "Your work is ready when")
+    ask = "\n".join(f"{i}. {q['ask']}" for i, q in enumerate(work["questions"], 1))
+    must = "\n".join(f"- {r}" for r in work["rubric"])
+    return (f"**Your task**\n\n{work['brief']}\n\n**{make}**\n\n{work['deliverable']}\n\n"
+            f"**{'Answer these in your write-up' if marked else 'Be ready to explain'}**\n\n{ask}\n\n**{ready}**\n\n{must}")
+
+
+def task_intro(check, work=None):
     if check:
-        return (f"Do this Mission's lab on your computer, then run:\n\n    lil-check {check}\n\n"
+        return (f"{brief_md(work, False)}\n\n**Show that it works**\n\n" if work else "") + (f"Do this Mission's lab on your computer, then run:\n\n    lil-check {check}\n\n"
                 "When the lab passes, lil-check prints your **task code** (TASK-XXXXX-XXXXX). Paste it below and submit. "
                 "The code is checked straight away and opens the questions about your work.\n\n"
                 "No task code yet? Save your lab key once: `lil-check login YOUR-LAB-KEY` (the key is on your course page in your LIL account).")
-    return ("Upload your evidence for this Mission's lab (files or a short write-up), then submit. "
-            "Submitting opens the questions; a tutor reviews your evidence.")
+    how = ("**How to hand in**\n\nAdd your files (up to 5, 10 MB each) and your write-up, then submit. For a repository, paste its link in "
+           "the write-up. Submitting opens the next step at once. A tutor marks your work: you get an email, and the feedback is on this "
+           "page. If it needs more work, improve it and submit again here, as often as you need.\n\n"
+           "Remove passwords, keys and other people's personal details before you hand in.")
+    return f"{brief_md(work)}\n\n{how}" if work else how
 
 
 def bundle(course_dir, errors):
@@ -105,9 +127,9 @@ def bundle(course_dir, errors):
             acts.append({"kind": "page", "idnumber": f"{cid}-{week.name}-{mid}", "name": title,
                          "markdown": with_explainer(body(md), course_dir.name, f"{week.name}-{mid}")})
             if (m / "lab.yaml").is_file() and not mid.startswith("m0"):
-                chk = task_for(md)
+                chk, work = task_for(md), work_for(m)
                 acts.append({"kind": "task", "idnumber": f"{cid}-{week.name}-{mid}-task", "name": f"Task: {title}",
-                             "check": chk, "intro": task_intro(chk)})
+                             "check": chk, "intro": task_intro(chk, work), "work": work})
             ck = m / "check.yaml"
             if ck.is_file():
                 qs = _y(ck).get("questions") or []

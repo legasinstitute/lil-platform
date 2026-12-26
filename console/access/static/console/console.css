@@ -67,3 +67,9 @@ progress::-webkit-progress-bar{background:var(--sand-2)}progress::-webkit-progre
 .top .wrap{padding-top:.6rem;padding-bottom:.6rem}.top nav{order:3;flex:1 0 100%}.top nav a{padding:.3rem 0}.who{margin-left:auto}
 table.data{display:block;overflow-x:auto}.grid,.cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,10.5rem),1fr))}
 }
+.marking{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:2rem;align-items:start}
+.marking aside{background:var(--teal-soft);border-radius:var(--radius);padding:.2rem 1.2rem 1rem}
+.marking .meta{color:inherit;opacity:.8}
+.writeup{overflow-wrap:anywhere;max-width:70ch}
+@media (max-width:800px){.marking{grid-template-columns:minmax(0,1fr)}}
+.top .wrap{padding-top:.6rem;padding-bottom:.6rem}
