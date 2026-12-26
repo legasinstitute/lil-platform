@@ -1,0 +1,10 @@
+name: tmp-net
+on: {push: {branches: [tmp/net-labs]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends dnsmasq-base busybox wireguard-tools traceroute tcpdump haproxy frr netcat-openbsd bind9-dnsutils >/dev/null && sudo bash tmp_net/ci.sh

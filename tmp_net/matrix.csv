@@ -1,0 +1,7 @@
+from,to,proto,port,reason,owner
+staff,servers,tcp,443,Staff use the order system,Applications
+warehouse,servers,tcp,443,Scanners post deliveries,Logistics
+finance,servers,tcp,443,Finance use the order system,Applications
+finance,servers,tcp,5432,Finance reporting reads the database,Finance
+mgmt,servers,tcp,22,Administration,Infrastructure
+mgmt,finance,tcp,22,Administration,Infrastructure

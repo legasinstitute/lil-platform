@@ -1,0 +1,29 @@
+{"subnets": {
+   "public-a":  {"cidr": "10.30.0.0/24",  "routes": "public",  "acl": "open"},
+   "app-a":     {"cidr": "10.30.10.0/24", "routes": "private", "acl": "open"},
+   "data-a":    {"cidr": "10.30.20.0/24", "routes": "local",   "acl": "data"}},
+ "route_tables": {
+   "public":  {"10.30.0.0/16": "local", "0.0.0.0/0": "internet"},
+   "private": {"10.30.0.0/16": "local", "0.0.0.0/0": "nat"},
+   "local":   {"10.30.0.0/16": "local"}},
+ "acls": {
+   "open": {"in":  [{"n": 100, "cidr": "0.0.0.0/0", "ports": [0, 65535], "allow": true}],
+            "out": [{"n": 100, "cidr": "0.0.0.0/0", "ports": [0, 65535], "allow": true}]},
+   "data": {"in":  [{"n": 100, "cidr": "10.30.10.0/24", "ports": [5432, 5432], "allow": true}],
+            "out": [{"n": 100, "cidr": "10.30.10.0/24", "ports": [1024, 65535], "allow": true}]}},
+ "groups": {
+   "lb":  {"in": [{"from": "0.0.0.0/0", "ports": [443, 443]}], "out": [{"from": "app", "ports": [8080, 8080]}]},
+   "app": {"in": [{"from": "lb",  "ports": [8080, 8080]}],     "out": [{"from": "db", "ports": [5432, 5432]}, {"from": "0.0.0.0/0", "ports": [443, 443]}]},
+   "db":  {"in": [{"from": "app", "ports": [5432, 5432]}],     "out": []}},
+ "hosts": {
+   "lb1":  {"ip": "10.30.0.10",  "groups": ["lb"], "public": true},
+   "app1": {"ip": "10.30.10.10", "groups": ["app"]},
+   "db1":  {"ip": "10.30.20.10", "groups": ["db"]}},
+ "tests": [
+   {"from": "41.223.0.9", "to": "lb1",  "port": 443,  "want": "open"},
+   {"from": "41.223.0.9", "to": "app1", "port": 8080, "want": "blocked"},
+   {"from": "lb1",        "to": "app1", "port": 8080, "want": "open"},
+   {"from": "app1",       "to": "db1",  "port": 5432, "want": "open"},
+   {"from": "lb1",        "to": "db1",  "port": 5432, "want": "blocked"},
+   {"from": "app1",       "to": "151.101.1.1", "port": 443, "want": "open"},
+   {"from": "db1",        "to": "151.101.1.1", "port": 443, "want": "blocked"}]}
