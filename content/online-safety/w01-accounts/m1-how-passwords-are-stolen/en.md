@@ -47,7 +47,7 @@ Ibrahim checks his own accounts:
 
 1. He enters his work email on Have I Been Pwned. It appears in two old breaches from shopping sites.
 2. He remembers he used the same password on one of those shops and on his email. He changes the email password first, then the shop.
-3. He tries the linked view: `Ibrahim1990` falls in seconds to a common-pattern attack; `harbour-mango-pencil-drum` would take far longer than any attacker will spend.
+3. He steps through the picture above: `Ibrahim1990` follows a common pattern and falls in seconds. Four random words such as `harbour-mango-pencil-drum` hold far longer, and six hold for longer than any attacker will wait.
 
 ## Lab
 

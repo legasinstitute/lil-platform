@@ -1,56 +1,59 @@
-# Explainers — the LIL standard
+# Interactive lessons (explainers)
 
-An explainer is a **self-contained, interactive HTML page** (`explainer.html`) that teaches one idea
-by letting the learner *do* something, not watch a blob. It is the premium standard for LIL; it is
-free, accessible, embeddable, works offline, and is entirely ours (no AI-video credits, no CDN
-dependency).
+An explainer is a small picture that a learner steps through. It shows one idea with one real KFL case, and
+ends with two or three questions. It sits inside the lesson on the learning platform and also has its own page
+at `legasinstitute.com/explainers/<course>/<week>-<lesson>.html`.
 
-Put one in a module as `explainer.html` when a concept is clearer when you can step through or poke at
-it. Most modules don't need one — a sharp worked example in `en.md` plus a hands-on `task.yaml` is
-often enough.
+You write data, not code. One player (`site/explainers/player.js`, `player.css`) draws every explainer, so a
+fix or a design change reaches all of them.
 
-## What a good explainer has
-- **One idea.** A learner finishes able to *do* the thing (read a URL, trace a packet, size a budget).
-- **Interactive, not passive.** Step controls, a "now you try" with instant feedback, or a thing to
-  manipulate. The password-strength explainer
-  (`online-safety/w01-accounts/m1-how-passwords-are-stolen/explainer.html`) is the reference build.
-- **Branded — the flat-illustrated house style (the law).** Warm paper background (`#f4ece0`) with a
-  faint grid; **bold near-black sticker outlines** (`stroke #1d1a16`, ~2.5px) on every shape; flat
-  brand fills (teal / coral / sand / gold / slate — no gradients, no dark glossy 3-D); little
-  **labelled figures and objects** each sitting on a soft shadow with an outlined label pill under it;
-  outlined **metric tiles**, a numbered **step rail**, and a **YOU'LL LEARN** checklist that ticks as
-  you go. Fraunces headings, Atkinson Hyperlegible body, JetBrains Mono for labels/metrics/code. Chunky
-  outlined buttons with a hard offset shadow. Clean, lots of air. This is the look to match everywhere.
-- **Accessible.** `<html lang>`, keyboard support, `aria-live` on anything that updates, and a
-  `@media (prefers-reduced-motion:reduce)` rule. Colour is never the only signal.
-- **Self-contained.** One file. Inline CSS/JS. No external scripts; system-font stack (name the brand
-  fonts, fall back gracefully). Under ~500 KB.
-- Starts with `<!DOCTYPE html>`, has a `<meta name="claude:search">` description, closes `</html>`.
+## Add one
 
-## Start from the scaffold
+1. Write `visuals/<name>.yaml` in the lesson folder (one file per lesson).
+2. Put this line in `en.md`, at the end of the Concept section: `**Interactive:** <title>. <one sentence>.`
+3. Check and look at it:
 
-Copy `content/_templates/explainer-starter.html` — it carries the full house-style chrome (header,
-metric tiles, scene SVG, step rail, narration, YOU'LL-LEARN checklist, keyboard + autoplay +
-reduced-motion). Fill in the four marked spots: the `<head>` title/description, the header, the SVG
-scene, and the `steps` array + metrics. Don't rebuild the chrome; swap only the scene and the content.
+```bash
+python3 tools/build_explainers.py --check
+python3 tools/build_site.py                       # writes site/dist/explainers/
+python3 tests/e2e/explainers.py site/dist --shots /tmp/shots <lesson name>
+```
 
-**Scene building blocks** (copy from the reference build): an outlined **figure** on a shadow with a
-label pill (defender vs. attacker, a user, a clerk); outlined **objects** (a locked box, a server
-rack, a phone, a file, a key); a **label pill** (`<rect class="o2">` + mono text) under each; a
-**flow/guess beam** (animated `<circle>` on an `<animateMotion>` path) for anything moving between two
-things; and the **metric tiles** driven by real numbers from `render()`. Give dynamic parts `id`s and
-update them per step — never hard-code a frame.
+`build_moodle_bundle.py` puts the picture into the Moodle page after the `**Interactive:**` line, and the course
+book links to it.
 
-## Patterns to reuse (grow this library)
-- **Reveal-and-read** — break a string into tappable chips, highlight the part that matters, let them
-  try it (URLs, log lines, commands, file paths).
-- **Step-through** — prev/next with a diagram that changes per step (a process, a request lifecycle).
-- **Labelled diagram** — hover/tap parts of a system to learn each piece.
-- **Compare** — two columns a learner toggles (good vs. bad config, before/after).
-- **Decision tree / terminal walkthrough** — click a path, see what happens.
+## The file
 
-`validate_content.py` checks `explainer.html` for the structural and accessibility basics above.
+| Key | What it is |
+|---|---|
+| `title`, `sub` | the idea, and one line that sets the scene |
+| `learn` | 3 to 5 short lines. They are ticked off as the learner goes on |
+| `nodes` | pictures with labels: `id: icon label`. `cols` sets how many stand in a row |
+| `links` | dashed lines between nodes: `[[a, b], ...]` |
+| `docs` | text panels: `title`, `lines`, `mono: true` for code, `look: good` or `poor` |
+| `tables` | `title`, `cols`, `rows` |
+| `unit`, `max` | unit and full length for bars |
+| `steps` | 4 to 9 steps |
+| `try` | 2 or 3 questions: `q`, answers `a`, index of the right one `c`, why `w` |
 
-> Real-3D explainers (`explainer.yaml` + the three.js player) remain available for the rare case where
-> genuine 3D with real models helps, but interactive HTML is the default. Do not ship primitive-box
-> 3D as a teaching explainer.
+In a step: `t` title and `b` text (up to 420 characters); `on`, `ok`, `bad` mark nodes, line or row numbers, a piece
+of a line, `panel!3`, `table!B2`, `table!C` or a bar; `go: [from, to, text, ok]` sends something along a line; `say`
+gives a node a speech bubble; `set` changes a label; `m` fills the tiles; `show` picks panels; `bars` and `bt` draw a
+bar chart.
+
+Icons are listed at the top of `site/explainers/player.js`.
+
+## What makes a good one
+
+- **One idea and one case.** Real names, real numbers, a mistake that really happens.
+- **Every step changes the picture.** If only the text changes, join two steps.
+- **Explain why**, not only what. Say what goes wrong when you skip it.
+- **Do not give away the lab.** Use other numbers than the graded task.
+- **Plain words and short sentences.** Many learners read English as a second or third language.
+- **Numbers must be right.** Work them out, do not estimate.
+
+## House style
+
+Warm paper, bold ink outlines, flat fills in teal, coral, sand and gold, no gradients. Fraunces, Atkinson
+Hyperlegible, JetBrains Mono. The player also takes care of the keyboard, screen readers, phones, reduced motion, a
+text version, and a message if the picture cannot load. Colour is never the only sign: right and wrong also carry a mark.

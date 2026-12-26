@@ -62,7 +62,7 @@ def load(cid):
             m = w / mid
             md = (m / "en.md").read_text(encoding="utf-8")
             fm = front_matter(md)
-            ms.append({"id": f"{w.name}-{mid}", "mid": mid, "dir": m, "title": fm.get("title") or mid, "minutes": fm.get("minutes") or 0,
+            ms.append({"id": f"{w.name}-{mid}", "url": f"{cid}/{w.name}-{mid}.html", "mid": mid, "dir": m, "title": fm.get("title") or mid, "minutes": fm.get("minutes") or 0,
                        "outcomes": fm.get("outcomes") or [], "signoff": fm.get("signoff") or {}, "md": re.sub(r"(?m)^(\*\*From:\*\*.*?)[ ]*\n(?=\*\*Subject:)", r"\1  \n", body(md)), "task": _y(m / "task.yaml"),
                        "lab": _y(m / "lab.yaml"), "refs": _y(m / "sources.yaml").get("references") or [], "quiz": _y(m / "check.yaml").get("questions") or []})
         weeks.append({"id": w.name, "title": _en(wy.get("title")) or w.name, "missions": ms})
@@ -115,7 +115,7 @@ def lesson_html(m, for_epub=False):
     h = f'<h1>{E(m["title"])}</h1><p class="meta">About {m["minutes"]} minutes</p>'
     if m["outcomes"]:
         h += f'<div class="outcomes"><h2>You will be able to</h2>{ul(m["outcomes"])}</div>'
-    h += MD.render(m["md"])
+    h += MD.render(re.sub(r"(?m)^(\*\*Interactive:\*\* .+)$", rf"\1 Open it at [legasinstitute.com/explainers/{m['url']}](https://legasinstitute.com/explainers/{m['url']}).", m["md"]))
     t = m["task"]
     if t:
         h += (f'<div class="handin"><h2>Hand in</h2><p>{E(_en(t.get("deliverable")).strip())}</p>'

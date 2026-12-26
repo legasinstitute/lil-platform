@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 shots = args.pop(1) if "--shots" in sys.argv else None
 root, want = Path(args[0]).resolve(), args[1] if len(args) > 1 else ""
-CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'"
+CSP = "default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; frame-ancestors 'self' https://learn.legasinstitute.com; base-uri 'none'; form-action 'none'"  # same as deploy/site/nginx.conf
 
 
 class Q(http.server.SimpleHTTPRequestHandler):

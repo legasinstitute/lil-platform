@@ -88,12 +88,13 @@
   }
   function bars(b, st) { var ks = Object.keys(b), mx = Math.max.apply(null, ks.map(function (k) { return +b[k]; }).concat([D.max || 0])) || 1; return '<div class="panel"><h4>' + esc(st.bt || D.bt || "") + '</h4><div class="bars">' + ks.map(function (k) { var w = 72 * b[k] / mx; return '<div class="bar ' + state(st, k) + '"><span>' + esc(k) + '</span><span class="t"><i data-w="' + w + '"></i><b data-l="' + w + '">' + esc((D.unit0 || "") + (+b[k]).toLocaleString("en") + (D.unit || "")) + "</b></span></div>"; }).join("") + "</div></div>"; }
   function find(st, key) { for (var k = i; k >= 0; k--) if (D.steps[k][key] !== undefined) return D.steps[k][key]; return undefined; }
+  function bars_for(st) { if (st.bars) return st.bars; var b = find(st, "bars"); return b && list(st.on).concat(list(st.ok), list(st.bad)).some(function (m) { return Object.prototype.hasOwnProperty.call(b, m); }) ? b : null; }
   function draw() {
-    var st = D.steps[i], stage = $("#stage"), h = "", m = st.m, prev = i ? D.steps[i - 1].m || {} : {}, show = list(find(st, "show")), b = find(st, "bars");
+    var st = D.steps[i], stage = $("#stage"), h = "", m = st.m, prev = i ? D.steps[i - 1].m || {} : {}, show = list(find(st, "show")), b = bars_for(st), stt = b ? D.steps.filter(function (x, k) { return k <= i && x.bars === b; })[0] : st;
     if (m) h += '<div class="tiles">' + Object.keys(m).map(function (k) { return '<div class="tile' + (i && prev[k] !== m[k] ? " new" : "") + '"><div class="k">' + esc(k) + '</div><div class="v">' + esc(m[k]) + "</div></div>"; }).join("") + "</div>";
     if (D.nodes) h += scene(st, stage.clientWidth || 800);
     if (!show.length) show = Object.keys(D.docs || {}).concat(Object.keys(D.tables || {}));
-    if (show.length || b) h += '<div class="panels">' + show.map(function (n) { return D.docs && D.docs[n] ? doc(n, st) : table(n, st); }).join("") + (b ? bars(b, st) : "") + "</div>";
+    if (show.length || b) h += '<div class="panels">' + show.map(function (n) { return D.docs && D.docs[n] ? doc(n, st) : table(n, st); }).join("") + (b ? bars(b, { on: st.on, ok: st.ok, bad: st.bad, bt: st.bt || stt.bt }) : "") + "</div>";
     stage.innerHTML = h;
     stage.querySelectorAll("[data-w]").forEach(function (e) { e.style.width = e.dataset.w + "%"; }); stage.querySelectorAll("[data-l]").forEach(function (e) { e.style.left = e.dataset.l + "%"; });
     stage.querySelectorAll(".node").forEach(function (e) {
@@ -127,7 +128,7 @@
     addEventListener("keydown", function (e) { if (e.altKey || e.ctrlKey || e.metaKey) return; if (e.key === "ArrowRight") { stop(); go(i + 1); } if (e.key === "ArrowLeft") { stop(); go(i - 1); } });
     var w = innerWidth; addEventListener("resize", function () { if (innerWidth !== w) { w = innerWidth; draw(); } });
     quiz(); render(); document.documentElement.dataset.ready = "1";
-    var tell = function () { if (parent !== window) parent.postMessage({ lil: "height", h: document.documentElement.scrollHeight }, "*"); }; tell(); new ResizeObserver(tell).observe(document.body);
+    var tell = function () { if (parent !== window) parent.postMessage({ lil: "height", h: Math.ceil(document.body.getBoundingClientRect().height) }, "*"); }; tell(); new ResizeObserver(tell).observe(document.body);
   }
   try { start(); } catch (e) { var m = $("#stage"); if (m) m.textContent = "This picture could not load. Read the text version below."; var t = $("#text"); if (t) t.open = true; document.documentElement.dataset.ready = "error"; if (window.console) console.error(e); }
   window.LIL_ICONS = Object.keys(ICON);

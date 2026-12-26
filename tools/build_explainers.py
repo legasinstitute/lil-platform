@@ -8,6 +8,7 @@ Content-Security-Policy applies. `--check` validates only.
 Usage: python3 tools/build_explainers.py [--check] [--out site/dist/explainers]
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -160,22 +161,21 @@ def page(d, css):
 """
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "site" / "dist" / "explainers"))
-    ap.add_argument("--check", action="store_true")
-    ap.add_argument("--partial", action="store_true", help="build what is valid (drafting only)")
-    a = ap.parse_args()
-    errors = []
+def catalogue():
+    """course id -> [(page name, title, subtitle)] for the site's list of interactive lessons."""
+    out = {}
+    for course, name, d in load_all(ROOT / "content", []):
+        out.setdefault(course, []).append((name, d["title"], d["sub"]))
+    return out
+
+
+def build(out, errors, partial=False):
+    """Write every explainer under out/. Returns how many. Nothing is written when something is wrong."""
     items = load_all(ROOT / "content", errors)
-    for e in errors:
-        print("ERROR", e)
-    print(f"{len(items)} explainers, {len(errors)} error(s)")
-    if a.check or (errors and not a.partial):
-        return 1 if errors else 0
-    import hashlib
+    if errors and not partial:
+        return 0
     v = hashlib.sha256(b"".join((PLAYER / n).read_bytes() for n in ("player.js", "player.css"))).hexdigest()[:8]
-    out = Path(a.out)
+    out = Path(out)
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)
     for n in ("player.js", "player.css", "jetbrains-mono.woff2"):
@@ -183,7 +183,21 @@ def main():
     for course, name, d in items:
         (out / course).mkdir(exist_ok=True)
         (out / course / f"{name}.html").write_text(page(d, v), encoding="utf-8")
-    return 0
+    return len(items)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT / "site" / "dist" / "explainers"))
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--partial", action="store_true", help="build what is valid (drafting only)")
+    a = ap.parse_args()
+    errors = []
+    n = len(load_all(ROOT / "content", errors)) if a.check else build(a.out, errors, a.partial)
+    for e in errors:
+        print("ERROR", e)
+    print(f"{n} explainers, {len(errors)} error(s)")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
