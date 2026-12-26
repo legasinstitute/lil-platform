@@ -10,6 +10,7 @@ docker compose exec -T postgres pg_dumpall -U postgres | gzip > "$d/postgres.sql
 docker compose exec -T moodle tar -C /var/moodledata -czf - --exclude=cache --exclude=localcache --exclude=sessions --exclude=temp . > "$d/moodledata.tar.gz"
 docker compose exec -T portal tar -C /data -czf - . > "$d/portal-documents.tar.gz"  # already encrypted files
 cp /opt/lil/deploy/.env "$d/env.backup"; chmod 600 "$d/env.backup"
+rm -f "$d/SHA256SUMS"   # a second backup on the same day must not list the old checksum file
 sha256sum "$d"/* > "$d/SHA256SUMS"
 find /srv/lil/backups -mindepth 1 -maxdepth 1 -type d -mtime +14 -exec rm -rf {} +
 echo "$(date -u +%FT%TZ) local backup ok $(du -sh "$d" | cut -f1)"
