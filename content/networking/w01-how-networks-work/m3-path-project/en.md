@@ -9,7 +9,7 @@ outcomes:
   - "Separate what you measured from what you assume."
   - "Recommend a change that the evidence supports."
 kit: "lil-networking@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

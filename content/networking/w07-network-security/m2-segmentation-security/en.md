@@ -9,7 +9,7 @@ outcomes:
   - "Generate firewall rules from the matrix."
   - "Assess a design by asking what an attacker could reach."
 kit: "lil-networking@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 
