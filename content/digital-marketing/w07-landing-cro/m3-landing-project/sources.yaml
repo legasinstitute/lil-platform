@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Landing pages", url: "https://unbounce.com/landing-page-articles/landing-page-best-practices/", note: "Building pages."}
   - {title: "Message match / alignment", url: "https://unbounce.com/landing-page-articles/what-is-message-match/", note: "Aligning traffic."}
-  - {title: "CRO / A/B testing", url: "https://cxl.com/guides/conversion-optimization/", note: "Optimising."}
+  - {title: "CXL: Conversion rate optimization guide", url: "https://cxl.com/conversion-rate-optimization/", note: "Optimising."}

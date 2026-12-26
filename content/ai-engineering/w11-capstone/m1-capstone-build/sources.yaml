@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Anthropic — Build with Claude overview", url: "https://docs.claude.com/en/docs/build-with-claude/overview", note: "Assembling a production assistant."}
   - {title: "OWASP Top 10 for LLM Applications", url: "https://genai.owasp.org/", note: "Security bar."}
-  - {title: "Google SRE Workbook", url: "https://sre.google/workbook/", note: "Operating it to standard."}
+  - {title: "Google SRE Workbook", url: "https://sre.google/workbook/table-of-contents/", note: "Operating it to standard."}

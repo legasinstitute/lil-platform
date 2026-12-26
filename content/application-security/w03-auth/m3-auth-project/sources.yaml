@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "OWASP — Authentication / Session / Forgot Password Cheat Sheets", url: "https://cheatsheetseries.owasp.org/", note: "Securing the flow."}
   - {title: "NIST SP 800-63B", url: "https://pages.nist.gov/800-63-3/sp800-63b.html", note: "Identity standards."}
-  - {title: "OWASP ASVS — Authentication", url: "https://owasp.org/www-project-application-security-verification-standard/", note: "Auth verification requirements."}
+  - {title: "OWASP ASVS — Authentication", url: "https://asvs.owasp.org/", note: "Auth verification requirements."}

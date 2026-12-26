@@ -1,6 +1,5 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Product vision", url: "https://www.atlassian.com/agile/product-management/product-vision", note: "Vision."}
-  - {title: "Vision and strategy", url: "https://www.svpg.com/product-vision/", note: "Direction."}
+  - {title: "SVPG: Vision vs. strategy", url: "https://www.svpg.com/vision-vs-strategy/", note: "Vision."}
   - {title: "Focused vision", url: "https://www.atlassian.com/agile/product-management", note: "Vision and value."}

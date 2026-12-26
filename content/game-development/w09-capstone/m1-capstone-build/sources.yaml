@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Schell — The Art of Game Design", url: "https://schellgames.com/art-of-game-design", note: "Design to finished."}
   - {title: "Godot — Exporting for the web", url: "https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html", note: "Shipping live."}
-  - {title: "itch.io — Creators", url: "https://itch.io/docs/creators/", note: "Publishing the flagship."}
+  - {title: "itch.io: Getting started for creators", url: "https://itch.io/docs/creators/getting-started", note: "Publishing the flagship."}

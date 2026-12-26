@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Marketing metrics/KPIs", url: "https://blog.hubspot.com/marketing/marketing-metrics", note: "Metrics and KPIs."}
+  - {title: "HubSpot: KPI dashboards and how to use them", url: "https://blog.hubspot.com/marketing/kpi-dashboard", note: "Metrics and KPIs."}
   - {title: "GA4 basics", url: "https://support.google.com/analytics/answer/9304153", note: "Analytics setup."}
-  - {title: "Vanity metrics", url: "https://blog.hubspot.com/marketing/vanity-metrics", note: "Vanity vs meaningful."}
+  - {title: "HubSpot: Vanity metrics to stop measuring", url: "https://blog.hubspot.com/vanity-metrics-to-stop-measuring-and-better-alternatives", note: "Vanity vs meaningful."}

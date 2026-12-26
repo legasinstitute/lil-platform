@@ -3,4 +3,3 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Diataxis in practice", url: "https://diataxis.fr/", note: "Organising by type."}
   - {title: "Documentation structure", url: "https://www.writethedocs.org/guide/", note: "Doc sets."}
-  - {title: "Multi-type doc sets", url: "https://diataxis.fr/complex-hierarchies/", note: "Type systems."}

@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Usable doc sets", url: "https://www.writethedocs.org/guide/", note: "Organisation + findability."}
-  - {title: "IA + navigation", url: "https://www.nngroup.com/articles/information-architecture/", note: "Navigable sets."}
+  - {title: "NN/g: Ways to fix a confused information architecture", url: "https://www.nngroup.com/articles/fixing-information-architecture/", note: "Navigable sets."}
   - {title: "Findability", url: "https://diataxis.fr/", note: "Finding answers."}

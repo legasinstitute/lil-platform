@@ -2,4 +2,4 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "LibreOffice Help (MPL 2.0)", url: "https://help.libreoffice.org/", use: "menu paths and function names"}
-  - {title: "Edward Tufte — The Cognitive Style of PowerPoint", url: "https://www.edwardtufte.com/book/the-cognitive-style-of-powerpoint/", note: "One idea per slide; slides support the speaker, they are not the document."}
+  - {title: "Edward Tufte: The Cognitive Style of PowerPoint", url: "https://www.edwardtufte.com/product/the-cognitive-style-of-powerpoint/", note: "One idea per slide; slides support the speaker, they are not the document."}

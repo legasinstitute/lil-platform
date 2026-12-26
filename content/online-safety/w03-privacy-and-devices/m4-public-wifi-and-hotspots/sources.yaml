@@ -3,4 +3,3 @@ adapted_from: []   # Original LIL writing.
 references:
   - {title: "US FTC — Are public Wi-Fi networks safe? What you need to know", url: "https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know", note: "HTTPS does much of the work now; remaining risks and safer habits."}
   - {title: "CISA — Secure Our World: using public networks", url: "https://www.cisa.gov/secure-our-world", note: "Public Wi-Fi risks (evil twins, fake portals) and when to use mobile data/VPN."}
-  - {title: "NCSC (UK) — Using public Wi-Fi safely", url: "https://www.ncsc.gov.uk/guidance/using-public-wi-fi-safely", note: "What a VPN does and doesn't protect; sensitive tasks over mobile data."}

@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "NN/g — usability testing 101", url: "https://www.nngroup.com/articles/usability-testing-101/", note: "Usability testing."}
   - {title: "Why 5 users", url: "https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/", note: "Few users."}
-  - {title: "Running a test", url: "https://www.nngroup.com/articles/usability-testing-moderation/", note: "Moderation discipline."}
+  - {title: "NN/g: Checklist for moderating a user test (video)", url: "https://www.nngroup.com/videos/checklist-for-moderating-user-test/", note: "Moderation discipline."}

@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Presenting docs work", url: "https://www.writethedocs.org/guide/writing/portfolio/", note: "Presenting documentation."}
+  - {title: "Write the Docs: Maintaining a portfolio", url: "https://www.writethedocs.org/hiring-guide/portfolios/", note: "Presenting documentation."}
   - {title: "Defending doc decisions", url: "https://diataxis.fr/", note: "Principled decisions."}
   - {title: "Technical writing portfolio", url: "https://www.writethedocs.org/guide/", note: "Documentation case."}

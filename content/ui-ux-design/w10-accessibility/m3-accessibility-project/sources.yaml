@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "WCAG quick reference", url: "https://www.w3.org/WAI/WCAG21/quickref/", note: "Meeting WCAG."}
   - {title: "Accessibility checking", url: "https://webaim.org/resources/contrastchecker/", note: "Verifying contrast."}
-  - {title: "Inclusive design in practice", url: "https://www.microsoft.com/design/inclusive/", note: "Inclusive product."}
+  - {title: "Inclusive design in practice", url: "https://inclusive.microsoft.design/", note: "Inclusive product."}

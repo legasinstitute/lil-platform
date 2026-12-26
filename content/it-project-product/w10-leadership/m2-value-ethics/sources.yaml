@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Sustainable pace", url: "https://www.atlassian.com/agile/manifesto", note: "Sustainable delivery."}
   - {title: "Team health", url: "https://www.atlassian.com/team-playbook/health-monitor", note: "Team health."}
-  - {title: "Value over output / ethics", url: "https://www.svpg.com/outcome-over-output/", note: "Value and honesty."}
+  - {title: "SVPG: Outcomes over output (podcast)", url: "https://www.svpg.com/podcasts/outcomes-over-output-the-future-of-product-management/", note: "Value and honesty."}

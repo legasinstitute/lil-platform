@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "OWASP — Communicating risk", url: "https://owasp.org/www-community/OWASP_Risk_Rating_Methodology", note: "Presenting security risk."}
-  - {title: "OWASP ASVS", url: "https://owasp.org/www-project-application-security-verification-standard/", note: "Evidencing security."}
+  - {title: "OWASP ASVS", url: "https://asvs.owasp.org/", note: "Evidencing security."}
   - {title: "Heilmeier Catechism", url: "https://www.darpa.mil/about-us/heilmeier-catechism", note: "Defending technical work."}

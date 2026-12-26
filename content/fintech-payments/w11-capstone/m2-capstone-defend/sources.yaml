@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Modern Treasury — Payment operations", url: "https://www.moderntreasury.com/journal", note: "Operating payment systems."}
-  - {title: "Stripe — Going live / production", url: "https://stripe.com/docs", note: "Production readiness."}
+  - {title: "Stripe — Going live / production", url: "https://docs.stripe.com/", note: "Production readiness."}
   - {title: "Heilmeier Catechism", url: "https://www.darpa.mil/about-us/heilmeier-catechism", note: "Defending a system."}

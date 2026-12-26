@@ -1,6 +1,5 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Colour correction vs grading", url: "https://www.studiobinder.com/blog/color-correction-vs-color-grading/", note: "Correction and grading."}
-  - {title: "Colour grading", url: "https://www.studiobinder.com/blog/color-grading-film/", note: "Grading for mood."}
-  - {title: "Kdenlive colour", url: "https://docs.kdenlive.org/en/effects_and_compositions.html", note: "Colour tools."}
+  - {title: "StudioBinder: Color grading vs. color correction", url: "https://www.studiobinder.com/blog/color-grading-vs-color-correction-process/", note: "Correction and grading."}
+  - {title: "Kdenlive manual", url: "https://docs.kdenlive.org/en/", note: "Colour tools."}

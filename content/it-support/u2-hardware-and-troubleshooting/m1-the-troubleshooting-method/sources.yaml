@@ -2,4 +2,4 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing (KFL scenario); concepts follow common industry usage and the references below. No vendor exam material reproduced.
 references:
   - {title: "CompTIA A+ — core support certification (objectives)", url: "https://www.comptia.org/certifications/a", note: "The industry-standard scope for entry-level IT support: hardware, OS, networking, security, troubleshooting."}
-  - {title: "CompTIA — The six-step troubleshooting methodology", url: "https://www.comptia.org/blog/a-guide-to-network-troubleshooting", note: "Identify, theorise, test, plan, verify, document."}
+  - {title: "CompTIA: Use a troubleshooting methodology for more efficient IT support", url: "https://www.comptia.org/en-us/blog/use-a-troubleshooting-methodology-for-more-efficient-it-support/", note: "Identify, theorise, test, plan, verify, document."}

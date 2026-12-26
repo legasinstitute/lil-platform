@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Video export/codecs", url: "https://www.studiobinder.com/blog/what-is-a-codec/", note: "Codecs/formats."}
-  - {title: "H.264 / MP4", url: "https://www.adobe.com/creativecloud/video/discover/h264.html", note: "Standard delivery."}
-  - {title: "Bitrate / quality", url: "https://www.studiobinder.com/blog/what-is-bit-rate/", note: "Quality vs size."}
+  - {title: "Wikipedia: Video codec", url: "https://en.wikipedia.org/wiki/Video_codec", note: "Codecs/formats."}
+  - {title: "Adobe: H.264 vs H.265", url: "https://www.adobe.com/uk/creativecloud/file-types/video/codec/h264-vs-h265.html", note: "Standard delivery."}
+  - {title: "Wikipedia: Bit rate", url: "https://en.wikipedia.org/wiki/Bit_rate", note: "Quality vs size."}

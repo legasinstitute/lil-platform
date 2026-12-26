@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "NN/g — UX research", url: "https://www.nngroup.com/topic/user-research/", note: "Research to insight."}
+  - {title: "NN/g: What is user research? (video)", url: "https://www.nngroup.com/videos/what-is-user-research/", note: "Research to insight."}
   - {title: "Writing a design brief", url: "https://www.interaction-design.org/literature/topics/design-brief", note: "Design briefs."}
-  - {title: "Design goals", url: "https://www.nngroup.com/articles/ux-goals/", note: "Setting goals."}
+  - {title: "NN/g: From research goals to usability-testing scenarios", url: "https://www.nngroup.com/articles/ux-research-goals-to-scenarios/", note: "Setting goals."}

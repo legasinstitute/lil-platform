@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Project charter", url: "https://www.atlassian.com/work-management/project-management/project-charter", note: "Charters."}
+  - {title: "Atlassian: Project charter guide", url: "https://www.atlassian.com/work-management/project-management/project-planning/project-charter", note: "Charters."}
   - {title: "Product one-pager", url: "https://www.atlassian.com/agile/product-management/requirements", note: "Product framing."}
   - {title: "Scope definition", url: "https://www.atlassian.com/work-management/project-management/project-scope", note: "Scope."}

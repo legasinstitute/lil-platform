@@ -2,5 +2,5 @@ licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
   - {title: "Email marketing basics", url: "https://blog.hubspot.com/marketing/email-marketing-guide", note: "Email marketing."}
-  - {title: "Permission/list building", url: "https://blog.hubspot.com/marketing/email-list-building", note: "Ethical lists."}
-  - {title: "Subject lines/CTAs", url: "https://blog.hubspot.com/marketing/email-subject-lines-that-get-opened", note: "Effective emails."}
+  - {title: "HubSpot: How to build an email list from scratch", url: "https://blog.hubspot.com/marketing/list-building", note: "Ethical lists."}
+  - {title: "HubSpot: Can AI write better email subject lines?", url: "https://blog.hubspot.com/marketing/ai-email-subject-lines", note: "Effective emails."}

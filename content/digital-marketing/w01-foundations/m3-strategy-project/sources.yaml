@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Digital marketing strategy", url: "https://blog.hubspot.com/marketing/digital-strategy-guide", note: "Building a strategy."}
   - {title: "Channel strategy", url: "https://blog.hubspot.com/marketing/marketing-channels", note: "Choosing channels."}
-  - {title: "Funnel strategy", url: "https://blog.hubspot.com/marketing/marketing-funnel", note: "Funnel-based planning."}
+  - {title: "HubSpot: Conversion funnels and the customer journey", url: "https://blog.hubspot.com/marketing/conversion-funnel", note: "Funnel-based planning."}

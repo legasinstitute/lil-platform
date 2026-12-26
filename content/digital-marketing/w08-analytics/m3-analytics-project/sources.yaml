@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Marketing reporting", url: "https://blog.hubspot.com/marketing/marketing-reporting", note: "Reports."}
+  - {title: "HubSpot: Campaign reporting", url: "https://blog.hubspot.com/customers/prove-value-marketing-campaign-reporting", note: "Reports."}
   - {title: "Analytics to action", url: "https://blog.hubspot.com/marketing/marketing-analytics", note: "Analysis and recommendations."}
-  - {title: "KPI dashboards", url: "https://blog.hubspot.com/marketing/marketing-metrics", note: "KPIs vs goals."}
+  - {title: "HubSpot: KPI dashboards and how to use them", url: "https://blog.hubspot.com/marketing/kpi-dashboard", note: "KPIs vs goals."}

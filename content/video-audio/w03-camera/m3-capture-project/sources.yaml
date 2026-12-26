@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Shooting a sequence/coverage", url: "https://www.studiobinder.com/blog/camera-coverage-film/", note: "Coverage."}
-  - {title: "Technical capture", url: "https://www.studiobinder.com/blog/what-is-exposure-in-photography/", note: "Technical quality."}
-  - {title: "Fix it in post myth", url: "https://www.studiobinder.com/blog/pre-production-checklist/", note: "Shoot it right."}
+  - {title: "StudioBinder: A beginner's guide to film coverage", url: "https://www.studiobinder.com/blog/film-coverage/", note: "Coverage."}
+  - {title: "StudioBinder: What is the exposure triangle?", url: "https://www.studiobinder.com/blog/what-is-the-exposure-triangle-explained/", note: "Technical quality."}
+  - {title: "StudioBinder: Pre-production checklist", url: "https://www.studiobinder.com/blog/ultimate-pre-production-checklist/", note: "Shoot it right."}

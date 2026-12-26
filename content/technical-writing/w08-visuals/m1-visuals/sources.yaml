@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Visuals in docs", url: "https://developers.google.com/tech-writing/two/graphics", note: "Diagrams/screenshots."}
+  - {title: "Google: Creating illustrations (Technical Writing Two)", url: "https://developers.google.com/tech-writing/two/illustrations", note: "Diagrams/screenshots."}
   - {title: "Mermaid diagrams-as-code", url: "https://mermaid.js.org/", note: "Diagrams as code."}
   - {title: "Screenshots in docs", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Effective screenshots."}

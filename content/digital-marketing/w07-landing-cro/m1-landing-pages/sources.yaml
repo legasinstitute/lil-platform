@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "Landing page best practices", url: "https://unbounce.com/landing-page-articles/landing-page-best-practices/", note: "Landing pages."}
   - {title: "Value proposition", url: "https://blog.hubspot.com/marketing/write-value-proposition", note: "Value prop."}
-  - {title: "Conversion-focused design", url: "https://cxl.com/blog/landing-page-design/", note: "Conversion fundamentals."}
+  - {title: "CXL: Landing page optimization", url: "https://cxl.com/blog/landing-page-optimization/", note: "Conversion fundamentals."}

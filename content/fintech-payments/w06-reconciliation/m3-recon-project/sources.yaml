@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Modern Treasury — Reconciliation", url: "https://www.moderntreasury.com/journal/what-is-reconciliation", note: "Reconciliation systems."}
+  - {title: "Modern Treasury: The different types of reconciliation", url: "https://www.moderntreasury.com/journal/the-different-types-of-reconciliation", note: "Reconciliation systems."}
   - {title: "Stripe — Reporting/reconciliation", url: "https://stripe.com/docs/reports", note: "Reconciling against a provider."}
   - {title: "Financial controls / audit", url: "https://www.ifrs.org/", note: "Provable correctness."}

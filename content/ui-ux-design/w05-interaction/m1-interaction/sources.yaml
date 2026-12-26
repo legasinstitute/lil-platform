@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "NN/g — interaction design", url: "https://www.nngroup.com/articles/interaction-design/", note: "Interaction design."}
+  - {title: "NN/g: Interaction elasticity", url: "https://www.nngroup.com/articles/interaction-elasticity/", note: "Interaction design."}
   - {title: "Designing empty/error/loading states", url: "https://www.nngroup.com/articles/empty-state-interface-design/", note: "All states."}
   - {title: "Feedback / system status", url: "https://www.nngroup.com/articles/visibility-system-status/", note: "Feedback."}

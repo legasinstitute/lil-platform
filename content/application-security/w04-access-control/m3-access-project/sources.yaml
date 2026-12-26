@@ -3,4 +3,4 @@ adapted_from: []   # Original LIL writing; facts checked against the references 
 references:
   - {title: "OWASP — Broken Access Control", url: "https://owasp.org/Top10/A01_2021-Broken_Access_Control/", note: "Access control remediation."}
   - {title: "OWASP — Authorization Testing", url: "https://owasp.org/www-project-web-security-testing-guide/", note: "Testing access control."}
-  - {title: "OWASP ASVS — Access control", url: "https://owasp.org/www-project-application-security-verification-standard/", note: "Access-control requirements."}
+  - {title: "OWASP ASVS — Access control", url: "https://asvs.owasp.org/", note: "Access-control requirements."}

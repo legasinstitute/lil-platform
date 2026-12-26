@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Reading datasheets (overview)", url: "https://learn.sparkfun.com/tutorials/how-to-read-a-datasheet", note: "Datasheet literacy."}
+  - {title: "Wikipedia: Datasheet", url: "https://en.wikipedia.org/wiki/Datasheet", note: "Datasheet literacy."}
   - {title: "MicroPython — device drivers/libraries", url: "https://docs.micropython.org/", note: "Using libraries."}
   - {title: "Display drivers (e.g. SSD1306)", url: "https://docs.wokwi.com/", note: "Driving a display."}

@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Editing docs", url: "https://developers.google.com/tech-writing/two/self-editing", note: "Self-editing."}
-  - {title: "Reviewing docs", url: "https://www.writethedocs.org/guide/writing/reviews/", note: "Doc review."}
+  - {title: "Google: Self-editing (Technical Writing Two)", url: "https://developers.google.com/tech-writing/two/editing", note: "Self-editing."}
+  - {title: "Write the Docs: Docs as code", url: "https://www.writethedocs.org/guide/docs-as-code/", note: "Doc review."}
   - {title: "Accuracy / correctness", url: "https://www.writethedocs.org/guide/writing/docs-principles/", note: "Correctness."}
