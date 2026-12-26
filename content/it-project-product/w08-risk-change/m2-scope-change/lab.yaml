@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Scope and scope creep managed (tied to the goal; additions visible/traded off; agreed scope protected)"
+  - "Change handled deliberately (evaluate value vs cost; accept and re-plan, defer, or decline)"
+  - "Accepted change re-planned honestly (scope/timeline adjusted, communicated) — not silently absorbed"
+  - "A change request handled (evaluate/decide/trade off) without derailing shown; approach and note committed"
+rubric:
+  - {criterion: "Scope and scope creep managed (tied to the goal; additions visible/traded off; agreed scope protected)", weight: 25}
+  - {criterion: "Change handled deliberately (evaluate value vs cost; accept and re-plan, defer, or decline)", weight: 25}
+  - {criterion: "Accepted change re-planned honestly (scope/timeline adjusted, communicated) — not silently absorbed", weight: 25}
+  - {criterion: "A change request handled (evaluate/decide/trade off) without derailing shown; approach and note committed", weight: 25}

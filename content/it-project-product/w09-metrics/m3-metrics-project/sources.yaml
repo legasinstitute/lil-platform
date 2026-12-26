@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Metrics + retros", url: "https://www.atlassian.com/agile/project-management/metrics", note: "Inspect and adapt."}
+  - {title: "Continuous improvement", url: "https://www.atlassian.com/agile/project-management/kaizen", note: "Improvement cycle."}
+  - {title: "Outcome measurement", url: "https://www.svpg.com/outcome-over-output/", note: "Measuring value."}

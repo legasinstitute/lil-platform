@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Focus kept on delivering real value (outcomes over activity/output)"
+  - "Team health and sustainable pace supported (avoid burnout; workload, wellbeing, safe culture)"
+  - "Acting ethically and honestly (honest reporting, realistic promises, fair treatment, no harmful corner-cutting)"
+  - "Why sustainable pace and honest promises serve delivery better explained; approach and note committed"
+rubric:
+  - {criterion: "Focus kept on delivering real value (outcomes over activity/output)", weight: 25}
+  - {criterion: "Team health and sustainable pace supported (avoid burnout; workload, wellbeing, safe culture)", weight: 25}
+  - {criterion: "Acting ethically and honestly (honest reporting, realistic promises, fair treatment, no harmful corner-cutting)", weight: 25}
+  - {criterion: "Why sustainable pace and honest promises serve delivery better explained; approach and note committed", weight: 25}

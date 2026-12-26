@@ -1,0 +1,5 @@
+id: w04-backlog
+title: {en: "W4 Requirements and the backlog (weeks 7-8)"}
+missions: [m1-user-stories, m2-backlog-prioritisation, m3-backlog-project]
+check: week-check.yaml
+module_proof: true

@@ -146,15 +146,19 @@ class PortalTests(TestCase):
         self.client.force_login(u)
         self.assertRedirects(self.client.get("/courses/"), "/paths/")
         r = self.client.get("/paths/")
-        for text in ("Digital Foundations", "Security Operations", "Offensive Security", "Cybersecurity", "Coming soon"):
+        for text in ("Digital Foundations", "Security Operations", "Offensive Security", "Cybersecurity"):
             self.assertContains(r, text)
         r = self.client.get("/paths/foundations/")
         self.assertContains(r, "Courses, in order")
         self.assertNotContains(r, "Join this path")  # everyone is in Foundations
+        # Every path is now open (none "coming"): it-project-product is an open, joinable path.
         r = self.client.get("/paths/it-project-product/")
-        self.assertContains(r, "being written")
-        self.assertContains(r, "Agile and Scrum")
+        self.assertContains(r, "Courses, in order")
+        self.assertContains(r, "Join this path")
+        self.assertNotContains(r, "being written")
         self.client.post("/paths/it-project-product/join/")
+        self.assertTrue(PathEnrolment.objects.filter(path_id="it-project-product").exists())
+        self.client.post("/paths/it-project-product/leave/")
         self.assertFalse(PathEnrolment.objects.filter(path_id="it-project-product").exists())
         self.client.post("/paths/data-analysis/join/")
         self.client.post("/paths/data-analysis/leave/")

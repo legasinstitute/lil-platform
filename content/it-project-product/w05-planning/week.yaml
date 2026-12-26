@@ -1,0 +1,5 @@
+id: w05-planning
+title: {en: "W5 Planning and estimation (weeks 9-10)"}
+missions: [m1-estimation, m2-roadmap-planning, m3-planning-project]
+check: week-check.yaml
+module_proof: true

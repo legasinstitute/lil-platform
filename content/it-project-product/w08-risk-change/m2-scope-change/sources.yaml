@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Scope management / creep", url: "https://www.atlassian.com/work-management/project-management/project-scope", note: "Scope and creep."}
+  - {title: "Change management", url: "https://www.atlassian.com/work-management/project-management/change-management", note: "Handling change."}
+  - {title: "Responding to change (agile)", url: "https://www.atlassian.com/agile/manifesto", note: "Flexibility."}

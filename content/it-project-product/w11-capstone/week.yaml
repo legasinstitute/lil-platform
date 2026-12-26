@@ -1,0 +1,5 @@
+id: w11-capstone
+title: {en: "W11 Capstone: run an initiative end to end (weeks 21-24)"}
+missions: [m1-capstone-build, m2-capstone-present]
+check: week-check.yaml
+module_proof: true

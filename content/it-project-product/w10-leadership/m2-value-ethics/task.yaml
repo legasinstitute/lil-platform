@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Keep focus on delivering real value (outcomes over activity/output), support team health and
+    a sustainable pace (avoid burnout; workload, wellbeing, safe culture), and act ethically and
+    honestly (honest reporting, realistic promises, fair treatment, no harmful corner-cutting) —
+    explaining why a sustainable pace and honest promises serve delivery better than overworking
+    and over-committing.
+deliverable:
+  en: >-
+    A committed approach to delivering value sustainably and honestly (value focus, team health,
+    ethics). Portfolio piece #29.
+questions:
+  - id: value
+    prompt: {en: "Why keep focus on value, not activity?"}
+    guidance: {en: "It's easy for a team to be busy and deliver little of value; the manager keeps the work pointed at outcomes (did we solve the problem, help users, achieve the goal?) rather than activity or output."}
+  - id: sustainable
+    prompt: {en: "Why does sustainable pace matter?"}
+    guidance: {en: "People deliver best, and keep delivering, when not burned out; driving a team into the ground gets a short-term spike then collapse (and loses people), so caring for team health is both humane and effective."}
+  - id: ethics
+    prompt: {en: "What ethics does the role carry?"}
+    guidance: {en: "Honest reporting (no rosy lies), realistic promises (not over-committing the team to please a stakeholder), fair treatment of people, and not cutting corners that harm users or quality — which also earns lasting trust and results."}
+rubric:
+  en:
+    - "Focus kept on delivering real value (outcomes over activity/output)"
+    - "Team health and sustainable pace supported (avoid burnout; workload, wellbeing, safe culture)"
+    - "Acting ethically and honestly (honest reporting, realistic promises, fair treatment, no harmful corner-cutting)"
+    - "Why sustainable pace and honest promises serve delivery better explained; approach and note committed"
+licence: CC-BY-SA-4.0

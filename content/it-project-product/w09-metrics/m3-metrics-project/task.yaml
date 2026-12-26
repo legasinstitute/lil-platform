@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run a real inspect-and-adapt cycle on your initiative's delivery: measure it with sound,
+    honest metrics (velocity/cycle time, ideally an outcome measure — not weaponised), run a
+    retrospective informed by the metrics (what went well/didn't, why), and produce concrete,
+    owned improvements, showing the cycle (and how you'd verify they helped) — showing how a
+    metric informed your retro and led to a concrete improvement, and how you'd check it worked.
+deliverable:
+  en: >-
+    A committed inspect-and-adapt cycle (honest metrics + retro + concrete improvements) making
+    delivery measurably better. Portfolio piece #27.
+questions:
+  - id: cycle
+    prompt: {en: "What is the inspect-and-adapt cycle?"}
+    guidance: {en: "Measure delivery with honest metrics, reflect in a retrospective informed by them, and produce concrete improvements — the engine of continuous improvement where agile delivers much of its long-term value."}
+  - id: honest
+    prompt: {en: "Why sound, honest metrics?"}
+    guidance: {en: "Metrics must be chosen well and not weaponised (velocity for forecasting, outcomes over output); honest measurement reveals real problems to improve, while gamed or vanity metrics mislead."}
+  - id: improve
+    prompt: {en: "What makes it a real improvement cycle?"}
+    guidance: {en: "The metrics reveal something, the retro reasons about it, concrete owned improvements follow, and ideally you verify they helped next cycle — making delivery measurably better, not running sprints on autopilot."}
+rubric:
+  en:
+    - "Delivery measured with sound, honest metrics (velocity/cycle time, ideally an outcome measure; not weaponised)"
+    - "Retrospective run informed by the metrics (what went well/didn't, why)"
+    - "Concrete, owned improvements produced; inspect-and-adapt cycle shown (and how to verify they helped)"
+    - "How a metric informed the retro and led to an improvement, and how to check it worked, shown; improvement cycle committed"
+licence: CC-BY-SA-4.0

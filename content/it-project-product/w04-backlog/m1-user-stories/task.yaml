@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Write good user stories (user-focused: as a [user], I want [X], so that [benefit]),
+    expressing requirements from the user's perspective and value (not a technical task),
+    keeping stories small and valuable, and defining 'done' with acceptance criteria (verifiable
+    conditions) — taking a feature idea and writing it as a user story with acceptance criteria
+    and explaining why the story form helps.
+deliverable:
+  en: >-
+    A committed set of good user stories with acceptance criteria. Portfolio piece #10.
+questions:
+  - id: userstory
+    prompt: {en: "What is a user story?"}
+    guidance: {en: "A small, user-centered description of a piece of value — classically 'As a [user], I want [X], so that [benefit]' — keeping the focus on who needs it and why (the value), not just a feature."}
+  - id: good
+    prompt: {en: "What makes a good user story?"}
+    guidance: {en: "User-focused (from the user's need, not a technical task), small (deliverable in a sprint), valuable (delivers something worthwhile), and clear — with big ones (epics) split."}
+  - id: acceptance
+    prompt: {en: "Why acceptance criteria?"}
+    guidance: {en: "They define when the story is done and working correctly (verifiable conditions), so everyone agrees what 'done' means — preventing the 'I thought it meant X' problem."}
+rubric:
+  en:
+    - "Good user stories written (user-focused: as a [user], I want [X], so that [benefit])"
+    - "Requirements expressed from the user's perspective/value (not technical task); stories small and valuable"
+    - "'Done' defined with acceptance criteria (verifiable conditions)"
+    - "A feature written as a story with acceptance criteria and why the form helps explained; stories committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Stakeholder map produced (stakeholders, interest/influence, what each needs)"
+  - "Communication plan produced (who gets what, how, how often — proportionate)"
+  - "Honest, useful status report delivered (stands, done, next, real risks)"
+  - "How the plan keeps a key stakeholder aligned, and report honest about a risk, shown; plan and report committed"
+rubric:
+  - {criterion: "Stakeholder map produced (stakeholders, interest/influence, what each needs)", weight: 25}
+  - {criterion: "Communication plan produced (who gets what, how, how often — proportionate)", weight: 25}
+  - {criterion: "Honest, useful status report delivered (stands, done, next, real risks)", weight: 25}
+  - {criterion: "How the plan keeps a key stakeholder aligned, and report honest about a risk, shown; plan and report committed", weight: 25}

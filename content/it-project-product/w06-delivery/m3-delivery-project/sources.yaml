@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Running a sprint", url: "https://www.atlassian.com/agile/scrum/sprints", note: "Running delivery."}
+  - {title: "Boards + burndown", url: "https://www.atlassian.com/agile/tutorials/burndown-charts", note: "Live tracking."}
+  - {title: "Managing delivery", url: "https://www.atlassian.com/agile/scrum/scrum-master", note: "Running the work."}

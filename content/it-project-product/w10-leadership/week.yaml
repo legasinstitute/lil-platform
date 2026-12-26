@@ -1,0 +1,5 @@
+id: w10-leadership
+title: {en: "W10 Leadership, teams and delivering value (weeks 19-20)"}
+missions: [m1-leadership, m2-value-ethics, m3-leadership-project]
+check: week-check.yaml
+module_proof: true

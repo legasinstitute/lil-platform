@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Product roadmap", url: "https://www.atlassian.com/agile/product-management/product-roadmaps", note: "Roadmaps."}
+  - {title: "Now/next/later", url: "https://www.atlassian.com/agile/product-management/product-roadmaps", note: "Theme-based roadmaps."}
+  - {title: "Release planning", url: "https://www.atlassian.com/agile/project-management/release-planning", note: "Release plans."}

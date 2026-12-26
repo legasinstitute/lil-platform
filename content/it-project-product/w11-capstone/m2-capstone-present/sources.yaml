@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Presenting to leadership", url: "https://www.atlassian.com/work-management/project-management/project-status-report", note: "Leadership updates."}
+  - {title: "Defending decisions", url: "https://www.atlassian.com/work-management/project-management", note: "Accounting for the work."}
+  - {title: "PM interviews/portfolio", url: "https://www.atlassian.com/work-management/project-management/project-manager", note: "Presenting PM work."}

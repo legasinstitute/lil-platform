@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Scrum framework explained (sprints; delivering in short iterations)"
+  - "Roles, events and artifacts described (PO/SM/Devs; planning/standup/review/retro; product/sprint backlog, increment)"
+  - "How the rhythm delivers value iteratively with feedback explained"
+  - "Purpose of the review and retro, and why both matter, explained; explainer committed"
+rubric:
+  - {criterion: "Scrum framework explained (sprints; delivering in short iterations)", weight: 25}
+  - {criterion: "Roles, events and artifacts described (PO/SM/Devs; planning/standup/review/retro; product/sprint backlog, increment)", weight: 25}
+  - {criterion: "How the rhythm delivers value iteratively with feedback explained", weight: 25}
+  - {criterion: "Purpose of the review and retro, and why both matter, explained; explainer committed", weight: 25}

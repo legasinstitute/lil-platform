@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain the Scrum framework (sprints; delivering in short iterations), describe the roles
+    (Product Owner, Scrum Master, Developers), events (planning, standup, review, retro) and
+    artifacts (product backlog, sprint backlog, increment), and explain how these create a
+    rhythm that delivers value iteratively with feedback — explaining the purpose of the sprint
+    review and the retrospective and why both matter.
+deliverable:
+  en: >-
+    A committed explainer of the Scrum framework (roles, events, artifacts) and how it delivers
+    iteratively. Portfolio piece #5.
+questions:
+  - id: roles
+    prompt: {en: "What are the Scrum roles?"}
+    guidance: {en: "Product Owner (owns the what/priorities and the product backlog, maximising value), Scrum Master (serves the team and process — facilitates, removes blockers, coaches), and Developers (the team who build the increment)."}
+  - id: eventsartifacts
+    prompt: {en: "What are the Scrum events and artifacts?"}
+    guidance: {en: "Events: Sprint Planning, Daily Scrum/standup, Sprint Review, Sprint Retrospective. Artifacts: Product Backlog (ordered list of all possible work), Sprint Backlog (committed this sprint), Increment (the working product produced)."}
+  - id: rhythm
+    prompt: {en: "How does Scrum deliver iteratively?"}
+    guidance: {en: "The events create a rhythm — plan the sprint, sync daily, review the increment (feedback), retro to improve — every sprint, delivering value incrementally with regular feedback and adaptation."}
+rubric:
+  en:
+    - "Scrum framework explained (sprints; delivering in short iterations)"
+    - "Roles, events and artifacts described (PO/SM/Devs; planning/standup/review/retro; product/sprint backlog, increment)"
+    - "How the rhythm delivers value iteratively with feedback explained"
+    - "Purpose of the review and retro, and why both matter, explained; explainer committed"
+licence: CC-BY-SA-4.0

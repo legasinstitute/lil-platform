@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Project vs product management", url: "https://www.atlassian.com/agile/product-management", note: "Roles compared."}
+  - {title: "Waterfall vs agile", url: "https://www.atlassian.com/agile/project-management/project-management-intro", note: "Ways of working."}
+  - {title: "What PMs do", url: "https://www.atlassian.com/agile/product-management/product-manager", note: "The roles."}

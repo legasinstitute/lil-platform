@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Frame a piece of work with a project charter / product one-pager: define goal/objective,
+    scope (in and explicitly out), measurable success criteria, stakeholders, and constraints,
+    kept short and clear (its job is alignment, not detail) — explaining why stating what's
+    explicitly out of scope matters, with an example from your charter.
+deliverable:
+  en: >-
+    A committed project charter / product one-pager (goal, scope, success, stakeholders,
+    constraints) that aligns everyone. Portfolio piece #2.
+questions:
+  - id: charter
+    prompt: {en: "What is a charter / one-pager for?"}
+    guidance: {en: "To frame the work so everyone agrees what it is before executing — capturing goal, scope, success, stakeholders and constraints; its job is alignment, not detail."}
+  - id: scopeout
+    prompt: {en: "Why state what's explicitly out of scope?"}
+    guidance: {en: "Naming what's not included prevents later confusion and scope creep — the biggest cause of failed efforts is unclear or unaligned scope, so agreeing the boundaries up front matters."}
+  - id: alignment
+    prompt: {en: "Why frame work up front?"}
+    guidance: {en: "Getting goal, scope and success agreed before starting aligns everyone and prevents misalignment and wasted work; a shared 'yes, that's what we're doing' is high-leverage."}
+rubric:
+  en:
+    - "Work framed with a charter / one-pager"
+    - "Goal, scope (in and explicitly out), measurable success, stakeholders, constraints defined"
+    - "Kept short and clear (alignment, not detail)"
+    - "Why explicit out-of-scope matters, with an example, explained; charter/one-pager committed"
+licence: CC-BY-SA-4.0

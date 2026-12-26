@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Scrum framework", url: "https://www.atlassian.com/agile/scrum", note: "Scrum."}
+  - {title: "Scrum roles/events/artifacts", url: "https://scrumguides.org/scrum-guide.html", note: "The Scrum Guide."}
+  - {title: "Sprints", url: "https://www.atlassian.com/agile/scrum/sprints", note: "Sprints."}

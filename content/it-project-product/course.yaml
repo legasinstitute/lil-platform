@@ -1,0 +1,47 @@
+id: it-project-product
+title: {en: "IT Project and Product Management"}
+entry: open
+weeks: 24
+owner: "Project/product management authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group runs projects and builds products — internal tools, services, improvements — and needs people who can lead them to real value. Hassan Turay, a project and product manager in Freetown, takes you on to learn the craft properly. Week by week you run a real initiative end to end — with free tools — from framing and vision through agile delivery, backlog and planning, stakeholders, risk, metrics and leadership, culminating in a complete, managed project/product initiative."
+nice_work_roles: [Project Management, Product Management, Agile Delivery / Scrum]
+welcome:
+  en: |-
+    Project and product management is leading work to real value — deciding what to build and
+    why, planning and delivering it, managing the people, risks and changes along the way, and
+    improving as you go. It's a learnable craft of judgment and practice, and you can learn all
+    of it by running a real initiative with free tools. This course teaches it hands-on.
+
+    Over twenty-four weeks you join KFL's delivery work under Hassan, and you run a real
+    initiative. You start with foundations — project vs product, ways of working, and framing an
+    initiative — then agile and Scrum, product discovery and vision, requirements and the
+    backlog, planning and estimation, running delivery, stakeholders and communication, risk and
+    scope and change, metrics and improvement, and leadership and delivering value. You finish
+    by running a complete project/product initiative end to end, presented and defended as a
+    manager.
+
+    How you learn: gentle at the start, harder each week, always by doing — a real charter and
+    vision, a prioritised backlog, a roadmap and sprint plan, a sprint run with honest tracking,
+    a stakeholder and communication plan, a risk register, a metrics-and-retrospective
+    improvement cycle, a leadership plan, and a complete managed initiative — all with free
+    tools. You'll build a portfolio of thirty real artifacts. Two disciplines run through
+    everything: deliver real value (outcomes, not just activity or output), and do it honestly —
+    honest estimates, honest tracking, honest reporting, a sustainable and humane pace.
+
+    Anyone can hold meetings. Few can frame an initiative, decide what's worth building, run
+    agile delivery, keep stakeholders aligned, manage risk and change, improve the team, and
+    lead — without formal authority — to deliver real value sustainably and honestly. This
+    course makes you one of them — with free tools and a portfolio to prove it. Let's deliver.
+outcomes:
+  en:
+    - "Frame initiatives and distinguish project from product management."
+    - "Run agile delivery with Scrum (roles, events, artifacts, sprints)."
+    - "Do product discovery, set a vision, and build and prioritise a backlog."
+    - "Plan and estimate realistically; run delivery with honest tracking."
+    - "Manage stakeholders, communication, risk, scope and change."
+    - "Measure delivery honestly and drive continuous improvement."
+    - "Lead without authority: facilitate, enable teams, deliver value sustainably and honestly."
+    - "Run, present and defend a complete project/product initiative end to end."
+award: {en: "LIL Certificate: IT Project and Product Management"}

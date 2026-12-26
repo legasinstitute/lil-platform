@@ -24,7 +24,7 @@ LEARN = "https://learn.legasinstitute.com/"
 PORTAL = "https://my.legasinstitute.com/"
 START = PORTAL + "login/"
 SIGNUP = PORTAL + "signup/"
-ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "grc-privacy", "data-analysis", "computing-core", "security-operations", "web-development", "mobile-development", "software-testing", "data-science-ml", "ai-engineering", "cloud-devops", "game-development", "networking", "linux-administration", "application-security", "digital-forensics", "offensive-security", "fintech-payments", "embedded-iot", "ui-ux-design", "visual-communication", "digital-marketing", "video-audio", "technical-writing"]
+ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "grc-privacy", "data-analysis", "computing-core", "security-operations", "web-development", "mobile-development", "software-testing", "data-science-ml", "ai-engineering", "cloud-devops", "game-development", "networking", "linux-administration", "application-security", "digital-forensics", "offensive-security", "fintech-payments", "embedded-iot", "ui-ux-design", "visual-communication", "digital-marketing", "video-audio", "technical-writing", "it-project-product"]
 ENTRY = {"open": "Open to everyone", "essentials": "After Digital Essentials (or a placement check)",
          "digital-essentials": "After Digital Essentials", "computing-core": "After Computing Core"}
 REQUIRES = {"open": None, "essentials": "digital-essentials", "digital-essentials": "digital-essentials", "computing-core": "computing-core"}

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run an effective retrospective (safe/blameless; what went well, what didn't, why), turn
+    reflection into concrete, actionable improvements (a few specific changes with owners — not
+    just a vent), and build continuous improvement (act on improvements; change over time) —
+    explaining why a retro must produce concrete owned actions and what a retro that's all talk
+    achieves.
+deliverable:
+  en: >-
+    A committed retrospective producing concrete, owned improvements, with a note on driving
+    change. Portfolio piece #26.
+questions:
+  - id: retro
+    prompt: {en: "What is the retrospective for?"}
+    guidance: {en: "Where the team regularly reflects on how they worked and improves — agile's inspect-and-adapt in practice — looking at what went well, what didn't, and why, in a safe, blameless space."}
+  - id: action
+    prompt: {en: "Why must a retro produce concrete owned actions?"}
+    guidance: {en: "The point is change; a retro that's all discussion and no action (or raises the same problems every time with nothing changing) achieves nothing — a few specific, owned improvements to try next sprint drive real change."}
+  - id: continuous
+    prompt: {en: "What is continuous improvement?"}
+    guidance: {en: "The team getting measurably better over time (smoother, faster, higher quality) by acting on improvements each cycle; it compounds and is often where agile delivers its biggest gains."}
+rubric:
+  en:
+    - "Effective retrospective run (safe/blameless; what went well, what didn't, why)"
+    - "Reflection turned into concrete, actionable improvements (specific changes with owners — not a vent)"
+    - "Continuous improvement built (improvements acted on; change over time)"
+    - "Why retros need concrete owned actions, and what an all-talk retro achieves, explained; retrospective and note committed"
+licence: CC-BY-SA-4.0

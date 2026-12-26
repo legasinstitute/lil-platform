@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Project vs product management distinguished (what each is responsible for)"
+  - "Each role's goals explained (deliver the defined thing vs decide what to build and why)"
+  - "Waterfall vs agile contrasted (plan-up-front vs iterate-and-adapt)"
+  - "A project-management and a product-management concern given and differentiated; explainer committed"
+rubric:
+  - {criterion: "Project vs product management distinguished (what each is responsible for)", weight: 25}
+  - {criterion: "Each role's goals explained (deliver the defined thing vs decide what to build and why)", weight: 25}
+  - {criterion: "Waterfall vs agile contrasted (plan-up-front vs iterate-and-adapt)", weight: 25}
+  - {criterion: "A project-management and a product-management concern given and differentiated; explainer committed", weight: 25}

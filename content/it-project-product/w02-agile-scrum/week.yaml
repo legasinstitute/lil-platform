@@ -1,0 +1,5 @@
+id: w02-agile-scrum
+title: {en: "W2 Agile and Scrum (weeks 3-4)"}
+missions: [m1-agile, m2-scrum, m3-scrum-project]
+check: week-check.yaml
+module_proof: true

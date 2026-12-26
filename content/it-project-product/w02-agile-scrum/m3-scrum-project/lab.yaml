@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Scrum set up for the initiative (roles/responsibilities assigned)"
+  - "Product backlog created and sprint backlog selected via sprint planning"
+  - "Sprint run/simulated (standups, review of the increment, retrospective)"
+  - "What the sprint produced and one retro improvement described; Scrum artifacts and reflection committed"
+rubric:
+  - {criterion: "Scrum set up for the initiative (roles/responsibilities assigned)", weight: 25}
+  - {criterion: "Product backlog created and sprint backlog selected via sprint planning", weight: 25}
+  - {criterion: "Sprint run/simulated (standups, review of the increment, retrospective)", weight: 25}
+  - {criterion: "What the sprint produced and one retro improvement described; Scrum artifacts and reflection committed", weight: 25}

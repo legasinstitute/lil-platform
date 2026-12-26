@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Agile boards", url: "https://www.atlassian.com/agile/kanban/boards", note: "Boards."}
+  - {title: "Burndown charts", url: "https://www.atlassian.com/agile/tutorials/burndown-charts", note: "Burndown/burnup."}
+  - {title: "Transparency", url: "https://www.atlassian.com/agile/scrum", note: "Honest visibility."}

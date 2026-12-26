@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Run a complete project/product initiative end to end integrating the whole course: framed
+    with a charter and vision/discovery, a prioritised backlog and roadmap/plan, delivery
+    through sprints with honest tracking, stakeholder and communication management, risk and
+    change management, metrics and a retrospective/improvement, all led well (facilitation,
+    value focus, sustainable, honest) — producing the artifacts and a narrative of how you ran
+    it (decisions, problems/change handled, delivered, value) — showing how your initiative
+    handled one real problem or change end to end.
+deliverable:
+  en: >-
+    A committed complete, documented, managed project/product initiative integrating the entire
+    course. Capstone deliverable, part 1.
+questions:
+  - id: endtoend
+    prompt: {en: "What does running the initiative integrate?"}
+    guidance: {en: "Framing and vision/discovery, a prioritised backlog and plan, delivery through sprints with tracking, stakeholder/communication and risk/change management, metrics and improvement, all led well — the whole discipline in one initiative."}
+  - id: managed
+    prompt: {en: "What makes it a managed initiative?"}
+    guidance: {en: "It produces the real artifacts and shows how you ran it — decisions made, problems and change handled, what was delivered and the value — demonstrating you actually managed it, not just planned it."}
+  - id: role
+    prompt: {en: "Why is this exactly what the role is?"}
+    guidance: {en: "Running project/product work end to end — framing, planning, delivering, managing stakeholders/risk, improving, leading — is the role itself; a complete, documented, managed initiative is what a portfolio needs."}
+rubric:
+  en:
+    - "Complete initiative run end to end (framed, vision, prioritised backlog, plan, sprints with tracking)"
+    - "Stakeholder, risk and change management, metrics and improvement integrated; led well (facilitation, value, sustainable, honest)"
+    - "Artifacts and a narrative of how it was run produced (decisions, problems/change handled, delivered, value)"
+    - "How one real problem/change was handled end to end shown; complete managed initiative committed"
+licence: CC-BY-SA-4.0

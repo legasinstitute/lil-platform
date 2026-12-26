@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Agile values and principles explained (working product, collaboration, responding to change, value early/feedback/adapt)"
+  - "Agile contrasted with plan-everything-up-front; why it fits uncertain work"
+  - "That the mindset matters more than the rituals explained"
+  - "Why up-front planning is risky for uncertain work and how agile reduces it explained; explainer committed"
+rubric:
+  - {criterion: "Agile values and principles explained (working product, collaboration, responding to change, value early/feedback/adapt)", weight: 25}
+  - {criterion: "Agile contrasted with plan-everything-up-front; why it fits uncertain work", weight: 25}
+  - {criterion: "That the mindset matters more than the rituals explained", weight: 25}
+  - {criterion: "Why up-front planning is risky for uncertain work and how agile reduces it explained; explainer committed", weight: 25}

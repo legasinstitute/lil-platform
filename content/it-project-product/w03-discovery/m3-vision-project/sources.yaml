@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Discovery to vision", url: "https://www.svpg.com/product-discovery/", note: "Discovery and vision."}
+  - {title: "Validated problem", url: "https://www.atlassian.com/agile/product-management/product-discovery", note: "Validation."}
+  - {title: "Vision grounded in value", url: "https://www.atlassian.com/agile/product-management/product-vision", note: "Grounded direction."}

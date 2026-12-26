@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Running Scrum", url: "https://www.atlassian.com/agile/scrum", note: "Running sprints."}
+  - {title: "Sprint planning", url: "https://www.atlassian.com/agile/scrum/sprint-planning", note: "Planning a sprint."}
+  - {title: "Retrospectives", url: "https://www.atlassian.com/team-playbook/plays/retrospective", note: "Retros."}

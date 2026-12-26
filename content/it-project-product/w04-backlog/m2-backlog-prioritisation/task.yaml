@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Build a product backlog (ordered list of stories/features/work), prioritise it by value
+    (value vs effort, impact on vision/goal, user/business value — using a simple framework),
+    and decide what not to do or defer (say no/later to focus on the most valuable) — taking two
+    backlog items and justifying which you'd do first, and naming one thing you decided not to
+    do and why.
+deliverable:
+  en: >-
+    A committed prioritised product backlog with the prioritisation reasoning (including what
+    not to do). Portfolio piece #11.
+questions:
+  - id: backlog
+    prompt: {en: "What is the product backlog?"}
+    guidance: {en: "The single, ordered list of everything that might be done (stories, features, fixes, improvements); its order is the plan of what comes next."}
+  - id: prioritise
+    prompt: {en: "Why is prioritisation the heart of the work?"}
+    guidance: {en: "You can never do everything (always more ideas than capacity), so deciding what delivers the most value and doing that first — by value vs effort, impact on the vision, user/business value — is the core skill."}
+  - id: whatnot
+    prompt: {en: "Why decide what NOT to do?"}
+    guidance: {en: "Prioritisation means saying no or 'later' to good ideas so you can focus on the most valuable ones; a backlog where everything is 'high priority' is unprioritised and useless."}
+rubric:
+  en:
+    - "Product backlog built (ordered list of stories/features/work)"
+    - "Prioritised by value (value vs effort, impact on vision/goal, user/business value; a framework used)"
+    - "What not to do or defer decided (say no/later to focus on the most valuable)"
+    - "Two items' ordering justified and one not-doing decision named; prioritised backlog and reasoning committed"
+licence: CC-BY-SA-4.0

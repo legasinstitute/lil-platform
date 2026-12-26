@@ -1,0 +1,5 @@
+id: w07-stakeholders
+title: {en: "W7 Stakeholders and communication (weeks 13-14)"}
+missions: [m1-stakeholders, m2-communication-reporting, m3-stakeholder-project]
+check: week-check.yaml
+module_proof: true

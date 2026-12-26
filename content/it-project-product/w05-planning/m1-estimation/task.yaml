@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Estimate work sensibly (size the work; avoid false precision), use relative estimation
+    (story points; sizing relative to each other, e.g. planning poker), and reason honestly
+    about uncertainty (estimates are forecasts, not promises; communicate uncertainty, re-
+    estimate as you learn) — explaining why relative sizing beats precise time estimates and why
+    an estimate isn't a promise.
+deliverable:
+  en: >-
+    A committed set of estimates using relative sizing, with a note on handling uncertainty
+    honestly. Portfolio piece #13.
+questions:
+  - id: relative
+    prompt: {en: "What is relative estimation?"}
+    guidance: {en: "Sizing stories relative to each other (e.g. story points — this story is about twice that one) rather than absolute time, because humans are better at relative comparison than absolute prediction, avoiding false precision."}
+  - id: uncertainty
+    prompt: {en: "Why are estimates forecasts, not promises?"}
+    guidance: {en: "The future is uncertain; an early estimate is a forecast under uncertainty, so you communicate it with ranges/confidence and re-estimate as you learn — treating it as a guarantee sets up failure."}
+  - id: trust
+    prompt: {en: "Why does honest estimation matter?"}
+    guidance: {en: "False precision ('exactly 3.5 days') is usually wrong and destroys trust when reality diverges; honest estimation (relative sizing, communicated uncertainty) builds trust and realistic plans."}
+rubric:
+  en:
+    - "Work estimated sensibly (sized; false precision avoided)"
+    - "Relative estimation used (story points; sizing relative to each other, e.g. planning poker)"
+    - "Uncertainty reasoned about honestly (forecasts not promises; communicated, re-estimated)"
+    - "Why relative beats precise time and why an estimate isn't a promise explained; estimates and note committed"
+licence: CC-BY-SA-4.0

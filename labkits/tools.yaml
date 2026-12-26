@@ -905,3 +905,12 @@ courses:
     - mkdocs
     - github
     later: {}
+  it-project-product:
+    kit: labkit-essentials
+    before_week_1:
+    - labkit-essentials
+    - firefox
+    - libreoffice
+    - git
+    - github
+    later: {}

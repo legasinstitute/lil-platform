@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Daily standup", url: "https://www.atlassian.com/agile/scrum/standups", note: "Standups."}
+  - {title: "Flow / WIP limits", url: "https://www.atlassian.com/agile/kanban/wip-limits", note: "Keeping work flowing."}
+  - {title: "Servant leadership / unblocking", url: "https://www.atlassian.com/agile/scrum/scrum-master", note: "Facilitation."}

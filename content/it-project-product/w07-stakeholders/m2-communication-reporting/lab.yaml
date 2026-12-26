@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clear stakeholder communication (tailored to audience, right cadence/channel)"
+  - "Status reported honestly and usefully (where things stand, done, next, real risks — not rosy)"
+  - "Managing up by surfacing problems early (no surprises; escalate with a plan, don't hide)"
+  - "'No surprises' rule and why early surfacing beats hiding explained; status report and note committed"
+rubric:
+  - {criterion: "Clear stakeholder communication (tailored to audience, right cadence/channel)", weight: 25}
+  - {criterion: "Status reported honestly and usefully (where things stand, done, next, real risks — not rosy)", weight: 25}
+  - {criterion: "Managing up by surfacing problems early (no surprises; escalate with a plan, don't hide)", weight: 25}
+  - {criterion: "'No surprises' rule and why early surfacing beats hiding explained; status report and note committed", weight: 25}

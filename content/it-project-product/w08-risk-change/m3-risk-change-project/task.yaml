@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce the risk and change management for your initiative: a risk register (real risks,
+    assessed, responses, owners) and a scope/change approach (protect scope tied to the goal;
+    handle change deliberately — evaluate, decide, re-plan honestly), making the initiative
+    resilient (prepared for problems) and in control (as things change) — showing one risk
+    you've prepared for and how your change approach would keep a change request from derailing
+    delivery.
+deliverable:
+  en: >-
+    A committed risk register + scope/change approach making the initiative resilient and
+    delivery in control. Portfolio piece #24.
+questions:
+  - id: resilient
+    prompt: {en: "What makes an initiative resilient?"}
+    guidance: {en: "Anticipating what could go wrong (a risk register with assessed risks and planned responses) and being in control as things change (scope protected, change handled deliberately) — prepared, not blindsided."}
+  - id: register
+    prompt: {en: "What's in the risk register?"}
+    guidance: {en: "The real risks to the initiative, assessed by likelihood/impact, with planned responses (mitigate/avoid/transfer/accept) and owners — reviewed proactively so problems are seen before they hit."}
+  - id: control
+    prompt: {en: "How does the change approach keep delivery in control?"}
+    guidance: {en: "By protecting scope tied to the goal and handling change deliberately (evaluate, decide, re-plan honestly, trade off) rather than absorbing it — so creep and change don't silently derail the plan."}
+rubric:
+  en:
+    - "Risk register produced for the initiative (real risks, assessed, responses, owners)"
+    - "Scope/change approach produced (protect scope tied to goal; handle change deliberately)"
+    - "Initiative made resilient (prepared for problems) and in control (as things change)"
+    - "One prepared-for risk and how the change approach prevents derailment shown; risk + change plan committed"
+licence: CC-BY-SA-4.0

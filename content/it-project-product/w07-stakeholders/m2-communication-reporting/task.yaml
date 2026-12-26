@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Communicate clearly with stakeholders (tailored to audience, right cadence/channel), report
+    status honestly and usefully (where things stand, done, next, real risks/problems — not
+    rosy), and manage up by surfacing problems early (no surprises; escalate with a plan, don't
+    hide) — explaining the 'no surprises' rule and why surfacing a problem early (with a plan)
+    beats hiding it.
+deliverable:
+  en: >-
+    A committed honest, useful status report plus an approach to communication and managing up.
+    Portfolio piece #20.
+questions:
+  - id: clear
+    prompt: {en: "What makes stakeholder communication clear?"}
+    guidance: {en: "Tailored to the audience (leadership wants outcomes and risks, the team wants specifics), at the right cadence and in the right channel — so each stakeholder gets what they need to stay aligned."}
+  - id: honest
+    prompt: {en: "What makes a status report good?"}
+    guidance: {en: "It's honest and useful — clearly where things stand (on track / at risk / off track), what's done, what's next, and the real risks and problems — not a rosy picture that hides trouble."}
+  - id: nosurprises
+    prompt: {en: "What is the 'no surprises' rule?"}
+    guidance: {en: "Surface problems early — a sponsor should hear about a risk or delay from you, early, with your plan, not discover it at the deadline; hiding problems destroys trust and removes the chance to help, while honest early escalation builds trust and gets support."}
+rubric:
+  en:
+    - "Clear stakeholder communication (tailored to audience, right cadence/channel)"
+    - "Status reported honestly and usefully (where things stand, done, next, real risks — not rosy)"
+    - "Managing up by surfacing problems early (no surprises; escalate with a plan, don't hide)"
+    - "'No surprises' rule and why early surfacing beats hiding explained; status report and note committed"
+licence: CC-BY-SA-4.0

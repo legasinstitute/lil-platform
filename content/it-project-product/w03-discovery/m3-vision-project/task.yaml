@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a grounded product direction for your initiative: discovery (the real problem and
+    users, key assumptions validated) and a clear product vision built on it (what, for whom,
+    why it matters), making the direction grounded (vision traces to a validated problem/user
+    value) and clear (a north star for prioritising) — showing how your vision traces back to a
+    validated problem from your discovery, not an assumption.
+deliverable:
+  en: >-
+    A committed grounded product direction (validated discovery + clear vision) answering what
+    to build and why. Portfolio piece #9.
+questions:
+  - id: direction
+    prompt: {en: "What is a grounded product direction?"}
+    guidance: {en: "Discovery (the real, validated problem and users) plus a clear vision built on it — answering what to build and why with evidence and direction, not a guess."}
+  - id: grounded
+    prompt: {en: "What makes the direction grounded?"}
+    guidance: {en: "The vision traces to a real, validated problem and user value (not an assumption) — you've checked the problem is real and worth solving before setting direction."}
+  - id: foundation
+    prompt: {en: "Why is this the product-thinking foundation?"}
+    guidance: {en: "Before planning and building, establishing that you're solving a real problem for real users with a clear vision is what prevents the expensive mistake of building the wrong thing well."}
+rubric:
+  en:
+    - "Discovery produced for the initiative (real problem and users, key assumptions validated)"
+    - "Clear product vision built on it (what, for whom, why it matters)"
+    - "Direction grounded (vision traces to a validated problem/user value) and clear (north star for prioritising)"
+    - "How the vision traces to a validated problem (not assumption) shown; discovery + vision committed"
+licence: CC-BY-SA-4.0

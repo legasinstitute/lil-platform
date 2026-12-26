@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Effective standups run (brief sync: progress, plan, blockers; coordination not a ritual)"
+  - "Work kept flowing (WIP limited so things finish; bottlenecks watched)"
+  - "Blockers removed fast (obstacles cleared so people aren't stuck)"
+  - "Facilitation vs micromanagement explained with an example of each; approach/note committed"
+rubric:
+  - {criterion: "Effective standups run (brief sync: progress, plan, blockers; coordination not a ritual)", weight: 25}
+  - {criterion: "Work kept flowing (WIP limited so things finish; bottlenecks watched)", weight: 25}
+  - {criterion: "Blockers removed fast (obstacles cleared so people aren't stuck)", weight: 25}
+  - {criterion: "Facilitation vs micromanagement explained with an example of each; approach/note committed", weight: 25}

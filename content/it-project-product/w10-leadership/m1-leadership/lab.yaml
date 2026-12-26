@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Leading/influencing without formal authority (trust, relationships, influence, credibility — buy-in not orders)"
+  - "Effective collaboration facilitated (purposeful meetings, group decisions, resolving disagreement)"
+  - "Team enabled to do its best work (clear obstacles, context/direction, protect focus, support — servant leadership)"
+  - "How to get buy-in from someone who doesn't report to you explained; approach and note committed"
+rubric:
+  - {criterion: "Leading/influencing without formal authority (trust, relationships, influence, credibility — buy-in not orders)", weight: 25}
+  - {criterion: "Effective collaboration facilitated (purposeful meetings, group decisions, resolving disagreement)", weight: 25}
+  - {criterion: "Team enabled to do its best work (clear obstacles, context/direction, protect focus, support — servant leadership)", weight: 25}
+  - {criterion: "How to get buy-in from someone who doesn't report to you explained; approach and note committed", weight: 25}

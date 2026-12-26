@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Effective retrospective run (safe/blameless; what went well, what didn't, why)"
+  - "Reflection turned into concrete, actionable improvements (specific changes with owners — not a vent)"
+  - "Continuous improvement built (improvements acted on; change over time)"
+  - "Why retros need concrete owned actions, and what an all-talk retro achieves, explained; retrospective and note committed"
+rubric:
+  - {criterion: "Effective retrospective run (safe/blameless; what went well, what didn't, why)", weight: 25}
+  - {criterion: "Reflection turned into concrete, actionable improvements (specific changes with owners — not a vent)", weight: 25}
+  - {criterion: "Continuous improvement built (improvements acted on; change over time)", weight: 25}
+  - {criterion: "Why retros need concrete owned actions, and what an all-talk retro achieves, explained; retrospective and note committed", weight: 25}

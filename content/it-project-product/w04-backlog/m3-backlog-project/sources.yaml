@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Backlog management", url: "https://www.atlassian.com/agile/scrum/backlog-refinement", note: "Managing the backlog."}
+  - {title: "Prioritised backlog", url: "https://www.atlassian.com/agile/product-management/prioritization", note: "Prioritisation."}
+  - {title: "Stories + backlog", url: "https://www.atlassian.com/agile/project-management/user-stories", note: "Stories in the backlog."}

@@ -245,6 +245,17 @@
    "kit": "labkit-essentials",
    "later": {}
   },
+  "it-project-product": {
+   "before_week_1": [
+    "labkit-essentials",
+    "firefox",
+    "libreoffice",
+    "git",
+    "github"
+   ],
+   "kit": "labkit-essentials",
+   "later": {}
+  },
   "it-support": {
    "before_week_1": [
     "labkit-essentials",

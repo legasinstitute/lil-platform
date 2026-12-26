@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Risk management", url: "https://www.atlassian.com/work-management/project-management/risk-management", note: "Risk."}
+  - {title: "Scope/change control", url: "https://www.atlassian.com/work-management/project-management/change-management", note: "Change control."}
+  - {title: "Resilient delivery", url: "https://www.atlassian.com/work-management/project-management", note: "In control."}

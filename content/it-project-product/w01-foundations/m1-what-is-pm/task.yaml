@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Distinguish project management from product management (what each is responsible for),
+    explain the goals of each role (deliver the defined thing vs decide what to build and why),
+    and contrast waterfall and agile ways of working (plan-up-front vs iterate-and-adapt) —
+    giving an example of a project-management concern and a product-management concern and
+    explaining the difference.
+deliverable:
+  en: >-
+    A committed explainer of project vs product management and waterfall vs agile. Portfolio
+    piece #1.
+questions:
+  - id: projectvsproduct
+    prompt: {en: "What's the difference between project and product management?"}
+    guidance: {en: "A project is a temporary effort to deliver a defined outcome (the project manager delivers the thing — scope, time, budget); a product is ongoing and serves users (the product manager decides what to build and why)."}
+  - id: roles
+    prompt: {en: "What are the two roles' goals?"}
+    guidance: {en: "Project management: delivering the defined thing (planning, coordinating, tracking, managing scope/time/risk). Product management: deciding what to build and why (users, vision, priorities, value) — they overlap but differ."}
+  - id: waterfallagile
+    prompt: {en: "What's waterfall vs agile?"}
+    guidance: {en: "Waterfall plans everything up front then executes in sequence (predictable but inflexible); agile works in short iterations, delivers incrementally and adapts as it learns (flexible, dominant in software)."}
+rubric:
+  en:
+    - "Project vs product management distinguished (what each is responsible for)"
+    - "Each role's goals explained (deliver the defined thing vs decide what to build and why)"
+    - "Waterfall vs agile contrasted (plan-up-front vs iterate-and-adapt)"
+    - "A project-management and a product-management concern given and differentiated; explainer committed"
+licence: CC-BY-SA-4.0

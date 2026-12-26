@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Track delivery progress with a board (To Do / In Progress / Done — state visible at a
+    glance) and burndown/burnup charts (work remaining/done vs plan — on track / ahead /
+    behind), making progress and problems honestly visible (truthful; problems surface early) —
+    explaining why honest visibility (showing problems early) beats a rosy board that hides
+    trouble until the deadline.
+deliverable:
+  en: >-
+    A committed progress-tracking setup (board + burndown/burnup) making progress and problems
+    honestly visible. Portfolio piece #17.
+questions:
+  - id: visibility
+    prompt: {en: "Why does delivery need visibility?"}
+    guidance: {en: "So everyone — team and stakeholders — can see where things stand, and problems surface early enough to act on; you can't manage what you can't see."}
+  - id: tools
+    prompt: {en: "What tools track progress?"}
+    guidance: {en: "A board (To Do / In Progress / Done) showing every item's state at a glance, and burndown/burnup charts showing work remaining/completed against the plan — revealing on track / ahead / behind."}
+  - id: honest
+    prompt: {en: "Why must tracking be honest?"}
+    guidance: {en: "Visibility only helps if truthful; a board or chart that hides problems (all 'on track' until it suddenly isn't) is worse than useless — honest tracking surfaces trouble early so you can re-plan, unblock or cut scope in time."}
+rubric:
+  en:
+    - "Progress tracked with a board (To Do / In Progress / Done; state visible at a glance)"
+    - "Burndown/burnup charts used (work remaining/done vs plan; on track/ahead/behind)"
+    - "Progress and problems made honestly visible (truthful; problems surface early)"
+    - "Why honest visibility beats a rosy board explained; tracking setup and note committed"
+licence: CC-BY-SA-4.0

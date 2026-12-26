@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Sprint run/simulated end to end (daily standups, unblocking, work flowing to Done)"
+  - "Visible, honest board and burndown/burnup maintained and responded to"
+  - "Managed toward the sprint goal honestly (unblock/re-plan/adjust scope, not hoping)"
+  - "Response to off-plan tracking and honest outcome described; evidence and reflection committed"
+rubric:
+  - {criterion: "Sprint run/simulated end to end (daily standups, unblocking, work flowing to Done)", weight: 25}
+  - {criterion: "Visible, honest board and burndown/burnup maintained and responded to", weight: 25}
+  - {criterion: "Managed toward the sprint goal honestly (unblock/re-plan/adjust scope, not hoping)", weight: 25}
+  - {criterion: "Response to off-plan tracking and honest outcome described; evidence and reflection committed", weight: 25}

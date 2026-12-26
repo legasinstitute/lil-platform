@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Work estimated sensibly (sized; false precision avoided)"
+  - "Relative estimation used (story points; sizing relative to each other, e.g. planning poker)"
+  - "Uncertainty reasoned about honestly (forecasts not promises; communicated, re-estimated)"
+  - "Why relative beats precise time and why an estimate isn't a promise explained; estimates and note committed"
+rubric:
+  - {criterion: "Work estimated sensibly (sized; false precision avoided)", weight: 25}
+  - {criterion: "Relative estimation used (story points; sizing relative to each other, e.g. planning poker)", weight: 25}
+  - {criterion: "Uncertainty reasoned about honestly (forecasts not promises; communicated, re-estimated)", weight: 25}
+  - {criterion: "Why relative beats precise time and why an estimate isn't a promise explained; estimates and note committed", weight: 25}

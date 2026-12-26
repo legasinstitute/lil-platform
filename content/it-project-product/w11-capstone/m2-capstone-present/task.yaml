@@ -1,0 +1,31 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone as a project/product manager would to leadership: the goal
+    and value, how you ran it, the key decisions and trade-offs and why (priorities, risks,
+    scope, change), the outcome (honestly, including what didn't go to plan), and what you
+    learned; defend your decisions under questioning (why this priority, how you handled
+    risk/change/stakeholders, what you'd do differently) grounded in value, trade-offs and sound
+    judgment — taking your single hardest decision or trade-off and presenting the reasoning
+    you'd defend it with to leadership.
+deliverable:
+  en: >-
+    A committed professional presentation of the capstone plus a delivered or recorded defence,
+    grounding decisions in value and sound judgment. Capstone deliverable, part 2.
+questions:
+  - id: present
+    prompt: {en: "How do you present an initiative to leadership?"}
+    guidance: {en: "The goal and value (what it was for and delivered — outcomes), how you ran it, the key decisions and trade-offs and why, the honest outcome, and what you learned — accounting for how you ran the work."}
+  - id: ground
+    prompt: {en: "Why ground decisions in value, trade-offs and judgment?"}
+    guidance: {en: "Decisions defended by value, trade-offs and sound reasoning (why you prioritised this, handled that risk/change this way) are professional and defensible; and honesty about what didn't work builds trust."}
+  - id: account
+    prompt: {en: "Why must a manager account for their work?"}
+    guidance: {en: "Delivery reviews, leadership updates and PM interviews demand it; a manager who can run the work and account for it with honest, sound reasoning — owning trade-offs and what they'd change — is ready to lead."}
+rubric:
+  en:
+    - "Capstone presented to leadership (goal/value, how you ran it, key decisions/trade-offs, outcome, learnings)"
+    - "Decisions grounded in value, trade-offs and sound judgment; honest about what didn't go to plan"
+    - "Decisions defended under questioning (priority, risk/change/stakeholders, what you'd do differently)"
+    - "Hardest decision/trade-off's reasoning presented as to leadership; presentation delivered and committed"
+licence: CC-BY-SA-4.0

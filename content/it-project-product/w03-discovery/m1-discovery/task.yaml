@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Explain product discovery and why building the wrong thing is the costliest mistake,
+    understand users and their real problems (research, problem before solution), and validate
+    what's worth building (test assumptions cheaply before building) — explaining 'fall in love
+    with the problem, not the solution' with an example of the trap it avoids.
+deliverable:
+  en: >-
+    A committed discovery work (user/problem understanding + validation) that reduces the risk
+    of building the wrong thing. Portfolio piece #7.
+questions:
+  - id: discovery
+    prompt: {en: "What is product discovery?"}
+    guidance: {en: "The work of understanding the problem and users before committing to a solution — who the users are, their real needs/problems, and what's genuinely worth building — so you build the right thing."}
+  - id: wrongthing
+    prompt: {en: "Why is building the wrong thing the costliest mistake?"}
+    guidance: {en: "Delivering something well-made that users don't need wastes all the time and money spent; discovery reduces this biggest risk by validating the problem and solution before expensive building."}
+  - id: loveproblem
+    prompt: {en: "What does 'fall in love with the problem, not the solution' mean?"}
+    guidance: {en: "Understand and validate the real problem deeply rather than jumping to and committing to a solution; a common trap is loving a solution and never checking it solves a real, wanted problem."}
+rubric:
+  en:
+    - "Product discovery and why building the wrong thing is costliest explained"
+    - "Users and their real problems understood (research; problem before solution)"
+    - "What's worth building validated (assumptions tested cheaply before building)"
+    - "'Fall in love with the problem' explained with the trap it avoids; discovery work and note committed"
+licence: CC-BY-SA-4.0

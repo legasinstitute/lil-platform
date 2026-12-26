@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Lead and influence without formal authority (trust, relationships, influence, credibility —
+    buy-in not orders), facilitate effective collaboration (purposeful meetings, group
+    decisions, resolving disagreement), and enable the team to do its best work (clear
+    obstacles, give context/direction, protect focus, support — servant leadership) — explaining
+    how you'd get buy-in from someone who doesn't report to you, without authority to command
+    them.
+deliverable:
+  en: >-
+    A committed approach to leading without authority, facilitation and enabling a team.
+    Portfolio piece #28.
+questions:
+  - id: noauthority
+    prompt: {en: "What does leading without authority mean?"}
+    guidance: {en: "PMs usually have responsibility without authority — accountable for the outcome but the team doesn't report to them; so they lead through influence, trust and credibility (buy-in), not command."}
+  - id: influence
+    prompt: {en: "How do you lead through influence?"}
+    guidance: {en: "Build trust and relationships, persuade with clear reasoning, shared goals and what's in it for others, and be reliable, honest and competent — getting buy-in rather than issuing orders."}
+  - id: enable
+    prompt: {en: "What is the enabling/servant-leadership mindset?"}
+    guidance: {en: "Your job is to enable the team to do its best work — clear obstacles, provide context and direction, protect focus, facilitate collaboration and support them — not to boss or control."}
+rubric:
+  en:
+    - "Leading/influencing without formal authority (trust, relationships, influence, credibility — buy-in not orders)"
+    - "Effective collaboration facilitated (purposeful meetings, group decisions, resolving disagreement)"
+    - "Team enabled to do its best work (clear obstacles, context/direction, protect focus, support — servant leadership)"
+    - "How to get buy-in from someone who doesn't report to you explained; approach and note committed"
+licence: CC-BY-SA-4.0

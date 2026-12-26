@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Progress tracked with a board (To Do / In Progress / Done; state visible at a glance)"
+  - "Burndown/burnup charts used (work remaining/done vs plan; on track/ahead/behind)"
+  - "Progress and problems made honestly visible (truthful; problems surface early)"
+  - "Why honest visibility beats a rosy board explained; tracking setup and note committed"
+rubric:
+  - {criterion: "Progress tracked with a board (To Do / In Progress / Done; state visible at a glance)", weight: 25}
+  - {criterion: "Burndown/burnup charts used (work remaining/done vs plan; on track/ahead/behind)", weight: 25}
+  - {criterion: "Progress and problems made honestly visible (truthful; problems surface early)", weight: 25}
+  - {criterion: "Why honest visibility beats a rosy board explained; tracking setup and note committed", weight: 25}

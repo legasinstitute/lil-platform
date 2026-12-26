@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Agile metrics", url: "https://www.atlassian.com/agile/project-management/metrics", note: "Delivery metrics."}
+  - {title: "Velocity", url: "https://www.atlassian.com/agile/project-management/velocity-scrum", note: "Velocity for forecasting."}
+  - {title: "Outcomes over output", url: "https://www.svpg.com/outcome-over-output/", note: "Value vs output."}

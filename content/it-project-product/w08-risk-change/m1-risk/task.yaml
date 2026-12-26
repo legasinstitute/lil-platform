@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Identify risks (what could threaten goal/time/budget/quality), assess them (by likelihood
+    and impact — focus on the ones that matter), and plan responses (mitigate / avoid / transfer
+    / accept with contingency), tracking them in a risk register and managing proactively —
+    taking one real risk, assessing it (likelihood/impact), and giving your response and why.
+deliverable:
+  en: >-
+    A committed risk register (identified, assessed, responses) with a note on managing risk
+    proactively. Portfolio piece #22.
+questions:
+  - id: identify
+    prompt: {en: "What is risk identification?"}
+    guidance: {en: "Thinking ahead about what could go wrong — what could threaten the goal, time, budget or quality (a dependency slips, a resource leaves, a technical unknown, a stakeholder pulls support)."}
+  - id: assess
+    prompt: {en: "Why assess by likelihood and impact?"}
+    guidance: {en: "To focus on the risks that matter (high likelihood and/or high impact) rather than every remote possibility — so effort goes where the real threats are."}
+  - id: respond
+    prompt: {en: "What are the risk responses?"}
+    guidance: {en: "Mitigate (reduce likelihood/impact now), avoid (change the plan to sidestep), transfer (shift it, e.g. a contract), or accept (consciously, with a contingency) — tracked in a risk register and reviewed regularly, anticipating not reacting."}
+rubric:
+  en:
+    - "Risks identified (what could threaten goal/time/budget/quality)"
+    - "Assessed by likelihood and impact (focus on the ones that matter)"
+    - "Responses planned (mitigate/avoid/transfer/accept with contingency); tracked in a risk register"
+    - "One risk assessed and a response given with reasoning; risk register and note committed"
+licence: CC-BY-SA-4.0
