@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Export a piece correctly (resolution, codec, container/format, frame rate), choosing
+    codec/format sensibly (e.g. H.264 MP4 for web) and setting bitrate for quality, and
+    balancing quality against file size for the purpose (master vs web vs low-bandwidth) —
+    explaining the quality-vs-file-size trade-off (bitrate) and your export choice for a web-
+    delivered piece.
+deliverable:
+  en: >-
+    A committed correctly-exported file with a note on the settings and the quality/size trade-
+    off. Portfolio piece #28.
+questions:
+  - id: export
+    prompt: {en: "Why does correct export matter?"}
+    guidance: {en: "Exporting turns the edit into a finished file; getting it wrong means the piece looks worse than it should, won't play, or is needlessly huge — so finished work must be exported right."}
+  - id: settings
+    prompt: {en: "What are the key export settings?"}
+    guidance: {en: "Resolution (match purpose), codec (H.264 is the standard compatible choice), container/format (.mp4 common), bitrate (data per second), and frame rate (match footage)."}
+  - id: tradeoff
+    prompt: {en: "What's the quality-vs-size trade-off?"}
+    guidance: {en: "Higher bitrate means better quality but a bigger file; you choose settings for the purpose (a high-quality master vs a web-optimised or low-bandwidth file), balancing looking good against being shareable."}
+rubric:
+  en:
+    - "Piece exported correctly (resolution, codec, container/format, frame rate)"
+    - "Codec/format chosen sensibly (e.g. H.264 MP4 for web); bitrate set for quality"
+    - "Quality balanced against file size for the purpose (master vs web vs low-bandwidth)"
+    - "Bitrate quality/size trade-off and the web export choice explained; exported file and note committed"
+licence: CC-BY-SA-4.0

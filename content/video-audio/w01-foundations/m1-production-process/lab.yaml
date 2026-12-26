@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Production process explained (pre-production, production, post-production)"
+  - "What each stage involves and why planning/post matter as much as the shoot described"
+  - "Finished-piece mindset (not just capturing footage) explained"
+  - "What goes wrong skipping pre-production or post explained; explainer committed"
+rubric:
+  - {criterion: "Production process explained (pre-production, production, post-production)", weight: 25}
+  - {criterion: "What each stage involves and why planning/post matter as much as the shoot described", weight: 25}
+  - {criterion: "Finished-piece mindset (not just capturing footage) explained", weight: 25}
+  - {criterion: "What goes wrong skipping pre-production or post explained; explainer committed", weight: 25}

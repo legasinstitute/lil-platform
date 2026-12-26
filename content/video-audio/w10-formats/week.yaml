@@ -1,0 +1,5 @@
+id: w10-formats
+title: {en: "W10 Formats, platforms and distribution (weeks 19-20)"}
+missions: [m1-export-formats, m2-platforms, m3-distribution-project]
+check: week-check.yaml
+module_proof: true

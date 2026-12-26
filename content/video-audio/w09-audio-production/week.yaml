@@ -1,0 +1,5 @@
+id: w09-audio-production
+title: {en: "W9 Audio production and podcasting (weeks 17-18)"}
+missions: [m1-podcast-production, m2-podcast-edit-publish, m3-podcast-project]
+check: week-check.yaml
+module_proof: true

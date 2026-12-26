@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Do colour work on footage: colour-correct (fix exposure/white balance for accuracy, match
+    shots for consistency) and colour-grade for a mood/look (deliberate tone/style creating a
+    cohesive look), giving the footage a finished, intentional look (consistent + styled) —
+    showing before/after and explaining what the correction fixed and what the grade adds.
+deliverable:
+  en: >-
+    A committed corrected and graded piece of footage (before/after) with a note on the
+    correction and grade. Portfolio piece #22.
+questions:
+  - id: correction
+    prompt: {en: "What is colour correction?"}
+    guidance: {en: "Fixing footage so it looks right and consistent — correcting exposure/white balance for accurate colour (whites white) and matching shots across the piece — the baseline, since off/inconsistent colour looks amateur."}
+  - id: grading
+    prompt: {en: "What is colour grading?"}
+    guidance: {en: "Deliberately shaping colour/tone to create a mood and style — warm/golden for nostalgia, cool/desaturated for seriousness, punchy for energy — giving a piece a cohesive, intentional look."}
+  - id: look
+    prompt: {en: "Why does colour work matter?"}
+    guidance: {en: "It's a major part of the finished look; correction makes footage consistent and accurate (not amateur), and a grade gives it a distinctive, intentional style — together making footage look finished, not raw."}
+rubric:
+  en:
+    - "Footage colour-corrected (exposure/white balance accurate; shots matched for consistency)"
+    - "Colour-graded for a mood/look (deliberate tone/style, cohesive look)"
+    - "Footage given a finished, intentional look (consistent + styled)"
+    - "Before/after shown; what correction fixed and grade adds explained; footage and note committed"
+licence: CC-BY-SA-4.0

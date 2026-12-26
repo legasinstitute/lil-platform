@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a complete video end to end integrating the whole course: pre-production (concept,
+    plan, storyboard), production (well-shot with deliberate shot language, well-lit, clean
+    audio), post-production (edited and paced, sound-designed/mixed/mastered, colour-graded,
+    titled/graphics), then exported and delivered for its platform — polished and professional
+    across every dimension and coherent as a whole — pointing to how each production stage shows
+    up in the finished piece from concept through delivery.
+deliverable:
+  en: >-
+    A committed complete video production integrating the entire course — a polished,
+    professional, finished piece. Capstone deliverable, part 1.
+questions:
+  - id: endtoend
+    prompt: {en: "What does the complete production integrate?"}
+    guidance: {en: "Pre-production (concept, plan, storyboard), production (shot language, lighting, clean audio), post (editing/pacing, sound design/mix, colour grade, titles/graphics), and export/delivery — the whole pipeline in one piece."}
+  - id: polished
+    prompt: {en: "What does polished and professional mean here?"}
+    guidance: {en: "Strong across every dimension — story, visuals, lighting, sound, edit, colour, graphics, delivery — and coherent as a whole; a finished piece that works, not a rough clip."}
+  - id: portfolio
+    prompt: {en: "Why is this what defines a video portfolio?"}
+    guidance: {en: "A complete, professional-quality piece made properly end to end showcases the entire pipeline and real capability — exactly what a video portfolio is built on and what the field hires on."}
+rubric:
+  en:
+    - "Complete video produced end to end (concept/plan/storyboard, shot/lit, clean audio, edited/paced, sound/mixed, graded/titled, exported/delivered)"
+    - "Every production stage integrated into one coherent piece"
+    - "Polished and professional across story, visuals, lighting, sound, edit, colour, graphics, delivery"
+    - "How each stage shows up from concept to delivery pointed to; complete production committed"
+licence: CC-BY-SA-4.0

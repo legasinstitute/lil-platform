@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Finish the audio of a piece: edit and clean it (trim, reduce noise, fix gaps with room
+    tone), mix the layers (dialogue clear/on top, music supporting and ducking under speech,
+    effects/ambience balanced), and master to a consistent, appropriate loudness (not too quiet,
+    not clipping) — explaining what 'ducking' the music under dialogue does and why consistent
+    loudness matters.
+deliverable:
+  en: >-
+    A committed mixed and mastered audio (or piece) — clean, balanced, consistent — with a note
+    on the mix. Portfolio piece #20.
+questions:
+  - id: mix
+    prompt: {en: "What is mixing in audio post?"}
+    guidance: {en: "Setting the relative levels of all layers (dialogue, music, SFX, ambience) so they balance — dialogue clear and on top, music supporting underneath, effects and ambience placed — a pleasant, intelligible blend where nothing fights."}
+  - id: ducking
+    prompt: {en: "What does ducking do?"}
+    guidance: {en: "It lowers the music automatically when someone speaks, so the music supports but doesn't bury the dialogue — keeping speech clear and on top while music fills the gaps."}
+  - id: master
+    prompt: {en: "Why master to consistent loudness?"}
+    guidance: {en: "So the piece sounds as loud and clean as professional content — not too quiet or clipping, and consistent across the piece and in line with where it plays; it's what makes a piece sound finished."}
+rubric:
+  en:
+    - "Audio edited and cleaned (trim, noise reduction, gaps fixed with room tone)"
+    - "Layers mixed (dialogue clear/on top, music ducking under speech, effects/ambience balanced)"
+    - "Mastered to consistent, appropriate loudness (not too quiet, not clipping)"
+    - "Ducking's effect and why consistent loudness matters explained; mixed/mastered audio and note committed"
+licence: CC-BY-SA-4.0

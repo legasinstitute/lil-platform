@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a complete podcast episode end to end: planned and structured (hook, flow, outro),
+    well-recorded (clean audio), edited tight (engaging, no dead air), mixed and mastered
+    (balanced, consistent, comfortable loudness), and prepared for publishing (right format) — a
+    real, listenable, finished programme taken from plan to publish-ready — describing its
+    structure and confirming it's edited tight and mastered to a comfortable, consistent
+    loudness.
+deliverable:
+  en: >-
+    A committed complete podcast episode (plan to publish-ready) — a finished, listenable audio
+    programme. Portfolio piece #27.
+questions:
+  - id: endtoend
+    prompt: {en: "What does a complete episode demonstrate?"}
+    guidance: {en: "The full audio-production pipeline — planned/structured, well-recorded, edited tight, mixed/mastered, and publish-ready — taking audio from idea to release."}
+  - id: listenable
+    prompt: {en: "What makes it a real, listenable programme?"}
+    guidance: {en: "It's engaging (structured, tight, well-delivered), clean (good recording), consistent (mastered to comfortable loudness), and in the right format — something you could genuinely publish and someone would enjoy."}
+  - id: accessible
+    prompt: {en: "Why is audio production especially accessible?"}
+    guidance: {en: "It needs no camera or lighting — just clean recording and editing — so it's one of the most accessible ways to produce real, finished media end to end."}
+rubric:
+  en:
+    - "Complete podcast episode produced end to end (planned, recorded, edited, mixed/mastered, publish-ready)"
+    - "Real, listenable, finished programme (engaging, clean, consistent, right format)"
+    - "Taken from plan to publish-ready"
+    - "Structure described; edited tight and mastered to comfortable consistent loudness confirmed; episode and note committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Plan and shoot a short visual sequence (storyboard/shot list) that tells a small, clear
+    story mostly through images: shot with deliberate shot language and composition (purposeful
+    mix, good framing, coverage), making the images carry the story and emotion (show, don't
+    tell; minimal/no narration) — explaining how a viewer understands your story from the images
+    alone, pointing to specific shots.
+deliverable:
+  en: >-
+    A committed short visually-told sequence (planned, well-shot, well-composed) telling a small
+    story through images. Portfolio piece #6.
+questions:
+  - id: visualstory
+    prompt: {en: "What is a visually-told sequence?"}
+    guidance: {en: "A short piece that tells a small, clear story mostly through images — a viewer understands and feels it from the shots, framing and order, with minimal or no narration."}
+  - id: planshoot
+    prompt: {en: "Why plan then shoot deliberately?"}
+    guidance: {en: "A storyboard/shot list ensures you capture the shots the story needs, and deliberate shot language and composition make each shot carry meaning — so the sequence tells the story rather than just records."}
+  - id: essence
+    prompt: {en: "Why is this the essence of video?"}
+    guidance: {en: "Film is a visual medium; making images carry the story (show, don't tell) is what distinguishes it from illustrated audio — so a sequence told through images is the real test of visual storytelling."}
+rubric:
+  en:
+    - "Short visual sequence planned (storyboard/shot list) telling a small, clear story"
+    - "Shot with deliberate shot language and composition (mix, framing, coverage)"
+    - "Images carry the story and emotion (show, don't tell; minimal/no narration)"
+    - "How a viewer gets the story from images alone explained (specific shots); sequence and plan committed"
+licence: CC-BY-SA-4.0

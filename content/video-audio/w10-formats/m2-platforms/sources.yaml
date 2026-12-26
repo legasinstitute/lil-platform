@@ -1,0 +1,6 @@
+licence: CC-BY-SA-4.0
+adapted_from: []   # Original LIL writing; facts checked against the references below.
+references:
+  - {title: "Video aspect ratios", url: "https://www.studiobinder.com/blog/aspect-ratio/", note: "Aspect ratios."}
+  - {title: "Platform specs / social video", url: "https://blog.hootsuite.com/social-media-video-specs/", note: "Platform specs."}
+  - {title: "Captions / sound-off", url: "https://www.nngroup.com/articles/video-captions/", note: "Captions for feeds."}

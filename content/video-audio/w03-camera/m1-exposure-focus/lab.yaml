@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Exposure controlled (not too dark / not blown out; well-exposed)"
+  - "Focus controlled (subject sharp; depth of field understood)"
+  - "Frame rate and resolution set sensibly; settings controlled deliberately (even on phone)"
+  - "A well-exposed sharp shot and its exposure/focus choices (vs auto) explained; footage and note committed"
+rubric:
+  - {criterion: "Exposure controlled (not too dark / not blown out; well-exposed)", weight: 25}
+  - {criterion: "Focus controlled (subject sharp; depth of field understood)", weight: 25}
+  - {criterion: "Frame rate and resolution set sensibly; settings controlled deliberately (even on phone)", weight: 25}
+  - {criterion: "A well-exposed sharp shot and its exposure/focus choices (vs auto) explained; footage and note committed", weight: 25}

@@ -1,0 +1,46 @@
+id: video-audio
+title: {en: "Video and Audio Production"}
+entry: open
+weeks: 24
+owner: "Media authors (to be appointed)"
+review_date: 2027-12-01
+story:
+  en: "KFL Group and the people around it need video and audio — promos and explainers, interviews and stories, a podcast, social cuts. Sahr Moiwa, a producer in Freetown, takes you on to learn the craft properly. Week by week you make real pieces — in free professional tools (Kdenlive, Audacity, OBS), shooting on whatever camera or phone you have — from your first edit through shot language, lighting, sound, editing, sound design, colour and a podcast, to a complete, polished video production."
+nice_work_roles: [Video Production, Audio Production, Content Creation]
+welcome:
+  en: |-
+    Video and audio production is storytelling with pictures and sound — and it's a craft of
+    learnable skills across planning, shooting, recording, editing and finishing. You can do all
+    of it with free professional tools and whatever camera or phone you have. This course
+    teaches that craft hands-on, by making real pieces.
+
+    Over twenty-four weeks you join KFL's media work under Sahr, and you build a body of real
+    production. You start with the foundations — the production process and the free tools —
+    then visual storytelling and shot language, camera and capture, lighting, audio (sound is
+    half of video), editing, sound design and music, colour and motion graphics, and audio
+    production and podcasting. You finish with formats, platforms and distribution, and a
+    complete video-production capstone, presented and defended as a producer.
+
+    How you learn: gentle at the start, harder each week, always by making — real footage, well-
+    lit scenes, clean audio, edited pieces, sound-designed and colour-graded work, a complete
+    podcast episode, platform-ready cuts, and a full video production — all in Kdenlive,
+    Audacity and OBS, which are free, on whatever camera or phone you have. You'll build a
+    portfolio of thirty real pieces. And the craft runs through everything: a finished piece
+    comes from the whole process — plan, capture, and finish — not just pointing a camera; and
+    sound matters as much as picture.
+
+    Anyone can record a clip. Few can plan, shoot and light well, capture clean sound, edit a
+    story that holds attention, finish it with sound, colour and graphics, and deliver it for
+    where it's watched. This course makes you one of them — with free tools and a portfolio to
+    prove it. Let's make.
+outcomes:
+  en:
+    - "Understand and work through the whole production process."
+    - "Tell stories visually with shot language, composition and good capture."
+    - "Light scenes well and for mood; record clean, professional audio."
+    - "Edit footage into coherent, well-paced, polished pieces."
+    - "Design and mix sound; colour-grade and add titles/motion graphics."
+    - "Produce a complete podcast / audio programme end to end."
+    - "Export and adapt content correctly for different platforms."
+    - "Produce and defend a complete, polished video production."
+award: {en: "LIL Certificate: Video and Audio Production"}

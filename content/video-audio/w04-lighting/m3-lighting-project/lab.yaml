@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Scene well-lit (fundamentals) with intentional mood matching the story"
+  - "Combined with good capture (exposed, sharp, stable) and shot language (deliberate, composed)"
+  - "Achieved with available light / minimal gear"
+  - "How lighting and shot choices make it professional and purposeful explained; scene and note committed"
+rubric:
+  - {criterion: "Scene well-lit (fundamentals) with intentional mood matching the story", weight: 25}
+  - {criterion: "Combined with good capture (exposed, sharp, stable) and shot language (deliberate, composed)", weight: 25}
+  - {criterion: "Achieved with available light / minimal gear", weight: 25}
+  - {criterion: "How lighting and shot choices make it professional and purposeful explained; scene and note committed", weight: 25}

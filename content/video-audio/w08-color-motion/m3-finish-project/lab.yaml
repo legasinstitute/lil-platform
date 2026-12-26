@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Piece colour-corrected and graded for a consistent, intentional look"
+  - "Clear, well-designed titles/text and simple motion graphics added (supporting, not cluttering)"
+  - "Piece looks professionally finished (cohesive colour look + polished graphics)"
+  - "How colour and graphics together make it look finished explained; finished-look piece and note committed"
+rubric:
+  - {criterion: "Piece colour-corrected and graded for a consistent, intentional look", weight: 25}
+  - {criterion: "Clear, well-designed titles/text and simple motion graphics added (supporting, not cluttering)", weight: 25}
+  - {criterion: "Piece looks professionally finished (cohesive colour look + polished graphics)", weight: 25}
+  - {criterion: "How colour and graphics together make it look finished explained; finished-look piece and note committed", weight: 25}

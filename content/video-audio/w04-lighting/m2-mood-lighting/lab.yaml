@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Lighting used to set mood (high-key open/cheerful, low-key dramatic/moody)"
+  - "Lighting matched to the story/message of the piece"
+  - "Worked creatively with available light (shape, block, bounce, position)"
+  - "Two moods shown and which story each suits explained; mood-lit shot and note committed"
+rubric:
+  - {criterion: "Lighting used to set mood (high-key open/cheerful, low-key dramatic/moody)", weight: 25}
+  - {criterion: "Lighting matched to the story/message of the piece", weight: 25}
+  - {criterion: "Worked creatively with available light (shape, block, bounce, position)", weight: 25}
+  - {criterion: "Two moods shown and which story each suits explained; mood-lit shot and note committed", weight: 25}

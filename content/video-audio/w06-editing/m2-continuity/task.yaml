@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Edit with continuity (match action, consistent direction, avoid unintentional jump cuts),
+    use transitions appropriately (the cut as default; dissolves/others only with purpose; no
+    flashy overuse), and polish the edit (tight clean cuts, no stray frames, smooth audio across
+    cuts) — explaining why the plain cut is usually best and what overusing flashy transitions
+    signals.
+deliverable:
+  en: >-
+    A committed clean, seamless edit with continuity, appropriate transitions and polish.
+    Portfolio piece #17.
+questions:
+  - id: continuity
+    prompt: {en: "What is continuity in editing?"}
+    guidance: {en: "Consecutive shots matching so cuts don't jar — matching action across the cut, consistent screen direction, and avoiding unintentional jump cuts — so the viewer follows smoothly."}
+  - id: cut
+    prompt: {en: "Why is the plain cut usually best?"}
+    guidance: {en: "It's invisible and keeps pace; fancier transitions (dissolves, wipes) have specific uses (a dissolve suggests time passing) but overusing flashy transitions on every cut is a classic amateur tell."}
+  - id: polish
+    prompt: {en: "What polish makes an edit professional?"}
+    guidance: {en: "Tight clean cuts, no accidental stray frames, consistent look, and smooth audio across cuts (room tone) — making the edit clean and invisible so the viewer experiences the story, not the editing."}
+rubric:
+  en:
+    - "Edited with continuity (matched action, consistent direction, no unintentional jump cuts)"
+    - "Transitions used appropriately (cut as default; others with purpose; no flashy overuse)"
+    - "Edit polished (tight clean cuts, no stray frames, smooth audio across cuts)"
+    - "Why the plain cut is best and what flashy-transition overuse signals explained; clean edit and note committed"
+licence: CC-BY-SA-4.0

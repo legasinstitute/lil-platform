@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Edited with continuity (matched action, consistent direction, no unintentional jump cuts)"
+  - "Transitions used appropriately (cut as default; others with purpose; no flashy overuse)"
+  - "Edit polished (tight clean cuts, no stray frames, smooth audio across cuts)"
+  - "Why the plain cut is best and what flashy-transition overuse signals explained; clean edit and note committed"
+rubric:
+  - {criterion: "Edited with continuity (matched action, consistent direction, no unintentional jump cuts)", weight: 25}
+  - {criterion: "Transitions used appropriately (cut as default; others with purpose; no flashy overuse)", weight: 25}
+  - {criterion: "Edit polished (tight clean cuts, no stray frames, smooth audio across cuts)", weight: 25}
+  - {criterion: "Why the plain cut is best and what flashy-transition overuse signals explained; clean edit and note committed", weight: 25}

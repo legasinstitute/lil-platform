@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clean, complete audio piece recorded (narration, interview, or full scene audio)"
+  - "Voice (clean, clear), ambience/room tone and balanced levels handled"
+  - "Free of major problems (clipping, echo, noise, inconsistency) — professional quality"
+  - "Professional-quality qualities pointed to and one avoided problem named; piece and note committed"
+rubric:
+  - {criterion: "Clean, complete audio piece recorded (narration, interview, or full scene audio)", weight: 25}
+  - {criterion: "Voice (clean, clear), ambience/room tone and balanced levels handled", weight: 25}
+  - {criterion: "Free of major problems (clipping, echo, noise, inconsistency) — professional quality", weight: 25}
+  - {criterion: "Professional-quality qualities pointed to and one avoided problem named; piece and note committed", weight: 25}

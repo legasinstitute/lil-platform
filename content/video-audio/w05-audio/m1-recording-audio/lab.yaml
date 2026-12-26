@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Clean, clear audio recorded (intelligible, free of major problems)"
+  - "Appropriate mic and good placement used (close to the source)"
+  - "Environment controlled; common problems avoided (clipping, noise, echo, wind)"
+  - "Why proximity matters and two avoided environment problems explained; recording and note committed"
+rubric:
+  - {criterion: "Clean, clear audio recorded (intelligible, free of major problems)", weight: 25}
+  - {criterion: "Appropriate mic and good placement used (close to the source)", weight: 25}
+  - {criterion: "Environment controlled; common problems avoided (clipping, noise, echo, wind)", weight: 25}
+  - {criterion: "Why proximity matters and two avoided environment problems explained; recording and note committed", weight: 25}

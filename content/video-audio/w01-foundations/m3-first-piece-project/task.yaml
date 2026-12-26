@@ -1,0 +1,28 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Produce a short but complete piece end to end: plan a simple short piece (idea/outline, what
+    to capture), capture footage and/or audio (a phone is fine), and edit it into a short
+    finished piece (trim, arrange, title, export) delivered complete — reflecting on one thing
+    that was harder than expected in taking it from idea to finished export.
+deliverable:
+  en: >-
+    A committed first complete short piece taken through plan, capture and edit to a finished
+    export. Portfolio piece #3.
+questions:
+  - id: fullarc
+    prompt: {en: "What is the full production arc?"}
+    guidance: {en: "Plan (idea, what to capture) → capture (shoot/record) → edit (assemble, trim, title, export) → finished piece — taking something from idea all the way to a delivered export."}
+  - id: complete
+    prompt: {en: "Why deliver something complete, not raw clips?"}
+    guidance: {en: "A finished piece (even a short, simple one) teaches the whole process and is a real deliverable; raw clips aren't production — finishing is where it becomes a piece."}
+  - id: phone
+    prompt: {en: "Why is a phone fine to start?"}
+    guidance: {en: "Modern phones shoot good footage; the skills are in planning, capture craft and editing, not expensive gear — so you can learn and make real pieces with what you have."}
+rubric:
+  en:
+    - "Simple short piece planned (idea/outline, what to capture)"
+    - "Footage and/or audio captured (phone is fine)"
+    - "Edited into a short finished piece (trim, arrange, title, export) and delivered complete"
+    - "One harder-than-expected reflection; finished piece and note committed"
+licence: CC-BY-SA-4.0

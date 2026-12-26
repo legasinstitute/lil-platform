@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Capstone presented professionally (piece screened; process, key decisions and why, improvements, delivery)"
+  - "Decisions grounded in intent and craft (story, visuals, lighting, sound, edit, colour — deliberate)"
+  - "Choices defended under questioning (approach/look, problems solved, hardest part, changes)"
+  - "One key decision's intent/craft reasoning presented; presentation delivered and committed"
+rubric:
+  - {criterion: "Capstone presented professionally (piece screened; process, key decisions and why, improvements, delivery)", weight: 25}
+  - {criterion: "Decisions grounded in intent and craft (story, visuals, lighting, sound, edit, colour — deliberate)", weight: 25}
+  - {criterion: "Choices defended under questioning (approach/look, problems solved, hardest part, changes)", weight: 25}
+  - {criterion: "One key decision's intent/craft reasoning presented; presentation delivered and committed", weight: 25}

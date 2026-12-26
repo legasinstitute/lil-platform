@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Shoot a footage package for a short piece that is both well-composed (shot language,
+    framing, coverage) and technically good (well-exposed, sharp, stable, purposeful movement),
+    ensuring it's usable (proper coverage, consistent, an editor could cut a strong piece from
+    it) — explaining why you can't fix badly-shot footage in the edit, using your package as the
+    example of doing it right.
+deliverable:
+  en: >-
+    A committed well-composed, technically-good, usable footage package for a short piece.
+    Portfolio piece #9.
+questions:
+  - id: package
+    prompt: {en: "What is a well-shot footage package?"}
+    guidance: {en: "The raw material for a piece — well-composed (deliberate shot language, framing, coverage) and technically good (well-exposed, sharp, stable, purposeful movement) — that an editor could cut into a strong piece."}
+  - id: usable
+    prompt: {en: "What makes footage usable?"}
+    guidance: {en: "Proper coverage (a mix of shots), consistent exposure, sharp focus, and steady or smoothly-moving shots — so there's enough good material to edit a strong piece from."}
+  - id: cantfix
+    prompt: {en: "Why can't you fix badly-shot footage in the edit?"}
+    guidance: {en: "Dark, blurry, shaky or missing-coverage footage limits everything downstream; the shoot is where quality is captured, so a strong footage package is critical to the whole piece."}
+rubric:
+  en:
+    - "Footage package shot: well-composed (shot language, framing, coverage)"
+    - "Technically good (well-exposed, sharp, stable, purposeful movement)"
+    - "Usable (proper coverage, consistent, an editor could cut a strong piece)"
+    - "Why bad footage can't be fixed in the edit explained via your package; footage and note committed"
+licence: CC-BY-SA-4.0

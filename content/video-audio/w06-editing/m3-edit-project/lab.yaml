@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete short piece edited from footage (assembled to tell the story, shaped tight)"
+  - "Well-paced with continuity and clean cuts (seamless, cut as default)"
+  - "Polished throughout (tight, clean, smooth audio across cuts)"
+  - "How the edit tells the story/holds attention explained (a pacing/cutting choice); edited piece and note committed"
+rubric:
+  - {criterion: "Complete short piece edited from footage (assembled to tell the story, shaped tight)", weight: 25}
+  - {criterion: "Well-paced with continuity and clean cuts (seamless, cut as default)", weight: 25}
+  - {criterion: "Polished throughout (tight, clean, smooth audio across cuts)", weight: 25}
+  - {criterion: "How the edit tells the story/holds attention explained (a pacing/cutting choice); edited piece and note committed", weight: 25}

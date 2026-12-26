@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Complete video produced end to end (concept/plan/storyboard, shot/lit, clean audio, edited/paced, sound/mixed, graded/titled, exported/delivered)"
+  - "Every production stage integrated into one coherent piece"
+  - "Polished and professional across story, visuals, lighting, sound, edit, colour, graphics, delivery"
+  - "How each stage shows up from concept to delivery pointed to; complete production committed"
+rubric:
+  - {criterion: "Complete video produced end to end (concept/plan/storyboard, shot/lit, clean audio, edited/paced, sound/mixed, graded/titled, exported/delivered)", weight: 25}
+  - {criterion: "Every production stage integrated into one coherent piece", weight: 25}
+  - {criterion: "Polished and professional across story, visuals, lighting, sound, edit, colour, graphics, delivery", weight: 25}
+  - {criterion: "How each stage shows up from concept to delivery pointed to; complete production committed", weight: 25}

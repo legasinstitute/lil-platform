@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Create clear, well-designed titles/text (legible, good type, well-placed, readable long
+    enough), add simple, purposeful motion graphics (clean, subtle animation — e.g. a
+    fade/slide), and keep graphics supporting the piece (clear, on-brand) — not cluttered or
+    over-animated — explaining what makes a title/lower-third readable and professional and what
+    over-animation signals.
+deliverable:
+  en: >-
+    A committed piece with clear, well-designed titles/text and simple motion graphics that
+    support it. Portfolio piece #23.
+questions:
+  - id: titles
+    prompt: {en: "What titles/graphics add to a piece?"}
+    guidance: {en: "Information and polish — a title/intro, lower-thirds (name/role captions), captions/subtitles, and simple motion graphics — making a piece informative and professional when done well."}
+  - id: design
+    prompt: {en: "What makes graphics well-designed?"}
+    guidance: {en: "Applying design fundamentals (good readable type, well-placed, clear hierarchy, on-brand) and legibility (big enough, enough contrast, on screen long enough to read) — not default ugly fonts slapped on."}
+  - id: restraint
+    prompt: {en: "Why restraint with graphics and motion?"}
+    guidance: {en: "Graphics should support the content (a clean lower-third, a clear title, subtle purposeful motion), not clutter it; gratuitous animation and effects everywhere is a classic amateur tell that cheapens a piece."}
+rubric:
+  en:
+    - "Clear, well-designed titles/text created (legible, good type, well-placed, readable long enough)"
+    - "Simple, purposeful motion graphics added (clean, subtle animation)"
+    - "Graphics kept supporting the piece (clear, on-brand) — not cluttered/over-animated"
+    - "What makes a title readable/professional and what over-animation signals explained; piece and note committed"
+licence: CC-BY-SA-4.0

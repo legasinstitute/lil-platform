@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Sound design applied (purposeful, legally-sourced music; well-placed effects)"
+  - "Audio post done (cleaned, mixed balanced with ducking, mastered to consistent loudness)"
+  - "Sound both right in feel and clean/balanced/consistent (professional, finished)"
+  - "Feel described and clean/balanced/consistent mix confirmed; piece with finished sound and note committed"
+rubric:
+  - {criterion: "Sound design applied (purposeful, legally-sourced music; well-placed effects)", weight: 25}
+  - {criterion: "Audio post done (cleaned, mixed balanced with ducking, mastered to consistent loudness)", weight: 25}
+  - {criterion: "Sound both right in feel and clean/balanced/consistent (professional, finished)", weight: 25}
+  - {criterion: "Feel described and clean/balanced/consistent mix confirmed; piece with finished sound and note committed", weight: 25}

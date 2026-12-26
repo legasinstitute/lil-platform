@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Record clean, clear audio (clear, intelligible, free of major problems): use an appropriate
+    microphone and good placement (close to the source — the biggest factor), and control the
+    environment and avoid common problems (clipping, background noise, echo, wind) — explaining
+    why mic proximity matters so much and naming two environment problems and how you avoided
+    them.
+deliverable:
+  en: >-
+    A committed clean audio recording with a note on how you achieved clean sound. Portfolio
+    piece #13.
+questions:
+  - id: matters
+    prompt: {en: "Why does audio matter so much?"}
+    guidance: {en: "Audiences forgive imperfect visuals but not bad audio; muddy, echoey, noisy or unintelligible sound makes a piece feel unprofessional and unwatchable — sound is half of video."}
+  - id: placement
+    prompt: {en: "What's the biggest factor in clean audio?"}
+    guidance: {en: "Mic placement — getting the microphone close to the source (the speaker); proximity matters more than almost anything, so an external mic placed close beats a distant built-in one."}
+  - id: problems
+    prompt: {en: "What common audio problems must you avoid?"}
+    guidance: {en: "Clipping (too loud, distorts — set levels so peaks aren't maxed), background noise, echo/room reverb (record somewhere quiet and not echoey), and wind outdoors (use a windscreen)."}
+rubric:
+  en:
+    - "Clean, clear audio recorded (intelligible, free of major problems)"
+    - "Appropriate mic and good placement used (close to the source)"
+    - "Environment controlled; common problems avoided (clipping, noise, echo, wind)"
+    - "Why proximity matters and two avoided environment problems explained; recording and note committed"
+licence: CC-BY-SA-4.0

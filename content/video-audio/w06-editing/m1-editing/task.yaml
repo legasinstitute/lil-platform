@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Assemble footage into a coherent sequence that tells a story (establish, develop,
+    punctuate), making good cuts (motivated, natural) and controlling pacing (rhythm/shot length
+    for feel), and shaping the story (cut the weak/unneeded; keep it tight and flowing) —
+    explaining how pacing changes how a piece feels, with an example of a faster vs slower
+    section in your edit.
+deliverable:
+  en: >-
+    A committed edited sequence (coherent, well-paced, telling a story) with a note on
+    cutting/pacing/story. Portfolio piece #16.
+questions:
+  - id: edit
+    prompt: {en: "Why is editing where video is made?"}
+    guidance: {en: "Editing turns raw footage into a finished story — the cuts, order, pacing and shaping are what create a coherent, engaging piece; the shoot gives material, the edit makes the piece."}
+  - id: cuts
+    prompt: {en: "What makes a good cut and sequence?"}
+    guidance: {en: "A good cut is motivated and feels natural, moving the story along; assembling shots in an order that tells the story (establish, develop, punctuate, using coverage) builds the sequence."}
+  - id: pacing
+    prompt: {en: "How does pacing shape a piece?"}
+    guidance: {en: "The rhythm and length of shots control how it feels — faster cutting for energy/tension, longer holds for calm/emphasis — and tightening (cutting the weak/unneeded) keeps it engaging; a tight edit beats a long one."}
+rubric:
+  en:
+    - "Footage assembled into a coherent story sequence (establish, develop, punctuate)"
+    - "Good cuts (motivated, natural) made; pacing controlled (rhythm/shot length for feel)"
+    - "Story shaped (weak/unneeded cut; tight and flowing)"
+    - "How pacing changes feel explained with a faster-vs-slower example; sequence and note committed"
+licence: CC-BY-SA-4.0

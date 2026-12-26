@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Audio edited and cleaned (trim, noise reduction, gaps fixed with room tone)"
+  - "Layers mixed (dialogue clear/on top, music ducking under speech, effects/ambience balanced)"
+  - "Mastered to consistent, appropriate loudness (not too quiet, not clipping)"
+  - "Ducking's effect and why consistent loudness matters explained; mixed/mastered audio and note committed"
+rubric:
+  - {criterion: "Audio edited and cleaned (trim, noise reduction, gaps fixed with room tone)", weight: 25}
+  - {criterion: "Layers mixed (dialogue clear/on top, music ducking under speech, effects/ambience balanced)", weight: 25}
+  - {criterion: "Mastered to consistent, appropriate loudness (not too quiet, not clipping)", weight: 25}
+  - {criterion: "Ducking's effect and why consistent loudness matters explained; mixed/mastered audio and note committed", weight: 25}

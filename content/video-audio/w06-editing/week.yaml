@@ -1,0 +1,5 @@
+id: w06-editing
+title: {en: "W6 Editing fundamentals (weeks 11-12)"}
+missions: [m1-editing, m2-continuity, m3-edit-project]
+check: week-check.yaml
+module_proof: true

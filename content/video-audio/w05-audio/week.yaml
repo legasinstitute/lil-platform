@@ -1,0 +1,5 @@
+id: w05-audio
+title: {en: "W5 Audio and recording sound (weeks 9-10)"}
+missions: [m1-recording-audio, m2-audio-for-video, m3-audio-project]
+check: week-check.yaml
+module_proof: true

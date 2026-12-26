@@ -1,0 +1,30 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Present and defend your capstone professionally: screen the finished piece, walk through
+    your process and the key creative/technical decisions and why (story, visuals, lighting,
+    sound, edit, colour — grounded in intent and craft), what you'd improve, and how it was
+    delivered; defend your choices under questioning (why this approach/look, problems solved,
+    hardest part, what you'd change) with reasoning and craft knowledge — taking one key
+    creative decision and presenting the intent and craft reasoning you'd defend it with.
+deliverable:
+  en: >-
+    A committed professional presentation of the capstone plus a delivered or recorded defence,
+    grounding decisions in intent and craft. Capstone deliverable, part 2.
+questions:
+  - id: present
+    prompt: {en: "How do you present a finished production?"}
+    guidance: {en: "Screen the piece, then walk through the process, the key creative and technical decisions and why, what you'd improve, and how it was delivered — articulating the thinking, not just showing the result."}
+  - id: intent
+    prompt: {en: "Why ground decisions in intent and craft?"}
+    guidance: {en: "Decisions explained by intent and craft knowledge (why this story approach, look, sound, edit) are professional and defensible; 'it just happened that way' is not — reviews and interviews demand reasoning."}
+  - id: ready
+    prompt: {en: "Why is presenting and defending essential?"}
+    guidance: {en: "A producer must stand behind their work to clients, collaborators and in interviews; being able to both make a strong piece and articulate/defend the thinking behind it is what marks readiness for real work."}
+rubric:
+  en:
+    - "Capstone presented professionally (piece screened; process, key decisions and why, improvements, delivery)"
+    - "Decisions grounded in intent and craft (story, visuals, lighting, sound, edit, colour — deliberate)"
+    - "Choices defended under questioning (approach/look, problems solved, hardest part, changes)"
+    - "One key decision's intent/craft reasoning presented; presentation delivered and committed"
+licence: CC-BY-SA-4.0

@@ -1,0 +1,17 @@
+files: []
+steps:
+  - {en: "Read the ticket, concept and the worked example."}
+  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
+  - {en: "Check your results honestly against the rubric; fix what fails."}
+  - {en: "Push your work and write a short note on what you built and any caveat."}
+seed_rules: []
+expected:
+  - "Podcast/audio segment planned and structured (intro/hook, flow/segments, outro)"
+  - "Recorded well (clean audio: good mic, close, quiet, clear voice)"
+  - "Engaging without visuals (voice/energy/delivery; pacing; dead air cut)"
+  - "Why structure and delivery matter more in audio-only explained; segment and note committed"
+rubric:
+  - {criterion: "Podcast/audio segment planned and structured (intro/hook, flow/segments, outro)", weight: 25}
+  - {criterion: "Recorded well (clean audio: good mic, close, quiet, clear voice)", weight: 25}
+  - {criterion: "Engaging without visuals (voice/energy/delivery; pacing; dead air cut)", weight: 25}
+  - {criterion: "Why structure and delivery matter more in audio-only explained; segment and note committed", weight: 25}

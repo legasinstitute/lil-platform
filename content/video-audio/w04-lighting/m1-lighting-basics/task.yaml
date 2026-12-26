@@ -1,0 +1,29 @@
+# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+brief:
+  en: >-
+    Apply lighting fundamentals to light a subject well: three-point lighting (key, fill,
+    back/rim), using natural light well (window light, good light, avoiding harsh/mixed light),
+    and using light to shape and reveal (direction for dimension, soft vs hard for mood) —
+    showing a flat-lit vs a well-lit version of the same subject and explaining what the
+    lighting changed.
+deliverable:
+  en: >-
+    A committed well-lit shot (three-point or natural) with a flat-vs-lit comparison and a note
+    on the lighting. Portfolio piece #10.
+questions:
+  - id: threepoint
+    prompt: {en: "What is three-point lighting?"}
+    guidance: {en: "Key light (main, from one side, shaping the subject), fill light (softer, other side, lightening shadows), and back/rim light (behind, separating subject from background) — the standard for lighting a person well."}
+  - id: natural
+    prompt: {en: "How do you use natural light well?"}
+    guidance: {en: "Use soft window light as a key, shoot in good light, and avoid harsh midday sun or ugly mixed light — you can get beautiful, professional results for free with natural light."}
+  - id: shape
+    prompt: {en: "How does light shape a subject?"}
+    guidance: {en: "Direction creates dimension (side light gives shape, flat front light doesn't), soft vs hard light changes mood, and where shadows fall matters — intentional light makes the subject look good and sets mood."}
+rubric:
+  en:
+    - "Lighting fundamentals applied (three-point: key, fill, back/rim) to light a subject well"
+    - "Natural light used well (window light, good light, avoiding harsh/mixed)"
+    - "Light used to shape and reveal (direction for dimension, soft vs hard for mood)"
+    - "Flat-lit vs well-lit compared and what lighting changed explained; well-lit shot and note committed"
+licence: CC-BY-SA-4.0

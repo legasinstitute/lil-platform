@@ -1,0 +1,5 @@
+id: w03-camera
+title: {en: "W3 Camera and capture (weeks 5-6)"}
+missions: [m1-exposure-focus, m2-movement-stability, m3-capture-project]
+check: week-check.yaml
+module_proof: true
