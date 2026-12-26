@@ -79,7 +79,7 @@
   function doc(name, st) {
     var d = D.docs[name], rows = list(d.lines).map(function (s, k) { return { n: k + 1, s: String(s) }; }), any = list(st.on).concat(list(st.ok), list(st.bad)), c;
     var h = rows.map(function (r) { c = hit(st.bad, r, name) ? "bad" : hit(st.ok, r, name) ? "ok" : hit(st.on, r, name) ? "on" : ""; return '<li class="' + c + '">' + (esc(r.s) || "&nbsp;") + "</li>"; }).join("");
-    return '<div class="panel ' + (d.look || "") + (d.mono ? " mono" : "") + '"><h4>' + esc(d.title) + '</h4><ol class="doc' + (/class="(on|ok|bad)"/.test(h) && any.length ? " marked" : "") + '">' + h + "</ol></div>";
+    return '<div class="panel ' + esc(d.look || "") + (d.mono ? " mono" : "") + '"><h4>' + esc(d.title) + '</h4><ol class="doc' + (/class="(on|ok|bad)"/.test(h) && any.length ? " marked" : "") + '">' + h + "</ol></div>";
   }
   function table(name, st) {
     var t = D.tables[name], cls = function (r, c) { var a = String.fromCharCode(65 + c) + r, q = ""; ["on", "ok", "bad"].forEach(function (k) { if (list(st[k]).some(function (m) { m = String(m).split("!"); if (m.length > 1 && m[0] !== name) return false; m = m[m.length - 1]; return m === a || m === String.fromCharCode(65 + c); })) q = k; }); return q; };

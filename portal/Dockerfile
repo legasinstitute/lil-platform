@@ -2,7 +2,7 @@
 FROM docker.io/library/python:3.13.18-slim-trixie AS build
 WORKDIR /src
 RUN pip install --no-cache-dir pyyaml==6.0.2
-COPY tools/build_site.py tools/build_portal_courses.py tools/build_setup_missions.py tools/course_layout.py tools/build_moodle_bundle.py tools/export_moodle.py /src/tools/
+COPY tools/build_site.py tools/build_explainers.py tools/build_portal_courses.py tools/build_setup_missions.py tools/course_layout.py tools/build_moodle_bundle.py tools/export_moodle.py /src/tools/
 COPY labkits/lil-check/lilcheck /src/labkits/lil-check/lilcheck
 COPY labkits/tools.yaml /src/labkits/tools.yaml
 COPY content /src/content
