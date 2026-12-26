@@ -43,14 +43,14 @@ if ($step === "state") {
 $draft = file_get_unused_draft_itemid();
 get_file_storage()->create_file_from_string(["contextid" => context_user::instance($user->id)->id, "component" => "user", "filearea" => "draft", "itemid" => $draft, "filepath" => "/", "filename" => "evidence $step.txt"], "evidence for $step");
 $notices = []; $ok = $assign->save_submission((object) ["onlinetext_editor" => ["text" => "<p>My write-up, <b>$step</b></p>", "format" => FORMAT_HTML, "itemid" => file_get_unused_draft_itemid()], "files_filemanager" => $draft], $notices);
-echo $ok ? "handed in" : "refused: ".implode("; ", $notices);'; }
+echo "\n", $ok ? "handed in" : "refused: ".implode("; ", $notices);'; }
 cron() { docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/adhoc_task.php --execute > /tmp/adhoc.txt 2>&1 || { tail -30 /tmp/adhoc.txt; exit 1; }; }
 row() { api "http://127.0.0.1:8090/internal/console/submissions?status=$1" | python3 -c "import json,sys; d=[s for s in json.load(sys.stdin)['submissions'] if s['student'].startswith('Ama')]; print(d[-1]['id'] if d else '', len(d))"; }
 field() { api "http://127.0.0.1:8090/internal/console/submission?id=$1" | python3 -c "import json,sys; d=json.load(sys.stdin); print($2)"; }
 mark() { api -X POST -H 'Content-Type: application/json' -d "{\"id\": $1, \"result\": \"$2\", \"notes\": \"$3\", \"by\": \"tutor@example.test\"}" http://127.0.0.1:8090/internal/console/submission/grade; }
 
 want "the brief is on the task" "$(moodle intro)" yes
-want "first hand-in" "$(moodle one)" "handed in"; cron
+want "first hand-in" "$(moodle one | tail -1)" "handed in"; cron
 read -r ID N <<< "$(row submitted)"; want "one piece of work waits in the Console" "$N" 1
 want "write-up arrives as plain text" "$(field "$ID" "'My write-up' in d['text'] and '<b>' not in d['text']")" True
 want "the tutor sees the rubric" "$(field "$ID" "len(d['work']['rubric']) > 0")" True
@@ -62,7 +62,7 @@ R=$(mark "$ID" revise "Add a screenshot"); echo "$R" | grep -q '"ok": true' || {
 want "Moodle has the mark and the feedback" "$(moodle state | cut -d' ' -f1-3)" "0:Add a screenshot"
 cron
 want "marked work is not marked twice" "$(mark "$ID" passed x | python3 -c "import json,sys; print(json.load(sys.stdin)['ok'])")" False
-want "second hand-in" "$(moodle two)" "handed in"; cron
+want "second hand-in" "$(moodle two | tail -1)" "handed in"; cron
 read -r ID2 N <<< "$(row submitted)"; want "the new attempt waits" "$N $(field "$ID2" "d['attempt']")" "1 2"
 mark "$ID2" passed "Good" | grep -q '"ok": true' || { echo "::error::marking: pass failed"; exit 1; }
 want "passed and complete in Moodle" "$(moodle state)" "0:Add a screenshot|100:Good complete=1"
