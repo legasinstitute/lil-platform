@@ -8,7 +8,7 @@ outcomes:
   - "Keep records and provider in sync."
   - "Handle the full flow reliably."
 kit: "lil-fintech-payments@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

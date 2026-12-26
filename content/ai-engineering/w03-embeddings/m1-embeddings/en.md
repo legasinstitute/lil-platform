@@ -8,7 +8,7 @@ outcomes:
   - "Generate embeddings and compute similarity."
   - "Reason about what semantic search can and can't do."
 kit: "lil-ai-engineering@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

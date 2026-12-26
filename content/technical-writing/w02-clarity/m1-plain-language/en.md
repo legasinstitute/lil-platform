@@ -8,7 +8,7 @@ outcomes:
   - "Cut jargon, padding and complexity."
   - "Make sentences clear and direct."
 kit: "lil-technical-writing@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

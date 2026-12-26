@@ -8,7 +8,7 @@ outcomes:
   - "State where it works, fails and may harm."
   - "Recommend whether to deploy."
 kit: "lil-data-science-ml@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

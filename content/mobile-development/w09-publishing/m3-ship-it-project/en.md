@@ -8,7 +8,7 @@ outcomes:
   - "Document install, data and update story."
   - "Ship something a user could actually install."
 kit: "lil-mobile-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

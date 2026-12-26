@@ -8,7 +8,7 @@ outcomes:
   - "Take it from plan to published."
   - "Deliver a listenable, finished audio programme."
 kit: "lil-video-audio@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

@@ -8,7 +8,7 @@ outcomes:
   - "Make type carry the message and the aesthetic."
   - "Execute with typographic craft."
 kit: "lil-visual-communication@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

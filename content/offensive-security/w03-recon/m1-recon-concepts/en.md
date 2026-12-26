@@ -8,7 +8,7 @@ outcomes:
   - "Distinguish passive and active recon."
   - "Reason about the attacker's information advantage."
 kit: "lil-offensive-security@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

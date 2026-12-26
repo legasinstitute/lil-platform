@@ -8,7 +8,7 @@ outcomes:
   - "Light a subject well (three-point, natural)."
   - "Use light to shape and reveal."
 kit: "lil-video-audio@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

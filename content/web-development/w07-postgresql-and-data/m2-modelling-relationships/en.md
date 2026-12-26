@@ -8,7 +8,7 @@ outcomes:
   - "Join tables to answer questions across them."
   - "Normalise to remove duplication and anomalies."
 kit: "lil-web-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

@@ -8,7 +8,7 @@ outcomes:
   - "Make it organised, navigable and maintainable."
   - "Set it up for collaboration and updates."
 kit: "lil-technical-writing@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

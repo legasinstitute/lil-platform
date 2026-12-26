@@ -8,7 +8,7 @@ outcomes:
   - "Edit and add records through the UI."
   - "Ship an app that changes real data with confidence."
 kit: "lil-mobile-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

@@ -8,7 +8,7 @@ outcomes:
   - "Meet a low-end, offline-first definition of done."
   - "Produce an installable, tested, hardened app."
 kit: "lil-mobile-development@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 

@@ -19,6 +19,12 @@ SIGNED = '{expert: "Alfred Semion Bockarie", date: 2026-12-18}'
 SIGNOFF = {c: SIGNED for c in ("digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "computing-core", "security-operations")}
 SIGNED2 = '{expert: "Alfred Semion Bockarie", date: 2026-12-19}'
 SIGNOFF.update({c: SIGNED2 for c in ("grc-privacy", "data-analysis")})
+SIGNED3 = '{expert: "Alfred Semion Bockarie", date: 2026-12-26}'
+SIGNOFF.update({c: SIGNED3 for c in (
+    "web-development", "mobile-development", "software-testing", "data-science-ml", "ai-engineering",
+    "cloud-devops", "game-development", "networking", "linux-administration", "application-security",
+    "digital-forensics", "offensive-security", "fintech-payments", "embedded-iot", "ui-ux-design",
+    "visual-communication", "digital-marketing", "video-audio", "technical-writing", "it-project-product")})
 FOLDER = {"security-operations": "s0-setup", "it-support": "u0-setup", "grc-privacy": "g0-setup", "data-analysis": "d0-setup"}
 GUIDE = {"digital-essentials": "Mariama Kamara", "online-safety": "Ibrahim Sesay",
          "computing-core": "Kwame Mensah", "security-operations": "Wanjiru Kamau",
@@ -29,7 +35,10 @@ GUIDE = {"digital-essentials": "Mariama Kamara", "online-safety": "Ibrahim Sesay
 def tool_lines(ids):
     win, apt, brew, pip, pipx, other = [], [], [], [], [], []
     for i in ids:
-        t = TOOLS[i]
+        t = dict(TOOLS[i])
+        for k, system in (("winget", "Windows"), ("brew", "macOS"), ("apt", "Ubuntu")):
+            if str(t.get(k, "")).lower().startswith("use "):      # advice, not a package name
+                other.append(f"- **{t['name']}** ({system}): {t.pop(k)}")
         if t.get("winget"):
             win.append(f"winget install --id {t['winget']} -e")
         if t.get("apt"):

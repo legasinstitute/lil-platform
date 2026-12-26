@@ -8,7 +8,7 @@ outcomes:
   - "Apply the IoT security essentials."
   - "Assess and document its security."
 kit: "lil-embedded-iot@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 ---
 ## Ticket
 
