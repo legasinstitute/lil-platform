@@ -6,6 +6,7 @@
 import argparse
 import json
 import os
+import hashlib
 import html
 import re
 import shutil
@@ -23,6 +24,9 @@ CONTENT = ROOT / "content"
 THEME = ROOT / "moodle" / "theme" / "lil"
 LEARN = "https://learn.legasinstitute.com/"
 PORTAL = "https://my.legasinstitute.com/"
+SITE = "https://legasinstitute.com/"
+DESCRIPTION = ("Legas Institute of Learning (LIL): free, hands-on online courses in digital skills, computing, networking, "
+               "cloud, cybersecurity, data and AI.")
 START = PORTAL + "login/"
 SIGNUP = PORTAL + "signup/"
 ORDER = ["digital-essentials", "online-safety", "ai-for-everyone", "productivity-office", "it-support", "grc-privacy", "data-analysis", "computing-core", "security-operations", "web-development", "mobile-development", "software-testing", "data-science-ml", "ai-engineering", "cloud-devops", "game-development", "networking", "linux-administration", "application-security", "digital-forensics", "offensive-security", "fintech-payments", "embedded-iot", "ui-ux-design", "visual-communication", "digital-marketing", "video-audio", "technical-writing", "it-project-product"]
@@ -63,8 +67,22 @@ def courses():
     return out
 
 
-def page(title, body, current, depth=0):
-    up = "../" * depth
+def _version(name):
+    """A short mark of the file's content, so a browser fetches it again only when it changed."""
+    return hashlib.sha256((ROOT / "site" / "src" / name).read_bytes()).hexdigest()[:10]
+
+
+def _short(text, limit=155):
+    """The first words of a text for search results and shared links, cut at a word."""
+    text = " ".join((text or "").split())
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+
+
+def page(title, body, current, depth=0, path=None, about="", root=False):
+    """`path` is the page's address on the site (None: not for search engines). `root` makes every link start at /."""
+    up = "/" if root else "../" * depth
+    about = _short(about) or DESCRIPTION
+    head = f'<link rel="canonical" href="{SITE}{"" if path == "index.html" else path}">' if path else '<meta name="robots" content="noindex">'
     nav = [("index.html", "Home"), ("paths.html", "Paths"), ("how-it-works.html", "How it works"), ("library.html", "Library"), ("setup.html", "Set up"), ("about.html", "About")]
     items = "".join(f'<li><a href="{up}{h}"{" aria-current=page" if h == current else ""}>{t}</a></li>' for h, t in nav)
     return f"""<!DOCTYPE html>
@@ -73,9 +91,19 @@ def page(title, body, current, depth=0):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)} | Legas Institute of Learning</title>
-<meta name="description" content="Legas Institute of Learning (LIL): free, hands-on online courses in digital skills, computing and cybersecurity.">
+<meta name="description" content="{E(about)}">
+{head}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Legas Institute of Learning">
+<meta property="og:title" content="{E(title)}">
+<meta property="og:description" content="{E(about)}">
+<meta property="og:image" content="{SITE}share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Legas Institute of Learning: learn technology by doing the real work.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{up}styles.css">
+<link rel="stylesheet" href="{up}styles.css?v={_version("styles.css")}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -90,8 +118,9 @@ def page(title, body, current, depth=0):
 <footer class="site"><div class="wrap">
 <p>Legas Institute of Learning (LIL). Free online technology learning.<br>Course content is openly licensed (CC BY-SA 4.0) unless stated otherwise.</p>
 <p><a href="{up}verify.html">Verify a certificate</a> · <a href="{START}">Log in</a> · <a href="{SIGNUP}">Create free account</a></p>
+<p><a href="{PORTAL}privacy/">Privacy</a> · <a href="{PORTAL}terms/">Terms of use</a> · <a href="{up}about.html">About and contact</a></p>
 </div></footer>
-<script src="{up}account.js" defer></script>
+<script src="{up}account.js?v={_version("account.js")}" defer></script>
 </body>
 </html>
 """
@@ -156,6 +185,7 @@ def build(out):
     (out / "fonts").mkdir()
     shutil.copy(ROOT / "site" / "src" / "styles.css", out / "styles.css")
     shutil.copy(ROOT / "site" / "src" / "account.js", out / "account.js")
+    shutil.copy(ROOT / "site" / "src" / "share.png", out / "share.png")
     for f in ("logo.svg", "favicon.svg"):
         svg = (THEME / "pix" / f).read_text(encoding="utf-8")
         svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
@@ -182,11 +212,11 @@ def build(out):
 <li><h3>Build a real portfolio</h3><p>Your scripts, reports, detection rules and write-ups stay yours, in your own repository, ready to show an employer.</p></li>
 </ol>
 """
-    (out / "index.html").write_text(page("Free hands-on technology courses", home, "index.html"), encoding="utf-8")
+    (out / "index.html").write_text(page("Free hands-on technology courses", home, "index.html", path="index.html"), encoding="utf-8")
 
-    (out / "paths.html").write_text(page("Learning paths", paths_body(ps), "paths.html"), encoding="utf-8")
+    (out / "paths.html").write_text(page("Learning paths", paths_body(ps), "paths.html", path="paths.html", about="Every LIL learning path, from first computer skills to networking, cloud, cybersecurity, data, AI, software and design. All free."), encoding="utf-8")
     # Old links to courses.html keep working: same content.
-    (out / "courses.html").write_text(page("Learning paths", paths_body(ps), "paths.html"), encoding="utf-8")
+    (out / "courses.html").write_text(page("Learning paths", paths_body(ps), "paths.html", path="paths.html"), encoding="utf-8")
     titles = {c["id"]: c["title"] for c in cs}
     for p in ps:
         steps = "".join(f'<li><a href="../courses/{cid}.html">{E(titles[cid])}</a></li>' for cid in p["courses"])
@@ -206,7 +236,7 @@ def build(out):
 <h2>Final project</h2><p>{E(p['capstone'])}</p>
 {download_block(("path",), p["id"])}
 """
-        (out / "paths" / f"{p['id']}.html").write_text(page(p["title"], body, "paths.html", depth=1), encoding="utf-8")
+        (out / "paths" / f"{p['id']}.html").write_text(page(p["title"], body, "paths.html", depth=1, path=f"paths/{p['id']}.html", about=p["summary"]), encoding="utf-8")
 
     for c in cs:
         plan = "".join(f"<li><strong>{E(t)}</strong><ul>{''.join(f'<li>{E(m)}</li>' for m in ms)}</ul></li>" for t, ms in c["plan"])
@@ -223,7 +253,7 @@ def build(out):
 <h2>Week by week</h2><ol class="weeks">{plan}</ol>
 {download_block(("book", "epub", "kit"), c["id"])}
 """
-        (out / "courses" / f"{c['id']}.html").write_text(page(c["title"], body, "paths.html", depth=1), encoding="utf-8")
+        (out / "courses" / f"{c['id']}.html").write_text(page(c["title"], body, "paths.html", depth=1, path=f"courses/{c['id']}.html", about=c["story"]), encoding="utf-8")
 
     how = """<h1>How it works</h1>
 <ol class="steps">
@@ -236,7 +266,7 @@ def build(out):
 <h2>What you need</h2>
 <ul><li>A laptop or desktop computer (Windows, macOS or Linux).</li><li>An internet connection to download course files; many labs then work offline.</li><li>A few hours each week. Courses are self-paced.</li></ul>
 """
-    (out / "how-it-works.html").write_text(page("How it works", how, "how-it-works.html"), encoding="utf-8")
+    (out / "how-it-works.html").write_text(page("How it works", how, "how-it-works.html", path="how-it-works.html", about="How LIL works: a free account, a set-up lesson, hands-on lessons with checks, work marked by tutors, and a certificate that anyone can verify."), encoding="utf-8")
 
     about = """<h1>About LIL</h1>
 <p class="lead">Legas Institute of Learning is a free online technology institute run like a real institution: clear outcomes, real assessment, named people responsible for quality, and published policies.</p>
@@ -247,19 +277,33 @@ def build(out):
 <h2>Contact</h2>
 <p>Email <a href="mailto:legasinstitute@gmail.com">legasinstitute@gmail.com</a>.</p>
 """
-    (out / "about.html").write_text(page("About", about, "about.html"), encoding="utf-8")
+    (out / "about.html").write_text(page("About", about, "about.html", path="about.html", about="Who we are, how our courses are made, and how to reach us."), encoding="utf-8")
 
     verify = f"""<h1>Verify a certificate</h1>
 <p class="lead">Every LIL certificate carries a unique code. Enter it on the verification page, or scan the QR code on the certificate, to confirm it is genuine.</p>
 <p><a class="btn" href="{PORTAL}verify/">Verify a certificate</a></p>
 <p>LIL certificates show what you have done at LIL. They are not government-accredited degrees or diplomas.</p>
 """
-    (out / "setup.html").write_text(page("Set up your computer", setup_page(cs), "setup.html"), encoding="utf-8")
-    (out / "interactive.html").write_text(page("Interactive lessons", interactive_page(cs), "library.html"), encoding="utf-8")
-    (out / "library.html").write_text(page("Library", library_page(cs, paths(cs)), "library.html"), encoding="utf-8")
-    (out / "verify.html").write_text(page("Verify a certificate", verify, ""), encoding="utf-8")
-    (out / "404.html").write_text(page("Page not found", "<h1>Page not found</h1><p><a href=\"index.html\">Go to the home page</a></p>", ""), encoding="utf-8")
+    (out / "setup.html").write_text(page("Set up your computer", setup_page(cs), "setup.html", path="setup.html", about="Set up a Windows, macOS or Linux computer for LIL courses with the free Lab Kit."), encoding="utf-8")
+    (out / "interactive.html").write_text(page("Interactive lessons", interactive_page(cs), "library.html", path="interactive.html", about="Step through networking, Linux, cloud, security, data and AI ideas in your browser. Free, no account needed."), encoding="utf-8")
+    (out / "library.html").write_text(page("Library", library_page(cs, paths(cs)), "library.html", path="library.html", about="Free books, guides and project kits for every LIL course and path."), encoding="utf-8")
+    (out / "verify.html").write_text(page("Verify a certificate", verify, "", path="verify.html", about="Check that a Legas Institute of Learning certificate is genuine."), encoding="utf-8")
+    (out / "404.html").write_text(page("Page not found", "<h1>Page not found</h1><p>The address may be old or mistyped.</p><p><a class=\"btn\" href=\"/index.html\">Go to the home page</a> <a class=\"btn ghost\" href=\"/paths.html\">See all paths</a></p>", "", root=True), encoding="utf-8")
     return cs
+
+
+def search_files(out):
+    """robots.txt and sitemap.xml: every page that names itself as the right address, and every interactive lesson."""
+    urls = []
+    for p in sorted(out.rglob("*.html")):
+        m = re.search(r'<link rel="canonical" href="([^"]+)">', p.read_text(encoding="utf-8"))
+        rel = p.relative_to(out).as_posix()
+        if (m and m.group(1) == SITE + ("" if rel == "index.html" else rel)) or rel.startswith("explainers/"):
+            urls.append(SITE + ("" if rel == "index.html" else rel))
+    (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                     + "".join(f"<url><loc>{E(u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n", encoding="utf-8")
+    return len(urls)
 
 
 def check(out):
@@ -274,6 +318,8 @@ def check(out):
             if ref.startswith(("http", "mailto:", "downloads/", "../downloads/")):  # downloads/ is published separately by the deploy
                 continue
             ref = ref.split("?")[0]
+            if ref.startswith("/"):
+                ref = str(out / ref[1:])
             if not (p.parent / ref).resolve().is_file():
                 errors.append(f"{p.relative_to(out)}: broken link {ref}")
     for ref in re.findall(r"url\(([^)]+)\)", (out / "styles.css").read_text()):
@@ -387,10 +433,11 @@ def main(argv=None):
     cs = build(out)
     errs = []
     n = build_explainers.build(out / "explainers", errs)
+    listed = search_files(out)
     errs += check(out)
     for e in errs:
         print("ERROR", e)
-    print(f"site built: {len(list(out.rglob('*.html')))} pages, {len(cs)} courses, {len(paths(cs))} paths, {n} interactive lessons, {len(errs)} error(s)")
+    print(f"site built: {len(list(out.rglob('*.html')))} pages, {len(cs)} courses, {len(paths(cs))} paths, {n} interactive lessons, {listed} in the sitemap, {len(errs)} error(s)")
     return 1 if errs else 0
 
 
