@@ -32,7 +32,9 @@ def lesson_files(course: Path):
             name = m[1] or (head and head[1])
             if not name:
                 continue
-            if m[1] and head and m[1] != head[1]:
+            if m[1] and name.endswith(".md"):      # every project has its own README.md
+                name = f"{md.parent.name}/{name}"
+            if m[1] and head and m[1] != head[1] and not name.endswith(".md"):
                 errors.append(f"{md}: introduced as {m[1]} but the block says {head[1]}")
             if name.startswith("/") or ".." in Path(name).parts:
                 errors.append(f"{md}: unsafe file name {name}")

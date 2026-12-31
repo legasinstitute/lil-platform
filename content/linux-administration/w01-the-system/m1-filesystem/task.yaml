@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Explore and document the Linux filesystem hierarchy, noting what each key directory holds
-    with a real example, and demonstrate finding a config, a log and a binary by knowing where
-    its kind lives — as a reference sheet.
+    Make the map of a real Linux system twice: first by hand, visiting each folder yourself, then with a program that
+    prints the same map for any Linux system.
 deliverable:
   en: >-
-    A committed filesystem-hierarchy reference sheet with real examples, proving you can locate
-    configs, logs and binaries by kind. Portfolio piece #1.
+    A Git repository with MAP.md (made by hand), system-map.sh, generated.md and README.md. Portfolio piece 1.
 questions:
-  - id: fhs
-    prompt: {en: "Why does knowing the filesystem hierarchy matter for an admin?"}
-    guidance: {en: "It lets you find any config, log or program by its kind on any Linux system — navigating confidently instead of searching blindly."}
-  - id: dirs
-    prompt: {en: "What do /etc, /var and /usr hold?"}
-    guidance: {en: "/etc system configuration, /var variable data (logs, spools, caches), /usr most installed software — each a predictable home for a kind of file."}
-  - id: everything
-    prompt: {en: "What does 'everything is a file' mean, e.g. /proc?"}
-    guidance: {en: "Devices and running-kernel state are exposed as files (e.g. /proc), so you inspect and even change the system by reading/writing files."}
+  - id: kind
+    prompt: {en: "Choose one thing from your MAP.md that you found by kind. How did you know where to look before you looked?"}
+    guidance: {en: "Names the kind (setting, log, program, personal file, live fact) and the folder that belongs to it, with the real path from their own sheet."}
+  - id: ways
+    prompt: {en: "Give two different commands that find the same file on your system. When would you prefer each one?"}
+    guidance: {en: "Two working commands, for example find by name and grep by content, with a sensible reason such as speed, or not knowing the name."}
+  - id: difference
+    prompt: {en: "Name one difference between your handmade map and generated.md, and explain it."}
+    guidance: {en: "A real difference from their files, for example hidden files counted by find but not by ls, /root not readable, or examples that differ."}
 rubric:
   en:
-    - "Filesystem hierarchy explored and documented"
-    - "Each key directory's purpose noted with a real example"
-    - "Finding a config, log and binary by kind demonstrated"
-    - "Reference sheet committed"
+    - "MAP.md has at least twelve folders, each with a purpose in the learner's own words and a real file"
+    - "Three things found by kind: a setting, a log and a program"
+    - "system-map.sh runs without errors and handles a folder that cannot be read"
+    - "Both maps compared, README written, everything in Git"
 licence: CC-BY-SA-4.0

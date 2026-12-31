@@ -31,6 +31,19 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 E = html.escape
 MD = MarkdownIt("commonmark", {"html": False, "xhtmlOut": True}).enable("table")
+
+
+def _fence(self, tokens, idx, options, env):
+    """One box for each program or terminal. Every line is its own block, so a line that is too long for the paper goes on
+    indented and nobody takes it for two. In a terminal, what the learner types is coloured."""
+    t = tokens[idx]
+    term = t.info.startswith("console")
+    out = "".join('<span class="t">' + E(x) + "</span>" if term and x.startswith(("$ ", "> ")) else "<span>" + E(x) + "</span>"
+                  for x in t.content.splitlines())
+    return ('<pre class="term">' if term else "<pre>") + f"<code>{out}</code></pre>\n"
+
+
+MD.add_render_rule("fence", _fence)
 SITE = "https://legasinstitute.com"
 STAMP = (2026, 1, 1, 0, 0, 0)       # fixed file times, so the same content always gives the same zip
 
@@ -128,9 +141,9 @@ def lesson_html(m, for_epub=False):
 
 
 HOW = """<section class="front"><h2>How to use this book</h2>
-<p>This book holds the lessons of the course, so you can study with no connection and make notes on paper. The course itself happens on the learning platform and on your computer.</p>
-<ol><li>Read the ticket. It is the problem that somebody at KFL needs solved.</li><li>Read the concept, then follow the worked example.</li>
-<li>Do the lab on your own machine. Reading alone will not teach you this work.</li><li>Compare your result with the list under Hand in, and submit it on the platform.</li>
+<p>This book is written for you, the learner. It holds the whole course: every explanation, command, program, practice and answer. You can study with this book alone, with no tutor and no connection. If your course has a tutor, he or she teaches from the same book.</p>
+<ol><li>Read the ticket. It is the problem that somebody at KFL needs solved.</li><li>Read the concept slowly, then follow the worked example.</li>
+<li>Do the lab on your own machine and type everything yourself. Reading alone will not teach you this work.</li><li>Do each practice round before you look at the answers. Repeat a round the next day if you needed them.</li><li>Compare your result with the list under Hand in, and submit it on the platform.</li>
 <li>Keep every project in your portfolio. The project kit for this course has the folders and templates.</li></ol>
 <p>Quizzes, task codes, tutor feedback and your certificate are on the platform: <a href="https://my.legasinstitute.com">my.legasinstitute.com</a>.</p></section>"""
 
@@ -155,7 +168,7 @@ def toc(c):
 
 def course_book(c, edition):
     title = f"{c['title']}: course book"
-    parts = [cover("Course book", c["title"], c["outcomes"][0] if c["outcomes"] else "", f"{c['weeks_n']} weeks, {len(lessons(c))} lessons, {len(projects(c))} projects. Free to use, copy and share.", title),
+    parts = [cover("Course book", c["title"], c["outcomes"][0] if c["outcomes"] else "", c.get("sample") or f"{c['weeks_n']} weeks, {len(lessons(c))} lessons, {len(projects(c))} projects. Free to use, copy and share.", title),
              imprint("book", c["title"], edition, reviewed(lessons(c))), toc(c),
              f'<section class="front"><h2>Welcome</h2>{MD.render(c["welcome"])}<h2>What you will be able to do</h2>{ul(c["outcomes"])}<p><strong>Award:</strong> {E(c["award"])}</p></section>', HOW]
     for w in c["weeks"]:
@@ -182,7 +195,7 @@ def course_epub(c, edition):
     for w in c["weeks"]:
         nav += f'<li><span>{E(w["title"])}</span><ol>' + "".join(f'<li><a href="{m["id"]}.xhtml">{E(m["title"])}</a></li>' for m in w["missions"]) + "</ol></li>"
         files += [(m["id"], m["title"], page(m["title"], lesson_html(m, True))) for m in w["missions"]]
-    css = ("body{font-family:sans-serif;line-height:1.5}h1,h2,h3{font-family:serif;color:#0A504C}pre{white-space:pre-wrap;background:#F3EADB;padding:.6em;font-size:.8em}"
+    css = ("body{font-family:sans-serif;line-height:1.5}h1,h2,h3{font-family:serif;color:#0A504C}pre span{display:block;padding-left:1.5em;text-indent:-1.5em}.t{color:#0A504C;font-weight:bold}pre{white-space:pre-wrap;background:#F3EADB;padding:.6em;font-size:.8em}"
            "table{border-collapse:collapse}td,th{border:1px solid #E8DCC6;padding:.3em}.handin{border:1px solid #E8735A;padding:.8em}")
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
@@ -387,6 +400,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--course", action="append")
     ap.add_argument("--path", action="append")
+    ap.add_argument("--week", help="with one --course: only this part, for example w01-the-system, as a sample chapter")
     ap.add_argument("--tutor", action="store_true", help="build only the tutor guides (not for publishing)")
     ap.add_argument("--edition", default=datetime.date.today().isoformat())
     a = ap.parse_args()
@@ -405,6 +419,10 @@ def main():
 
     for i in a.course or ([] if a.path else every):
         c = by(i)
+        if a.week:
+            c = {**c, "sample": "One part of the course book.", "weeks": [w for w in c["weeks"] if w["id"] == a.week]}
+            save("chapter", i, f"LIL-{i}-{a.week}.pdf", course_book(c, a.edition))
+            continue
         if a.tutor:
             save("tutor", i, f"LIL-{i}-tutor-guide.pdf", tutor_guide(c, a.edition))
             continue
