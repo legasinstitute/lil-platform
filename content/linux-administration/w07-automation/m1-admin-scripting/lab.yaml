@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: stop at the right moment. Practice round 1."}
+  - {en: "Part B: options, input, wild file names. Practice round 2."}
+  - {en: "Part C: clean up, half files, locks, retries, dry run. Practice round 3."}
+  - {en: "Part D: a test kit, tests, and tests that are awake."}
+  - {en: "Project: people.sh, accounts from a table."}
+  - {en: "Own project: the careful cleaner with fourteen tests. Commit and push."}
 seed_rules: []
 expected:
-  - "Real admin task automated with a robust script"
-  - "Fail-fast, validated input, logging, error handling"
-  - "Safe unattended; idempotent where possible; dry-run mode"
-  - "Success and failure paths tested; script committed"
+  - "people.sh names all mistakes in a bad table and changes nothing; a second run on a good table makes 0 changes"
+  - "cleaner.sh refuses folders outside, also through .. and links, and always keeps the newest N"
+  - "At least twelve tests for the cleaner and five for people.sh, and planted mistakes are found"
+  - "Every script stops at a fault, has a lock, cleans up and tells the truth in its exit status"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "Real admin task automated with a robust script", weight: 25}
-  - {criterion: "Fail-fast, validated input, logging, error handling", weight: 25}
-  - {criterion: "Safe unattended; idempotent where possible; dry-run mode", weight: 25}
-  - {criterion: "Success and failure paths tested; script committed", weight: 25}
+  - {criterion: "people.sh names all mistakes in a bad table and changes nothing; a second run on a good table makes 0 changes", weight: 25}
+  - {criterion: "cleaner.sh refuses folders outside, also through .. and links, and always keeps the newest N", weight: 30}
+  - {criterion: "At least twelve tests for the cleaner and five for people.sh, and planted mistakes are found", weight: 25}
+  - {criterion: "Every script stops at a fault, has a lock, cleans up and tells the truth in its exit status", weight: 15}
+  - {criterion: "README written and everything in Git", weight: 5}

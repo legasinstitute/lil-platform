@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Schedule a recurring admin task with both cron and a systemd timer (comparing them), make
-    the job log its outcome, and add verification/alerting that it ran and succeeded —
-    demonstrated by detecting a deliberately-induced silent failure.
+    Let work run by itself, and make sure that a missed, failed, hanging or empty job is noticed. Then clean up an inherited crontab with eight faulty lines and make all timers from one table.
 deliverable:
   en: >-
-    A committed reliable scheduling setup (cron and systemd timer) with outcome logging and
-    verification that catches a silent failure. Portfolio piece #20.
+    A Git repository with kfl-job, kfl-late, make-timers.sh, jobs.table, cronwhen.py, all-jobs.sh, INHERITED.md and README.md. Portfolio piece 20.
 questions:
-  - id: verify
-    prompt: {en: "Why verify that a scheduled job actually ran and succeeded?"}
-    guidance: {en: "A silently failing job (e.g. a backup that stopped running) is worse than none; verification/alerting catches it before you need the result and it's missing."}
-  - id: timers
-    prompt: {en: "What do systemd timers add over cron?"}
-    guidance: {en: "Journal logging, dependencies and catch-up for missed runs — integrating scheduling with systemd's supervision and visibility."}
-  - id: falsesecurity
-    prompt: {en: "Why is scheduling without verification dangerous?"}
-    guidance: {en: "It gives false confidence — you believe the task runs when it may be failing silently — which causes the worst, most surprising outages."}
+  - id: silence
+    prompt: {en: "Why does the examiner look at the last success and not at the last fault?"}
+    guidance: {en: "A job that never starts makes no fault."}
+  - id: poor
+    prompt: {en: "How do you test by day whether a job will work at night?"}
+    guidance: {en: "env -i with a poor PATH, from another folder; or systemctl start of the service."}
+  - id: proof
+    prompt: {en: "Give an example of a proof, and the fault that only it finds."}
+    guidance: {en: "A look at the result itself; status 0 with an empty file."}
 rubric:
   en:
-    - "Task scheduled with cron and a systemd timer; compared"
-    - "Job logs its outcome"
-    - "Verification/alerting that the job ran and succeeded"
-    - "A silent failure deliberately caught; schedules and job committed"
+    - "kfl-late tells apart: failed, not started, stuck, empty result, never run"
+    - "make-timers.sh checks every schedule before changing anything, and a second run changes nothing"
+    - "INHERITED.md: for all eight lines what was wanted, what happens, what to do"
+    - "A switched-off timer leads to an alarm, shown"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0

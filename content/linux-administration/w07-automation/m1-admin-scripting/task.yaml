@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Write a robust shell script that automates a real administration task (user provisioning,
-    health check, cleanup or report) with fail-fast behaviour, argument validation, logging and
-    error handling, safe to run unattended, tested on success and failure paths.
+    Write scripts that may run alone at night: accounts from a table that is checked completely first, and a cleaner that keeps the newest files, refuses wrong folders and goes on after a fault. Prove both with tests, the bad cases first.
 deliverable:
   en: >-
-    A committed, tested admin automation script that fails loudly, logs its work and runs safely
-    unattended, with a dry-run mode. Portfolio piece #19.
+    A Git repository with people.sh, cleaner.sh, testkit.sh, the tests, retry.sh and README.md. Portfolio piece 19.
 questions:
-  - id: robust
-    prompt: {en: "What makes an admin script trustworthy?"}
-    guidance: {en: "Fail-fast (set -euo pipefail), validated input, logging of actions, error handling and idempotency — so it runs reliably unattended and fails loudly, not silently."}
-  - id: automate
-    prompt: {en: "Why automate repetitive admin tasks?"}
-    guidance: {en: "To remove toil and human error; a script does the task the same correct way every time, unlike error-prone manual repetition."}
-  - id: unattended
-    prompt: {en: "Why must an admin script be safe to run unattended?"}
-    guidance: {en: "Scripts run via schedulers and by colleagues; without logging and safe failure they can cause silent, hard-to-diagnose damage."}
+  - id: sleep
+    prompt: {en: "Where does set -e not help, and how did you deal with it?"}
+    guidance: {en: "Inside if, && and ||, with local x=$(...); own checks for important steps."}
+  - id: order
+    prompt: {en: "Why does people.sh check the whole table before the first change?"}
+    guidance: {en: "Otherwise it stops halfway and nobody knows what was done."}
+  - id: awake
+    prompt: {en: "Which mistake did you plant to see whether your tests are awake?"}
+    guidance: {en: "From own work; the test that failed is named."}
 rubric:
   en:
-    - "Real admin task automated with a robust script"
-    - "Fail-fast, validated input, logging, error handling"
-    - "Safe unattended; idempotent where possible; dry-run mode"
-    - "Success and failure paths tested; script committed"
+    - "people.sh names all mistakes in a bad table and changes nothing; a second run on a good table makes 0 changes"
+    - "cleaner.sh refuses folders outside, also through .. and links, and always keeps the newest N"
+    - "At least twelve tests for the cleaner and five for people.sh, and planted mistakes are found"
+    - "Every script stops at a fault, has a lock, cleans up and tells the truth in its exit status"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0
