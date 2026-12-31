@@ -1,0 +1,56 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Legas Institute of Learning</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--surface-100); color:var(--ink); font-family:var(--font-sans); overflow:hidden; }
+  .cover { position:relative; width:960px; height:320px; overflow:hidden; }
+  .band { position:absolute; top:0; left:0; width:960px; height:112px; }
+  .band svg { display:block; width:960px; height:112px; }
+  .teal { fill:var(--teal); }
+  .coral { fill:var(--coral); }
+  .ochre { fill:var(--ochre); }
+  .earth { fill:var(--earth); }
+  .tint { fill:var(--teal-soft); }
+  .weft { fill:var(--surface-100); }
+  .weft-c { fill:var(--coral); }
+  .weft-e { fill:var(--earth); }
+  .words { position:absolute; left:var(--space-6); right:var(--space-6); bottom:var(--space-6); }
+  .name { margin:0; font-family:var(--font-display); font-size:64px; line-height:.95; font-weight:600; letter-spacing:-.01em; color:var(--ink); }
+  .tag { margin:var(--space-2) 0 0 2px; font-size:14px; line-height:20px; color:var(--ink-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="band" aria-hidden="true">
+<svg viewBox="0 0 960 112" width="960" height="112">
+<!--
+  blocks      teal 256 and 192 wide (brand, the two largest), coral 96 and 64, ochre 128, earth 64 twice, teal-soft 96 as the tint: one full-width band 112 tall (~35% of 960x320)
+  arrangement top-band skeleton: unequal vertical strips sewn edge to edge, like West African strip cloth; the long name sits beneath
+  pattern     stripes + checker row, from the README's "strip-weave": space-2 squares at a space-4 pitch cut from the ground in the first teal strip, coral wefts in the second, earth wefts in ochre
+  scales      strip widths in space-4 multiples; weft squares space-2; pitch space-4 and space-6x2; square corners (strips are flush cloth, no radius)
+-->
+<rect class="teal"  x="0"   y="0" width="256" height="112"/>
+<rect class="coral" x="256" y="0" width="96"  height="112"/>
+<rect class="earth" x="352" y="0" width="64"  height="112"/>
+<rect class="ochre" x="416" y="0" width="128" height="112"/>
+<rect class="tint"  x="544" y="0" width="96"  height="112"/>
+<rect class="teal"  x="640" y="0" width="192" height="112"/>
+<rect class="coral" x="832" y="0" width="64"  height="112"/>
+<rect class="earth" x="896" y="0" width="64"  height="112"/>
+<rect class="weft" x="24"  y="40" width="8" height="8"/><rect class="weft" x="56"  y="40" width="8" height="8"/><rect class="weft" x="88"  y="40" width="8" height="8"/><rect class="weft" x="120" y="40" width="8" height="8"/><rect class="weft" x="152" y="40" width="8" height="8"/><rect class="weft" x="184" y="40" width="8" height="8"/><rect class="weft" x="216" y="40" width="8" height="8"/>
+<rect class="weft" x="40"  y="56" width="8" height="8"/><rect class="weft" x="72"  y="56" width="8" height="8"/><rect class="weft" x="104" y="56" width="8" height="8"/><rect class="weft" x="136" y="56" width="8" height="8"/><rect class="weft" x="168" y="56" width="8" height="8"/><rect class="weft" x="200" y="56" width="8" height="8"/>
+<rect class="weft-c" x="664" y="72" width="8" height="8"/><rect class="weft-c" x="696" y="72" width="8" height="8"/><rect class="weft-c" x="728" y="72" width="8" height="8"/><rect class="weft-c" x="760" y="72" width="8" height="8"/><rect class="weft-c" x="792" y="72" width="8" height="8"/>
+<rect class="weft-e" x="440" y="24" width="8" height="8"/><rect class="weft-e" x="476" y="24" width="8" height="8"/><rect class="weft-e" x="512" y="24" width="8" height="8"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Legas Institute<br>of Learning</h1>
+<p class="tag">Free, hands-on technology education. Proof, not promises.</p>
+</div>
+</div>
+</body>
+</html>
