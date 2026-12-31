@@ -35,7 +35,7 @@ Model chapter: `content/linux-administration/w01-the-system`.
 
 ## Truth
 
-- **Nothing in a book is invented.** Commands and programs are run and their real output is printed. For Linux lessons, `tools/fill_console.py` does it on a clean machine (`tools/lab_machine.sh`). Named programs are also run by `tools/test_labs.py`.
+- **Nothing in a book is invented.** Commands and programs are run and their real output is printed. For Linux lessons, `tools/fill_console.py` does it on a clean machine (`tools/lab_vm.sh`: a complete virtual computer that can also be restarted). Named programs are also run by `tools/test_labs.py`.
 - Say where a learner's result will differ from the book.
 - Files are introduced with ``Save this as `NAME`:`` so that the tools find them.
 - After a rewrite, sign-off goes back to `pending`. The owner signs.

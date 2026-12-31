@@ -1,17 +1,20 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts A and B: see processes, their family and their folder in /proc; work in the background. Practice round 1."}
+  - {en: "Part C: signals, a till that saves or loses its sales, exit statuses. Practice round 2."}
+  - {en: "Parts D and E: who uses the processor and the memory; priority and hard limits. Practice round 3."}
+  - {en: "Part F: four strange cases: zombie, busy port, deleted file that fills the disk, a program that waits. Practice round 4."}
+  - {en: "Parts G to J: build procwatch.sh, stop-nicely.sh and who-eats.sh, write one incident report, commit and push."}
 seed_rules: []
 expected:
-  - "Processes inspected (owners/states/resource use)"
-  - "Correct signal used to control a process"
-  - "A resource hog diagnosed and resolved"
-  - "Note on processes/signals/diagnosis committed"
+  - "procwatch.sh finds a hungry program, zombies with their parent, and a deleted file that is still open"
+  - "stop-nicely.sh asks, waits, and uses force only with --force; a program with unsaved work loses nothing"
+  - "who-eats.sh adds up memory by program and by person, written by the learner"
+  - "INCIDENT.md leads from the first sign to the cause and to prevention"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "Processes inspected (owners/states/resource use)", weight: 25}
-  - {criterion: "Correct signal used to control a process", weight: 25}
-  - {criterion: "A resource hog diagnosed and resolved", weight: 25}
-  - {criterion: "Note on processes/signals/diagnosis committed", weight: 25}
+  - {criterion: "procwatch.sh finds a hungry program, zombies with their parent, and a deleted file that is still open", weight: 30}
+  - {criterion: "stop-nicely.sh asks, waits, and uses force only with --force; a program with unsaved work loses nothing", weight: 25}
+  - {criterion: "who-eats.sh adds up memory by program and by person, written by the learner", weight: 20}
+  - {criterion: "INCIDENT.md leads from the first sign to the cause and to prevention", weight: 15}
+  - {criterion: "README written and everything in Git", weight: 10}

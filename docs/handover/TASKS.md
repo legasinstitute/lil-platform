@@ -21,7 +21,7 @@ First: finish the Console ([CONSOLE-REBUILD.md](CONSOLE-REBUILD.md)). Goal set b
 | Teaching | Share submissions among tutors and flag late ones | First month | Claude |
 | Teaching | Give each tutor the tutor guide (29 in the private pack) | Before launch | Owner |
 | Teaching | Keep answer guides out of public view (make the repository private) | Before launch | Owner |
-| Content | Rebuild all 29 courses to `content/_templates/BOOK-STANDARD.md`, chapter by chapter. Model: `content/linux-administration/w01-the-system`. Real output comes from `tools/lab_machine.sh` and `tools/fill_console.py`. Progress: `python3 tools/book_check.py` | Now, in order | Claude |
+| Content | Rebuild all 29 courses to `content/_templates/BOOK-STANDARD.md`, chapter by chapter. Model: `content/linux-administration/w01-the-system`. Real output comes from `tools/fill_console.py --progress LESSON_DIR`, which runs a lesson on the full virtual machine of `tools/lab_vm.sh` (about 10 minutes with restarts; run it in the background). Progress: `python3 tools/book_check.py` | Now, in order | Claude |
 | Content | Owner signs off each rebuilt course | With each course | Owner |
 | Content | Short videos, starting with Foundations | First month | Both |
 | Content | Test lesson programs by machine for every course; test Windows (WSL) | First month | Claude |
