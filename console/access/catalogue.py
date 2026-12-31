@@ -15,7 +15,7 @@ class Permission:
     label: str            # human description
     area: str             # grouping for the UI
     high_risk: bool = False   # requires re-auth within REAUTH_WINDOW
-    scopable: bool = True     # can be granted narrowed to a path/course/cohort/org/vendor
+    scopable: bool = True     # can be limited to some courses or paths
 
     @property
     def action(self) -> str:
@@ -26,126 +26,98 @@ class Permission:
 AREAS = [
     ("people", "People & access"),
     ("learners", "Learners"),
-    ("documents", "Learner documents"),
+    ("documents", "Learners' documents"),
+    ("help", "Learners' questions"),
     ("academics", "Paths & courses"),
     ("tutors", "Tutors"),
     ("cohorts", "Cohorts"),
     ("events", "Events & sessions"),
-    ("announcements", "Announcements & broadcast"),
-    ("community", "Community"),
-    ("moodle", "Moodle (LMS)"),
-    ("identity", "Identity & policy"),
-    ("health", "Health & status"),
-    ("backups", "Backups & recovery"),
-    ("incidents", "Incidents"),
-    ("config", "Configuration"),
-    ("finance", "Finance"),
-    ("suppliers", "Suppliers & vendors"),
+    ("announcements", "Announcements"),
     ("partners", "Partners"),
+    ("suppliers", "Vendors"),
+    ("workspace", "Own organisation's area (for vendors and partners)"),
+    ("finance", "Finance"),
+    ("incidents", "Incidents"),
+    ("health", "Service health"),
+    ("backups", "Backups"),
     ("analytics", "Analytics"),
     ("audit", "Audit log"),
-    ("console", "Console administration"),
+    ("console", "The Console itself"),
 ]
 
+# Every key here is enforced by a working page or action. `test_every_permission_is_real` fails for one that is not.
+# `scopable` is only True where the page really limits what is shown and done to the given courses or paths.
 _P = Permission
 _CATALOGUE: list[Permission] = [
-    # People & access
-    _P("people.view", "View people and their access", "people", scopable=False),
-    _P("people.invite", "Invite a new person to the Console", "people", high_risk=True, scopable=False),
-    _P("people.edit", "Edit a person's profile", "people", scopable=False),
+    _P("people.view", "See who may use the Console", "people", scopable=False),
+    _P("people.invite", "Add a person", "people", high_risk=True, scopable=False),
+    _P("people.edit", "Change a person's details and last day", "people", high_risk=True, scopable=False),
+    _P("people.grant", "Give and take permissions (only the ones they hold themselves)", "people", high_risk=True, scopable=False),
     _P("people.suspend", "Suspend or restore a person", "people", high_risk=True, scopable=False),
-    _P("people.remove", "Remove a person's Console access", "people", high_risk=True, scopable=False),
-    _P("people.grant", "Grant or remove permissions", "people", high_risk=True),
-    _P("people.grant_owner", "Grant or remove Owner", "people", high_risk=True, scopable=False),
-    _P("people.impersonate_reset", "Force a sign-out or passkey reset", "people", high_risk=True, scopable=False),
+    _P("people.remove", "Remove a person for good", "people", high_risk=True, scopable=False),
+    _P("people.reset_mfa", "Reset a person's passkeys, so they set them up again", "people", high_risk=True, scopable=False),
+    _P("people.grant_owner", "Make or remove an Owner (Owners only)", "people", high_risk=True, scopable=False),
 
-    # Learners
-    _P("learners.view", "View learner records", "learners"),
-    _P("learners.edit", "Edit learner records", "learners"),
-    _P("learners.export", "Export learner data", "learners", high_risk=True),
-    _P("learners.exempt", "Grant or remove a Foundations exemption", "learners"),
-    _P("learners.delete", "Action a learner deletion request", "learners", high_risk=True),
+    _P("learners.view", "See learners, their progress and handed-in work", "learners"),
+    _P("learners.edit", "Mark learners' work", "learners"),
+    _P("learners.courses", "Give a learner a course, or take it away", "learners"),
+    _P("learners.exempt", "Let a learner skip Foundations", "learners", scopable=False),
+    _P("learners.certificates", "Withdraw or restore a certificate", "learners", high_risk=True, scopable=False),
+    _P("learners.export", "Download the learner list", "learners", high_risk=True),
+    _P("learners.delete", "Carry out a learner's request to delete the account", "learners", high_risk=True, scopable=False),
 
-    # Learner documents
-    _P("documents.view", "Open a learner's uploaded documents", "documents", high_risk=True),
-    _P("documents.verify", "Mark a document verified", "documents"),
+    _P("documents.view", "Open the documents learners uploaded", "documents", high_risk=True),
+    _P("documents.verify", "Mark a document as checked", "documents"),
 
-    # Paths & courses
-    _P("academics.view", "View paths and courses", "academics"),
-    _P("academics.edit", "Edit paths and course metadata", "academics"),
-    _P("academics.publish", "Publish or unpublish a path or course", "academics", high_risk=True),
+    _P("help.view", "Read learners' questions", "help"),
+    _P("help.answer", "Answer and close learners' questions", "help"),
 
-    # Tutors
-    _P("tutors.view", "View tutors and assignments", "tutors"),
-    _P("tutors.manage", "Assign or remove tutors", "tutors"),
+    _P("academics.view", "See paths and courses", "academics", scopable=False),
 
-    # Cohorts
-    _P("cohorts.view", "View cohorts", "cohorts"),
-    _P("cohorts.manage", "Create cohorts and manage membership", "cohorts"),
+    _P("tutors.view", "See tutors and what they cover", "tutors", scopable=False),
+    _P("tutors.manage", "Edit tutors and what they cover", "tutors", scopable=False),
 
-    # Events & sessions
-    _P("events.view", "View events and sessions", "events"),
-    _P("events.manage", "Create and edit events", "events"),
-    _P("events.broadcast", "Publish an event to learners", "events", high_risk=True),
+    _P("cohorts.view", "See cohorts", "cohorts", scopable=False),
+    _P("cohorts.manage", "Create cohorts and choose their learners", "cohorts", scopable=False),
 
-    # Announcements & broadcast
-    _P("announcements.view", "View announcements", "announcements"),
-    _P("announcements.draft", "Draft announcements", "announcements"),
-    _P("announcements.broadcast", "Send an announcement to learners, email and community", "announcements", high_risk=True),
+    _P("events.view", "See events and sessions", "events", scopable=False),
+    _P("events.manage", "Create, edit and cancel events", "events"),
+    _P("events.broadcast", "Email an event to its learners", "events", high_risk=True),
 
-    # Community
-    _P("community.view", "View community spaces", "community"),
-    _P("community.manage", "Manage community streams and members", "community"),
+    _P("announcements.view", "See announcements", "announcements", scopable=False),
+    _P("announcements.draft", "Write announcements", "announcements"),
+    _P("announcements.broadcast", "Send an announcement to learners", "announcements", high_risk=True),
 
-    # Moodle
-    _P("moodle.view", "View Moodle configuration", "moodle"),
-    _P("moodle.enrol", "Manage Moodle enrolments and roles", "moodle"),
-    _P("moodle.config.edit", "Edit Moodle site settings", "moodle", high_risk=True),
+    _P("partners.view", "See partner organisations and their totals", "partners", scopable=False),
+    _P("partners.manage", "Add and edit partner organisations", "partners", scopable=False),
 
-    # Identity & policy
-    _P("identity.view", "View identity groups and policies", "identity"),
-    _P("identity.group.edit", "Edit identity group membership", "identity", high_risk=True),
-    _P("identity.policy.edit", "Edit authentication policy", "identity", high_risk=True, scopable=False),
+    _P("suppliers.view", "See vendors, contracts, tasks and files", "suppliers", scopable=False),
+    _P("suppliers.manage", "Add and edit vendors, contracts, tasks and files", "suppliers", scopable=False),
 
-    # Health & status
-    _P("health.view", "View system health and status", "health", scopable=False),
-    _P("health.maintenance", "Set a maintenance window", "health", high_risk=True, scopable=False),
+    _P("workspace.view", "See their own organisation's contracts, tasks, files or learner totals", "workspace", scopable=False),
+    _P("workspace.update", "Update tasks and add files for their own organisation", "workspace", scopable=False),
 
-    # Backups & recovery
-    _P("backups.view", "View backup and restore-drill status", "backups", scopable=False),
-    _P("backups.run", "Trigger a backup or restore drill", "backups", high_risk=True, scopable=False),
+    _P("finance.view", "See money in and out", "finance", scopable=False),
+    _P("finance.manage", "Record and cancel money in and out", "finance", high_risk=True, scopable=False),
 
-    # Incidents
-    _P("incidents.view", "View incidents", "incidents", scopable=False),
+    _P("incidents.view", "See incidents", "incidents", scopable=False),
     _P("incidents.manage", "Open, update and close incidents", "incidents", scopable=False),
 
-    # Configuration
-    _P("config.view", "View configuration", "config"),
-    _P("config.edit", "Edit configuration (with preview)", "config", high_risk=True),
+    _P("health.view", "See whether each service works", "health", scopable=False),
+    _P("backups.view", "See whether backups and restore tests work", "backups", scopable=False),
 
-    # Finance
-    _P("finance.view", "View finance records", "finance", scopable=False),
-    _P("finance.manage", "Manage finance records", "finance", high_risk=True, scopable=False),
+    _P("analytics.view", "See analytics", "analytics"),
 
-    # Suppliers & vendors
-    _P("suppliers.view", "View suppliers and contracts", "suppliers"),
-    _P("suppliers.manage", "Manage suppliers and contracts", "suppliers"),
-
-    # Partners
-    _P("partners.view", "View partner organisations", "partners"),
-    _P("partners.manage", "Manage partner organisations", "partners"),
-
-    # Analytics
-    _P("analytics.view", "View analytics dashboards", "analytics"),
-
-    # Audit
     _P("audit.view", "Read the audit log", "audit", scopable=False),
-    _P("audit.export", "Export a signed audit copy", "audit", high_risk=True, scopable=False),
+    _P("audit.export", "Download the audit log", "audit", high_risk=True, scopable=False),
 
-    # Console administration
     _P("console.roles.edit", "Create and edit roles", "console", high_risk=True, scopable=False),
-    _P("console.settings.edit", "Edit Console settings", "console", high_risk=True, scopable=False),
+    _P("console.settings.edit", "Change Console settings", "console", high_risk=True, scopable=False),
+    _P("console.sync.view", "See whether all systems are in sync", "console", scopable=False),
 ]
+
+# Keys that had another name, so that nobody loses a permission they were given.
+RENAMED = {"moodle.enrol": "learners.courses", "people.impersonate_reset": "people.reset_mfa"}
 
 BY_KEY = {p.key: p for p in _CATALOGUE}
 ALL_KEYS = [p.key for p in _CATALOGUE]
@@ -160,10 +132,8 @@ def exists(key: str) -> bool:
 
 
 def by_area():
-    out = {area: [] for area, _ in AREAS}
-    for p in _CATALOGUE:
-        out.setdefault(p.area, []).append(p)
-    return out
+    """[(key, name, its permissions)] in menu order."""
+    return [(area, name, [p for p in _CATALOGUE if p.area == area]) for area, name in AREAS]
 
 
 def area_label(area: str) -> str:
@@ -173,23 +143,45 @@ def area_label(area: str) -> str:
 # The default role catalogue (ADR 0004). Each maps to a set of permission keys.
 # Owners are handled specially (every permission) and are not in this table.
 ROLE_TEMPLATES = {
-    "Administrator": [k for k in ALL_KEYS if not k.startswith("people.grant_owner")],
-    "Academic lead": ["learners.view", "academics.view", "academics.edit", "academics.publish",
-                      "tutors.view", "tutors.manage", "cohorts.view", "cohorts.manage",
-                      "events.view", "events.manage", "moodle.view", "moodle.enrol", "analytics.view"],
-    "Tutor": ["learners.view", "learners.edit", "academics.view", "tutors.view", "cohorts.view",
-              "events.view", "community.view"],
-    "Volunteer guide": ["academics.view", "cohorts.view", "events.view", "community.view"],
-    "Content author": ["academics.view", "academics.edit"],
-    "Reviewer": ["academics.view"],
-    "Safeguarding lead": ["learners.view", "documents.view", "incidents.view", "incidents.manage", "audit.view"],
-    "Finance": ["finance.view", "finance.manage", "suppliers.view", "analytics.view"],
-    "Community and events": ["events.view", "events.manage", "events.broadcast", "announcements.view",
-                             "announcements.draft", "announcements.broadcast", "community.view", "community.manage"],
+    "Administrator": [k for k in ALL_KEYS if k != "people.grant_owner" and not k.startswith("workspace.")],
+    "Academic lead": ["learners.view", "learners.edit", "learners.courses", "learners.exempt", "documents.view", "documents.verify",
+                      "help.view", "help.answer", "academics.view", "tutors.view", "tutors.manage", "cohorts.view", "cohorts.manage",
+                      "events.view", "events.manage", "analytics.view"],
+    "Tutor": ["learners.view", "learners.edit", "help.view", "help.answer", "academics.view", "events.view"],
+    "Volunteer guide": ["academics.view", "events.view", "help.view", "help.answer"],
+    "Support desk": ["learners.view", "help.view", "help.answer", "academics.view", "events.view"],
+    "Admissions": ["learners.view", "documents.view", "documents.verify", "learners.exempt", "cohorts.view", "cohorts.manage"],
+    "Safeguarding lead": ["learners.view", "help.view", "documents.view", "incidents.view", "incidents.manage"],
+    "Data protection": ["learners.view", "learners.export", "learners.delete", "audit.view"],
+    "Community and events": ["events.view", "events.manage", "events.broadcast", "announcements.view", "announcements.draft", "announcements.broadcast"],
     "Communications": ["announcements.view", "announcements.draft", "announcements.broadcast", "analytics.view"],
-    "Support desk": ["learners.view", "academics.view", "events.view", "community.view"],
-    "Partner": ["partners.view", "analytics.view"],
-    "Vendor": ["suppliers.view"],
-    "Auditor": ["audit.view", "audit.export", "people.view", "learners.view", "health.view",
-                "backups.view", "incidents.view", "config.view"],
+    "Finance": ["finance.view", "finance.manage", "suppliers.view", "analytics.view"],
+    "Operations": ["health.view", "backups.view", "incidents.view", "incidents.manage", "console.sync.view", "suppliers.view", "suppliers.manage"],
+    "Partner": ["workspace.view"],
+    "Vendor": ["workspace.view", "workspace.update"],
+    "Auditor": ["audit.view", "audit.export", "people.view", "health.view", "backups.view", "incidents.view", "console.sync.view"],
 }
+# Built-in roles from earlier versions that no longer have anything to open.
+RETIRED_ROLES = ["Content author", "Reviewer"]
+
+ROLE_ABOUT = {
+    "Administrator": "Everything except making Owners.",
+    "Academic lead": "Runs teaching: learners, tutors, cohorts and events.",
+    "Tutor": "Marks work and answers questions, for the courses you choose.",
+    "Volunteer guide": "Answers learners' questions and joins events.",
+    "Support desk": "Finds learners and answers their questions.",
+    "Admissions": "Checks documents and places learners in cohorts.",
+    "Safeguarding lead": "Handles concerns about learners.",
+    "Data protection": "Carries out data requests from learners.",
+    "Community and events": "Plans events and writes to learners.",
+    "Communications": "Writes to learners and sees the figures.",
+    "Finance": "Keeps the record of money in and out.",
+    "Operations": "Watches services, backups, incidents and vendors.",
+    "Partner": "Sees totals for its own learners. Never names.",
+    "Vendor": "Sees its own contracts, tasks and files.",
+    "Auditor": "Reads the records. Changes nothing.",
+}
+
+# The kind of person decides the suggested role and whether they belong to an organisation.
+KINDS = [("staff", "Staff", ""), ("tutor", "Tutor", "Tutor"), ("volunteer", "Volunteer", "Volunteer guide"), ("vendor", "Vendor", "Vendor"),
+         ("partner", "Partner", "Partner"), ("auditor", "Auditor", "Auditor")]

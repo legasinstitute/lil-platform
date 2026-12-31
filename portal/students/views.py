@@ -673,25 +673,6 @@ def _learner_card(s):
 
 
 @require_GET
-def internal_console_overview(request):
-    if not _internal_ok(request):
-        raise Http404
-    from .models import Cohort, Event, TaskSubmission, Tutor
-    return JsonResponse({
-        "learners": Student.objects.count(),
-        "onboarded": Student.objects.filter(onboarded_at__isnull=False).count(),
-        "enrolments": Enrolment.objects.count(),
-        "completions": Enrolment.objects.filter(completed_at__isnull=False).count(),
-        "certificates": Certificate.objects.filter(revoked_at__isnull=True).count(),
-        "cohorts": Cohort.objects.filter(active=True).count(),
-        "tutors": Tutor.objects.filter(active=True).count(),
-        "events_upcoming": Event.objects.filter(starts_at__gte=timezone.now(), cancelled_at__isnull=True).count(),
-        "to_mark": TaskSubmission.objects.filter(status="submitted").count(),
-        "help_open": HelpThread.objects.exclude(status="closed").count(),
-    })
-
-
-@require_GET
 def internal_console_learners(request):
     if not _internal_ok(request):
         raise Http404
@@ -719,14 +700,15 @@ def internal_console_learner(request):
         return JsonResponse({"found": False}, status=404)
     enrolments = [{"course": e.course_id, "title": (catalogue.by_id(e.course_id) or {}).get("title", e.course_id),
                    "percent": e.percent, "complete": e.completed_at is not None} for e in s.enrolments.all()]
-    certs = [{"code": c.code, "kind": c.get_kind_display(), "subject": c.subject_title, "valid": c.valid}
+    certs = [{"code": c.code, "reason": c.revoked_reason, "kind": c.get_kind_display(), "subject": c.subject_title, "valid": c.valid}
              for c in s.certificates.all()]
     cohort = s.cohort_memberships.select_related("cohort").first()
     card = _learner_card(s)
     card.update({"found": True, "full_name": s.full_name, "enrolments": enrolments, "certificates": certs,
                  "paths_joined": list(s.path_enrolments.values_list("path_id", flat=True)),
                  "cohort": cohort.cohort.name if cohort else "", "help_threads": s.help_threads.count(),
-                 "foundations_exempt_by": s.foundations_exempt_by})
+                 "foundations_exempt_by": s.foundations_exempt_by, "documents": s.documents.count(),
+                 "deletion_requested": s.deletion_requested_at.isoformat() if s.deletion_requested_at else None})
     return JsonResponse(card)
 
 
@@ -770,9 +752,8 @@ def internal_console_cohorts(request):
     if not _internal_ok(request):
         raise Http404
     from .models import Cohort
-    rows = [{"id": c.pk, "name": c.name, "path_id": c.path_id, "members": c.member_count,
-             "starts_on": c.starts_on.isoformat() if c.starts_on else None, "active": c.active}
-            for c in Cohort.objects.all()]
+    from .console_api import _cohort_row
+    rows = [_cohort_row(c) for c in Cohort.objects.all()]
     return JsonResponse({"cohorts": rows})
 
 
@@ -943,7 +924,7 @@ def internal_console_announcements(request):
         raise Http404
     from . import outbox
     from .models import Announcement
-    rows = [{"id": a.pk, "title": a.title, "scope": a.scope, "scope_id": a.scope_id, "status": a.status,
+    rows = [{"id": a.pk, "title": a.title, "scope": a.scope, "scope_id": a.scope_id, "status": a.status, "body": a.body,
              "created_by": a.created_by, "created_at": a.created_at.isoformat(),
              "sent_at": a.sent_at.isoformat() if a.sent_at else None, "recipients": a.recipients,
              **(outbox.progress(f"announcement:{a.pk}") if a.status == "sent" else {})}
@@ -1080,45 +1061,6 @@ def internal_console_tutor_unassign(request):
 
 
 # --- Console analytics: aggregate learning-system figures (ADR 0004) ---
-@require_GET
-def internal_console_analytics(request):
-    if not _internal_ok(request):
-        raise Http404
-    from django.db.models import Count
-    from django.db.models.functions import TruncMonth
-    from .models import Certificate, Cohort, CohortMembership, Enrolment, PathEnrolment
-
-    by_course = {}
-    for row in Enrolment.objects.values("course_id").annotate(
-            enrolled=Count("id"), done=Count("completed_at")):
-        by_course[row["course_id"]] = {"course": row["course_id"], "enrolled": row["enrolled"],
-                                       "complete": row["done"]}
-    courses = sorted(by_course.values(), key=lambda r: -r["enrolled"])
-
-    paths = [{"path": r["path_id"], "learners": r["n"]}
-             for r in PathEnrolment.objects.values("path_id").annotate(n=Count("id")).order_by("-n")]
-
-    cohorts = []
-    for c in Cohort.objects.all():
-        members = CohortMembership.objects.filter(cohort=c).count()
-        cohorts.append({"name": c.name, "members": members, "active": c.active})
-
-    signups = [{"month": r["m"].strftime("%Y-%m"), "n": r["n"]}
-               for r in Student.objects.filter(onboarded_at__isnull=False)
-               .annotate(m=TruncMonth("onboarded_at")).values("m").annotate(n=Count("id")).order_by("m")]
-
-    return JsonResponse({
-        "totals": {
-            "learners": Student.objects.count(),
-            "onboarded": Student.objects.filter(onboarded_at__isnull=False).count(),
-            "enrolments": Enrolment.objects.count(),
-            "completions": Enrolment.objects.filter(completed_at__isnull=False).count(),
-            "certificates": Certificate.objects.filter(revoked_at__isnull=True).count(),
-        },
-        "by_course": courses, "by_path": paths, "cohorts": cohorts, "signups": signups,
-    })
-
-
 # --- Handed-in work: Moodle reports it, a tutor marks it in the Console, the mark goes back to Moodle (ADR 0004) ---
 WORK_FILE_LIMIT = 11 * 1024 * 1024
 

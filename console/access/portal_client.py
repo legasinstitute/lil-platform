@@ -45,10 +45,10 @@ def _call(path: str, params: dict | None = None, *, method: str = "GET", body: d
                 return r.read()
             out = json.loads(r.read() or b"{}")
     except urllib.error.HTTPError as e:
-        if e.code == 404 and path in ("learner", "submission", "submission/file"):
-            if path != "learner":
-                raise PortalRefused("not found") from e
-            return {"found": False}
+        if e.code == 404 and method == "GET":
+            if path == "learner":
+                return {"found": False}
+            raise PortalRefused("not found") from e
         try:
             reason = json.loads(e.read() or b"{}").get("error")
         except (ValueError, AttributeError, OSError):
@@ -65,12 +65,24 @@ def _call(path: str, params: dict | None = None, *, method: str = "GET", body: d
     return out
 
 
-def overview() -> dict:
-    return _call("overview")
+def get(path: str, **params) -> dict:
+    return _call(path, params)
 
 
-def analytics() -> dict:
-    return _call("analytics")
+def get_file(path: str, **params) -> bytes:
+    return _call(path, params, raw=True)
+
+
+def post(path: str, payload: dict) -> dict:
+    return _call(path, method="POST", body=payload)
+
+
+def overview(courses: str = "") -> dict:
+    return _call("overview", {"courses": courses})
+
+
+def analytics(courses: str = "") -> dict:
+    return _call("analytics", {"courses": courses})
 
 
 def submissions(status: str = "", courses: str = "", limit: int = 50, offset: int = 0) -> dict:

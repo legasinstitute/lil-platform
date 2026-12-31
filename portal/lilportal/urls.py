@@ -3,7 +3,7 @@ from django.urls import include, path
 from django.views.generic import RedirectView
 from mozilla_django_oidc.views import OIDCAuthenticationRequestView
 
-from students import views
+from students import console_api, views
 
 admin.site.site_header = "LIL learner records"
 admin.site.site_title = "LIL admin"
@@ -37,8 +37,24 @@ urlpatterns = [
     path("internal/learner", views.internal_learner, name="internal_learner"),
     path("internal/may-start", views.internal_may_start, name="internal_may_start"),
     path("internal/progress", views.internal_progress, name="internal_progress"),
-    path("internal/console/overview", views.internal_console_overview, name="internal_console_overview"),
-    path("internal/console/analytics", views.internal_console_analytics, name="internal_console_analytics"),
+    path("internal/console/overview", console_api.overview, name="console_api_overview"),
+    path("internal/console/analytics", console_api.analytics, name="console_api_analytics"),
+    path("internal/console/totals", console_api.totals, name="console_api_totals"),
+    path("internal/console/titles", console_api.titles, name="console_api_titles"),
+    path("internal/console/cohort", console_api.cohort, name="console_api_cohort"),
+    path("internal/console/cohort/save", console_api.cohort_save, name="console_api_cohort_save"),
+    path("internal/console/cohort/members", console_api.cohort_members, name="console_api_cohort_members"),
+    path("internal/console/help", console_api.help_threads, name="console_api_help_threads"),
+    path("internal/console/help/thread", console_api.help_thread, name="console_api_help_thread"),
+    path("internal/console/help/reply", console_api.help_reply, name="console_api_help_reply"),
+    path("internal/console/documents", console_api.documents, name="console_api_documents"),
+    path("internal/console/document", console_api.document, name="console_api_document"),
+    path("internal/console/document/file", console_api.document_file, name="console_api_document_file"),
+    path("internal/console/document/verify", console_api.document_verify, name="console_api_document_verify"),
+    path("internal/console/certificate", console_api.certificate, name="console_api_certificate"),
+    path("internal/console/learner/course", console_api.learner_course, name="console_api_learner_course"),
+    path("internal/console/removals", console_api.removals, name="console_api_removals"),
+    path("internal/console/learner/remove", console_api.learner_remove, name="console_api_learner_remove"),
     path("internal/work", views.internal_work, name="internal_work"),
     path("internal/console/submission", views.internal_console_submission, name="internal_console_submission"),
     path("internal/console/submission/file", views.internal_console_submission_file, name="internal_console_submission_file"),

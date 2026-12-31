@@ -8,7 +8,7 @@ from __future__ import annotations
 
 
 class AdapterError(Exception):
-    """The change did not happen. The pipeline tries once more, then leaves it in the queue."""
+    """The change did not happen. The pipeline tries once more."""
 
 
 class AdapterRefused(AdapterError):

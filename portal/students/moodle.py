@@ -106,6 +106,17 @@ def grade_work(moodle_id: int, result: str, feedback: str) -> None:
         raise WorkRefused("Moodle gave an unclear answer. Open the work again to see whether the mark is there.")
 
 
+def act(op: str, **what) -> None:
+    """Change an account or an enrolment in Moodle: enrol, unenrol, forget. Raises WorkRefused with the reason."""
+    with _work_request(body={"op": op, **what}) as r:
+        try:
+            ok = _json.loads(r.read() or b"{}").get("ok")
+        except (ValueError, AttributeError):
+            ok = False
+    if not ok:
+        raise WorkRefused("Moodle gave an unclear answer. Look at the learner again to see whether it was done.")
+
+
 def work_file(moodle_id: int, file_id: int, limit: int) -> bytes:
     with _work_request(f"?submission={int(moodle_id)}&file={int(file_id)}") as r:
         data = r.read(limit + 1)

@@ -179,3 +179,45 @@ function local_lil_grade_work(int $submissionid, string $result, string $feedbac
     $grade = $DB->get_field('assign_grades', 'grade', ['assignment' => $sub->assignment, 'userid' => $sub->userid, 'attemptnumber' => $sub->attemptnumber]);
     return $grade !== false && (int) $grade === $want ? '' : 'Moodle did not store the mark.';
 }
+
+/** Staff give or take a course, or a learner's account is deleted at their own request. Returns '' or the reason it was refused. */
+function local_lil_account_change(string $op, string $email, string $shortname): string {
+    global $DB, $CFG;
+    require_once($CFG->dirroot . '/user/lib.php');
+    if (!in_array($op, ['enrol', 'unenrol', 'forget'], true) || $email === '') {
+        return 'Unknown change.';
+    }
+    $users = $DB->get_records_select('user', 'deleted = 0 AND ' . $DB->sql_equal('email', ':email', false), ['email' => $email], 'id', '*', 0, 2);
+    $user = count($users) === 1 ? reset($users) : null;
+    if ($op === 'forget') {
+        if (!$users) {
+            return ''; // Never opened Moodle, or already deleted.
+        }
+        if (!$user || is_siteadmin($user) || isguestuser($user)) {
+            return 'This Moodle account cannot be deleted automatically.';
+        }
+        \core\session\manager::set_user(get_admin());
+        return user_delete_user($user) ? '' : 'Moodle did not delete the account.';
+    }
+    if (!$user) {
+        return 'This learner has not opened the learning platform yet, so there is no Moodle account to change.';
+    }
+    $course = $DB->get_record('course', ['shortname' => $shortname]);
+    if (!$course || (int) $course->id === (int) SITEID) {
+        return 'This course is not on Moodle.';
+    }
+    \core\session\manager::set_user(get_admin());
+    $plugin = enrol_get_plugin('manual');
+    $instance = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual'], '*', IGNORE_MULTIPLE);
+    if (!$instance) {
+        $plugin->add_default_instance($course);
+        $instance = $DB->get_record('enrol', ['courseid' => $course->id, 'enrol' => 'manual'], '*', MUST_EXIST);
+    }
+    if ($op === 'enrol') {
+        $plugin->enrol_user($instance, $user->id, $DB->get_field('role', 'id', ['shortname' => 'student']));
+    } else {
+        $plugin->unenrol_user($instance, $user->id);
+    }
+    $is = is_enrolled(context_course::instance($course->id), $user, '', true);
+    return $is === ($op === 'enrol') ? '' : 'Moodle did not make the change.';
+}

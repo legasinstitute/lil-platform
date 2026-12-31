@@ -12,9 +12,11 @@ import urllib.request
 
 from django.conf import settings
 from django.contrib.auth import get_user_model, login
-from django.shortcuts import render
+from django.http import JsonResponse
+from django.shortcuts import redirect, render
 from django.utils import timezone
 
+from . import security
 from .models import Person
 
 _MODEL_BACKEND = "django.contrib.auth.backends.ModelBackend"
@@ -57,6 +59,13 @@ def verified_cf_email(request) -> str | None:
         return None
 
 
+def _no_access(request, email, person):
+    from . import options
+    why = {"suspended": "Access for this address is paused.", "ended": "The last day of access for this address has passed."}
+    return render(request, "console/denied.html", {"reason": why[person.state] if person else f"{email} is not on the Console's list of people.",
+                                                   "support": options.get("support_email")}, status=403)
+
+
 class CloudflareAccessGate:
     """The authenticator. Verifies Cloudflare Access, then logs the matching Person in."""
 
@@ -73,10 +82,9 @@ class CloudflareAccessGate:
         if not email:
             return render(request, "console/denied.html",
                           {"reason": "Cloudflare Access did not authenticate this request."}, status=403)
-        person = Person.objects.filter(email__iexact=email, suspended_at__isnull=True).first()
-        if not person:
-            return render(request, "console/denied.html", {"reason": f"{email} is not a Console user.",
-                          "email": email}, status=403)
+        person = Person.objects.filter(email__iexact=email).first()
+        if not person or not person.active:
+            return _no_access(request, email, person)
 
         if not (request.user.is_authenticated and getattr(request.user, "email", "").lower() == email):
             User = get_user_model()
@@ -104,12 +112,42 @@ class AttachPerson:
         if request.user.is_authenticated:
             p = Person.objects.filter(user=request.user).first() \
                 or Person.objects.filter(email__iexact=request.user.email).first()
+            if p and not p.active:
+                return _no_access(request, p.email, p)
             request.person = p
             if p:
                 if "oidc_login_at" not in request.session:
                     request.session["oidc_login_at"] = timezone.now().timestamp()
-                Person.objects.filter(pk=p.pk).update(last_seen_at=timezone.now())
+                if request.path != "/live/":  # the page asks by itself; that is not the person doing something
+                    Person.objects.filter(pk=p.pk).update(last_seen_at=timezone.now())
         return self.get_response(request)
+
+
+class SecondFactor:
+    """Nothing opens before the person has set up a passkey or app, and used it in this session."""
+
+    FREE = ("/healthz", "/logout/", "/goodbye/", "/reauth/", "/login/", "/oidc/", "/static/")
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        p = getattr(request, "person", None)
+        if not settings.REQUIRE_MFA or p is None or request.path.startswith(self.FREE):
+            return self.get_response(request)
+        if not p.authenticators.exists():
+            if request.path.startswith("/security/"):
+                return self.get_response(request)
+            step = "security"
+        elif not security.session_ok(request):
+            step = "reauth"
+        else:
+            return self.get_response(request)
+        if request.path == "/live/":
+            return JsonResponse({"reload": True}, status=401)
+        if not request.path.startswith("/security/"):
+            security.remember(request, "/")
+        return redirect(step)
 
 
 class SecurityHeaders:

@@ -1,4 +1,4 @@
-"""The change pipeline: apply immediately, confirm, retry once, and queue anything unresolved.
+"""The change pipeline: apply immediately, confirm, and say so when it did not happen.
 
 Every mutating Console action goes through `apply_change`, which records a ChangeRecord, drives the
 target system's adapter, and audits the result. Nothing is reported done unless the adapter confirmed.
@@ -18,18 +18,12 @@ log = logging.getLogger("access.changes")
 
 
 def apply_change(actor_email, area, action, target_system, target="", before=None, after=None,
-                 ip=None, scheduled_for=None) -> ChangeRecord:
-    """Create and apply a change. If `scheduled_for` is in the future, queue it instead."""
+                 ip=None) -> ChangeRecord:
+    """Create and apply a change. The person who made it sees the result at once."""
     cr = ChangeRecord.objects.create(
         actor_email=actor_email, area=area, action=action, target_system=target_system,
         target=target[:200], before=before or {}, after=after or {},
-        scheduled_for=scheduled_for,
-        status="scheduled" if (scheduled_for and scheduled_for > timezone.now()) else "pending",
     )
-    if cr.status == "scheduled":
-        audit.record(actor_email, f"{area}.{action}.scheduled", target,
-                     {"for": scheduled_for.isoformat()}, ip)
-        return cr
     _run(cr, ip)
     return cr
 
@@ -64,28 +58,3 @@ def _run(cr: ChangeRecord, ip=None):
     audit.record(cr.actor_email, f"{cr.area}.{cr.action}.failed", cr.target,
                  {"system": cr.target_system, "error": cr.error}, ip)
     return cr
-
-
-def retry(cr: ChangeRecord, ip=None):
-    """Retry a failed/pending change from the action queue."""
-    cr.status = "pending"
-    cr.save(update_fields=["status"])
-    return _run(cr, ip)
-
-
-def discard(cr: ChangeRecord, actor_email: str, ip=None):
-    """Take a change that will not be made out of the queue. The record stays."""
-    cr.status = "discarded"
-    cr.save(update_fields=["status"])
-    audit.record(actor_email, f"{cr.area}.{cr.action}.dropped", cr.target, {"system": cr.target_system, "error": cr.error}, ip)
-
-
-def run_due_scheduled(now=None):
-    """Apply every scheduled change whose time has come. Returns the list processed."""
-    now = now or timezone.now()
-    due = list(ChangeRecord.objects.filter(status="scheduled", scheduled_for__lte=now))
-    for cr in due:
-        cr.status = "pending"
-        cr.save(update_fields=["status"])
-        _run(cr)
-    return due

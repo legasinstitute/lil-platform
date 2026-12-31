@@ -24,7 +24,6 @@ ALLOWED_HOSTS = [h for h in env("CONSOLE_HOSTS", "console.legasinstitute.com,loc
 CSRF_TRUSTED_ORIGINS = [CONSOLE_URL]
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
@@ -33,6 +32,8 @@ INSTALLED_APPS = [
     "mozilla_django_oidc",
     "access",
 ]
+
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.dummy.DummyCache" if TESTING else "django.core.cache.backends.locmem.LocMemCache"}}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
@@ -43,9 +44,10 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "access.middleware.SecurityHeaders",
     "access.middleware.CloudflareAccessGate",
     "access.middleware.AttachPerson",
-    "access.middleware.SecurityHeaders",
+    "access.middleware.SecondFactor",
 ]
 
 ROOT_URLCONF = "lilconsole.urls"
@@ -96,6 +98,19 @@ ALLOW_LOGOUT_GET_METHOD = False
 
 # High-risk actions need re-authentication within this window.
 REAUTH_WINDOW_SECONDS = int(env("CONSOLE_REAUTH_WINDOW", "600"))
+# A passkey or authenticator app is always needed in production. Only tests and local work can go without.
+REQUIRE_MFA = not RELAXED or env("CONSOLE_REQUIRE_MFA") == "1"
+MFA_SESSION_SECONDS = 12 * 3600
+
+# Email (invitations and security notices): the same account that the status page uses.
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend" if env("SMTP_KEY") and not RELAXED else "django.core.mail.backends.locmem.EmailBackend"
+EMAIL_READY = RELAXED or bool(env("SMTP_KEY"))
+EMAIL_HOST, EMAIL_PORT, EMAIL_USE_TLS, EMAIL_TIMEOUT = env("SMTP_HOST", "smtp-relay.brevo.com"), 587, True, 15
+EMAIL_HOST_USER, EMAIL_HOST_PASSWORD = env("SMTP_LOGIN", ""), env("SMTP_KEY", "")
+DEFAULT_FROM_EMAIL = env("CONSOLE_MAIL_FROM", "LIL Console <noreply@legasinstitute.com>")
+
+# The status monitor on the same server: live service and backup states.
+GATUS_URL = env("GATUS_URL", "")
 
 # Cloudflare Access gate: on in production, off in tests/local (OIDC is then the only gate).
 REQUIRE_CF_ACCESS = env("CONSOLE_REQUIRE_CF_ACCESS", "0") == "1"
@@ -106,8 +121,6 @@ CF_ACCESS_VERIFY_JWT = env("CF_ACCESS_VERIFY_JWT", "1" if REQUIRE_CF_ACCESS else
 
 # Adapters: dry-run everywhere except production with ADAPTERS_LIVE=1.
 ADAPTERS_DRY_RUN = env("CONSOLE_ADAPTERS_LIVE", "0") != "1"
-AUTHENTIK_API_URL = env("AUTHENTIK_API_URL", "")
-AUTHENTIK_API_TOKEN = env("AUTHENTIK_API_TOKEN", "")
 # Cloudflare Access sync (keep the allow-list in step with Console people).
 CF_API_TOKEN = env("CF_API_TOKEN", "")
 CF_ACCOUNT_ID = env("CF_ACCOUNT_ID", "387db0ffd1e418e5c3ff12bcf771dbb5")
@@ -121,10 +134,6 @@ PORTAL_INTERNAL_URL = (f"http://{LEARN_PRIVATE_IP}:{PORTAL_INTERNAL_PORT}" if LE
                        else env("PORTAL_INTERNAL_URL", ""))
 PORTAL_INTERNAL_KEY = env("PORTAL_INTERNAL_KEY", "")
 PORTAL_INTERNAL_TIMEOUT = int(env("PORTAL_INTERNAL_TIMEOUT", "8"))
-
-# Moodle Web Services (enrolment/account sync). Token is owner-created in Moodle; dry-run until set.
-MOODLE_WS_URL = env("MOODLE_WS_URL", "https://learn.legasinstitute.com")
-MOODLE_WS_TOKEN = env("MOODLE_WS_TOKEN", "")
 
 SESSION_COOKIE_SECURE = not RELAXED
 CSRF_COOKIE_SECURE = not RELAXED

@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from functools import wraps
 
-from django.contrib import messages
 from django.http import Http404
 from django.shortcuts import redirect
 from django.utils import timezone
@@ -25,13 +24,15 @@ def has_perm(person, perm: str, scope_type: str = "", scope_id: str = "") -> boo
     """
     if person is None or not person.active:
         return False
-    if person.is_owner:
-        return True
     if not catalogue.exists(perm):
         return False
+    if person.is_owner:
+        return True
     for g in effective_grants(person):
         if g.permission != perm:
             continue
+        if g.scope_type and not catalogue.BY_KEY[perm].scopable:
+            continue                         # a limit that the page cannot keep must not open the page
         if not g.scope_type:
             return True                      # broad grant: everything
         if not scope_type:
@@ -68,34 +69,49 @@ def may_give(person, perm: str, scope_type: str = "", scope_id: str = "") -> boo
         return True
     if perm == "people.grant_owner":
         return False
+    if perm.startswith("workspace."):  # held by vendors and partners; whoever looks after those organisations gives it
+        return has_perm(person, "suppliers.manage") or has_perm(person, "partners.manage")
     return any(g.permission == perm and (not g.scope_type or (g.scope_type, g.scope_id) == (scope_type, scope_id))
                for g in effective_grants(person))
 
 
-def allowed_areas(person):
-    """Areas the person can see at all (holds at least one permission in them)."""
+def may_give_some(person, perm: str) -> bool:
+    """May this person give `perm` at least for one course or path?"""
+    return may_give(person, perm) or (perm != "people.grant_owner" and has_perm(person, perm))
+
+
+def paths_for(person, perm: str):
+    """The paths a limited permission names itself (its courses are in courses_for)."""
+    return {g.scope_id for g in effective_grants(person) if g.permission == perm and g.scope_type == "path"} if person and person.active else set()
+
+
+def audience_ok(person, perm: str, scope: str, scope_id: str) -> bool:
+    """May this person use `perm` for this audience? A person limited to some courses cannot write to everyone."""
+    allowed = courses_for(person, perm)
+    if allowed is None:
+        return True
+    return (scope == "course" and scope_id in allowed) or (scope == "path" and scope_id in paths_for(person, perm))
+
+
+def may_handle(person, target) -> bool:
+    """May this person change, suspend or remove `target`? Never an Owner (unless Owner), and never somebody who holds more."""
     if person is None or not person.active:
-        return set()
+        return False
     if person.is_owner:
-        return {a for a, _ in catalogue.AREAS}
-    out = set()
-    for g in effective_grants(person):
-        p = catalogue.BY_KEY.get(g.permission)
-        if p:
-            out.add(p.area)
-    return out
+        return True
+    if target.is_owner or target.pk == person.pk:
+        return False
+    return all(may_give(person, g.permission, g.scope_type, g.scope_id) for g in effective_grants(target) if catalogue.exists(g.permission))
 
 
 def recently_authenticated(request) -> bool:
-    """True if the session authenticated within the re-auth window (for high-risk actions)."""
+    """True if the person used their passkey or authenticator app within the window that risky actions need."""
     from django.conf import settings
 
-    ts = request.session.get("reauth_at")
-    if not ts:
-        ts = request.session.get("oidc_login_at")
-    if not ts:
-        return False
-    return (timezone.now().timestamp() - float(ts)) <= settings.REAUTH_WINDOW_SECONDS
+    ts = request.session.get("mfa_at")
+    if not ts and not settings.REQUIRE_MFA:  # local development without a second factor
+        ts = request.session.get("reauth_at") or request.session.get("oidc_login_at")
+    return bool(ts) and (timezone.now().timestamp() - float(ts)) <= settings.REAUTH_WINDOW_SECONDS
 
 
 def _page_before(request) -> str:
@@ -105,26 +121,21 @@ def _page_before(request) -> str:
     return u.path if u.netloc == request.get_host() and u.path.startswith("/") and not u.path.startswith("//") else "/"
 
 
-def require(perm: str, scope_arg: str | None = None):
-    """View decorator: the viewer's Person must hold `perm`. High-risk perms also need recent auth.
-
-    `scope_arg`, if given, names a view kwarg whose value is used as scope_id (scope_type is taken
-    from the permission's area convention — the caller passes an already-resolved scope where needed).
-    """
+def require(perm: str, also: str = ""):
+    """View decorator: the viewer's Person must hold `perm` (or `also`, when a page serves both). High-risk permissions
+    also need the passkey or app within the last ten minutes."""
     def deco(view):
         @wraps(view)
         def wrapped(request, *args, **kwargs):
             person = getattr(request, "person", None)
             if person is None:
                 return redirect("login")
-            if not has_perm(person, perm):
+            held = perm if has_perm(person, perm) else also
+            if not has_perm(person, held):
                 raise Http404  # never reveal the existence of something they can't see
-            p = catalogue.BY_KEY.get(perm)
-            if p and p.high_risk and not recently_authenticated(request):
-                # A form cannot be sent again after the question, so go back to the page that holds it.
-                request.session["reauth_next"] = request.get_full_path() if request.method == "GET" else _page_before(request)
-                if request.method != "GET":
-                    messages.info(request, "Nothing was changed yet. Confirm that it is you, then press the button again.")
+            if catalogue.BY_KEY[held].high_risk and not recently_authenticated(request):
+                from . import security
+                security.remember(request, _page_before(request))
                 return redirect("reauth")
             return view(request, *args, **kwargs)
         wrapped.required_perm = perm

@@ -187,7 +187,9 @@ class Certificate(models.Model):
     KINDS = [("participation", "Certificate of Participation"), ("completion", "Certificate of Completion")]
     SUBJECTS = [("course", "course"), ("path", "path")]
 
-    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name="certificates")
+    student = models.ForeignKey(Student, on_delete=models.SET_NULL, null=True, blank=True, related_name="certificates",
+                                help_text="Empty after the learner's account was deleted: the certificate stays verifiable")
+    recipient_identity = models.JSONField(null=True, blank=True, help_text="Badge identity (hashed), kept when the account is deleted")
     kind = models.CharField(max_length=20, choices=KINDS)
     subject_type = models.CharField(max_length=10, choices=SUBJECTS)
     subject_id = models.CharField(max_length=60)
@@ -413,6 +415,20 @@ class Announcement(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class AccountRemoval(models.Model):
+    """A sign-in account that still has to be deleted after the learner's record was removed. The address is cleared when done."""
+
+    email = models.CharField(max_length=254, blank=True)
+    at = models.DateTimeField(auto_now_add=True)
+    done_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["at"]
+
+    def __str__(self):
+        return f"{'done' if self.done_at else 'waiting'} {self.at:%Y-%m-%d}"
 
 
 class OutboxEmail(models.Model):
