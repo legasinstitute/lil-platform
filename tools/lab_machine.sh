@@ -14,7 +14,7 @@ case "${1:-}" in
       printf '127.0.0.1 localhost\n127.0.1.1 kfl-lab01\n' > "$BASE/etc/hosts"
     fi
     "$0" down; rm -rf "$RUN"; cp -a --reflink=auto "$BASE" "$RUN"      # every run starts from a clean machine
-    nohup systemd-nspawn -q -b -D "$RUN" --register=no --timezone=off --keep-unit --private-network < /dev/null > /tmp/lil-lab-boot.log 2>&1 &
+    nohup systemd-nspawn -q -b -D "$RUN" --register=no --timezone=off --keep-unit $( [ "${LAB_OFFLINE:-on}" = on ] && echo --private-network ) ${LAB_NSPAWN:-} < /dev/null > /tmp/lil-lab-boot.log 2>&1 &
     echo $! > $PIDF
     for _ in $(seq 60); do p=$(leader || true); [ -n "$p" ] && nsenter -t "$p" -a systemctl is-system-running --wait > /dev/null 2>&1 && break
       [ -n "$p" ] && nsenter -t "$p" -a systemctl is-active -q multi-user.target 2>/dev/null && break; sleep 1; done

@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts 1 to 3: the folder, better bricks, the program, the settings."}
+  - {en: "Part 4: save the data and bring it back."}
+  - {en: "Part 5: the build, on an empty machine, from a clone."}
+  - {en: "Part 6: the judge: twelve promises."}
+  - {en: "Parts 7 and 8: the exam with a watch; version 1.1 and back."}
+  - {en: "Part 9: the document server, alone. Commit and push."}
 seed_rules: []
 expected:
-  - "Complete server captured as code (packages/app/services/users/config)"
-  - "Reproducible and documented for another admin"
-  - "Verified by full rebuild on a fresh machine from the repo"
-  - "Disaster-recovery note; build committed"
+  - "build.sh makes the stock server on an empty machine from a clone, second run without changes"
+  - "verify.sh tests at least nine promises and finds a planted fault"
+  - "Server destroyed and brought back with its data, time for each step written down"
+  - "Update and way back through Git, the data survives both"
+  - "Document server built alone: password outside Git, at least eight tested promises, way back"
 rubric:
-  - {criterion: "Complete server captured as code (packages/app/services/users/config)", weight: 25}
-  - {criterion: "Reproducible and documented for another admin", weight: 25}
-  - {criterion: "Verified by full rebuild on a fresh machine from the repo", weight: 25}
-  - {criterion: "Disaster-recovery note; build committed", weight: 25}
+  - {criterion: "build.sh makes the stock server on an empty machine from a clone, second run without changes", weight: 25}
+  - {criterion: "verify.sh tests at least nine promises and finds a planted fault", weight: 20}
+  - {criterion: "Server destroyed and brought back with its data, time for each step written down", weight: 20}
+  - {criterion: "Update and way back through Git, the data survives both", weight: 10}
+  - {criterion: "Document server built alone: password outside Git, at least eight tested promises, way back", weight: 25}

@@ -23,18 +23,44 @@ FENCE = re.compile(r"(?ms)(?:^Save this as `([^`\n]+)`:\n\n)?^```\w*\n(.*?)^```\
 HEADER = re.compile(r"\A(?:#!.*\n)?(?:#|//|--|;|<!--|/\*)\s*file:\s*(\S+)")
 
 
+CONSOLE = re.compile(r"(?ms)^```console[^\n]*\n(.*?)^```[ ]*$")
+CD = re.compile(r"(?:^|&&|;)\s*cd\s+([^\s;&|)]+)")
+
+
+def folders(text):
+    """[(position, folder)]: where a learner stands after each block, followed through the cd commands. ~/lil/linux is the top."""
+    here, out = Path("."), [(0, Path("."))]
+    for m in CONSOLE.finditer(text):
+        for line in m[1].splitlines():
+            for to in CD.findall(line[2:]) if line.startswith("$ ") and "(cd " not in line else []:
+                if to.startswith("~/lil/"):
+                    here = Path(*Path(to).parts[3:])
+                elif to == "..":
+                    here = here.parent
+                elif not to.startswith(("/", "~", "-", "$", '"')):
+                    here = here / to
+        out.append((m.end(), here))
+    return out
+
+
 def lesson_files(course: Path):
-    """Every named program in the course: {name: (text, lesson)}. The same name must always hold the same text."""
+    """Every named program in the course: {name: (text, lesson)}. The same name must always hold the same text.
+    A lesson with `own_folders: true` in its front matter keeps its files in the folders of the learner, for example
+    w04/kfl-stock-server/build.sh, so that several projects may each have a build.sh."""
     found, errors = {}, []
     for md in sorted(course.glob("w*/*/en.md")):
-        for m in FENCE.finditer(md.read_text(encoding="utf-8")):
+        page = md.read_text(encoding="utf-8")
+        places = folders(page) if re.search(r"(?m)\A---\n(?:.*\n)*?own_folders: true$", page) else None
+        for m in FENCE.finditer(page):
             head = HEADER.match(m[2])
             name = m[1] or (head and head[1])
             if not name:
                 continue
-            if m[1] and name.endswith(".md"):      # every project has its own README.md
+            if places:
+                name = str([d for at, d in places if at <= m.start()][-1] / name)
+            elif m[1] and name.endswith(".md"):      # every project has its own README.md
                 name = f"{md.parent.name}/{name}"
-            if m[1] and head and m[1] != head[1] and not name.endswith(".md"):
+            if m[1] and head and head[1] not in (m[1], Path(m[1]).name) and not name.endswith((".md", "/" + head[1])):
                 errors.append(f"{md}: introduced as {m[1]} but the block says {head[1]}")
             if name.startswith("/") or ".." in Path(name).parts:
                 errors.append(f"{md}: unsafe file name {name}")

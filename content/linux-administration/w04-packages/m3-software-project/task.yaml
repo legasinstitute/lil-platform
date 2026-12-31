@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Build a complete KFL application server as code — packages, application, services, users and
-    configuration — reproducible and documented, and verify it by rebuilding the whole working
-    server on a fresh machine from the repo alone, with a disaster-recovery note.
+    Build a complete application server from a Git folder, prove it with tests, destroy it and bring it back with its data against the clock. Then build a second server of another kind alone.
 deliverable:
   en: >-
-    A committed, reproducible, documented server build that stands up a complete working server
-    from the repo alone, verified on a fresh machine. Portfolio piece #12.
+    Two Git repositories: the stock server (build.sh, verify.sh, rescue.sh, RECOVERY.md) and the document server (build.sh, verify.sh). Portfolio piece 12.
 questions:
-  - id: ascode
-    prompt: {en: "What does capturing a whole server as code achieve?"}
-    guidance: {en: "The server can be rebuilt, replicated and recovered from the repo alone — maintainable and trustworthy, not a fragile hand-built box."}
-  - id: verify
-    prompt: {en: "Why verify by rebuilding on a fresh machine?"}
-    guidance: {en: "It's the only proof the build is actually complete and reproducible; a build that only works on the original machine hides undocumented steps."}
-  - id: data
-    prompt: {en: "Why note what isn't captured (data)?"}
-    guidance: {en: "Code rebuilds the server but not its data; recognising data must be backed up separately is essential for real disaster recovery."}
+  - id: time
+    prompt: {en: "How long did your rescue take, step by step, and which step would you make shorter first?"}
+    guidance: {en: "Own numbers and a reasoned choice, for example a prepared machine or a nearer package shelf."}
+  - id: lost
+    prompt: {en: "What was lost in your exam and why? How could less be lost?"}
+    guidance: {en: "Everything after the last backup; more frequent backups or a copy at once."}
+  - id: missing
+    prompt: {en: "What is still not in the folder, and where is it kept?"}
+    guidance: {en: "Data, keys, DNS, with a place for each."}
 rubric:
   en:
-    - "Complete server captured as code (packages/app/services/users/config)"
-    - "Reproducible and documented for another admin"
-    - "Verified by full rebuild on a fresh machine from the repo"
-    - "Disaster-recovery note; build committed"
+    - "build.sh makes the stock server on an empty machine from a clone, second run without changes"
+    - "verify.sh tests at least nine promises and finds a planted fault"
+    - "Server destroyed and brought back with its data, time for each step written down"
+    - "Update and way back through Git, the data survives both"
+    - "Document server built alone: password outside Git, at least eight tested promises, way back"
 licence: CC-BY-SA-4.0

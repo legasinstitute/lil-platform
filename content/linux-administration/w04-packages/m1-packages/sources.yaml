@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Debian — apt / package management", url: "https://www.debian.org/doc/manuals/debian-reference/ch02.en.html", note: "Package management."}
-  - {title: "Red Hat — dnf", url: "https://docs.fedoraproject.org/en-US/quick-docs/dnf/", note: "Package management (RPM)."}
-  - {title: "CIS Benchmarks — patching", url: "https://www.cisecurity.org/cis-benchmarks", note: "Keeping systems updated."}
+  - {title: "Debian Reference: package management", url: "https://www.debian.org/doc/manuals/debian-reference/ch02.en.html", note: "apt and dpkg, repairs."}
+  - {title: "Debian Policy Manual", url: "https://www.debian.org/doc/debian-policy/", note: "Control files, conffiles, maintainer scripts."}
+  - {title: "Ubuntu Server documentation: package management", url: "https://documentation.ubuntu.com/server/how-to/software/package-management/", note: "apt, automatic updates."}
+  - {title: "SecureApt", url: "https://wiki.debian.org/SecureApt", note: "Signed lists and keys."}

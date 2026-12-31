@@ -1,6 +1,7 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Ansible documentation", url: "https://docs.ansible.com/", note: "Server as code."}
-  - {title: "systemd / package docs", url: "https://www.freedesktop.org/software/systemd/man/", note: "Services and packages."}
-  - {title: "Google SRE — Reliability", url: "https://sre.google/", note: "Recoverable systems."}
+  - {title: "nginx documentation: reverse proxy", url: "https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/", note: "The counter in front of the program."}
+  - {title: "systemd.exec manual", url: "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html", note: "The locked room."}
+  - {title: "Google SRE book: data integrity", url: "https://sre.google/sre-book/data-integrity/", note: "Backups are only as good as the way back."}
+  - {title: "Pro Git: undoing things", url: "https://git-scm.com/book/en/v2/Git-Basics-Undoing-Things", note: "revert and its relatives."}
