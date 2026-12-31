@@ -26,7 +26,7 @@ Event.objects.create(title="Welcome session",summary="Meet your tutor and the cl
 Event.objects.create(title="Past class with recording",starts_at=T.now()-datetime.timedelta(days=9),recording_url="https://video.example.test/1")
 h=HelpThread.objects.create(student=s,course_id="online-safety",subject="lil-check does not start"); HelpReply.objects.create(thread=h,author_email="full@x.test",author_name="Ama",body="It says command not found."); HelpReply.objects.create(thread=h,author_email="tom@x.test",author_name="Tom",from_staff=True,body="Open a new terminal and try again.")
 Announcement.objects.create(title="New lessons",body="Interactive lessons are here.",status="sent",sent_at=T.now())
-import json; json.dump(out,open(os.path.join(HERE,"portal.json"),"w")); print(out)
+import json; json.dump(out,open(os.path.join(HERE,"portal.json"),"w"))
 from students.models import TaskSubmission, Student as _S
 from students import catalogue as _c
 _s=_S.objects.get(user__email__startswith="full"); _t=next(k for k in _c._data()["work"] if k.startswith("web-development"))

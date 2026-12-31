@@ -12,4 +12,4 @@ def mk(email,name,owner=False):
 mk("owner@x.test","Bockarie Alfred Semion",True); a=mk("viewer@x.test","Vera Viewer"); mk("nobody@x.test","No Rights")
 Grant.objects.create(person=a,permission="learners.view")
 audit.record("owner@x.test","people.view","list")
-json.dump(out,open(os.path.join(HERE,"console.json"),"w")); print(out)
+json.dump(out,open(os.path.join(HERE,"console.json"),"w"))
