@@ -45,11 +45,14 @@ if ($cat) {
         foreach ($modinfo->get_section_info_all() as $section) {
             foreach ($modinfo->sections[$section->section] ?? [] as $cmid) {
                 $cm = $modinfo->get_cm($cmid);
-                if (!in_array($cm->modname, ['page', 'quiz'], true)) {
+                if (!in_array($cm->modname, ['page', 'quiz', 'assign'], true)) {
                     continue;
                 }
                 $update = ['id' => $cm->id, 'completionexpected' => 0];
-                if ($cm->modname === 'quiz') {
+                if ($cm->modname === 'assign') {
+                    // Tasks keep the completion rule that the importer gave them (right code, or handed in).
+                    $update += [];
+                } else if ($cm->modname === 'quiz') {
                     $update += ['completion' => COMPLETION_TRACKING_AUTOMATIC, 'completionview' => 0, 'completionpassgrade' => 1, 'completiongradeitemnumber' => 0];
                 } else if (strpos((string) $cm->idnumber, '-m0') !== false && $section->section <= 1) {
                     $update += ['completion' => COMPLETION_TRACKING_MANUAL, 'completionview' => 0];
@@ -98,6 +101,25 @@ if (!$section) {
 }
 course_update_section(SITEID, $section, ['summary' => $html, 'summaryformat' => FORMAT_HTML, 'visible' => 1]);
 course_get_format(SITEID)->update_course_format_options(['numsections' => 1]);
+
+// Light and dark: every learner can choose (sun or moon in the top bar). Light until they do.
+set_config('enablecolourmodes', 1, 'theme_boost');
+set_config('defaultcolourmode', 'light', 'theme_boost');
+
+// The way back to the learner portal, on every page of Moodle.
+set_config('custommenuitems', "My LIL|{$portal}/dashboard/\nPaths|{$portal}/paths/\nHelp|{$portal}/help/");
+
+// Learners do not rearrange Moodle's pages ("Edit mode" is for staff), and do not see lists of other learners.
+$sys = context_system::instance();
+$userrole = $DB->get_field('role', 'id', ['shortname' => 'user'], MUST_EXIST);
+foreach (['moodle/my:manageblocks', 'moodle/user:manageownblocks'] as $cap) {
+    assign_capability($cap, CAP_PREVENT, $userrole, $sys->id, true);
+}
+foreach (['moodle/course:viewparticipants'] as $cap) {
+    assign_capability($cap, CAP_PREVENT, $studentrole, $sys->id, true);
+}
+
+set_config('enabled', 0, 'core_competency');  // an empty tab in every course
 
 // Sign-in help
 set_config('forgottenpasswordurl', $idp . '/if/flow/lil-recovery/');

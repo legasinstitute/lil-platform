@@ -43,6 +43,8 @@ $THEME->rendererfactory = 'theme_overridden_renderer_factory';
 $THEME->requiredblocks = '';
 $THEME->addblockposition = BLOCK_ADDBLOCK_POSITION_FLATNAV;
 $THEME->iconsystem = \core\output\icon_system::FONTAWESOME;
+// "My LIL" and "Paths" (custom menu, set by lil_site.php) lead to the learner portal; Moodle's own dashboard would be a second one.
+$THEME->removedprimarynavitems = ['home', 'myhome'];
 $THEME->haseditswitch = true;
 $THEME->usescourseindex = true;
 $THEME->activityheaderconfig = ['notitle' => true];

@@ -124,3 +124,82 @@ pre {
     border-radius: $border-radius;
     background: #f4ece0;
 }
+
+// Questions: Moodle 5.3 puts a hidden field between the line "Select one:" (a floated legend) and the answers, so Bootstrap's
+// "legend + *" no longer clears the float and the first answer is squeezed to no width at all. Without this rule learners
+// cannot see or choose answer a.
+.que .ablock legend {
+    float: none;
+}
+.que .ablock .answer {
+    clear: both;
+}
+
+// Lesson tables: room to read, and wide ones scroll instead of pushing the page.
+.path-mod-page .generalbox table,
+.path-mod-assign .activity-description table {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    th, td {
+        padding: .55rem .8rem;
+        border: 1px solid var(--#{$prefix}border-color);
+        vertical-align: top;
+    }
+    th {
+        background: var(--#{$prefix}tertiary-bg);
+        text-align: left;
+    }
+}
+
+// The bar at the bottom: "Next" is what a learner looks for, so it looks like a button.
+.course-linear-navigation .course-linear-navigation-link[href$="/next"] {
+    background: var(--#{$prefix}primary);
+    color: #fff;
+    font-weight: 700;
+    padding: .5rem 1.1rem;
+    border-radius: $border-radius;
+    &:hover { filter: brightness(1.1); }
+}
+[data-bs-theme="dark"] .course-linear-navigation .course-linear-navigation-link[href$="/next"] {
+    color: #{$lil-dark-page};
+}
+.lil-next-note {
+    margin: 0 0 1rem;
+
+    a.btn-primary {
+        color: var(--#{$prefix}btn-color);
+        text-decoration: none;
+    }
+}
+
+// The learner's dashboard is in the portal ("My LIL"). Moodle's own one is left out of the path at the top.
+.breadcrumb-item:has(> a[href$="/my/"]),
+.breadcrumb-item:has(> a[href$="/my/"]) + .breadcrumb-item::before {
+    display: none;
+}
+
+// Terminal boxes in lessons keep their line breaks and scroll sideways on a phone.
+.path-mod-page .generalbox pre {
+    overflow-x: auto;
+    code { white-space: pre; color: inherit; }
+}
+code, pre {
+    font-variant-ligatures: none;
+}
+
+// The syntax highlighter brings its own pale box. Lessons keep the LIL surface in both modes.
+pre[class*="language-"],
+:not(pre) > code[class*="language-"],
+pre > code[class*="language-"] {
+    background: var(--#{$prefix}tertiary-bg);
+    color: var(--#{$prefix}body-color);
+    text-shadow: none;
+}
+[data-bs-theme="dark"] pre .token {
+    background: none;
+    filter: brightness(1.6);
+}

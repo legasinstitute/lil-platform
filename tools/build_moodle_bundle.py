@@ -28,6 +28,7 @@ SITE = "https://legasinstitute.com/explainers"
 
 def with_explainer(md, course, name):
     """Put the interactive picture right after the lesson's **Interactive:** line, with a link for people who cannot see the frame."""
+    md = re.sub(r"(?m)^(\*\*From:\*\* .*?\S) *$", r"\1  ", md)      # From and Subject on two lines
     line = re.search(r"(?m)^\*\*Interactive:\*\* (.+?)$", md)
     if not line:
         return md
