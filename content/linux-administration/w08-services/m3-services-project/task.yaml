@@ -1,29 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Deploy KFL's full application stack on a server: the app as a hardened systemd service
-    behind nginx with TLS, a secured database, managed logs, least-privilege access and sensible
-    storage; verify the whole stack end to end (HTTPS request -> app -> database), and document
-    operations.
+    Put an application into operation with one command: web server, program, database, certificate, logs and limits, with a way back that works by itself. Show how far a stranger would get. Then take over a clinic's dangerous program and say honestly what an administrator can repair.
 deliverable:
   en: >-
-    A committed, running, secured KFL application stack on a server (service + nginx/TLS +
-    database + logs + access) verified end to end and documented for operations. Portfolio piece
-    #24.
+    A Git repository with deploy.sh, smoke.sh, breakin.sh, drills.sh, RUNBOOK.md, ANSWERS.md, clinic/ and README.md. Portfolio piece 24.
 questions:
-  - id: integrate
-    prompt: {en: "What does deploying the full stack integrate?"}
-    guidance: {en: "App as a supervised service, nginx+TLS, secured database, least-privilege access, rotated logs and sensible storage — the whole course running together on one server."}
-  - id: endtoend
-    prompt: {en: "Why verify the stack end to end?"}
-    guidance: {en: "To prove every layer works together (a request reaches the app over HTTPS and the app reaches the database), not just that each piece runs in isolation."}
-  - id: operate
-    prompt: {en: "Why document operations for the stack?"}
-    guidance: {en: "So the team can deploy, restart, health-check and troubleshoot it; an undocumented stack depends on its builder and isn't truly operable."}
+  - id: back
+    prompt: {en: "Why must a change of the database bear the old version as well?"}
+    guidance: {en: "Otherwise there is no way back for the program."}
+  - id: home
+    prompt: {en: "What does IPAddressDeny=any take away from a thief?"}
+    guidance: {en: "Calling home, fetching tools, sending data out."}
+  - id: clinic
+    prompt: {en: "Why is the clinic not safe behind the fence?"}
+    guidance: {en: "The holes are still in the program; only the known ways are closed."}
 rubric:
   en:
-    - "Full stack deployed: hardened service + nginx/TLS + secured DB + logs + least-privilege access"
-    - "Stack verified end to end (HTTPS -> app -> database)"
-    - "Operations documented (deploy/restart/health/logs)"
-    - "One-command health check; configs and ops doc committed"
+    - "deploy.sh makes the stack on an empty machine, and a second run changes nothing"
+    - "All three kinds of broken versions end with a running page"
+    - "breakin.sh shows that a stranger gets no further than the data of the program"
+    - "A second person repaired a fault with the runbook, without a question"
+    - "Clinic: ten findings with proofs, a fence, and an honest letter"
 licence: CC-BY-SA-4.0

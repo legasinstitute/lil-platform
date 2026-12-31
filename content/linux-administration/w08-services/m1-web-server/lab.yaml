@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: sites and location rules. Practice round 1."}
+  - {en: "Part B: a program behind nginx, 502, 504, 413. Practice round 2."}
+  - {en: "Part C: certificates and their four faults. Practice round 3."}
+  - {en: "Part D: smaller, safer, and a log that can count."}
+  - {en: "Project: web-doctor.sh; then an update without one lost request."}
+  - {en: "Own project: all sites from one table. Commit and push."}
 seed_rules: []
 expected:
-  - "nginx installed; site served via a server block"
-  - "Application reverse-proxied behind nginx"
-  - "Secured with TLS; HTTP->HTTPS redirect"
-  - "Serving, proxying and TLS verified; config committed"
+  - "web-doctor.sh gives a right and different answer for at least seven of the eight faults"
+  - "A rolling update under load loses no request, and a broken version leads back by itself"
+  - "make-sites.sh goes back completely when nginx says no; a second run changes nothing"
+  - "FAULTS.md: number, line in the log and cause, in the learner's own words"
+  - "No key in Git, README written"
 rubric:
-  - {criterion: "nginx installed; site served via a server block", weight: 25}
-  - {criterion: "Application reverse-proxied behind nginx", weight: 25}
-  - {criterion: "Secured with TLS; HTTP->HTTPS redirect", weight: 25}
-  - {criterion: "Serving, proxying and TLS verified; config committed", weight: 25}
+  - {criterion: "web-doctor.sh gives a right and different answer for at least seven of the eight faults", weight: 25}
+  - {criterion: "A rolling update under load loses no request, and a broken version leads back by itself", weight: 25}
+  - {criterion: "make-sites.sh goes back completely when nginx says no; a second run changes nothing", weight: 25}
+  - {criterion: "FAULTS.md: number, line in the log and cause, in the learner's own words", weight: 20}
+  - {criterion: "No key in Git, README written", weight: 5}

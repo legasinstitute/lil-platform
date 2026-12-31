@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: moving about in PostgreSQL. Practice round 1."}
+  - {en: "Part B: three roles, proven. Practice round 2."}
+  - {en: "Part C: transactions, waiting, deadlock."}
+  - {en: "Part D: slow questions, full counters, lost space."}
+  - {en: "Projects: make-db.sh, change-db.sh and db-doctor.sh."}
+  - {en: "Part E and own project: how large can all logs become? Commit and push."}
 seed_rules: []
 expected:
-  - "PostgreSQL installed and run as a service"
-  - "Secured: strong auth, listening scoped, least-privilege app user"
-  - "Log rotation configured so logs stay useful and bounded"
-  - "Data/log note; config committed"
+  - "RIGHTS.md: three roles, what each may do, and the command that proves it"
+  - "change-db.sh brings each file in once, and a mistake in the middle leaves nothing behind"
+  - "db-doctor.sh finds an idle transaction, a missing index and an all-powerful role"
+  - "log-guard.sh finds logs without a rule, without a size, and files still held open, and prints one number"
+  - "No password in Git, README written"
 rubric:
-  - {criterion: "PostgreSQL installed and run as a service", weight: 25}
-  - {criterion: "Secured: strong auth, listening scoped, least-privilege app user", weight: 25}
-  - {criterion: "Log rotation configured so logs stay useful and bounded", weight: 25}
-  - {criterion: "Data/log note; config committed", weight: 25}
+  - {criterion: "RIGHTS.md: three roles, what each may do, and the command that proves it", weight: 20}
+  - {criterion: "change-db.sh brings each file in once, and a mistake in the middle leaves nothing behind", weight: 20}
+  - {criterion: "db-doctor.sh finds an idle transaction, a missing index and an all-powerful role", weight: 20}
+  - {criterion: "log-guard.sh finds logs without a rule, without a size, and files still held open, and prints one number", weight: 30}
+  - {criterion: "No password in Git, README written", weight: 10}
