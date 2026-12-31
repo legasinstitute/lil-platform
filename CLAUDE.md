@@ -2,6 +2,8 @@
 
 Instructions for Claude and other agents working in this repository.
 
+- New here, or no memory of earlier work? Read `docs/handover/README.md` first, then the pages it names. Update them when something they say changes.
+- The owner is Bockarie Alfred Semion, CEO and founder. Keep messages short and plain, act without asking where you can, and be exact about what is and is not done.
 - Read `README.md` and `docs/adr/` before changing structure.
 - Work on a branch and open a pull request; never push to `main`.
 - Never write secrets, tokens, passwords or real learner data into any file. Use placeholders such as `CHANGE_ME` and document where the real value is stored (GitHub Actions secrets or the server vault).
