@@ -1,28 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Run a database well and manage logs: install and run PostgreSQL as a service, secure it
-    (strong auth, listen only where needed, least-privilege app user), and configure log
-    rotation across services so logs stay useful and never fill the disk — with a note on
-    securing data and logs.
+    Run a database so that each program has exactly the rights it needs, bring in changes exactly once, find out why it is slow or stuck, and give one number for the space that all logs of the server can take at most.
 deliverable:
   en: >-
-    A committed, secured database service (least privilege, not exposed) plus log rotation that
-    keeps logs useful and bounded, with a data/log note. Portfolio piece #23.
+    A Git repository with make-db.sh, change-db.sh, changes/, db-doctor.sh, log-guard.sh, RIGHTS.md and README.md. Portfolio piece 23.
 questions:
-  - id: secure
-    prompt: {en: "How do you secure a database on a server?"}
-    guidance: {en: "Strong authentication, listen only where needed (not the open internet), and least-privilege per-app users — so it isn't exposed and a breach is contained."}
-  - id: rotation
-    prompt: {en: "Why configure log rotation?"}
-    guidance: {en: "Logs are vital but grow unbounded and will fill the disk (taking the server down); rotation keeps recent logs useful and bounds old ones."}
-  - id: stateful
-    prompt: {en: "Why do stateful services need extra care?"}
-    guidance: {en: "Their data must be secured and backed up, and their logs managed; careless handling causes exposed databases and full-disk outages — classic self-inflicted disasters."}
+  - id: lunch
+    prompt: {en: "Somebody is idle in transaction. Why is that bad, and what do you do?"}
+    guidance: {en: "His locks stay; pg_blocking_pids, end the connection, set a time limit."}
+  - id: future
+    prompt: {en: "When do you notice that ALTER DEFAULT PRIVILEGES is missing?"}
+    guidance: {en: "After the first new table: permission denied."}
+  - id: number
+    prompt: {en: "Which number did you get for the logs, and what can still make it wrong?"}
+    guidance: {en: "From own work; a log grows between two runs of logrotate."}
 rubric:
   en:
-    - "PostgreSQL installed and run as a service"
-    - "Secured: strong auth, listening scoped, least-privilege app user"
-    - "Log rotation configured so logs stay useful and bounded"
-    - "Data/log note; config committed"
+    - "RIGHTS.md: three roles, what each may do, and the command that proves it"
+    - "change-db.sh brings each file in once, and a mistake in the middle leaves nothing behind"
+    - "db-doctor.sh finds an idle transaction, a missing index and an all-powerful role"
+    - "log-guard.sh finds logs without a rule, without a size, and files still held open, and prints one number"
+    - "No password in Git, README written"
 licence: CC-BY-SA-4.0

@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts 1 to 3: the plan, the application, its locked room."}
+  - {en: "Part 4: one command."}
+  - {en: "Part 5: twenty questions from outside, and the limit under load."}
+  - {en: "Part 6: three kinds of broken versions."}
+  - {en: "Part 7: a break-in, five drills, the runbook."}
+  - {en: "Part 8: the clinic, alone. Commit and push."}
 seed_rules: []
 expected:
-  - "Full stack deployed: hardened service + nginx/TLS + secured DB + logs + least-privilege access"
-  - "Stack verified end to end (HTTPS -> app -> database)"
-  - "Operations documented (deploy/restart/health/logs)"
-  - "One-command health check; configs and ops doc committed"
+  - "deploy.sh makes the stack on an empty machine, and a second run changes nothing"
+  - "All three kinds of broken versions end with a running page"
+  - "breakin.sh shows that a stranger gets no further than the data of the program"
+  - "A second person repaired a fault with the runbook, without a question"
+  - "Clinic: ten findings with proofs, a fence, and an honest letter"
 rubric:
-  - {criterion: "Full stack deployed: hardened service + nginx/TLS + secured DB + logs + least-privilege access", weight: 25}
-  - {criterion: "Stack verified end to end (HTTPS -> app -> database)", weight: 25}
-  - {criterion: "Operations documented (deploy/restart/health/logs)", weight: 25}
-  - {criterion: "One-command health check; configs and ops doc committed", weight: 25}
+  - {criterion: "deploy.sh makes the stack on an empty machine, and a second run changes nothing", weight: 25}
+  - {criterion: "All three kinds of broken versions end with a running page", weight: 20}
+  - {criterion: "breakin.sh shows that a stranger gets no further than the data of the program", weight: 15}
+  - {criterion: "A second person repaired a fault with the runbook, without a question", weight: 15}
+  - {criterion: "Clinic: ten findings with proofs, a fence, and an honest letter", weight: 25}
