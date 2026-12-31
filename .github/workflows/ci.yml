@@ -98,6 +98,8 @@ jobs:
       - run: pip install -r portal/requirements.txt
       - name: Course catalogue for the portal
         run: python3 tools/build_portal_courses.py
+      - name: Shared styles and theme button (the portal image copies them too)
+        run: cp site/src/styles.css site/src/theme.js portal/students/static/portal/
       - name: Portal tests and checks
         working-directory: portal
         env: {PORTAL_TESTING: "1", PORTAL_MEDIA: /tmp/portal-media}
