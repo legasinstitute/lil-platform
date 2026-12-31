@@ -1,27 +1,26 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Produce a complete baseline profile of a Linux system you control — identity
-    (distro/version/kernel), resources, users, services, key config and its normal state —
-    written as a document an admin could operate the system from and spot changes against.
+    Describe a Linux system so that a colleague can run it, then build the programs that make the description again and show what has changed. Use them to solve a fault.
 deliverable:
   en: >-
-    A committed system baseline profile covering identity, resources, users, services, config
-    and normal state, usable for operations and change-detection. Portfolio piece #3.
+    A Git repository with BASELINE.md, baseline.sh, changed.sh, INCIDENT.md, handover.sh, README.md and .gitignore. Portfolio piece 3.
 questions:
-  - id: baseline
-    prompt: {en: "What is a system baseline and why produce one?"}
-    guidance: {en: "A record of a system's identity, resources, users, services, config and normal state — so you can spot changes, hand it over, and operate it confidently."}
-  - id: normal
-    prompt: {en: "Why record the system's normal state?"}
-    guidance: {en: "Because troubleshooting is spotting deviation from normal; without a baseline you can't tell whether current load or free space is a problem."}
-  - id: understand
-    prompt: {en: "Why does producing a baseline make you a better admin of the system?"}
-    guidance: {en: "It forces end-to-end understanding of the machine — what it is, runs and serves — which is the foundation for operating and fixing it."}
+  - id: meaning
+    prompt: {en: "Take one fact from your BASELINE.md. What does it mean, and what should somebody do about it?"}
+    guidance: {en: "A real fact from their own document with a consequence, not a definition."}
+  - id: found
+    prompt: {en: "What did changed.sh show after you added a user? Name one line that you had not expected."}
+    guidance: {en: "For example subuid, subgid, gshadow, or the copies whose names end in a minus sign."}
+  - id: alone
+    prompt: {en: "Where did you get stuck in handover.sh, and how did you get out?"}
+    guidance: {en: "A concrete obstacle and the manual page, test or error message that helped."}
 rubric:
   en:
-    - "System profiled: identity, resources, users, services, key config"
-    - "Normal state recorded as a baseline"
-    - "Written as an operable document"
-    - "Troubleshooting-first section; baseline committed"
+    - "BASELINE.md answers the six questions, and each fact has a meaning"
+    - "baseline.sh separates slow and fast facts and changes nothing on the system"
+    - "changed.sh is silent when nothing changed and finds planted changes"
+    - "INCIDENT.md tells the practice fault from notice to prevention"
+    - "handover.sh was built alone and meets every point on its list"
+    - "No baseline data in Git; README written"
 licence: CC-BY-SA-4.0

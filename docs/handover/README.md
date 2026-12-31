@@ -24,6 +24,7 @@ Owner: **Bockarie Alfred Semion**, CEO and founder. Sign-off name on content: "A
 - He has put Claude in charge: act, do not ask about things you can do or decide. Ask only for money, legal matters, and things only he can do.
 - Quality bar: enterprise and university level. No placeholders, no mock data, no button that does nothing.
 - Standing approval: merge your own pull requests when all checks pass. Never push to `main`.
+- Books are written for the learner and complete enough to study alone: `content/_templates/BOOK-STANDARD.md`.
 - He signs off content himself. **Never fill in `signoff`.** A rewritten lesson goes back to unsigned.
 - Convert uploaded files to Markdown with `markitdown` before reading. Do not re-read the whole repository again and again.
 - Never ask for tokens or passwords in chat. Secrets go into GitHub Actions secrets by his own hand.

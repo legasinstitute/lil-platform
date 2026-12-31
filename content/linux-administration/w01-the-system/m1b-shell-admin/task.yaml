@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Build shell administration fluency: inspect a Linux system's state, read and carefully edit
-    a config file (back up first, understand the setting), and use man pages to learn an
-    unfamiliar command — documenting a safe-config-edit discipline.
+    Make the daily work of an administrator safe and repeatable: a program that reports the health of a server, and a program that edits a settings file with a copy, a test and an automatic way back.
 deliverable:
   en: >-
-    A committed note of system-inspection commands and a safe-config-edit checklist,
-    demonstrating careful shell administration. Portfolio piece #2.
+    A Git repository with health.sh, safe-edit.sh, changes.log, errors.md and README.md. Portfolio piece 2.
 questions:
-  - id: inspect
-    prompt: {en: "What do you check to understand a system's current state?"}
-    guidance: {en: "Logged-in users, running processes, disk and memory usage, uptime — a quick picture of who/what is on the machine and its health."}
-  - id: safeedit
-    prompt: {en: "Why back up and understand a config before editing?"}
-    guidance: {en: "Careless config changes cause outages; backing up lets you revert, and understanding the setting prevents breaking the service."}
-  - id: man
-    prompt: {en: "Why rely on man pages instead of memorising commands?"}
-    guidance: {en: "You can't memorise everything; reading man pages precisely lets you learn any command on the spot and use it correctly."}
+  - id: load
+    prompt: {en: "What was the load on your machine, and was it high? Explain with the number of processors."}
+    guidance: {en: "Uses their own two numbers and compares them; knows that load means programs running or waiting."}
+  - id: broken
+    prompt: {en: "Show the exact error that you caused on purpose. Why did the service go on working in spite of it?"}
+    guidance: {en: "Quotes the message with file and line. The service reads its settings only at start or reload."}
+  - id: ways
+    prompt: {en: "You changed one setting in three ways. Which would you use on forty servers, and why?"}
+    guidance: {en: "sed or, better, a file of one's own in the .d folder, with a reason such as updates, undoing, or seeing at a glance what was changed."}
 rubric:
   en:
-    - "System state inspected (users/processes/disk/memory/uptime)"
-    - "Config file read and carefully edited (backed up, understood)"
-    - "man pages used to learn a command"
-    - "Commands and safe-edit discipline committed"
+    - "health.sh reports load, memory, disk, inodes and failed services with a verdict and an exit status"
+    - "safe-edit.sh copies, compares, tests, and puts the old file back when the test fails"
+    - "changes.log records what was changed, why, and how to undo it"
+    - "errors.md explains at least two errors caused on purpose, with their exact words"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0

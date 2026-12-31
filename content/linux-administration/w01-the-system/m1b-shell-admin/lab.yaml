@@ -1,17 +1,20 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: make the two-minute round of a server and explain each answer. Practice round 1."}
+  - {en: "Part B: learn commands from their manuals. Practice round 2."}
+  - {en: "Parts C and D: make one safe change to SSH, break it, read the error, repair it."}
+  - {en: "Part E: make the same change in three ways. Practice round 3."}
+  - {en: "Parts F to H: build health.sh and safe-edit.sh, test the good and the bad cases, commit and push."}
 seed_rules: []
 expected:
-  - "System state inspected (users/processes/disk/memory/uptime)"
-  - "Config file read and carefully edited (backed up, understood)"
-  - "man pages used to learn a command"
-  - "Commands and safe-edit discipline committed"
+  - "health.sh reports load, memory, disk, inodes and failed services with a verdict and an exit status"
+  - "safe-edit.sh copies, compares, tests, and puts the old file back when the test fails"
+  - "changes.log records what was changed, why, and how to undo it"
+  - "errors.md explains at least two errors caused on purpose, with their exact words"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "System state inspected (users/processes/disk/memory/uptime)", weight: 25}
-  - {criterion: "Config file read and carefully edited (backed up, understood)", weight: 25}
-  - {criterion: "man pages used to learn a command", weight: 25}
-  - {criterion: "Commands and safe-edit discipline committed", weight: 25}
+  - {criterion: "health.sh reports load, memory, disk, inodes and failed services with a verdict and an exit status", weight: 25}
+  - {criterion: "safe-edit.sh copies, compares, tests, and puts the old file back when the test fails", weight: 35}
+  - {criterion: "changes.log records what was changed, why, and how to undo it", weight: 15}
+  - {criterion: "errors.md explains at least two errors caused on purpose, with their exact words", weight: 15}
+  - {criterion: "README written and everything in Git", weight: 10}

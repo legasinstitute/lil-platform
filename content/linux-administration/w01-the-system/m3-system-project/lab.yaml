@@ -1,17 +1,22 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part 1: describe your system by hand in BASELINE.md, with the meaning of each fact."}
+  - {en: "Part 2: build baseline.sh and changed.sh in steps, and test them with no change and with planted changes."}
+  - {en: "Part 2.5: solve the practice fault with your own tools and write INCIDENT.md."}
+  - {en: "Part 3: build handover.sh alone, from its description and checklist."}
+  - {en: "Compare with the solution, commit without the baselines folder, and push."}
 seed_rules: []
 expected:
-  - "System profiled: identity, resources, users, services, key config"
-  - "Normal state recorded as a baseline"
-  - "Written as an operable document"
-  - "Troubleshooting-first section; baseline committed"
+  - "BASELINE.md answers the six questions, and each fact has a meaning"
+  - "baseline.sh separates slow and fast facts and changes nothing on the system"
+  - "changed.sh is silent when nothing changed and finds planted changes"
+  - "INCIDENT.md tells the practice fault from notice to prevention"
+  - "handover.sh was built alone and meets every point on its list"
+  - "No baseline data in Git; README written"
 rubric:
-  - {criterion: "System profiled: identity, resources, users, services, key config", weight: 25}
-  - {criterion: "Normal state recorded as a baseline", weight: 25}
-  - {criterion: "Written as an operable document", weight: 25}
-  - {criterion: "Troubleshooting-first section; baseline committed", weight: 25}
+  - {criterion: "BASELINE.md answers the six questions, and each fact has a meaning", weight: 25}
+  - {criterion: "baseline.sh separates slow and fast facts and changes nothing on the system", weight: 20}
+  - {criterion: "changed.sh is silent when nothing changed and finds planted changes", weight: 20}
+  - {criterion: "INCIDENT.md tells the practice fault from notice to prevention", weight: 10}
+  - {criterion: "handover.sh was built alone and meets every point on its list", weight: 20}
+  - {criterion: "No baseline data in Git; README written", weight: 5}

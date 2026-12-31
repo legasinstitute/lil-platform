@@ -1,17 +1,18 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts A to C: move around the system and read what is there. Do practice round 1 without looking at the answers."}
+  - {en: "Part D: make, copy, move and delete files in your own folder. Do practice round 2."}
+  - {en: "Parts E and F: build the practice server and find files in it in five ways. Do practice round 3."}
+  - {en: "Part G: write MAP.md by hand, with a real example for each folder, and commit it."}
+  - {en: "Part H: build system-map.sh in four steps, check it with shellcheck, compare both maps, commit and push."}
 seed_rules: []
 expected:
-  - "Filesystem hierarchy explored and documented"
-  - "Each key directory's purpose noted with a real example"
-  - "Finding a config, log and binary by kind demonstrated"
-  - "Reference sheet committed"
+  - "MAP.md has at least twelve folders, each with a purpose in the learner's own words and a real file"
+  - "Three things found by kind: a setting, a log and a program"
+  - "system-map.sh runs without errors and handles a folder that cannot be read"
+  - "Both maps compared, README written, everything in Git"
 rubric:
-  - {criterion: "Filesystem hierarchy explored and documented", weight: 25}
-  - {criterion: "Each key directory's purpose noted with a real example", weight: 25}
-  - {criterion: "Finding a config, log and binary by kind demonstrated", weight: 25}
-  - {criterion: "Reference sheet committed", weight: 25}
+  - {criterion: "MAP.md has at least twelve folders, each with a purpose in the learner's own words and a real file", weight: 30}
+  - {criterion: "Three things found by kind: a setting, a log and a program", weight: 20}
+  - {criterion: "system-map.sh runs without errors and handles a folder that cannot be read", weight: 30}
+  - {criterion: "Both maps compared, README written, everything in Git", weight: 20}

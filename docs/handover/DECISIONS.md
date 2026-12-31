@@ -13,6 +13,7 @@
 | Courses | Beginner to advanced, project-based, several finished projects for each learner, setup and download steps before each course |
 | Assessment | Hands-on graded tasks rather than quizzes; questions are about the learner's own work |
 | Depth | 26 December 2026: current content is too thin. Rebuild every course to university and enterprise standard. Order: Linux, Cloud, Security and AI; then software and data; then design and business |
+| Books | 31 December 2026: the book is for the **learner**, not the tutor. With the book alone, an absolute beginner must be able to master the whole course and finish every task and project. Every command, line of code, setting and reason is printed. Each skill is practised several times and in more than one way. Several complete projects in each course. Tutors teach from the same book. Rules: `content/_templates/BOOK-STANDARD.md` |
 | Visuals | Interactive HTML explainers. The 3D "blob" explainers were rejected |
 | Language | English only for launch. More later |
 | Sign-in | Google or email. One account for the portal and Moodle. Enrolment form after sign-up; school documents optional, stored encrypted |
