@@ -36,7 +36,7 @@ class Shell:
     def __init__(self, pid, user):
         enter = ["nsenter", "-t", str(pid), "-a"]
         make = (f"id {user} >/dev/null 2>&1 || {{ useradd -m -s /bin/bash -c 'Ama Kamara' -G sudo,adm {user}; "
-                f"echo '{user} ALL=(ALL) NOPASSWD:ALL' > /etc/sudoers.d/{user}; }}")
+                f"echo '{user} ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers; }}")
         subprocess.run(enter + ["sh", "-c", make], check=True)
         # A real terminal, so that ls makes columns and the shell has the aliases and messages a learner sees.
         self.fd, slave = pty.openpty()
@@ -63,9 +63,8 @@ class Shell:
 
     def run(self, cmd):
         """Type a command. Returns what it printed and its exit status. $? is given back to the next command."""
-        for line in cmd.split("\n"):
-            self.send(line)
-        self.send(f"__r=$?; printf '{END}%s\\n' $__r; __s $__r")
+        # One group, so that the shell has read the end mark before the command starts. Otherwise ssh would swallow it.
+        self.send("{ " + cmd + f"\n}}; __r=$?; printf '{END}%s\\n' $__r; __s $__r")
         out = self.until(END)
         status = self.until("\n")
         return out, int(status)

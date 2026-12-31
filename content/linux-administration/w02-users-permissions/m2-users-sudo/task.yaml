@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Administer access on a multi-user system: create and manage users and groups (using a group
-    for shared access), configure sudo for specific privileges (not full root), and apply least
-    privilege throughout — including a minimal-privilege service account.
+    Let people in, let people out, and give one key and not the whole ring: three tools that make accounts safe to manage, and one sudo rule that allows exactly one thing.
 deliverable:
   en: >-
-    A committed multi-user access setup with group-based access, least-privilege sudo grants and
-    a service account, with a note justifying the access decisions. Portfolio piece #5.
+    A Git repository with new-person.sh, roles.txt, leaver.sh, who-is-who.sh, restart-service.sh with its sudo rule, and README.md. Portfolio piece 5.
 questions:
-  - id: groups
-    prompt: {en: "Why use groups to grant access?"}
-    guidance: {en: "Groups grant the same access to many users at once (e.g. a devs group owning a directory), so access scales and is managed in one place."}
-  - id: sudo
-    prompt: {en: "Why configure specific sudo grants instead of sharing the root password?"}
-    guidance: {en: "So users get exactly the privileges they need and actions are attributable; the root password gives unlimited, unaccountable power."}
-  - id: leastpriv
-    prompt: {en: "What is least privilege and why apply it to accounts?"}
-    guidance: {en: "Each account/grant allows only what's needed, so a compromised or mistaken account can do limited damage — containing harm."}
+  - id: lock
+    prompt: {en: "You lock an account with usermod -L. Show that a person with a key still gets in, and what closes the door completely."}
+    guidance: {en: "Own output with both attempts. The expiry date closes passwords and keys."}
+  - id: rule
+    prompt: {en: "Give an example of a sudo rule that looks harmless and gives everything away. How does it work, and what would you allow instead?"}
+    guidance: {en: "A program that starts others or writes any file, or a star in the arguments. Instead: exact command, sudoedit, or a script owned by root."}
+  - id: order
+    prompt: {en: "Why does leaver.sh close the account before it ends the person's programs?"}
+    guidance: {en: "Otherwise the person could sign in again in between."}
 rubric:
   en:
-    - "Users and groups managed; group used for shared access"
-    - "sudo configured for specific privileges, not full root"
-    - "Least privilege applied to accounts and grants"
-    - "Service account created; access decisions committed"
+    - "new-person.sh checks everything first, creates the account by role, and never shows a password"
+    - "leaver.sh shows its plan, closes the account for passwords and keys, and archives the home folder"
+    - "who-is-who.sh prints one correct line for each person, written by the learner"
+    - "one narrow sudo rule, with proof of what it allows and of what it refuses"
+    - "README written, everything in Git, no password and no key in the repository"
 licence: CC-BY-SA-4.0

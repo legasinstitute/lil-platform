@@ -4,7 +4,7 @@
 set -euo pipefail
 BASE=${LAB_BASE:-/srv/lab}; RUN=${LAB_RUN:-/srv/lab-run}; PIDF=/run/lil-lab.pid
 MIRROR=${LAB_MIRROR:-http://archive.ubuntu.com/ubuntu}
-PKGS=systemd,systemd-sysv,dbus,sudo,man-db,manpages,less,nano,tree,plocate,git,file,procps,iproute2,util-linux,passwd,login,ca-certificates,openssh-server,cron,rsyslog,shellcheck,curl,bash-completion,lsb-release,whois,adduser,tzdata
+PKGS=systemd,systemd-sysv,dbus,sudo,man-db,manpages,less,nano,tree,plocate,git,file,procps,iproute2,util-linux,passwd,login,ca-certificates,openssh-server,cron,rsyslog,shellcheck,curl,bash-completion,lsb-release,whois,adduser,tzdata,acl
 leader() { pgrep -P "$(cat $PIDF)" -x systemd | head -1; }
 case "${1:-}" in
   up)

@@ -1,17 +1,20 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts A and B: read the card, set it with letters and numbers, test as another person. Practice rounds 1 and 2."}
+  - {en: "Part C: folders, the closed door, repair of a spoilt tree. Practice round 3."}
+  - {en: "Part D: owner, group, a team folder in two ways. Practice round 4."}
+  - {en: "Parts E and F: the special bits; break and repair an SSH key."}
+  - {en: "Parts G to J: build who-can.sh and perm-audit.sh, write the rules for /srv/kfl, test, commit and push."}
 seed_rules: []
 expected:
-  - "Permissions and ownership read and every field explained"
-  - "Permissions set with chmod (numeric + symbolic); ownership with chown"
-  - "An insecure permission identified and fixed"
-  - "Model and fixes note committed"
+  - "who-can.sh names the closed folder on a path, or says exactly what the person may do"
+  - "perm-audit.sh finds all five kinds of danger, and finds nothing after the repair"
+  - "RULES.md gives owner, group, mode and reason for three folders"
+  - "six tests with results: one that must work and one that must fail for each folder"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "Permissions and ownership read and every field explained", weight: 25}
-  - {criterion: "Permissions set with chmod (numeric + symbolic); ownership with chown", weight: 25}
-  - {criterion: "An insecure permission identified and fixed", weight: 25}
-  - {criterion: "Model and fixes note committed", weight: 25}
+  - {criterion: "who-can.sh names the closed folder on a path, or says exactly what the person may do", weight: 30}
+  - {criterion: "perm-audit.sh finds all five kinds of danger, and finds nothing after the repair", weight: 30}
+  - {criterion: "RULES.md gives owner, group, mode and reason for three folders", weight: 20}
+  - {criterion: "six tests with results: one that must work and one that must fail for each folder", weight: 10}
+  - {criterion: "README written and everything in Git", weight: 10}
