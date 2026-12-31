@@ -924,7 +924,7 @@ def internal_console_announcements(request):
         raise Http404
     from . import outbox
     from .models import Announcement
-    rows = [{"id": a.pk, "title": a.title, "scope": a.scope, "scope_id": a.scope_id, "status": a.status,
+    rows = [{"id": a.pk, "title": a.title, "scope": a.scope, "scope_id": a.scope_id, "status": a.status, "body": a.body,
              "created_by": a.created_by, "created_at": a.created_at.isoformat(),
              "sent_at": a.sent_at.isoformat() if a.sent_at else None, "recipients": a.recipients,
              **(outbox.progress(f"announcement:{a.pk}") if a.status == "sent" else {})}

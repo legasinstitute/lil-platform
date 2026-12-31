@@ -30,3 +30,13 @@ def verify_chain(limit: int | None = None):
             return False, e.seq
         prev_hash = e.entry_hash
     return True, None
+
+
+def verify_recent(n: int = 500):
+    """The same check for the newest entries only: quick enough for a page. The whole log is checked every night."""
+    entries = list(AuditEntry.objects.order_by("-seq")[:n + 1])
+    for newer, older in zip(entries, entries[1:]):
+        if newer.prev_hash != older.entry_hash:
+            return False, newer.seq
+    bad = next((e.seq for e in entries if e.entry_hash != e.compute_hash()), None)
+    return bad is None, bad

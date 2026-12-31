@@ -128,12 +128,16 @@ def totals(request):
     because a total for two people says something about each of them."""
     ids = [_pk(x) for x in _csv(request, "cohorts")]
     least = _int_param(request, "min", 5, lo=1, hi=100)
-    out, everyone = [], set()
+    out, everyone, hidden = [], set(), False
     for c in Cohort.objects.filter(pk__in=ids):
         members = list(c.memberships.values_list("student_id", flat=True))
-        everyone |= set(members)
+        if len(members) >= least:
+            everyone |= set(members)
+        elif members:  # left out of the sum too: the difference would give the small group away
+            hidden = True
         out.append({"name": c.name, "active": c.active, "starts_on": c.starts_on.isoformat() if c.starts_on else None, **_group(members, least)})
-    return JsonResponse({"cohorts": out, "all": _group(list(everyone), least), "min": least})
+    return JsonResponse({"cohorts": out, "all": {"learners": None, "hidden": True} if hidden and not everyone else _group(list(everyone), least),
+                         "some_hidden": hidden, "min": least})
 
 
 def _group(students, least):
@@ -145,6 +149,12 @@ def _group(students, least):
             "average": round(e.aggregate(a=Avg("percent"))["a"] or 0),
             "certificates": Certificate.objects.filter(student_id__in=students, revoked_at__isnull=True).count(),
             "active_week": e.filter(last_opened_at__gte=week).values("student_id").distinct().count()}
+
+
+@internal("GET")
+def titles(request):
+    """Course names, so that the Console never shows a bare id."""
+    return JsonResponse({"courses": {c["id"]: c["title"] for c in catalogue.courses()}})
 
 
 # ---------- cohorts ----------

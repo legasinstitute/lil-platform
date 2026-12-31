@@ -56,3 +56,10 @@ class PortalAdapter(Adapter):
     def _submission_grade(self, change):
         a = change.after
         return self._send(portal_client.submission_grade, a.get("id"), a.get("result"), a.get("notes", ""), a.get("by", "console"))
+
+
+# Actions that send the form's data as it is to one address of the learning system.
+_PLAIN = {"cohort_save": "cohort/save", "cohort_members": "cohort/members", "help_reply": "help/reply", "document_verify": "document/verify",
+          "certificate": "certificate", "course": "learner/course", "remove": "learner/remove"}
+for _action, _path in _PLAIN.items():
+    setattr(PortalAdapter, f"_{_action}", lambda self, change, _path=_path: self._send(portal_client.post, _path, change.after))

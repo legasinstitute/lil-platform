@@ -1,857 +1,316 @@
-"""Console views (Increment 1 — access core): dashboard, people, grants, roles, audit, action queue."""
+"""The Console's own pages: dashboard, live figures, signing in and out, the second factor, sync, audit log, settings."""
 from __future__ import annotations
 
-import io
-from datetime import date, datetime, time
+import json
+from datetime import timedelta
 
+from django.conf import settings
 from django.contrib import messages
-from django.core.exceptions import ValidationError
-from django.core.validators import validate_email
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import Http404, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
-from . import academics, audit, catalogue, changes, perms, portal_client
-from .models import AuditEntry, ChangeRecord, ConsoleSetting, Grant, Person, Role
-
-
-def _ip(request):
-    # Cloudflare sets CF-Connecting-IP itself. The first X-Forwarded-For entry can be written by the visitor, so it is not used.
-    return request.META.get("HTTP_CF_CONNECTING_IP") or request.META.get("REMOTE_ADDR")
+from . import audit, crypto, live, mailer, options, perms, security, sync, web
+from .models import AuditEntry, Authenticator, ChangeRecord, ConsoleSetting, SyncState
 
 
 def healthz(request):
     return HttpResponse("ok", content_type="text/plain")
 
 
+# ---------- signing in and out ----------
 def goodbye(request):
     return render(request, "console/goodbye.html", {})
 
 
 def console_logout(request):
-    """Fully sign out: clear the Console session AND the Cloudflare Access session, so the next visit
-    starts again at the Cloudflare email login rather than silently re-authenticating."""
-    from django.conf import settings
+    """End the Console session and the Cloudflare Access session, so that the next visit starts at the email code again."""
     from django.contrib.auth import logout as django_logout
     django_logout(request)
     if settings.REQUIRE_CF_ACCESS:
-        team = settings.CF_ACCESS_TEAM_DOMAIN
-        return redirect(f"https://{team}/cdn-cgi/access/logout")
+        return redirect(f"https://{settings.CF_ACCESS_TEAM_DOMAIN}/cdn-cgi/access/logout")
     return redirect("goodbye")
 
 
 def console_login(request):
-    """With Cloudflare Access on, the gate already authenticated the user — send them to the dashboard.
-    In local/dev (no CF Access), fall back to the authentik OIDC flow."""
-    from django.conf import settings
+    """With Cloudflare Access on, the gate has signed the person in already. Local work uses the LIL account."""
     if settings.REQUIRE_CF_ACCESS:
         return redirect("dashboard")
     from mozilla_django_oidc.views import OIDCAuthenticationRequestView
     return OIDCAuthenticationRequestView.as_view()(request)
 
 
-def login_required_person(view):
-    def wrapped(request, *args, **kwargs):
-        if request.person is None:
-            return redirect("login")
-        return view(request, *args, **kwargs)
-    wrapped.__name__ = view.__name__
-    return wrapped
-
-
-@login_required_person
+# ---------- dashboard ----------
+@web.login_required_person
+@require_GET
 def dashboard(request):
     p = request.person
-    unresolved = ChangeRecord.objects.filter(status__in=["failed", "pending"]).count() \
-        if perms.has_perm(p, "console.settings.edit") or p.is_owner else 0
-    overview, overview_offline = None, False
-    if perms.has_perm(p, "learners.view"):
-        try:
-            overview = portal_client.overview()
-        except portal_client.PortalUnavailable:
-            overview_offline = True
-    return render(request, "console/dashboard.html", {"unresolved": unresolved,
-        "sees_all_work": perms.courses_for(p, "learners.view") is None,
-        "overview": overview, "overview_offline": overview_offline})
+    return render(request, "console/dashboard.html", {"tiles": live.tiles(p), "nothing": not p.is_owner and not perms.effective_grants(p), "at": timezone.now()})
 
 
-# --- re-auth (high-risk gate) ---
-@login_required_person
+@web.login_required_person
+@require_GET
+def live_figures(request):
+    """What the open page asks for every half minute: the figures, and whether this person's permissions changed."""
+    return JsonResponse({"tiles": live.tiles(request.person), "signature": live.signature(request.person), "at": timezone.localtime().strftime("%H:%M:%S")})
+
+
+# ---------- the second factor ----------
+def _after_check(request):
+    """Back to what the person was doing. A form that waited is shown for one last press, never sent by itself."""
+    r = security.resume(request)
+    page = request.session.pop("reauth_next", "/")
+    if r:
+        return render(request, "console/resume.html", {"path": r["path"], "fields": [(k, v) for k, vs in r["data"].items() for v in vs], "back": page})
+    return redirect(page if page.startswith("/") and not page.startswith("//") else "/")
+
+
+@web.login_required_person
 def reauth(request):
+    """Prove that it is still you: at each new session, and before a risky action."""
+    p = request.person
+    request.mfa_page = True
+    has = set(p.authenticators.values_list("kind", flat=True))
+    if not has:
+        if settings.REQUIRE_MFA:
+            return redirect("security")
+        if request.method == "POST":  # tests and local work without a second factor
+            request.session["reauth_at"] = timezone.now().timestamp()
+            return _after_check(request)
+        return render(request, "console/reauth.html", {"plain": True})
+    if request.GET.get("done") and security.session_ok(request) and perms.recently_authenticated(request):
+        return _after_check(request)
     if request.method == "POST":
-        request.session["reauth_at"] = timezone.now().timestamp()
-        audit.record(request.person.email, "console.reauth", "", {}, _ip(request))
-        nxt = request.session.pop("reauth_next", "/")
-        return redirect(nxt)
-    return render(request, "console/reauth.html", {"next": request.session.get("reauth_next", "/")})
+        if security.locked(p):
+            messages.error(request, f"Too many wrong codes. Wait {security.LOCK_MINUTES} minutes, or use a passkey.")
+        elif security.app_ok(p, request.POST.get("code", "")):
+            return _confirmed(request, "app")
+        elif security.recovery_ok(p, request.POST.get("code", "")):
+            left = p.recovery_codes.filter(used_at__isnull=True).count()
+            security.tell(p, f"a recovery code was used ({left} left)")
+            messages.warning(request, f"That was a recovery code. You have {left} left. Make new ones under your name.")
+            return _confirmed(request, "recovery code")
+        else:
+            shut = security.failed(p)
+            web.log(request, "console.mfa.wrong", p.email)
+            messages.error(request, f"Too many wrong codes. Wait {security.LOCK_MINUTES} minutes." if shut else "That code is not right. Codes change every 30 seconds.")
+    return render(request, "console/reauth.html", {"has": has, "codes": p.recovery_codes.filter(used_at__isnull=True).exists(), "risky": security.session_ok(request)},
+                  status=400 if request.method == "POST" else 200)
 
 
-# --- People ---
-@perms.require("people.view")
-def people(request):
-    audit.record(request.person.email, "people.view", "list", {}, _ip(request))
-    rows = Person.objects.all()
-    return render(request, "console/people.html", {"people": rows})
+def _confirmed(request, how):
+    security.cleared(request.person)
+    security.confirmed(request)
+    web.log(request, "console.mfa.ok", request.person.email, {"with": how})
+    return _after_check(request)
 
 
-@perms.require("people.view")
-def person_detail(request, pk):
-    target = get_object_or_404(Person, pk=pk)
-    audit.record(request.person.email, "people.view", f"person:{target.email}", {}, _ip(request))
-    grants = list(target.grants.all())
-    can_grant = perms.has_perm(request.person, "people.grant")
-    return render(request, "console/person.html", {
-        "target": target, "grants": grants, "can_grant": can_grant,
-        "roles": Role.objects.all(), "catalogue_by_area": catalogue.by_area(), "scope_types": _scope_types()})
-
-
-def _scope_types():
-    from .models import SCOPE_TYPES
-    return SCOPE_TYPES
-
-
-@perms.require("people.invite")
-@require_POST
-def person_invite(request):
-    email = (request.POST.get("email") or "").strip().lower()
-    name = (request.POST.get("name") or "").strip()
-    if not email or not name:
-        messages.error(request, "Email and name are required.")
-        return redirect("people")
-    if Person.objects.filter(email__iexact=email).exists():
-        messages.error(request, "That person already has access.")
-        return redirect("people")
+def _json(request):
     try:
-        validate_email(email)
-    except ValidationError:
-        messages.error(request, "Enter a valid email address.")
-        return redirect("people")
-    if len(name) > 160:
-        messages.error(request, "That name is too long.")
-        return redirect("people")
-    p = Person.objects.create(email=email, name=name, invited_by=request.person.email)
-    problem = _sync_access(request, email, name, "invite", "access_add")
-    if problem:
-        messages.warning(request, f"{name} is on the Console's list, but cannot sign in yet: {problem}. "
-                                  "It waits in the queue. Until it is done, add the address to the Console's Access policy in Cloudflare.")
-    else:
-        messages.success(request, f"{name} can now sign in. No email is sent: give them the Console's address. Then choose their role below.")
-    return redirect("person_detail", pk=p.pk)
-
-
-def _sync_access(request, email, name, account_action, access_action):
-    """Tell the systems at the door about a person. Returns what went wrong, or ''. The sign-in account is
-    only changed when that link is set up: with Cloudflare Access on, the Console does not need it."""
-    from django.conf import settings
-    todo = [(access_action, "cloudflare")]
-    if settings.ADAPTERS_DRY_RUN or (settings.AUTHENTIK_API_URL and settings.AUTHENTIK_API_TOKEN):
-        todo.insert(0, (account_action, "authentik"))
-    problems = []
-    for action, system in todo:
-        cr = changes.apply_change(request.person.email, "people", action, system, target=email,
-                                  after={"email": email, "name": name}, ip=_ip(request))
-        if cr.status != "applied":
-            problems.append(cr.error or cr.status)
-    return "; ".join(problems)
-
-
-@perms.require("people.suspend")
-@require_POST
-def person_suspend(request, pk):
-    target = get_object_or_404(Person, pk=pk)
-    if target.is_owner:
-        messages.error(request, "Owners cannot be suspended.")
-        return redirect("person_detail", pk=pk)
-    restoring = target.suspended_at is not None
-    target.suspended_at = None if restoring else timezone.now()
-    target.save(update_fields=["suspended_at"])
-    audit.record(request.person.email, "people.restore" if restoring else "people.suspend", target.email, {}, _ip(request))
-    problem = _sync_access(request, target.email, target.name, "restore" if restoring else "suspend",
-                           "access_add" if restoring else "access_remove")
-    did = f"{'Restored' if restoring else 'Suspended'} {target.name}."
-    if problem:
-        messages.warning(request, did + (" They cannot get past Cloudflare yet: " if restoring else
-                         " The Console refuses them from now on. One step is left in the queue: ") + problem + ".")
-    else:
-        messages.success(request, did)
-    return redirect("person_detail", pk=pk)
-
-
-@perms.require("people.grant")
-@require_POST
-def grant_add(request, pk):
-    target = get_object_or_404(Person, pk=pk)
-    perm = request.POST.get("permission", "")
-    if not catalogue.exists(perm):
-        raise Http404
-    if perm == "people.grant_owner" and not request.person.is_owner:
-        messages.error(request, "Only an Owner can grant Owner.")
-        return redirect("person_detail", pk=pk)
-    scope_type = request.POST.get("scope_type", "")
-    scope_id = (request.POST.get("scope_id") or "").strip()
-    if scope_type not in dict(_scope_types()) or bool(scope_type) != bool(scope_id) or len(scope_id) > 80:
-        messages.error(request, "Give both a scope and its id, or neither.")
-        return redirect("person_detail", pk=pk)
-    expires = None
-    if request.POST.get("expires_at"):
-        try:
-            day = date.fromisoformat(request.POST["expires_at"])
-            expires = timezone.make_aware(datetime.combine(day, time.max))  # the whole of the last day counts
-        except ValueError:
-            messages.error(request, "Give the last day as a date.")
-            return redirect("person_detail", pk=pk)
-        if expires < timezone.now():
-            messages.error(request, "The last day is in the past.")
-            return redirect("person_detail", pk=pk)
-    if not perms.may_give(request.person, perm, scope_type, scope_id):
-        messages.error(request, "You can only give permissions that you hold yourself.")
-        return redirect("person_detail", pk=pk)
-    g, created = Grant.objects.get_or_create(
-        person=target, permission=perm, scope_type=scope_type, scope_id=scope_id,
-        defaults={"granted_by": request.person.email, "expires_at": expires})
-    if not created:
-        messages.info(request, "That grant already exists.")
-    else:
-        audit.record(request.person.email, "people.grant", f"{target.email}:{perm}",
-                     {"scope": f"{scope_type}:{scope_id}", "expires": expires.isoformat() if expires else None}, _ip(request))
-        messages.success(request, f"Granted {perm}.")
-    return redirect("person_detail", pk=pk)
-
-
-@perms.require("people.grant")
-@require_POST
-def grant_remove(request, pk, gid):
-    target = get_object_or_404(Person, pk=pk)
-    g = get_object_or_404(Grant, pk=gid, person=target)
-    perm = g.permission
-    g.delete()
-    audit.record(request.person.email, "people.grant.remove", f"{target.email}:{perm}", {}, _ip(request))
-    messages.success(request, f"Removed {perm}.")
-    return redirect("person_detail", pk=pk)
-
-
-@perms.require("people.grant")
-@require_POST
-def role_apply(request, pk):
-    target = get_object_or_404(Person, pk=pk)
-    role = Role.objects.filter(pk=request.POST.get("role") if (request.POST.get("role") or "").isdigit() else 0).first()
-    if not role:
-        messages.error(request, "Pick a role.")
-        return redirect("person_detail", pk=pk)
-    added = held_back = 0
-    for perm in role.permissions:
-        if not perms.may_give(request.person, perm):
-            held_back += 1
-            continue
-        _, created = Grant.objects.get_or_create(
-            person=target, permission=perm, scope_type="", scope_id="",
-            defaults={"granted_by": request.person.email, "from_role": role.name})
-        added += 1 if created else 0
-    audit.record(request.person.email, "people.role.apply", target.email,
-                 {"role": role.name, "added": added, "held_back": held_back}, _ip(request))
-    messages.success(request, f"Applied role {role.name} ({added} new grants)." + (
-        f" {held_back} were left out: you can only give permissions that you hold yourself." if held_back else ""))
-    return redirect("person_detail", pk=pk)
-
-
-@perms.require("people.grant_owner")
-@require_POST
-def owner_toggle(request, pk):
-    target = get_object_or_404(Person, pk=pk)
-    if target.is_owner:
-        if Person.objects.filter(is_owner=True).count() <= 1:
-            messages.error(request, "The last Owner cannot be removed.")
-            return redirect("person_detail", pk=pk)
-        target.is_owner = False
-    else:
-        target.is_owner = True
-    target.save(update_fields=["is_owner"])
-    audit.record(request.person.email, "people.grant_owner",
-                 target.email, {"is_owner": target.is_owner}, _ip(request))
-    messages.success(request, f"{'Made' if target.is_owner else 'Removed'} Owner: {target.name}.")
-    return redirect("person_detail", pk=pk)
-
-
-# --- Roles ---
-@perms.require("console.roles.edit")
-def roles(request):
-    return render(request, "console/roles.html", {"roles": Role.objects.all()})
-
-
-# --- Audit ---
-@perms.require("audit.view")
-def audit_log(request):
-    entries = AuditEntry.objects.all()[:500]
-    ok, bad = audit.verify_chain()
-    return render(request, "console/audit.html", {"entries": entries, "chain_ok": ok, "bad_seq": bad})
-
-
-# --- Action queue ---
-@perms.require("academics.view")
-def academics_list(request):
-    audit.record(request.person.email, "academics.view", "list", {}, _ip(request))
-    return render(request, "console/academics.html", {
-        "schools": academics.schools(), "counts": academics.counts()})
-
-
-@perms.require("academics.view")
-def academics_path(request, pid):
-    p = academics.path_by_id(pid)
-    if not p:
-        raise Http404
-    return render(request, "console/academics_path.html", {"p": p})
-
-
-@perms.require("console.settings.edit")
-def queue(request):
-    items = ChangeRecord.objects.filter(status__in=["failed", "pending", "scheduled"])
-    return render(request, "console/queue.html", {"items": items})
-
-
-@perms.require("console.settings.edit")
-@require_POST
-def queue_retry(request, pk):
-    cr = get_object_or_404(ChangeRecord, pk=pk)
-    if cr.status not in ("failed", "pending"):
-        messages.info(request, "That change is not waiting for a retry.")
-        return redirect("queue")
-    changes.retry(cr, _ip(request))
-    if cr.status == "applied":
-        messages.success(request, "Done.")
-    else:
-        messages.error(request, f"Still not done: {cr.error}")
-    return redirect("queue")
-
-
-@perms.require("console.settings.edit")
-@require_POST
-def queue_discard(request, pk):
-    cr = get_object_or_404(ChangeRecord, pk=pk, status__in=["failed", "pending", "scheduled"])
-    changes.discard(cr, request.person.email, _ip(request))
-    messages.success(request, "Dropped.")
-    return redirect("queue")
-
-
-# --- Learners: live reads from the portal, exemption write through the pipeline (ADR 0004) ---
-
-
-@perms.require("learners.view")
-@require_GET
-def learners_list(request):
-    audit.record(request.person.email, "learners.view", "list", {}, _ip(request))
-    q = (request.GET.get("q") or "").strip()
-    try:
-        page = int(request.GET.get("page", 1))
+        data = json.loads(request.body)
+        return data if isinstance(data, dict) else {}
     except ValueError:
-        page = 1
-    limit, offline, data = 50, False, {}
-    try:
-        allowed = perms.courses_for(request.person, "learners.view")
-        if allowed is None or allowed:
-            data = portal_client.learners(q=q, limit=limit, offset=(page - 1) * limit, courses=",".join(sorted(allowed or [])))
-    except portal_client.PortalUnavailable:
-        offline = True
-    total = data.get("total", 0)
-    return render(request, "console/learners.html", {
-        "learners": data.get("learners", []), "q": q, "page": page, "total": total,
-        "has_prev": page > 1, "has_next": page * limit < total, "offline": offline,
-        "may_exempt": perms.has_perm(request.person, "learners.exempt")})
+        return {}
 
 
-def _in_reach(request, learner, perm):
-    """A person whose permission is limited to some courses only reaches the learners of those courses."""
-    allowed = perms.courses_for(request.person, perm)
-    return allowed is None or any(e.get("course") in allowed for e in learner.get("enrolments", []))
+def _may_add(request):
+    """The first passkey can be added right after the email code. Any other needs a fresh check first."""
+    return not request.person.authenticators.exists() or perms.recently_authenticated(request)
 
 
-@perms.require("learners.view")
-@require_GET
-def learner_detail(request, number):
-    try:
-        data = portal_client.learner(number)
-    except portal_client.PortalUnavailable:
-        return render(request, "console/learner.html", {"offline": True, "number": number})
-    if not data.get("found") or not _in_reach(request, data, "learners.view"):
-        raise Http404
-    audit.record(request.person.email, "learners.view", number, {}, _ip(request))
-    return render(request, "console/learner.html", {
-        "L": data, "number": number,
-        "may_exempt": perms.has_perm(request.person, "learners.exempt"),
-        "may_moodle": perms.has_perm(request.person, "moodle.enrol"),
-        "courses": academics.courses()})
+@web.login_required_person
+def security_page(request):
+    p = request.person
+    request.mfa_page = True
+    first = not p.authenticators.exists()
+    if not first and settings.REQUIRE_MFA and not security.session_ok(request):
+        security.remember(request, "/security/")
+        return redirect("reauth")
+    secret = request.session.get("app_secret")
+    ctx = {"first": first, "authenticators": p.authenticators.all(), "codes_left": p.recovery_codes.filter(used_at__isnull=True).count(),
+           "new_codes": request.session.pop("new_codes", None), "areas": None}
+    if secret:
+        import segno
+        ctx |= {"secret": " ".join(secret[i:i + 4] for i in range(0, len(secret), 4)), "qr": segno.make(security.app_uri(p, secret), error="m").svg_data_uri(scale=5, border=3)}
+    from .people import _summary
+    ctx["areas"] = _summary(p)
+    return render(request, "console/security.html", ctx)
 
 
-@perms.require("learners.exempt")
+def _added(request, a):
+    """After a new passkey or app: the person has proven themselves, gets recovery codes the first time, and an email."""
+    p = request.person
+    web.log(request, "console.mfa.added", p.email, {"kind": a.kind, "name": a.label})
+    security.tell(p, f"a new {a.get_kind_display().lower()} was added ({a.label})")
+    security.confirmed(request)
+    if not p.recovery_codes.filter(used_at__isnull=True).exists():
+        request.session["new_codes"] = security.new_recovery_codes(p)
+
+
+@web.login_required_person
 @require_POST
-def learner_exempt(request, number):
-    on = request.POST.get("exempt") == "1"
-    if perms.courses_for(request.person, "learners.exempt") is not None:
-        raise Http404  # the exemption opens every path, so it needs the permission for everything
-    cr = changes.apply_change(request.person.email, "learners", "set_exempt", "portal",
-                              target=number, after={"number": number, "exempt": on,
-                              "by": request.person.email}, ip=_ip(request))
-    if cr.status == "applied":
-        messages.success(request, f"Foundations exemption {'granted' if on else 'removed'} for {number}.")
-    else:
-        messages.error(request, f"Could not update exemption: {cr.error or cr.status}")
-    return redirect("learner_detail", number=number)
+def passkey(request, step):
+    """The four steps that the page's script asks for: options and answer, to add a passkey or to check one."""
+    p = request.person
+    if step in ("add-options", "add"):
+        if not _may_add(request):
+            security.remember(request, "/security/")
+            request.session.pop("resume", None)
+            return JsonResponse({"go": reverse("reauth")}, status=403)
+        if step == "add-options":
+            return HttpResponse(security.register_options(request, p), content_type="application/json")
+        data = _json(request)
+        a = security.register_finish(request, p, data.get("credential") or {}, str(data.get("label") or "").strip())
+        if not a:
+            return JsonResponse({"error": "This passkey could not be added. Try again, or use an authenticator app."}, status=400)
+        _added(request, a)
+        return JsonResponse({"go": reverse("security")})
+    if step == "check-options":
+        return HttpResponse(security.check_options(request, p), content_type="application/json")
+    if step == "check":
+        if not security.check_finish(request, p, _json(request).get("credential") or {}):
+            web.log(request, "console.mfa.wrong", p.email, {"with": "passkey"})
+            return JsonResponse({"error": "The passkey was not accepted. Try again."}, status=400)
+        security.cleared(p)
+        security.confirmed(request)
+        web.log(request, "console.mfa.ok", p.email, {"with": "passkey"})
+        return JsonResponse({"go": reverse("reauth") + "?done=1"})
+    raise Http404
 
 
-# --- Live rosters: tutors, cohorts, events (read-only, live from the portal) ---
-def _roster(request, fetch, template, key, area):
-    audit.record(request.person.email, f"{area}.view", "list", {}, _ip(request))
-    try:
-        data = fetch()
-        return render(request, template, {key: data.get(key, []), "offline": False})
-    except portal_client.PortalUnavailable:
-        return render(request, template, {key: [], "offline": True})
+@web.login_required_person
+@require_POST
+def app_setup(request):
+    """Add an authenticator app: show the secret, then ask for one code to prove that it works."""
+    p, secret = request.person, request.session.get("app_secret")
+    if not _may_add(request):
+        security.remember(request, "/security/")
+        request.session.pop("resume", None)
+        return redirect("reauth")
+    action = request.POST.get("action")
+    if action == "start":
+        request.session["app_secret"] = security.new_app_secret()
+    elif action == "stop":
+        request.session.pop("app_secret", None)
+    elif secret:
+        if security.locked(p):
+            messages.error(request, f"Too many wrong codes. Wait {security.LOCK_MINUTES} minutes.")
+            return redirect("security")
+        step = security.matching_step(secret, request.POST.get("code", ""))
+        if not step:
+            security.failed(p)
+            messages.error(request, "That code is not right. Check that the clock of your phone is set by itself, and try the next code.")
+        else:
+            a = Authenticator.objects.create(person=p, kind="app", label=web.field(request, "label", 80) or "Authenticator app", secret=crypto.seal(secret), counter=step)
+            request.session.pop("app_secret")
+            security.cleared(p)
+            _added(request, a)
+            messages.success(request, "The app works.")
+    return redirect("security")
 
 
-@perms.require("tutors.view")
+@web.login_required_person
+@require_POST
+def authenticator_remove(request, pk):
+    p = request.person
+    a = get_object_or_404(Authenticator, pk=pk, person=p)
+    if not perms.recently_authenticated(request):
+        security.remember(request, "/security/")
+        return redirect("reauth")
+    if p.authenticators.count() == 1 and settings.REQUIRE_MFA:
+        messages.error(request, "This is your only one. Add another one first.")
+        return redirect("security")
+    a.delete()
+    web.log(request, "console.mfa.removed", p.email, {"name": a.label})
+    security.tell(p, f"a {a.get_kind_display().lower()} was removed ({a.label})")
+    messages.success(request, f"{a.label} is removed.")
+    return redirect("security")
+
+
+@web.login_required_person
+@require_POST
+def recovery_codes(request):
+    p = request.person
+    if not p.authenticators.exists():
+        return redirect("security")
+    if not perms.recently_authenticated(request):
+        security.remember(request, "/security/")
+        return redirect("reauth")
+    request.session["new_codes"] = security.new_recovery_codes(p)
+    web.log(request, "console.mfa.codes", p.email)
+    security.tell(p, "new recovery codes were made, and the old ones stopped working")
+    return redirect("security")
+
+
+# ---------- sync ----------
+@perms.require("console.sync.view")
 @require_GET
-def tutors_list(request):
-    audit.record(request.person.email, "tutors.view", "list", {}, _ip(request))
-    manage = perms.has_perm(request.person, "tutors.manage")
-    try:
-        tutors = portal_client.tutors(include_inactive=manage).get("tutors", [])
-        offline = False
-    except portal_client.PortalUnavailable:
-        tutors, offline = [], True
-    return render(request, "console/tutors.html", {
-        "tutors": tutors, "offline": offline, "may_manage": manage,
-        "guide_kinds": [("", "No guide"), ("live", "Live (Jitsi)"), ("recorded", "Recorded video")],
-        "paths": academics.all_paths(), "courses": academics.courses()})
+def sync_page(request):
+    states = [{"s": s, "name": sync.LABELS.get(s.system, s.system), "old": s.system != "nightly" and s.at < timezone.now() - timedelta(minutes=5)}
+              for s in SyncState.objects.all()]
+    return render(request, "console/sync.html", {
+        "states": states, "refresh": "/sync/", "mails": mailer.waiting(),
+        "refused": ChangeRecord.objects.filter(status="failed", at__gte=timezone.now() - timedelta(days=7))[:30]})
 
 
-@perms.require("tutors.manage")
-@require_GET
-def tutor_form(request, tutor_id=None):
-    current = {}
-    if tutor_id:
+# ---------- audit log ----------
+def _entries(request):
+    who, what, qs = (request.GET.get("who") or "").strip()[:254], (request.GET.get("what") or "").strip()[:200], AuditEntry.objects.all()
+    if who:
+        qs = qs.filter(actor_email__icontains=who)
+    if what:
+        qs = qs.filter(action__icontains=what) | qs.filter(target__icontains=what)
+    span = {}
+    for name, op in (("since", "at__date__gte"), ("until", "at__date__lte")):
         try:
-            for t in portal_client.tutors(include_inactive=True).get("tutors", []):
-                if str(t.get("id")) == str(tutor_id):
-                    current = t
-                    break
-        except portal_client.PortalUnavailable:
-            messages.error(request, "The learning-system link is offline.")
-            return redirect("tutors")
-    return render(request, "console/tutor_form.html", {"current": current, "tutor_id": tutor_id})
+            d = web.day(request.GET.get(name) or "")
+        except ValueError:
+            d = None
+        if d:
+            qs, span[name] = qs.filter(**{op: d}), d.isoformat()
+    return qs, {"who": who, "what": what, **span}
 
 
-@perms.require("tutors.manage")
-@require_POST
-def tutor_save(request):
-    after = {"name": (request.POST.get("name") or "").strip(), "email": (request.POST.get("email") or "").strip(),
-             "headline": request.POST.get("headline", ""), "bio": request.POST.get("bio", ""),
-             "contact": request.POST.get("contact", ""), "active": request.POST.get("active") != "0",
-             "by": request.person.email}
-    if request.POST.get("id"):
-        after["id"] = request.POST.get("id")
-    if "bio" not in request.POST:
-        after.pop("bio")
-    again = lambda: render(request, "console/tutor_form.html", {"current": after, "tutor_id": after.get("id")}, status=400)  # noqa: E731
-    if not after["name"] or not after["email"]:
-        messages.error(request, "Name and email are required.")
-        return again()
-    cr = changes.apply_change(request.person.email, "tutors", "tutor_save", "portal",
-                              target=after["name"], after=after, ip=_ip(request))
-    if cr.status != "applied":
-        messages.error(request, f"Not saved: {cr.error or cr.status}")
-        return again()
-    messages.success(request, "Tutor saved.")
-    return redirect("tutors")
-
-
-@perms.require("tutors.manage")
-@require_POST
-def tutor_assign(request):
-    after = {"tutor_id": request.POST.get("tutor_id"), "scope": request.POST.get("scope", "course"),
-             "scope_id": (request.POST.get("scope_id") or "").strip(),
-             "guide_kind": request.POST.get("guide_kind", ""), "guide_url": request.POST.get("guide_url", ""),
-             "by": request.person.email}
-    if not after["scope_id"]:
-        messages.error(request, "Pick a course or path.")
-        return redirect("tutors")
-    allowed = perms.courses_for(request.person, "tutors.manage")
-    if allowed is not None and not (after["scope"] == "course" and after["scope_id"] in allowed):
-        messages.error(request, "You can only assign tutors to the courses you manage.")
-        return redirect("tutors")
-    cr = changes.apply_change(request.person.email, "tutors", "tutor_assign", "portal",
-                              target=f"{after['tutor_id']}:{after['scope_id']}", after=after, ip=_ip(request))
-    messages.success(request, "Assignment saved.") if cr.status == "applied" else \
-        messages.error(request, f"Not saved: {cr.error or cr.status}")
-    return redirect("tutors")
-
-
-@perms.require("tutors.manage")
-@require_POST
-def tutor_unassign(request, assignment_id):
-    cr = changes.apply_change(request.person.email, "tutors", "tutor_unassign", "portal",
-                              target=str(assignment_id), after={"assignment_id": assignment_id, "by": request.person.email},
-                              ip=_ip(request))
-    messages.success(request, "Assignment removed.") if cr.status == "applied" else \
-        messages.error(request, f"Not removed: {cr.error or cr.status}")
-    return redirect("tutors")
-
-
-@perms.require("cohorts.view")
+@perms.require("audit.view")
 @require_GET
-def cohorts_list(request):
-    return _roster(request, portal_client.cohorts, "console/cohorts.html", "cohorts", "cohorts")
+def audit_log(request):
+    qs, f = _entries(request)
+    page, total = web.page_number(request), qs.count()
+    ok, bad = audit.verify_recent()
+    keep = request.GET.copy()
+    keep.pop("page", None)
+    return render(request, "console/audit.html", {
+        "entries": qs[(page - 1) * 100:page * 100], "f": f, "page": page, "total": total, "has_prev": page > 1, "has_next": page * 100 < total, "keep": keep.urlencode(),
+        "chain_ok": ok, "bad_seq": bad, "nightly": SyncState.objects.filter(system="nightly").first(), "may_export": perms.has_perm(request.person, "audit.export")})
 
 
-@perms.require("events.view")
+@perms.require("audit.export")
 @require_GET
-def events_list(request):
-    audit.record(request.person.email, "events.view", "list", {}, _ip(request))
-    try:
-        events = portal_client.events().get("events", [])
-        offline = False
-    except portal_client.PortalUnavailable:
-        events, offline = [], True
-    return render(request, "console/events.html", {
-        "events": events, "offline": offline,
-        "may_manage": perms.has_perm(request.person, "events.manage"),
-        "may_broadcast": perms.has_perm(request.person, "events.broadcast")})
+def audit_export(request):
+    qs, f = _entries(request)
+    web.log(request, "audit.export", "log", {k: v for k, v in f.items() if v})
+    return web.csv_file("LIL-audit-log", ["Number", "Time (UTC)", "Who", "What", "On", "Details", "Address", "Fingerprint"],
+                        ([e.seq, e.at.isoformat(), e.actor_email, e.action, e.target, json.dumps(e.detail, sort_keys=True) if e.detail else "", e.ip, e.entry_hash] for e in qs[:100_000]))
 
 
-@perms.require("moodle.enrol")
-@require_POST
-def learner_moodle(request, number):
-    """Enrol or unenrol a learner in a Moodle course, applied to Moodle immediately via the pipeline."""
-    action = "unenrol" if request.POST.get("action") == "unenrol" else "enrol"
-    course = (request.POST.get("course") or "").strip()
-    if not course:
-        messages.error(request, "Pick a course.")
-        return redirect("learner_detail", number=number)
-    try:
-        L = portal_client.learner(number)
-    except portal_client.PortalUnavailable:
-        messages.error(request, "The learning-system link is offline; can't resolve the learner right now.")
-        return redirect("learner_detail", number=number)
-    allowed = perms.courses_for(request.person, "moodle.enrol")
-    if not L.get("found") or (allowed is not None and course not in allowed):
-        raise Http404
-    cr = changes.apply_change(request.person.email, "moodle", action, "moodle",
-                              target=f"{number}:{course}",
-                              after={"email": L.get("email"), "course": course}, ip=_ip(request))
-    if cr.status == "applied":
-        messages.success(request, f"{'Enrolled in' if action == 'enrol' else 'Unenrolled from'} {course} on Moodle.")
-    else:
-        messages.error(request, f"Moodle {action} did not complete: {cr.error or cr.status}")
-    return redirect("learner_detail", number=number)
-
-
-# --- Events: manage (create/edit/cancel) and broadcast from the Console (ADR 0004) ---
-EVENT_KINDS = [("class", "Class"), ("clinic", "Help clinic"), ("qa", "Q&A"), ("talk", "Guest talk"), ("other", "Session")]
-EVENT_SCOPES = [("all", "All learners"), ("path", "A path"), ("course", "A course"), ("cohort", "A cohort")]
-
-
-@perms.require("events.manage")
-@require_GET
-def event_form(request, event_id=None):
-    current = {}
-    if event_id:
-        try:
-            for e in portal_client.events().get("events", []):
-                if str(e.get("id")) == str(event_id):
-                    current = e
-                    break
-        except portal_client.PortalUnavailable:
-            messages.error(request, "The learning-system link is offline; can't load the event.")
-            return redirect("events")
-    return _event_page(request, current, event_id)
-
-
-def _event_page(request, current, event_id, status=200):
-    return render(request, "console/event_form.html", status=status, context={
-        "current": current, "event_id": event_id, "kinds": EVENT_KINDS, "scopes": EVENT_SCOPES,
-        "paths": academics.all_paths(), "courses": academics.courses()})
-
-
-@perms.require("events.manage")
-@require_POST
-def event_save(request):
-    after = {
-        "title": (request.POST.get("title") or "").strip(),
-        "kind": request.POST.get("kind", "class"),
-        "summary": request.POST.get("summary", ""),
-        "scope": request.POST.get("scope", "all"),
-        "scope_id": request.POST.get("scope_id", "").strip(),
-        "starts_at": request.POST.get("starts_at", ""),  # HTML datetime-local, naive -> made aware portal-side
-        "duration_minutes": request.POST.get("duration_minutes", "60"),
-        "host_name": request.POST.get("host_name", ""),
-        "join_url": request.POST.get("join_url", ""),
-        "recording_url": request.POST.get("recording_url", ""),
-        "by": request.person.email,
-    }
-    eid = request.POST.get("id")
-    if eid:
-        after["id"] = eid
-    if not after["title"] or not after["starts_at"]:
-        messages.error(request, "Title and start time are required.")
-        return _event_page(request, after, eid, 400)
-    cr = changes.apply_change(request.person.email, "events", "event_save", "portal",
-                              target=after["title"], after=after, ip=_ip(request))
-    if cr.status != "applied":
-        messages.error(request, f"Event not saved: {cr.error or cr.status}")
-        return _event_page(request, after, eid, 400)
-    messages.success(request, "Event saved.")
-    return redirect("events")
-
-
-@perms.require("events.manage")
-@require_POST
-def event_cancel(request, event_id):
-    cr = changes.apply_change(request.person.email, "events", "event_cancel", "portal",
-                              target=str(event_id), after={"id": event_id, "by": request.person.email}, ip=_ip(request))
-    messages.success(request, "Event cancelled.") if cr.status == "applied" else \
-        messages.error(request, f"Not cancelled: {cr.error or cr.status}")
-    return redirect("events")
-
-
-def _going_out(cr):
-    r = cr.after.get("_result") or {}
-    if "recipients" not in r:
-        return "."
-    if not r["recipients"]:
-        return ", but no learner matches this audience yet."
-    if not r.get("queued"):
-        return " earlier today to the same learners, so nobody was emailed again."
-    return f" to {r['queued']} learner{'s' if r['queued'] != 1 else ''}. The emails go out in small groups."
-
-
-@perms.require("events.broadcast")
-@require_POST
-def event_broadcast(request, event_id):
-    cr = changes.apply_change(request.person.email, "events", "event_broadcast", "portal",
-                              target=str(event_id), after={"id": event_id, "by": request.person.email}, ip=_ip(request))
-    messages.success(request, "Invitation sent" + _going_out(cr)) if cr.status == "applied" else \
-        messages.error(request, f"Broadcast failed: {cr.error or cr.status}")
-    return redirect("events")
-
-
-# --- Announcements: draft, list and broadcast from the Console (ADR 0004) ---
-ANN_SCOPES = EVENT_SCOPES  # same scoping as events
-
-
-@perms.require("announcements.view")
-@require_GET
-def announcements_list(request):
-    audit.record(request.person.email, "announcements.view", "list", {}, _ip(request))
-    try:
-        anns = portal_client.announcements().get("announcements", [])
-        offline = False
-    except portal_client.PortalUnavailable:
-        anns, offline = [], True
-    return render(request, "console/announcements.html", {
-        "announcements": anns, "offline": offline,
-        "may_draft": perms.has_perm(request.person, "announcements.draft"),
-        "may_broadcast": perms.has_perm(request.person, "announcements.broadcast")})
-
-
-@perms.require("announcements.draft")
-@require_GET
-def announcement_form(request, ann_id=None):
-    current = {}
-    if ann_id:
-        try:
-            current = next((a for a in portal_client.announcements().get("announcements", []) if str(a.get("id")) == str(ann_id)), {})
-        except portal_client.PortalUnavailable:
-            messages.error(request, "The learning-system link is offline; can't load the draft.")
-            return redirect("announcements")
-        if not current or current.get("status") == "sent":
-            raise Http404
-    return _announcement_page(request, current, ann_id)
-
-
-def _announcement_page(request, current, ann_id, status=200):
-    return render(request, "console/announcement_form.html", status=status, context={"current": current, "ann_id": ann_id,
-        "scopes": ANN_SCOPES, "paths": academics.all_paths(), "courses": academics.courses()})
-
-
-@perms.require("announcements.draft")
-@require_POST
-def announcement_save(request):
-    after = {"title": (request.POST.get("title") or "").strip(), "body": (request.POST.get("body") or "").strip(),
-             "scope": request.POST.get("scope", "all"), "scope_id": request.POST.get("scope_id", "").strip(),
-             "by": request.person.email}
-    if request.POST.get("id"):
-        after["id"] = request.POST.get("id")
-    if not after["title"] or not after["body"]:
-        messages.error(request, "Title and message are required.")
-        return _announcement_page(request, after, after.get("id"), 400)
-    cr = changes.apply_change(request.person.email, "announcements", "announcement_save", "portal",
-                              target=after["title"], after=after, ip=_ip(request))
-    if cr.status != "applied":
-        messages.error(request, f"Not saved: {cr.error or cr.status}")
-        return _announcement_page(request, after, after.get("id"), 400)
-    messages.success(request, "Announcement saved as a draft.")
-    return redirect("announcements")
-
-
-@perms.require("announcements.broadcast")
-@require_POST
-def announcement_broadcast(request, ann_id):
-    cr = changes.apply_change(request.person.email, "announcements", "announcement_broadcast", "portal",
-                              target=str(ann_id), after={"id": ann_id, "by": request.person.email}, ip=_ip(request))
-    messages.success(request, "Announcement sent" + _going_out(cr)) if cr.status == "applied" else \
-        messages.error(request, f"Broadcast failed: {cr.error or cr.status}")
-    return redirect("announcements")
-
-
-# --- Analytics: live aggregates from the learning system (ADR 0004, item 7) ---
-@perms.require("analytics.view")
-@require_GET
-def analytics_view(request):
-    audit.record(request.person.email, "analytics.view", "dashboard", {}, _ip(request))
-    try:
-        data = portal_client.analytics()
-        offline = False
-    except portal_client.PortalUnavailable:
-        data, offline = {}, True
-    courses = data.get("by_course", [])
-    max_enrolled = max((c["enrolled"] for c in courses), default=0) or 1
-    for c in courses:
-        c["pct"] = round(100 * c["enrolled"] / max_enrolled)
-        c["done_pct"] = round(100 * c["complete"] / c["enrolled"]) if c["enrolled"] else 0
-    signups = data.get("signups", [])
-    max_signups = max((s["n"] for s in signups), default=0) or 1
-    for s in signups:
-        s["pct"] = round(100 * s["n"] / max_signups)
-    return render(request, "console/analytics.html", {
-        "offline": offline, "totals": data.get("totals", {}), "courses": courses,
-        "paths": data.get("by_path", []), "cohorts": data.get("cohorts", []), "signups": signups})
-
-
-# --- Console settings: key/value config the CEO controls (ADR 0004) ---
+# ---------- settings ----------
 @perms.require("console.settings.edit")
-@require_GET
-def settings_list(request):
-    audit.record(request.person.email, "console.settings.view", "list", {}, _ip(request))
-    return render(request, "console/settings.html", {
-        "settings": ConsoleSetting.objects.order_by("key")})
-
-
-@perms.require("console.settings.edit")
-@require_POST
-def setting_save(request):
-    key = (request.POST.get("key") or "").strip()
-    value = request.POST.get("value", "")
-    if not key:
-        messages.error(request, "A key is required.")
-        return redirect("settings")
-    obj, created = ConsoleSetting.objects.update_or_create(
-        key=key, defaults={"value": value, "updated_by": request.person.email})
-    audit.record(request.person.email, "console.settings.save", key,
-                 {"created": created}, _ip(request))
-    messages.success(request, f"Setting '{key}' {'added' if created else 'updated'}.")
-    return redirect("settings")
-
-
-@perms.require("console.settings.edit")
-@require_POST
-def setting_delete(request, key):
-    n, _ = ConsoleSetting.objects.filter(key=key).delete()
-    if n:
-        audit.record(request.person.email, "console.settings.delete", key, {}, _ip(request))
-        messages.success(request, f"Setting '{key}' removed.")
-    return redirect("settings")
-
-
-# --- Marking: a tutor reads the work a learner handed in on Moodle, and passes it or asks for more (ADR 0004) ---
-WORK_STATES = [("submitted", "To mark"), ("revise", "More work needed"), ("passed", "Passed")]
-WORK_PAGE = 50
-
-
-@perms.require("learners.view")
-@require_GET
-def grading_queue(request):
-    audit.record(request.person.email, "learners.view", "grading", {}, _ip(request))
-    status = request.GET.get("status", "submitted")
-    status = status if status in dict(WORK_STATES) else "submitted"
-    page = max(1, int(request.GET["page"])) if request.GET.get("page", "").isdigit() and len(request.GET["page"]) < 6 else 1
-    allowed = perms.courses_for(request.person, "learners.view")
-    data, offline = {}, False
-    if allowed is None or allowed:
-        try:
-            data = portal_client.submissions(status=status, courses=",".join(sorted(allowed or [])), limit=WORK_PAGE, offset=(page - 1) * WORK_PAGE)
-        except portal_client.PortalUnavailable:
-            offline = True
-    total = data.get("total", len(data.get("submissions", [])))
-    return render(request, "console/grading.html", {
-        "subs": data.get("submissions", []), "status": status, "states": WORK_STATES, "offline": offline, "total": total,
-        "page": page, "has_prev": page > 1, "has_next": page * WORK_PAGE < total})
-
-
-def _work(request, sub_id, perm):
-    """One piece of work this person may see, or 404. A tutor for one course cannot open another course's work by its number."""
-    try:
-        sub = portal_client.submission(sub_id)
-    except portal_client.PortalRefused as exc:
-        raise Http404 from exc
-    allowed = perms.courses_for(request.person, perm)
-    if allowed is not None and sub.get("course") not in allowed:
-        raise Http404
-    return sub
-
-
-@perms.require("learners.view")
-@require_GET
-def grading_detail(request, sub_id):
-    try:
-        sub = _work(request, sub_id, "learners.view")
-    except portal_client.PortalUnavailable:
-        messages.error(request, "The live link to the learning system is not reachable right now.")
-        return redirect("grading")
-    audit.record(request.person.email, "learners.view", f"work:{sub_id}", {"learner": sub.get("student_number")}, _ip(request))
-    return _work_page(request, sub)
-
-
-def _work_page(request, sub, typed="", status=200):
-    may = perms.courses_for(request.person, "learners.edit") if perms.has_perm(request.person, "learners.edit") else set()
-    return render(request, "console/grading_detail.html", status=status, context={
-        "s": sub, "typed": typed, "may_grade": sub.get("status") == "submitted" and (may is None or sub.get("course") in may)})
-
-
-@perms.require("learners.view")
-@require_GET
-def grading_file(request, sub_id, file_id):
-    """A learner's file, always as a download: it is never shown inside the Console."""
-    try:
-        sub = _work(request, sub_id, "learners.view")
-        f = next((f for f in sub.get("files", []) if f.get("id") == file_id), None)
-        if not f:
-            raise Http404
-        data = portal_client.submission_file(sub_id, file_id)
-    except portal_client.PortalUnavailable as exc:
-        messages.error(request, f"The file could not be fetched: {exc}")
-        return redirect("grading_detail", sub_id=sub_id)
-    audit.record(request.person.email, "learners.work_file", f"work:{sub_id}", {"file": f["name"]}, _ip(request))
-    resp = FileResponse(io.BytesIO(data), as_attachment=True, filename=f["name"], content_type="application/octet-stream")
-    resp["Content-Security-Policy"] = "default-src 'none'; sandbox"
-    return resp
-
-
-@perms.require("learners.edit")
-@require_POST
-def grade_submission(request, sub_id):
-    result, notes = request.POST.get("result"), (request.POST.get("notes") or "").strip()
-    try:
-        sub = _work(request, sub_id, "learners.edit")
-    except portal_client.PortalUnavailable:
-        messages.error(request, "The live link to the learning system is not reachable right now. Nothing was marked.")
-        return redirect("grading")
-    if result not in ("passed", "revise") or (result == "revise" and not notes):
-        messages.error(request, "Write what the learner should improve, so they know what to do next." if result == "revise"
-                       else "Choose Pass or Ask for more work.")
-        return _work_page(request, sub, notes, 400)
-    cr = changes.apply_change(request.person.email, "learners", "submission_grade", "portal", target=str(sub_id),
-                              after={"id": sub_id, "result": result, "notes": notes, "by": request.person.email}, ip=_ip(request))
-    if cr.status != "applied":
-        messages.error(request, f"Not marked: {cr.error or cr.status}")
-        return _work_page(request, sub, notes, 409)
-    messages.success(request, "Passed. The learner gets an email." if result == "passed" else "Sent back with your feedback. The learner gets an email.")
-    return redirect("grading")
+def settings_page(request):
+    values, wrong = {o.key: options.get(o.key) for o in options.OPTIONS}, []
+    if request.method == "POST":
+        typed = {o.key: web.field(request, o.key, 254) for o in options.OPTIONS}
+        wrong = [w for o in options.OPTIONS if (w := options.problem(o, typed[o.key]))]
+        changed = {k: v for k, v in typed.items() if v != values[k]}
+        if not wrong:
+            for k, v in changed.items():
+                ConsoleSetting.objects.update_or_create(key=k, defaults={"value": v, "updated_by": request.person.email})
+            if changed:
+                web.log(request, "console.settings.save", ", ".join(changed), changed)
+            messages.success(request, "Settings saved." if changed else "Nothing was different.")
+            return redirect("settings")
+        values = typed
+        for w in wrong:
+            messages.error(request, w)
+    return render(request, "console/settings.html", {"options": [(o, values[o.key]) for o in options.OPTIONS]}, status=400 if wrong else 200)

@@ -1,7 +1,6 @@
 """Cloudflare Access adapter: keep the Console's allow-list in step with its people.
 
-Inviting someone in the Console adds their email to the Access policy; removing or suspending them
-takes it off. Needs a scoped API token (Account · Access: Apps and Policies · Edit) in CF_API_TOKEN.
+access.sync calls `reconcile` after every change to people and every minute. Needs a scoped API token (Account · Access: Apps and Policies · Edit) in CF_API_TOKEN.
 """
 from __future__ import annotations
 
@@ -21,7 +20,7 @@ class CloudflareAccessAdapter(Adapter):
         req = urllib.request.Request(url, data=data, method=method, headers={
             "Authorization": f"Bearer {self.config['token']}", "Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=15) as r:
+            with urllib.request.urlopen(req, timeout=8) as r:
                 payload = json.loads(r.read())
         except urllib.error.HTTPError as e:
             raise AdapterError(f"cloudflare {method} {path}: {e.code} {e.read().decode()[:200]}")
@@ -35,28 +34,20 @@ class CloudflareAccessAdapter(Adapter):
         c = self.config
         return f"/accounts/{c['account_id']}/access/apps/{c['app_id']}/policies/{c['policy_id']}"
 
-    def _emails(self):
+    def reconcile(self, wanted: set[str]) -> tuple[set[str], set[str]]:
+        """Make the allow-list hold exactly these addresses. Returns (added, taken off). Rules that are not an address stay."""
+        wanted = {e.lower() for e in wanted}
+        if not wanted:
+            raise AdapterError("refused to empty the allow-list")
         pol = self._req("GET", self._policy_path())
-        return pol, [i["email"]["email"].lower() for i in pol.get("include", []) if i.get("email")]
-
-    def _write(self, pol, emails):
-        self._req("PUT", self._policy_path(), {
-            "name": pol.get("name", "LIL Console — admin allow-list"),
-            "decision": "allow", "precedence": pol.get("precedence", 1),
-            "include": [{"email": {"email": e}} for e in sorted(set(emails))],
-            "require": pol.get("require", []), "exclude": pol.get("exclude", [])})
-
-    # handlers (ChangeRecord.action) ----------------------------------------
-    def _access_add(self, change):
-        email = change.after["email"].lower()
-        pol, emails = self._emails()
-        if email not in emails:
-            self._write(pol, emails + [email])
-        return {"allowed": email}
-
-    def _access_remove(self, change):
-        email = (change.after.get("email") or change.before.get("email", "")).lower()
-        pol, emails = self._emails()
-        if email in emails:
-            self._write(pol, [e for e in emails if e != email])
-        return {"removed": email}
+        have = {i["email"]["email"].lower() for i in pol.get("include", []) if i.get("email")}
+        if have == wanted:
+            return set(), set()
+        other = [i for i in pol.get("include", []) if not i.get("email")]
+        body = {"name": pol.get("name", "LIL Console allow-list"), "decision": pol.get("decision", "allow"), "precedence": pol.get("precedence", 1),
+                "include": other + [{"email": {"email": e}} for e in sorted(wanted)],
+                "require": pol.get("require", []), "exclude": pol.get("exclude", [])}
+        if pol.get("session_duration"):
+            body["session_duration"] = pol["session_duration"]
+        self._req("PUT", self._policy_path(), body)
+        return wanted - have, have - wanted

@@ -40,6 +40,7 @@ urlpatterns = [
     path("internal/console/overview", console_api.overview, name="console_api_overview"),
     path("internal/console/analytics", console_api.analytics, name="console_api_analytics"),
     path("internal/console/totals", console_api.totals, name="console_api_totals"),
+    path("internal/console/titles", console_api.titles, name="console_api_titles"),
     path("internal/console/cohort", console_api.cohort, name="console_api_cohort"),
     path("internal/console/cohort/save", console_api.cohort_save, name="console_api_cohort_save"),
     path("internal/console/cohort/members", console_api.cohort_members, name="console_api_cohort_members"),
