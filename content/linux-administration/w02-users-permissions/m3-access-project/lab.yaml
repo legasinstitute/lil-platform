@@ -1,17 +1,20 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts 1 and 2: the plan as a table, then one role built by hand and tested. Practice round 1."}
+  - {en: "Part 3: the plan as files, and apply-access.sh, which compares and repairs."}
+  - {en: "Part 4: every field of the plan as a test, also the dashes. Practice round 2."}
+  - {en: "Parts 5 and 6: find and undo changes made by hand; write the policy; handle a leaver."}
+  - {en: "Part 7: plan, build, test and document the stock department alone. Commit and push."}
 seed_rules: []
 expected:
-  - "Roles mapped to groups; accounts created; per-role permissions set"
-  - "Least-privilege sudo per role"
-  - "Access policy and leaver process documented"
-  - "Audit confirms no account exceeds its role; setup committed"
+  - "the plan: roles, folders and reasons in tables, and only the tables were changed for the stock department"
+  - "apply-access.sh reports differences without changing anything, repairs with --yes, and finds nothing on the next run"
+  - "tests for every right and every refusal, all as expected, and one deliberate mistake that was found"
+  - "ACCESS.md is written from the tables, and the question about the nightly jobs is answered"
+  - "everything in Git, in at least two commits with sensible messages"
 rubric:
-  - {criterion: "Roles mapped to groups; accounts created; per-role permissions set", weight: 25}
-  - {criterion: "Least-privilege sudo per role", weight: 25}
-  - {criterion: "Access policy and leaver process documented", weight: 25}
-  - {criterion: "Audit confirms no account exceeds its role; setup committed", weight: 25}
+  - {criterion: "the plan: roles, folders and reasons in tables, and only the tables were changed for the stock department", weight: 20}
+  - {criterion: "apply-access.sh reports differences without changing anything, repairs with --yes, and finds nothing on the next run", weight: 25}
+  - {criterion: "tests for every right and every refusal, all as expected, and one deliberate mistake that was found", weight: 25}
+  - {criterion: "ACCESS.md is written from the tables, and the question about the nightly jobs is answered", weight: 20}
+  - {criterion: "everything in Git, in at least two commits with sensible messages", weight: 10}

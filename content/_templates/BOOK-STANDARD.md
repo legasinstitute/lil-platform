@@ -2,6 +2,8 @@
 
 Owner's decision, 31 December 2026: **a learner with only the book must be able to master the whole course**, from absolute beginner to advanced, without a tutor, a video or the internet at their side. Tutors teach from the same book. A lesson that only says what to do is not finished.
 
+This holds for **every learning resource of every course**: books, tasks, projects, project kits, setup lessons, slides, explainers and tutor guides. No short versions.
+
 Model chapter: `content/linux-administration/w01-the-system`.
 
 ## Every lesson

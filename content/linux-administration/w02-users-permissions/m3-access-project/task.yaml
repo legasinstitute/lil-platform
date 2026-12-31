@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Set up secure access on a KFL server for a team: map roles to groups, create accounts, set
-    correct per-role permissions on shared resources, configure least-privilege sudo, document
-    the access policy and leaver process, and audit that no account exceeds its role.
+    Plan, build, test, watch and document the access of a real team on one server: roles as groups, folders for each role, a reader who cannot change anything, one narrow administrator right, and a program that notices every change made by hand.
 deliverable:
   en: >-
-    A committed secure multi-user access setup with role-based groups, least-privilege sudo, a
-    documented access policy and a verification audit. Portfolio piece #6.
+    A Git repository with the plan, apply-access.sh, test-access.sh and its tests, policy.sh, ACCESS.md and README.md, including the stock department built alone. Portfolio piece 6.
 questions:
-  - id: roles
-    prompt: {en: "Why map roles to groups and permissions?"}
-    guidance: {en: "So access reflects what each role needs and is managed consistently; role-based access is auditable and scales as people join and leave."}
-  - id: document
-    prompt: {en: "Why document the access policy?"}
-    guidance: {en: "So access is deliberate and auditable — anyone can see who can do what and why — rather than an undocumented tangle that hides over-privilege."}
-  - id: lifecycle
-    prompt: {en: "Why handle the leaver process?"}
-    guidance: {en: "Orphaned active accounts are a common security hole; disabling access when someone leaves closes a frequent breach vector."}
+  - id: dashes
+    prompt: {en: "Which dash in your table was the most important, and which test proves it?"}
+    guidance: {en: "Names a forbidden access with a reason about people or data, and quotes the test line."}
+  - id: moved
+    prompt: {en: "Sahr changed departments. What did he lose, and how do you know?"}
+    guidance: {en: "Projects and the right to restart cron; shown by the differences and by tests with no."}
+  - id: monday
+    prompt: {en: "The program reports a difference on Monday morning. What do you do before you repair it?"}
+    guidance: {en: "Find out who changed it and why; change the plan if there is a good reason."}
 rubric:
   en:
-    - "Roles mapped to groups; accounts created; per-role permissions set"
-    - "Least-privilege sudo per role"
-    - "Access policy and leaver process documented"
-    - "Audit confirms no account exceeds its role; setup committed"
+    - "the plan: roles, folders and reasons in tables, and only the tables were changed for the stock department"
+    - "apply-access.sh reports differences without changing anything, repairs with --yes, and finds nothing on the next run"
+    - "tests for every right and every refusal, all as expected, and one deliberate mistake that was found"
+    - "ACCESS.md is written from the tables, and the question about the nightly jobs is answered"
+    - "everything in Git, in at least two commits with sensible messages"
 licence: CC-BY-SA-4.0

@@ -1,17 +1,20 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts A and B: read the account files, create a person in two ways, force a new password. Practice rounds 1 and 2."}
+  - {en: "Part C: groups, the missing -a, and why a new group needs a new sign-in. Practice round 3."}
+  - {en: "Part D: close an account so that no key opens it, and find what is left behind. Practice round 4."}
+  - {en: "Parts E to H: narrow sudo rules, rules that give everything away, faulty rules repaired, an account for a program. Practice round 5."}
+  - {en: "Parts I to L: build new-person.sh, leaver.sh and who-is-who.sh, test them, commit and push."}
 seed_rules: []
 expected:
-  - "Users and groups managed; group used for shared access"
-  - "sudo configured for specific privileges, not full root"
-  - "Least privilege applied to accounts and grants"
-  - "Service account created; access decisions committed"
+  - "new-person.sh checks everything first, creates the account by role, and never shows a password"
+  - "leaver.sh shows its plan, closes the account for passwords and keys, and archives the home folder"
+  - "who-is-who.sh prints one correct line for each person, written by the learner"
+  - "one narrow sudo rule, with proof of what it allows and of what it refuses"
+  - "README written, everything in Git, no password and no key in the repository"
 rubric:
-  - {criterion: "Users and groups managed; group used for shared access", weight: 25}
-  - {criterion: "sudo configured for specific privileges, not full root", weight: 25}
-  - {criterion: "Least privilege applied to accounts and grants", weight: 25}
-  - {criterion: "Service account created; access decisions committed", weight: 25}
+  - {criterion: "new-person.sh checks everything first, creates the account by role, and never shows a password", weight: 25}
+  - {criterion: "leaver.sh shows its plan, closes the account for passwords and keys, and archives the home folder", weight: 30}
+  - {criterion: "who-is-who.sh prints one correct line for each person, written by the learner", weight: 20}
+  - {criterion: "one narrow sudo rule, with proof of what it allows and of what it refuses", weight: 15}
+  - {criterion: "README written, everything in Git, no password and no key in the repository", weight: 10}

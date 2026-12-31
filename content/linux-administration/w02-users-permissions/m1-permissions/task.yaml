@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Demonstrate command of Linux permissions: read permissions and ownership and explain every
-    field, set them correctly with chmod (numeric and symbolic) and chown, and identify and fix
-    an insecure permission — with a note explaining the model.
+    Answer two questions about any file on any server: who can open it, and why can this person not? Build one tool that explains, one that searches for danger, and set up three folders by rules that you can defend.
 deliverable:
   en: >-
-    A committed demonstration of reading, setting and securing file permissions and ownership,
-    with an insecure permission found and fixed. Portfolio piece #4.
+    A Git repository with who-can.sh, perm-audit.sh, known-setuid.txt, RULES.md with six test results, and README.md. Portfolio piece 4.
 questions:
-  - id: model
-    prompt: {en: "What is the user/group/other, read/write/execute model?"}
-    guidance: {en: "Each file has an owner, a group and permission bits for user/group/other controlling read, write and execute — the basis of Linux access control."}
-  - id: direxec
-    prompt: {en: "What does execute mean on a directory?"}
-    guidance: {en: "It means you can enter/traverse it; read lists its contents — so a directory needs execute to be useful, a subtlety that confuses beginners."}
-  - id: insecure
-    prompt: {en: "Give an insecure permission and why it's dangerous."}
-    guidance: {en: "A world-readable private key or world-writable config — others can steal the key or tamper with the config, a classic local vulnerability."}
+  - id: door
+    prompt: {en: "Show one run of who-can.sh that ends at a closed folder. Which right was missing, and why did the file's own mode not help?"}
+    guidance: {en: "Quotes their own output. x is needed on every folder of the path; the file is never reached."}
+  - id: delete
+    prompt: {en: "Somebody deleted a file that was read-only for them. How is that possible, and how do you prevent it?"}
+    guidance: {en: "Deleting changes the folder. Take w on the folder away, or set the sticky bit."}
+  - id: dropbox
+    prompt: {en: "Which mode did you choose for dropbox, and what would go wrong with 777?"}
+    guidance: {en: "1777. With 777 anybody could delete or replace the files of others."}
 rubric:
   en:
-    - "Permissions and ownership read and every field explained"
-    - "Permissions set with chmod (numeric + symbolic); ownership with chown"
-    - "An insecure permission identified and fixed"
-    - "Model and fixes note committed"
+    - "who-can.sh names the closed folder on a path, or says exactly what the person may do"
+    - "perm-audit.sh finds all five kinds of danger, and finds nothing after the repair"
+    - "RULES.md gives owner, group, mode and reason for three folders"
+    - "six tests with results: one that must work and one that must fail for each folder"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0
