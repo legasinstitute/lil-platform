@@ -1,17 +1,20 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: read the state of services and their unit files. Practice round 1."}
+  - {en: "Part B: write a service, prove with a real restart that it comes back. Practice round 2."}
+  - {en: "Part C: the journal: by unit, time, level and start. Practice round 3."}
+  - {en: "Part D: five services that do not start: read, understand, repair."}
+  - {en: "Parts E to J: drop-ins, order and need; build svc-doctor.sh, svc-check.sh and boot-report.sh, commit and push."}
 seed_rules: []
 expected:
-  - "systemctl used to start/stop/restart/enable and check services"
-  - "Status and logs read (systemctl status, journalctl -u)"
-  - "A failed service diagnosed and fixed via status+journal"
-  - "Note committed"
+  - "svc-doctor.sh explains a healthy, a forgotten and two broken services in plain words"
+  - "svc-check.sh compares all services with services.txt, and everything is as planned after a real restart"
+  - "boot-report.sh tells an orderly restart from a power cut, written by the learner"
+  - "FAULTS.md explains five faults in the learner's own words"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "systemctl used to start/stop/restart/enable and check services", weight: 25}
-  - {criterion: "Status and logs read (systemctl status, journalctl -u)", weight: 25}
-  - {criterion: "A failed service diagnosed and fixed via status+journal", weight: 25}
-  - {criterion: "Note committed", weight: 25}
+  - {criterion: "svc-doctor.sh explains a healthy, a forgotten and two broken services in plain words", weight: 30}
+  - {criterion: "svc-check.sh compares all services with services.txt, and everything is as planned after a real restart", weight: 25}
+  - {criterion: "boot-report.sh tells an orderly restart from a power cut, written by the learner", weight: 20}
+  - {criterion: "FAULTS.md explains five faults in the learner's own words", weight: 15}
+  - {criterion: "README written and everything in Git", weight: 10}

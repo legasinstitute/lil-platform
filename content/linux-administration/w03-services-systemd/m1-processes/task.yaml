@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Demonstrate process management: inspect running processes (owners, states, resource use),
-    control a process with the right signal (TERM/KILL/HUP), and diagnose and resolve a resource
-    problem (CPU or memory hog) — with an explanatory note.
+    Find out why a server is slow, full or stuck, and stop programs without losing their work: three tools and one incident report.
 deliverable:
   en: >-
-    A committed demonstration of inspecting, signalling and diagnosing processes, including
-    resolving a resource hog. Portfolio piece #7.
+    A Git repository with procwatch.sh, stop-nicely.sh, who-eats.sh, the practice programs, INCIDENT.md and README.md. Portfolio piece 7.
 questions:
-  - id: signals
-    prompt: {en: "When do you use TERM vs KILL?"}
-    guidance: {en: "TERM asks the process to shut down cleanly (try first); KILL forces it when it ignores TERM but gives no chance to clean up — a last resort."}
-  - id: diagnose
-    prompt: {en: "How do you find what's slowing a server?"}
-    guidance: {en: "Inspect processes by CPU/memory (top/htop) to find the hog, then decide whether to signal, restart or investigate it."}
-  - id: zombie
-    prompt: {en: "What is a zombie process?"}
-    guidance: {en: "A finished child not yet reaped by its parent; it holds a PID but no resources and is usually harmless unless they accumulate."}
+  - id: sales
+    prompt: {en: "Show the difference between TERM and KILL with the till. What was lost, and why?"}
+    guidance: {en: "Own output of both runs. The total is only in memory; KILL gives no chance to save."}
+  - id: average
+    prompt: {en: "ps shows 2 percent and top shows 98 for the same process. Explain."}
+    guidance: {en: "ps gives the average since the start, top the present."}
+  - id: status
+    prompt: {en: "A program ended with 137. What do you check first?"}
+    guidance: {en: "128+9; the kernel's log for out of memory; then who might have typed kill -9."}
 rubric:
   en:
-    - "Processes inspected (owners/states/resource use)"
-    - "Correct signal used to control a process"
-    - "A resource hog diagnosed and resolved"
-    - "Note on processes/signals/diagnosis committed"
+    - "procwatch.sh finds a hungry program, zombies with their parent, and a deleted file that is still open"
+    - "stop-nicely.sh asks, waits, and uses force only with --force; a program with unsaved work loses nothing"
+    - "who-eats.sh adds up memory by program and by person, written by the learner"
+    - "INCIDENT.md leads from the first sign to the cause and to prevention"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0

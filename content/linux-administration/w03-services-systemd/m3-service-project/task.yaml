@@ -1,28 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Run an application as a robust systemd service: write a unit (correct ExecStart, least-
-    privilege user, dependencies), make it resilient (Restart=on-failure, journal logging),
-    enable it at boot, verify it survives a crash and a reboot, and add hardening and a resource
-    limit.
+    Put a program into production as it is done in a company: a service that starts and recovers by itself, runs in a locked room, keeps its data, is tested, and can be updated and rolled back without fear.
 deliverable:
   en: >-
-    A committed systemd unit running an app resiliently (auto-restart, journal logging, least-
-    privilege, boot-start, hardening) verified against a crash and a reboot. Portfolio piece #9.
+    A Git repository with the program, the unit files, settings, test-service.sh, deploy.sh, the price board with its tests, RUNBOOK.md and README.md. Portfolio piece 9.
 questions:
-  - id: restart
-    prompt: {en: "Why set Restart=on-failure?"}
-    guidance: {en: "So systemd automatically revives the service if it crashes, turning a fragile manual program into a self-healing supervised service."}
-  - id: user
-    prompt: {en: "Why run a service as a least-privilege user, not root?"}
-    guidance: {en: "To limit damage if the service is compromised or buggy; a root service can harm the whole system, a scoped user can't."}
-  - id: verify
-    prompt: {en: "Why verify against a crash and a reboot?"}
-    guidance: {en: "Robustness is only proven by testing it — that systemd actually restarts the service and that it comes back after a reboot (enabled), not assumed."}
+  - id: door
+    prompt: {en: "Which hardening line did you test by closing it too tightly, and what did the program say?"}
+    guidance: {en: "Quotes the message and links it to the line."}
+  - id: back
+    prompt: {en: "Show the deployment of a faulty version. How long were the shops without service, and how was the fault found?"}
+    guidance: {en: "Own output with the time; found by the health question, not by systemctl."}
+  - id: wants
+    prompt: {en: "Why does the board use Wants and not Requires?"}
+    guidance: {en: "It must go on with the old numbers when the stock service is down."}
 rubric:
   en:
-    - "systemd unit written (ExecStart, least-privilege user, dependencies)"
-    - "Resilient: Restart=on-failure, journal logging"
-    - "Enabled at boot; survives crash (auto-restart) and reboot (verified)"
-    - "Hardening directive and resource limit added; unit committed"
+    - "the unit file: own user, settings and data in the right places, recovery, limits, every hardening line explained or justified"
+    - "test-service.sh proves the promises, also after a crash and after a real restart"
+    - "deploy.sh installs a good version, and brings the old one back by itself after a faulty one"
+    - "the price board, built alone, goes on when the stock service is down, and its tests pass"
+    - "RUNBOOK.md helps a colleague at night; everything in Git"
 licence: CC-BY-SA-4.0

@@ -1,17 +1,20 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts 1 and 2: understand the program with six questions, then the smallest service. Practice round 1."}
+  - {en: "Part 3: its own user, settings and data folder. Practice round 2."}
+  - {en: "Parts 4 and 5: recover from a crash; lock the room and measure it; set limits."}
+  - {en: "Parts 6 and 7: prove every promise with tests, also after a restart; deploy versions with an automatic way back. Practice round 3."}
+  - {en: "Part 8: plan, build and test the price board alone. Write the night card, commit and push."}
 seed_rules: []
 expected:
-  - "systemd unit written (ExecStart, least-privilege user, dependencies)"
-  - "Resilient: Restart=on-failure, journal logging"
-  - "Enabled at boot; survives crash (auto-restart) and reboot (verified)"
-  - "Hardening directive and resource limit added; unit committed"
+  - "the unit file: own user, settings and data in the right places, recovery, limits, every hardening line explained or justified"
+  - "test-service.sh proves the promises, also after a crash and after a real restart"
+  - "deploy.sh installs a good version, and brings the old one back by itself after a faulty one"
+  - "the price board, built alone, goes on when the stock service is down, and its tests pass"
+  - "RUNBOOK.md helps a colleague at night; everything in Git"
 rubric:
-  - {criterion: "systemd unit written (ExecStart, least-privilege user, dependencies)", weight: 25}
-  - {criterion: "Resilient: Restart=on-failure, journal logging", weight: 25}
-  - {criterion: "Enabled at boot; survives crash (auto-restart) and reboot (verified)", weight: 25}
-  - {criterion: "Hardening directive and resource limit added; unit committed", weight: 25}
+  - {criterion: "the unit file: own user, settings and data in the right places, recovery, limits, every hardening line explained or justified", weight: 25}
+  - {criterion: "test-service.sh proves the promises, also after a crash and after a real restart", weight: 25}
+  - {criterion: "deploy.sh installs a good version, and brings the old one back by itself after a faulty one", weight: 20}
+  - {criterion: "the price board, built alone, goes on when the stock service is down, and its tests pass", weight: 20}
+  - {criterion: "RUNBOOK.md helps a colleague at night; everything in Git", weight: 10}

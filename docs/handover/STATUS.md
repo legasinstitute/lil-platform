@@ -79,7 +79,7 @@ All 29 courses are complete and open in Moodle, signed off by the owner on 26 De
 | Rebuilt to the new standard (about 1,500 words a lesson, tested programs) | Networking |
 | Complete, but the owner calls them too thin (about 300 to 700 words a lesson, Digital Essentials about 1,000) | the other 28 |
 
-**New standard since 31 December 2026:** every lesson must meet `content/_templates/BOOK-STANDARD.md`. So far Linux parts 1 and 2 (6 lessons) do. Next: `content/linux-administration/w03-services-systemd`. Networking is deeper than the rest but does not meet it yet. `python3 tools/book_check.py` prints the count for each course.
+**New standard since 31 December 2026:** every lesson must meet `content/_templates/BOOK-STANDARD.md`. So far Linux parts 1 to 3 (9 lessons) do. Next: `content/linux-administration/w04-packages`. Networking is deeper than the rest but does not meet it yet. `python3 tools/book_check.py` prints the count for each course.
 
 Placeholders found: none in the seven courses that were searched for them. Programs in lessons are tested by machine only for Networking. The tool versions in `labkits/tools.yaml` were not install-tested. About 90 source sites refuse automatic checks, so nobody has confirmed those links.
 

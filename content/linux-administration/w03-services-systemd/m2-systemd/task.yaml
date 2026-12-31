@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Demonstrate systemd service management: start/stop/restart/enable services with systemctl,
-    read status and logs (systemctl status, journalctl -u), and diagnose and fix a failed
-    service using the status+journal workflow — with an explanatory note.
+    Make sure that every service runs, comes back after a restart, and can be repaired in minutes: a doctor for one service, a check against a plan, and a report about the last start.
 deliverable:
   en: >-
-    A committed demonstration of managing services with systemd and fixing a failed service via
-    the status+journal workflow. Portfolio piece #8.
+    A Git repository with svc-doctor.sh, svc-check.sh, services.txt, boot-report.sh, two complete services, FAULTS.md and README.md. Portfolio piece 8.
 questions:
-  - id: systemd
-    prompt: {en: "What is systemd and why must an admin know it?"}
-    guidance: {en: "The init system and service manager on modern Linux — it runs, supervises (auto-restarts) and logs every service, so all service management goes through it."}
-  - id: workflow
-    prompt: {en: "What's the first workflow when a service misbehaves?"}
-    guidance: {en: "systemctl status then journalctl -u for that service — status shows state, the journal shows the error — which diagnoses most service problems."}
-  - id: enable
-    prompt: {en: "What's the difference between start and enable?"}
-    guidance: {en: "start runs it now; enable makes it start at boot — so a service can be running now yet not survive a reboot unless enabled."}
+  - id: switches
+    prompt: {en: "Which services on your machine were active but disabled, and what would have happened?"}
+    guidance: {en: "Uses own output; they would be missing after the next restart."}
+  - id: healthy
+    prompt: {en: "Give an example of a service that was active and still not healthy. How did you notice?"}
+    guidance: {en: "The heartbeat with a wrong interval, or an own example; seen in the journal or by a health question."}
+  - id: fault
+    prompt: {en: "Choose one of the five faults. Which line in the log led you to the cause?"}
+    guidance: {en: "Quotes the line and explains the number or the message."}
 rubric:
   en:
-    - "systemctl used to start/stop/restart/enable and check services"
-    - "Status and logs read (systemctl status, journalctl -u)"
-    - "A failed service diagnosed and fixed via status+journal"
-    - "Note committed"
+    - "svc-doctor.sh explains a healthy, a forgotten and two broken services in plain words"
+    - "svc-check.sh compares all services with services.txt, and everything is as planned after a real restart"
+    - "boot-report.sh tells an orderly restart from a power cut, written by the learner"
+    - "FAULTS.md explains five faults in the learner's own words"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0
