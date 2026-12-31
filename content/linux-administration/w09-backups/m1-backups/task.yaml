@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Design and implement a real backup strategy for KFL data following the 3-2-1 rule, with
-    automated backups of the right data (proper database dump, configs, app data), and prove it
-    works by restoring from the backup and verifying the data is intact.
+    Make backups that you can rely on: database, files and settings in two stores, one of which cannot be emptied from the server. Play the attacker, then turn the vault back. Prove four ways of bringing data back, with times, and plan the backup of a school without internet.
 deliverable:
   en: >-
-    A committed backup setup (3-2-1, automated, correct data) with a restore-verification report
-    proving the backups actually restore. Portfolio piece #25.
+    A Git repository with kfl-backup, restore-exam.sh, turn-back.sh, days.sh, own-files.sh, PLAN.md, ATTACK.md and README.md. Portfolio piece 25.
 questions:
-  - id: rule321
-    prompt: {en: "What is the 3-2-1 rule and why?"}
-    guidance: {en: "At least 3 copies, on 2 media, 1 off-site — so no single failure (disk/machine/site/ransomware) loses everything."}
-  - id: testrestore
-    prompt: {en: "Why is testing the restore non-negotiable?"}
-    guidance: {en: "Untested backups are often corrupt, incomplete or un-restorable — and fail exactly when needed; restoring proves the backup is actually usable."}
-  - id: dump
-    prompt: {en: "Why not just copy a live database's files?"}
-    guidance: {en: "They're inconsistent mid-write; a proper dump or snapshot captures a consistent state that can actually be restored."}
+  - id: copy
+    prompt: {en: "Two files were copied without an error, and the backup is wrong. How can that be?"}
+    guidance: {en: "Time passed between the two; ask the database, or take a snapshot."}
+  - id: vault
+    prompt: {en: "What did the burglar delete in the vault, and why was it still there?"}
+    guidance: {en: "Only the entry; append-only keeps the pieces."}
+  - id: table
+    prompt: {en: "Why do you bring back a table and not the whole database?"}
+    guidance: {en: "Everything newer than the backup would be lost."}
 rubric:
   en:
-    - "Backup strategy follows 3-2-1"
-    - "Automated backups of the right data (proper DB dump, configs, app data)"
-    - "Restore performed and data verified intact"
-    - "Backup setup and restore-verification report committed"
+    - "kfl-backup saves into both stores, goes on if one fails, and tells the truth in its status"
+    - "After the attack all backups are brought back from the vault, shown"
+    - "restore-exam.sh: one file, one table, the database, everything, with times, from both stores"
+    - "PLAN.md: 3-2-1-1-0 without internet, with a calculation, and sentences for the secretary"
+    - "Passphrase and key are not in Git, README written"
 licence: CC-BY-SA-4.0

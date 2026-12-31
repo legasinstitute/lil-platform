@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "Google SRE — Disaster recovery", url: "https://sre.google/", note: "DR planning."}
-  - {title: "CISA — Business continuity", url: "https://www.cisa.gov/", note: "Recovery planning."}
-  - {title: "restic/borg + reproducible builds", url: "https://restic.net/", note: "Recovery tooling."}
+  - {title: "PostgreSQL: continuous archiving and point-in-time recovery", url: "https://www.postgresql.org/docs/16/continuous-archiving.html", note: "Base backup and WAL."}
+  - {title: "PostgreSQL: high availability", url: "https://www.postgresql.org/docs/16/high-availability.html", note: "Standby servers."}
+  - {title: "NIST SP 800-34: contingency planning guide", url: "https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final", note: "Plans, exercises, recovery objectives."}
