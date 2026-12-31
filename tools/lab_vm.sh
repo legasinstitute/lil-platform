@@ -4,7 +4,7 @@
 # Usage (root): tools/lab_vm.sh image | up | down     Needs: qemu-system-x86, qemu-utils, debootstrap, e2fsprogs
 # Two consoles: /run/lil-vm/shell.sock is a terminal where ama is signed in, /run/lil-vm/boot.log shows the kernel.
 set -euo pipefail
-BASE=${LAB_BASE:-/srv/lab}; DISK=${LAB_DISK:-/srv/lab-vm}; RUN=/run/lil-vm
+BASE=${LAB_BASE:-/srv/lab}; DISK=${LAB_DISK:-/srv/lab-vm}; RUN=${LAB_VM_RUN:-/run/lil-vm}
 case "${1:-}" in
   image)
     [ -d "$BASE/etc" ] || { echo "Build $BASE first: tools/lab_machine.sh up" >&2; exit 2; }
@@ -14,6 +14,14 @@ case "${1:-}" in
       chroot "$T" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends linux-image-virtual initramfs-tools > /tmp/lil-vm-kernel.log
       umount "$T/proc"
     fi
+    # Like a server that was installed from the first Ubuntu 24.04 disc: the usual tools, and updates waiting to be installed.
+    mount --bind /proc "$T/proc"
+    chroot "$T" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ubuntu-minimal apt-utils gnupg \
+      unattended-upgrades needrestart ufw wget software-properties-common bc zstd >> /tmp/lil-vm-kernel.log
+    umount "$T/proc"; rm -f "$T/etc/apt/sources.list" "$T"/var/lib/apt/lists/*Packages* "$T"/var/lib/apt/lists/*InRelease
+    printf 'Types: deb\nURIs: %s\nSuites: %s\nComponents: main universe\nSigned-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg\n\n' \
+      http://archive.ubuntu.com/ubuntu/ "noble noble-updates noble-backports" http://security.ubuntu.com/ubuntu/ noble-security > "$T/etc/apt/sources.list.d/ubuntu.sources"
+    sed -i 's/^MODULES=.*/MODULES=dep/; s/^update_initramfs=.*/update_initramfs=no/' "$T/etc/initramfs-tools/initramfs.conf" "$T/etc/initramfs-tools/update-initramfs.conf"   # the kernel is given from outside; this saves ten minutes for each update
     chroot "$T" sh -c "id ama > /dev/null 2>&1 || useradd -m -s /bin/bash -c 'Ama Kamara' -G sudo,adm ama
       grep -q '^ama ' /etc/sudoers || echo 'ama ALL=(ALL) NOPASSWD:ALL' >> /etc/sudoers"
     echo 'LANG=C.UTF-8' > "$T/etc/default/locale"

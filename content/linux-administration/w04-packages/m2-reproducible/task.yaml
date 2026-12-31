@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Make a system's software setup reproducible: script the installation and configuration
-    (idempotent where possible), prove it rebuilds an identical system on a fresh machine, and
-    document a manifest of what's installed and why.
+    Make a server from a folder: a described setup that can run again and again, shows beforehand what it would change, and is proven on an empty machine. Then build a second role alone.
 deliverable:
   en: >-
-    A committed, reproducible software-setup script with a documented manifest, proven to
-    rebuild an identical system. Portfolio piece #11.
+    A Git repository with inventory.sh, lib.sh, setup.sh, packages.txt, files/, playbook.yml, role-training/ and README.md. Portfolio piece 11.
 questions:
-  - id: snowflake
-    prompt: {en: "Why are hand-built 'snowflake' systems a liability?"}
-    guidance: {en: "They're undocumented and unrepeatable, so they can't be rebuilt, replicated or recovered reliably — turning any failure into slow, risky manual work."}
-  - id: reproducible
-    prompt: {en: "What does a reproducible setup give you?"}
-    guidance: {en: "The ability to rebuild the system identically, stand up matching ones, and recover from failure fast — because the setup is defined, not improvised."}
-  - id: manifest
-    prompt: {en: "Why document a software manifest?"}
-    guidance: {en: "So the system is understandable — what's installed and why — which is essential for maintenance, security review and handover."}
+  - id: second
+    prompt: {en: "Which of your steps was not quiet on the second run, and how did you repair it?"}
+    guidance: {en: "Names a real step; from a command to a description, or one master for one file."}
+  - id: fresh
+    prompt: {en: "What did the fresh machine show that your own machine had hidden?"}
+    guidance: {en: "A missing package, file or folder, or explains why nothing was missing."}
+  - id: choice
+    prompt: {en: "For which case would you choose the script, the metapackage, Ansible?"}
+    guidance: {en: "Reasons from the table: number of machines, removal, people, needs."}
 rubric:
   en:
-    - "Installation and configuration scripted (idempotent where possible)"
-    - "Proven to rebuild an identical system on a fresh machine"
-    - "Manifest of installed software and rationale documented"
-    - "Script and manifest committed"
+    - "setup.sh builds a fresh machine without a fault, and the second run changes nothing"
+    - "CHECK=yes shows the changes and makes none; drift is found and repaired"
+    - "Two fresh machines are compared with inventory.sh and every difference is explained"
+    - "The training room is built alone and keeps all its promises after a restart"
+    - "README written, no secrets in Git"
 licence: CC-BY-SA-4.0

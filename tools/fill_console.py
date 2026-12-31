@@ -11,6 +11,7 @@ session in order, like a learner who works through the chapter. A block that sta
 alone: use it for programs that need a keyboard (nano, less, man) and say in the text what the learner should see.
 
 A file that the lesson introduces with "Save this as `NAME`:" is written into the current folder, as a learner does in an editor. --check runs everything and changes nothing.
+A command that does not end within LAB_LIMIT seconds (1500) is interrupted, and the run goes on. The file is saved after each block.
 A command that is meant to fail ends with "   # fails" (or "   # differs" for diff): the comment stays in the book. Any other failure stops the run.
 """
 import argparse
@@ -29,6 +30,8 @@ REBOOT = re.compile(r"^sudo (systemctl )?reboot$|sysrq-trigger$")
 BLOCK = re.compile(r"(?ms)^```console[ ]*\n(.*?)^```[ ]*$")
 SAVE = re.compile(r"(?ms)^Save this as `([^`\n]+)`:\n\n```\w*\n(.*?)^```\s*?$")
 END = "__LIL_END__"
+LIMIT = int(os.environ.get("LAB_LIMIT", "1500"))      # seconds for one command; installing all updates takes a while
+COLOUR = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
 
 
 
@@ -91,7 +94,7 @@ class Shell:
                 if not must:
                     return None
                 sys.exit(f"no answer for {seconds} seconds. Last output:\n{self.buf[-2000:]}")
-            self.buf += self.decode(os.read(self.fd, 65536)).replace("\r", "")
+            self.buf += self.decode(os.read(self.fd, 65536))
         out, _, self.buf = self.buf.partition(mark)
         return out
 
@@ -99,9 +102,26 @@ class Shell:
         """Type a command. Returns what it printed and its exit status. $? is given back to the next command."""
         # One group, so that the shell has read the end mark before the command starts. Otherwise ssh would swallow it.
         self.send("{ " + cmd + f"\n}}; __r=$?; printf '{END}%s\\n' $__r; __s $__r")
-        out = self.until(END)
+        out = self.until(END, LIMIT, must=False)
+        if out is None:                 # it hangs, probably at a question: end it like a learner would, and go on
+            out, self.buf = self.buf, ""
+            os.write(self.fd, b"\x03")
+            time.sleep(3)
+            self.send(f"\nprintf '{END}%s\\n' 130")
+            self.until(END)
+            self.until("\n")
+            return COLOUR.sub("", out) + f"(no end after {LIMIT} seconds)\n", 130
         status = self.until("\n")
-        return out, int(status)
+        out = COLOUR.sub("", out)
+        return "".join(on_screen(x) + "\n" for x in out.removesuffix("\n").split("\n")) if "\r" in out else out, int(status)
+
+
+def on_screen(line):
+    """What is left of a line that wrote over itself, for example a progress counter in per cent."""
+    seen = []
+    for part in line.split("\r"):
+        seen[:len(part)] = part
+    return "".join(seen).rstrip()
 
 
 def commands(text):
@@ -151,6 +171,8 @@ def main():
                 new.append("\n".join(c) + "\n" + "".join(x.expandtabs(8).rstrip() + "\n" for x in got.splitlines()))
             out += [text[pos:m.start()], "```console\n", "".join(new), "```"]
             pos = m.end()
+            if not a.check:              # after each block, so that a run that breaks off is not lost
+                f.write_text("".join(out) + text[pos:], encoding="utf-8")
         if not a.check:
             f.write_text("".join(out) + text[pos:], encoding="utf-8")
     print(f"{n} commands run, {len(bad)} unexpected results")

@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: ask before you do: labels, owners, versions, dependencies. Practice round 1."}
+  - {en: "Part B: install, remove, purge, hold, a package file by hand. Practice round 2."}
+  - {en: "Part C: the shelves, signatures, and all ways to get software. Practice round 3."}
+  - {en: "Part D: updates: security first, old programs in memory, automatic updates."}
+  - {en: "Part E: six repairs."}
+  - {en: "Part F and own project: build kfl-tools and kfl-motd, publish them on a signed shelf, commit and push."}
 seed_rules: []
 expected:
-  - "Package manager used to install/update/remove/query"
-  - "Repositories and dependency resolution explained"
-  - "Security updates applied; patching value explained"
-  - "Safe-package-management note committed"
+  - "kfl-patch-report gives the right answer in a good and in a bad case, with exit status"
+  - "kfl-tools is built, installed from the signed shelf and updated from 1.0 to 1.1"
+  - "kfl-motd keeps changed settings during an update and disappears without a trace with purge"
+  - "STRANGERS.md lists software from no shelf, with a decision for each"
+  - "README written, no private key and no .deb file in Git"
 rubric:
-  - {criterion: "Package manager used to install/update/remove/query", weight: 25}
-  - {criterion: "Repositories and dependency resolution explained", weight: 25}
-  - {criterion: "Security updates applied; patching value explained", weight: 25}
-  - {criterion: "Safe-package-management note committed", weight: 25}
+  - {criterion: "kfl-patch-report gives the right answer in a good and in a bad case, with exit status", weight: 25}
+  - {criterion: "kfl-tools is built, installed from the signed shelf and updated from 1.0 to 1.1", weight: 25}
+  - {criterion: "kfl-motd keeps changed settings during an update and disappears without a trace with purge", weight: 25}
+  - {criterion: "STRANGERS.md lists software from no shelf, with a decision for each", weight: 15}
+  - {criterion: "README written, no private key and no .deb file in Git", weight: 10}

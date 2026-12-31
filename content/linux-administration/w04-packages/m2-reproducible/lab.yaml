@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: inventory.sh describes a machine. Practice round 1."}
+  - {en: "Part B: bricks that look first (lib.sh). Practice round 2."}
+  - {en: "Part C: the basic setup as a folder, first look, second run, drift. Practice round 3."}
+  - {en: "Part D: prove it on a fresh machine. Practice round 4."}
+  - {en: "Parts E and F: the same with a metapackage and with Ansible."}
+  - {en: "Own project: the training room, proven on a fresh machine. Commit and push."}
 seed_rules: []
 expected:
-  - "Installation and configuration scripted (idempotent where possible)"
-  - "Proven to rebuild an identical system on a fresh machine"
-  - "Manifest of installed software and rationale documented"
-  - "Script and manifest committed"
+  - "setup.sh builds a fresh machine without a fault, and the second run changes nothing"
+  - "CHECK=yes shows the changes and makes none; drift is found and repaired"
+  - "Two fresh machines are compared with inventory.sh and every difference is explained"
+  - "The training room is built alone and keeps all its promises after a restart"
+  - "README written, no secrets in Git"
 rubric:
-  - {criterion: "Installation and configuration scripted (idempotent where possible)", weight: 25}
-  - {criterion: "Proven to rebuild an identical system on a fresh machine", weight: 25}
-  - {criterion: "Manifest of installed software and rationale documented", weight: 25}
-  - {criterion: "Script and manifest committed", weight: 25}
+  - {criterion: "setup.sh builds a fresh machine without a fault, and the second run changes nothing", weight: 30}
+  - {criterion: "CHECK=yes shows the changes and makes none; drift is found and repaired", weight: 20}
+  - {criterion: "Two fresh machines are compared with inventory.sh and every difference is explained", weight: 15}
+  - {criterion: "The training room is built alone and keeps all its promises after a restart", weight: 25}
+  - {criterion: "README written, no secrets in Git", weight: 10}
