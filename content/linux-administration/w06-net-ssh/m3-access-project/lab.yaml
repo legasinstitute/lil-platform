@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts 1 and 2: the words of nftables, and Sorie's table."}
+  - {en: "Parts 3 and 4: from the table to the rules, and the examiner."}
+  - {en: "Part 5: slow down the guessers."}
+  - {en: "Part 6: onto a distant server with a rescue, and a real restart."}
+  - {en: "Part 7: the page for the auditor."}
+  - {en: "Part 8: the router between four departments, alone. Commit and push."}
 seed_rules: []
 expected:
-  - "Default-deny host firewall; only required ports open"
-  - "Combined with hardened key-only SSH"
-  - "Access posture documented (what's open, to whom, why)"
-  - "Tested: allowed works, rest refused (incl. stray service); committed"
+  - "make-rules.sh turns the table into rules, and a wrong line changes nothing"
+  - "examine.sh finds planted open doors, also those that are in no table"
+  - "install-firewall.sh brings the old state back without a confirmation, and the rules survive a restart"
+  - "ACCESS.md: door, for whom, why, second lock, and what the firewall does not do"
+  - "Router between departments: every wish and every forbidden thing is a test, all good"
 rubric:
-  - {criterion: "Default-deny host firewall; only required ports open", weight: 25}
-  - {criterion: "Combined with hardened key-only SSH", weight: 25}
-  - {criterion: "Access posture documented (what's open, to whom, why)", weight: 25}
-  - {criterion: "Tested: allowed works, rest refused (incl. stray service); committed", weight: 25}
+  - {criterion: "make-rules.sh turns the table into rules, and a wrong line changes nothing", weight: 20}
+  - {criterion: "examine.sh finds planted open doors, also those that are in no table", weight: 20}
+  - {criterion: "install-firewall.sh brings the old state back without a confirmation, and the rules survive a restart", weight: 20}
+  - {criterion: "ACCESS.md: door, for whom, why, second lock, and what the firewall does not do", weight: 15}
+  - {criterion: "Router between departments: every wish and every forbidden thing is a test, all good", weight: 25}

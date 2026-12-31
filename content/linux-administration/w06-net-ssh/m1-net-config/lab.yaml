@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: your own machine: addresses, routes, listeners, names. Practice round 1."}
+  - {en: "Part B: look at packets. Practice round 2."}
+  - {en: "Part C: set it by hand and with netplan. Practice round 3."}
+  - {en: "Part D: eight faults, always by the same way."}
+  - {en: "Project: net-doctor.sh."}
+  - {en: "Own project: two towns, two routers. Commit and push."}
 seed_rules: []
 expected:
-  - "Server networking configured (address/route/DNS)"
-  - "Inspected with ip and ss (addresses/routes/listening ports)"
-  - "Server-side connectivity problem diagnosed methodically"
-  - "Note committed"
+  - "FINDINGS.md: for each of the eight faults the first question that said no, what was seen, and the cause"
+  - "net-doctor.sh gives a right and different answer for the faults, and says honestly what it cannot know"
+  - "The second network works, with DHCP, names and the way back, proven by check.sh"
+  - "One own fault that the tool could not explain, and an improvement"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "Server networking configured (address/route/DNS)", weight: 25}
-  - {criterion: "Inspected with ip and ss (addresses/routes/listening ports)", weight: 25}
-  - {criterion: "Server-side connectivity problem diagnosed methodically", weight: 25}
-  - {criterion: "Note committed", weight: 25}
+  - {criterion: "FINDINGS.md: for each of the eight faults the first question that said no, what was seen, and the cause", weight: 30}
+  - {criterion: "net-doctor.sh gives a right and different answer for the faults, and says honestly what it cannot know", weight: 25}
+  - {criterion: "The second network works, with DHCP, names and the way back, proven by check.sh", weight: 30}
+  - {criterion: "One own fault that the tool could not explain, and an improvement", weight: 10}
+  - {criterion: "README written and everything in Git", weight: 5}

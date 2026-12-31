@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Secure remote administration with SSH: set up key-based authentication to a server, harden
-    sshd (disable password auth and root login), and confirm key-only access works while
-    password/root login is refused — with a note on why each setting matters.
+    Make remote access safe: a hardened SSH door tested from outside, a change that cannot lock you out, a robot key that can do only three things, and the access of a whole team from one table, including taking it away.
 deliverable:
   en: >-
-    A committed hardened SSH setup (key-based auth, no passwords, no root login) verified to
-    refuse insecure logins, with a security rationale. Portfolio piece #17.
+    A Git repository with door-check.sh, access.sh, a table with example keys, everywhere.sh, robot-menu, CHANGE.md and README.md. Portfolio piece 17.
 questions:
-  - id: keys
-    prompt: {en: "Why use SSH keys instead of passwords?"}
-    guidance: {en: "A key pair means no password crosses the network and brute-forcing is infeasible; it's dramatically more secure than password auth."}
-  - id: harden
-    prompt: {en: "Why disable password authentication and root login on sshd?"}
-    guidance: {en: "To defeat brute-force attacks (no passwords to guess) and remove the most-targeted account (root) — forcing key-based, attributable, least-privilege access."}
-  - id: target
-    prompt: {en: "Why is SSH a priority to secure?"}
-    guidance: {en: "It's the remote front door to the server and a constant attack target; an exposed password-authenticated SSH is among the most attacked things online."}
+  - id: fingerprint
+    prompt: {en: "What does the fingerprint protect against, and how did you compare it?"}
+    guidance: {en: "Somebody in between; by another way than the connection itself."}
+  - id: rescue
+    prompt: {en: "Describe your change at the door step by step. What would have happened after a mistake?"}
+    guidance: {en: "Open connection, sshd -t, rescue, reload, new connection; the timer brings the old state back."}
+  - id: leave
+    prompt: {en: "A colleague leaves today. What do you do, and how do you prove it?"}
+    guidance: {en: "One line in the table, access.sh, sessions ended, a refused sign-in as proof."}
 rubric:
   en:
-    - "Key-based SSH authentication set up"
-    - "sshd hardened: password auth and root login disabled"
-    - "Key-only access works; password/root login refused (verified)"
-    - "Hardened config and rationale committed"
+    - "door-check.sh judges a good and a bad door rightly, from outside"
+    - "access.sh gives and takes access from the table, second run without changes, a mistake in the table changes nothing"
+    - "Taking access away ends running sessions, proven"
+    - "The robot key can do only what the menu allows, proven with an attack"
+    - "CHANGE.md describes the safe change; no private key in Git"
 licence: CC-BY-SA-4.0
