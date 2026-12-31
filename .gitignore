@@ -24,3 +24,5 @@ portal/test.sqlite3
 console/staticfiles/
 console/test.sqlite3
 portal/media/
+portal/students/static/portal/styles.css
+portal/students/static/portal/theme.js

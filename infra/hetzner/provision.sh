@@ -150,6 +150,12 @@ if [ ! -f /srv/lil/.moodle-installed ]; then
 fi
 docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/upgrade.php --non-interactive > /dev/null || true
 docker compose $PROFILE up -d
+# compose does not notice a changed file behind a bind mount: the web server would keep its old rules
+if docker compose run --rm --no-deps -T site nginx -t > /dev/null 2>&1; then
+  docker compose up -d --no-deps --force-recreate --wait --wait-timeout 60 site && note "website server restarted with the current rules"
+else
+  echo "::warning title=site::deploy/site/nginx.conf is not valid; the website keeps its running rules"
+fi
 o=$(grep '^MOODLE_OIDC_SECRET=' .env | cut -d= -f2- | docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_oauth2.php --idp=https://id.legasinstitute.com 2>&1 | tail -3 | tr '\n' ' ')
 note "SSO: $o"
 o=$(docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_site.php 2>&1 | tail -2 | tr '\n' ' ')
@@ -172,6 +178,9 @@ if [ -d /opt/lil-bundles ]; then
     IMP="$IMP $(basename "$b" .json)[$(tail -1 /tmp/imp.txt | grep -o '[0-9]* created' | head -1)]"
   done
   note "imported:$IMP"
+  # once more after the import, so that new lessons, checks and tasks open in order from the first minute
+  o=$(docker compose exec -T -u www-data moodle php /var/www/moodle/admin/cli/lil_site.php 2>&1 | tail -1)
+  note "course order: $o"
 fi
 
 # ---------- queued email (announcements, session invitations) ----------

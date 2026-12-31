@@ -32,6 +32,16 @@ Lessons in order, interactive pictures, automatic marking by `lil-check` code (2
 
 Partly: a learner can finish a course and get the certificate while handed-in work still waits for a mark. The owner has not decided whether to stop that.
 
+Since 31 December 2026 (found by the owner while taking the first course):
+
+- "Next" always leads somewhere: a step to tick off is ticked off first; on a check or task that is not finished it says what is missing (`local_lil`, `explainer::guide_next`).
+- Lessons, tasks and checks open one after the other, tasks included.
+- All answers of a question are visible. Moodle 5.3 itself hides the first one behind a layout fault; the theme repairs it (`moodle/theme/lil/scss/post.scss`, last part). Check it again after each Moodle update.
+- "Edit mode" is for staff only. Learners do not see the list of participants.
+- Light and dark can be chosen in Moodle, on the website and in the portal. The website and the portal share the choice (cookie `lil_theme`); Moodle keeps its own.
+- The menu My LIL, Paths and Help is on every Moodle page.
+- Interactive lessons show inside the lesson. The web server is started again on each deploy, because Docker does not notice a changed `deploy/site/nginx.conf`. The smoke test checks this on the live site.
+
 ## Console: page by page (live version)
 
 | Page | Buttons | State |

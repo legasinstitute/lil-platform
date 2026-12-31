@@ -139,6 +139,13 @@ def main(username, password):
     st, url, body = follow(hd.get("Location", ""), limit=20)
     ok = st == 200 and "/course/view.php" in url and b"Digital Essentials" in body
     check("Moodle opens the course, signed in and enrolled", ok, f"{st} {url}")
+    check("learners see the way back (My LIL, Paths) and no Edit mode",
+          b">My LIL" in re.sub(rb">\s+", b">", body) and b'name="setmode"' not in body, url)
+    st2, hd2, _ = req("GET", "https://legasinstitute.com/explainers/digital-essentials/w01-your-computer-m1-meet-your-laptop.html")
+    policy = hd2.get("Content-Security-Policy") or ""
+    check("interactive lessons may be shown inside a Moodle lesson",
+          st2 == 200 and "https://learn.legasinstitute.com" in policy and not hd2.get("X-Frame-Options"),
+          f"{st2} X-Frame-Options={hd2.get('X-Frame-Options')} {policy[-160:]}")
     st, url, body = follow("https://learn.legasinstitute.com/lil/enrol.php?course=it-support", limit=20)
     check("a career course stays locked until its path is joined and Foundations is done",
           url.startswith(PORTAL + "/courses/it-support/") and b"IT Support path" in body, f"{st} {url}")

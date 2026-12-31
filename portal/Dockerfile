@@ -17,6 +17,7 @@ COPY portal/requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 COPY portal /app
 COPY site/src/styles.css /app/students/static/portal/styles.css
+COPY site/src/theme.js /app/students/static/portal/theme.js
 COPY --from=build /src/courses.json /app/courses.json
 RUN PORTAL_BUILD=1 python3 manage.py collectstatic --noinput -v 0 && rm -f /app/test.sqlite3 && chown -R portal /app/staticfiles
 USER portal

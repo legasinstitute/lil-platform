@@ -104,6 +104,7 @@ def page(title, body, current, depth=0, path=None, about="", root=False):
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{up}styles.css?v={_version("styles.css")}">
+<script src="{up}theme.js?v={_version("theme.js")}"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -185,6 +186,7 @@ def build(out):
     (out / "fonts").mkdir()
     shutil.copy(ROOT / "site" / "src" / "styles.css", out / "styles.css")
     shutil.copy(ROOT / "site" / "src" / "account.js", out / "account.js")
+    shutil.copy(ROOT / "site" / "src" / "theme.js", out / "theme.js")
     shutil.copy(ROOT / "site" / "src" / "share.png", out / "share.png")
     for f in ("logo.svg", "favicon.svg"):
         svg = (THEME / "pix" / f).read_text(encoding="utf-8")
