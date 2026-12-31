@@ -26,7 +26,7 @@ import sys
 import time
 from pathlib import Path
 
-REBOOT = re.compile(r"^sudo (systemctl )?reboot$|sysrq-trigger$")
+REBOOT = re.compile(r"(?:^|; )sudo (systemctl )?reboot$|sysrq-trigger$")
 BLOCK = re.compile(r"(?ms)^```console[ ]*\n(.*?)^```[ ]*$")
 SAVE = re.compile(r"(?ms)^Save this as `([^`\n]+)`:\n\n```\w*\n(.*?)^```\s*?$")
 END = "__LIL_END__"

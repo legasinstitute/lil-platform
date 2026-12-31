@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: keys, fingerprints, the agent. Practice round 1."}
+  - {en: "Part B: names, single commands, files. Practice round 2."}
+  - {en: "Part C: harden the door with a rescue. Practice round 3."}
+  - {en: "Part D: keys that can do one thing."}
+  - {en: "Part E: tunnels, the gatekeeper, six faults. Project door-check.sh."}
+  - {en: "Own project: the access of a team from one table. Commit and push."}
 seed_rules: []
 expected:
-  - "Key-based SSH authentication set up"
-  - "sshd hardened: password auth and root login disabled"
-  - "Key-only access works; password/root login refused (verified)"
-  - "Hardened config and rationale committed"
+  - "door-check.sh judges a good and a bad door rightly, from outside"
+  - "access.sh gives and takes access from the table, second run without changes, a mistake in the table changes nothing"
+  - "Taking access away ends running sessions, proven"
+  - "The robot key can do only what the menu allows, proven with an attack"
+  - "CHANGE.md describes the safe change; no private key in Git"
 rubric:
-  - {criterion: "Key-based SSH authentication set up", weight: 25}
-  - {criterion: "sshd hardened: password auth and root login disabled", weight: 25}
-  - {criterion: "Key-only access works; password/root login refused (verified)", weight: 25}
-  - {criterion: "Hardened config and rationale committed", weight: 25}
+  - {criterion: "door-check.sh judges a good and a bad door rightly, from outside", weight: 20}
+  - {criterion: "access.sh gives and takes access from the table, second run without changes, a mistake in the table changes nothing", weight: 35}
+  - {criterion: "Taking access away ends running sessions, proven", weight: 15}
+  - {criterion: "The robot key can do only what the menu allows, proven with an attack", weight: 15}
+  - {criterion: "CHANGE.md describes the safe change; no private key in Git", weight: 15}

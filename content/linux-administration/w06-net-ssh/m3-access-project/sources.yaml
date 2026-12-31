@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "nftables wiki", url: "https://wiki.nftables.org/", note: "Host firewall."}
-  - {title: "OpenSSH guidelines", url: "https://infosec.mozilla.org/guidelines/openssh", note: "SSH hardening."}
-  - {title: "CIS Benchmarks", url: "https://www.cisecurity.org/cis-benchmarks", note: "Reducing attack surface."}
+  - {title: "nftables wiki", url: "https://wiki.nftables.org/", note: "Rules, sets, NAT."}
+  - {title: "Ubuntu Server documentation: firewall", url: "https://documentation.ubuntu.com/server/how-to/security/firewalls/", note: "ufw."}
+  - {title: "NIST SP 800-41: guidelines on firewalls", url: "https://csrc.nist.gov/pubs/sp/800/41/r1/final", note: "Default deny and policy."}

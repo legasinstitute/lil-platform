@@ -1,28 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Lock down a KFL server's access: apply a default-deny host firewall opening only required
-    ports, combine with hardened key-only SSH (from admin locations), document the access
-    posture, and test that allowed access works and everything else is refused — including an
-    accidentally-listening service.
+    Close everything that nobody needs: a firewall made from a table with reasons, examined from three places, installed with a rescue and proven after a restart. Then build the firewall of a router between four departments alone.
 deliverable:
   en: >-
-    A committed secure access posture (default-deny host firewall + hardened SSH) that exposes
-    only what's needed, documented and tested. Portfolio piece #18.
+    A Git repository with doors.txt, make-rules.sh, examine.sh, install-firewall.sh, ACCESS.md, the folder router/ and README.md. Portfolio piece 18.
 questions:
-  - id: defaultdeny
-    prompt: {en: "Why default-deny inbound on the host firewall?"}
-    guidance: {en: "So only explicitly allowed ports are reachable; anything accidentally listening is blocked — minimising attack surface by default."}
-  - id: minimise
-    prompt: {en: "Why minimise a server's exposure?"}
-    guidance: {en: "Every reachable service is attack surface; exposing only what must be reachable is the single most effective way to reduce risk."}
-  - id: depth
-    prompt: {en: "How is this defense in depth?"}
-    guidance: {en: "The firewall blocks exposure even if a service is misconfigured to listen, and SSH is hardened — multiple layers so one mistake isn't catastrophic."}
+  - id: deny
+    prompt: {en: "What would have happened to the forgotten database with a list of the forbidden?"}
+    guidance: {en: "It would have stayed open, because nobody thought of it."}
+  - id: order
+    prompt: {en: "Give an example in which the order of two rules changed the result."}
+    guidance: {en: "From own work; the first deciding rule counts."}
+  - id: locked
+    prompt: {en: "How do you make sure that you do not lock yourself out?"}
+    guidance: {en: "Check, one step with nft -f, rescue timer with AccuracySec, a new connection before confirming."}
 rubric:
   en:
-    - "Default-deny host firewall; only required ports open"
-    - "Combined with hardened key-only SSH"
-    - "Access posture documented (what's open, to whom, why)"
-    - "Tested: allowed works, rest refused (incl. stray service); committed"
+    - "make-rules.sh turns the table into rules, and a wrong line changes nothing"
+    - "examine.sh finds planted open doors, also those that are in no table"
+    - "install-firewall.sh brings the old state back without a confirmation, and the rules survive a restart"
+    - "ACCESS.md: door, for whom, why, second lock, and what the firewall does not do"
+    - "Router between departments: every wish and every forbidden thing is a test, all good"
 licence: CC-BY-SA-4.0

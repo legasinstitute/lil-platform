@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Demonstrate server networking: configure a server's address/route/DNS, inspect it with ip
-    and ss (addresses, routes, listening ports), and methodically diagnose a server-side
-    connectivity problem (address/route/DNS/listening/firewall) — with an explanatory note.
+    Find any connection fault by going along the chain: a small company network inside one machine, eight faults with your own findings, a tool that says where the chain ends, and a second network with two routers built alone.
 deliverable:
   en: >-
-    A committed demonstration of configuring and diagnosing server networking, resolving a
-    connectivity problem methodically. Portfolio piece #16.
+    A Git repository with office.sh, net-doctor.sh, FINDINGS.md, kenema.sh, check.sh and README.md. Portfolio piece 16.
 questions:
-  - id: config
-    prompt: {en: "What does configuring a server's networking involve?"}
-    guidance: {en: "Setting its IP address, routes and DNS so it's reachable and can reach dependencies — via the distro's network configuration."}
-  - id: ss
-    prompt: {en: "What does ss show and why is it useful?"}
-    guidance: {en: "Listening ports and active connections — so you can confirm a service is actually listening and see what's connected, key for troubleshooting and security."}
-  - id: method
-    prompt: {en: "How do you diagnose 'the server can't connect'?"}
-    guidance: {en: "Work outward: address, route, DNS resolution, is the service listening, is a firewall blocking — methodically, isolating the layer at fault."}
+  - id: answer
+    prompt: {en: "Explain the difference between refused and timed out with one of your faults."}
+    guidance: {en: "Refused: machine there, nobody at the door. Timed out: lost on the way, way back or firewall."}
+  - id: back
+    prompt: {en: "How did you tell a broken way there from a broken way back?"}
+    guidance: {en: "tcpdump on the server: do the requests arrive?"}
+  - id: try
+    prompt: {en: "Why netplan try and not apply on a distant server?"}
+    guidance: {en: "It takes the change back if nobody confirms."}
 rubric:
   en:
-    - "Server networking configured (address/route/DNS)"
-    - "Inspected with ip and ss (addresses/routes/listening ports)"
-    - "Server-side connectivity problem diagnosed methodically"
-    - "Note committed"
+    - "FINDINGS.md: for each of the eight faults the first question that said no, what was seen, and the cause"
+    - "net-doctor.sh gives a right and different answer for the faults, and says honestly what it cannot know"
+    - "The second network works, with DHCP, names and the way back, proven by check.sh"
+    - "One own fault that the tool could not explain, and an improvement"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0
