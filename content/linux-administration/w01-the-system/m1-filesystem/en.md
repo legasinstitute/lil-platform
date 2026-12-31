@@ -10,7 +10,7 @@ outcomes:
   - "Find any configuration file, log, program or lost file in at least four different ways."
   - "Build two finished tools: a reference sheet of your own system, and a script that writes it for you."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-31}
 book: complete
 ---
 ## Ticket

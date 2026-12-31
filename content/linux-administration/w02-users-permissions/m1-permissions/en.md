@@ -10,7 +10,7 @@ outcomes:
   - "Set up a folder that a team can share, in two ways."
   - "Build two finished tools: one that explains why somebody cannot open a file, and one that finds dangerous permissions."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-31}
 book: complete
 ---
 ## Ticket

@@ -10,7 +10,7 @@ outcomes:
   - "Find and undo changes that somebody made behind your back."
   - "Write an access policy that a manager and an auditor can read."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-31}
 book: complete
 ---
 ## Ticket

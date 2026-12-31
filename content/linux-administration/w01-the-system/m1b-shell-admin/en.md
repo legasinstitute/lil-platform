@@ -10,7 +10,7 @@ outcomes:
   - "Break a configuration on purpose, read the error, and repair it."
   - "Build two finished tools: a health report and a safe editor that cannot leave a broken file behind."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-31}
 book: complete
 ---
 ## Ticket

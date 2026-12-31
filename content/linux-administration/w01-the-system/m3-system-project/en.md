@@ -10,7 +10,7 @@ outcomes:
   - "Use a baseline to solve a real fault, step by step."
   - "Build one more tool completely on your own, and check it against a list."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-31}
 book: complete
 ---
 ## Ticket

@@ -10,7 +10,7 @@ outcomes:
   - "Recognise sudo rules that look harmless and give everything away."
   - "Build two finished tools: one that welcomes a new colleague, one that closes the doors behind a leaver."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-31}
 book: complete
 ---
 ## Ticket
