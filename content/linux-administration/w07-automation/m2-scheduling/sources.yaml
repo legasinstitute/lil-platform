@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "crontab guru", url: "https://crontab.guru/", note: "Cron schedules."}
-  - {title: "systemd.timer manual", url: "https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html", note: "Timers."}
-  - {title: "Google SRE — Monitoring", url: "https://sre.google/sre-book/monitoring-distributed-systems/", note: "Verifying jobs."}
+  - {title: "systemd.timer manual", url: "https://man7.org/linux/man-pages/man5/systemd.timer.5.html", note: "OnCalendar, Persistent, AccuracySec."}
+  - {title: "systemd.time manual", url: "https://man7.org/linux/man-pages/man7/systemd.time.7.html", note: "Calendar expressions."}
+  - {title: "crontab manual", url: "https://man7.org/linux/man-pages/man5/crontab.5.html", note: "The five fields and the percent sign."}

@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts 1 and 2: the plan, the settings, alarms with NEW, STILL and SOLVED."}
+  - {en: "Part 3: the runner and the examiner."}
+  - {en: "Part 4: seven jobs, and an eighth of your own."}
+  - {en: "Part 5: installed, changed and removed with one command."}
+  - {en: "Part 6: six disasters on purpose, and a partner machine."}
+  - {en: "Part 7: the shop in Bo, alone. Commit and push."}
 seed_rules: []
 expected:
-  - "Recurring operations automated (report/cleanup/update/backup)"
-  - "Scheduled reliably with logging and problem alerting"
-  - "Documented for the team to rely on and extend"
-  - "Daily summary added; automation suite committed"
+  - "disasters.sh rings the phone for all six disasters, and only once each"
+  - "install.sh refuses a bad card before it changes anything; a second run changes nothing"
+  - "Backup and restore test find an emptied folder and a changed file"
+  - "DISASTERS.md gives a calculated time until somebody knows, also for a dead machine"
+  - "Bo: eight decisions with reason and cost, two tested jobs, and the right people hear the right thing"
 rubric:
-  - {criterion: "Recurring operations automated (report/cleanup/update/backup)", weight: 25}
-  - {criterion: "Scheduled reliably with logging and problem alerting", weight: 25}
-  - {criterion: "Documented for the team to rely on and extend", weight: 25}
-  - {criterion: "Daily summary added; automation suite committed", weight: 25}
+  - {criterion: "disasters.sh rings the phone for all six disasters, and only once each", weight: 25}
+  - {criterion: "install.sh refuses a bad card before it changes anything; a second run changes nothing", weight: 15}
+  - {criterion: "Backup and restore test find an emptied folder and a changed file", weight: 20}
+  - {criterion: "DISASTERS.md gives a calculated time until somebody knows, also for a dead machine", weight: 15}
+  - {criterion: "Bo: eight decisions with reason and cost, two tested jobs, and the right people hear the right thing", weight: 25}

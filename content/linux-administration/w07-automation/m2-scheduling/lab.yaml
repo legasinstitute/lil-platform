@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: when? Cron lines, calendar expressions, summer time. Practice round 1."}
+  - {en: "Part B: in what surroundings? Practice round 2."}
+  - {en: "Part C: timers, making up for missed runs. Practice round 3."}
+  - {en: "Part D: who notices?"}
+  - {en: "Project: the book of the jobs, kfl-job and kfl-late."}
+  - {en: "Own project: an inherited crontab becomes timers from one table. Commit and push."}
 seed_rules: []
 expected:
-  - "Task scheduled with cron and a systemd timer; compared"
-  - "Job logs its outcome"
-  - "Verification/alerting that the job ran and succeeded"
-  - "A silent failure deliberately caught; schedules and job committed"
+  - "kfl-late tells apart: failed, not started, stuck, empty result, never run"
+  - "make-timers.sh checks every schedule before changing anything, and a second run changes nothing"
+  - "INHERITED.md: for all eight lines what was wanted, what happens, what to do"
+  - "A switched-off timer leads to an alarm, shown"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "Task scheduled with cron and a systemd timer; compared", weight: 25}
-  - {criterion: "Job logs its outcome", weight: 25}
-  - {criterion: "Verification/alerting that the job ran and succeeded", weight: 25}
-  - {criterion: "A silent failure deliberately caught; schedules and job committed", weight: 25}
+  - {criterion: "kfl-late tells apart: failed, not started, stuck, empty result, never run", weight: 30}
+  - {criterion: "make-timers.sh checks every schedule before changing anything, and a second run changes nothing", weight: 25}
+  - {criterion: "INHERITED.md: for all eight lines what was wanted, what happens, what to do", weight: 20}
+  - {criterion: "A switched-off timer leads to an alarm, shown", weight: 15}
+  - {criterion: "README written and everything in Git", weight: 10}
