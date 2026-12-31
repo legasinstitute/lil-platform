@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Parts 1 and 2: the agreement and the inventory."}
+  - {en: "Part 3: two stores, and a vault that fetches."}
+  - {en: "Parts 4 and 5: the shops, and three ways back."}
+  - {en: "Part 6: six envelopes against the clock."}
+  - {en: "Part 7: the proof with its gaps."}
+  - {en: "Own case: the savings club. Commit and push."}
 seed_rules: []
 expected:
-  - "Automated 3-2-1 backups with failure monitoring/alerting"
-  - "Documented recovery procedure anyone could follow"
-  - "Full recovery tested and timed against RPO/RTO"
-  - "Restore-drill schedule; system, runbook and test result committed"
+  - "All six cards played and solved by the smallest way, with times"
+  - "The vault survives the attack, with an explanation why"
+  - "The vault notices the four quiet faults, each one shown"
+  - "PROOF.md: measured numbers and at least four honest gaps"
+  - "Savings club: agreement with days of the week, chain, tests, a page for the treasurer"
 rubric:
-  - {criterion: "Automated 3-2-1 backups with failure monitoring/alerting", weight: 25}
-  - {criterion: "Documented recovery procedure anyone could follow", weight: 25}
-  - {criterion: "Full recovery tested and timed against RPO/RTO", weight: 25}
-  - {criterion: "Restore-drill schedule; system, runbook and test result committed", weight: 25}
+  - {criterion: "All six cards played and solved by the smallest way, with times", weight: 30}
+  - {criterion: "The vault survives the attack, with an explanation why", weight: 15}
+  - {criterion: "The vault notices the four quiet faults, each one shown", weight: 15}
+  - {criterion: "PROOF.md: measured numbers and at least four honest gaps", weight: 20}
+  - {criterion: "Savings club: agreement with days of the week, chain, tests, a page for the treasurer", weight: 20}

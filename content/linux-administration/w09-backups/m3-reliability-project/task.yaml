@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Deliver a complete backup-and-recovery system for a KFL server: automated 3-2-1 backups with
-    monitoring/alerting on failure, a documented recovery procedure, and a tested, timed
-    recovery recorded against RPO/RTO — with a restore-drill schedule.
+    Make a help desk recoverable, from the agreement to the proof. Play six disasters from sealed cards, solve each by the smallest way, and write a page that an auditor accepts. Then protect the book of a savings club so that nobody can change an old line unnoticed.
 deliverable:
   en: >-
-    A committed backup-and-recovery system (automated, monitored, documented, tested) delivering
-    provable recoverability within defined objectives. Portfolio piece #27.
+    A Git repository with AGREEMENT.md, repo/, fetch.sh, recover.sh, cards/, PROOF.md, club/ and README.md. Portfolio piece 27.
 questions:
-  - id: provable
-    prompt: {en: "What is 'provable recoverability' and why does it matter?"}
-    guidance: {en: "The ability to state with evidence that you can recover a server within RPO/RTO — because the day a server is lost, tested recovery is the only thing that matters."}
-  - id: monitor
-    prompt: {en: "Why monitor backups for failure?"}
-    guidance: {en: "So a failed or missed backup alerts you immediately, not at recovery time when it's too late; unmonitored backups fail silently."}
-  - id: drill
-    prompt: {en: "Why schedule repeated restore drills?"}
-    guidance: {en: "A recovery tested once rots as systems change; regular drills keep the recovery procedure and backups actually working over time."}
+  - id: smallest
+    prompt: {en: "Choose one card. Which larger way back would have cost what?"}
+    guidance: {en: "For example the whole machine instead of the photos: closed desk, lost newer reports."}
+  - id: gap
+    prompt: {en: "Why does the counter jump by 1000 after a recovery?"}
+    guidance: {en: "A promised number must not mean another report."}
+  - id: chain
+    prompt: {en: "How does the chain find a line that was removed in the middle?"}
+    guidance: {en: "Each seal contains the one before it."}
 rubric:
   en:
-    - "Automated 3-2-1 backups with failure monitoring/alerting"
-    - "Documented recovery procedure anyone could follow"
-    - "Full recovery tested and timed against RPO/RTO"
-    - "Restore-drill schedule; system, runbook and test result committed"
+    - "All six cards played and solved by the smallest way, with times"
+    - "The vault survives the attack, with an explanation why"
+    - "The vault notices the four quiet faults, each one shown"
+    - "PROOF.md: measured numbers and at least four honest gaps"
+    - "Savings club: agreement with days of the week, chain, tests, a page for the treasurer"
 licence: CC-BY-SA-4.0

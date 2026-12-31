@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: what must be saved? Two numbers."}
+  - {en: "Part B: tar by hand. Practice round 1."}
+  - {en: "Part C: a folder for each day with rsync."}
+  - {en: "Part D: borg: without duplicates, encrypted, examined. Practice round 2."}
+  - {en: "Part E: a vault that even an attacker cannot empty. Project: kfl-backup."}
+  - {en: "Own project: the examination in bringing back, and a plan for a school. Commit and push."}
 seed_rules: []
 expected:
-  - "Backup strategy follows 3-2-1"
-  - "Automated backups of the right data (proper DB dump, configs, app data)"
-  - "Restore performed and data verified intact"
-  - "Backup setup and restore-verification report committed"
+  - "kfl-backup saves into both stores, goes on if one fails, and tells the truth in its status"
+  - "After the attack all backups are brought back from the vault, shown"
+  - "restore-exam.sh: one file, one table, the database, everything, with times, from both stores"
+  - "PLAN.md: 3-2-1-1-0 without internet, with a calculation, and sentences for the secretary"
+  - "Passphrase and key are not in Git, README written"
 rubric:
-  - {criterion: "Backup strategy follows 3-2-1", weight: 25}
-  - {criterion: "Automated backups of the right data (proper DB dump, configs, app data)", weight: 25}
-  - {criterion: "Restore performed and data verified intact", weight: 25}
-  - {criterion: "Backup setup and restore-verification report committed", weight: 25}
+  - {criterion: "kfl-backup saves into both stores, goes on if one fails, and tells the truth in its status", weight: 25}
+  - {criterion: "After the attack all backups are brought back from the vault, shown", weight: 20}
+  - {criterion: "restore-exam.sh: one file, one table, the database, everything, with times, from both stores", weight: 25}
+  - {criterion: "PLAN.md: 3-2-1-1-0 without internet, with a calculation, and sentences for the secretary", weight: 20}
+  - {criterion: "Passphrase and key are not in Git, README written", weight: 10}

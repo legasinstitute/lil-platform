@@ -1,6 +1,6 @@
 licence: CC-BY-SA-4.0
 adapted_from: []   # Original LIL writing; facts checked against the references below.
 references:
-  - {title: "US-CERT / CISA — Data backup options", url: "https://www.cisa.gov/", note: "Backup guidance."}
-  - {title: "PostgreSQL — Backup and restore", url: "https://www.postgresql.org/docs/current/backup.html", note: "Consistent database backups."}
-  - {title: "restic / borg", url: "https://restic.net/", note: "Automated backup tools."}
+  - {title: "Borg documentation", url: "https://borgbackup.readthedocs.io/en/1.2.8/", note: "Append-only mode, prune, check."}
+  - {title: "PostgreSQL: backup and restore", url: "https://www.postgresql.org/docs/16/backup.html", note: "pg_dump and more."}
+  - {title: "CISA: data backup options", url: "https://www.cisa.gov/sites/default/files/publications/data_backup_options.pdf", note: "The rule 3-2-1."}
