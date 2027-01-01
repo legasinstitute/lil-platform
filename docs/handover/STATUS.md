@@ -1,4 +1,4 @@
-# What works and what does not (31 December 2026)
+# What works and what does not (1 January 2027)
 
 "Works" means: tested by using it, on the real stack or live, with real data. Evidence is named where it matters. This describes `main`, which is what is live.
 
@@ -86,12 +86,19 @@ All 29 courses are complete and open in Moodle, signed off by the owner on 26 De
 
 | Depth | Courses |
 |---|---|
-| Rebuilt to the new standard (about 1,500 words a lesson, tested programs) | Linux Administration (weeks 1 to 9), Networking |
+| Rebuilt to the new standard (about 1,500 words a lesson, tested programs) | Linux Administration (weeks 1 to 9 signed off by the owner; week 10 lesson 1 complete, sign-off pending), Networking |
 | Complete, but the owner calls them too thin (about 300 to 700 words a lesson, Digital Essentials about 1,000) | the other 28 |
 
-**New standard since 31 December 2026:** every lesson must meet `content/_templates/BOOK-STANDARD.md`. So far Linux Administration weeks 1 to 9 (27 of 33 lessons) do. Still to do for Linux: `w10-hardening`, `w11-capstone` and `w00-setup` (the generated setup mission). After Linux, the other 28 courses. Networking is deeper than the rest but does not meet the standard yet. `python3 tools/book_check.py` prints the count for each course.
+**New standard since 31 December 2026:** every lesson must meet `content/_templates/BOOK-STANDARD.md`. Done and on `main`: Linux Administration weeks 1 to 9 (signed off by the owner, 1 January 2027) and `w10-hardening/m1-hardening` (complete book, run for real on a full VM, 44 commands with 0 unexpected results; `signoff` left pending for the owner). `w00-setup` is the generated setup mission, not a book, so the standard does not apply to it.
 
-Placeholders found: none in the seven courses that were searched for them. Programs in the Linux Administration lessons (weeks 1 to 9) are run for real: the setup missions and quick lessons in a booted container, and the disk, storage, networking, service and recovery lessons on a full virtual machine with real restarts. Programs in other courses are tested by machine only for Networking. The tool versions in `labkits/tools.yaml` were not install-tested. About 90 source sites refuse automatic checks, so nobody has confirmed those links.
+Still to do for Linux, in order:
+- `w10-hardening/m2-security-monitoring` and `w10-hardening/m3-security-project`: both written to full book depth and shellcheck-clean, on branch `content/w10-m2-m3-wip` (draft PR, **not** merged). They are **not yet run on a VM**: their auditd, AIDE and nested-container (systemd-nspawn) steps stall the emulated test harness and need a real or faster machine to verify before they meet the "every command tested" bar. Do not mark them `book: complete` on `main` until that run passes with 0 unexpected results.
+- `w11-capstone/m1-capstone-build` and `w11-capstone/m2-capstone-defend`: not yet written.
+- Then the other 28 courses. At this depth, with every command tested for real, each course is days of work, not hours; a claim that all 28 could be finished in one night would not be honest.
+
+Networking is deeper than the rest but does not meet the standard yet. `python3 tools/book_check.py` prints the count for each course.
+
+Placeholders found: none in the seven courses that were searched for them. Programs in the Linux Administration lessons (weeks 1 to 9, and w10 lesson 1) are run for real: the setup missions and quick lessons in a booted container, and the disk, storage, networking, service, recovery and hardening lessons on a full virtual machine with real restarts. Programs in other courses are tested by machine only for Networking. The tool versions in `labkits/tools.yaml` were not install-tested. About 90 source sites refuse automatic checks, so nobody has confirmed those links.
 
 ## Not started
 
