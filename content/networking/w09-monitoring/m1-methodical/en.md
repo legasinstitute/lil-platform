@@ -9,73 +9,85 @@ outcomes:
   - "Diagnose eight different faults that share similar symptoms."
   - "Record work so that others can continue it."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
+book: complete
 ---
 ## Ticket
 
 **From:** Aminata Bangura
 **Subject:** Stop guessing
 
-Two engineers worked on the same fault yesterday. One restarted things for three hours. The other asked four questions and fixed it in twelve minutes. The second is not cleverer. She has a method.
+Two engineers worked the same fault yesterday. One restarted things for three hours; the other asked four questions and fixed it in twelve minutes. The second is not cleverer — she has a method.
 
-I have built a small network that breaks in eight ways. Users always say the same sentence: "I cannot use the portal." Learn to find out which of the eight it is.
+I have built a small network that breaks in eight ways. Users always say the same sentence: "I cannot use the portal." Learn to find out which of the eight it is, in three tests, not thirty restarts.
+
+## Before you begin
+
+You need root, the `lab.sh` library, and `nftables`, `dnsmasq-base`, `curl`. Everything runs in namespaces.
+
+```console
+$ mkdir -p ~/lil/net/w09-monitoring && cd ~/lil/net/w09-monitoring
+$ ls lab.sh >/dev/null 2>&1 && echo "lab.sh present" || echo "copy lab.sh from w04"
+$ command -v nft dnsmasq curl >/dev/null 2>&1 && echo "tools present"
+tools present
+```
+
+The one idea to hold: **split the path in the middle; do not walk it end to end.** There are about seven things between a user and a page — address, link, gateway, route there, route back, name, service — and checking them bottom-up costs up to seven tests. One well-chosen test in the *middle* (fetch the page *by address* from the user's machine) removes half the possibilities at once: if it works, everything but DNS and large transfers is proven. You will meet eight faults that all produce the identical user sentence, and the skill is choosing, each time, the single test that kills the most theories — and writing down the result so someone else can take over mid-fault.
 
 ## Concept
 
 ### The method
 
-1. **Define** the problem precisely. Who, what, since when, what still works? "Nobody" and "I" are different faults.
-2. **Ask what changed.** Most faults follow a change.
-3. **Form theories**, more than one.
-4. **Choose the test that splits them best.** Not the easiest, and not your favourite.
-5. **Test, write down the result, cross out theories.**
-6. **Change one thing.** If it does not help, *put it back*.
+1. **Define** precisely: who, what, since when, what still works? ("Nobody" and "I" are different faults.)
+2. **Ask what changed** — most faults follow a change.
+3. **Form theories** — more than one.
+4. **Choose the test that splits them best** — not the easiest, not your favourite.
+5. **Test, record the result, cross out theories.**
+6. **Change one thing.** If it does not help, *put it back.*
 7. **Confirm with the user's own action**, not with ping.
 8. **Record** the cause and prevent it.
 
 ### Splitting beats walking
 
-There are about seven things between a user and a page: address, local link, gateway, route there, route back, name, service. Checking from the bottom up takes up to seven tests. A test in the *middle* removes half at once. For example `curl http://10.20.2.20/` by address, from the user's machine: if it works, layers 1 to 4 *and* the service are proven, and only the name is left. One test, six theories gone.
+One test in the middle removes half the theories. The best middle tests, all run from the user's machine:
 
-Good middle tests:
-
-| Test from the user's machine | If it works, you know |
+| Test | If it works, you know |
 |---|---|
 | fetch the page by **address** | everything except DNS and large transfers |
-| ping the **server** | path both ways for small packets |
+| ping the **server** | the path both ways for small packets |
 | ping the **gateway** | your address, mask, cable, VLAN |
-| a **different service** on the same server | the path; the fault is in the first service |
-| the same service from a **different user** | the service; the fault is near the first user |
+| a **different service** on the same server | the path is fine; the fault is in the first service |
+| the same service from a **different user** | the service is fine; the fault is near the first user |
 
 ### Reading the exact error
 
-Users say "it does not work". Programs are more precise:
+Users say "it does not work"; programs are precise, and the exact words name the layer:
 
 | Message | Meaning |
 |---|---|
 | Network is unreachable | this machine has no route |
 | No route to host | the neighbour did not answer ARP, or a router said so |
-| Connection refused | the host answered: nothing listens there |
-| Connection timed out | silence: filter, black hole or no return path |
+| Connection refused | the host answered — nothing listens there |
+| Connection timed out | silence: a filter, a black hole, or no return path |
 | Could not resolve host | DNS |
 | starts, then hangs | MTU, loss, or a slow server |
 
 ### Evidence before cure
 
-Restarting often "fixes" a fault and destroys the evidence of its cause, so it returns. If the business needs a restart *now*, spend 60 seconds first: save addresses, routes, neighbour table, sockets and the last logs. Then restart.
+Restarting often "fixes" a fault and destroys the evidence of its cause, so it returns. If the business needs a restart *now*, spend 60 seconds first: save addresses, routes, the neighbour table, sockets and the last logs. Then restart.
 
 ## Watch it done
 
-```text
+```console
 $ bash break.sh break
-Ticket: 'I cannot use the portal.' Your move.
+Ticket: 'I cannot use the portal.' Your move. (bash break.sh test shows the symptoms)
 $ bash break.sh test
 ok    small page by address
 ok    small page by name
 FAIL  large file
 ```
 
-Aminata thinks aloud. "By address works, by name works. So not DNS, not routing, not the service. Only *size* differs. My theory is MTU, and the competing theory is loss. One test separates them: twenty large pings that may not be split. Loss would lose some. MTU loses all."
+Aminata thinks aloud. "By address works, by name works — so not DNS, not routing, not the service. Only *size* differs. Theory: MTU; competing theory: loss. One test separates them — twenty large pings that may not be split. Loss loses *some*; MTU loses *all*."
 
 ```bash
 sudo ip netns exec kfl-pc ping -M do -s 1400 -c 20 10.20.2.20    # none return
@@ -86,7 +98,9 @@ sudo ip netns exec kfl-pc ping -M do -s 1100 -c 20 10.20.2.20    # all return
 
 ## Lab
 
-**1. Build the breaking network.** Do not read the `break_` function. Copy the file without looking.
+### Part A. Build the breaking network
+
+1. Copy the file **without reading the `break_` function** — you want to diagnose the faults, not recognise them.
 
 Save this as `break.sh`:
 
@@ -125,48 +139,58 @@ case "${1:-}" in
 esac
 ```
 
-**2. Learn what healthy looks like.** Run `bash break.sh up`. Record from the user's machine: `ip -br addr`, `ip route`, `ip neigh`, `cat /etc/resolv.conf`, and a successful `curl -v`. Without this page you cannot say what is *different* later.
+2. **Learn what healthy looks like.** Run `bash break.sh up` and record, from the user's machine: `ip -br addr`, `ip route`, `ip neigh`, `/etc/resolv.conf`, and a successful `curl -v`. Without this page you cannot say what is *different* later.
 
-**3. Solve ten random faults.** `bash break.sh break` picks one. For each, keep a record:
+### Part B. Solve, then systematise
+
+3. **Solve ten random faults.** `bash break.sh break` picks one; for each, keep a record:
 
 | Step | Theory list | Test chosen, and why | Result | Theories left |
 |---|---|---|---|---|
 
-Name the cause *and* the evidence, repair it by hand, and confirm with `bash break.sh test`. Only then run `reveal`.
+Name the cause *and* the evidence, repair by hand, confirm with `bash break.sh test`, and only then run `reveal`. **Try it yourself:** before your first test on each fault, write the one test you expect to remove the most theories, and afterwards note whether it did.
 
-**4. Improve your tree.** Draw a decision tree with at most four tests that separates all eight faults. (With four yes-or-no questions you can separate sixteen.) Try it on new faults and count your average number of tests.
+4. **Improve your tree.** Draw a decision tree of at most four yes/no tests that separates all eight faults (four bits separate sixteen). Run it on fresh faults and track your average number of tests.
 
-**5. Two at once.** Modify the script so that it plants *two* faults. Explain why "change one thing at a time and put it back" now matters even more.
+### Part C. Harder
 
-**6. Hand over.** Stop in the middle of a fault and give another learner only your record. Can they continue without asking you anything?
+5. **Two at once.** Modify the script to plant *two* faults, and explain why "change one thing and put it back" matters even more now.
+6. **Hand over.** Stop mid-fault and give another learner only your record. Can they continue without asking you anything? Fix the record wherever they had to.
 
 ## Common mistakes
 
 - Testing from your own desk, not the user's.
-- Changing three things and not knowing which one helped.
-- Falling in love with the first theory and looking only for proof of it. Look for the test that would *kill* it.
-- Believing "nothing changed". Ask "what was done yesterday, by anyone, including providers?"
+- Changing three things and not knowing which helped.
+- Falling in love with the first theory and seeking only proof of it — look for the test that would *kill* it.
+- Believing "nothing changed" — ask "what was done yesterday, by anyone, including providers?"
 
 ## Go deeper
 
-Choosing the best test is information theory. If eight faults are equally likely, you need at least three yes-or-no answers, because 2 x 2 x 2 = 8. A test that is "yes" for four of them gives one full bit. A test that is "yes" for one of them gives much less on average. When some faults are far more common, you ask about those first, for the same reason that frequent letters are short in Morse code. In your organisation the frequencies are known: count the causes in last year's tickets.
+Choosing the best test is information theory. With eight equally likely faults you need at least three yes/no answers (2×2×2 = 8); a test that is "yes" for four of them gives a full bit, one that is "yes" for a single fault gives little on average. When some faults are far more common, ask about those first — the same reason frequent letters are short in Morse code. Your organisation's frequencies are knowable: count the causes in last year's tickets.
 
-People reason badly under stress in predictable ways: **anchoring** on the first idea, and **confirmation bias**, seeing only what fits. Pilots and surgeons use checklists because knowing about these errors does not prevent them. Your record table is a checklist with the same purpose.
+People reason badly under stress in predictable ways — **anchoring** on the first idea and **confirmation bias**, seeing only what fits. Pilots and surgeons use checklists because knowing about these errors does not prevent them; your record table is a checklist with the same purpose.
 
-**Think it through:** a fault disappears while you investigate. The manager says "good, close it". What do you do? (Close the incident and open a problem record. State what is known, which evidence was collected, and what will be captured automatically the next time. A fault that repairs itself also comes back by itself.)
+**Think it through:** a fault disappears while you investigate and the manager says "good, close it". What do you do? *(Close the incident but open a problem record: what is known, which evidence was gathered, and what will be captured automatically next time. A fault that repairs itself also returns by itself.)*
 
 ## Check yourself
 
 1. By address works, by name fails. How many of the seven areas remain?
-2. "No route to host" for a machine on your own subnet: what do you check first?
+2. "No route to host" for a machine on your own subnet — what do you check first?
 3. The page works for everyone except one user. Where do you *not* look?
+4. `test` shows the small page fine (by address and name) but the large file failing. Which two theories remain, and what single test separates them?
+5. Why copy the health baseline *before* breaking anything?
 
-**Answers.** 1: one, the name. 2: the neighbour table, for FAILED. 3: at the server, its firewall in general and the route in the core.
+**Answers.**
+1. One — the name (DNS). By-address success already cleared address, link, gateway, routing and the service.
+2. The neighbour table (`ip neigh`) for `FAILED` — on your own subnet it is an ARP/link/VLAN problem, not routing.
+3. At the server itself, its firewall in general, or the core route — those would break it for everyone, not one user; look near that one user (their address, VLAN, cache).
+4. MTU and loss. Send twenty large, do-not-fragment pings: loss loses *some*, MTU loses *all* — all-or-nothing means MTU.
+5. So you can say what is *different* during the fault. "Different from healthy" is the fastest route to a theory, and you cannot compute it without the healthy snapshot.
 
 ## Your variation
 
-Add two new faults of your own to `break.sh`, choosing ones that your decision tree cannot separate. Then repair the tree.
+Add two new faults to `break.sh` chosen so your decision tree cannot tell them apart — then repair the tree. Designing a fault your method misses is the fastest way to improve the method.
 
 ## Workplace note
 
-Say your method aloud during incidents: "I am testing by address because it removes six causes at once." It calms the room, invites good ideas, and teaches the junior next to you.
+Say your method aloud during incidents: "I am testing by address because it removes six causes at once." It calms the room, invites good ideas, and teaches the junior beside you how to think instead of how to restart.
