@@ -10,7 +10,7 @@ outcomes:
   - "Set up a database with roles, passwords and changes from scripts that may run twice."
   - "Limit every log on a machine, and prove how much space all logs can take at most."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: Roland, date: 2027-01-01}
 book: complete
 own_folders: true
 ---

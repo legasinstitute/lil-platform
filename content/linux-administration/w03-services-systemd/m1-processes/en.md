@@ -10,7 +10,7 @@ outcomes:
   - "Limit a greedy program so that it cannot harm the others."
   - "Build two finished tools: one that finds trouble among the processes, and one that stops programs politely."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: Roland, date: 2027-01-01}
 book: complete
 ---
 ## Ticket
