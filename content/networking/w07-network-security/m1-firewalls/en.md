@@ -9,7 +9,8 @@ outcomes:
   - "Load rules safely without locking yourself out."
   - "Test a firewall from every side."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
+book: complete
 ---
 ## Ticket
 
@@ -18,52 +19,68 @@ signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
 
 Freetown gets a public web server next month. The public must reach the site and nothing else. Staff must reach the internet. And if someone breaks into the web server, they must *not* be able to walk from there into our office.
 
-That last sentence is the one most designs forget.
+That last sentence is the one most designs forget — and the one I will test first.
+
+## Before you begin
+
+You need root, the `lab.sh` library, and `nftables` with `curl`. Everything runs in namespaces on one machine.
+
+```console
+$ mkdir -p ~/lil/net/w07-security && cd ~/lil/net/w07-security
+$ ls lab.sh >/dev/null 2>&1 && echo "lab.sh present" || echo "copy lab.sh from w04"
+$ command -v nft curl >/dev/null && echo "tools present"
+tools present
+```
+
+The one idea to hold: **a firewall's value is in what it denies, and the important chain is `forward`.** Two habits carry the whole lesson — *default deny* (a forgotten service breaks and someone calls, instead of standing open with nobody calling) and *state* (allow a connection's first packet, and one rule lets every reply back). The sentence designs forget is "DMZ to inside: nothing": a hacked public server that cannot reach the office or call out is a contained incident, not a disaster. You will prove that by testing from the web server's side, not only your own — because a firewall tested from one seat is a firewall tested for one seat.
 
 ## Concept
 
 ### What a firewall decides
 
-For each packet: accept, drop (silently) or reject (with an answer). The two foundations of a good policy are:
+For each packet: **accept**, **drop** (silently), or **reject** (with an answer). Two foundations make a policy good:
 
-- **Default deny.** Everything is dropped unless a rule allows it. A forgotten service is then broken, and someone calls. With default allow, a forgotten service is *open*, and nobody calls.
-- **State.** The firewall remembers connections. You allow the first packet of a wanted connection, and one rule accepts all replies. Without state you would have to open every high port for replies.
+| Foundation | Why it matters |
+|---|---|
+| Default deny | a forgotten service breaks and gets reported; default-allow leaves it silently open |
+| State (connection tracking) | allow the first packet of a wanted connection; one rule accepts all its replies — no need to open every high port |
 
 ### Three paths through a Linux machine
 
 | Chain | Traffic |
 |---|---|
 | `input` | to this machine itself |
-| `forward` | through it, from one network to another |
+| `forward` | through it, network to network |
 | `output` | from this machine |
 
-A router's most important chain is `forward`. Beginners often protect `input` beautifully and leave `forward` open.
+A router's most important chain is `forward`. Beginners protect `input` beautifully and leave `forward` wide open — exactly the gap the ticket is about.
 
 ### Reading nftables
 
-nftables is the current Linux firewall. Rules live in chains, chains in tables. A rule is read from left to right, and every part must match:
+Rules live in chains, chains in tables; a rule is read left to right and every clause must match:
 
 ```text
 iifname "wan" oifname "dmz" ip daddr 10.20.8.10 tcp dport { 80, 443 } counter accept comment "public to web"
 ```
 
-"Came in from wan, leaves by dmz, goes to the web server, to TCP port 80 or 443: count it and accept." Rules run from top to bottom until one decides. If none does, the chain's policy applies.
+"Came in from wan, leaves by dmz, to the web server, TCP 80 or 443: count and accept." Rules run top to bottom until one decides; if none does, the chain's policy applies.
 
-### The three-legged design
+### The three-legged (DMZ) design
 
-Put public servers in their own network, the **DMZ**, separate from the inside:
+Put public servers in their own network — the **DMZ** — separate from the inside:
 
-- internet to DMZ: only the published service;
-- inside to DMZ: only what staff need;
-- **DMZ to inside: nothing.** DMZ to internet: nothing, except named needs such as updates.
+| Flow | Allowed? |
+|---|---|
+| internet → DMZ | only the published service (80/443) |
+| inside → DMZ | only what staff need |
+| DMZ → inside | **nothing** |
+| DMZ → internet | nothing, except named needs (updates via a proxy) |
 
-The last line stops a break-in from becoming a disaster. A hacked web server that cannot call out also cannot easily download tools or send your data away.
+The last two lines stop a break-in becoming a catastrophe: a hacked server that cannot call out cannot easily pull tools in or push your data away.
 
 ### NAT: a translation, not a guard
 
-**Source NAT** (masquerade) lets many private machines share one public address. The firewall rewrites the source and remembers how to reverse it. **Destination NAT**, or port forwarding, sends a connection arriving at the public address to an inside machine.
-
-NAT hides addresses by accident. It does not check anything. With IPv6 there is usually no NAT at all, and security rests entirely on the rules, where it always belonged.
+**Source NAT** (masquerade) lets many private machines share one public address; the firewall rewrites the source and remembers how to reverse it. **Destination NAT** (port forwarding) sends a connection arriving at the public address to an inside machine. NAT hides addresses *by accident* — it checks nothing. With IPv6 there is usually no NAT at all, and security rests entirely on the rules, where it always belonged.
 
 ## Watch it done
 
@@ -77,11 +94,13 @@ ok  web -> 10.20.1.10  shut (wanted shut)  a hacked web server cannot reach staf
 ok  web -> 203.0.113.9  shut (wanted shut)  or call out
 ```
 
-"Seven lines, four of them *shut*," says Aminata. "And I ran them from three places: staff, the public, and the web server itself. If you only test from your own desk, you have tested your own desk."
+"Seven lines, four of them *shut*," says Aminata, "and I ran them from three places: staff, the public, and the web server itself. If you only test from your own desk, you have tested your own desk."
 
 ## Lab
 
-**1. Build and test.**
+### Part A. Build and understand
+
+1. Type the lab. A firewall router sits between inside (`lan`), a DMZ (`dmz`) and the outside (`wan`), with a default-deny stateful policy, destination NAT to publish the site, and source NAT for staff — then it tests seven flows from three vantage points.
 
 Save this as `firewall-lab.sh`:
 
@@ -133,15 +152,19 @@ web web  10.20.1.10     shut "a hacked web server cannot reach staff"
 web web  203.0.113.9    shut "or call out"
 ```
 
-**2. Explain every rule** in your own words. Pay attention to `ct state vmap`, the rate limits, and why `invalid` is dropped.
+2. **Explain every rule** in your own words, paying attention to `ct state vmap`, the rate limits, and why `invalid` is dropped.
+3. **Read the counters.** `sudo ip netns exec kfl-fw nft list ruleset` shows how many packets each rule matched; run the tests again and see which grow. A rule stuck at zero for months is a question: why is it here?
 
-**3. Read the counters.** `sudo ip netns exec kfl-fw nft list ruleset` shows how many packets each rule matched. Run the tests again and see which grow. A rule that stays at zero for months is a question: why do we have it?
+### Part B. Break it to understand it
 
-**4. Remove state.** Delete the `ct state` line from the forward chain, reload and test. Which tests fail? Capture on the staff machine and explain what happens to the handshake.
+4. **Remove state.** Delete the `ct state` line from `forward`, reload, and test. Which flows fail? Capture on the staff machine and explain what happens to the TCP handshake with no reply rule.
+5. **Order matters.** Put an "accept everything from lan" rule at the top, then try to block one address below it, and show the block never fires. **Try it yourself:** predict which of the seven tests flip when the accept-all rule is on top, then confirm.
 
-**5. Order matters.** Put a rule that accepts everything from lan at the top, then try to block one address below it. Show that the block never works.
+### Part C. Change rules without locking yourself out
 
-**6. Change rules like a professional.** On a remote machine a wrong rule locks you out. Practise this pattern in the lab:
+6. On a remote machine a wrong rule locks you out. Practise the safe pattern: check, apply, and auto-revert unless you confirm.
+
+Save this as `safe-apply.sh`:
 
 ```bash
 # file: safe-apply.sh
@@ -153,37 +176,44 @@ nft -f "$1"; echo "Applied. Type yes within 30 seconds to keep it."
 if read -r -t 30 a && [ "$a" = yes ]; then echo "kept"; else nft -f "$old"; echo "rolled back"; fi
 ```
 
-Load a rule set that would lock you out, wait, and see the old one return.
+Load a ruleset that would lock you out, wait, and watch the old one return. This single habit has saved more careers than any firewall feature.
 
-**7. Add HTTPS and logging.** Publish port 443 as well. Then read the drops: in the main system `journalctl -k | grep kfl-`. (Inside a namespace the kernel does not log unless `net.netfilter.nf_log_all_netns=1` is set; do that in the lab.)
+7. **Add HTTPS and logging.** Publish 443 too, then read the drops (`journalctl -k | grep kfl-`; inside a namespace set `net.netfilter.nf_log_all_netns=1` first).
 
 ## Common mistakes
 
-- Forgetting that Docker and other tools add their own rules. Look at the *whole* rule set.
-- Blocking all ICMP. "Fragmentation needed" messages are ICMP, and without them large transfers hang. Allow the error types.
-- Writing rules for IPv4 and leaving IPv6 open. The `inet` table covers both.
-- Testing the public address from *inside*. Traffic from staff to the public address needs an extra rule (hairpin NAT). Use the internal address through internal DNS instead.
+- Forgetting that Docker and other tools insert their own rules — read the *whole* ruleset.
+- Blocking all ICMP. "Fragmentation needed" is ICMP; without it large transfers hang. Allow the error types.
+- Writing IPv4 rules and leaving IPv6 open. The `inet` table covers both at once.
+- Testing the public address from *inside* — that needs hairpin NAT; use the internal address via internal DNS instead.
 
 ## Go deeper
 
-**The state table is a resource.** Each connection takes memory and there is a maximum (`net.netfilter.nf_conntrack_max`). When it fills, new connections fail at random while old ones work: a strange fault until you know it. Attackers fill it on purpose. Protections include SYN cookies, limits on new connections from each source, and avoiding tracking for traffic that does not need it.
+**The state table is a finite resource.** Each tracked connection costs memory up to `net.netfilter.nf_conntrack_max`; when it fills, *new* connections fail at random while old ones keep working — a baffling fault until you have seen it, and one attackers cause on purpose. Defences: SYN cookies, per-source new-connection limits, and not tracking traffic that does not need it.
 
-**Next-generation firewalls** also identify applications and users and inspect content. They are useful and costly, and most traffic they see is encrypted. They do not replace the simple zones and default deny that you built. They sit on top.
+**Next-generation firewalls** add application and user identity and content inspection. They are useful and costly, most of what they see is encrypted, and they do **not** replace zones and default-deny — they sit on top of them.
 
-**Think it through:** the web server needs security updates, but you block it from calling out. How do you solve it without opening the internet to it? (A local mirror or an update proxy in a separate zone with a list of allowed destinations. The web server may talk to that proxy only.)
+**Think it through:** the web server needs security updates but you block it from calling out. How do you allow updates without opening the internet to it? *(A local mirror or an update proxy in its own zone with an allow-list of destinations; the web server may reach only that proxy, so a break-in still cannot call arbitrary hosts.)*
 
 ## Check yourself
 
-1. The policy is drop and one rule accepts lan to wan. Why do replies come back?
+1. The policy is `drop` and one rule accepts lan→wan. Why do replies come back at all?
 2. Which chain protects the router's own SSH port?
 3. True or false: NAT blocks incoming attacks.
+4. You delete the `ct state` line from `forward`. Staff can send the first packet to the internet but get nothing back. Why?
+5. A rule "accept all from lan" sits above "drop lan→10.20.8.10:22". Does the drop ever work?
 
-**Answers.** 1: the established state rule. 2: input. 3: false. It has no mapping for unexpected packets, which often has that effect, but filtering is the job of rules.
+**Answers.**
+1. The `ct state established/related accept` line — the reply belongs to an already-allowed connection, so it is accepted without a rule of its own.
+2. `input` — traffic addressed to the firewall itself.
+3. False. NAT has no mapping for unexpected inbound packets, which often *looks* like protection, but filtering is the rules' job; relying on NAT for security fails the day you add IPv6.
+4. Replies are a separate direction; with no state rule and a default-deny policy, the returning packets match nothing and are dropped. State is what lets one allow-rule cover both directions.
+5. No. Rules run top to bottom until one decides; the accept-all matches first and the packet is accepted before the drop is ever reached. Order is policy.
 
 ## Your variation
 
-Add rate limiting: no source may open more than 20 new connections per second to the web server. Use a dynamic set in nftables, test it with a loop, and show that a normal user is not affected.
+Add rate limiting: no source may open more than 20 new connections per second to the web server. Use a dynamic set in nftables, drive it with a loop, and show a normal user is unaffected while a flood is throttled.
 
 ## Workplace note
 
-Every rule should have an owner, a reason and a date. The `comment` field is a start. Firewalls grow for years because nobody dares to delete a rule that nobody understands.
+Every rule should have an owner, a reason and a date — the `comment` field is a start. Firewalls grow for years because nobody dares delete a rule nobody understands; the counter that has read zero for a year is where you begin.

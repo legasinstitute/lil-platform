@@ -9,78 +9,91 @@ outcomes:
   - "Generate firewall rules from the matrix."
   - "Assess a design by asking what an attacker could reach."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
+book: complete
 ---
 ## Ticket
 
 **From:** Aminata Bangura
 **Subject:** What can a scanner reach?
 
-A supplier's report says attackers entered another logistics company through a warehouse scanner, and reached the finance database in forty minutes. The board asks: could that happen to us?
+A supplier's report says attackers entered another logistics company through a warehouse scanner and reached the finance database in forty minutes. The board asks: could that happen to us?
 
-I want an answer in one table, and I want the firewall to be *made from* that table, so they can never disagree.
+I want the answer in one table — and I want the firewall to be *made from* that table, so the policy and the rules can never disagree.
+
+## Before you begin
+
+You need Python 3 and `nftables` (for the syntax check). The generation and blast-radius work is pure Python and runs anywhere.
+
+```console
+$ mkdir -p ~/lil/net/w07-security && cd ~/lil/net/w07-security
+$ command -v python3 nft >/dev/null && echo "tools present"
+tools present
+```
+
+The one idea to hold: **segmentation decides how far the *second* step goes.** It does not stop the first break-in — a phished laptop or an unpatched scanner will happen — but it decides whether the attacker can then walk to the finance database. The tool for reasoning about that is an **access matrix**: one approved line per allowed flow, everything else denied, and the firewall *generated from it* so a human-readable policy and the enforced rules are the same artifact. You will also compute each zone's **blast radius** — what a compromise there could reach directly and in further steps — which turns "are we safe?" into a number the board can act on.
 
 ## Concept
 
 ### Think like the attacker
 
-Most serious incidents do not begin at the important system. They begin at a weak one, a phished laptop, an old camera, a forgotten server, and then move sideways. This is called **lateral movement**. Segmentation does not stop the first break-in. It decides how far the second step can go.
-
-For any design ask: *if this machine is taken over, what can it reach?* That set is its **blast radius**. The aim is to make it small and known.
+Most serious incidents do not begin at the important system; they begin at a weak one — a phished laptop, an old camera, a forgotten server — and move sideways. That is **lateral movement**. For any machine, ask: *if this is taken over, what can it reach?* That set is its **blast radius**, and the aim is to make it small and known.
 
 ### Choosing zones
 
-Group systems that have the same **exposure** (who can reach them), the same **sensitivity** (what harm if lost) and the same **need** to communicate. For KFL:
+Group systems with the same **exposure** (who can reach them), **sensitivity** (harm if lost) and **need** to communicate:
 
 | Zone | Contains | Why separate |
 |---|---|---|
 | guest | visitors | not trusted at all |
 | staff | laptops | exposed to email and web |
-| warehouse | scanners, sensors | old software, rarely updated |
+| warehouse | scanners, sensors | old software, rarely patched |
 | servers | order system | many need it, few may manage it |
 | finance | payment systems | highest value |
 | mgmt | administration of all devices | whoever owns this owns everything |
 
-Too few zones, and everything is reachable. Too many, and nobody understands the rules, so someone adds "any". Six to ten clear zones suit most medium organisations.
+Too few zones and everything is reachable; too many and nobody understands the rules, so someone writes "any". Six to ten clear zones suit most medium organisations.
 
 ### The access matrix
 
-One line for each allowed flow: from, to, protocol, port, **reason** and **owner**. Everything not listed is denied. Business owners can read it, and that is the point: they know whether the warehouse truly needs the database.
+One line per allowed flow: from, to, protocol, port, **reason** and **owner**. Everything unlisted is denied. Business owners can read it — that is the point. Rules for writing it:
 
-Rules for writing it:
-
-- Name the *service*, not "any".
-- If you cannot name the reason, the flow is not approved.
-- Direction is who **starts** the connection.
-- Management flows start in the management zone only.
-- Give temporary access an end date.
+| Rule | Why |
+|---|---|
+| name the *service*, never "any" | "any" is the absence of a decision |
+| no reason → not approved | a flow nobody can justify is a flow nobody owns |
+| direction = who *starts* the connection | state handles the replies |
+| management flows start in mgmt only | otherwise mgmt is reachable from everywhere |
+| temporary access carries an end date | access granted "for now" outlives its reason |
 
 ### Policy, rules and tests from one source
 
-In most companies three things describe the policy: a document, the firewall and somebody's memory. They drift apart within months. If the matrix is data, a program can produce both the rules *and* the tests. Then a disagreement becomes impossible or is found the same day.
+In most companies the policy lives in three places — a document, the firewall, and someone's memory — which drift apart within months. If the matrix is *data*, a program produces both the rules and the tests from it, so a disagreement becomes impossible or is caught the same day.
 
 ## Watch it done
 
-Aminata's matrix has six lines. The program refuses a careless seventh:
+Aminata's matrix has six lines; the generator refuses a careless seventh:
 
-```text
+```console
 $ python3 matrix2nft.py zones.csv matrix.csv
 line 8: every rule needs a reason and an owner
 line 8: 'any port' is not least privilege
 ```
 
-With that line removed, it writes the rules:
+With that line removed it writes rules whose comments carry the reason:
 
 ```text
 iifname "v20" ip saddr 10.20.20.0/24 oifname "v40" ip daddr 10.20.40.0/24 tcp dport 443
   counter accept comment "warehouse-servers: Scanners post deliveries"
 ```
 
-She answers the board: "A stolen scanner can reach the order system on port 443, and nothing else. Not the database, not finance, not staff. The remaining risk is a weakness *in the order system itself*. So that is where the next money should go."
+She answers the board: "A stolen scanner can reach the order system on 443 and nothing else — not the database, not finance, not staff. The remaining risk is a weakness *in the order system itself*, so that is where the next money goes."
 
 ## Lab
 
-**1. Zones and matrix.** Save the starting files.
+### Part A. Zones, matrix, generator
+
+1. Save the starting data.
 
 Save this as `zones.csv`:
 
@@ -106,7 +119,7 @@ mgmt,servers,tcp,22,Administration,Infrastructure
 mgmt,finance,tcp,22,Administration,Infrastructure
 ```
 
-**2. The generator.**
+2. Type the generator. It validates every line (known zones, a reason, an owner, a real protocol, a named port) before emitting a default-deny ruleset.
 
 Save this as `matrix2nft.py`:
 
@@ -133,13 +146,26 @@ for r in rules:
 print('    limit rate 10/minute log prefix "seg-drop "\n    counter comment "default deny"\n  }\n}')
 ```
 
-Run it, read the output beside the matrix, and check the syntax with `nft -c -f`.
+```console
+$ python3 matrix2nft.py zones.csv matrix.csv > kfl.nft && nft -c -f kfl.nft && echo "syntax OK"
+syntax OK
+```
 
-**3. Challenge the matrix.** Two of its lines deserve an argument. Finance reads the order database directly on 5432: what is the risk, and what would you propose? (A read-only copy or a reporting interface.) Management reaches finance by SSH: from which machines, used by whom, with which second factor?
+3. **Prove it refuses "any".** Append a careless rule and watch the generator reject it rather than emit an open firewall:
 
-**4. Complete it for KFL.** Add what is missing: DNS and DHCP for all zones, printing, time synchronisation, updates, backups, monitoring, guest internet. Every line needs a reason and an owner. You will find that the forgotten flows are the infrastructure ones.
+```console
+$ cp matrix.csv m2.csv; echo "staff,finance,tcp,any,," >> m2.csv
+$ python3 matrix2nft.py zones.csv m2.csv || echo "(refused, as it should)"
+line 8: every rule needs a reason and an owner
+line 8: 'any port' is not least privilege
+(refused, as it should)
+```
 
-**5. Calculate the blast radius.** Write `blast.py`: read the matrix and print, for each zone, what an attacker could reach **directly** and what in **further steps**, assuming that every reached service might be taken over:
+### Part B. Compute the blast radius
+
+4. Type the blast-radius tool. For each zone it walks the matrix outward, assuming any reached service might itself be taken over, and prints what is reachable at each step.
+
+Save this as `blast.py`:
 
 ```python
 # file: blast.py
@@ -157,38 +183,53 @@ for start in zones:
     print(f"{start:10} " + ("  then  ".join(steps) or "nothing"))
 ```
 
-Which zone has the largest radius? What does that say about protecting it?
+```console
+$ python3 blast.py zones.csv matrix.csv
+```
 
-**6. Find the shortcut.** Real segmentation fails at machines with a foot in two zones: a server with two network cards, a laptop on cable and guest Wi-Fi, a vendor's remote-access box. List three that could exist at KFL and how you would discover each.
+Read the `warehouse` line: it can reach `servers(443)` and, because nothing is allowed *out* of servers, stops there. **Try it yourself:** before running, predict which zone has the *largest* radius and why — then confirm, and say what that tells you about where to spend defensive effort.
 
-**7. Write the board's page**: the question, the answer, the table, the remaining risk and the next step, with no technical words that you do not explain.
+### Part C. Challenge, complete, report
+
+5. **Challenge the matrix.** Two lines deserve an argument. Finance reads the order database directly on 5432 — what is the risk, and what would you propose instead (a read-only replica, a reporting interface)? Management reaches finance by SSH — from which machines, by whom, with what second factor?
+6. **Complete it for KFL.** Add the flows everyone forgets: DNS/DHCP for all zones, printing, time sync, updates, backups, monitoring, guest internet. Every line needs a reason and an owner — the forgotten flows are almost always the infrastructure ones.
+7. **Find the shortcut.** Segmentation fails at machines with a foot in two zones: a server with two NICs, a laptop on cable *and* guest Wi-Fi, a vendor's remote-access box. List three that could exist at KFL and how you would discover each.
+8. **Write the board's page:** the question, the answer, the table, the remaining risk and the next step — no technical word left unexplained.
 
 ## Common mistakes
 
-- Zones by department. Two departments with the same laptops and the same needs are one zone.
-- One huge "servers" zone. A test server and the payroll server do not belong together.
-- Allowing replies as a separate rule. State handles them. A reverse rule *opens* the other direction.
+- Zones by department. Two departments with the same laptops and needs are one zone.
+- One huge "servers" zone — a test box and the payroll server do not belong together.
+- Allowing replies as a separate rule. State handles them; a reverse rule *opens* the other direction.
 - Exempting administrators from everything. Their laptops are the best target in the company.
 
 ## Go deeper
 
-**Micro-segmentation** takes this to each machine: the filter sits on every host or virtual switch, so two servers in the same subnet cannot talk unless allowed. Cloud security groups and Kubernetes network policies are the same idea. The difficulty is never the technology. It is knowing the real flows. So start by *observing*: log what is used for a month, propose a matrix, run it in "log only" mode, and enforce last.
+**Micro-segmentation** pushes the filter onto every host or virtual switch, so two servers in one subnet cannot talk unless allowed — cloud security groups and Kubernetes network policies are the same idea. The hard part is never the technology but knowing the real flows, so start by *observing*: log what is actually used for a month, propose a matrix, run it in log-only mode, and enforce last.
 
-**Industrial and medical networks** use the zone and conduit model of the ISA/IEC 62443 standards. Devices there may be twenty years old and cannot be patched, and a scan can stop a machine. Separation is often their only protection.
+**Industrial and medical networks** use the zone-and-conduit model of ISA/IEC 62443. Their devices may be twenty years old, unpatchable, and stoppable by a mere scan — so separation is often their only protection, and the matrix is the design, not an add-on.
 
-**Think it through:** marketing asks for a rule: "allow the new cloud tool, all ports, all addresses, urgent". What do you answer? (Ask what it does and who starts the connection. It is almost always HTTPS *from* staff to named hosts, which may already work. If it is urgent, give the smallest rule that works, with an end date and an owner.)
+**Think it through:** marketing asks for "allow the new cloud tool, all ports, all addresses, urgent". What do you answer? *(Ask what it does and who starts the connection — it is almost always HTTPS *from* staff to named hosts, which may already be allowed. If it is truly urgent, give the smallest rule that works, with an end date and an owner, never "any".)*
 
 ## Check yourself
 
 1. The warehouse sends data to the server and gets answers. How many matrix lines are needed?
-2. Finance can be reached by one zone only. Is it safe?
+2. Finance is reachable from one zone only. Is it safe?
+3. The generator rejects `staff,finance,tcp,any,,`. Give the two distinct reasons it prints.
+4. `blast.py` shows `warehouse  then  servers(443)` and nothing further. Why does the walk stop there?
+5. A server has two network cards, one in `servers` and one in `mgmt`. Why does that quietly defeat the matrix?
 
-**Answers.** 1: one. 2: only as safe as that zone, the management zone, and as every machine in finance that reads email.
+**Answers.**
+1. One — the reply direction is handled by connection state, so you list only the flow the warehouse *starts*.
+2. Only as safe as that one zone (and mgmt, which can reach finance), and as every machine in finance that also reads email. "Reachable from one zone" is necessary, not sufficient.
+3. The port is `any` ("'any port' is not least privilege"), and the reason and owner fields are empty ("every rule needs a reason and an owner").
+4. Nothing is allowed *out* of `servers` in the matrix, so once the attacker reaches it there is no further approved flow to follow — the radius ends. That is the design working.
+5. Traffic can pass *through* the machine between the two zones without crossing the firewall, so the matrix (enforced at the firewall) never sees it — a dual-homed host is a hole the rules cannot close.
 
 ## Your variation
 
-Add an `expires` column. The generator should leave out expired rules and warn about those ending within 14 days.
+Add an `expires` column. The generator should omit expired rules and warn about any ending within 14 days — turning "temporary access" from a promise into something the tool enforces.
 
 ## Workplace note
 
-An access matrix with owners is one of the most requested documents in audits against ISO 27001 and PCI DSS. Being the person who can produce it from live, tested data is a career advantage in both security and network teams.
+An access matrix with owners is one of the most-requested documents in ISO 27001 and PCI DSS audits. Being the person who can produce it from live, tested data — not a stale spreadsheet — is a real advantage in both security and network teams.
