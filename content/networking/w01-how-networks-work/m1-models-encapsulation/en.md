@@ -11,7 +11,6 @@ outcomes:
 kit: "lil-networking@0.1.0"
 signoff: {expert: pending, date: pending}
 book: complete
-own_folders: true
 ---
 ## Ticket
 
