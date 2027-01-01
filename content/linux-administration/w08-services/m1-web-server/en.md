@@ -10,7 +10,7 @@ outcomes:
   - "Make certificates, find the four usual certificate faults, and explain what Let's Encrypt automates."
   - "Find 403, 404, 413, 502 and 504 in minutes, and update a program without losing a single request."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

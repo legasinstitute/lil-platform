@@ -10,7 +10,7 @@ outcomes:
   - "Build a book about all jobs, and an examiner that names the ones that are late."
   - "Clean up an inherited crontab and move it to timers made from one table."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

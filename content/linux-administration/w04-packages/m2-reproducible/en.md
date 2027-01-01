@@ -10,7 +10,7 @@ outcomes:
   - "Create a fresh, empty Ubuntu inside your own in one minute, and prove your setup on it."
   - "Do the same job in three ways (script, package, Ansible) and choose with reasons."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

@@ -10,7 +10,7 @@ outcomes:
   - "Build your own package and your own signed repository, and install from it."
   - "Repair the six usual package problems."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

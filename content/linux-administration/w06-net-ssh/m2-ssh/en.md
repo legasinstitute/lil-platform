@@ -10,7 +10,7 @@ outcomes:
   - "Give keys that can do exactly one thing, and access that ends by itself."
   - "Build two finished tools: a check of the door from outside, and the access of a whole team from one table."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

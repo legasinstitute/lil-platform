@@ -10,7 +10,7 @@ outcomes:
   - "Bring it onto a distant server without locking yourself out, and prove that it survives a restart."
   - "Plan and build the firewall of a router between departments alone."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

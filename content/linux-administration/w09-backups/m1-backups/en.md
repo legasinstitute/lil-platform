@@ -10,7 +10,7 @@ outcomes:
   - "Put a second copy into a place where even an attacker with all rights on the server cannot destroy it."
   - "Bring back one file, one table and a whole folder, and prove by checksums that they are the same."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---
