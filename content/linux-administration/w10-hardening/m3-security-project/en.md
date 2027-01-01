@@ -10,7 +10,7 @@ outcomes:
   - "Rebuild clean from code and backup, and be sure the attacker's way in is closed before you go live."
   - "Write the plan and the report, and run the whole thing against the clock as a drill."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---
