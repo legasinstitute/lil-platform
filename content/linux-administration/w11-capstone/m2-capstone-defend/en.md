@@ -10,7 +10,7 @@ outcomes:
   - "Answer hard questions about failure and recovery the way the owner of a production server must."
   - "Write a one-page summary a manager can read and a runbook an engineer can act on."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

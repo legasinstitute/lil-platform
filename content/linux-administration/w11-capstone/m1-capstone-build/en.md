@@ -10,7 +10,7 @@ outcomes:
   - "Write a runbook another administrator can operate, recover and extend from."
   - "Check your own work against an acceptance test, honestly, and fix what fails."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

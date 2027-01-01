@@ -10,7 +10,7 @@ outcomes:
   - "Find the signs of a break-in: a new account, a new open port, a new program that runs as root."
   - "Build a watchman that reports once a day what changed, and at once what must never change."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---
