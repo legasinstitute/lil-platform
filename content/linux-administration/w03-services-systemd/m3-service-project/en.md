@@ -10,7 +10,7 @@ outcomes:
   - "Install a new version safely, and go back by itself when the new one is faulty."
   - "Build a second service alone that depends on the first."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 ---
 ## Ticket

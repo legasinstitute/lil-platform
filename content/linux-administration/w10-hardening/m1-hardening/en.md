@@ -10,7 +10,7 @@ outcomes:
   - "Slow down somebody who guesses passwords, and lock an account that is under attack."
   - "Write a scoring tool that checks a couple of dozen controls, and bring a fresh server from a poor score to a good one."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---

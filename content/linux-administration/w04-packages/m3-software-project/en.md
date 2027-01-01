@@ -10,7 +10,7 @@ outcomes:
   - "Bring out a new version and go back, with Git as the only switch."
   - "Plan and build a second, different server alone."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: Roland, date: 2027-01-01}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 own_folders: true
 ---
