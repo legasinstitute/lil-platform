@@ -9,7 +9,7 @@ outcomes:
   - "Read delay, loss and jitter without being fooled by a slow or silent hop."
   - "Build a four-machine network on one computer and walk a path across it by hand."
 kit: "lil-networking@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: "Alfred Semion Bockarie", date: 2027-01-01}
 book: complete
 ---
 ## Ticket
