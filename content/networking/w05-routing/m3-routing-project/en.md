@@ -9,38 +9,68 @@ outcomes:
   - "Secure and document a routing design."
   - "Compare static and dynamic routing with evidence."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
+book: complete
 ---
 ## Ticket
 
 **From:** Aminata Bangura
 **Subject:** I do not want to be phoned at 3 a.m.
 
-Same triangle. This time the routers will find the paths, and when I cut a cable they will find another without us. Show me how many seconds it takes. Then tell me what else could go wrong, because something always can.
+Same triangle as last week. This time the routers find the paths themselves, and when I cut a cable they find another without us touching anything. Show me how many seconds that takes — measured, not estimated. Then tell me what else could go wrong, because something always can.
+
+## Before you begin
+
+This is the week-five capstone. You need root, the `lab.sh` library and `routed-lab.sh` from earlier this week (the project builds on them), and **FRRouting** — the open-source routing suite used inside many commercial routers.
+
+```console
+$ mkdir -p ~/lil/net/w05-routing && cd ~/lil/net/w05-routing
+$ ls lab.sh routed-lab.sh >/dev/null 2>&1 && echo "prereqs present" || echo "bring lab.sh + routed-lab.sh here"
+$ command -v vtysh >/dev/null && echo "frr installed" || echo "run: sudo apt install frr"
+```
+
+The one idea to hold: **with a dynamic protocol, repair time is almost entirely detection time.** Flooding the change, recalculating shortest paths and installing routes take milliseconds on a small network; what you wait for is the protocol *noticing* a neighbour is gone. If your own interface drops, that is instant; if the far end dies silently, you wait a dead-interval. This week you will *measure* that — and the number you get (around four seconds with the lab's timers) is the single most convincing thing you can put in a design document. Dynamic routing removes the 870 hand-typed routes from last week, but it does not remove the need to engineer it: an unguarded OSPF will believe a visitor's laptop.
 
 ## Concept
 
 ### OSPF in one page
 
-Each router says **hello** on its links. Neighbours that agree on timers, area and network form an *adjacency* and exchange what they know until both reach the state **Full**. Each router describes its own links in small records, link-state advertisements, which are flooded to all. Now everyone holds the same map. Each router calculates the shortest path to every network and puts the result in its routing table.
+Each router says **hello** on its links. Neighbours that agree on timers, area and network type form an *adjacency* and exchange what they know until both reach the state **Full**. Each router then describes its own links in small records (link-state advertisements) which are flooded to every router, so all hold an identical **map**. Each runs Dijkstra's shortest-path algorithm on that map and installs the results.
 
 | Term | Meaning |
 |---|---|
-| Router ID | a unique name in the form of an address; set it by hand |
-| Cost | the price of a link; the lowest total wins |
+| Router ID | a unique name shaped like an address; set it by hand |
+| Cost | the price of a link; the lowest total path wins |
 | Area | a group of routers sharing one detailed map; area 0 is the centre |
-| Hello and dead interval | how often to say hello, and how long silence means death (10 and 40 seconds by default) |
+| Hello / dead interval | how often to greet, and how long silence means death (defaults 10 s / 40 s) |
 | Passive interface | announce this network but never speak OSPF on it |
+| Adjacency states | Down → Init → 2-Way → ExStart → Exchange → Full |
 
-**Passive** deserves emphasis. User networks must be announced, but no router should form an adjacency there. Otherwise a visitor's laptop could join and announce itself as the best path to your data centre.
+**Passive** deserves emphasis: user networks must be *announced*, but no router should form an adjacency on them — otherwise a laptop on the staff VLAN could join OSPF and announce itself as the best path to the data centre.
 
 ### How long does a repair take?
 
-Repair time = detection + flooding + calculation + installing the routes. On a small network the last three take milliseconds. **Detection dominates.** If the interface goes down on this side, it is instant. If the far side dies silently, you wait for the dead interval: 40 seconds by default, 4 seconds with the settings in this lab, or well below one second with BFD.
+`repair = detection + flooding + calculation + installation`. On a small network the last three are milliseconds, so **detection dominates**:
+
+| How the link fails | Detection time |
+|---|---|
+| interface goes down on *this* side | near-instant (the kernel knows) |
+| far side dies silently, default timers | up to the dead interval — 40 s |
+| far side dies silently, this lab's timers | ~4 s (dead interval 4) |
+| far side dies silently, with BFD | well under 1 s |
 
 ### Dynamic does not mean careless
 
-The protocol believes its neighbours. Real designs add: passive interfaces on user networks, authentication between routers, filters on what may enter from other sources, fixed router IDs, a deliberate cost on every link, and alarms when the number of neighbours changes.
+The protocol believes its neighbours, so real designs add guards:
+
+| Guard | Protects against |
+|---|---|
+| passive-interface on user networks | a rogue router/laptop joining from a user VLAN |
+| authentication between routers | a forged neighbour on a link |
+| filters on redistributed routes | a static/BGP mistake flooding the area |
+| fixed router IDs | routes flapping when an ID changes on reboot |
+| a deliberate cost per link | slow links being chosen as "equal" to fast ones |
+| an alarm on neighbour-count change | a silent adjacency loss or a new, unexpected one |
 
 ## Watch it done
 
@@ -62,13 +92,14 @@ ok  Kenema reachable again after 4033 ms, now through Bo:
  4  10.20.3.10
 ```
 
-Aminata reads it aloud. "Nobody typed a route. The link between Bo and Kenema has *two* next hops: both ways cost the same, so it uses both. The repair took 4,033 milliseconds. Our dead interval is 4 seconds. There is your proof that detection is the whole cost."
+"Nobody typed a route," Aminata says. "The link to Bo and Kenema has *two* next hops — both paths cost the same, so it uses both. The repair took 4,033 ms; our dead interval is 4 seconds. There is your proof that detection is the whole cost."
 
 ## Lab
 
-**1. Install FRRouting:** `sudo apt install frr`. It is the open-source routing suite used in many commercial products. Its commands look like Cisco's, which is useful on your CV. If it starts its own service, stop it: `sudo systemctl disable --now frr`.
+### Part A. Install and run
 
-**2. Run the lab** in the same folder as `lab.sh` and `routed-lab.sh`.
+1. **Install FRRouting:** `sudo apt install frr`. Its commands resemble Cisco's, which is useful on a CV. If it starts its own service, stop it so it does not clash with the lab: `sudo systemctl disable --now frr`.
+2. Run the lab in the same folder as `lab.sh` and `routed-lab.sh`. It builds the triangle, flushes every static route, and lets OSPF find the paths, then cuts a link and times the repair.
 
 Save this as `ospf-lab.sh`:
 
@@ -97,7 +128,9 @@ until can pc-ftn 10.20.3.10; do :; done; echo "ok  Kenema reachable again after 
 run pc-ftn traceroute -n -q1 -w1 10.20.3.10 | tail -n +2
 ```
 
-**3. Inspect.** While it runs:
+### Part B. Inspect and measure
+
+3. **Inspect** while it runs. The database must be identical on every router — that is what "everyone holds the same map" means:
 
 ```bash
 sudo vtysh -N kfl-ftn -c 'show ip ospf neighbor'
@@ -105,47 +138,51 @@ sudo vtysh -N kfl-ftn -c 'show ip ospf database'
 sudo vtysh -N kfl-ftn -c 'show ip route ospf'
 ```
 
-Compare the database on two routers. They should be identical. Explain why that matters.
+4. **Measure properly.** Write a loop that cuts and restores the link ten times, recording each repair. Do it with hello/dead at 1 s/4 s and again at 10 s/40 s, and report median and worst. Then cut the *Freetown* side and compare. **Try it yourself:** predict, before measuring, whether cutting *your own* side versus the *far* side changes the repair time, and by roughly how much.
 
-**4. Measure properly.** Write a loop that cuts and restores the link ten times and records each repair time. Do it with hello and dead at 1 and 4 seconds, and at 10 and 40. Report the median and the worst. Then cut the *Freetown* side and compare.
+### Part C. Engineer, attack, defend, document
 
-**5. Engineer the traffic.** The Freetown to Kenema link is a slow radio link. Give it a cost of 100 on both ends (`ip ospf cost 100` under the interface). Show that traffic now goes through Bo, and still uses the radio link when Bo fails.
-
-**6. Attack and defend, in your lab.** Remove `passive-interface lan` in Freetown and start a "laptop" namespace on that network, running OSPF and announcing 10.20.3.0/25. Watch traffic for Kenema go to it. (Why /25?) Now defend: put passive back, add authentication on the router links, and show that the attack fails.
-
-**7. Add Makeni**, connected to Bo. Count the routers you had to change and compare with last lesson.
-
-**8. Write the design document**: diagram, addresses, router IDs, costs with reasons, timers with reasons, security measures, test matrix, measured repair times, and how to go back to static routes if OSPF must be removed.
+5. **Engineer the traffic.** Treat Freetown↔Kenema as a slow radio link: give it `ip ospf cost 100` on both ends. Show that traffic now prefers the path via Bo, yet still falls back to the radio link when Bo fails.
+6. **Attack and defend — in your lab only.** Remove `passive-interface lan` in Freetown, start a "laptop" namespace on that network running OSPF and announcing `10.20.3.0/25`, and watch Kenema's traffic divert to it. (Why `/25`? — longest prefix beats the real `/24`.) Then defend: restore passive, add authentication on the router links, and show the attack fails.
+7. **Add Makeni**, connected to Bo, and count the routers you had to change — compare with last week's static triangle.
+8. **Write the design document:** diagram, addresses, router IDs, costs with reasons, timers with reasons, security measures, test matrix, measured repair times, and how to revert to static routes if OSPF must be removed.
 
 ## Common mistakes
 
-- Timers that differ at the two ends. The neighbours never appear, with no obvious error. Check with `show ip ospf interface`.
-- Two routers with the same router ID. Routes appear and vanish without pattern.
-- An MTU mismatch, where neighbours stop at the state `ExStart` or `Exchange`. It is a classic interview question.
-- Setting timers very low on every link. A busy router that misses a few hellos will tear the network down by itself.
+- Timers that differ at the two ends — neighbours never form, with no obvious error. Check `show ip ospf interface`.
+- Two routers sharing a router ID — routes appear and vanish without pattern.
+- An MTU mismatch — adjacency sticks at `ExStart`/`Exchange`. A classic interview question.
+- Very low timers on every link — a busy router that misses a few hellos tears the network down by itself.
 
 ## Go deeper
 
-OSPF calculates paths by Dijkstra's algorithm, with work that grows roughly as links times the logarithm of routers. The real limit is not the calculation but the flooding: in a very large area every flap reaches everyone. Areas and summaries contain it. This is where your week 2 address plan pays off, because a site that can be summarised hides its instability.
+OSPF's Dijkstra calculation grows roughly as links × log(routers), but the real limit is flooding: in one large area, every flap reaches everyone. Areas and summaries contain it — which is where your week-2 address plan pays off, because a summarisable site hides its own instability from the rest of the network.
 
-During the repair, routers do not update at the same instant. For a few milliseconds one may send to another that still sends back: a **micro-loop**. Large networks use loop-free alternates or segment routing to install a pre-calculated backup path.
+During a repair, routers do not update at the same instant; for a few milliseconds one may forward to another that forwards back — a **micro-loop**. Large networks use loop-free alternates or segment routing to pre-install a backup path and avoid it.
 
-Very large data centres often choose **BGP** inside, not OSPF. It limits how far a change spreads, and its policies are explicit. RFC 7938 explains the reasoning and is very readable.
+Very large data centres often run **BGP** internally rather than OSPF, because it bounds how far a change spreads and makes policy explicit (RFC 7938 is a readable account).
 
-**Think it through:** your manager asks for "sub-second failover everywhere". What do you ask first? (What does a second of outage cost, for which application? Then use BFD where it matters, and check that both paths do not share one cable, one power supply or one provider. Protocols cannot repair a shared failure.)
+**Think it through:** your manager asks for "sub-second failover everywhere". What do you ask first? *(What does one second of outage cost, for which application? Then use BFD where it is justified — and check the two paths do not share one cable, one power feed or one provider, because no protocol can route around a shared failure.)*
 
 ## Check yourself
 
-1. Neighbours are stuck in `ExStart`. What do you check first?
-2. Why is a cost set by hand better than the default?
-3. The database is the same everywhere, but one router has a wrong route. What is wrong?
+1. Two neighbours are stuck in `ExStart`. What do you check first?
+2. Why is a cost set by hand better than the default on modern links?
+3. The database is identical everywhere, yet one router has a wrong route. Where is the fault?
+4. Your measured repair was ~4 s with dead-interval 4 s, but ~40 s on another link with defaults. Why, and what one change would bring both under a second?
+5. You remove `passive-interface lan` and a laptop announces `10.20.3.0/25`. Why does traffic for Kenema follow the laptop rather than the real router?
 
-**Answers.** 1: MTU on both ends. 2: old defaults give every link of 100 Mbit/s and above the same cost, so fast and slow look alike. 3: not the protocol's knowledge; look for a static route or a more specific entry that wins.
+**Answers.**
+1. MTU on both ends — an MTU mismatch hangs the database exchange at `ExStart`/`Exchange`.
+2. Default cost treats every link of 100 Mbit/s and above as equal, so a slow radio link looks as good as fibre; a hand-set cost lets the fast path win.
+3. Not in OSPF's knowledge (the map agrees). Look for a *static* route or a more specific entry on that router winning the longest-prefix match over the OSPF route.
+4. Repair ≈ detection, and detection ≈ the dead interval for a silent far-end failure (4 s vs 40 s). BFD drops detection below a second without lowering OSPF's own timers dangerously.
+5. Longest-prefix match: `/25` is more specific than the real `/24`, so every router prefers the laptop's route — which is exactly why user interfaces must be passive and links authenticated.
 
 ## Your variation
 
-Replace OSPF with BGP between the three sites, one private AS number for each. Measure the repair time and compare the configuration, the output and the control you gain.
+Replace OSPF with BGP between the three sites, a private AS number each. Measure the repair time and compare the configuration length, the output, and the degree of policy control you gain — the trade dynamic protocols make between simplicity and control.
 
 ## Workplace note
 
-This project is a portfolio centrepiece: running code, a measured recovery time, an attack and a defence. Put the graph of repair times on the first page. Most candidates say "I know OSPF". You will show four thousand and thirty-three milliseconds, and explain every one.
+This project is a portfolio centrepiece: running code, a measured recovery time, an attack, and a defence. Put the graph of repair times on the first page. Most candidates say "I know OSPF"; you will show four thousand and thirty-three milliseconds and explain every one of them.
