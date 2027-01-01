@@ -9,16 +9,29 @@ outcomes:
   - "Find reachability faults with an analyser before deployment."
   - "Avoid the costly and dangerous defaults."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
+book: complete
 ---
 ## Ticket
 
 **From:** Aminata Bangura
 **Subject:** The database that was on the internet
 
-A partner company placed its customer database in the cloud. The security group said "allow 5432 from 0.0.0.0/0", because a developer needed access from home. It was found by a scanner within hours.
+A partner company placed its customer database in the cloud. The security group said "allow 5432 from 0.0.0.0/0", because a developer needed access from home. A scanner found it within hours.
 
-We will build our portal in the cloud next. You already know everything that is needed. The names are different, the mistakes are the same.
+We build our portal in the cloud next. You already know everything needed — the names are different, the mistakes are the same.
+
+## Before you begin
+
+You need only Python 3 — the whole lesson is a reachability analyser over a design written as data. No cloud account, no money spent.
+
+```console
+$ mkdir -p ~/lil/net/w10-cloud && cd ~/lil/net/w10-cloud
+$ python3 -c "import ipaddress, json; print('ready')"
+ready
+```
+
+The one idea to hold: **a cloud network is the lab you already built, with new names — and every connection passes eight gates, so one careless rule should never be enough to lose data.** A VPC is your lab, a subnet is a subnet, a security group is the stateful host firewall, a network ACL is the stateless border filter. A packet from A to B must pass A's group-out, A's route, A's ACL-out, B's ACL-in, B's group-in, and the matching gates for the reply — eight in all. Cloud faults feel mysterious to people who try things at random and simple to people who walk the list. You will build an analyser that walks it for you and names *which* gate closed, and you will reproduce the partner's leak to see that three more walls stood behind the one they removed — defence in depth, made concrete.
 
 ## Concept
 
@@ -26,40 +39,47 @@ We will build our portal in the cloud next. You already know everything that is 
 
 | You built | In the cloud | Note |
 |---|---|---|
-| the whole lab | virtual private cloud (VPC, or VNet in Azure) | your own address space |
-| a subnet with its VLAN | subnet | in AWS it lives in one availability zone; in Azure and Google Cloud it spans the region |
-| routing table | route table | attached to subnets (in Google Cloud, to the network) |
-| router's outside interface | internet gateway | does nothing without a route *and* a public address |
-| masquerade | NAT gateway | lets private machines call out; you pay for each hour and each gigabyte |
-| stateful firewall on the host | **security group** | allow rules only, follows the machine |
-| stateless filter at the border | **network ACL** (AWS) | numbered allow and deny rules, must allow replies |
-| routed link between sites | peering, transit gateway, VPN | peering does not pass traffic on to a third network |
+| the whole lab | virtual private cloud (VPC / VNet) | your own address space |
+| a subnet with its VLAN | subnet | AWS: one availability zone; Azure/GCP: spans the region |
+| routing table | route table | attached to subnets (in GCP, to the network) |
+| router's outside interface | internet gateway | useless without a route *and* a public address |
+| masquerade | NAT gateway | outbound for private machines; billed per hour and per GB |
+| stateful host firewall | **security group** | allow rules only; follows the machine |
+| stateless border filter | **network ACL** (AWS) | numbered allow/deny; must allow replies |
+| routed link between sites | peering / transit gateway / VPN | peering is not transitive |
 
-"Public subnet" is only a phrase. It means a subnet whose route table sends 0.0.0.0/0 to an internet gateway.
+"Public subnet" is only a phrase: a subnet whose route table sends `0.0.0.0/0` to an internet gateway.
 
 ### Security group or ACL?
 
-The **security group** is stateful. Allow the request and the reply is automatic. Its best feature is that a rule can name *another group* instead of an address: "database accepts 5432 from members of `app`". Machines come and go and the rule stays right. The **ACL** is stateless. For each allowed request you must also allow the reply to a high port. Use groups for almost everything, and ACLs for a few broad statements such as "the data subnet never talks to the internet".
+| | Security group | Network ACL |
+|---|---|---|
+| State | stateful — reply is automatic | stateless — allow the reply to a high port yourself |
+| Rules | allow only | numbered allow *and* deny |
+| Can reference | another group ("db accepts 5432 from members of `app`") | addresses only |
+| Use for | almost everything | a few broad statements ("data subnet never talks to the internet") |
 
-### The path of a packet
+A group rule that names a group, not an address, stays correct as machines come and go — the single most useful cloud-networking feature.
 
-For a connection from A to B, all of these must agree: A's group outbound, the route from A's subnet, A's ACL outbound, B's ACL inbound, B's group inbound, B's ACL outbound for the reply, A's ACL inbound for the reply, and the route back. Eight gates. One closed gate gives silence. That is why cloud network faults feel mysterious to people who try things at random, and simple to people who walk the list.
+### The path of a packet — eight gates
 
-### Design for failure of a building
+For A→B, all must agree: A's group-out, the route from A's subnet, A's ACL-out, B's ACL-in, B's group-in, B's ACL-out for the reply, A's ACL-in for the reply, and the route back. One closed gate gives silence — which is why walking the list beats guessing.
 
-Providers divide regions into **availability zones** with separate power and network. A design on two zones survives the loss of one. So each layer (public, application, data) has a subnet in at least two zones, and each zone has its own way out.
+### Design for the failure of a building
+
+Providers split regions into **availability zones** with separate power and network. A design across two zones survives losing one, so each layer (public, app, data) has a subnet in at least two zones, each with its own way out.
 
 ### Defaults that cost
 
-- Traffic *out* of the cloud and *between* zones is billed. A chatty design can cost more in traffic than in machines.
-- A NAT gateway charges for each gigabyte. Large transfers to the provider's own storage should use a private endpoint.
-- Address ranges cannot easily be changed. Choose one that does not overlap with your offices (week 2).
+- Traffic *out* of the cloud and *between* zones is billed; a chatty design can cost more in traffic than in machines.
+- A NAT gateway charges per GB — large transfers to the provider's own storage should use a private endpoint.
+- Address ranges cannot easily change later — pick one that does not overlap your offices (week 2).
 
 ## Watch it done
 
-Aminata describes a three-layer design as data and lets a small analyser walk the gates:
+Aminata writes a three-layer design as data and lets the analyser walk the gates:
 
-```text
+```console
 $ python3 vpc.py design.json
 ok   41.223.0.9   -> lb1            443  open
 ok   41.223.0.9   -> app1          8080  blocked: app-a has no path from the internet
@@ -70,11 +90,13 @@ ok   app1         -> 151.101.1.1    443  open
 ok   db1          -> 151.101.1.1    443  blocked: security group of the sender, outbound
 ```
 
-"Four lines open, three blocked, and the program says *which gate* closed. Now the partner's mistake." She adds the famous rule, 5432 from 0.0.0.0/0, to the database group and tests from outside. "Still blocked. No path from the internet, no public address, and the ACL. Three more walls. One careless rule should never be enough to lose the data. That is **defence in depth**."
+"Four open, three blocked, and it says *which gate* closed. Now the partner's mistake." She adds `5432 from 0.0.0.0/0` to the database group and tests from outside. "Still blocked — no path from the internet, no public address, and the ACL. Three more walls. One careless rule should never be enough to lose the data. That is **defence in depth**."
 
 ## Lab
 
-**1. The analyser and the design.**
+### Part A. The analyser and the design
+
+1. Type the analyser. It follows a packet exactly as a provider does: route table, ACL out and in, security group, and the return path.
 
 Save this as `vpc.py`:
 
@@ -160,45 +182,54 @@ Save this as `design.json`:
    {"from": "db1",        "to": "151.101.1.1", "port": 443, "want": "blocked"}]}
 ```
 
-**2. Read `reach`** and write the eight gates in the order the code checks them. Compare with the list above.
+2. **Read `reach`** and write the eight gates in the order the code checks them; compare with the list in Concept.
 
-**3. Repair four faults.** Make each change separately, predict the message, run, and undo: remove the outbound rule from the `data` ACL; change `private` to have no default route; remove "public" from lb1; swap the numbers so that a deny rule comes before the allow.
+### Part B. Break it, leak it
 
-**4. Reproduce the partner's leak completely.** How many changes are needed before the database is truly reachable from the internet? List them. Each is a wall that someone removed.
+3. **Repair four faults**, each separately — predict the message, run, undo: remove the `data` ACL's outbound rule; give `private` no default route; remove `"public": true` from lb1; put a deny before the allow in an ACL. **Try it yourself:** for the removed-reply-rule case, predict whether the symptom is "blocked outbound" or "connection hangs", then check the exact message `vpc.py` prints.
+4. **Reproduce the partner's leak completely.** How many changes before the database is truly reachable from the internet? List them — each is a wall someone removed (the group rule is only the first).
 
-**5. Add a second zone**: subnets `public-b`, `app-b`, `data-b`, machines in them, and tests. Show that the loss of zone A leaves a working path.
+### Part C. Resilience and a guard
 
-**6. Add a check for danger.** Write `lint_vpc.py`: fail if any group allows 0.0.0.0/0 on a port other than 80 or 443, if a data subnet has a default route, or if the design overlaps 10.20.0.0/16.
-
-**7. Do it for real (optional).** If you have a cloud account with a **budget alarm set first**, build the smallest version with OpenTofu, test it, and destroy it the same day. NAT gateways and public addresses cost money while they exist. Never use a company account for practice.
+5. **Add a second zone** (`public-b`, `app-b`, `data-b`, machines, tests) and show that losing zone A leaves a working path.
+6. **Add a danger check.** Write `lint_vpc.py` that fails if any group allows `0.0.0.0/0` on a port other than 80/443, if a data subnet has a default route, or if the design overlaps `10.20.0.0/16`.
+7. **Do it for real (optional).** With a cloud account and a **budget alarm set first**, build the smallest version with OpenTofu, test it, and destroy it the same day. Never practise on a company account.
 
 ## Common mistakes
 
-- Opening a port "for a moment" to test. Use the provider's reachability tool, or your analyser.
-- Rules by IP address for machines that are replaced automatically.
-- Forgetting the reply rule in an ACL. The connection hangs, though the inbound rule is right.
-- Assuming that peering is transitive. If A peers with B and B with C, A cannot reach C.
-- Putting everything into one subnet because "the security group protects it".
+- Opening a port "for a moment" to test — use the reachability tool or your analyser.
+- Rules by IP for machines that are replaced automatically — name a group instead.
+- Forgetting the ACL reply rule — the connection hangs though the inbound rule is right.
+- Assuming peering is transitive — A↔B and B↔C does not give A↔C.
+- One big subnet "because the security group protects it".
 
 ## Go deeper
 
-There is no switch inside a cloud network. When your machine sends a frame, software on the physical host looks up where the target virtual machine lives, wraps the packet (much like VXLAN), and sends it across a routed network. ARP requests are answered by that software, not broadcast. Your group rules are enforced on the host before the packet leaves. This is why sniffing a neighbour does not work and why broadcast and multicast are limited.
+There is no switch inside a cloud network. When a machine sends a frame, software on the physical host looks up where the target VM lives, wraps the packet (much like VXLAN), and sends it across a routed fabric; ARP is answered by that software, not broadcast, and your group rules are enforced on the host before the packet leaves. That is why sniffing a neighbour fails and why broadcast/multicast are limited.
 
-Because the whole configuration is data, it can be **proved**. AWS, Microsoft and others run automated reasoning over customers' network rules to answer "can anything on the internet reach this?" for *all* packets. Your analyser tests single cases. The professional tools treat ports and addresses as sets.
+Because the whole configuration is data, it can be **proved**: AWS, Microsoft and others run automated reasoning over customers' rules to answer "can anything on the internet reach this?" for *all* packets. Your analyser tests single cases; the professional tools treat ports and addresses as sets.
 
-**Think it through:** finance asks why the network bill doubled. The number of machines did not change. What do you check? (Traffic between zones, data through NAT gateways, traffic to the internet, by flow logs and the billing report by usage type. A backup that crosses zones through NAT is a classic.)
+**Think it through:** finance asks why the network bill doubled though machine count did not. What do you check? *(Cross-zone traffic, data through NAT gateways, and egress to the internet, via flow logs and the billing report by usage type. A backup that crosses zones through a NAT gateway is a classic.)*
 
 ## Check yourself
 
-1. A machine has a public address and an open group but is unreachable. What is missing?
-2. Which gate needs a rule for the reply, the group or the ACL?
+1. A machine has a public address and an open group but is unreachable. What is most likely missing?
+2. Which gate needs its own rule for the reply — the group or the ACL?
+3. The partner added `5432 from 0.0.0.0/0` to the db group and it was *still* blocked in the lab. Name the three walls that held.
+4. A group rule says `from app` rather than a CIDR. Why is that better when machines autoscale?
+5. `vpc.py` prints `blocked: ACL of data-a stops the reply (it is stateless)` though the inbound rule is correct. What is the one-line fix and why?
 
-**Answers.** 1: probably the route from its subnet to the internet gateway, or an ACL. 2: the ACL.
+**Answers.**
+1. The route from its subnet to the internet gateway (a "public subnet" is one whose route table sends `0.0.0.0/0` there) — or an ACL blocking it. A public address without that route reaches nothing.
+2. The ACL (stateless). The security group is stateful, so its reply is automatic; the ACL must allow the reply to the high port explicitly.
+3. No route from the internet to the data subnet; no public address on the database; and the data ACL, which permits only the app subnet. The group rule was the fourth wall, and three stood behind it.
+4. Autoscaled machines get new IPs constantly; a rule naming the `app` group stays correct as members come and go, while a CIDR/IP rule breaks or over-broadens every scale event.
+5. Add an outbound allow for the reply port range (high ports) to the data ACL. ACLs are stateless, so the inbound request being allowed does not imply the outbound reply is — both directions need a rule.
 
 ## Your variation
 
-Teach `vpc.py` to read the JSON plan from `tofu show -json`, so that a real design is checked before anything is created.
+Teach `vpc.py` to read the plan from `tofu show -json`, so a real design is checked *before* anything is created — turning the analyser into a pre-deploy gate like `plan_check.py` was for addressing.
 
 ## Workplace note
 
-Most cloud leaks are configuration errors, not clever attacks. The engineer who adds a ten-line check to the pipeline prevents more incidents than the one who buys another product.
+Most cloud leaks are configuration errors, not clever attacks. The engineer who adds a ten-line reachability check to the pipeline prevents more incidents than the one who buys another product — and "can the internet reach the database? proven no, every commit" is a sentence auditors love.
