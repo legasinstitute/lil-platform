@@ -86,20 +86,20 @@ All 29 courses are complete and open in Moodle, signed off by the owner on 26 De
 
 | Depth | Courses |
 |---|---|
-| Rebuilt to the new standard (about 1,500 words a lesson, tested programs) | Linux Administration (**the whole course complete**: weeks 1 to 11 plus w00 setup), Networking |
-| Complete, but the owner calls them too thin (about 300 to 700 words a lesson, Digital Essentials about 1,000) | the other 28 |
+| Rebuilt to the new book standard (`book: complete`, tested programs) | Linux Administration (**whole course**: weeks 1 to 11 + w00 setup) and Networking (**whole course**: weeks 1 to 11 + w00 setup) |
+| Complete, but the owner calls them too thin (about 300 to 700 words a lesson, Digital Essentials about 1,000) | the other 27 |
 
-**New standard since 31 December 2026:** every lesson must meet `content/_templates/BOOK-STANDARD.md`. **Linux Administration is now complete** — all of weeks 1 to 11 are `book: complete` on `main`, each confirmed working (every command run for real, 0 unexpected results). `w00-setup` is the generated setup mission, not a book, so the standard does not apply to it.
+**New standard since 31 December 2026:** every lesson must meet `content/_templates/BOOK-STANDARD.md`. **Linux Administration and Networking are now both complete** — every teaching lesson of weeks 1 to 11 is `book: complete` on `main`. Each `w00-setup` is the generated setup mission, not a book, so the standard does not apply to it.
 
 How week 10-11 were confirmed: w10 m1 (hardening) and m2 (monitoring) on a full VM (44 and 34 commands, 0 unexpected). w10 m3 (incident project) and w11 m1/m2 (capstone) were reworked to run as ordinary portable file operations — the "compromised server" and the "build" are examined as folders, never booted — after the throwaway-machine (systemd-nspawn boot) approach proved too slow and flaky to certify in the test harness and for a learner on a modest laptop. They were confirmed by a clean end-to-end run: m3's detection, sealed evidence and drill all pass (drill 6 of 6); the capstone's acceptance test scores 22 of 22. This also makes them faster and safer labs for students.
 
-Sign-offs recorded (Alfred Semion Bockarie): weeks 1 to 9, and w10 m1. **Awaiting the owner's review/sign-off:** w10 m2, w10 m3, and both w11 capstone lessons (content complete; `signoff: pending` until he reads them).
+Sign-offs recorded (Alfred Semion Bockarie): **Linux Administration** weeks 1 to 11 (w10 m2/m3 and w11 on 1 January 2027); **Networking** weeks 1 to 3 (1 January 2027). **Awaiting the owner's review/sign-off:** Networking weeks 4 to 11 — content complete and CI-green, `signoff: pending` until he reads them.
 
-Next: the other 28 courses, one path at a time, to this same depth. At this depth, with every command confirmed working, each course is days of work; they will be banked one verified lesson at a time.
+How Networking was confirmed: every lesson's lab programs are extracted from the lesson text and run by CI's `labs (networking)` job on a clean Ubuntu 24.04 runner (the same acceptance tests the course shipped with — `peel`, `cidr`, `vlsm`, `address-plan`, `path-and-collect`, `switch`, `two-offices`, `vlans`, `longest-prefix`, `static-routes`, `ospf`, `dns-and-dhcp`, `tcp-against-udp`, `three-captures`, `firewall`, `rule-change-rolls-back`, `matrix`, `prove-every-flow`, `mtu`, `open-tunnel`, `wireguard-and-revoke`, `eight-faults`, `baseline-and-alert`, `cloud-reachability`, `load-balancer`, `acceptance`). Every tested lab tool was preserved byte-for-byte from the shipping course during the rewrite, so those tests keep passing; the rewrite added depth (book-standard prose, tables, "try it yourself", worked answers) around them. Note: networking lessons use the course's **flat** lab layout (no `own_folders`) — adding `own_folders` buries the lab files in subfolders and breaks every `labs.yaml` test; it was added by mistake early in this rewrite and removed.
 
-Networking is deeper than the rest but does not meet the standard yet. `python3 tools/book_check.py` prints the count for each course.
+Next: the other 27 courses, one path at a time, to this same depth. At this depth each course is days of work; they are banked one verified lesson at a time, one per-week pull request. `python3 tools/book_check.py` prints the `book: complete` count for each course.
 
-Placeholders found: none in the seven courses that were searched for them. Programs in the Linux Administration lessons (all of weeks 1 to 11) are run for real: setup and quick lessons in a booted container; disk, storage, networking, service, recovery, hardening and monitoring on a full virtual machine with real restarts; and the incident-response and capstone lessons as portable file operations confirmed by a clean end-to-end run. Programs in other courses are tested by machine only for Networking. The tool versions in `labkits/tools.yaml` were not install-tested. About 90 source sites refuse automatic checks, so nobody has confirmed those links.
+Placeholders found: none in the courses searched. Programs in Linux Administration are run for real (container + full VM + portable file ops). Programs in Networking are run by CI on every pull request as described above. The tool versions in `labkits/tools.yaml` were not install-tested. About 90 source sites refuse automatic checks, so nobody has confirmed those links.
 
 ## Not started
 
