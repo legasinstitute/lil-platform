@@ -9,72 +9,82 @@ outcomes:
   - "Prove what the provider can and cannot see."
   - "Diagnose a tunnel that does not come up."
 kit: "lil-networking@0.1.0"
-signoff: {expert: "Alfred Semion Bockarie", date: 2026-12-26}
+signoff: {expert: pending, date: pending}
+book: complete
 ---
 ## Ticket
 
 **From:** Aminata Bangura
 **Subject:** Replace the provider's tunnel
 
-We will run our own. Freetown and Bo, joined across the public internet, plus Ama from finance who works from home on Fridays. When it is done, show me what the provider sees. I want to look at it with my own eyes.
+We will run our own. Freetown and Bo, joined across the public internet, plus Ama from finance who works from home on Fridays. When it is done, show me what the provider sees — I want to look at it with my own eyes.
+
+## Before you begin
+
+You need root, the `lab.sh` library, and `wireguard-tools` (`sudo apt install wireguard-tools`; the encryption itself is in the kernel).
+
+```console
+$ mkdir -p ~/lil/net/w08-vpn && cd ~/lil/net/w08-vpn
+$ ls lab.sh >/dev/null 2>&1 && echo "lab.sh present" || echo "copy lab.sh from w04"
+$ command -v wg >/dev/null && echo "wireguard-tools present" || echo "run: sudo apt install wireguard-tools"
+```
+
+The one idea to hold: **in WireGuard a peer *is* its public key, and `AllowedIPs` is both the route and the access rule.** There are no users and no passwords; a device's private key is its identity, made on the device and never sent anywhere. The single setting `AllowedIPs` does two jobs at once — it decides which packets get encrypted for a peer (a route) and which decrypted packets are accepted from it (an access rule) — and almost every WireGuard confusion is really a confusion about those two jobs. You will build two offices and a remote worker, then capture the same ping outside and inside the tunnel so you can see, with your own eyes, exactly what the provider learns: that you talk, when, and how much — never what.
 
 ## Concept
 
 ### Keys are identities
 
-Each device makes a **private key**, which never leaves it, and derives a **public key**, which you may give to anyone. WireGuard has no users and no passwords. A peer *is* its public key. Lose the laptop and you delete one line.
+Each device makes a **private key** (never leaves it) and derives a **public key** (give to anyone). A peer *is* its public key — lose a laptop and you delete one line. Create the private key **on the device that uses it**: if an administrator generates everyone's keys and mails them, the administrator, the mail server and every backup now hold everyone's identity.
 
-Create the private key **on the device that uses it**. If an administrator creates everyone's keys and mails them out, the administrator, the mail server and every backup now hold everyone's identity.
+### Two addresses per device
 
-### Two addresses for each device
-
-- the **outer** address, which the internet uses, such as 198.51.1.2;
-- the **inner** address on the new interface `wg0`, such as 10.99.0.1.
+| Address | Used by | Example |
+|---|---|---|
+| outer | the internet | 198.51.1.2 |
+| inner (on `wg0`) | the tunnel | 10.99.0.1 |
 
 ### AllowedIPs: one setting, two jobs
 
 This is the heart of WireGuard and the source of most confusion. For each peer you list networks:
 
-- **Sending:** a packet for one of these networks is encrypted for *this* peer. It works like a route.
-- **Receiving:** after decryption, a packet is accepted only if its *source* is in this list. It works like an access rule.
+| When | AllowedIPs acts as | Meaning |
+|---|---|---|
+| sending | a route | a packet for one of these networks is encrypted for *this* peer |
+| receiving | an access rule | a decrypted packet is accepted only if its *source* is in the list |
 
-So Freetown lists Bo's tunnel address *and* Bo's office network for the peer Bo. For Ama it lists exactly one address, `10.99.0.50/32`. She cannot pretend to be anyone else, because packets with another source are thrown away. WireGuard calls this cryptokey routing.
-
-If two peers list the same network, the last one configured takes it. That is a common and silent mistake.
+So Freetown lists Bo's tunnel address *and* Bo's office network for peer Bo; for Ama it lists exactly `10.99.0.50/32`, so she cannot impersonate anyone — packets with another source are dropped. WireGuard calls this cryptokey routing. If two peers list the same network, the last configured wins — a common, silent mistake.
 
 ### Silence by design
 
-WireGuard does not answer strangers. A scan of the port shows nothing. It also says little to *you*. A wrong key produces no error, only no handshake. So diagnosis relies on one line: `latest handshake`.
+WireGuard does not answer strangers: a port scan shows nothing. It also says little to *you* — a wrong key gives no error, only no handshake — so diagnosis rests on one line: `latest handshake`.
 
 ### Endpoints and roaming
 
-Only one side needs a known public address. Ama's laptop calls Freetown, and Freetown learns her present address from the first authenticated packet. If she moves from Wi-Fi to a phone network, the tunnel follows. Behind a home router she sends a small packet every 25 seconds (`PersistentKeepalive`), so that the router keeps the path open.
+Only one side needs a known public address. Ama's laptop calls Freetown, which learns her current address from the first authenticated packet; moving from Wi-Fi to a phone network, the tunnel follows. Behind a home router she sends a small packet every 25 s (`PersistentKeepalive`) so the router keeps the path open.
 
 ## Watch it done
 
 ```text
 == Tests
 ok  pc-ftn -> 10.20.2.10  reach (wanted reach)
-ok  pc-bo -> 10.20.1.10  reach (wanted reach)
 ok  ama -> 10.20.1.10  reach (wanted reach)
 ok  isp -> 10.20.1.10  block (wanted block)
 
 == What the provider sees while the offices talk
 IP 198.51.1.2.51820 > 198.51.2.2.51820: UDP, length 128
-IP 198.51.2.2.51820 > 198.51.1.2.51820: UDP, length 128
 
 == What travels inside the tunnel
 IP 10.20.1.10 > 10.20.2.10: ICMP echo request, id 4320, seq 1, length 64
-IP 10.20.2.10 > 10.20.1.10: ICMP echo reply, id 4320, seq 1, length 64
 ```
 
-Aminata studies the two captures side by side. "Same moment, same ping. Outside: two public addresses, a port, a size. Inside: everything. The inner packet is 84 bytes. The outer data is 128. That is 84 filled up to 96, a multiple of 16, plus 32 bytes for WireGuard's header and seal. So the provider learns that we talk, when, and how much. Not what."
+Aminata reads the two captures side by side. "Same moment, same ping. Outside: two public addresses, a port, a size. Inside: everything. The inner packet is 84 bytes; the outer data is 128 — 84 rounded up to 96 (a multiple of 16) plus 32 for WireGuard's header and seal. So the provider learns that we talk, when and how much. Not what."
 
 ## Lab
 
-**1. Install the tools:** `sudo apt install wireguard-tools`. The encryption itself is in the Linux kernel.
+### Part A. Build it
 
-**2. Build it.**
+1. Install `wireguard-tools`, then type the lab. It builds an "internet" with a router in the middle, two offices and a remote worker, generates a key pair per device, writes three configs, brings up `wg0` on each, and tests reachability — then captures the same ping outside and inside.
 
 Save this as `wg-lab.sh`:
 
@@ -110,44 +120,52 @@ say "What travels inside the tunnel"
 run ftn timeout 3 tcpdump -nn -c 2 -i wg0 icmp 2>/dev/null & sleep 1; can pc-ftn 10.20.2.10; wait $! || true
 ```
 
-**3. Read all three configurations** in `/tmp/kfl-wg`. Draw a table: for each device, its peers and AllowedIPs. For each entry say what it does when sending and when receiving.
+2. **Read all three configs** in `/tmp/kfl-wg` and draw a table: for each device, its peers and their AllowedIPs, and what each entry does when *sending* and when *receiving*.
 
-**4. Check the arithmetic.** Send a ping with 1,000 bytes of data and predict the size the provider sees before you look.
+### Part B. Prove it, break it
 
-**5. Break it four ways**, and record what `wg show` says each time: wrong public key; port blocked on the provider's side; Bo's office network missing from Freetown's AllowedIPs; missing route to the remote office. Two of them show a recent handshake and still do not work. Which, and why?
+3. **Check the arithmetic.** Send a 1,000-byte ping and predict the outer size the provider sees *before* you look.
+4. **Break it four ways** and record what `wg show` says each time: wrong public key; blocked port on the provider; Bo's office network missing from Freetown's AllowedIPs; a missing route to the remote office. **Try it yourself:** two of the four still show a *recent handshake* yet nothing works — predict which two and why before you test.
+5. **Test the access rule.** On Ama's machine add `10.99.0.77` and ping from it (`ping -I 10.99.0.77`); nothing arrives. Find the counter or capture that shows where it was dropped (the receive-side AllowedIPs check).
 
-**6. Test the access rule.** On Ama's machine add a second address, 10.99.0.77, and send a ping from it (`ping -I 10.99.0.77`). Nothing arrives. Which counter or capture shows where it was dropped?
+### Part C. Make it real
 
-**7. Turn it into real configuration.** Write the same as `/etc/wireguard/wg0.conf` files for `wg-quick`, adding `Address`, `DNS` and `MTU`. File permissions must be 600. Explain which part of each file is secret and how you would store it.
+6. **Turn it into real configuration:** write `/etc/wireguard/wg0.conf` files for `wg-quick`, adding `Address`, `DNS`, `MTU`; permissions 600. Say which part of each file is secret and how you would store it.
 
 ## Common mistakes
 
-- `AllowedIPs = 0.0.0.0/0` on a server for a client. It sends the server's *whole* traffic to that client. On the client it means full tunnel and is correct.
-- The same key on two devices. They take the connection from each other again and again.
-- Forgetting to allow forwarding on the gateway.
-- Committing a configuration with a private key to Git. Treat it as leaked: make a new key at once.
+- `AllowedIPs = 0.0.0.0/0` on a *server* for a client — it routes the server's whole traffic to that client. On the *client* it means full tunnel and is correct.
+- The same key on two devices — they steal the session from each other endlessly.
+- Forgetting to enable forwarding on the gateway.
+- Committing a config with a private key to Git — treat it as leaked and rotate the key at once.
 
 ## Go deeper
 
-WireGuard is about 4,000 lines in the Linux kernel, against hundreds of thousands for older VPN software, which made it possible to analyse. Its handshake follows the Noise framework (pattern IK) and takes one round trip. It uses Curve25519 for key exchange and ChaCha20-Poly1305 for encryption, and changes session keys every two minutes. The protocol has been studied with formal methods, including machine-checked proofs of its main properties.
+WireGuard is about 4,000 lines in the kernel (against hundreds of thousands for older VPN software), which made it analysable. Its handshake follows the Noise framework (pattern IK) in one round trip, uses Curve25519 for key exchange and ChaCha20-Poly1305 for encryption, and rotates session keys every two minutes; its main properties have machine-checked proofs. An optional `PresharedKey` per pair is mixed into the handshake and guards against record-now-decrypt-later with a future quantum computer, provided that key travelled by another safe path.
 
-An optional shared key for each pair (`PresharedKey`) is mixed into the handshake. It gives protection against someone recording today to decrypt with a quantum computer later, as long as that key travelled by another safe way.
+What it leaves out is deliberate — no user database, no address handout, no login page. Larger deployments add a management layer that ties keys to people and expires them; judge such products by how they answer one question: *who can add a key?*
 
-What it leaves out is deliberate: no user database, no address handout, no login page. Larger deployments add a management layer that connects keys to people and expires them. Judge those products by how they handle one question: who can add a key?
-
-**Think it through:** the auditor says, "WireGuard has no second factor, so it is not acceptable for remote access." How do you answer? (The key is something the device has. Add something the person knows or is: unlock the key with the device's security chip and login, or require a second factor at the applications, or use a management layer that needs a fresh login before it activates the key. The concern is fair. The conclusion is not.)
+**Think it through:** an auditor says "WireGuard has no second factor, so it is unacceptable for remote access." Your answer? *(The key is something the device *has*; add something the person *knows* or *is* — unlock the key with the device's secure chip plus login, require a second factor at the applications, or use a management layer that needs a fresh login before it activates the key. The concern is fair; the blanket conclusion is not.)*
 
 ## Check yourself
 
-1. `latest handshake: 12 seconds ago`, but no ping. Is the key wrong?
-2. Ama changes from home Wi-Fi to a phone. What must the administrator do?
+1. `latest handshake: 12 seconds ago`, but no ping gets through. Is the key wrong?
+2. Ama moves from home Wi-Fi to a phone network. What must the administrator do?
+3. `AllowedIPs` appears on both a sending and a receiving device. State its job in each direction.
+4. A port scan of the VPN server's UDP port shows nothing. Is the server down?
+5. You set `AllowedIPs = 0.0.0.0/0` for a client in the *server's* config. What breaks?
 
-**Answers.** 1: no. Keys, address and port are proven; look at AllowedIPs, routes and firewall. 2: nothing.
+**Answers.**
+1. No — a recent handshake proves the keys, endpoint and port are correct. The fault is in AllowedIPs, routing or the firewall, not the key.
+2. Nothing — WireGuard learns her new outer address from the first authenticated packet; roaming is automatic.
+3. Sending: it is a route — traffic for those networks is encrypted for that peer. Receiving: it is an access rule — a decrypted packet is kept only if its source falls in the list.
+4. Not necessarily — WireGuard is silent to unauthenticated packets by design, so a scan seeing nothing is expected, not evidence of a down server.
+5. The server now routes *all* its outbound traffic to that one client (and only accepts any-source packets from it) — a classic footgun; `0.0.0.0/0` belongs on the *client* (full tunnel), not the server.
 
 ## Your variation
 
-Add a third site and connect all three directly (a mesh). Write a generator that takes a list of sites and produces every configuration. Count how many peer entries ten sites need.
+Add a third site and connect all three directly (a mesh). Write a generator that takes a list of sites and emits every config, and count how many peer entries ten sites need in a full mesh — the number that pushes real deployments toward a hub or a management layer.
 
 ## Workplace note
 
-Keep a register: which key belongs to which person and device, since when, and who approved it. Without it, "remove the people who left" is impossible, and that is the first thing an auditor will ask.
+Keep a register: which key belongs to which person and device, since when, and who approved it. Without it, "remove the people who left" is impossible — and that is the first thing an auditor asks to see.
