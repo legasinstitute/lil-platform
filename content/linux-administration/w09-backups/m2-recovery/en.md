@@ -10,7 +10,7 @@ outcomes:
   - "Undo a wrong command without losing what was done after it."
   - "Build a second server that takes over in under a minute, and prevent both from believing that they are the first."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: Roland, date: 2027-01-01}
 book: complete
 own_folders: true
 ---

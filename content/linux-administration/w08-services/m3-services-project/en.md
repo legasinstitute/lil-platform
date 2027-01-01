@@ -10,7 +10,7 @@ outcomes:
   - "Write a runbook with which a colleague can repair the stack at night without you."
   - "Take over somebody else's bad application, and say honestly what an administrator can repair and what not."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: Roland, date: 2027-01-01}
 book: complete
 own_folders: true
 ---

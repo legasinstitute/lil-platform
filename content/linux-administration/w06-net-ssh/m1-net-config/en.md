@@ -10,7 +10,7 @@ outcomes:
   - "Find eight different network faults, always by the same way, from below to above."
   - "Build a finished tool that says in plain words where the connection ends."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: Roland, date: 2027-01-01}
 book: complete
 own_folders: true
 ---

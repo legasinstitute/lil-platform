@@ -10,7 +10,7 @@ outcomes:
   - "Play six disasters from sealed cards against the clock, and compare the result with what was agreed."
   - "Write a proof of recoverability that an auditor accepts, with the gaps named."
 kit: "lil-linux-administration@0.1.0"
-signoff: {expert: pending, date: pending}
+signoff: {expert: Roland, date: 2027-01-01}
 book: complete
 own_folders: true
 ---
