@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Demonstrate LVM: create a physical volume, volume group and logical volume (formatted and
-    mounted), then extend the logical volume and grow its filesystem online while mounted —
-    explaining the PV/VG/LV model and its flexibility.
+    Make storage flexible: grow volumes under load, exchange a disk while people work, back up from a snapshot, and build a caretaker that enlarges volumes in time, with a limit. Then move an ordinary disk to LVM with a short, measured pause.
 deliverable:
   en: >-
-    A committed demonstration of setting up LVM and growing a volume online with no downtime,
-    with an explanation of the model. Portfolio piece #14.
+    A Git repository with lvm-caretaker, grow.conf, photo-backup.sh, move-to-lvm.sh and README.md. Portfolio piece 14.
 questions:
-  - id: model
-    prompt: {en: "What are PVs, VGs and LVs in LVM?"}
-    guidance: {en: "Physical volumes (disks/partitions) pool into a volume group, which is carved into logical volumes you format and mount — a flexible layer over raw disks."}
-  - id: online
-    prompt: {en: "Why is online extension LVM's key benefit?"}
-    guidance: {en: "You can add space and grow a volume and its filesystem while it's in use — no downtime, no rebuild — which fixed partitions can't do."}
-  - id: standard
-    prompt: {en: "Why is LVM standard on servers?"}
-    guidance: {en: "Storage needs change and downtime is expensive; LVM lets storage grow and adapt without outages, so it's the default choice."}
+  - id: order
+    prompt: {en: "Why is the order different for growing and shrinking?"}
+    guidance: {en: "Growing: volume, then filesystem. Shrinking: filesystem first, otherwise its end is cut off."}
+  - id: limit
+    prompt: {en: "Why does the caretaker have an upper limit?"}
+    guidance: {en: "A program that writes without end would eat the whole group; a person must look."}
+  - id: mirror
+    prompt: {en: "What does a mirror protect against, and what not?"}
+    guidance: {en: "A dead disk; not a wrong rm, not fire or theft."}
 rubric:
   en:
-    - "PV, VG and LV created; volume formatted and mounted"
-    - "Logical volume extended and filesystem grown online (mounted)"
-    - "PV/VG/LV model and flexibility explained"
-    - "Snapshot use noted; commands committed"
+    - "lvm-caretaker grows a volume in time, stops at the limit and says who writes so much"
+    - "A disk is exchanged and a volume is enlarged under load, with the longest pause measured"
+    - "photo-backup.sh leaves no snapshot behind, also after a failure"
+    - "move-to-lvm.sh moves the data with a measured pause, proof by checksums and a way back"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0

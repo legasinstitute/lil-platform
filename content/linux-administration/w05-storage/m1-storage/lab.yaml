@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: look: disks, mounts, blocks and inodes. Practice round 1."}
+  - {en: "Part B: partition, filesystem, mount. Practice round 2."}
+  - {en: "Part C: fstab, tested before and by a real restart. Practice round 3."}
+  - {en: "Part D: six cases of a full disk. Practice round 4."}
+  - {en: "Part E: damage a filesystem and repair it."}
+  - {en: "Project disk-doctor.sh, own project add-disk.sh, commit and push."}
 seed_rules: []
 expected:
-  - "disk/partition/filesystem/mount chain explained; storage inspected (lsblk/df/du)"
-  - "Filesystem mounted; persistent mount configured (fstab)"
-  - "Disk-full situation diagnosed and fixed at the cause"
-  - "Note committed"
+  - "disk-doctor.sh names four different faults correctly and is quiet on a healthy machine"
+  - "add-disk.sh takes a new disk into use and refuses a disk with data, a wrong answer and a folder with files"
+  - "Mounts come back after a real restart, and a wrong line in fstab does not stop the machine"
+  - "FULL.md explains six cases of a full disk in the learner's own words"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "disk/partition/filesystem/mount chain explained; storage inspected (lsblk/df/du)", weight: 25}
-  - {criterion: "Filesystem mounted; persistent mount configured (fstab)", weight: 25}
-  - {criterion: "Disk-full situation diagnosed and fixed at the cause", weight: 25}
-  - {criterion: "Note committed", weight: 25}
+  - {criterion: "disk-doctor.sh names four different faults correctly and is quiet on a healthy machine", weight: 30}
+  - {criterion: "add-disk.sh takes a new disk into use and refuses a disk with data, a wrong answer and a folder with files", weight: 30}
+  - {criterion: "Mounts come back after a real restart, and a wrong line in fstab does not stop the machine", weight: 15}
+  - {criterion: "FULL.md explains six cases of a full disk in the learner's own words", weight: 15}
+  - {criterion: "README written and everything in Git", weight: 10}

@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Demonstrate storage fundamentals: explain the disk->partition->filesystem->mount chain,
-    inspect storage (lsblk/df/du), configure a persistent mount, and diagnose and resolve a
-    'disk full' situation by finding and fixing the cause — with an explanatory note.
+    Look after the disks of a server: a tool that explains in plain words what is wrong, a tool that takes a new disk into use without endangering data, and the six cases of a full disk in your own words.
 deliverable:
   en: >-
-    A committed demonstration of storage inspection, mounting, and resolving a disk-full
-    situation at its cause. Portfolio piece #13.
+    A Git repository with disk-doctor.sh, add-disk.sh, FULL.md and README.md. Portfolio piece 13.
 questions:
-  - id: chain
-    prompt: {en: "What is the disk->partition->filesystem->mount chain?"}
-    guidance: {en: "A disk is partitioned, each partition is formatted with a filesystem, and filesystems are mounted into the directory tree — the layers that make storage usable."}
-  - id: full
-    prompt: {en: "How do you handle a full filesystem?"}
-    guidance: {en: "df to find the full filesystem, du to find what's using the space (often runaway logs), then fix the cause (rotate/clean) not just the symptom."}
+  - id: cases
+    prompt: {en: "df says full and du finds little. What do you do, in which order?"}
+    guidance: {en: "Deleted files that are still open (lsof +L1), then files behind a mount point."}
   - id: fstab
-    prompt: {en: "Why configure mounts in fstab?"}
-    guidance: {en: "So filesystems mount automatically and persistently at boot; a mount done only by hand disappears after a reboot."}
+    prompt: {en: "How did you test your line in fstab before the restart?"}
+    guidance: {en: "findmnt --verify, mount -a, and nofail for all disks except the main one."}
+  - id: refuse
+    prompt: {en: "When does your add-disk.sh refuse, and why is each reason needed?"}
+    guidance: {en: "Partitions, a filesystem, a used label, files in the folder, a wrong answer; each protects data."}
 rubric:
   en:
-    - "disk/partition/filesystem/mount chain explained; storage inspected (lsblk/df/du)"
-    - "Filesystem mounted; persistent mount configured (fstab)"
-    - "Disk-full situation diagnosed and fixed at the cause"
-    - "Note committed"
+    - "disk-doctor.sh names four different faults correctly and is quiet on a healthy machine"
+    - "add-disk.sh takes a new disk into use and refuses a disk with data, a wrong answer and a folder with files"
+    - "Mounts come back after a real restart, and a wrong line in fstab does not stop the machine"
+    - "FULL.md explains six cases of a full disk in the learner's own words"
+    - "README written and everything in Git"
 licence: CC-BY-SA-4.0
