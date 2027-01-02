@@ -85,6 +85,27 @@ The `SubStatus` on a 4625 says *why* it failed, and the pattern across many even
 
 Spraying is the dangerous one, because it stays *under* the lockout threshold: one or two guesses per account, across hundreds of accounts, until one weak password gives way.
 
+### What one event looks like
+
+A single 4625, as the kit stores it (one JSON object per line), carries everything the table above names:
+
+```json
+{"TimeCreated":"2027-05-11T01:21:14Z","EventID":4625,"Computer":"lagos-dc",
+ "TargetUserName":"t.adeyemi","LogonType":3,"IpAddress":"198.51.100.23",
+ "SubStatus":"0xC000006A","WorkstationName":"-","LogonProcessName":"NtLmSsp"}
+```
+
+Read it as a sentence: at 01:21, `t.adeyemi` failed a network logon (type 3) from `198.51.100.23` with the wrong password (`0xC000006A`). The viewer flattens the same event to one line so you can scan hundreds quickly:
+
+```console
+$ lil-check soc-view SOC/S1/m1/lagos-dc.jsonl --where EventID=4625 --head 3
+01:21:14 lagos-dc 4625 t.adeyemi type=3 ip=198.51.100.23 sub=0xC000006A (bad password)
+01:21:15 lagos-dc 4625 r.okeke  type=3 ip=198.51.100.23 sub=0xC000006A (bad password)
+01:21:16 lagos-dc 4625 a.bello  type=3 ip=198.51.100.23 sub=0xC000006A (bad password)
+```
+
+One wrong password per account, one IP, one a second: the shape of a spray, visible before you count anything.
+
 ### Read in stories, not lines
 
 For any suspicious cluster, answer four questions in order: **who** (the account), **from where** (IP, workstation), **how** (logon type, process), and **what next** (privileges gained, accounts created, groups changed, logs cleared). The "what next" is where a failed attack becomes a breach.
@@ -100,6 +121,17 @@ Wanjiru exports the Lagos DC events for 01:00–02:00 to JSON and reads them alo
 3. **01:24:51** — a single **4624**, type 3, `t.adeyemi`, from the same IP: *a spray guess worked*.
 4. **01:27** — **4648** then **4720** creating `svc-backup2`, by `t.adeyemi`; **4732** adds `svc-backup2` to Administrators: *persistence as a local admin*.
 5. **01:33** — **1102**, the audit log cleared, by `svc-backup2`, on a file server: *anti-forensics*.
+
+The counting that backs step 1 of her story takes one query, and its output is the whole spray laid bare minute by minute:
+
+```text
+minute               IpAddress        fails  accounts
+2027-05-11 01:12:00  198.51.100.23      240       240   <- username guessing (distinct names)
+2027-05-11 01:13:00  198.51.100.23      200       200
+2027-05-11 01:21:00  198.51.100.23      180       180   <- spraying real users
+```
+
+`fails ≈ accounts` in every minute is the signature: one attempt per account, never enough on any single name to trip the lockout. A normal busy morning would show many failures concentrated on a *few* fat-fingered accounts, not one-each across hundreds.
 
 Her escalation note is three lines: "Spray success on `t.adeyemi` 01:24:51 from 198.51.100.23; persistence via new local admin `svc-backup2`; audit log cleared on FS-LAG-02. P1 — account compromise with hands-on-keyboard activity."
 
@@ -133,7 +165,19 @@ SELECT TimeCreated, EventID, TargetUserName, SubjectUserName, IpAddress
 FROM read_json_auto('SOC/S1/m1/lagos-dc.jsonl')
 WHERE IpAddress = '198.51.100.23' AND EventID = 4624
 ORDER BY TimeCreated LIMIT 1;
--- then widen to the 30 minutes after that timestamp
+```
+
+Then widen to the 30 minutes after that timestamp, keeping only the "what next" verbs, and the persistence chain falls out in order:
+
+```sql
+SELECT TimeCreated, EventID, COALESCE(TargetUserName, MemberName) AS target, SubjectUserName
+FROM read_json_auto('SOC/S1/m1/lagos-dc.jsonl')
+WHERE TimeCreated::TIMESTAMP
+      BETWEEN TIMESTAMP '2027-05-11 01:24:51'
+          AND TIMESTAMP '2027-05-11 01:24:51' + INTERVAL 30 MINUTE
+  AND EventID IN (4648, 4672, 4688, 4720, 4732, 1102)
+ORDER BY TimeCreated;
+-- 4648 -> 4720 (svc-backup2 created) -> 4732 (added to Administrators) -> 1102 (log cleared)
 ```
 
 4. **Write a 10-line timeline** in `SOC/S1/m1/timeline.md`: time (UTC), host, Event ID, and what it means in plain words — one line per step of the story.
@@ -151,7 +195,17 @@ ORDER BY TimeCreated LIMIT 1;
 
 ## Go deeper
 
-A few IDs reward deeper knowledge. **4768/4769** (Kerberos) reveal attacks that never touch a password prompt: a flood of 4769 service-ticket requests for many services from one account is *Kerberoasting* (harvesting tickets to crack offline). **4672** on a normal user's logon is worth a glance — why did a standard account get admin-equivalent privileges? And **4688 with command line auditing** is the single most valuable Windows audit setting for a SOC, because it turns "a process ran" into "*this command* ran"; its absence (see the Your variation) is a blind spot you should know you have.
+A few IDs reward deeper knowledge. **4768/4769** (Kerberos) reveal attacks that never touch a password prompt: a flood of 4769 service-ticket requests for many services from one account is *Kerberoasting* (harvesting tickets to crack offline). One query surfaces it — an account asking for an improbable number of distinct services:
+
+```sql
+SELECT TargetUserName, count(DISTINCT ServiceName) AS services
+FROM read_json_auto('SOC/S1/m1/lagos-dc.jsonl')
+WHERE EventID = 4769
+GROUP BY TargetUserName HAVING services >= 40
+ORDER BY services DESC;
+```
+
+A normal user touches a handful of services a day; forty-plus distinct service tickets from one account in minutes is harvesting, not work. **4672** on a normal user's logon is worth a glance — why did a standard account get admin-equivalent privileges? And **4688 with command line auditing** is the single most valuable Windows audit setting for a SOC, because it turns "a process ran" into "*this command* ran"; its absence (see the Your variation) is a blind spot you should know you have.
 
 Beyond the Security log, **PowerShell** writes to its own logs: script block logging (event 4104 in `Microsoft-Windows-PowerShell/Operational`) records the actual code run, even when it was passed as encoded base64 — which you will meet in the next mission with Sysmon.
 

@@ -45,6 +45,14 @@ You parsed access logs in Computing Core. In the SOC the question changes from "
 | follow-on | a success is usually followed by *new* requests — an admin page, an uploaded file, a second command |
 | real client IP | behind a proxy/load balancer/Cloudflare the first field is the proxy; the client is in `X-Forwarded-For` or `CF-Connecting-IP` **if logged** — check the log format before trusting any IP |
 
+One raw nginx line carries all of these fields; the last quoted value is the real client the load balancer passed on:
+
+```text
+10.20.0.9 - - [08/May/2027:03:10:00 +0000] "POST /upload/invoice-scan.php.jpg HTTP/1.1" 200 51 "-" "curl/8.1" "203.0.113.99"
+```
+
+The first field (`10.20.0.9`) is the load balancer, not the attacker; `203.0.113.99` at the end is the client (`X-Forwarded-For`). The kit also gives you a parsed CSV so you can query fields directly rather than regex the raw line.
+
 ### Attack signatures
 
 | Pattern | Example (decoded) | Meaning |
@@ -79,7 +87,17 @@ Wanjiru filters the 40,000 WAF hits:
 - 1,020 SQL-injection attempts all return **400** (the application validates the `id`) — blocked.
 - But one IP **POSTs `invoice-scan.php`** through the document-upload form and gets **200**, then requests `GET /uploads/invoice-scan.php?c=id` → **200, 54 bytes**, then `?c=cat%20/var/www/.env` → **200, 1.2 KB**.
 
-The error log at the upload second shows the file-type check was bypassed with a double extension (`invoice-scan.php.jpg` handled as PHP). "One real compromise, hidden inside 40,000 alerts," she writes. "The board sentence is: *40,000 attack attempts, one succeeded — an uploaded web shell — contained; the .env file was read, so all secrets in it are being rotated.*"
+One query pulls the whole web-shell story out of 150,000 lines — a `200` on a PHP file in the uploads directory, then the commands run through it:
+
+```sql
+SELECT ts, url, status, size, xff
+FROM read_csv_auto('SOC/S1/m4/portal/access_parsed.csv')
+WHERE url ILIKE '%/uploads/%.php%' AND status = 200
+ORDER BY ts;
+-- ?c=id (54 bytes) then ?c=cat /var/www/.env (1.2 KB) = a shell, then data read
+```
+
+The size jump on the second command — 54 bytes for `id`, 1.2 KB for reading `.env` — is the secrets leaving. The error log at the upload second shows the file-type check was bypassed with a double extension (`invoice-scan.php.jpg` handled as PHP). "One real compromise, hidden inside 40,000 alerts," she writes. "The board sentence is: *40,000 attack attempts, one succeeded — an uploaded web shell — contained; the .env file was read, so all secrets in it are being rotated.*"
 
 ## Lab
 
