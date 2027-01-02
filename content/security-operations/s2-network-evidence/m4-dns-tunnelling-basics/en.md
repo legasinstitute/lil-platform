@@ -62,6 +62,14 @@ def entropy(s):
 # entropy("www") is low; entropy("4f6a2b9c1e7d8a0b") is high
 ```
 
+Run it on a real hostname and a tunnel label and the gap is obvious — a threshold around 3.5–4.0 bits/char separates them:
+
+```text
+entropy("www")                 = 0.00
+entropy("outlook")             = 2.13   <- ordinary hostname
+entropy("nx7k2p9qf4...base32") = 4.59   <- encoded payload
+```
+
 ### False positives
 
 CDNs and cloud services use long hashed hostnames; some anti-virus and reputation products encode lookups in DNS; certain VPN and telemetry tools are chatty. Separate them from an attack by checking **how many hosts** query the domain, whether it belongs to a **known vendor**, and the **domain's age** (`SOC/S2/zeek/domain-ages.csv`). A days-old domain queried by exactly one host is very different from a Microsoft CDN queried by everyone.
@@ -99,6 +107,15 @@ SELECT regexp_extract(query, '[^.]+\.[^.]+$') AS domain,
        count(*) FILTER (WHERE qtype_name='TXT')*1.0/count(*) AS txt_share
 FROM read_json_auto('SOC/S2/zeek/dns.log')
 GROUP BY domain HAVING q >= 500 ORDER BY uniq DESC;
+```
+
+   Run it and the tunnel domain is unmistakable — near-100% unique subdomains, long labels, almost all TXT:
+
+```text
+domain                 q       uniq    mean_len  txt_share
+datalink-sync.example  12,014  11,980  70.0      1.00   <- tunnel
+outlook.office365.com   8,900       3  21.0      0.00   <- normal
+cdn.fastly.example     40,210     180  38.0      0.00   <- CDN (many, but low entropy, many hosts)
 ```
 
 2. **Rank and review the top five.** Which is tunnelling, which are legitimate (name the vendor or service), and why?

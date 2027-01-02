@@ -80,6 +80,27 @@ LEFT JOIN read_json_auto('SOC/S2/zeek/x509.log') x ON s.cert_chain_fuids[1] = x.
 ORDER BY issued DESC;
 ```
 
+   The JA3 fingerprint is what links infrastructure the IPs would keep apart — the same hash on two different hosts/IPs is the same tooling:
+
+```sql
+SELECT ja3, count(DISTINCT "id.orig_h") AS hosts,
+       string_agg(DISTINCT "id.resp_h", ', ') AS destinations
+FROM read_json_auto('SOC/S2/zeek/ssl.log')
+WHERE ja3 IS NOT NULL
+GROUP BY ja3 HAVING count(DISTINCT "id.resp_h") >= 1
+ORDER BY hosts DESC;
+-- the beacon's JA3 also appears from a Lagos host in the S1 data: a new lead
+```
+
+   Your indicators table then collects everything an analyst or the ISAC can act on:
+
+```text
+type    value                              confidence  note
+ip      198.51.100.199                     high        beacon C2
+domain  updates.cloudsync-cdn.example      high        look-alike SNI, cert issued 10d ago
+ja3     769,47-53-5-10-...,0-10-11-...      medium      same tooling on NBO-HR-03 and a Lagos host
+```
+
 2. Check the change-ticket log `SOC/S2/zeek/changes.csv` and explain the scanning activity.
 3. Write `SOC/S2/network-investigation-note.md` following the **eight sections**. Include every finding from Missions 1–5, each with confidence, and a clear **links and non-links** section.
 4. Include an **indicators table** and an **appendix** with your queries.

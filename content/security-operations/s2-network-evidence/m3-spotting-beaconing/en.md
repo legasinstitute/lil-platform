@@ -81,6 +81,15 @@ Wanjiru computes intervals per pair across 7 days with the window query above, t
 | → monitoring agent | 300 s | 0.03 | all servers | allowlisted — benign |
 | NBO-HR-03 → 198.51.100.199:443 | 60.2 s | 0.05 | **1** | **C2 beacon** |
 
+The window query behind that table returns one row per pair, and the beacon's near-zero CV is unmistakable beside the chatter of normal traffic:
+
+```text
+src          dst                  n    median_s   cv
+NBO-HR-03    198.51.100.199:443   1436   60.2      0.05   <- metronome
+(various)    time.windows.com      168  3600.0     0.02   <- NTP (all hosts, benign)
+NBO-WS-11    cdn.example           240    14.7      1.31   <- a person browsing
+```
+
 The first two are regular *and* explained — every machine talks to Windows Update. The third is regular, on one host only, with similar byte sizes, active every night since day 2, and its SNI is a newly registered look-alike domain. "Timing got me the shortlist," she says; "the single host, the domain age and the size regularity got me the verdict."
 
 ## Lab
@@ -96,6 +105,15 @@ Use the S2 Zeek data.
 import matplotlib.pyplot as plt
 plt.hist(intervals_beacon, bins=40); plt.title("NBO-HR-03 -> 198.51.100.199")
 plt.xlabel("interval (s)"); plt.ylabel("count"); plt.savefig("SOC/S2/m3/beacon_hist.png")
+```
+
+The histogram makes the difference visible at a glance — a beacon is a single tall spike at its interval, a human is a broad smear:
+
+```text
+beacon  NBO-HR-03 -> 198.51.100.199     human  NBO-WS-11 -> cdn.example
+ 58-62s |##############################    0-60s |########
+ 52-58s |#                                60-600s|#####
+ 62-68s |#                               600s+   |###
 ```
 
 5. Save code and results in `SOC/S2/m3/`. Run `lil-check soc-s2-m3`.
