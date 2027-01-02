@@ -79,7 +79,23 @@ STIX 2.1 publishes fixed IDs for the older TLP 1.0 markings; TLP 2.0 markings ar
 
 ## Watch it done
 
-Wanjiru creates the threat-actor, one attack-pattern for T1053.005 with its ATT&CK `external_references`, three indicators, and four relationships (`indicates` from each indicator to the actor, `uses` from the actor to the attack-pattern). She generates UUIDs with Python, validates the JSON, and adds a TLP:AMBER marking-definition referenced from every object. She explains to a colleague why `valid_until` matters for domain indicators: GRAIN TIDE changes them every few weeks, so an indicator with no expiry quietly becomes a false positive on whoever registers the domain next.
+Wanjiru creates the threat-actor, one attack-pattern for T1053.005 with its ATT&CK `external_references`, three indicators, and four relationships (`indicates` from each indicator to the actor, `uses` from the actor to the attack-pattern). She generates UUIDs with Python, validates the JSON, and adds a TLP:AMBER marking-definition referenced from every object. She explains to a colleague why `valid_until` matters for domain indicators: GRAIN TIDE changes them every few weeks, so an indicator with no expiry quietly becomes a false positive on whoever registers the domain next. A relationship and a sighting complete the graph — the first links an indicator to the actor, the second records that KFL itself saw it:
+
+```json
+{"type":"relationship","spec_version":"2.1","id":"relationship--<uuid4>",
+ "created":"2027-09-28T10:00:00.000Z","modified":"2027-09-28T10:00:00.000Z",
+ "relationship_type":"indicates",
+ "source_ref":"indicator--0b0f9e6e-...","target_ref":"threat-actor--<uuid4>",
+ "object_marking_refs":["marking-definition--<TLP:AMBER>"]}
+{"type":"sighting","spec_version":"2.1","id":"sighting--<uuid4>",
+ "created":"2027-09-28T10:05:00.000Z","modified":"2027-09-28T10:05:00.000Z",
+ "sighting_of_ref":"indicator--0b0f9e6e-...","count":3001,
+ "first_seen":"2027-09-12T09:00:00Z","last_seen":"2027-10-01T00:00:00Z",
+ "where_sighted_refs":["identity--<kfl>"],
+ "object_marking_refs":["marking-definition--<TLP:AMBER>"]}
+```
+
+Note the sighting reveals KFL observed the activity, so it carries its own marking and needs approval before it leaves.
 
 ## Lab
 

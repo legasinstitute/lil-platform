@@ -71,7 +71,16 @@ A hunt ends with findings (or a documented "not found"), new indicators, new det
 
 ## Watch it done
 
-Wanjiru stacks scheduled-task actions across 412 hosts: thousands of GoogleUpdate and OneDrive tasks, a few KFL Inventory tasks, and two odd ones — each on a *single* host. `ParcelLabelPrinter` on LOS-OPS-07 and `OneDriveSyncCheck` on NBO-OPS-02, both running `rundll32` on a DLL under `AppData\Roaming\Microsoft`. The *real* OneDrive task runs an `.exe` from `AppData\Local` — so the name is a disguise. Beacon analysis then shows NBO-OPS-02 posting to `status-relay.test` about every 300 seconds — a domain **not** in the report. New infrastructure, same behaviour: exactly what the sweep could never have found, and exactly what the hypothesis predicted.
+Wanjiru stacks scheduled-task actions across 412 hosts: thousands of GoogleUpdate and OneDrive tasks, a few KFL Inventory tasks, and two odd ones — each on a *single* host. `ParcelLabelPrinter` on LOS-OPS-07 and `OneDriveSyncCheck` on NBO-OPS-02, both running `rundll32` on a DLL under `AppData\Roaming\Microsoft`. The *real* OneDrive task runs an `.exe` from `AppData\Local` — so the name is a disguise. Beacon analysis then shows NBO-OPS-02 posting to `status-relay.test` about every 300 seconds — a domain **not** in the report. The stacking query sorted ascending by host count puts the attacker's persistence at the very top of the table — the long tail, one host each — with the benign bulk far below:
+
+```text
+scheduled-task action                                              hosts
+rundll32 ...\AppData\Roaming\Microsoft\p.dll,Run (ParcelLabelPrinter)   1   <- LOS-OPS-07
+rundll32 ...\AppData\Roaming\Microsoft\s.dll,Run (OneDriveSyncCheck)    1   <- NBO-OPS-02
+C:\Program Files\Google\update.exe (GoogleUpdate)                    380   benign, everywhere
+```
+
+New infrastructure, same behaviour: exactly what the sweep could never have found, and exactly what the hypothesis predicted.
 
 ## Lab
 
