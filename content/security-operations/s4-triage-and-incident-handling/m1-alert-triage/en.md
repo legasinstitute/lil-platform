@@ -51,7 +51,15 @@ The one idea to hold: **triage is a fast, four-question decision — not an inve
 
 ### Context sources
 
-The **asset list** (what the machine is, who owns it, how critical); the **user list** (role, privilege, normal behaviour); the **change calendar** (approved work and its window). An alert inside an approved change window, by the named owner, doing what the change describes, is usually BTP. Outside the window, or doing more than the change says, it is not.
+The **asset list** (what the machine is, who owns it, how critical); the **user list** (role, privilege, normal behaviour); the **change calendar** (approved work and its window). A quick look at the context files turns a scary alert into a verdict:
+
+```text
+assets.csv:   10.10.5.5,scanner-01,"authorised vuln scanner",critical=no
+change-cal:   CHG-3310,2027-11-03 02:00-04:00,"weekly auth scan from 10.10.5.5"
+users.csv:    i.sesay,Freetown,"changed password 2027-11-03"
+```
+
+An alert inside an approved change window, by the named owner, doing what the change describes, is usually BTP. Outside the window, or doing more than the change says, it is not.
 
 ### Rules of thumb
 
@@ -72,7 +80,17 @@ The next alert, **"MFA push fatigue"** for `m.kamara` from `185.220.101.44` — 
 
 > verdict `true_positive`, P1, escalate.
 
-Then she notices three more Freetown alerts in the same window sharing that account and links them — the start of an incident, not four separate closes.
+Then she notices three more Freetown alerts in the same window sharing that account and links them — the start of an incident, not four separate closes. Her `triage.csv` makes each decision auditable, one line per alert:
+
+```csv
+alert_id,verdict,priority,action,reason
+A-4021,false_positive,P4,close,"single account i.sesay, own laptop, after password change (users.csv)"
+A-4022,benign_true_positive,P4,close,"authorised scan by 10.10.5.5 (assets.csv), CHG-3310"
+A-4023,true_positive,P1,escalate,"MFA fatigue m.kamara from 185.220.101.44; no change; finance"
+A-4024,true_positive,P1,escalate,"linked to A-4023: LSASS access on FNA-FIN-02, same window"
+```
+
+Every reason cites a file or an observation, never "looks fine".
 
 ## Lab
 

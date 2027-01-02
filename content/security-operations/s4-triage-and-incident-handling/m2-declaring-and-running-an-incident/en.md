@@ -67,7 +67,32 @@ Wanjiru writes the declaration:
 > **Summary:** an attacker used `m.kamara`'s VPN account after repeated MFA prompts, dumped credentials on FNA-FIN-02, used `svc-backup` to copy finance files to an external server, and tried to delete backups on FNA-APP01 (blocked).
 > **Severity:** SEV-1 — data left the company, and there was ransomware-style staging on a critical server.
 
-Roles: commander Wanjiru; handler (you); scribe; communications lead the Freetown country manager. First actions, each with a time: isolate the three hosts, disable both accounts, block the two external IPs, preserve the memory of FNA-FIN-02. Her update to the CFO reads: "Finance files were copied out overnight; we have stopped the activity; please do not use the ERP until 10:00; next update 10:00." No event IDs, no blame, a fixed next-update time.
+Roles: commander Wanjiru; handler (you); scribe; communications lead the Freetown country manager. First actions, each with a time. The declaration is short and structured:
+
+```markdown
+# INC-2027-0614 — Freetown finance compromise
+Severity: SEV-1 (customer/finance data left the company; ransomware staging on a critical server)
+Summary: attacker used m.kamara VPN (MFA fatigue) -> FNA-FIN-02 (LSASS) -> svc-backup
+         -> FNA-FS01 (rclone) -> 4.4 GB uploaded to 203.0.113.140.
+Roles: IC Wanjiru | Handler <you> | Scribe <n> | Comms Freetown country manager
+Next actions:
+  02:05 isolate FNA-FIN-02, FNA-FS01, FNA-APP01 (EDR)           owner: handler
+  02:06 disable m.kamara and svc-backup; revoke sessions        owner: IT
+  02:07 block 185.220.101.44 and 203.0.113.140                  owner: network
+  02:10 capture memory of FNA-FIN-02 before any further change  owner: handler
+```
+
+Her update to the CFO reads, in plain language:
+
+```text
+What happened: finance files were copied out of the company overnight by an attacker
+               using a staff VPN account.
+What we're doing: we've cut off the attacker and isolated the affected computers.
+What we need from you: please do not use the ERP until 10:00.
+Next update: 10:00.
+```
+
+No event IDs, no blame, a fixed next-update time.
 
 ## Lab
 

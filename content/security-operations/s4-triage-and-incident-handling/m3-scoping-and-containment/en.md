@@ -67,7 +67,27 @@ Remove persistence, reimage where needed, and — critically after credential th
 
 ## Watch it done
 
-Wanjiru pivots from `10.20.8.55` (`m.kamara`'s VPN address): one RDP logon, to FNA-FIN-02. From FNA-FIN-02: discovery commands, an LSASS dump, then a 4648 using `svc-backup`. From `svc-backup` after 02:41: logons to FNA-FS01 (from FNA-FIN-02) and to FNA-APP01 (from FNA-FS01) — both unusual, since `svc-backup` normally runs from FNA-FS02 at 01:00. From FNA-FS01: `rclone` and a long upload to `203.0.113.140`. She pivots on `203.0.113.140`: no other internal host. FNA-FS02 and `h.conteh` appear in the logs, but their activity is normal — they stay **out** of scope. The final scope: hosts FNA-FIN-02, FNA-FS01, FNA-APP01; accounts `m.kamara`, `svc-backup`; IPs `185.220.101.44`, `203.0.113.140`.
+Wanjiru pivots from `10.20.8.55` (`m.kamara`'s VPN address): one RDP logon, to FNA-FIN-02. From FNA-FIN-02: discovery commands, an LSASS dump, then a 4648 using `svc-backup`. From `svc-backup` after 02:41: logons to FNA-FS01 (from FNA-FIN-02) and to FNA-APP01 (from FNA-FS01) — both unusual, since `svc-backup` normally runs from FNA-FS02 at 01:00. From FNA-FS01: `rclone` and a long upload to `203.0.113.140`. She pivots on `203.0.113.140`: no other internal host. FNA-FS02 and `h.conteh` appear in the logs, but their activity is normal — they stay **out** of scope. The final `scope.csv` carries the evidence for every item — and, just as important, records what was checked and ruled *out*:
+
+```csv
+type,value,evidence,in_scope
+host,FNA-FIN-02,"LSASS access + svc-backup 4648, 02:41",yes
+host,FNA-FS01,"svc-backup logon from FNA-FIN-02 + rclone",yes
+account,svc-backup,"used from FNA-FIN-02 at 02:41 (normally FNA-FS02 01:00)",yes
+host,FNA-FS02,"appears in logs; only the normal 01:00 backup — NOT the attack",no
+account,h.conteh,"appears in logs; normal activity only",no
+```
+
+Her containment recommendation is then one coordinated set, memory first:
+
+```text
+1. capture memory of FNA-FIN-02      (evidence: credentials live only here)
+2. THEN, together: EDR-isolate the 3 hosts; disable+revoke m.kamara and svc-backup;
+   block 185.220.101.44 and 203.0.113.140
+3. reset every credential exposed on FNA-FIN-02 (not just m.kamara); enable MFA number-matching
+```
+
+The final scope: hosts FNA-FIN-02, FNA-FS01, FNA-APP01; accounts `m.kamara`, `svc-backup`; IPs `185.220.101.44`, `203.0.113.140`.
 
 ## Lab
 
