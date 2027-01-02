@@ -67,7 +67,14 @@ falsepositives: [None observed in 30 days of fleet data; review quarterly]
 level: high
 ```
 
-She tests it over 30 days of fleet data: both malicious task creations match (`ParcelLabelPrinter`, `OneDriveSyncCheck`), and the genuine OneDrive tasks (an `.exe` under `AppData\Local`) do **not**. She files the rule through the Section S3 detections repository — tests, runbook, reviewed PR — and opens incidents for both hosts. The loop is closed: intelligence became a hunt, the hunt became a permanent detection and two incidents.
+She tests it over 30 days of fleet data: both malicious task creations match (`ParcelLabelPrinter`, `OneDriveSyncCheck`), and the genuine OneDrive tasks (an `.exe` under `AppData\Local`) do **not**. She files the rule through the Section S3 detections repository — tests, runbook, reviewed PR — and opens incidents for both hosts. The loop is closed: intelligence became a hunt, the hunt became a permanent detection and two incidents. Her sighting back to the ISAC shares the behaviour and the new domain but strips KFL's internal detail:
+
+```text
+TLP:AMBER sighting to ISAC:
+GRAIN TIDE observed in our sector. New C2 domain: status-relay.test (~300s beacon).
+Persistence: scheduled task running rundll32 on a DLL in %AppData%\Roaming\Microsoft.
+(Internal hostnames/users withheld.)
+```
 
 ## Lab: Module S5 proof
 

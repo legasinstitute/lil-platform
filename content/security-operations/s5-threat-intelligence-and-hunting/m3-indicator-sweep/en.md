@@ -70,6 +70,15 @@ Wanjiru's query returns four very different stories:
 | `192.0.2.150` | many hosts, all for ordinary shopping and news sites | **benign** shared hosting |
 | `kfl-portal-login.example` | — | **no hits** (recorded with the date range) |
 
+The sweep query returns the hits with just enough context to start the assessment — and the difference between the three jumps out of the `n` and `actions` columns:
+
+```text
+domain                  host         first_seen            n     actions
+parcel-status.example   LOS-OPS-07   2027-09-12T09:00:00   3001  allowed   <- compromise
+cdn-update.test         ACC-FIN-03   2027-09-19T11:00:00      1  blocked   <- attempted, stopped
+kfl-portal-login.example (no hits — recorded with the 14 Aug–13 Sep range)
+```
+
 Four identical "hits" in a naive view; four completely different meanings once she reads the context. The compromise is loud only because she looked at what followed the first allowed request.
 
 ## Lab

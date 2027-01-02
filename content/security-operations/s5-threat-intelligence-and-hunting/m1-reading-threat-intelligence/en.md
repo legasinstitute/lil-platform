@@ -73,7 +73,32 @@ Wanjiru reads the key judgements first and notes the source grade B2. She copies
 
 > "Sweep the indicators for the last 30 days; hunt scheduled tasks that run `rundll32` on DLLs in AppData; look for 5-minute HTTPS beacons. The domains will change; the behaviour will not."
 
-That last line is the whole discipline: act on the indicators now, but build the lasting defence on the behaviour.
+That last line is the whole discipline: act on the indicators now, but build the lasting defence on the behaviour. Her three little files carry it. The indicators, each with the confidence travelling alongside:
+
+```csv
+type,value,confidence,source
+domain,cdn-update.test,high,ISAC GRAIN TIDE B2
+ipv4,192.0.2.150,low,ISAC (shared hosting — context only, do not block)
+sha256,4be17c...d0,medium,ISAC
+```
+
+The behaviours, which outlive the indicators:
+
+```csv
+technique,name,evidence
+T1566.002,Spearphishing Link,"fake parcel-tracking emails"
+T1053.005,Scheduled Task,"rundll32 on a DLL in AppData, persistence"
+T1071.001,Web Protocols C2,"~5-minute HTTPS beacon"
+```
+
+And the summary, marked so it can only travel where TLP allows:
+
+```text
+TLP:AMBER — GRAIN TIDE (logistics sector)
+Now: sweep the 7 indicators over 30 days (proxy, DNS).
+Hunt: schtasks running rundll32 on AppData DLLs; ~300s HTTPS beacons to rare domains.
+Why: the domains will change within weeks; the behaviour will not.
+```
 
 ## Lab
 
