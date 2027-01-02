@@ -25,7 +25,7 @@ Your job is to learn to keep secrets — API keys, database passwords, signing k
 You need Python 3 and `git`. You should be able to read an environment variable in code and run a few `git` commands. Set a throwaway variable so the runtime-injection examples work:
 
 ```bash
-export API_KEY="sk_test_EXAMPLE_do_not_use"
+export API_KEY="FAKEKEY123"     # a throwaway placeholder, never a real key
 python3 -c "import os; print('loaded:', os.environ['API_KEY'][:7] + '...')"
 ```
 
@@ -71,9 +71,9 @@ Different secrets call for different handling — an API key you can revoke in s
 Hawa opens a service and finds an API key hardcoded in the source and a database password in a committed config. She fixes the code first, moving both to environment-injected values:
 
 ```python
-# BEFORE — secret in the source
-API_KEY = "sk_live_EXAMPLE_do_not_use"
-DB_PASS = "S3cr3t!"
+# BEFORE — secret in the source (placeholders shown; a real key would be here)
+API_KEY = "FAKEKEY123"
+DB_PASS = "FAKEPW"
 ```
 
 ```python
@@ -100,39 +100,39 @@ DB_PASS = os.environ["DB_PASS"]
 
 ```bash
 # ...but git history still holds the original value:
-git log -p -- config.py | grep "sk_live_EXAMPLE_do_not_use"
+git log -p -- config.py | grep "FAKEKEY123"
 ```
 
 ```text
--API_KEY = "sk_live_EXAMPLE_do_not_use"
-+API_KEY = "sk_live_EXAMPLE_do_not_use"
+-API_KEY = "FAKEKEY123"
++API_KEY = "FAKEKEY123"
 ```
 
 "There it is — in history, in two places. Anyone who has ever cloned this repo has that key on their disk right now. `git grep` across every commit finds it too":
 
 ```bash
-git rev-list --all | while read c; do git grep -n "sk_live_" "$c"; done
+git rev-list --all | while read c; do git grep -n "FAKEKEY123" "$c"; done
 ```
 
 ```text
-48d7f7a...:config.py:1:API_KEY = "sk_live_EXAMPLE_do_not_use"
+17ea3d4...:config.py:1:API_KEY = "FAKEKEY123"
 ```
 
-"So removing it from the latest commit is **not** enough. This key is burned. I rotate it: revoke `sk_live_EXAMPLE_do_not_use` at the provider and issue a new value, which goes straight into the secrets manager and never touches the code. Scrubbing history with `git filter-repo` is worth doing too, but rotation is the fix that actually protects us — you must assume the old value is already copied."
+"So removing it from the latest commit is **not** enough. This key is burned. I rotate it: revoke the exposed value at the provider and issue a new one, which goes straight into the secrets manager and never touches the code. Scrubbing history with `git filter-repo` is worth doing too, but rotation is the fix that actually protects us — you must assume the old value is already copied."
 
 Finally she adds a scan so this is caught automatically, using a small pattern for the key shapes the team uses:
 
 ```bash
 # pre-commit / CI secret scan (simplified pattern)
-grep -nE '(sk_live_[A-Za-z0-9_]+|ghp_[A-Za-z0-9_]+|AKIA[0-9A-Z]{16})' scanme.txt
+grep -nE '(API_KEY|SECRET|PASSWORD|DB_PASS|TOKEN)\s*=\s*"[^"]+"' scanme.txt
 ```
 
 ```text
-1:API_KEY = "sk_live_EXAMPLE_do_not_use"
-2:token=ghp_EXAMPLE_do_not_use
+1:API_KEY = "FAKEKEY123"
+2:DB_PASS = "FAKEPW"
 ```
 
-"It flags a live-key prefix and a GitHub token. In production we run a proper scanner like `gitleaks` or `detect-secrets` as a pre-commit hook and in CI, so a secret is blocked before it is ever committed. A secret in the code is a secret the whole world may have — out of code, injected at runtime, least privilege, rotated if exposed."
+"This simple pattern flags secret-looking assignments. In production we run a proper scanner like `gitleaks` or `detect-secrets`, which also carries rules for known provider key shapes — a Stripe live key (the `sk_live` prefix), a GitHub token (the `ghp` prefix), an AWS key (`AKIA…`) — as a pre-commit hook and in CI, so a secret is blocked before it is ever committed. A secret in the code is a secret the whole world may have — out of code, injected at runtime, least privilege, rotated if exposed."
 
 ## Lab
 
@@ -183,16 +183,18 @@ Never write a fallback like `os.environ.get("API_KEY", "sk_live_...")` — a har
 
 ```python
 import re
-SECRET_RE = re.compile(r'(sk_live_[A-Za-z0-9_]+|ghp_[A-Za-z0-9_]+|AKIA[0-9A-Z]{16})')
+SECRET_RE = re.compile(r'(API_KEY|DB_PASS|SECRET|TOKEN)\s*=\s*"[^"]+"')
 def redact(msg: str) -> str:
-    return SECRET_RE.sub("[REDACTED]", msg)
+    return SECRET_RE.sub(r'\1 = "[REDACTED]"', msg)
 
-print(redact('charge failed with key sk_live_EXAMPLE_do_not_use'))
+print(redact('charge failed: API_KEY = "FAKEKEY123"'))
 ```
 
 ```text
-charge failed with key [REDACTED]
+charge failed: API_KEY = "[REDACTED]"
 ```
+
+Production scanners and redactors also match provider key shapes (the `sk_live`, `ghp`, and `AKIA…` prefixes above); the assignment pattern here keeps the example self-contained.
 
 A redaction filter on your logger is a cheap backstop: even if a secret slips into a log call, it never lands in the log file or the third-party log service. Treat it as defence in depth, not a primary control — the primary control is still never putting the secret into the log call in the first place. The filter exists for the mistake you did not catch, and for the third-party library that logs more than you expected.
 
