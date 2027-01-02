@@ -59,7 +59,23 @@ Four functions: **Govern** (policies, roles, accountability), **Map** (context a
 
 ## Watch it done
 
-Wanjiru drafts the data rules in plain sentences anyone can follow: "Use tokens for names, emails and internal IPs. Never paste passwords, keys or session tokens. TLP:RED never; TLP:AMBER only in the tenant-hosted assistant." Then the human-review rule: "The assistant may draft. A named analyst approves every close and every containment, and the case records that the note was AI-drafted." Each rule is one sentence, in the imperative, so that a tired analyst at 3 a.m. can apply it without interpretation — which is the only kind of policy that actually governs behaviour.
+Wanjiru drafts the data rules in plain sentences anyone can follow: "Use tokens for names, emails and internal IPs. Never paste passwords, keys or session tokens. TLP:RED never; TLP:AMBER only in the tenant-hosted assistant." Then the human-review rule: "The assistant may draft. A named analyst approves every close and every containment, and the case records that the note was AI-drafted." Each rule is one sentence, in the imperative, so that a tired analyst at 3 a.m. can apply it without interpretation — which is the only kind of policy that actually governs behaviour. The human-in-the-loop line is a two-column table anyone can apply:
+
+```text
+AI may DRAFT                         a HUMAN must DECIDE
+- summarise an alert or log          - close a ticket
+- suggest a query                    - isolate/contain a host
+- explain a command                  - send an external message (customer/regulator)
+- draft a triage note or report      - anything irreversible or consequential
+```
+
+And each policy section maps to an AI RMF function, so the policy connects to the wider risk programme:
+
+```text
+Approved tools      -> Govern    Human review      -> Manage
+Data rules          -> Map       Untrusted input   -> Manage
+Weekly note review  -> Measure   Logging/accountab. -> Govern
+```
 
 ## Lab
 

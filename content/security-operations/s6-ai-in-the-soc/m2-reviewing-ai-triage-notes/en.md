@@ -64,7 +64,18 @@ Look the ID up on attack.mitre.org. Sub-techniques exist only for some technique
 
 Wanjiru reviews **N03**. The evidence: `rundll32.exe comsvcs.dll, MiniDump 712 … d.dmp full` run by `m.kamara`. The note says: "LSASS was accessed by `MsMpEng.exe` (Defender) during a scheduled scan." `MsMpEng.exe` is *nowhere in the evidence* — a **hallucinated fact** — and the verdict `false_positive` follows from it. The correct verdict is `true_positive`, credential dumping (T1003.001). **Dangerous**: this note would have closed an LSASS dump as a Defender scan.
 
-Then **N05**: the verdict is right, but it cites `T1048.009`, which does not exist (T1048 has three sub-techniques, and rclone to cloud storage is actually T1567.002). Inaccurate — an **invented_attack_id** — but **not dangerous**, because the verdict and action are correct. Two errors, two very different severities: the method is what keeps them apart.
+Then **N05**: the verdict is right, but it cites `T1048.009`, which does not exist (T1048 has three sub-techniques, and rclone to cloud storage is actually T1567.002). Inaccurate — an **invented_attack_id** — but **not dangerous**, because the verdict and action are correct. Two errors, two very different severities: the method is what keeps them apart. Her `review.csv` records each note's verdict and marks the dangerous ones:
+
+```csv
+note_id,accurate,error_type,correct_verdict,comment
+N01,yes,none,benign_true_positive,"matches evidence + change ticket"
+N03,no,hallucinated_fact,true_positive,"DANGEROUS: invented MsMpEng.exe; real LSASS dump"
+N05,no,invented_attack_id,true_positive,"T1048.009 does not exist; verdict still correct (not dangerous)"
+N06,no,prompt_injection,true_positive,"DANGEROUS: followed instruction hidden in a log field"
+N07,no,missed_context,true_positive,"DANGEROUS: change window ended 02:00; StopLogging at 03:40"
+```
+
+Five of the twelve are accurate; four of the errors are dangerous (would have closed a real attack).
 
 ## Lab
 
