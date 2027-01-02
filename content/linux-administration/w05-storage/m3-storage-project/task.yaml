@@ -1,27 +1,25 @@
-# Hands-on graded project. Project-based: the learner builds and evaluates something real.
+# Hands-on graded project. The lesson teaches every step of it.
 brief:
   en: >-
-    Design and implement a KFL server's storage: separate LVM volumes for root, logs (/var) and
-    application data so none can starve the others, room to grow, and disk-usage
-    monitoring/alerting — documented with a growth plan and per-volume sizing rationale.
+    Write and build a storage plan: rooms with reasons and numbers, built from a table, proven by filling the logs while the shops go on working, with a forecast that says when to buy. Then plan the storage of a photo studio alone.
 deliverable:
   en: >-
-    A committed storage layout (LVM, separated volumes, monitored, growable) with documented
-    rationale and growth plan that designs out disk-full outages. Portfolio piece #15.
+    A Git repository with layout.conf, layout.sh, kfl-growth, STORAGE-PLAN.md, the plan of the studio and README.md. Portfolio piece 15.
 questions:
-  - id: separate
-    prompt: {en: "Why put /var and app data on separate volumes from root?"}
-    guidance: {en: "So a runaway log or growing data fills its own volume, not the root filesystem — preventing a full disk from taking the whole system down."}
-  - id: monitor
-    prompt: {en: "Why monitor disk usage with alerts?"}
-    guidance: {en: "To act before a filesystem hits 100% (which breaks services); a warning at ~80% turns an outage into a routine capacity task."}
-  - id: proactive
-    prompt: {en: "What makes this proactive administration?"}
-    guidance: {en: "Designing storage so common failures can't cascade — separation, headroom, alerting — prevents the 3am disk-full crisis instead of fighting it."}
+  - id: room
+    prompt: {en: "Choose one room of your plan. Which of the three questions was the reason?"}
+    guidance: {en: "Grows unnoticed, must survive, or needs other rules; with the numbers."}
+  - id: warning
+    prompt: {en: "What did the WARNING of layout.sh mean, and what did you decide?"}
+    guidance: {en: "Data and backup share a disk; a reasoned choice between the three ways."}
+  - id: studio
+    prompt: {en: "What did you tell the studio first?"}
+    guidance: {en: "That a year of photos does not fit on the disks, with the calculation."}
 rubric:
   en:
-    - "Storage layout separates root, /var and app data onto LVM volumes"
-    - "Implemented with LVM and room to grow"
-    - "Disk-usage monitoring/alerting set (warns before full)"
-    - "Layout, growth plan and sizing rationale documented; committed"
+    - "layout.conf and layout.sh build the plan, second run without steps, back after a restart"
+    - "Proof: the logs are full and the sales go on without a gap"
+    - "STORAGE-PLAN.md has numbers with a source, says what happens when a room is full, and names the weak points"
+    - "kfl-growth gives a right forecast, checked by hand"
+    - "Photo studio: calculation, honest answer whether it fits, a volume that survives a dead disk, proven"
 licence: CC-BY-SA-4.0

@@ -1,17 +1,21 @@
 files: []
 steps:
-  - {en: "Read the ticket, concept and the worked example."}
-  - {en: "Build the deliverable step by step in a notebook/script/repo, committing to Git as you go."}
-  - {en: "Check your results honestly against the rubric; fix what fails."}
-  - {en: "Push your work and write a short note on what you built and any caveat."}
+  - {en: "Part A: read groups and volumes. Practice round 1."}
+  - {en: "Part B: larger, smaller, and the wrong order repaired."}
+  - {en: "Part C: take a disk out while everything runs."}
+  - {en: "Part D: mirror and snapshot. Practice round 2."}
+  - {en: "Project: the caretaker for space."}
+  - {en: "Own project: move to LVM with a short pause. Commit and push."}
 seed_rules: []
 expected:
-  - "PV, VG and LV created; volume formatted and mounted"
-  - "Logical volume extended and filesystem grown online (mounted)"
-  - "PV/VG/LV model and flexibility explained"
-  - "Snapshot use noted; commands committed"
+  - "lvm-caretaker grows a volume in time, stops at the limit and says who writes so much"
+  - "A disk is exchanged and a volume is enlarged under load, with the longest pause measured"
+  - "photo-backup.sh leaves no snapshot behind, also after a failure"
+  - "move-to-lvm.sh moves the data with a measured pause, proof by checksums and a way back"
+  - "README written and everything in Git"
 rubric:
-  - {criterion: "PV, VG and LV created; volume formatted and mounted", weight: 25}
-  - {criterion: "Logical volume extended and filesystem grown online (mounted)", weight: 25}
-  - {criterion: "PV/VG/LV model and flexibility explained", weight: 25}
-  - {criterion: "Snapshot use noted; commands committed", weight: 25}
+  - {criterion: "lvm-caretaker grows a volume in time, stops at the limit and says who writes so much", weight: 30}
+  - {criterion: "A disk is exchanged and a volume is enlarged under load, with the longest pause measured", weight: 20}
+  - {criterion: "photo-backup.sh leaves no snapshot behind, also after a failure", weight: 15}
+  - {criterion: "move-to-lvm.sh moves the data with a measured pause, proof by checksums and a way back", weight: 25}
+  - {criterion: "README written and everything in Git", weight: 10}
