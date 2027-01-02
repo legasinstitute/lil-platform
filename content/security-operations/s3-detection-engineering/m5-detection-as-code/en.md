@@ -57,6 +57,19 @@ kfl-detections/
 | Known FPs & filters | the tuning from Mission 4, with owners |
 | Owner & last tested | accountability and freshness |
 
+A runbook reads like this — short, and aimed at the analyst at 3 a.m., not at the rule's author:
+
+```markdown
+# Alert: External Mail-Forwarding Inbox Rule
+What it means: a mailbox was set to forward mail outside KFL.
+Why it matters: classic BEC persistence/collection (T1114).
+Triage: 1) whose mailbox? 2) sign-in log for that user last 24h — foreign IP?
+        3) ForwardTo domain — is it CHG-approved counsel? if not, escalate P1.
+TP vs FP: approved counsel forwarding (CHG-2001) = FP; anything else external = TP.
+Response: disable the rule, reset credential, revoke sessions; notify the user's manager.
+Owner: SOC detections | Last tested: 2027-07-01
+```
+
 ### The CI pipeline (on every pull request)
 
 1. `sigma check` on all rules — syntax and metadata.

@@ -95,7 +95,15 @@ sigma plugin install splunk
 sigma convert -t splunk -p sysmon SOC/S3/rules/office_spawns_interpreter.yml
 ```
 
-SigmaHQ's public rules are released under the **Detection Rule License (DRL)** — reuse them with the attribution the licence requires.
+That conversion turns the portable rule into the target SIEM's own query language — the same logic, now runnable in Splunk:
+
+```text
+$ sigma convert -t splunk -p sysmon SOC/S3/rules/office_spawns_interpreter.yml
+(ParentImage="*\\WINWORD.EXE" OR ParentImage="*\\EXCEL.EXE" OR ParentImage="*\\POWERPNT.EXE")
+  (Image="*\\cmd.exe" OR Image="*\\powershell.exe" OR Image="*\\wscript.exe" OR Image="*\\mshta.exe")
+```
+
+You wrote the rule once; the backend produced the vendor query — write it again for Elastic or Sentinel by changing only `-t`. SigmaHQ's public rules are released under the **Detection Rule License (DRL)** — reuse them with the attribution the licence requires.
 
 **Interactive:** A Sigma rule and the events it matches. The rule grows line by line on the left; on the right, watch which of five events it catches as each selection is added.
 

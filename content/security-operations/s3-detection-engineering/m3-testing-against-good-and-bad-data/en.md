@@ -83,6 +83,14 @@ TP=1 FP=46 FN=0 TN=210   precision=0.02 recall=1.00
 
 She adds a narrow filter — the member must be a *domain* account created that same day, and the actor must not be the IT provisioning service account — and retests: `TP=1 FP=0 FN=0`. Precision 1.0, recall unchanged. She commits the rule and both test files together, so the next engineer inherits the proof, not just the rule.
 
+A positive sample is just the attack event the rule must match — one JSON line per event:
+
+```json
+{"EventID":1,"Image":"C:\\Windows\\System32\\cmd.exe","ParentImage":"...\\EXCEL.EXE","CommandLine":"cmd /c powershell -enc ..."}
+```
+
+A near-miss negative is the legitimate look-alike the rule must *not* match — here IT's signed deployment agent launching PowerShell from its own path. Run the test and read the four cells and the two ratios before you trust the rule.
+
 ## Lab
 
 1. For each of your five rules, create `positive.jsonl` (**at least 3** events from the S1/S2 datasets or the kit's labelled attack set) and `negative.jsonl` (**at least 50** benign events including **at least 3 near misses**).
