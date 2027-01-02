@@ -58,7 +58,32 @@ Map your sources to **MITRE ATT&CK** techniques. ATT&CK is the industry-standard
 
 ### Make it usable
 
-A guide nobody reads is wasted work. Open with a one-page overview — a diagram of the four offices and the cloud, and which sources each produces — then one section per source with two **example queries that actually ran** on the S1 datasets, and a short "gotchas" note (time-zone quirks, proxy IPs in `X-Forwarded-For`, the `KFL\user` vs `user@kfl.example` name-format split from m6). Keep the whole thing in Git and review it quarterly, because systems change and a stale map is worse than none.
+A guide nobody reads is wasted work. Open with a one-page overview — a diagram of the four offices and the cloud, and which sources each produces — then one section per source with two **example queries that actually ran** on the S1 datasets, and a short "gotchas" note (time-zone quirks, proxy IPs in `X-Forwarded-For`, the `KFL\user` vs `user@kfl.example` name-format split from m6). One source section looks like this:
+
+```markdown
+## Windows Security (Lagos DCs)
+Records: 4624/4625 logons, 4768/4769 Kerberos, 4720/4728 account & group changes.
+Does NOT record: process command lines (4688 CL audit off); PowerShell script blocks.
+Access: DuckDB SOC/S1/m1/*.jsonl | SIEM index win-sec | retention 90d hot / 1y archive.
+Gotchas: times are UTC; svc accounts log type 3 nightly from the backup server (not an attack).
+Example query: spray window -> GROUP BY minute,IpAddress HAVING distinct accounts > 20.
+ATT&CK: T1110, T1078, T1136, T1098, T1070.001.
+```
+
+Keep the whole thing in Git and review it quarterly, because systems change and a stale map is worse than none. Once `coverage.csv` exists you can summarise the whole map in one query — how many techniques each source fully covers, partly covers, or misses:
+
+```sql
+WITH u AS (
+  UNPIVOT read_csv_auto('coverage.csv')
+  ON COLUMNS(* EXCLUDE (technique_id, technique_name)) INTO NAME source VALUE level)
+SELECT source,
+       count(*) FILTER (WHERE level = 'full')    AS full_cover,
+       count(*) FILTER (WHERE level = 'partial') AS partial_cover,
+       count(*) FILTER (WHERE level = 'none')    AS no_cover
+FROM u GROUP BY source ORDER BY full_cover DESC;
+```
+
+The source with the most `none` rows on techniques that matter is where your next logging pound should go.
 
 **Interactive:** Every log source as a beacon across the four offices and the cloud — some blazing, some dim, and the dark patches where nothing is watching at all.
 

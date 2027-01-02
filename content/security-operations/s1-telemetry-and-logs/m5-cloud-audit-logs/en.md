@@ -84,6 +84,15 @@ Wanjiru queries the CloudTrail export. The `build-legacy` user had **no activity
 3. `CreateAccessKey` for `build-legacy` — a second key, for persistence.
 4. An attempted `StopLogging` — **failed**, AccessDenied, thanks to a guardrail policy.
 
+Her one query over the control-plane events lays the sequence out, with the success flag that makes `StopLogging` jump off the page:
+
+```text
+eventTime             eventName        who            ip               succeeded
+2027-05-14 01:00:00Z  PutBucketPolicy  build-legacy   203.0.113.201    true
+2027-05-14 01:01:00Z  CreateAccessKey  build-legacy   203.0.113.201    true
+2027-05-14 01:02:00Z  StopLogging      build-legacy   203.0.113.201    false   <- AccessDenied
+```
+
 In Entra, nothing links to this. Her verdict: "Cloud credential compromise from a leaked key — no malware, all API calls. Actions: deactivate both keys, revert the bucket policy, pull S3 **data events** to see exactly which photos were downloaded, and rotate every secret `build-legacy` could read." The failed `StopLogging` is the tell that the attacker knew to hide — and the guardrail that stopped it is why she can see the rest.
 
 ## Lab
@@ -98,6 +107,17 @@ SELECT eventTime, eventName, userIdentity.userName AS who, sourceIPAddress AS ip
 FROM read_json_auto('SOC/S1/m5/cloudtrail.jsonl')
 WHERE eventSource IN ('iam.amazonaws.com','cloudtrail.amazonaws.com')
    OR eventName IN ('PutBucketPolicy','PutBucketAcl','StopLogging','DeleteTrail')
+ORDER BY eventTime;
+```
+
+   Then check the console logins for the weak point — a success with MFA *not* used:
+
+```sql
+SELECT eventTime, userIdentity.userName AS who, sourceIPAddress AS ip,
+       additionalEventData.MFAUsed AS mfa
+FROM read_json_auto('SOC/S1/m5/cloudtrail.jsonl')
+WHERE eventName = 'ConsoleLogin' AND responseElements.ConsoleLogin = 'Success'
+  AND additionalEventData.MFAUsed = 'No'
 ORDER BY eventTime;
 ```
 
