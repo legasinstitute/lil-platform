@@ -69,11 +69,39 @@ Wanjiru groups the 400 alerts by root cause:
 | Analysts on the SOC jump host | 25 | legitimate interactive PowerShell | route to low-severity dashboard (do **not** exclude) |
 | Other | 5 | mixed | keep — triage individually |
 
-She filters the first two *narrowly*, routes the jump-host group rather than excluding it (an attacker could land on the jump host too), and keeps the five. After: **7 alerts per day**, and both real incidents in the attack set still caught. The tuning note records each filter with its blind-spot assessment.
+The measurement before and after is the whole argument — volume collapses while recall holds:
+
+```text
+                 alerts/day   recall (attack set)
+before tuning       400            2/2
+after tuning          7            2/2      <- noise gone, nothing missed
+```
+
+The narrow filter for the deployment agent excludes *only* the signed binary at its exact path, not all of IT's PowerShell:
+
+```yaml
+detection:
+  selection:
+    Image|endswith: '\powershell.exe'
+    # ... the suspicious behaviour ...
+  filter_deploy:
+    ParentImage: 'C:\Program Files\KFL\deploy\agent.exe'
+    User: 'svc-deploy'
+    Signed: 'true'
+  condition: selection and not filter_deploy
+```
+
+An attacker who is not `svc-deploy`, not running from that exact signed binary, does not benefit from the exclusion — that is what makes it narrow. She filters the first two groups this way, routes the jump-host group rather than excluding it (an attacker could land on the jump host too), and keeps the five. After: **7 alerts per day**, and both real incidents in the attack set still caught. The tuning note records each filter with its blind-spot assessment.
 
 ## Lab
 
-1. Run the kit's noisy rule `SOC/S3/noisy/suspicious_powershell.yml` over `benign-2w.jsonl` and the attack set. Record **alerts per day** and **recall**.
+1. Run the kit's noisy rule `SOC/S3/noisy/suspicious_powershell.yml` over `benign-2w.jsonl` and the attack set. Record **alerts per day** and **recall**:
+
+```bash
+lil-check sigma-test SOC/S3/noisy/suspicious_powershell.yml \
+  --negative SOC/S3/benign-2w.jsonl --positive SOC/S3/attack-set.jsonl
+# FP=5600 over 14 days (~400/day), recall 2/2 -- catches the attack, buries the analyst
+```
 2. **Group** the false positives; write a table of groups with counts, cause and owner.
 3. **Tune** the rule with narrow, documented filters, and **route at least one group** (to a dashboard or aggregated alert) rather than excluding it.
 4. **Re-measure**: alerts per day under 10, recall unchanged on the attack set.

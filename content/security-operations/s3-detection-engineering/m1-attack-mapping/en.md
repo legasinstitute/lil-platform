@@ -61,7 +61,17 @@ Map **behaviour**, not tools. "Ran an encoded PowerShell command from an Excel m
 
 ### Prioritising
 
-Rate a technique **high** where (a) it has been seen at KFL or is common for threat groups relevant to the sector, (b) you have the data to detect it (your S1 log-source map), and (c) its impact is high. Techniques you cannot currently see become **data-collection recommendations**, not detection rules — you cannot write a rule for a log you do not have.
+Rate a technique **high** where (a) it has been seen at KFL or is common for threat groups relevant to the sector, (b) you have the data to detect it (your S1 log-source map), and (c) its impact is high. Scoring each axis 1–3 and multiplying makes the roadmap fall out in order:
+
+```text
+technique     relevance  visibility  impact  score  -> action
+T1110.003           3         3         2      18   detect now (seen, visible, real)
+T1070.001           2         3         3      18   detect now (log clearing, high signal)
+T1059.001           3         1         3       9   detect where Sysmon exists; collect elsewhere
+T1055 (injection)   2         1         3       6   data-collection recommendation (no visibility)
+```
+
+Techniques you cannot currently see become **data-collection recommendations**, not detection rules — you cannot write a rule for a log you do not have.
 
 **Interactive:** KFL in ATT&CK. Drop every step of the Lagos incident into the matrix, then watch the blind columns light up where KFL has no visibility.
 
@@ -89,7 +99,18 @@ T1110.003,Password Spraying,Credential Access,"spray across many accounts from o
 T1078,Valid Accounts,"Defense Evasion,Persistence","logon success after spray","S1/m1 first-success query"
 ```
 
-2. Build a **Navigator layer** (`kfl-observed.json`) marking observed techniques, and a second layer from your S1 coverage matrix (what you can see).
+2. Build a **Navigator layer** (`kfl-observed.json`) marking observed techniques, and a second layer from your S1 coverage matrix (what you can see). A Navigator layer is plain JSON you can write by hand:
+
+```json
+{"name": "KFL observed (S1+S2)", "domain": "enterprise-attack",
+ "techniques": [
+   {"techniqueID": "T1110.003", "score": 100, "comment": "Lagos spray, S1/m1"},
+   {"techniqueID": "T1059.001", "score": 100, "comment": "Accra encoded PS, S1/m2"},
+   {"techniqueID": "T1071.004", "score": 100, "comment": "DNS tunnel, S2/m4"}
+ ]}
+```
+
+Load it into ATT&CK Navigator to see the observed techniques lit across the matrix — and the empty columns where KFL has no visibility.
 3. Choose and justify the **10 techniques to detect first** (relevance, visibility, impact) in `priorities.md`.
 4. Run `lil-check soc-s3-m1` (it validates the technique IDs against the current ATT&CK version and checks that every mapping carries evidence).
 
