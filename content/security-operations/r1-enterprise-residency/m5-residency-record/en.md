@@ -75,6 +75,22 @@ The method, not your record. Wanjiru shows a new graduate how to write theirs. F
 ## Lab: residency proof
 
 1. Complete `SOC/RES/record/hours.csv` (at least **120 hours** across the four weeks and onboarding).
+
+```csv
+date,start_utc,end_utc,hours,activity
+2027-11-03,06:00,09:00,3.0,onboarding
+2027-11-04,06:00,12:00,6.0,"w1 shift 1: triage + BEC investigation"
+```
+
+The record then summarises, truthfully, what the log and your deliverables show:
+
+```text
+Overview: LIL simulated KFL SOC residency (fictional enterprise), 4 weeks + onboarding.
+Hours: 123.5 (from hours.csv).
+Incidents: 4 (BEC, insider, acquired-network intrusion, cloud key abuse).
+Detections: 4 tested Sigma rules.
+Supervisor feedback: <copied verbatim, criticism included>.
+```
 2. Write `SOC/RES/record/residency-record.md` with all eight sections.
 3. Run `lil-check soc-res-proof` (all four weeks must pass), then submit for supervisor sign-off.
 

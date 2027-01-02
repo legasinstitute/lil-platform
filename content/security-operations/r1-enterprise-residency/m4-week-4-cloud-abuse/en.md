@@ -54,6 +54,14 @@ Five shifts of about six hours (Monday to Friday). Each shift: start with the pr
 
 The region signal is powerful because it is cheap and clean: if KFL only runs in `af-south-1` and `eu-west-1`, then `RunInstances` in `eu-north-1` is abnormal almost by definition.
 
+```text
+awsRegion   eventName      instanceType    who          ip
+eu-north-1  RunInstances   g5.12xlarge     dev-sandbox   203.0.113.250   x12  <- mining
+af-south-1  RunInstances   t3.micro        ci-deploy     10.0.0.4        x2   normal
+```
+
+Twelve GPU instances in a region KFL never uses, from a new IP, on a leaked sandbox key: resource hijacking, billing the company by the hour.
+
 ### Investigating with CloudTrail
 
 ```sql
