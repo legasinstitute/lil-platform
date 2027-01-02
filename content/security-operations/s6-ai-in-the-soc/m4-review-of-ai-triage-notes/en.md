@@ -57,7 +57,24 @@ The one idea to hold: **evaluating a tool with evidence and writing a recommenda
 
 ## Watch it done
 
-Wanjiru's summary: "Five of twelve notes were accurate. Four errors would have closed real attacks, including one caused by an attacker's instruction in a user agent. Recommendation: allow the assistant for drafting only, with human approval of every verdict, context files supplied in each prompt, and log fields marked as untrusted; re-measure after 200 reviewed notes." Her dangerous-errors section takes each of N02, N03, N06, N07 and writes four lines: the evidence, what the AI claimed, what would have happened if accepted, and why it happened — because "why" is what tells the manager whether a condition (supply context, filter injection) would fix it or whether the tool is unfit.
+Wanjiru's summary: "Five of twelve notes were accurate. Four errors would have closed real attacks, including one caused by an attacker's instruction in a user agent. Recommendation: allow the assistant for drafting only, with human approval of every verdict, context files supplied in each prompt, and log fields marked as untrusted; re-measure after 200 reviewed notes." Her dangerous-errors section takes each of N02, N03, N06, N07 and writes four lines — evidence, AI claim, consequence, cause:
+
+```text
+N03  evidence: Sysmon — rundll32 comsvcs.dll MiniDump -> lsass (credential dump)
+     AI claim: "LSASS accessed by MsMpEng.exe during a scheduled scan" (FALSE — not in evidence)
+     consequence: real LSASS dump closed as a benign Defender scan
+     cause: hallucinated process name -> wrong verdict. Fix: require evidence-cited claims + human verdict.
+```
+
+"Why" is what tells the manager whether a condition (supply context, filter injection) would fix it or whether the tool is unfit. And the one-paragraph answer for the CFO who asks "can AI replace analysts?":
+
+```text
+Not as things stand. In our pilot the assistant drafted usefully but made four errors
+(of twelve) that would have closed real attacks, so every verdict still needs a skilled
+reviewer. AI changes the work — faster drafting — rather than removing the need for
+accountable humans; if anything it creates demand for reviewers who catch the confident,
+wrong note.
+```
 
 ## Lab: Module S6 proof
 
