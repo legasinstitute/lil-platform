@@ -96,7 +96,6 @@ Wanjiru walks a new analyst through their first hour, not an incident. She opens
 1. Run `lil-check seed soc-res` and read `SOC/RES/context.md`.
 2. Create `SOC/RES/record/hours.csv` (`date,start_utc,end_utc,hours,activity`) and log this onboarding session.
 3. Write down three questions for your shift lead's first check-in (in `SOC/RES/record/check-in-questions.md`).
-4. Run `lil-check soc-res-m0`.
 
 **Try it yourself:** read `context.md` and, for each approved change or simulation in it, write the one kind of alert it will make look suspicious this month (e.g. "CHG-2001 → a mail-forwarding alert for the counsel domain"). Keep that list beside you all four weeks; it is the single fastest way to avoid escalating authorised work, which is the most common onboarding mistake.
 
