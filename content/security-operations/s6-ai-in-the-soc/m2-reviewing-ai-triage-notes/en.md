@@ -40,6 +40,16 @@ The one idea to hold: **an AI note is a draft to be checked, not a conclusion to
 4. Judge the **verdict independently**, as in Section S4.
 5. Record: accurate yes/no, error type, the correct verdict, a one-line comment.
 
+Splitting a note into claims is the mechanical heart of the method — each line is checked against the evidence independently:
+
+```text
+AI note N03                              check against evidence
+"verdict: false positive"           ->   wrong (follows from a hallucinated fact)
+"LSASS accessed by MsMpEng.exe"     ->   FALSE — no such process in the events
+"during a scheduled Defender scan"  ->   FALSE — no scan in the evidence
+"T1003.001 not applicable"          ->   wrong — it IS credential dumping
+```
+
 ### Error types
 
 | Type | Meaning |
