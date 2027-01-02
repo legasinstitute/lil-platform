@@ -53,6 +53,16 @@ Insider data theft rarely uses malware; it uses ordinary access turned to the wr
 
 The direction matters (as in S2): a `POST` with a large body is an upload; a `GET` is browsing. And "unsanctioned" is defined by the context file — KFL's storage is its own SharePoint/OneDrive tenant; `personal-drive.example` is not.
 
+```sql
+-- uploads (POST) to unsanctioned storage, by the leaver, with volume
+SELECT host, dest_domain, count(*) AS uploads, round(sum(bytes_out)/1e9, 2) AS gb_out
+FROM read_json_auto('proxy.jsonl')
+WHERE method = 'POST' AND dest_domain NOT ILIKE '%sharepoint.com'
+  AND dest_domain NOT ILIKE '%kfl.example'
+GROUP BY host, dest_domain ORDER BY gb_out DESC;
+-- k.boateng -> personal-drive.example, 2.3 GB: exfiltration (a GET here would be browsing)
+```
+
 ```text
 1. Proxy: POST uploads by the leaver to non-sanctioned domains, with bytes.
 2. Removable media: file-write events to USB around the same period.

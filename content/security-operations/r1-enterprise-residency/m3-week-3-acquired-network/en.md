@@ -54,6 +54,15 @@ Five shifts of about six hours (Monday to Friday). Each shift: start with the pr
 
 Catching it at the evasion or remote-access stage is catching it *before* the ransomware — which is the whole point of watching an acquired network closely.
 
+```sql
+-- the chain on the exposed host: failed RDP flood, one success, then Defender off
+SELECT TimeCreated, EventID, TargetUserName, IpAddress
+FROM read_json_auto('win-sec.jsonl')
+WHERE Computer = 'hc-srv01' AND EventID IN (4625, 4624)
+ORDER BY TimeCreated;   -- many 4625 from 198.51.100.150, then one 4624 (Administrator)
+-- then in process_creation: powershell Set-MpPreference -DisableRealtimeMonitoring $true
+```
+
 ### Finding it in onboarding noise
 
 A newly-monitored network generates a lot of unfamiliar-but-normal activity; the skill is separating it from the attack chain:

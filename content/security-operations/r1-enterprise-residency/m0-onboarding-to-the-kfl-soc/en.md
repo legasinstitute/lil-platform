@@ -97,6 +97,14 @@ Wanjiru walks a new analyst through their first hour, not an incident. She opens
 2. Create `SOC/RES/record/hours.csv` (`date,start_utc,end_utc,hours,activity`) and log this onboarding session.
 3. Write down three questions for your shift lead's first check-in (in `SOC/RES/record/check-in-questions.md`).
 
+Good first-check-in questions are specific and about *how this SOC works*, for example:
+
+```text
+1. Which alert sources are noisiest right now, and are any known-bad tunings in progress?
+2. For a suspected insider case, exactly who do I loop in, and in which channel?
+3. What's the threshold for waking you vs. holding to the morning handover?
+```
+
 **Try it yourself:** read `context.md` and, for each approved change or simulation in it, write the one kind of alert it will make look suspicious this month (e.g. "CHG-2001 → a mail-forwarding alert for the counsel domain"). Keep that list beside you all four weeks; it is the single fastest way to avoid escalating authorised work, which is the most common onboarding mistake.
 
 ## Common mistakes

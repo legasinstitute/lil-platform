@@ -63,7 +63,18 @@ Dozens of people receive a phishing wave; a handful click; usually *one* is actu
 3. For each such sign-in, check for a New-InboxRule in the minutes after.
 ```
 
-An inbox rule that forwards externally or files mail to an obscure folder (RSS Feeds, a single "." folder) right after a foreign sign-in is account takeover, not user behaviour.
+An inbox rule that forwards externally or files mail to an obscure folder (RSS Feeds, a single "." folder) right after a foreign sign-in is account takeover, not user behaviour. One query joins the two halves — a new rule within minutes of a foreign sign-in:
+
+```sql
+SELECT r.userId, s.ipAddress, s.location, r.Operation, r.ForwardTo, r.timestamp
+FROM read_json_auto('m365-audit.jsonl') r
+JOIN read_json_auto('entra-signins.jsonl') s ON r.userId = s.userId
+WHERE r.Operation = 'New-InboxRule'
+  AND r.ForwardTo NOT ILIKE '%@kfl.example'
+  AND s.location <> 'SL'
+  AND r.timestamp BETWEEN s.timestamp AND s.timestamp + INTERVAL 15 MINUTE;
+-- f.mensah: rule "." forwarding to fm.archive@mailbox-free.example, 4 min after a foreign sign-in
+```
 
 ### The two decoys
 
