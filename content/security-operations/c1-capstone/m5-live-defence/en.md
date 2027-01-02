@@ -72,6 +72,15 @@ Q: Why is nbo-jump01 out of scope?                    -> only authorised CHG-xxx
 Q: What if the web log is actually UTC, not +0300?    -> cross-source event proving the offset
 ```
 
+Your `defence-prep.md` pairs every likely question with the exact evidence you will pull up — so "show me" is answered in seconds, not minutes:
+
+```text
+Q: prove they became root on the portal?   -> sysmon: sudo ... -exec /bin/bash  (run live)
+Q: why is <static-server> out of scope?    -> only authorised activity; show the logs
+Q: what if the web log isn't UTC+3?        -> the one connection Zeek + web both logged
+Q: what would have caught this earlier?     -> the cloud GetObject rule (no alert fired)
+```
+
 ### Answer honestly
 
 "Show me the evidence" → the log line, fast. An unknown → "I don't know; here is how I would find out." A challenge to an assumption → show *why* you made it (the cross-source event that proved the clock), or concede and say what would change. Honesty is a scored criterion, not a weakness.
