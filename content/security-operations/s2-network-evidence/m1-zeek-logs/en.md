@@ -82,6 +82,17 @@ FROM read_json_auto('SOC/S2/zeek/conn.log')
 GROUP BY ALL ORDER BY up DESC LIMIT 20;
 ```
 
+Run against a week of Nairobi traffic, that aggregation ranks who sent the most out — and the exfiltration sits right at the top, far above normal browsing:
+
+```text
+src           dst               up (bytes)
+10.20.5.33    198.51.100.199     4,048,000   <- one host, one external IP, 4 MB up
+10.20.5.1     93.184.216.34         12,500
+10.20.5.4     93.184.216.34         12,500
+```
+
+Normal hosts send kilobytes up and receive megabytes down (that is what browsing looks like); a host sending *megabytes up* to a single external address is the shape of data leaving.
+
 ### What Zeek answers well
 
 Rare destinations (a server only one host ever contacts); large uploads (`orig_bytes` far bigger than `resp_bytes`); long-lived connections; connections on unusual ports; floods of failed connections (`S0`/`REJ` — scanning); DNS for newly seen domains; HTTP with odd user-agents. Encrypted traffic (HTTPS) hides the content, but Zeek still records who, when, how much, and the TLS metadata you will use in Mission 5.
@@ -102,6 +113,17 @@ WITH ext AS (
 SELECT * FROM ext
 WHERE hosts = 1 AND dst NOT IN (SELECT addr FROM read_csv_auto('SOC/S2/zeek/allowlist.csv'))
 ORDER BY conns DESC LIMIT 20;
+```
+
+Following that destination's `uid` into the other logs names it without any guesswork:
+
+```sql
+SELECT c.uid, c."id.orig_h" AS src, s.server_name AS sni, x.certificate_subject AS cert
+FROM read_json_auto('SOC/S2/zeek/conn.log') c
+LEFT JOIN read_json_auto('SOC/S2/zeek/ssl.log') s ON c.uid = s.uid
+LEFT JOIN read_json_auto('SOC/S2/zeek/x509.log') x ON s.cert_chain_fuids[1] = x.id
+WHERE c."id.resp_h" = '198.51.100.199';
+-- the SNI and a just-issued look-alike certificate turn an IP into a story
 ```
 
 Thirty-seven destinations come back. One stands out: `NBO-HR-03` made 1,436 connections to `198.51.100.199:443`, roughly one a minute, each small and about the same size, all night. She notes it — "possible beacon, carry into Mission 3" — and moves on. She has not proved anything yet; she has found the thread to pull.

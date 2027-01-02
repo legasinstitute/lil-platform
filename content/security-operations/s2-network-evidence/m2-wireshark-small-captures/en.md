@@ -65,6 +65,15 @@ tshark -r hr-laptop.pcapng -Y "tls.handshake.type == 1" \
 tshark -r hr-laptop.pcapng -q -z conv,tcp
 ```
 
+`Follow > TCP Stream` reassembles a clear-text conversation into something readable — here, a branch login crossing in the clear (the password field is shown by position, never copied into a note):
+
+```text
+USER deploy
+331 Password required for deploy
+PASS ********            <- frame 214: ftp.request.arg, clear-text password sent
+230 Login successful
+```
+
 ### Evidence handling
 
 Work on a **copy**. Record the file's **SHA-256 before and after** your analysis to prove you did not change it. Cite the **frame number** for everything you report. Never paste a captured password into a ticket or chat — note where it is, not what it is.
@@ -79,7 +88,15 @@ sha256sum SOC/S2/pcaps/hr-laptop.pcapng          # must be identical
 
 ## Watch it done
 
-Wanjiru opens `hr-laptop.pcapng` — 48,000 frames. **Statistics > Conversations**: most bytes go to Microsoft 365, and one steady flow goes to `198.51.100.199` (the beacon from Mission 1). She filters TLS Client Hellos and reads the SNI: `updates.cloudsync-cdn.example` — a name dressed up to look like a content-delivery network. She filters `http.request` and finds one clear-text `GET /stage2/cfg.bin` to a *different* IP, with User-Agent `Microsoft BITS/7.8` — a real Windows component being impersonated. **Export Objects > HTTP** gives her `cfg.bin`, 2 KB; she records its SHA-256 and files it as evidence without ever opening it. Every claim in her note carries a frame number, and the capture's hash is unchanged at the end.
+Wanjiru opens `hr-laptop.pcapng` — 48,000 frames. **Statistics > Conversations**: most bytes go to Microsoft 365, and one steady flow goes to `198.51.100.199` (the beacon from Mission 1). She filters TLS Client Hellos and reads the SNI: `updates.cloudsync-cdn.example` — a name dressed up to look like a content-delivery network. She filters `http.request` and finds one clear-text `GET /stage2/cfg.bin` to a *different* IP, with User-Agent `Microsoft BITS/7.8` — a real Windows component being impersonated. The Conversations view is where she started — one flow stands out from the Microsoft 365 bulk:
+
+```text
+Address A        Address B          Bytes A→B   Bytes B→A
+10.40.12.33      52.x (Microsoft)      1.2 MB      4.8 MB   normal
+10.40.12.33      198.51.100.199        48 KB       9 KB     steady, small, odd
+```
+
+**Export Objects > HTTP** gives her `cfg.bin`, 2 KB; she records its SHA-256 and files it as evidence without ever opening it. Every claim in her note carries a frame number, and the capture's hash is unchanged at the end.
 
 ## Lab
 
