@@ -54,7 +54,24 @@ The one idea to hold: **the incident report is the work product that leaves the 
 
 Wanjiru's **root cause**: "The attacker obtained `m.kamara`'s password (route not yet confirmed) and generated 23 MFA push requests until one was approved. Push approval without number matching allowed this. From FNA-FIN-02 the attacker dumped credentials, including `svc-backup`, which is allowed to log on from any machine. No detection existed for `rclone` or for large uploads to new destinations." — a chain of control failures, each one a fixable recommendation, and no individual blamed.
 
-Her **impact**: "4.4 GB was sent to `203.0.113.140` between 03:02 and 03:49 UTC — the sum of bytes in the Zeek `conn.log`, confirmed against the Lagos firewall export." A measured number with its source and a confirming second source, not "a lot of files."
+Her **impact** is measured, not guessed — one query sums the bytes that actually left:
+
+```sql
+SELECT round(sum(orig_bytes)/1e9, 1) AS gb_out
+FROM read_json_auto('SOC/S4/incident/zeek-conn.jsonl')
+WHERE "id.resp_h" = '203.0.113.140';
+-- 4.4 GB, confirmed against the Lagos firewall export
+```
+
+So she writes: "4.4 GB was sent to `203.0.113.140` between 03:02 and 03:49 UTC — the sum of bytes in the Zeek `conn.log`, confirmed against the firewall." A measured number with its source and a confirming second source, not "a lot of files." Her executive summary is four sentences an MD can act on:
+
+```text
+Overnight an attacker used a staff VPN account to reach our Freetown finance systems
+and copied about 4.4 GB of data, including payroll files, to an external server.
+We have contained the incident: the attacker is cut off and the affected systems isolated.
+Personal data was exposed, so we recommend (1) immediate legal review of notification
+duties, (2) keeping the ERP offline until rebuilt, and (3) a company-wide MFA hardening.
+```
 
 ## Lab: Module S4 proof
 

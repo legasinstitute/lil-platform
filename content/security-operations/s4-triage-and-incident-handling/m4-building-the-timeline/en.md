@@ -63,7 +63,23 @@ WHERE "id.resp_h" = '203.0.113.140' ORDER BY ts LIMIT 5;
 
 ## Watch it done
 
-Wanjiru loads the firewall export and sees the first upload to `203.0.113.140` at **04:02** — an hour *after* `rclone` started on FNA-FS01 at **03:02**. That ordering is impossible (the upload cannot precede the tool that made it by an hour and also be the same event). The Zeek sensor shows the same connection at **03:02:14 UTC**. The firewall is in Lagos and writes local time (UTC+1): she subtracts one hour and the two sources agree to the second. She writes the conversion rule down in the timeline notes — "fw-lagos.csv is UTC+1, subtract 1h" — so that nobody later "corrects" it back and re-breaks the timeline.
+Wanjiru loads the firewall export and sees the first upload to `203.0.113.140` at **04:02** — an hour *after* `rclone` started on FNA-FS01 at **03:02**. That ordering is impossible (the upload cannot precede the tool that made it by an hour and also be the same event). The Zeek sensor shows the same connection at **03:02:14 UTC**. The firewall is in Lagos and writes local time (UTC+1): she subtracts one hour and the two sources agree to the second. She writes the conversion rule down in the timeline notes — "fw-lagos.csv is UTC+1, subtract 1h" — so that nobody later "corrects" it back and re-breaks the timeline. The proof is the one connection both sources logged, side by side:
+
+```text
+source        raw time           normalised (UTC)
+zeek-conn     ts=1800000134       03:02:14
+fw-lagos      2027-06-06 04:02:14  -> 03:02:14   (UTC+1, -1h)   ✓ agree
+```
+
+The finished `timeline.csv` reads as one honest story on one clock:
+
+```csv
+utc_time,host,source,event,attack
+2027-06-06T02:11:00Z,FNA-VPN,vpn,"first of 23 MFA prompts to m.kamara",T1621
+2027-06-06T02:24:00Z,FNA-VPN,vpn,"MFA prompt approved; VPN session starts",T1078
+2027-06-06T02:41:00Z,FNA-FIN-02,sysmon,"LSASS access (credential dump)",T1003.001
+2027-06-06T03:02:14Z,FNA-FS01,zeek,"rclone upload to 203.0.113.140 begins",T1048
+```
 
 ## Lab
 
