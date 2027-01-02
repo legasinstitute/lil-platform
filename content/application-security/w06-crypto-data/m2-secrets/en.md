@@ -25,7 +25,7 @@ Your job is to learn to keep secrets — API keys, database passwords, signing k
 You need Python 3 and `git`. You should be able to read an environment variable in code and run a few `git` commands. Set a throwaway variable so the runtime-injection examples work:
 
 ```bash
-export API_KEY="sk_test_not_a_real_key"
+export API_KEY="sk_test_EXAMPLE_do_not_use"
 python3 -c "import os; print('loaded:', os.environ['API_KEY'][:7] + '...')"
 ```
 
@@ -72,7 +72,7 @@ Hawa opens a service and finds an API key hardcoded in the source and a database
 
 ```python
 # BEFORE — secret in the source
-API_KEY = "sk_live_9f83kd02paymentKEY"
+API_KEY = "sk_live_EXAMPLE_do_not_use"
 DB_PASS = "S3cr3t!"
 ```
 
@@ -100,12 +100,12 @@ DB_PASS = os.environ["DB_PASS"]
 
 ```bash
 # ...but git history still holds the original value:
-git log -p -- config.py | grep "sk_live_9f83kd02paymentKEY"
+git log -p -- config.py | grep "sk_live_EXAMPLE_do_not_use"
 ```
 
 ```text
--API_KEY = "sk_live_9f83kd02paymentKEY"
-+API_KEY = "sk_live_9f83kd02paymentKEY"
+-API_KEY = "sk_live_EXAMPLE_do_not_use"
++API_KEY = "sk_live_EXAMPLE_do_not_use"
 ```
 
 "There it is — in history, in two places. Anyone who has ever cloned this repo has that key on their disk right now. `git grep` across every commit finds it too":
@@ -115,21 +115,21 @@ git rev-list --all | while read c; do git grep -n "sk_live_" "$c"; done
 ```
 
 ```text
-60cb281a...:config.py:1:API_KEY = "sk_live_9f83kd02paymentKEY"
+48d7f7a...:config.py:1:API_KEY = "sk_live_EXAMPLE_do_not_use"
 ```
 
-"So removing it from the latest commit is **not** enough. This key is burned. I rotate it: revoke `sk_live_9f83kd02paymentKEY` at the provider and issue a new value, which goes straight into the secrets manager and never touches the code. Scrubbing history with `git filter-repo` is worth doing too, but rotation is the fix that actually protects us — you must assume the old value is already copied."
+"So removing it from the latest commit is **not** enough. This key is burned. I rotate it: revoke `sk_live_EXAMPLE_do_not_use` at the provider and issue a new value, which goes straight into the secrets manager and never touches the code. Scrubbing history with `git filter-repo` is worth doing too, but rotation is the fix that actually protects us — you must assume the old value is already copied."
 
 Finally she adds a scan so this is caught automatically, using a small pattern for the key shapes the team uses:
 
 ```bash
 # pre-commit / CI secret scan (simplified pattern)
-grep -nE '(sk_live_[A-Za-z0-9]+|ghp_[A-Za-z0-9]{36}|AKIA[0-9A-Z]{16})' scanme.txt
+grep -nE '(sk_live_[A-Za-z0-9_]+|ghp_[A-Za-z0-9_]+|AKIA[0-9A-Z]{16})' scanme.txt
 ```
 
 ```text
-1:API_KEY = "sk_live_9f83kd02paymentKEY"
-2:token=ghp_abcdef1234567890abcdef1234567890abcd
+1:API_KEY = "sk_live_EXAMPLE_do_not_use"
+2:token=ghp_EXAMPLE_do_not_use
 ```
 
 "It flags a live-key prefix and a GitHub token. In production we run a proper scanner like `gitleaks` or `detect-secrets` as a pre-commit hook and in CI, so a secret is blocked before it is ever committed. A secret in the code is a secret the whole world may have — out of code, injected at runtime, least privilege, rotated if exposed."
@@ -183,11 +183,11 @@ Never write a fallback like `os.environ.get("API_KEY", "sk_live_...")` — a har
 
 ```python
 import re
-SECRET_RE = re.compile(r'(sk_live_[A-Za-z0-9]+|ghp_[A-Za-z0-9]{36}|AKIA[0-9A-Z]{16})')
+SECRET_RE = re.compile(r'(sk_live_[A-Za-z0-9_]+|ghp_[A-Za-z0-9_]+|AKIA[0-9A-Z]{16})')
 def redact(msg: str) -> str:
     return SECRET_RE.sub("[REDACTED]", msg)
 
-print(redact('charge failed with key sk_live_9f83kd02paymentKEY'))
+print(redact('charge failed with key sk_live_EXAMPLE_do_not_use'))
 ```
 
 ```text
