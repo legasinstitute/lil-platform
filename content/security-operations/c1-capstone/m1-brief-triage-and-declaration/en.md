@@ -71,6 +71,17 @@ The asset list says what each host is and how critical; the change calendar says
 | an access-key creation | inside a change window, by the named engineer | from an unexpected IP, no change ticket |
 | a logon to the jump host | a change covers it, by an admin | part of a chain from a compromised host |
 
+The declaration you write when you link them follows a fixed skeleton — fill every line from evidence, not guesswork:
+
+```markdown
+# INC-<id> — <one-line what-and-where>
+Severity: SEV-<n> (reason from the matrix: data out? critical system? domain-wide?)
+Summary: <attacker path in plain words, first action to last>
+Initial scope: <hosts / accounts / IPs you can evidence so far>
+Roles: IC <name> | Handler <you> | Scribe <n> | Comms <name>
+Next actions:  <time> <action>  owner: <who>   (one per line, each timed)
+```
+
 ### Link, then declare
 
 Alerts that share a host, an account or a window within the incident are one story — triage them, then link them. The declaration (S4 m2) states **Summary, Severity, Impact, Initial scope, Roles, Next actions**, with severity from the matrix (customer data or backups at risk → SEV-1) and each next action carrying an owner and a time.

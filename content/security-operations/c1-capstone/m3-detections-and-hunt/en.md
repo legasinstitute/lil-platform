@@ -73,6 +73,15 @@ SELECT host, src_ip, time FROM read_json_auto('SOC/CAP/evidence/auth.jsonl')
 WHERE event = 'Accepted publickey' AND user = 'deploy' ORDER BY time;
 ```
 
+Write the hypothesis before you query, in the testable form from Section S5:
+
+```text
+Hypothesis: if the attacker reused the deploy key, sshd "Accepted publickey for deploy"
+            appears on OTHER hosts, sourced from the compromised portal.
+Data: auth logs, all hosts, incident window + 48h.
+Test: the query above. Outcome: prove (list hosts) or disprove (documented not-found).
+```
+
 A hunt ends with findings (or a documented "not found"), new indicators, and new detections.
 
 ## Watch it done

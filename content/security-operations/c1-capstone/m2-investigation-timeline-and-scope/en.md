@@ -58,9 +58,27 @@ SELECT strptime(ts_local, '%d/%b/%Y:%H:%M:%S') - INTERVAL 3 HOUR AS utc_time, sr
 FROM read_csv_auto('SOC/CAP/evidence/web-access.log') WHERE status = 200 ORDER BY 1;
 ```
 
+The web access log is the one clock you must fix before merging — convert it as you extract:
+
+```sql
+-- web access log is Nairobi local (UTC+3): normalise on the way in
+SELECT ts_local::TIMESTAMP - INTERVAL 3 HOUR AS utc_time, src_ip, request, status
+FROM read_csv_auto('SOC/CAP/evidence/web-access.csv')
+WHERE status = 200 ORDER BY utc_time;
+```
+
 ### Scope exactly, with evidence — and mark observed vs assessed
 
-`scope.csv` lists `type,value,evidence` (host, account, ip, domain, cloud). Include only what the evidence supports; record what you checked and found **not** in scope. Where you infer a step you did not directly see (e.g. "the key was almost certainly used here"), mark it **assessed**, not observed.
+`scope.csv` lists `type,value,evidence` (host, account, ip, domain, cloud), and every row either cites what you observed or is marked assessed:
+
+```csv
+type,value,evidence,basis
+host,<portal>,"web shell upload 200 then command executions",observed
+account,<deploy>,"private key read from home dir; logon elsewhere as deploy",assessed
+host,<static-server>,"appears in logs; only authorised activity",ruled-out
+```
+
+Include only what the evidence supports; record what you checked and found **not** in scope. Where you infer a step you did not directly see (e.g. "the key was almost certainly used here"), mark it **assessed**, not observed.
 
 ## Watch it done
 

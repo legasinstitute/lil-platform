@@ -52,7 +52,24 @@ Customer names, phone numbers, addresses and shipment history are **personal dat
 
 ### The management briefing (450 words or fewer)
 
-**Situation, Impact, What we have done, Decisions needed, Next steps.** Each decision is a real choice with options and a recommendation — for example: "notify customers now, or after legal review (recommended: begin legal review immediately given the deadlines)"; "keep the portal offline until rebuilt, or restore from backup now (recommended: keep offline; the backups themselves were accessed)."
+The briefing follows a fixed skeleton — and the measured-impact number it carries comes from a query, never a guess:
+
+```sql
+-- measured backup theft, from the attacker's GetObject events
+SELECT round(sum(bytesTransferredOut)/1e9, 1) AS gb_out
+FROM read_json_auto('SOC/CAP/evidence/cloudtrail.jsonl')
+WHERE eventName = 'GetObject' AND sourceIPAddress = '<attacker ip>';
+```
+
+```text
+Situation:  <two sentences, plain language>
+Impact:     <measured data out; personal data? systems down?>
+What we've done: <containment, in plain words>
+Decisions needed: <each a real choice with options + your recommendation>
+Next steps / next update: <when>
+```
+
+Each decision is a real choice with options and a recommendation — for example: "notify customers now, or after legal review (recommended: begin legal review immediately given the deadlines)"; "keep the portal offline until rebuilt, or restore from backup now (recommended: keep offline; the backups themselves were accessed)."
 
 ## Watch it done
 
